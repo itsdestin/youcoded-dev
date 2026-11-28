@@ -280,9 +280,16 @@ def rows(band, plans, piece, y=None, st=None):
     # can find, parts that last) are what separated them from the clips he liked (musical.py)
     import musical
     R.update(musical.readings(band, plans, piece))
+    # WHY (2026-11-28): the ears (ears.sh) listen to the finished mix itself; only the readings that
+    # agreed with his past verdicts are shown, as readings (ears_bridge.py; empty if not built)
+    import ears_bridge
+    if y is not None:
+        from dsp import SR
+        R.update(ears_bridge.readings(y, SR))
     out = []
     for k, (v, near) in R.items():
         out.append(dict(id=k, group="unity", value=v, target="read it next to the shelf (render.sh --shelf)",
-                        ok=True, near=bool(near), meaning=MEANING.get(k, musical.MEANING.get(k, "")), detail="",
+                        ok=True, near=bool(near),
+                        meaning=MEANING.get(k, musical.MEANING.get(k, ears_bridge.MEANING.get(k, ""))), detail="",
                         calibrated=False))
     return out

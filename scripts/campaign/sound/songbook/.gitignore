@@ -1,2 +1,4 @@
 # downloaded recordings (fetch-samples.sh; licences and checksums in SOURCES.md)
 samples/
+# the ears environment (ears.sh builds it; models live in ~/.cache/youcoded-ears)
+.ears-venv/

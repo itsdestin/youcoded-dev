@@ -159,6 +159,15 @@ He still hears her read as "too fast/harsh" and picked a re-record: the music ca
    picture, each one or two steps from the good base) for his ear: `render.sh --sketch feel-a feel-b from=S picture=film.mp4`.
 3. **The full score** of the sketch he picks, then `render.sh --shelf <film>` and the report.
 
+**Ears check, before he hears anything:** `ears.sh <sketch.mp4> [more ...]` listens to the
+rendered sound (notes transcribed back, chords heard, pulse, two learned listeners) and sets each
+clip against today's liked clips. Read its "Watch" lines and the "against the clips he liked"
+lines; a sketch with two or more readings on the disliked side, or below its sibling sketch on
+Audiobox enjoyment and CLAP "chaotic", goes back to the composer with the reason. It ranks two
+sketches of one film fairly well (it agreed with his round-11 picks, 3 of 3, measured without
+round 11); it cannot say whether he will like a piece (`ears/calibration.md`). When he gives a
+verdict, add the clip to `ears/labels.json` and rerun `ears.sh --calibrate`.
+
 Test on many films and cuts, not one: a rule that only works on "Own everything" is not a rule.
 Review decks use the standard deck format (`scripts/ui-review/`), never a one-off style.
 
@@ -269,7 +278,9 @@ the clear-parts readings `semitone-rub`, `tune-lift`, `low-mid-share`, `loudness
 `beats-struck`, `on-the-grid`, `rhythm-holds`, `parts-come-and-go`, `electronic-notes` (each with
 its worst 4 bars where a stretch can hide in a long film); under a narrator (`src/voicemix.py`)
 `voice-gap`, `voice-treatment`, `voice-hard`, `starts-under-her`, `her-band-share`,
-`touch-under-her`. A `*`
+`touch-under-her`; and from the finished mix, if `ears.sh` has been run once (`src/ears_bridge.py`;
+`SONGBOOK_EARS=0` skips its ~20 s) `ears-watch`, `ears-enjoyment`, `ears-chaotic`, `ears-pulse`,
+`ears-novelty`. A `*`
 marks a reading outside where the accepted pieces sit. Read them next to the shelf
 (`render.sh --shelf <film>`, `reference/README.md`); report them as numbers; change the music
 only for a musical reason.
@@ -400,4 +411,6 @@ voicing) · `blocks.py` (tune, figure, pulse, endings) · `score.py` (sections, 
 (buses, room, glue, bowed EQ) · `engine/options.py` (sound switches and profiles) ·
 `engine/sounds.py` (instruments) · `timing.py` · `tune.py` · `motif.py` · `tunebank.py` ·
 `dashboard.py` (hard checks; older gauges for v1-v3) · `films.py` · `film_*.py` · `cycles.py`
-(retired from the recipes; kept for the older pieces).
+(retired from the recipes; kept for the older pieces) · `ears*.py` (the listening report on
+rendered audio, run by `ears.sh`; its own environment `.ears-venv`, models in
+`~/.cache/youcoded-ears`; his verdicts in `ears/labels.json`, the agreement in `ears/calibration.md`).

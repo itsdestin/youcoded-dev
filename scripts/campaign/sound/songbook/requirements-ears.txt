@@ -1,0 +1,17 @@
+# ears.sh environment (Python 3.12, CPU). Installed into .ears-venv by ears.sh; plus
+# basic-pitch==0.4.0 installed with --no-deps (see ears.sh). Licences: librosa ISC, Basic Pitch Apache-2.0, Demucs MIT,
+# CLAP Apache-2.0 (weights CC-BY-4.0), Audiobox Aesthetics CC-BY-4.0, pyloudnorm MIT.
+torch
+torchaudio
+numpy
+scipy
+soundfile
+librosa
+pyloudnorm
+transformers<5  # 5.x changed the CLAP feature outputs; tested with 4.57
+demucs
+audiobox_aesthetics
+onnxruntime
+pretty_midi
+mir_eval
+resampy

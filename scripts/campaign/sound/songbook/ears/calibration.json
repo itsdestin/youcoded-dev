@@ -1,0 +1,1889 @@
+{
+ "version": "ears-1",
+ "n_pieces": 24,
+ "n_elements": 11,
+ "n_pairs": 10,
+ "min_rho": 0.45,
+ "min_pairs": 0.7,
+ "loo_combined_rho": 0.14276006018004017,
+ "loo_scores": {
+  "r11-own15-final": 0.05682373751932067,
+  "r11-purple-full": 0.5310148586587502,
+  "r10-own15-a": 0.0853932583500549,
+  "r10-purple-a": 0.31540340070312317,
+  "r8-own": -0.03511646040693766,
+  "fp-hopeful": -0.7302757195349855,
+  "r3-own": -0.7289011573013002,
+  "songbook-journey": -0.8244569411085376,
+  "r11-mim-a": -0.12497484583640672,
+  "r10-mim-a": 0.33114270952535263,
+  "r10-mim-b": 0.043725500803342546,
+  "r10-own15-b": -0.20272481165972167,
+  "r11-mim-b": -1.0144302611634255,
+  "r11-mim-c": -0.8594232833908763,
+  "r10-purple-b": 0.28693882180786906,
+  "first-mim": 0.4086646037401559,
+  "first-fairytale": -0.4096638058469287,
+  "r4-mim": -0.20659605540642648,
+  "r7-own": -0.4904751843262493,
+  "r7-mim": -0.4534939919986704,
+  "family-type": 0.051734739190598934,
+  "family-demo": 0.13727882420478071,
+  "family-hush": -0.6609227194679201,
+  "family-bright": 0.02309742617912791,
+  "el-pulse-lilt": 0.5812011708602688,
+  "el-pulse-chord": 0.6089432905040046,
+  "el-busy-full": 0.8039125233113429,
+  "el-piano-soft": 0.5729818749307309,
+  "el-chords-rich": 0.5363575637727155,
+  "el-end-quiet": 0.056672142150978266,
+  "el-end-piano": 0.3700755334927036,
+  "el-held-pad": 0.9040175039395149,
+  "el-held-strings": 0.25075604054971423,
+  "el-tune-every-bar": 0.2571884473247292,
+  "el-end-blend": -0.32419365593835375
+ },
+ "tracks": [
+  {
+   "measure": "structure.novelty_per_10s",
+   "plain": "sudden changes of character per 10 s",
+   "rho": -0.548,
+   "dir": -1.0,
+   "route": "rank",
+   "pairs": "4/5",
+   "liked_range": [
+    1.33,
+    3.26
+   ]
+  },
+  {
+   "measure": "notes.notes_per_s",
+   "plain": "notes heard per second",
+   "rho": 0.318,
+   "dir": 1.0,
+   "route": "pairs",
+   "pairs": "8/10",
+   "liked_range": [
+    6.07,
+    12.67
+   ]
+  },
+  {
+   "measure": "aes.aes_ce",
+   "plain": "Audiobox: content enjoyment (1-10)",
+   "rho": 0.166,
+   "dir": 1.0,
+   "route": "pairs",
+   "pairs": "10/10",
+   "liked_range": [
+    7.21,
+    7.71
+   ]
+  },
+  {
+   "measure": "pulse.pulse_clarity",
+   "plain": "how strong and regular the pulse is (0-1)",
+   "rho": 0.14,
+   "dir": 1.0,
+   "route": "pairs",
+   "pairs": "9/10",
+   "liked_range": [
+    0.257,
+    0.788
+   ]
+  },
+  {
+   "measure": "clap.clap_chaotic",
+   "plain": "CLAP: closeness to 'chaotic, cluttered, no melody'",
+   "rho": -0.124,
+   "dir": -1.0,
+   "route": "pairs",
+   "pairs": "9/10",
+   "liked_range": [
+    0.0883,
+    0.2979
+   ]
+  },
+  {
+   "measure": "clap.clap_good_minus_bad",
+   "plain": "CLAP: closer to 'soothing, harmonious' than to 'discordant, chaotic'",
+   "rho": 0.0,
+   "dir": 1.0,
+   "route": "pairs",
+   "pairs": "8/10",
+   "liked_range": [
+    0.2533,
+    0.4353
+   ]
+  }
+ ],
+ "holdout": {
+  "measures": {
+   "pulse.pulse_clarity": [
+    1.0,
+    1.0
+   ],
+   "spectrum.db_presence": [
+    -1.0,
+    0.8571428571428571
+   ],
+   "spectrum.db_air": [
+    -1.0,
+    0.8571428571428571
+   ],
+   "clap.clap_good_minus_bad": [
+    1.0,
+    0.8571428571428571
+   ],
+   "clap.clap_chaotic": [
+    -1.0,
+    0.8571428571428571
+   ],
+   "aes.aes_ce": [
+    1.0,
+    1.0
+   ]
+  },
+  "train_liked": [
+   -1.029544162460554,
+   -0.9921380082344274,
+   -0.0158171004581945,
+   0.16041107696209503,
+   0.2990913565735635,
+   0.5948469227878572
+  ],
+  "train_disliked": [
+   -1.2544522701740062,
+   -1.178175160793516,
+   -0.719903155252931,
+   -0.4814868517682169,
+   -0.09418319224489001,
+   -0.05330126265210844,
+   0.06691822706127762,
+   0.21541016101363,
+   0.3714720429224981,
+   0.527093603972895
+  ],
+  "flag_line": -1.029544162460554,
+  "round11": {
+   "r11-own15-final": 0.04038168493908736,
+   "r11-purple-full": 0.6410164748740155,
+   "r11-mim-a": 0.04274157458331634,
+   "r11-own15-before": -0.0158171004581945,
+   "r11-mim-b": -0.4358625428298169,
+   "r11-mim-c": -0.47588408009580524
+  },
+  "per_measure": {
+   "pulse.pulse_clarity": {
+    "r11-own15-final": [
+     0.423,
+     false
+    ],
+    "r11-purple-full": [
+     0.608,
+     false
+    ],
+    "r11-mim-a": [
+     0.59,
+     false
+    ],
+    "r11-own15-before": [
+     0.382,
+     false
+    ],
+    "r11-mim-b": [
+     0.235,
+     true
+    ],
+    "r11-mim-c": [
+     0.706,
+     false
+    ]
+   },
+   "spectrum.db_presence": {
+    "r11-own15-final": [
+     -43.7,
+     false
+    ],
+    "r11-purple-full": [
+     -37.0,
+     false
+    ],
+    "r11-mim-a": [
+     -32.8,
+     false
+    ],
+    "r11-own15-before": [
+     -46.6,
+     false
+    ],
+    "r11-mim-b": [
+     -45.3,
+     false
+    ],
+    "r11-mim-c": [
+     -46.6,
+     false
+    ]
+   },
+   "spectrum.db_air": {
+    "r11-own15-final": [
+     -51.4,
+     false
+    ],
+    "r11-purple-full": [
+     -53.2,
+     false
+    ],
+    "r11-mim-a": [
+     -52.4,
+     false
+    ],
+    "r11-own15-before": [
+     -53.9,
+     false
+    ],
+    "r11-mim-b": [
+     -52.5,
+     false
+    ],
+    "r11-mim-c": [
+     -52.8,
+     false
+    ]
+   },
+   "clap.clap_good_minus_bad": {
+    "r11-own15-final": [
+     0.2616,
+     false
+    ],
+    "r11-purple-full": [
+     0.3115,
+     false
+    ],
+    "r11-mim-a": [
+     0.2724,
+     false
+    ],
+    "r11-own15-before": [
+     0.2533,
+     false
+    ],
+    "r11-mim-b": [
+     0.2757,
+     false
+    ],
+    "r11-mim-c": [
+     0.2042,
+     true
+    ]
+   },
+   "clap.clap_chaotic": {
+    "r11-own15-final": [
+     0.2218,
+     false
+    ],
+    "r11-purple-full": [
+     0.2104,
+     false
+    ],
+    "r11-mim-a": [
+     0.2094,
+     false
+    ],
+    "r11-own15-before": [
+     0.223,
+     false
+    ],
+    "r11-mim-b": [
+     0.2567,
+     false
+    ],
+    "r11-mim-c": [
+     0.2828,
+     false
+    ]
+   },
+   "aes.aes_ce": {
+    "r11-own15-final": [
+     7.51,
+     false
+    ],
+    "r11-purple-full": [
+     7.71,
+     false
+    ],
+    "r11-mim-a": [
+     7.43,
+     false
+    ],
+    "r11-own15-before": [
+     7.47,
+     false
+    ],
+    "r11-mim-b": [
+     7.35,
+     false
+    ],
+    "r11-mim-c": [
+     7.14,
+     true
+    ]
+   }
+  },
+  "pairs_11": {
+   "pulse.pulse_clarity": [
+    [
+     "r11-mim-a>r11-mim-b",
+     true
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     false
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     true
+    ]
+   ],
+   "spectrum.db_presence": [
+    [
+     "r11-mim-a>r11-mim-b",
+     false
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     false
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     false
+    ]
+   ],
+   "spectrum.db_air": [
+    [
+     "r11-mim-a>r11-mim-b",
+     false
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     false
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     false
+    ]
+   ],
+   "clap.clap_good_minus_bad": [
+    [
+     "r11-mim-a>r11-mim-b",
+     false
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     true
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     true
+    ]
+   ],
+   "clap.clap_chaotic": [
+    [
+     "r11-mim-a>r11-mim-b",
+     true
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     true
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     true
+    ]
+   ],
+   "aes.aes_ce": [
+    [
+     "r11-mim-a>r11-mim-b",
+     true
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     true
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     true
+    ]
+   ],
+   "combined score": [
+    [
+     "r11-mim-a>r11-mim-b",
+     true
+    ],
+    [
+     "r11-mim-a>r11-mim-c",
+     true
+    ],
+    [
+     "r11-own15-final>r11-own15-before",
+     true
+    ]
+   ]
+  }
+ },
+ "rows": [
+  {
+   "measure": "structure.novelty_per_10s",
+   "group": "repetition",
+   "plain": "sudden changes of character per 10 s",
+   "rho_pieces": -0.5484606289321715,
+   "p_pieces": 0.005519719286538273,
+   "rho_all": -0.61092280603019,
+   "pairs": "4/5",
+   "pair_share": 0.8,
+   "misses": [
+    "r11-own15-final>r11-own15-before"
+   ],
+   "n_pairs": 5,
+   "pair_p": 0.1875,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 4,
+   "pair_dir_n": 5,
+   "pair_dir_p": 0.1875,
+   "liked_range": [
+    1.33,
+    3.26
+   ],
+   "liked_median": 2.025,
+   "disliked_median": 3.26,
+   "n": 24,
+   "route": "rank",
+   "dir": -1.0
+  },
+  {
+   "measure": "dynamics.level_jump_p90",
+   "group": "loudness",
+   "plain": "sudden level jumps between 0.4 s moments (dB)",
+   "rho_pieces": -0.517743151586279,
+   "p_pieces": 0.0095604262125044,
+   "rho_all": -0.21532792244873225,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "el-held-pad>el-held-strings",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.69,
+    2.75
+   ],
+   "liked_median": 1.7,
+   "disliked_median": 1.99,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "pulse.beat_irregularity",
+   "group": "pulse",
+   "plain": "spread of the gaps between beats (0 = even)",
+   "rho_pieces": -0.5147200832146966,
+   "p_pieces": 0.010064763614067383,
+   "rho_all": -0.44052872341032107,
+   "pairs": "5/9",
+   "pair_share": 0.5555555555555556,
+   "misses": [
+    "r10-own15-a>r10-own15-b",
+    "el-held-pad>el-held-strings",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.5,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    0.011,
+    0.059
+   ],
+   "liked_median": 0.0215,
+   "disliked_median": 0.045,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "harmony.harmonic_smooth",
+   "group": "chords",
+   "plain": "how alike each half-second's harmony is to the next (0-1)",
+   "rho_pieces": 0.4715183930110629,
+   "p_pieces": 0.020018074383398504,
+   "rho_all": 0.1274521546043078,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.807,
+    0.931
+   ],
+   "liked_median": 0.861,
+   "disliked_median": 0.841,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "notes.melody_steps",
+   "group": "tune",
+   "plain": "share of top-line moves that are steps (2 semitones or less)",
+   "rho_pieces": -0.36744911045589645,
+   "p_pieces": 0.0773253857259363,
+   "rho_all": -0.06463375487624842,
+   "pairs": "5/9",
+   "pair_share": 0.5555555555555556,
+   "misses": [
+    "r10-purple-a>r10-purple-b",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.5,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    0.048,
+    0.261
+   ],
+   "liked_median": 0.1735,
+   "disliked_median": 0.169,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "notes.polyphony",
+   "group": "notes heard",
+   "plain": "notes sounding at once, on average",
+   "rho_pieces": 0.35610327790049423,
+   "p_pieces": 0.08765141498200969,
+   "rho_all": 0.2919521570168865,
+   "pairs": "7/9",
+   "pair_share": 0.7777777777777778,
+   "misses": [
+    "r10-purple-a>r10-purple-b",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.08984375,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 7,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.08984375,
+   "liked_range": [
+    3.56,
+    5.59
+   ],
+   "liked_median": 4.29,
+   "disliked_median": 3.9,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "rough.rough_median",
+   "group": "roughness",
+   "plain": "typical roughness, x a plain E-flat major chord",
+   "rho_pieces": 0.3221064154366474,
+   "p_pieces": 0.12478439347140775,
+   "rho_all": 0.22946749000939942,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    1.14,
+    2.34
+   ],
+   "liked_median": 1.46,
+   "disliked_median": 1.33,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "notes.notes_per_s",
+   "group": "notes heard",
+   "plain": "notes heard per second",
+   "rho_pieces": 0.3179481940214234,
+   "p_pieces": 0.13000687333350044,
+   "rho_all": 0.06201138296002831,
+   "pairs": "8/10",
+   "pair_share": 0.8,
+   "misses": [
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.0546875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 8,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.0546875,
+   "liked_range": [
+    6.07,
+    12.67
+   ],
+   "liked_median": 7.880000000000001,
+   "disliked_median": 7.95,
+   "n": 24,
+   "route": "pairs",
+   "dir": 1.0
+  },
+  {
+   "measure": "notes.tune_stands_out",
+   "group": "tune",
+   "plain": "share of time a top line stands clear above the rest and is not quieter",
+   "rho_pieces": -0.3045547950507524,
+   "p_pieces": 0.14789818945094726,
+   "rho_all": -0.16070219167434627,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "el-held-pad>el-held-strings",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    0.286,
+    0.922
+   ],
+   "liked_median": 0.642,
+   "disliked_median": 0.733,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "harmony.chord_fit",
+   "group": "chords",
+   "plain": "how cleanly each half-second matches one chord (0-1)",
+   "rho_pieces": 0.29897440978811557,
+   "p_pieces": 0.1558457761719533,
+   "rho_all": 0.3325712574830875,
+   "pairs": "4/9",
+   "pair_share": 0.4444444444444444,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r8-own>r7-own",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.74609375,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    0.821,
+    0.911
+   ],
+   "liked_median": 0.896,
+   "disliked_median": 0.869,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "harmony.chord_fit_low",
+   "group": "chords",
+   "plain": "the least chord-like tenth of the clip",
+   "rho_pieces": 0.2885007839675127,
+   "p_pieces": 0.17156634492185074,
+   "rho_all": 0.3109606673758196,
+   "pairs": "4/8",
+   "pair_share": 0.5,
+   "misses": [
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 8,
+   "pair_p": 0.63671875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 4,
+   "pair_dir_n": 8,
+   "pair_dir_p": 0.63671875,
+   "liked_range": [
+    0.755,
+    0.865
+   ],
+   "liked_median": 0.8414999999999999,
+   "disliked_median": 0.791,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "dynamics.crest_db",
+   "group": "loudness",
+   "plain": "peak over average level (dB; low = squashed)",
+   "rho_pieces": -0.28359118571050734,
+   "p_pieces": 0.1793027109497119,
+   "rho_all": -0.16593987552764314,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "el-held-pad>el-held-strings",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    13.1,
+    16.4
+   ],
+   "liked_median": 15.05,
+   "disliked_median": 15.7,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "tonal.out_of_key",
+   "group": "key",
+   "plain": "share of sound on notes outside the key's scale",
+   "rho_pieces": -0.28011435573276444,
+   "p_pieces": 0.18492509325066694,
+   "rho_all": -0.2662730641665525,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.086,
+    0.152
+   ],
+   "liked_median": 0.123,
+   "disliked_median": 0.134,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.share_mud",
+   "group": "tone",
+   "plain": "share of energy 150-500 Hz (where mud lives)",
+   "rho_pieces": 0.2627356333829726,
+   "p_pieces": 0.21484338544120166,
+   "rho_all": 0.4267697842839592,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.272,
+    0.684
+   ],
+   "liked_median": 0.6275,
+   "disliked_median": 0.5,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "aes.aes_pq",
+   "group": "learned",
+   "plain": "Audiobox: production quality (1-10)",
+   "rho_pieces": -0.2598798112809838,
+   "p_pieces": 0.2200528876923824,
+   "rho_all": -0.2484162229345751,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    7.0,
+    8.0
+   ],
+   "liked_median": 7.17,
+   "disliked_median": 7.59,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "dynamics.loudness_range",
+   "group": "loudness",
+   "plain": "how much the loudness moves (LU, 3 s windows)",
+   "rho_pieces": -0.24845652287302847,
+   "p_pieces": 0.24172934155887688,
+   "rho_all": -0.23119909889470724,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    1.26,
+    4.24
+   ],
+   "liked_median": 2.015,
+   "disliked_median": 3.51,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "harmony.chord_changes_per_10s",
+   "group": "chords",
+   "plain": "chord changes heard per 10 s",
+   "rho_pieces": -0.2399934696542986,
+   "p_pieces": 0.25865959155541934,
+   "rho_all": 0.157320318794523,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    10.93,
+    18.59
+   ],
+   "liked_median": 15.620000000000001,
+   "disliked_median": 14.34,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "clap.clap_discordant",
+   "group": "learned",
+   "plain": "CLAP: closeness to 'discordant, clashing notes'",
+   "rho_pieces": -0.2360812937644102,
+   "p_pieces": 0.26673772489243014,
+   "rho_all": -0.1789007124205774,
+   "pairs": "7/10",
+   "pair_share": 0.7,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.171875,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 7,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.171875,
+   "liked_range": [
+    -0.0342,
+    0.1292
+   ],
+   "liked_median": 0.0647,
+   "disliked_median": 0.0963,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "rough.rough_share_over_2x",
+   "group": "roughness",
+   "plain": "share of time over twice as rough as a plain chord",
+   "rho_pieces": 0.22460916134992986,
+   "p_pieces": 0.29134661738366224,
+   "rho_all": 0.2052391667371086,
+   "pairs": "5/9",
+   "pair_share": 0.5555555555555556,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.5,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    0.074,
+    0.683
+   ],
+   "liked_median": 0.264,
+   "disliked_median": 0.16,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "notes.out_of_key_notes",
+   "group": "notes heard",
+   "plain": "share of heard note time outside the key",
+   "rho_pieces": 0.22347152006465665,
+   "p_pieces": 0.2938618143500914,
+   "rho_all": 0.18495399731732598,
+   "pairs": "3/5",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before"
+   ],
+   "n_pairs": 5,
+   "pair_p": 0.5,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 3,
+   "pair_dir_n": 5,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    0.0,
+    0.018
+   ],
+   "liked_median": 0.0,
+   "disliked_median": 0.0,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "aes.aes_cu",
+   "group": "learned",
+   "plain": "Audiobox: content usefulness (1-10)",
+   "rho_pieces": -0.22113899871446227,
+   "p_pieces": 0.2990609584090067,
+   "rho_all": -0.18239450841781868,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    7.85,
+    8.22
+   ],
+   "liked_median": 7.9,
+   "disliked_median": 7.96,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.tilt_db_per_oct",
+   "group": "tone",
+   "plain": "how fast the sound darkens per octave up (dB)",
+   "rho_pieces": -0.1865803773299371,
+   "p_pieces": 0.38268479969823854,
+   "rho_all": -0.4040688504671662,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    -10.27,
+    -2.45
+   ],
+   "liked_median": -9.46,
+   "disliked_median": -6.37,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.share_low",
+   "group": "tone",
+   "plain": "share of energy under 150 Hz (deep bass)",
+   "rho_pieces": -0.1828521673556561,
+   "p_pieces": 0.39243352154461186,
+   "rho_all": -0.14565396171315367,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.021,
+    0.328
+   ],
+   "liked_median": 0.048,
+   "disliked_median": 0.1,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "notes.melody_pc_entropy",
+   "group": "tune",
+   "plain": "how scattered the top line's notes are (bits; lower = centred)",
+   "rho_pieces": 0.18273287703045143,
+   "p_pieces": 0.3927477403510131,
+   "rho_all": 0.21425915331540882,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    1.79,
+    2.6
+   ],
+   "liked_median": 2.26,
+   "disliked_median": 2.25,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "pulse.onset_gap_entropy",
+   "group": "pulse",
+   "plain": "how many different gap lengths between attacks (bits)",
+   "rho_pieces": -0.18186023015773908,
+   "p_pieces": 0.39505066049491255,
+   "rho_all": -0.17941199220019238,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.94,
+    2.69
+   ],
+   "liked_median": 2.08,
+   "disliked_median": 2.23,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.db_presence",
+   "group": "tone",
+   "plain": "level of the 2-6 kHz band below the whole (dB; where harshness lives)",
+   "rho_pieces": -0.17230126681999292,
+   "p_pieces": 0.42076937595075387,
+   "rho_all": -0.3413232860933871,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    -46.6,
+    -11.9
+   ],
+   "liked_median": -43.1,
+   "disliked_median": -27.1,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "notes.clash_share",
+   "group": "notes heard",
+   "plain": "share of sounding time with a semitone or minor-ninth clash",
+   "rho_pieces": 0.16791737542893895,
+   "p_pieces": 0.43286275470890295,
+   "rho_all": -0.0967546771357083,
+   "pairs": "3/4",
+   "pair_share": 0.75,
+   "misses": [
+    "el-held-pad>el-held-strings"
+   ],
+   "n_pairs": 4,
+   "pair_p": 0.3125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 3,
+   "pair_dir_n": 4,
+   "pair_dir_p": 0.3125,
+   "liked_range": [
+    0.0,
+    0.021
+   ],
+   "liked_median": 0.0005,
+   "disliked_median": 0.0,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "aes.aes_ce",
+   "group": "learned",
+   "plain": "Audiobox: content enjoyment (1-10)",
+   "rho_pieces": 0.1658542490358467,
+   "p_pieces": 0.4386181068252015,
+   "rho_all": 0.27374685584585196,
+   "pairs": "10/10",
+   "pair_share": 1.0,
+   "misses": [],
+   "n_pairs": 10,
+   "pair_p": 0.0009765625,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 10,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.0009765625,
+   "liked_range": [
+    7.21,
+    7.71
+   ],
+   "liked_median": 7.49,
+   "disliked_median": 7.47,
+   "n": 24,
+   "route": "pairs",
+   "dir": 1.0
+  },
+  {
+   "measure": "spectrum.db_air",
+   "group": "tone",
+   "plain": "level above 6 kHz below the whole (dB; sparkle or hiss)",
+   "rho_pieces": -0.13996572687532796,
+   "p_pieces": 0.5142027370545704,
+   "rho_all": -0.3174286225114873,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-own15-a>r10-own15-b"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    -56.2,
+    -21.2
+   ],
+   "liked_median": -53.45,
+   "disliked_median": -42.9,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "pulse.pulse_clarity",
+   "group": "pulse",
+   "plain": "how strong and regular the pulse is (0-1)",
+   "rho_pieces": 0.1399352829974528,
+   "p_pieces": 0.5142951669173849,
+   "rho_all": 0.33114373937754266,
+   "pairs": "9/10",
+   "pair_share": 0.9,
+   "misses": [
+    "r11-mim-a>r11-mim-c"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.0107421875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 9,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.0107421875,
+   "liked_range": [
+    0.257,
+    0.788
+   ],
+   "liked_median": 0.612,
+   "disliked_median": 0.463,
+   "n": 24,
+   "route": "pairs",
+   "dir": 1.0
+  },
+  {
+   "measure": "tonal.key_steady",
+   "group": "key",
+   "plain": "share of 3 s windows that agree on that key",
+   "rho_pieces": -0.12924490508542738,
+   "p_pieces": 0.5472403064357609,
+   "rho_all": -0.2104841541826554,
+   "pairs": "1/4",
+   "pair_share": 0.25,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings"
+   ],
+   "n_pairs": 4,
+   "pair_p": 0.9375,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 3,
+   "pair_dir_n": 4,
+   "pair_dir_p": 0.3125,
+   "liked_range": [
+    0.286,
+    1.0
+   ],
+   "liked_median": 0.643,
+   "disliked_median": 0.7,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.flatness",
+   "group": "tone",
+   "plain": "noisiness of the spectrum (0 = pure tones)",
+   "rho_pieces": -0.1241130146440751,
+   "p_pieces": 0.5633924267499232,
+   "rho_all": -0.2531858449321008,
+   "pairs": "4/4",
+   "pair_share": 1.0,
+   "misses": [],
+   "n_pairs": 4,
+   "pair_p": 0.0625,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 4,
+   "pair_dir_n": 4,
+   "pair_dir_p": 0.0625,
+   "liked_range": [
+    0.0,
+    0.0387
+   ],
+   "liked_median": 0.0,
+   "disliked_median": 0.0016,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "clap.clap_chaotic",
+   "group": "learned",
+   "plain": "CLAP: closeness to 'chaotic, cluttered, no melody'",
+   "rho_pieces": -0.12372538548936816,
+   "p_pieces": 0.5646210729898815,
+   "rho_all": -0.1782713263652244,
+   "pairs": "9/10",
+   "pair_share": 0.9,
+   "misses": [
+    "el-held-pad>el-held-strings"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.0107421875,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 9,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.0107421875,
+   "liked_range": [
+    0.0883,
+    0.2979
+   ],
+   "liked_median": 0.214,
+   "disliked_median": 0.2357,
+   "n": 24,
+   "route": "pairs",
+   "dir": -1.0
+  },
+  {
+   "measure": "notes.motif_repeat",
+   "group": "tune",
+   "plain": "share of the top line inside a 4-note shape heard twice or more",
+   "rho_pieces": 0.12204806385504298,
+   "p_pieces": 0.5699513508525134,
+   "rho_all": 0.035911491333416576,
+   "pairs": "5/7",
+   "pair_share": 0.7142857142857143,
+   "misses": [
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 7,
+   "pair_p": 0.2265625,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 7,
+   "pair_dir_p": 0.2265625,
+   "liked_range": [
+    0.0,
+    0.51
+   ],
+   "liked_median": 0.2095,
+   "disliked_median": 0.0,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "rough.rough_p90",
+   "group": "roughness",
+   "plain": "roughness of the roughest tenth",
+   "rho_pieces": 0.11899258758286804,
+   "p_pieces": 0.5797180944501453,
+   "rho_all": 0.20928298858165822,
+   "pairs": "4/9",
+   "pair_share": 0.4444444444444444,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r8-own>r7-own",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 9,
+   "pair_p": 0.74609375,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 9,
+   "pair_dir_p": 0.5,
+   "liked_range": [
+    1.88,
+    3.38
+   ],
+   "liked_median": 2.965,
+   "disliked_median": 2.6,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "notes.top_gap_share",
+   "group": "tune",
+   "plain": "share of time the top note is 3+ semitones above the next",
+   "rho_pieces": -0.09136643851522572,
+   "p_pieces": 0.6711299873526816,
+   "rho_all": -0.09986052697614126,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "el-held-pad>el-held-strings",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.65,
+    0.996
+   ],
+   "liked_median": 0.8795,
+   "disliked_median": 0.914,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "notes.melody_leaps",
+   "group": "tune",
+   "plain": "share of top-line moves that leap more than a fifth",
+   "rho_pieces": 0.0780421662317553,
+   "p_pieces": 0.7170004343736254,
+   "rho_all": -0.11722723571707484,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    0.327,
+    0.764
+   ],
+   "liked_median": 0.5645,
+   "disliked_median": 0.562,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "structure.consistency",
+   "group": "repetition",
+   "plain": "how alike every 2 s is to the whole piece (0-1)",
+   "rho_pieces": 0.0647460505273626,
+   "p_pieces": 0.763740705615737,
+   "rho_all": 0.14871433519909039,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    0.802,
+    0.95
+   ],
+   "liked_median": 0.929,
+   "disliked_median": 0.903,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "aes.aes_pc",
+   "group": "learned",
+   "plain": "Audiobox: production complexity (1-10)",
+   "rho_pieces": -0.05998531151799769,
+   "p_pieces": 0.7806825202472111,
+   "rho_all": -0.2264177966493864,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r10-own15-a>r10-own15-b",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    3.34,
+    5.35
+   ],
+   "liked_median": 3.79,
+   "disliked_median": 4.58,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "spectrum.share_mid",
+   "group": "tone",
+   "plain": "share of energy 500 Hz-2 kHz",
+   "rho_pieces": -0.059972264141765486,
+   "p_pieces": 0.7807290884416632,
+   "rho_all": -0.26405127238675036,
+   "pairs": "5/10",
+   "pair_share": 0.5,
+   "misses": [
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.623046875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 5,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.623046875,
+   "liked_range": [
+    0.268,
+    0.429
+   ],
+   "liked_median": 0.346,
+   "disliked_median": 0.382,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "structure.repetition",
+   "group": "repetition",
+   "plain": "share of moments that recur almost exactly 2 s+ later",
+   "rho_pieces": 0.04678777137984801,
+   "p_pieces": 0.8281346122669729,
+   "rho_all": 0.22460327336384353,
+   "pairs": "4/6",
+   "pair_share": 0.6666666666666666,
+   "misses": [
+    "r11-own15-final>r11-own15-before",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 6,
+   "pair_p": 0.34375,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 4,
+   "pair_dir_n": 6,
+   "pair_dir_p": 0.34375,
+   "liked_range": [
+    0.0,
+    0.578
+   ],
+   "liked_median": 0.2275,
+   "disliked_median": 0.122,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "tonal.key_clarity",
+   "group": "key",
+   "plain": "how clearly the music states one key (0-1)",
+   "rho_pieces": -0.04187628431947846,
+   "p_pieces": 0.845953425958078,
+   "rho_all": -0.02606398310265309,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "el-held-pad>el-held-strings",
+    "el-end-quiet>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    0.724,
+    0.95
+   ],
+   "liked_median": 0.904,
+   "disliked_median": 0.881,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "pulse.onsets_per_s",
+   "group": "pulse",
+   "plain": "attacks heard per second",
+   "rho_pieces": 0.02670666578007805,
+   "p_pieces": 0.9014161361239117,
+   "rho_all": -0.09580389228058382,
+   "pairs": "3/6",
+   "pair_share": 0.5,
+   "misses": [
+    "r10-purple-a>r10-purple-b",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 6,
+   "pair_p": 0.65625,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 3,
+   "pair_dir_n": 6,
+   "pair_dir_p": 0.65625,
+   "liked_range": [
+    1.91,
+    3.47
+   ],
+   "liked_median": 2.315,
+   "disliked_median": 2.55,
+   "n": 24,
+   "route": "",
+   "dir": 1.0
+  },
+  {
+   "measure": "spectrum.centroid_hz",
+   "group": "tone",
+   "plain": "brightness: the sound's centre of gravity in Hz",
+   "rho_pieces": -0.02380887595776772,
+   "p_pieces": 0.9120700779689722,
+   "rho_all": -0.1451559984213598,
+   "pairs": "4/10",
+   "pair_share": 0.4,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.828125,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    401.0,
+    693.0
+   ],
+   "liked_median": 454.5,
+   "disliked_median": 495.0,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "ref.liked_margin",
+   "group": "references",
+   "plain": "closer to the clips he liked than to those he disliked (CLAP)",
+   "rho_pieces": -0.019034674690672024,
+   "p_pieces": 0.9296540534559876,
+   "rho_all": 0.0797286122238936,
+   "pairs": "6/10",
+   "pair_share": 0.6,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "el-held-pad>el-held-strings",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 0.376953125,
+   "pair_dir": -1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.376953125,
+   "liked_range": [
+    -0.1025,
+    0.0536
+   ],
+   "liked_median": 0.030350000000000002,
+   "disliked_median": 0.0098,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "harmony.chord_flicker_per_10s",
+   "group": "chords",
+   "plain": "a chord that changes for half a second and back, per 10 s",
+   "rho_pieces": -0.00861632700569516,
+   "p_pieces": 0.9681262884006341,
+   "rho_all": 0.14915111633586245,
+   "pairs": "1/7",
+   "pair_share": 0.14285714285714285,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r10-own15-a>r10-own15-b",
+    "el-held-pad>el-held-strings",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend"
+   ],
+   "n_pairs": 7,
+   "pair_p": 0.9921875,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 6,
+   "pair_dir_n": 7,
+   "pair_dir_p": 0.0625,
+   "liked_range": [
+    0.0,
+    5.72
+   ],
+   "liked_median": 2.235,
+   "disliked_median": 1.43,
+   "n": 24,
+   "route": "",
+   "dir": -1.0
+  },
+  {
+   "measure": "clap.clap_good_minus_bad",
+   "group": "learned",
+   "plain": "CLAP: closer to 'soothing, harmonious' than to 'discordant, chaotic'",
+   "rho_pieces": 0.0,
+   "p_pieces": 1.0,
+   "rho_all": 0.13015657392063096,
+   "pairs": "0/10",
+   "pair_share": 0.0,
+   "misses": [
+    "r11-mim-a>r11-mim-b",
+    "r11-mim-a>r11-mim-c",
+    "r11-own15-final>r11-own15-before",
+    "r10-purple-a>r10-purple-b",
+    "r10-own15-a>r10-own15-b",
+    "r8-own>r7-own",
+    "el-held-pad>el-held-strings",
+    "el-end-quiet>el-end-blend",
+    "el-end-piano>el-end-blend",
+    "el-chords-rich>el-tune-every-bar"
+   ],
+   "n_pairs": 10,
+   "pair_p": 1.0,
+   "pair_dir": 1.0,
+   "pair_dir_agree": 8,
+   "pair_dir_n": 10,
+   "pair_dir_p": 0.0546875,
+   "liked_range": [
+    0.2533,
+    0.4353
+   ],
+   "liked_median": 0.34975,
+   "disliked_median": 0.3241,
+   "n": 24,
+   "route": "pairs",
+   "dir": 1.0
+  }
+ ]
+}

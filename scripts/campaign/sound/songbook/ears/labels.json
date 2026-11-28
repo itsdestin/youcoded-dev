@@ -1,0 +1,69 @@
+{
+  "about": "Clips the owner heard, with his words and a rough label (2 liked, 1 mixed, 0 disliked). Used by `ears.py --calibrate` to check which measures agree with his ear. Paths starting with ~ are in the owner's Documents. 'kind': piece = a finished sketch or film; element = a 20 s excerpt that differs from one shared base in one setting (near-duplicates of each other, so they are weighted lightly and reported separately). 'pairs' are direct A-vs-B verdicts on the same film: the strongest evidence we have.",
+  "root": "~/Documents/youcoded-campaign",
+  "clips": [
+    {"id": "r11-own15-final", "path": "round11/sketches/own15-final.mp4", "label": 2, "kind": "piece", "words": "the first 5 seconds of this are the most good \"base\" sound i've heard yet. in sounds truly nice/hopeful and well composed."},
+    {"id": "r11-purple-full", "path": "round11/sketches/purple-full-music.mp3", "label": 2, "kind": "piece", "words": "the music scoring is pretty good!"},
+    {"id": "r10-own15-a", "path": "round10/sketches/own15-a.mp4", "label": 2, "kind": "piece", "words": "much better than the last page's full cut. i quite like it ... different layers are still just a very smidge clashy (picked over B)"},
+    {"id": "r10-purple-a", "path": "round10/sketches/purple-a.mp4", "label": 2, "kind": "piece", "words": "picked steady 120 over bouncy B"},
+    {"id": "r8-own", "path": "round8/own-music.mp3", "label": 2, "kind": "piece", "words": "among the better ones i've seen so far"},
+    {"id": "fp-hopeful", "path": "music-review/history/h01-felt-and-pulse-hopeful.mp3", "label": 2, "kind": "piece", "words": "felt and pulse is definitely the best of those"},
+    {"id": "r3-own", "path": "music-review/history/h05-round3-own-everything.mp4", "label": 2, "kind": "piece", "words": "music \"Yes\"; later \"for this specific ad, the music should be a little more subtle\""},
+    {"id": "songbook-journey", "path": "music-review/history/h02-songbook-journey.mp3", "label": 2, "kind": "piece", "words": "tune \"Good\", brightness \"Right\", joins \"Fixed\""},
+
+    {"id": "r11-mim-a", "path": "round11/sketches/mim-a.mp4", "label": 1, "kind": "piece", "words": "A is okay"},
+    {"id": "r11-own15-before", "path": "round11/sketches/own15-before.mp4", "label": 2, "kind": "dup", "words": "(round 10 A again, re-rendered; liked, then the final was preferred; kept for the pair only)"},
+    {"id": "r10-mim-a", "path": "round10/sketches/mim-a.mp4", "label": 1, "kind": "piece", "words": "both now feel a bit too chaotic ... notes mush together ... layers clash/fight ... poor/compressed ... moving in the right direction"},
+    {"id": "r10-mim-b", "path": "round10/sketches/mim-b.mp4", "label": 1, "kind": "piece", "words": "(same note as A: too chaotic, mush, clash, but the right direction)"},
+    {"id": "r10-own15-b", "path": "round10/sketches/own15-b.mp4", "label": 1, "kind": "piece", "words": "(the gently swung version; not picked)"},
+
+    {"id": "r11-mim-b", "path": "round11/sketches/mim-b.mp4", "label": 0, "kind": "piece", "words": "genuinely the worst things you've produced yet. like truly terrible and discordant, barely qualifyies as music. no melody or consistency"},
+    {"id": "r11-mim-c", "path": "round11/sketches/mim-c.mp4", "label": 0, "kind": "piece", "words": "genuinely the worst things you've produced yet ... discordant ... no melody or consistency"},
+    {"id": "r10-purple-b", "path": "round10/sketches/purple-b.mp4", "label": 0, "kind": "piece", "words": "bouncy has a LOT more of the clashyness/business that i dislike."},
+    {"id": "first-mim", "path": "music-review/history/h03-first-use-make-it-mine.mp3", "label": 0, "kind": "piece", "words": "this sounds like a different song every 4-6 seconds"},
+    {"id": "first-fairytale", "path": "music-review/history/h04-first-use-fairytale.mp3", "label": 0, "kind": "piece", "words": "lots of random high pitched jingles... the volume feels like it bounces"},
+    {"id": "r4-mim", "path": "music-review/history/h06-round4-make-it-mine.mp3", "label": 0, "kind": "piece", "words": "extremely repetive and poorly put together"},
+    {"id": "r7-own", "path": "round7/own-music.mp3", "label": 0, "kind": "piece", "words": "animation timing and music in own everything feel very odd/choppy/inconsistent"},
+    {"id": "r7-mim", "path": "music-review/history/h08-round7-make-it-mine.mp3", "label": 0, "kind": "piece", "words": "still too busy/harsh"},
+    {"id": "family-type", "path": "music-review/elements/family-type.mp3", "label": 0, "kind": "piece", "words": "these all still feel like the different instruments are kinda just doing their own thing instead of forming single unified pieces"},
+    {"id": "family-demo", "path": "music-review/elements/family-demo.mp3", "label": 0, "kind": "piece", "words": "(same: doing their own thing)"},
+    {"id": "family-hush", "path": "music-review/elements/family-hush.mp3", "label": 0, "kind": "piece", "words": "(same: doing their own thing)"},
+    {"id": "family-bright", "path": "music-review/elements/family-bright.mp3", "label": 0, "kind": "piece", "words": "upbeat doesnt sound at all like the others. the strings fully overpower everything."},
+
+    {"id": "el-pulse-lilt", "path": "music-review/elements/pulse-lilt.mp3", "label": 2, "kind": "element", "words": "i realllllly like BOTH c and d"},
+    {"id": "el-pulse-chord", "path": "music-review/elements/pulse-chord.mp3", "label": 2, "kind": "element", "words": "i realllllly like BOTH c and d"},
+    {"id": "el-busy-full", "path": "music-review/elements/busy-full.mp3", "label": 2, "kind": "element", "words": "c is totally acceptable ... still feels like a single unified song ... the high piano notes around 14s ... a little thrown-in"},
+    {"id": "el-piano-soft", "path": "music-review/elements/piano-soft.mp3", "label": 2, "kind": "element", "words": "A: ours, soft"},
+    {"id": "el-chords-rich", "path": "music-review/elements/chords-rich.mp3", "label": 2, "kind": "element", "words": "B: rich"},
+    {"id": "el-end-quiet", "path": "music-review/elements/end-quiet.mp3", "label": 2, "kind": "element", "words": "prefer b/c to a"},
+    {"id": "el-end-piano", "path": "music-review/elements/end-piano.mp3", "label": 2, "kind": "element", "words": "prefer b/c to a"},
+    {"id": "el-held-pad", "path": "music-review/elements/held-pad.mp3", "label": 2, "kind": "element", "words": "(the pad was kept; strings rejected)"},
+    {"id": "el-held-strings", "path": "music-review/elements/held-strings.mp3", "label": 0, "kind": "element", "words": "those strings are wayyy too harsh/overpowering."},
+    {"id": "el-tune-every-bar", "path": "music-review/elements/tune-every-bar.mp3", "label": 0, "kind": "element", "words": "the way this is integrated feels to clash with the underlying base music/notes quite a bit."},
+    {"id": "el-end-blend", "path": "music-review/elements/end-blend.mp3", "label": 0, "kind": "element", "words": "a sounds a bit too harsh and doesnt quite fit the rest"}
+  ],
+  "current_liked": {
+    "about": "The clips he liked that were made with today's toolkit (style v4, rounds 10-11). `ears.sh` sets every new sketch against these for the 'watch' readings: older liked pieces came from other engines and sound different for reasons he never commented on.",
+    "ids": ["r10-own15-a", "r10-purple-a", "r11-own15-final", "r11-purple-full"]
+  },
+  "pairs": [
+    ["r11-mim-a", "r11-mim-b"], ["r11-mim-a", "r11-mim-c"],
+    ["r11-own15-final", "r11-own15-before"],
+    ["r10-purple-a", "r10-purple-b"], ["r10-own15-a", "r10-own15-b"],
+    ["r8-own", "r7-own"],
+    ["el-held-pad", "el-held-strings"],
+    ["el-end-quiet", "el-end-blend"], ["el-end-piano", "el-end-blend"],
+    ["el-chords-rich", "el-tune-every-bar"]
+  ],
+  "narrated": {
+    "about": "Clips with her voice. The music is analysed on a separated music-only track; his verdicts here are mostly about the voice, so they are reported, not used to rank the music measures.",
+    "clips": [
+      {"id": "r11-screens-a", "path": "round11/sketches/screens-a.mp4", "words": "i still think her voice just doesn't fit ... A is better than B"},
+      {"id": "r11-screens-b", "path": "round11/sketches/screens-b.mp4", "words": "her key/frequency might just be off ... the vibes are bad"},
+      {"id": "r11-book-a", "path": "round11/sketches/book-a.mp4", "words": "these both just still sound off. its like the music is aware of the animation, but not of the narrator"},
+      {"id": "r11-book-b", "path": "round11/sketches/book-b.mp4", "words": "(same)"},
+      {"id": "r10-screens-a", "path": "round10/sketches/screens-a.mp4", "words": "the narrator sounds FAR too loud ... piano is also fighting her voice"},
+      {"id": "r10-book-a", "path": "round10/sketches/book-a.mp4", "words": "i like both clips here quite a bit, but her voice is still a bit too loud/harsh"}
+    ]
+  }
+}
