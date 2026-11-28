@@ -50,6 +50,11 @@ const pack = (slug, name, c) => {
     shape: { radius: '10px', 'radius-sm': '8px', 'radius-md': '14px', 'radius-lg': '20px', 'radius-xl': '26px', 'radius-2xl': '30px', 'radius-full': '9999px' },
     background: { type: 'gradient', value: wall, opacity: 1, 'panels-blur': 12, 'panels-opacity': 0.86, 'bubble-blur': 10, 'bubble-opacity': 0.92 },
     layout: { 'input-style': 'floating', 'bubble-style': 'default', 'header-style': 'default', 'statusbar-style': 'default' },
+    // WHY a font (review, 2026-11-28): without one the app falls back to its code font, so 25 of the 26 photographs
+    // showed a typewriter-looking app and only the ending switched to the brand's Outfit, a font change the viewer
+    // would read as a different app. The same font field and values as the app's built-in youcoded theme
+    // (themes/builtin/youcoded.json): Outfit for text, the monospaced font kept for code.
+    font: { family: "'Outfit', system-ui, sans-serif", mono: "'Cascadia Mono', 'Cascadia Code', 'Fira Code', monospace" },
   };
 };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
@@ -76,7 +81,9 @@ const INJECT = (packs) => `(() => {
 // reads (about 24 px on a 1080-wide frame). At 844 that lower part is empty wallpaper between the last message and
 // the box; at 620 the same crop also holds the conversation. Nothing is removed: it is the app in a shorter window.
 const BASE = 'mode=workbench&child=1&scenario=site&latency=0&replySpeed=4&replyClock=now&platform=android';
-const PHONE = { w: 390, h: 620, dpr: 3 };
+// WHY 540 (review, 2026-11-28): with the brand font the messages are shorter, and at 620 the tall film's crop showed
+// only the fragment "block?" over empty wallpaper on the ending frame; 540 brings the last message whole into view.
+const PHONE = { w: 390, h: 540, dpr: 3 };
 
 const only = process.argv.includes('--only') ? new Set(process.argv[process.argv.indexOf('--only') + 1].split(',').map(Number)) : null;
 const dist = await ensureBuild(join(WORKTREE, 'youcoded'), (m) => console.error('[build]', m));

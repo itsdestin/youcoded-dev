@@ -50,7 +50,7 @@ const Phone: React.FC<{ src: string; left: number; top: number; width: number; b
   const u = useU();
   const bez = 0.85 * u;                       // the frame's thickness
   const inner = width - 2 * bez;
-  const shotH = inner * (620 / 390);          // the photograph's height at this width (390 x 620 window)
+  const shotH = inner * (540 / 390);          // the photograph's height at this width (390 x 540 window, take4-stills.mjs)
   const h = bottom - top;
   const fade = `linear-gradient(180deg, transparent 0, #000 ${6 * u}px)`;
   // WHY the masked box reaches `pad` past the phone on the sides and below: a mask clips everything to its box, and
