@@ -1,0 +1,86 @@
+{
+ "deck": "campaign-round2-r11",
+ "started": "2026-11-28T01:44:24.418Z",
+ "submitted": "2026-11-28T06:23:54Z",
+ "cur": 2,
+ "answers": {
+  "O-1": {
+   "v": "yes",
+   "t": 1795830274775,
+   "seconds": 10,
+   "theme": "halftone-dimension"
+  },
+  "MIM-1": {
+   "note": "i think B/C are genuinely the worst things you've produced  yet. like truly terrible and discordant, barely qualifyies as music. no melody or consistency throughout any of it from what i can tell. not saying this just to shit on you, but because there's probably something to analyze about why these *sound* so fucking bad so we can stop doing whatever caused this. A is okay, but i still think i want to see more approaches with different musical styles/tempos/energies/etc.",
+   "t": 1795847031780,
+   "v": "other",
+   "seconds": 8133,
+   "theme": "halftone-dimension"
+  },
+  "MIM-2": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1795847031780,
+   "note": "i think yes in a, but everything somehow got significantly worse in b/c",
+   "seconds": 8133,
+   "theme": "halftone-dimension"
+  },
+  "OWN15-1": {
+   "note": "i think the first 5 seconds of this are the most good \"base\" sound i've heard yet. in sounds truly nice/hopeful and well composed.",
+   "t": 1795847033042,
+   "v": "yes",
+   "seconds": 72,
+   "theme": "halftone-dimension"
+  },
+  "PURPLE-1": {
+   "note": "i assume the film/animation itself is just a temporary stand-in? cuz that's obviously not a final material or anywhere close, but the music scoring is pretty good!",
+   "t": 1795846700018,
+   "v": "yes",
+   "seconds": 48,
+   "theme": "halftone-dimension"
+  },
+  "PURPLE-2": {
+   "v": "pick",
+   "pick": "right",
+   "t": 1795846700018,
+   "seconds": 48,
+   "theme": "halftone-dimension"
+  },
+  "SCREENS-1": {
+   "v": "other",
+   "t": 1795846800991,
+   "note": "idk. i still think her voice just doesn't fit. maybe we need to try completely different narrators whose tone/frequency or whatever better matches the underlying music? i think A is better than B, but idk.",
+   "seconds": 51,
+   "theme": "halftone-dimension"
+  },
+  "SCREENS-2": {
+   "v": "pick",
+   "pick": "loud",
+   "t": 1795846800991,
+   "note": "and again i think her key/frequency might just be off. i don't understand sound/audio well enough to say what it is, but the vibes are bad.",
+   "seconds": 51,
+   "theme": "halftone-dimension"
+  },
+  "BOOK-1": {
+   "v": "other",
+   "t": 1795846914344,
+   "note": "yeah idk. these both just still sound off. its like the music is aware of the animation, but not of the narrator. i feel like the two need to be designed to be more complimentary,so \"audio engineering\" feels like a single consistent task that built both the composition and the narration? idk",
+   "seconds": 113,
+   "theme": "halftone-dimension"
+  },
+  "VOICE-1": {
+   "v": "other",
+   "t": 1795846972488,
+   "note": "idk. should experiment a bit with a different narrator if u feel necessary given my commentary",
+   "seconds": 58,
+   "theme": "halftone-dimension"
+  },
+  "NEXT-1": {
+   "v": "other",
+   "t": 1795847026523,
+   "note": "nothing is \"finished\" until we have decent near-final drafts of everything. we will then do a final review to better understand what's consistent and what changes from video-to-video score-to-score and possibly make some additional minor tuning/refinement changes",
+   "seconds": 54,
+   "theme": "halftone-dimension"
+  }
+ }
+}
