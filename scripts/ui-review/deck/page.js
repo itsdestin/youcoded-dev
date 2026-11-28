@@ -589,7 +589,9 @@
   // messages, chips and status chips. These are the app's own markers for them — message rows
   // (`data-entry-key`, which only the running copy still has: the saved file drops it), the quick
   // chips, the status bar and its model chip, the typing box and the session strip.
-  const USER_STATE = '[data-entry-key],.quick-chip,.quick-chip-edit,.status-bar,[data-model-chip],.input-bar-container,[data-session-strip]';
+  // WHY the chat's own classes too (2026-11-28): a saved screen drops data-entry-key (freeze.mjs strips "…key" names for the
+  // secrets scanner), so chat messages and their times were editable on every saved chat screen.
+  const USER_STATE = '.timeline-entry,.assistant-bubble,.user-bubble,[data-entry-key],.quick-chip,.quick-chip-edit,.status-bar,[data-model-chip],.input-bar-container,[data-session-strip]';
   // What was open on the screen, in a few words, so a change can be put back in context.
   function describeState(doc, pb) {
     const seen = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
@@ -623,7 +625,8 @@
     fr.dataset.w = size[0]; fr.dataset.h = size[1]; fr.style.width = size[0] + 'px'; fr.style.height = size[1] + 'px';
     doc.querySelectorAll('[data-frozen-scroll]').forEach(el => { const p = el.getAttribute('data-frozen-scroll').split(',').map(Number); el.scrollLeft = p[0]; el.scrollTop = p[1]; });
     const css = doc.createElement('style');
-    css.textContent = '[data-w]{cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
+    // WHY pointer-events on the words (2026-11-28): a pop-up notice lets clicks pass through to the chat, so a click on its words never placed the caret.
+    css.textContent = '[data-w]{pointer-events:auto!important;cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
     doc.head.appendChild(css);
     const tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); const texts = []; while (tw.nextNode()) texts.push(tw.currentNode);
     // WHY only inside the screen's own panel (round 5: "things that would be specific to a
@@ -632,10 +635,24 @@
     // users will see the same"): around a popup sits the chat behind it — one person's messages,
     // not the app's wording. With a panel, only text whose middle falls inside it is editable.
     const pb = (fr.dataset.panel || '').split(',').map(Number);
-    const inPanel = el => { if (el.closest(USER_STATE)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
+    // WHY a notice is always the app's wording (Destin, 2026-11-28: "the text in the fields wasn't editable"): the notice strip
+    // above the typing box lives INSIDE the typing-box area, which the rule above locks as one person's state, so none of its
+    // words could be edited. Anything the app marks as a notice (role status / alert) is wording every user sees.
+    const NOTICE = '[role=status],[role=alert],[role=alertdialog]';
+    const personal = el => { const us = el.closest(USER_STATE); if (!us) return false; const nt = el.closest(NOTICE); return !(nt && us.contains(nt)); };
+    // WHY lift "clicks pass through" while looking (same day): a pop-up notice is drawn with clicks passing through it to the
+    // chat below, so the look-up below found the chat, judged the sentence covered, and locked it (only its button, which
+    // takes clicks, was editable). The pass-through is lifted on the words and their parents just for the look.
+    const seenAt = (el, x, y) => {
+      const hit = () => { const top = doc.elementFromPoint(x, y); return !top || top === el || el.contains(top) || top.contains(el); };
+      if (hit()) return true;
+      const lifted = []; for (let a = el; a && a !== doc.body; a = a.parentElement) if (getComputedStyle(a).pointerEvents === 'none') { lifted.push([a, a.style.pointerEvents]); a.style.pointerEvents = 'auto'; }
+      const ok = lifted.length > 0 && hit(); lifted.forEach(([a, v]) => { a.style.pointerEvents = v; }); return ok;
+    };
+    const inPanel = el => { if (personal(el)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
       // …and it must be what is actually SEEN there: chat text lying behind the popup has its middle
       // inside the popup's box too, but the popup covers it.
-      const top = doc.elementFromPoint(x, y); return !top || top === el || el.contains(top) || top.contains(el); };
+      return seenAt(el, x, y); };
     fr._state = describeState(doc, pb);
     let n = 0; const occ = {};
     // Each piece of text is known by its own words (the same words twice: first, second…).

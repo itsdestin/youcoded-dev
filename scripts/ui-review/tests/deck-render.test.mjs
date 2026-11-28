@@ -1171,7 +1171,7 @@ raw['steps'] = [{'id': 'Q-9', 'words': True, 'surface': 'Games', 'path': 'Questi
   {'id': 'S-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the games menu', 'screen': 'menu.html'},
   {'id': 'S-2', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the notice strip', 'screen': 'strip.html'}]
 # A notice strip: as wide as the window, a short band of its height (2026-11-28: shown whole, it was a thin line under a blurred chat).
-open(os.path.join(os.path.dirname(p), 'strip.html'), 'w').write('<!doctype html><html data-frozen-panel="0,220,400,60" data-frozen="400x300"><head><meta charset="utf-8"></head><body style="margin:0;height:300px"><p style="position:absolute;top:240px">Claude is waiting on something</p></body></html>')
+open(os.path.join(os.path.dirname(p), 'strip.html'), 'w').write('<!doctype html><html data-frozen-panel="0,220,400,60" data-frozen="400x300"><head><meta charset="utf-8"></head><body style="margin:0;height:300px"><div class="assistant-bubble" style="position:absolute;top:150px">a chat message</div><div class="input-bar-container" style="position:absolute;top:230px;width:400px"><div role="status"><span>Claude is waiting on something</span></div><div class="quick-chip">Journal</div></div><div style="position:fixed;top:262px;left:0;pointer-events:none"><div role="status"><span>Couldn\\'t switch</span></div></div><div style="position:absolute;top:262px;left:0;z-index:-1;font-size:8px">behind</div></body></html>')
 # A still copy of a screen, as \`shoot --page\` saves one: the size it was laid out at, where its panel sits.
 open(os.path.join(os.path.dirname(p), 'menu.html'), 'w').write('<!doctype html><html data-frozen-panel="10,10,200,120" data-frozen="400x300"><head><meta charset="utf-8"></head><body><h1>Pick a game</h1><button>Start</button><input placeholder="Search games"></body></html>')
 json.dump(raw, open(p, 'w'))
@@ -1212,6 +1212,11 @@ print(p)`;
       for (let i = 0; i < 40 && !(await c.evaluate("+document.querySelector('.screenframe[data-sid=\"S-2\"]').dataset.w > 0").catch(() => false)); i++) await sleep(250);
       assert.ok(await c.evaluate("(()=>{const f=document.querySelector('.screenframe[data-sid=\"S-2\"]'),wrap=f.parentElement;return wrap.clientHeight < f.getBoundingClientRect().height * 0.7})()"),
         'the strip is shown as its band, not the whole window');
+      // WHY (Destin, 2026-11-28: "the text in the fields wasn't editable"): a notice inside the typing-box area, and a pop-up that lets clicks
+      // pass through, are both the app's wording; the chat message, the quick chip and what lies behind the pop-up are not.
+      assert.equal(await c.evaluate("[...document.querySelector('.screenframe[data-sid=\"S-2\"]').contentDocument.querySelectorAll('[data-w]')].map(e=>e.textContent).join('|')"),
+        "Claude is waiting on something|Couldn't switch", 'only the two notices are editable');
+      assert.equal(await c.evaluate("(()=>{const d=document.querySelector('.screenframe[data-sid=\"S-2\"]').contentDocument,e=[...d.querySelectorAll('[data-w]')][1],r=e.getBoundingClientRect(),t=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e})()"), true, 'a click on the pop-up\'s words lands on them');
       await c.evaluate(`(()=>{const t=document.querySelector('.screenframe').contentDocument.querySelector('h1 [data-w]');t.textContent='Choose a game';t.dispatchEvent(new Event('input',{bubbles:true}));
         const b=document.querySelector('.screenframe').contentDocument.querySelector('button [data-w]');b.textContent='Go';b.dispatchEvent(new Event('input',{bubbles:true}));})()`);
       await sleep(100);
