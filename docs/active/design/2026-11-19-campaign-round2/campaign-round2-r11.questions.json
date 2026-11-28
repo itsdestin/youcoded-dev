@@ -1,0 +1,216 @@
+{
+  "title": "Campaign music: round 11 sketches",
+  "key": "campaign-round2-r11",
+  "out": "campaign-round2-r11.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "O-1",
+      "words": true,
+      "surface": "Campaign music",
+      "path": "What we took from your round-10 answers, and what we found",
+      "headline": "Parts not playing together made it sound busy, so we measured why and fixed the causes, not just the notes.",
+      "changed": "Your words: \"a bit of both\": parts that don't play together sound jumbled, i.e. busy. Make it mine felt \"chaotic\", notes \"mush together\", layers \"clash\", sound \"poor/compressed\". Narrator \"FAR too loud\", piano \"fighting her voice\". You picked straight for the 15-second cut, steady 120 for purple, the held sound for the wall of screens, and a calmer re-read.",
+      "notice": "Found, from measurements only (nobody here can hear): not squashed, but too much sound in the low, muddy middle and too little in the clear upper range, and a volume that never moved. That reads as \"compressed\". The clash: the soft held sound kept ringing into the next chord, rubbing against it a third of the time; it now lets go in time (now under a tenth of the time). The tune now sits clearly on top. The piano fought her because it kept striking high notes in her voice's range while she spoke; it now plays in her pauses. She was set far above the music because one soft word decided the whole level; her voice is now gently evened out, a little quieter, and the music a little louder.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-MIM",
+      "page": "Make it mine",
+      "intro": "The same 15 seconds as last time, on the re-cut you approved: the money chat, the bills, the morning email, the payoff."
+    },
+    {
+      "id": "MIM-1",
+      "words": true,
+      "surface": "Make it mine",
+      "path": "The money chat to the payoff, 15 seconds",
+      "headline": "Which of these three should Make it mine take forward?",
+      "today": "A: round 10 cleaned up, fewer notes ringing at once and the clashing notes removed. B: \"night drive\", inspired by the Overmono tracks you named but inside every rule: a skipping, gently swung piano, a soft low electronic bass, a dark held sound that brightens toward the payoff. C: the three-note tune chopped into pieces between the beats over a soft, muffled low pulse; that pulse bends the no-drums rule, so it is your call.",
+      "problem": "Honest doubts, from measurements only. A may feel less energetic, and its held sound still does not rise and fall with the piano. B's volume barely moves, so it may feel samey, and it has more deep low sound than the music you liked. C is much darker than A and may come across muffled, the feeling you called \"compressed\"; it also gets clearly louder at the payoff. A checker found C playing its chopped pieces over the wrong chords and fixed it; A and B had no misplaced notes.",
+      "proposal": "Pick one to score in full. None sends Make it mine back for new sketches; say what is wrong in the note.",
+      "media": [
+        {"label": "A: round 10 cleaned up", "src": "media-r11/mim-a.mp4", "summary": "Same pattern and tune as round 10, fewer notes, clashing notes removed."},
+        {"label": "B: night drive", "src": "media-r11/mim-b.mp4", "summary": "Overmono-inspired, fully inside the rules: skipping swung piano, soft electronic bass."},
+        {"label": "C: piano chop", "src": "media-r11/mim-c.mp4", "summary": "Bends the no-drums rule: a soft, muffled low pulse under a chopped tune."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A: cleaned up", "pros": ["The sound you already called a big improvement, minus the clashes"], "cons": ["Not the more unique direction you asked to explore"]},
+        {"id": "b", "label": "B: night drive", "pros": ["The new direction you asked for, inside every rule"], "cons": ["Volume barely moves; may feel samey"]},
+        {"id": "c", "label": "C: piano chop", "pros": ["The most distinctive of the three"], "cons": ["Bends the no-drums rule", "Darkest; may sound muffled"]},
+        {"id": "none", "label": "None", "pros": ["Nothing scored on a sound you do not like"], "cons": ["Another round of sketches"]}
+      ]
+    },
+    {
+      "id": "MIM-2",
+      "words": true,
+      "surface": "Make it mine",
+      "path": "The clip you picked above",
+      "headline": "In the clip you picked, are the clashing layers and mushed-together notes gone?",
+      "today": "Two neighbouring notes ringing together dropped from about a third of the time to under a tenth in all three clips, and every piano note was checked against its chord.",
+      "problem": "Those are counts from note lists. Only your ear can say whether it now sounds like one piece.",
+      "proposal": "Pick the closest answer; the note says which part still sticks out.",
+      "options": [
+        {"id": "yes", "label": "Yes, gone", "summary": "The full score keeps this way of building it."},
+        {"id": "nearly", "label": "Nearly", "summary": "The part you name gets fixed in the full score."},
+        {"id": "no", "label": "No", "summary": "Rethought before any full score."}
+      ]
+    },
+    {
+      "id": "P-OWN15",
+      "page": "Make it mine, 15-second feed version",
+      "intro": "You picked A and said it was \"much better\", with layers \"just a very smidge clashy\"."
+    },
+    {
+      "id": "OWN15-1",
+      "words": true,
+      "surface": "Make it mine, 15 seconds",
+      "path": "The whole 15-second clip",
+      "headline": "Is the 15-second Make it mine finished?",
+      "today": "Before is exactly the A you picked. Final changes only the soft held sound: three notes sitting just above the piano pattern instead of four wrapped around it, letting go in time at each chord change. The tune is a touch firmer. Same notes, tempo, picture and ending.",
+      "problem": "Neighbouring notes ringing together fell from 18 to 8 percent of the time. Honest doubts: the rest comes from the tune's own steps you liked; the low, muddy middle is still thicker than the music you liked; the held sound is a little quieter and higher, so it may feel thinner, and may dip briefly at chord changes.",
+      "proposal": "Yes marks it finished. No keeps working on it; say what still bothers you in the note.",
+      "media": [
+        {"label": "Before: round 10 A", "src": "media-r11/own15-before.mp4", "summary": "The clip you picked, unchanged."},
+        {"label": "Final", "src": "media-r11/own15-final.mp4", "summary": "Only the soft held sound re-placed; everything else the same."}
+      ],
+      "mediaLayout": "row"
+    },
+    {
+      "id": "P-PURPLE",
+      "page": "Purple is the new orange",
+      "intro": "You picked steady 120. This is the whole 30-second film scored, on the stand-in timing card."
+    },
+    {
+      "id": "PURPLE-1",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The whole 30-second film",
+      "headline": "Is this full score of the purple film right?",
+      "today": "From 12 seconds on, every piano and tune note is the A you picked. New: a quieter opening (0 to 12 seconds) that has fewer notes and grows into the full pulse as the colours speed up, and a soft held sound that brightens in two steps. It ends on the name played by the same piano. No strings, no low rumble.",
+      "problem": "Honest doubts, from measurements only: the held sound now holds shared notes longer (one note rings almost 20 seconds at the start), so it may feel thin or like one steady tone. The tune plays a bit more of the time than your favourites. The card's font is a stand-in.",
+      "proposal": "Yes accepts this score. No sends it back; the note says what is off. The question below asks about the build on its own.",
+      "media": [
+        {"label": "Purple, full film", "src": "media-r11/purple-full.mp4", "summary": "The 30-second timing card with the music."},
+        {"label": "Purple, music only", "src": "media-r11/purple-full-music.mp3", "summary": "The same music on its own."}
+      ],
+      "mediaLayout": "stack"
+    },
+    {
+      "id": "PURPLE-2",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The opening into the speed-up",
+      "headline": "Does the music grow the right amount as the colours speed up?",
+      "today": "All the growth comes from the piano: it starts sparse and fills in. The held sound keeps the same softness throughout and only gets brighter.",
+      "problem": "The build may feel too gentle for a film that keeps speeding up, or the new quiet opening may feel empty.",
+      "proposal": "Pick the closest answer.",
+      "options": [
+        {"id": "right", "label": "Build is right", "summary": "Kept as is."},
+        {"id": "too-little", "label": "Grows too little", "summary": "The speed-up gets a clearer rise."},
+        {"id": "too-empty", "label": "Opening too empty", "summary": "The first 12 seconds get more of the pulse."}
+      ]
+    },
+    {
+      "id": "P-SCREENS",
+      "page": "The wall of screens",
+      "intro": "You picked A (the held sound) and said the narrator was \"FAR too loud\" and the piano was fighting her voice."
+    },
+    {
+      "id": "SCREENS-1",
+      "words": true,
+      "surface": "The wall of screens",
+      "path": "Its last 15 seconds, with the narrator",
+      "headline": "Under her voice, which balance is better: the piano as written, or the piano stepping aside while she speaks?",
+      "today": "Both: her voice gently evened out and a little quieter, the music a little louder. A keeps your round-10 A note for note; its piano still strikes about two high notes a second while she speaks. B strikes new notes only in her real pauses, mostly low, below her voice: about one every two seconds while she speaks.",
+      "problem": "Honest doubts, from measurements only: from 2 to 5 seconds she never pauses, so B is very sparse there and may feel empty or still. B is also darker. A may still feel like the piano is competing with her.",
+      "proposal": "Pick the balance to score in full. Neither sends it back.",
+      "media": [
+        {"label": "A: piano as written", "src": "media-r11/screens-a.mp4", "summary": "New balance; same notes as the round-10 A you picked."},
+        {"label": "B: piano steps aside", "src": "media-r11/screens-b.mp4", "summary": "New balance; the piano plays mainly in her pauses, low."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A: as written", "pros": ["Keeps the notes you picked"], "cons": ["Piano may still compete with her"]},
+        {"id": "b", "label": "B: steps aside", "pros": ["Piano stays out of her way"], "cons": ["May feel empty while she talks"]},
+        {"id": "neither", "label": "Neither", "pros": ["Nothing scored on a balance you do not like"], "cons": ["Another round of sketches"]}
+      ]
+    },
+    {
+      "id": "SCREENS-2",
+      "words": true,
+      "surface": "The wall of screens",
+      "path": "Both clips above",
+      "headline": "Is her voice at the right level against the music now?",
+      "today": "The gap between her and the music is about a third smaller than in round 10: she is a little quieter and the music a little louder. That gap is a common choice in ads and documentaries.",
+      "problem": "It has not been tested on your ear. If it is still too loud, or now too quiet, it is one setting to change, in both fairytale films.",
+      "proposal": "Pick the closest answer.",
+      "options": [
+        {"id": "right", "label": "Level is right", "summary": "This becomes the level for every narrated film."},
+        {"id": "loud", "label": "Still too loud", "summary": "She goes a bit further back."},
+        {"id": "quiet", "label": "Now too quiet", "summary": "She comes a bit forward."}
+      ]
+    },
+    {
+      "id": "P-BOOK",
+      "page": "The storybook fairytale",
+      "intro": "You liked both round-10 clips and said \"maybe a bit of both\"; her voice was \"still a bit too loud/harsh\"."
+    },
+    {
+      "id": "BOOK-1",
+      "words": true,
+      "surface": "The storybook fairytale",
+      "path": "Fifteen seconds with the narrator",
+      "headline": "Which blend should the storybook use: a bit of both, or the simpler piano?",
+      "today": "Both: round-10 B's calm bed (soft held sound, low bass, steady 120), her voice quieter against the music and gently softened in its harsh range. A, a bit of both: one soft held piano note per bar while she talks, and round-10 A's quick, gently swung runs only in her two pauses. B, simpler: no piano while she talks, just two or three single spaced notes in each pause.",
+      "problem": "Honest doubts, from measurements only: the music's volume barely moves in these 15 seconds, so it may feel like a flat wash, especially B. In A the piano and the held sound take turns, which may feel like parts not playing together. A does not have round-10 A's ringing chords. If she still sounds harsh, the recording is the likely cause; the calmer re-read replaces it.",
+      "proposal": "Pick the blend to score in full. Neither sends it back.",
+      "media": [
+        {"label": "A: a bit of both", "src": "media-r11/book-a.mp4", "summary": "Calm bed, a held note per bar, swung runs in her pauses."},
+        {"label": "B: simpler piano", "src": "media-r11/book-b.mp4", "summary": "Calm bed only while she talks; a few spaced notes in pauses."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A: both", "pros": ["Keeps some of round-10 A's movement"], "cons": ["Parts may feel like they take turns"]},
+        {"id": "b", "label": "B: simpler", "pros": ["Most room for her voice"], "cons": ["May feel flat"]},
+        {"id": "neither", "label": "Neither", "pros": ["Nothing scored on a blend you do not like"], "cons": ["Another round of sketches"]}
+      ]
+    },
+    {
+      "id": "P-VOICE",
+      "page": "The narrator re-record",
+      "intro": "You picked \"Record a calmer read\". Nothing has been recorded; this asks when."
+    },
+    {
+      "id": "VOICE-1",
+      "words": true,
+      "surface": "The narrator",
+      "path": "Both fairytale films",
+      "headline": "When should we record the calmer read?",
+      "today": "Both fairytales still use the quick, bright read. The two clips above test her at the new, quieter level with the voice gently softened.",
+      "problem": "A new read changes where her pauses fall, so the picture timing and the music under her get redone around it. Recording before the music is settled could mean doing that twice.",
+      "proposal": "Pick when. Recording uses credits on your voice account and happens only after this answer.",
+      "options": [
+        {"id": "now", "label": "Go now", "pros": ["Next round's sketches use the new read"], "cons": ["Uses voice-account credits now", "If the music changes again, timing may be redone twice"]},
+        {"id": "wait", "label": "Wait for music", "recommended": true, "pros": ["Picture timing redone once, around a settled score", "No credits spent yet"], "cons": ["You keep hearing the old read meanwhile"]},
+        {"id": "keep", "label": "Keep her", "pros": ["No new recording, no credits"], "cons": ["Only right if the clips above fixed loud and harsh; her speed stays the same"]}
+      ]
+    },
+    {
+      "id": "P-NEXT",
+      "page": "What happens next"
+    },
+    {
+      "id": "NEXT-1",
+      "words": true,
+      "surface": "Campaign music",
+      "path": "After you submit",
+      "headline": "Next: the films you approve are finished, and the others get one more pair of sketches.",
+      "changed": "A film where you picked a clip gets its full score (the 15-second cut and purple are done if you said yes). A film where you picked None or Neither gets new sketches built on your note. The narrator level you pick becomes the setting for both fairytales. The re-read follows your answer above.",
+      "notice": "The next deck in this same format plays each finished film with its music. Before any full score, the bowed-string sound hidden in two films' stock endings is replaced, since strings are off the list.",
+      "yes": "Go ahead",
+      "no": "Wait"
+    }
+  ]
+}
