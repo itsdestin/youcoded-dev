@@ -274,6 +274,7 @@ class BedLine:
         # figure's E-flat 4 (measured: the second most frequent rub in the round-10 sketch). With it,
         # the figure's reachable notes (blocks._ladder) are checked the same way.
         avoid_fig = bool(self.cfg.get("pad_avoid_figure"))
+        pad_want = {note(x + "4") % 12 if isinstance(x, str) else int(x) % 12 for x in (self.cfg.get("pad_want") or ())}
         prev = None
         out = []
         # WHY (v4, the unity rebuild): the pad was voiced as an Eb3/Bb3 drone with the root left
@@ -331,6 +332,11 @@ class BedLine:
                     else:
                         cost += abs(combo[-1] - note("G4")) * 0.5 + abs(combo[0] - note("Eb3")) * 0.3
                     cost += (4 - n) * 1.5
+                    if pad_want:
+                        # WHY pad_want (round 12, "voice"; opt-in through Piece.bed): the music is
+                        # built around a narrator, and the note her sentences come to rest on should
+                        # be a steady note of the chord she lands over (sounding well above her)
+                        cost += 20.0 * len((pad_want & set(T.CHORD_TONES[chord])) - pcs)
                     if woven:
                         want = {pc for b0, pc in held if beat - 1e-6 <= b0 < beat + beats} & set(T.CHORD_TONES[chord] | {root})
                         cost += 20.0 * len(want - pcs)

@@ -345,7 +345,8 @@ tone: no D next to E-flat), figure tokens `3^` firmer / `3~` softer and written 
 checked by you against the chord), `fig_shadow=-10` (a clean sine under each figure note),
 `low=dict(mask="x.........x.....", voice="sub")` (the sub root on chosen steps, only UNDER a piano
 root, never instead of it; `voice="thump"` was rejected with mim C: do not use), `counter_voice="sine"`
-(a rare ping). Piece.bed: `pad_range`, `pad_voices`, `pad_span`, `pad_under_tune`, `pad_avoid_figure`.
+(a rare ping). Piece.bed: `pad_range`, `pad_voices`, `pad_span`, `pad_under_tune`, `pad_avoid_figure`,
+`pad_want=["D"]` (round 12: a narrator's resting note, held by every pad chord that has it; `src/film_r12_voice.py`).
 `src/film_r11_mim.py` B and C are the counter-examples (reference/README.md, the post-mortem).
 
 ## Sound switches (engine/options.py)
