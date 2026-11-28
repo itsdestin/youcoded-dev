@@ -1,0 +1,150 @@
+{
+  "title": "Campaign music: round 12",
+  "key": "music12",
+  "out": "campaign-music-12.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "O-1",
+      "words": true,
+      "surface": "Campaign music",
+      "path": "Why Make it mine B and C sounded so bad",
+      "headline": "B and C threw away everything a listener holds on to, all at once. Every score now starts from the opening you liked.",
+      "changed": "Not wrong notes. The bass note that tells you the chord moved off the piano onto deep sounds a phone barely plays, so you could not hear chords change. Under half the beats had a note, no pattern repeated, and the tune barely appeared. We copied a style from written descriptions nobody here could hear.",
+      "notice": "Every score now starts from the recipe of your favourite first 5 seconds (soft piano bass, a steady rocking pattern, the three-note tune coming back) and may change only two things. The toolkit now refuses music that loses the beat or the chord. Nobody here can hear, so only your ear proves it.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-MIM",
+      "page": "Make it mine",
+      "intro": "The same 15 seconds as last time. A is round 11's A, unchanged; B, C and D each change one or two things from the opening you liked."
+    },
+    {
+      "id": "MIM-1",
+      "words": true,
+      "surface": "Make it mine",
+      "path": "The money chat to the payoff, 15 seconds",
+      "headline": "Which of these four should Make it mine take forward?",
+      "today": "A is the clip you called okay. B is slower with a gentle sway. C keeps A's speed but the piano plays one note a beat, the calmest. D is A's speed and flow with the good opening's chords and returning tune.",
+      "problem": "Honest doubts, from note lists only: D will probably sound like A with a clearer tune, not a new energy. B's sway is small and may just feel slower. C may feel open or empty. The tune plays in every bar, busier than menu music.",
+      "proposal": "Pick one to score in full. In the note: is any of these a style you want more of? If none works, pick Other and say why.",
+      "media": [
+        {"label": "A: round 11 A, unchanged", "src": "media-r12/mim-a.mp4", "summary": "The anchor: the exact clip you called okay."},
+        {"label": "B: slower, gentle sway", "src": "media-r12/mim-b.mp4", "summary": "The good opening at a slower speed, every second note slightly late."},
+        {"label": "C: half-time, floating", "src": "media-r12/mim-c.mp4", "summary": "Same speed as A, one piano note a beat: the sparsest."},
+        {"label": "D: A's flow, good tune", "src": "media-r12/mim-d.mp4", "summary": "A's speed and flowing piano with the good opening's chords and tune."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A: unchanged", "pros": ["The one you already called okay"], "cons": ["Its tune never comes back"]},
+        {"id": "b", "label": "B: slower sway", "pros": ["A clearly different, calmer pace"], "cons": ["May feel plain"]},
+        {"id": "c", "label": "C: floating", "pros": ["Quietest, closest to menu music"], "cons": ["May feel empty"]},
+        {"id": "d", "label": "D: A plus tune", "pros": ["A's energy with a tune that returns"], "cons": ["Close to A, not a new style"]}
+      ]
+    },
+    {
+      "id": "P-OWN15",
+      "page": "Make it mine, 15-second cut",
+      "intro": "You said its first 5 seconds were the best base sound yet. B keeps the rest behaving like those 5 seconds."
+    },
+    {
+      "id": "OWN15-1",
+      "words": true,
+      "surface": "Make it mine, 15 seconds",
+      "path": "The whole 15-second clip",
+      "headline": "Which keeps the quality of the first five seconds all the way through?",
+      "today": "A is the round-11 final, unchanged. B has the same picture and opening; after the Tokyo cut it changes less: the three-note tune comes back on \"actually...\", the rise is gentler, and the count stays steady into the name.",
+      "problem": "Honest doubts: B's opening plays about half a decibel louder and its Tokyo bar slightly softer, a small change to the part you loved. The desert may feel flatter in B. The tune now plays three times in 15 seconds.",
+      "proposal": "Pick the one to keep. Other sends it back; say what drifts in the note.",
+      "media": [
+        {"label": "A: round 11, unchanged", "src": "media-r12/own15-a.mp4", "summary": "The clip you approved, exactly."},
+        {"label": "B: calmer after second 5", "src": "media-r12/own15-b.mp4", "summary": "Same first seconds; fewer changes after Tokyo, tune returns."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A: unchanged", "pros": ["Already approved"], "cons": ["Everything changes every bar after second 5"]},
+        {"id": "b", "label": "B: calmer", "pros": ["Behaves like the first 5 seconds throughout"], "cons": ["Desert may feel flatter", "Tune three times may feel repetitive"]}
+      ]
+    },
+    {
+      "id": "P-PURPLE",
+      "page": "Purple is the new orange",
+      "intro": "The real film this time, on the score and build you liked: tall for phones, wide for screens."
+    },
+    {
+      "id": "PURPLE-1",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The whole 30-second film, both shapes",
+      "headline": "Is the purple film near-final?",
+      "today": "One sentence stays on screen while the frame and a real youcoded phone change colour with the music, naming a different model each time. It ends on \"youcoded.ai is the new everything.\" The music is exactly what you approved.",
+      "problem": "Honest doubts, from still frames only: seconds 24 to 26 change colour four times a second and may feel like flashing. \"Sonnet 4.6\" does not say Claude. The tall film has empty colour at the bottom; the wide film's model name is small.",
+      "proposal": "Yes marks it near-final for your last cross-film review. No: say what to change in the note.",
+      "media": [
+        {"label": "Purple, tall", "src": "media-r12/purple-tall.mp4", "summary": "Phone shape, 30 seconds."},
+        {"label": "Purple, wide", "src": "media-r12/purple-wide.mp4", "summary": "Screen shape: the sentence left, the phone right."}
+      ],
+      "mediaLayout": "row"
+    },
+    {
+      "id": "P-VOICE",
+      "page": "The narrator",
+      "intro": "You said her voice does not fit and the music was aware of the picture but not of her. Each clip now has music written around that voice."
+    },
+    {
+      "id": "VOICE-1",
+      "words": true,
+      "surface": "The narrator",
+      "path": "The storybook opening, about 23 seconds",
+      "headline": "Which voice should narrate the fairytales, or none of these?",
+      "today": "No new voices could be recorded: the voice service refused our key. So these are the current narrator, her untouched read, and the round-2 storyteller's two reads. Each has music keyed to where that voice comes to rest.",
+      "problem": "A likely cause found: the current narrator ends sentences just below the music's home note, right beside a held note. Honest doubts: the music nearly stops while she talks, and sits further under her than you asked. All four are set to the same level; turn up once.",
+      "proposal": "Pick a voice. None means recording new voices, which needs a working voice-service key from you first.",
+      "media": [
+        {"label": "Current narrator", "src": "media-r12/voice-current.mp4", "summary": "Exactly as the films use her: quick, bright, British."},
+        {"label": "Storyteller, second read", "src": "media-r12/voice-1.mp4", "summary": "Lower and warmer; the warmest of the four by measurement."},
+        {"label": "Storyteller, first read", "src": "media-r12/voice-2.mp4", "summary": "Same voice, a little brighter and quicker."},
+        {"label": "Current narrator, natural pace", "src": "media-r12/voice-3.mp4", "summary": "Her own read before we cut her pauses and sped her up."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "current", "label": "Current narrator", "pros": ["No change to the films"], "cons": ["The voice you said does not fit"]},
+        {"id": "story-2", "label": "Storyteller, second", "pros": ["Warmest, longest pauses"], "cons": ["Still brisk and swooping"]},
+        {"id": "story-1", "label": "Storyteller, first", "pros": ["Warm, a bit livelier"], "cons": ["Brighter than her second read"]},
+        {"id": "natural", "label": "Natural pace", "pros": ["Same voice, more room to breathe"], "cons": ["Same voice you doubted"]},
+        {"id": "none", "label": "None, record new", "pros": ["A voice chosen to fit the music"], "cons": ["Needs a working key from you", "Waits on recording"]}
+      ]
+    },
+    {
+      "id": "VOICE-2",
+      "words": true,
+      "surface": "The narrator",
+      "path": "The clip you picked above",
+      "headline": "Does the music now feel aware of the narrator?",
+      "today": "Built as one job this time: key from where her voice rests, chords change in her pauses, piano kept out of her voice's range while she speaks.",
+      "problem": "Nobody here can hear. Following the brief, the gentle piano pattern stops for 13 seconds while she talks, which may feel like the music stopping and starting around her.",
+      "proposal": "Pick the closest answer; the note says what still feels separate.",
+      "options": [
+        {"id": "yes", "label": "Yes", "summary": "Every narrated film is built this way."},
+        {"id": "nearly", "label": "Nearly", "summary": "Next try keeps a very soft steady pattern going under her."},
+        {"id": "no", "label": "No", "summary": "Rethought before any full score."}
+      ]
+    },
+    {
+      "id": "P-NEXT",
+      "page": "What happens next"
+    },
+    {
+      "id": "NEXT-1",
+      "words": true,
+      "surface": "Campaign music",
+      "path": "After you submit",
+      "headline": "Next: every film gets its full score and picture to near-final, then you review them all together.",
+      "changed": "Your picks here set the sound for Make it mine, the 15-second cut and the narrator. Every film, including the ones not on this page, is then scored in full and finished in picture, built from the good opening.",
+      "notice": "The next deck plays every film near-final, side by side, for your final cross-film review. Nothing is called finished before that.",
+      "yes": "Go ahead",
+      "no": "Wait"
+    }
+  ]
+}
