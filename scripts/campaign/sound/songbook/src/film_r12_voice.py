@@ -68,6 +68,11 @@ GAP_LU = 7.0
 # The gaps deliver() found (the smallest from GAP_LU up that keeps her worst window 3.5 dB over the
 # music), written here so an ordinary render (render.sh voice-1) measures the clip as delivered
 GAPS = {"current": 11.5, "1": 14.5, "2": 14.0, "3": 12.5}
+# WHY one loudness for all four clips (review, round 12): they are heard back to back to choose a
+# voice, and a clip played 3 dB louder tends to be preferred for that alone. With a plain gain and no
+# limiter, voice-current can only reach -19.2 LUFS (her loudest consonant meets the -1 dBTP ceiling),
+# so the other three are brought DOWN to that level instead of asking him to turn some clips up
+MATCH_LUFS = -19.2
 
 # The picture's anchors in the film (take1c, frames at 30 fps), all on the CURRENT read's clock:
 F_START = 628        # 20.933 s: the page starts to turn (the window opens here)
@@ -428,7 +433,7 @@ def make_picture(key):
 
 def deliver(keys=None):
     """voice-<key>.mp4: the piece rendered whole (build.one), her treated voice and the music at the
-    gap (voicemix.mux, the mix the narrator checks measure), a plain gain to -16 LUFS or the -1 dBTP
+    gap (voicemix.mux, the mix the narrator checks measure), a plain gain to MATCH_LUFS or the -1 dBTP
     ceiling, whichever is lower (no limiter), over the re-timed picture."""
     import subprocess
     import pyloudnorm as pyln
@@ -461,7 +466,7 @@ def deliver(keys=None):
         mix = (y * g + v[:len(y)])[:int(round(clip_length(key) * sr))]
         lu = pyln.Meter(sr).integrated_loudness(mix)
         tp0 = 20 * _np.log10(_np.abs(resample_poly(mix, 4, 1, axis=0)).max())
-        gain = min(-16.0 - lu, -1.0 - tp0)
+        gain = min(MATCH_LUFS - lu, -1.0 - tp0)
         mix = mix * 10 ** (gain / 20)
         n = len(mix)
         f = int(0.02 * sr)
