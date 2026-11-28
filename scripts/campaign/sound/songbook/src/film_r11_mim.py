@@ -139,8 +139,13 @@ YOU_CO = "r - Bb4 - - - G4 - - - Bb3 - - - G3 -"
 CO_DED = "r - G4 - - - F4 - - - G3 - - - F3 -"
 BB_F = "r - Bb4 - - - F4 - - - Bb3 - - - F3 -"
 UNDER = "r - - - - - - - - - Bb3 - - - G3 -"          # under the whole tune: the low answer only
+# WHY 21 bars before the window, as A and B (review fix): the first render listed OLD * 8 (16
+# bars) + EIGHTHS * 2 (4 bars, EIGHTHS holds two) + five "you-co" bars, 25 bars, so every bar
+# below sounded 4 bars late: "you-co" (B-flat G) over F minor 9 and over B-flat sus4 (B-flat is
+# not in F minor 9, G not in B-flat sus4), "co-ded" (F) over C minor 9, the full chop under the
+# whole tune instead of the low answer, and the one-eighth-later rotation never heard.
 FIG["c"] = OLD * 8 + EIGHTHS * 2 + [
-    YOU_CO, YOU_CO, YOU_CO, YOU_CO, YOU_CO,          # 17-21 (the money chat: the chop starts here)
+    YOU_CO,                                          # 21 Abmaj9 (the money chat: the chop starts here)
     YOU_CO,                                          # 22 Cm7
     CO_DED,                                          # 23 Fm9
     YOU_CO,                                          # 24 Abmaj9
