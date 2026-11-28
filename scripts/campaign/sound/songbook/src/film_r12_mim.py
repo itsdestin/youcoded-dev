@@ -27,7 +27,7 @@ only the feel differs):
   C "half-time, floating"  128 bpm on the picture's bars, the rocking pattern on quarter notes:
                            one soft note per beat, so it moves at half the speed of A over the
                            same bar lines. vary: tempo 128, pattern quarters.
-  D "rolling and lively"   128 bpm, the pattern rolls up the chord and back on every half-beat
+  D "A's flow + base tune" 128 bpm, the pattern rolls up the chord and back on every half-beat
                            (the base's eighths, a wider wave). vary: tempo 128, pattern roll.
 
 THE TUNE IN THE WINDOW (all three): the cell "you-co-ded" on the bills (B-flat UP to G, F held, home),
@@ -127,7 +127,11 @@ SKETCHES = {
     # gentle swing (35 ms) is the owner's other liked pulse (E2 "i realllllly like BOTH c and d")
     "b": dict(label="B: slower, with a gentle sway", vary={"tempo": 96, "swing": "gentle"}),
     "c": dict(label="C: half-time, floating", vary={"tempo": 128, "pattern": "quarters"}),
-    "d": dict(label="D: rolling and lively", vary={"tempo": 128, "pattern": "roll"}),
+    # WHY relabelled (fresh review, 2026-11-28): in the window the roll spans A-flat 3 to E-flat 4,
+    # the same span and speed as round 11 A's figure (B-flat 3 to F4, eighths at 128), so D is "A
+    # with the base's tune and chords", not a new energy; "rolling and lively" overpromised. At 128
+    # the tempo is one of the two changes and every other pattern sits as close to A as this one.
+    "d": dict(label="D: A's speed and flow, with the good base's tune", vary={"tempo": 128, "pattern": "roll"}),
 }
 
 
