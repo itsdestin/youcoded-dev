@@ -1,0 +1,33 @@
+{
+ "_why": "Take 4, 'Purple is the new orange'. ONE table read by the film (take4.tsx) and by the camera script (take4-stills.mjs), so the words, the colour, the app's look and the model in its picker can never disagree. 'at' is the MUSIC time of each change, copied from the approved score's own schedule (scripts/campaign/sound/songbook/src/film_r11_purple.py, schedule(); 120 BPM, bar = 2 s): every 2 bars, every bar, every 2 beats, every beat, every eighth, a 2-beat breath, then the name at 27.0 s. The picture changes LEAD the music by leadS (0.15 s, Destin's pick on 'Own everything'; the delivered music file is unchanged). Words: the first three and the three after them are takes.md's own lines; from 17 s each new colour 'is the new' the colour before it, so both words keep changing as the take asks. Models: the take's orange / green / blue companies first, then the picker spins through other families youcoded can use, ending on a free model that runs on your own computer.",
+ "leadS": 0.15,
+ "end": 30,
+ "cues": [
+  { "at": 0,     "a": "purple", "b": "orange", "look": "orange", "hex": "#E8692E", "model": "anthropic/claude-sonnet-4-6" },
+  { "at": 4,     "a": "purple", "b": "green",  "look": "green",  "hex": "#2F9E5B", "model": "openai/gpt-5.1" },
+  { "at": 8,     "a": "purple", "b": "blue",   "look": "blue",   "hex": "#2F6FD8", "model": "google/gemini-3-pro" },
+  { "at": 12,    "a": "pink",   "b": "blue",   "look": "pink",   "hex": "#E0559A", "model": "google/gemini-3-pro" },
+  { "at": 14,    "a": "teal",   "b": "orange", "look": "teal",   "hex": "#12898A", "model": "anthropic/claude-sonnet-4-6" },
+  { "at": 16,    "a": "gold",   "b": "green",  "look": "gold",   "hex": "#C99A1B", "model": "openai/gpt-5.1" },
+  { "at": 17,    "a": "mint",   "b": "gold",   "look": "mint",   "hex": "#6FD3A8", "model": "meta-llama/llama-4-maverick" },
+  { "at": 18,    "a": "coral",  "b": "mint",   "look": "coral",  "hex": "#F06B5B", "model": "qwen/qwen3-max" },
+  { "at": 19,    "a": "navy",   "b": "coral",  "look": "navy",   "hex": "#22336B", "model": "deepseek/DeepSeek-V3.2" },
+  { "at": 20,    "a": "lime",   "b": "navy",   "look": "lime",   "hex": "#9CCB3B", "model": "mistralai/mistral-large" },
+  { "at": 20.5,  "a": "rose",   "b": "lime",   "look": "rose",   "hex": "#D44F7A", "model": "moonshotai/kimi-k2" },
+  { "at": 21,    "a": "sky",    "b": "rose",   "look": "sky",    "hex": "#6EC1EE", "model": "x-ai/grok-4" },
+  { "at": 21.5,  "a": "amber",  "b": "sky",    "look": "amber",  "hex": "#E89B1E", "model": "z-ai/GLM-4.6" },
+  { "at": 22,    "a": "jade",   "b": "amber",  "look": "jade",   "hex": "#2E8F6A", "model": "openai/gpt-oss-120b" },
+  { "at": 22.5,  "a": "lilac",  "b": "jade",   "look": "lilac",  "hex": "#B394E0", "model": "anthropic/claude-opus-4-5" },
+  { "at": 23,    "a": "red",    "b": "lilac",  "look": "red",    "hex": "#D23B34", "model": "google/gemini-3-flash" },
+  { "at": 23.5,  "a": "peach",  "b": "red",    "look": "peach",  "hex": "#F6A57F", "model": "meta-llama/llama-4-scout" },
+  { "at": 24,    "a": "indigo", "b": "peach",  "look": "indigo", "hex": "#4A3BA6", "model": "openai/gpt-5.1" },
+  { "at": 24.25, "a": "cream",  "b": "indigo", "look": "cream",  "hex": "#F1E3C2", "model": "qwen/qwen3-coder" },
+  { "at": 24.5,  "a": "aqua",   "b": "cream",  "look": "aqua",   "hex": "#4FD1CC", "model": "anthropic/claude-haiku-4-5" },
+  { "at": 24.75, "a": "ruby",   "b": "aqua",   "look": "ruby",   "hex": "#A8213F", "model": "mistralai/devstral-medium" },
+  { "at": 25,    "a": "olive",  "b": "ruby",   "look": "olive",  "hex": "#7C8636", "model": "google/gemini-3-pro" },
+  { "at": 25.25, "a": "salmon", "b": "olive",  "look": "salmon", "hex": "#F28C76", "model": "x-ai/grok-4" },
+  { "at": 25.5,  "a": "cyan",   "b": "salmon", "look": "cyan",   "hex": "#1FB0C8", "model": "deepseek/DeepSeek-R1" },
+  { "at": 25.75, "a": "plum",   "b": "cyan",   "look": "plum",   "hex": "#6A2E68", "model": "anthropic/claude-sonnet-4-6" },
+  { "at": 27,    "a": "youcoded", "b": "everything", "look": "youcoded", "hex": "#F7F0FB", "model": "Qwen3.5-9B-UD-Q4_K_XL.gguf" }
+ ]
+}
