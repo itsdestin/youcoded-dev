@@ -442,10 +442,13 @@ def shelf(pieces_):
         cols.append((p.name, notes, _audio(wav, cache)))
     for e in shelf_["clips"]:
         path = os.path.expanduser(e["path"]) if e["path"].startswith("~") else os.path.normpath(os.path.join(os.path.dirname(SHELF), e["path"]))
+        # WHY "x " (2026-11-28): the shelf now also holds counter-examples (round 11 mim B and C,
+        # rejected by ear); a reading close to one of THEM is a warning, not a comfort
+        cid = ("x " if e.get("counter") else "") + e["id"]
         if not os.path.exists(path):
-            cols.append((e["id"], dict(e.get("readings", {})), {"_missing": path}))
+            cols.append((cid, dict(e.get("readings", {})), {"_missing": path}))
             continue
-        cols.append((e["id"], dict(e.get("readings", {})), _audio(path, cache)))
+        cols.append((cid, dict(e.get("readings", {})), _audio(path, cache)))
     with open(cpath, "w") as f:
         json.dump(cache, f, indent=1)
     L = ["READINGS NEXT TO THE SHELF (numbers to read, never targets; audio measured here the deck's way, "

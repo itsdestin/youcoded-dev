@@ -219,6 +219,13 @@ def hard(band, plans, piece, form_results=(), y=None, st=None):
         out.append(dict(id="clipping", ok=not clip, value=f"{st['clipped_samples']} / {st['true_peak_dbtp']} dBTP",
                         limit="0 clipped, true peak <= -1 dBTP",
                         why="no clipping, true peak within the limit" if not clip else "clipped or over the true-peak limit"))
+    if getattr(piece, "style", "") == "v4":
+        # WHY (2026-11-28, round 11 post-mortem): mim C struck its notes only between the beats and
+        # gave two notes a bar for two bars at a time, passed every check, and was "barely music".
+        # Only these two are faults; every other is-it-music sign is a reading (musical.py). Checked
+        # on every v4 piece in the songbook: only r11-mim-c fails.
+        import musical
+        out += musical.faults(band, plans, piece)
     for r in out:
         r["level"] = "fail"
     return out

@@ -41,6 +41,36 @@ how much of the tune is heard, the energy, the length.
 | Strings | "wayyy too harsh/overpowering" | not available by default (the soft pad or the ringing piano hold) |
 | The old "menu music" form | "drop the menu-music form" | cycles retired from the recipes |
 
+## Rule 0: start from the good base, change one or two things (round 11)
+
+On round 11 he called own15's first 5 seconds "the most good 'base' sound i've heard yet ... nice/
+hopeful and well composed" and purple "pretty good"; the two sketches written from scratch (mim B,
+C) were "barely music". The liked clips share one recipe, now `src/goodbase.py` (worked example
+`src/film_goodbase.py`); every new score starts FROM it:
+
+- **The base.** E-flat major 9 for the first two bars, then one chord per two bars (Cm11/Cm9,
+  Bb9sus, Abmaj9; one a bar only at a cadence or a doubled picture pace). The piano's own root on
+  beat 1 of each bar. The rocking eighths `b 2 3 2 4 2 3 2` from G3 (B-flat 3 on every off-beat, D4
+  and E-flat 4 on the beats): every eighth struck, the same rhythm every bar. A three-note pad just
+  above it (F4 G4 B-flat 4), held. Touch 0.28-0.32, the tune 0.08 firmer on the same piano. The
+  tune after one or two bars of bed, as the cell itself (B-flat 4 UP to G5, F5 held, then home:
+  `Bb4/1 G5/1 F5/2 | Eb5/1 D5/1 Eb5/2`), returning later. Tempo 96-128.
+- **Varying safely.** Change ONE or TWO of: tempo, pattern (`rock`, `quarters`, `rock-up`, `roll`),
+  register, chord colour, density, swing (`goodbase.start(vary=...)` refuses a third). Keep the
+  tune and the harmony clear: the root heard in the piano, every beat struck, the cell recognisable.
+  More style, energy or tempo variety comes from more sketches, each two steps from the base, not
+  from one sketch that changes everything.
+- **No style imitation from a description.** Never write "in the style of" an artist or track
+  from text (round 11: Overmono from press notes, none describing the sound). Nobody here can hear
+  the original; the result keeps the devices and loses the music. Borrow a device only as one
+  named variation of the base, and say it was borrowed.
+- **Never** a sine sub or "thump" as the only bass (a low sine is felt, not heard: the chords
+  vanish), a pattern only between the beats, a beat that shifts, two notes ticking as a "chord",
+  parts that come and go bar to bar. Each of these is measured (the is-it-music readings below).
+- **Readings passing is not music.** Round 11 B and C passed every reading. Read the note list as
+  a listener: is there a tune that comes back, can the chord be named from what is heard, is
+  every beat struck, does the pattern last?
+
 ## Rule 1: one piece of music, not layers
 
 His real complaint, across every round, was never "busy" or "repetitive" as such: it was
@@ -90,7 +120,7 @@ three-note fragment that appears for two seconds and vanishes.
 Read the film's cut rate, the pace on screen and the narrator's pace. **A lively film gets
 lively music** (on "Make it mine": "the music needs to better match the busier/higher-energy
 nature of this specific video"): a faster tempo, a fuller figure, the swung pulse, a higher
-register. A calm film gets fewer notes, not just quieter ones.
+register (two of these per sketch, from the good base). A calm film gets fewer notes, not just quieter ones.
 
 ## The picture
 
@@ -126,7 +156,7 @@ He still hears her read as "too fast/harsh" and picked a re-record: the music ca
 
 1. **Palette**: done (the table above).
 2. **Two 15-second feel sketches per film** (two tempi or feels over the same stretch of
-   picture) for his ear: `render.sh --sketch feel-a feel-b from=S picture=film.mp4`.
+   picture, each one or two steps from the good base) for his ear: `render.sh --sketch feel-a feel-b from=S picture=film.mp4`.
 3. **The full score** of the sketch he picks, then `render.sh --shelf <film>` and the report.
 
 Test on many films and cuts, not one: a rule that only works on "Own everything" is not a rule.
@@ -234,8 +264,12 @@ wrong length: these fail a render) plus the **unity readings** (`src/unity.py`),
 failure: `tune-in-harmony`, `tune-in-bed`, `above-tune`, `tune-duty`, `layers-per-bar`,
 `struck-together`, `levels-together`, `level-gap`, `held-2-6k-share`, `one-room`, `tone`, and
 the clear-parts readings `semitone-rub`, `tune-lift`, `low-mid-share`, `loudness-range`,
-`limiter`; under a narrator (`src/voicemix.py`) `voice-gap`, `voice-treatment`, `voice-hard`,
-`starts-under-her`, `her-band-share`, `touch-under-her`. A `*`
+`limiter`; the is-it-music readings (`src/musical.py`, round 11) `tune-returns`, `tune-gap`,
+`chords-per-bar`, `root-heard`, `chord-heard`, `notes-in-key`, `bed-notes-per-bar`,
+`beats-struck`, `on-the-grid`, `rhythm-holds`, `parts-come-and-go`, `electronic-notes` (each with
+its worst 4 bars where a stretch can hide in a long film); under a narrator (`src/voicemix.py`)
+`voice-gap`, `voice-treatment`, `voice-hard`, `starts-under-her`, `her-band-share`,
+`touch-under-her`. A `*`
 marks a reading outside where the accepted pieces sit. Read them next to the shelf
 (`render.sh --shelf <film>`, `reference/README.md`); report them as numbers; change the music
 only for a musical reason.
@@ -298,10 +332,10 @@ steps), `"pool"`, `"density"`, `"brightness"` (0.7-1.3 on the pad filter), `"ech
 Section fields: `fig_open=True` (the chord figure skips a 7th/9th a semitone from another chord
 tone: no D next to E-flat), figure tokens `3^` firmer / `3~` softer and written pitches (`Bb4`,
 checked by you against the chord), `fig_shadow=-10` (a clean sine under each figure note),
-`low=dict(mask="x.........x.....", voice="sub")` (the sub root on chosen steps; `voice="thump"` is
-a muffled low pulse that BENDS the no-drums rule: a labelled A/B only), `counter_voice="sine"` (a
-rare ping). Piece.bed: `pad_range`, `pad_voices`, `pad_span`, `pad_under_tune`, `pad_avoid_figure`.
-Worked example: `src/film_r11_mim.py`.
+`low=dict(mask="x.........x.....", voice="sub")` (the sub root on chosen steps, only UNDER a piano
+root, never instead of it; `voice="thump"` was rejected with mim C: do not use), `counter_voice="sine"`
+(a rare ping). Piece.bed: `pad_range`, `pad_voices`, `pad_span`, `pad_under_tune`, `pad_avoid_figure`.
+`src/film_r11_mim.py` B and C are the counter-examples (reference/README.md, the post-mortem).
 
 ## Sound switches (engine/options.py)
 
@@ -325,7 +359,10 @@ before the name) · `clash` (a semitone or minor ninth held between sustained no
 bar not marked in `Piece.clash_ok`) · `narrator-masked` (a tune note in her range while she
 speaks; her voice, as heard, under 3 dB over the music in its worst window; 6 dB for an
 untreated voice, `prep="none"`) · `length` (wrong length, the name over 10 ms off,
-a non-silent first or last sample, under 1.5 s after the name).
+a non-silent first or last sample, under 1.5 s after the name) · v4 only, round 11: `beat-lost`
+(two bars in a row with notes struck but none on a beat) · `chord-lost` (two bars in a row with
+fewer than three different heard notes, or no root; a sine sub does not count). Of every v4 piece
+in the songbook only r11-mim-c fails these.
 
 ## Pitfalls
 
@@ -356,8 +393,9 @@ show the old dashboard. The old guide's full text is in git history (this file b
 
 ## Files (`src/`)
 
-`recipes.py` (the recipes, `Brief`, `OWNER_V4`, tune-led chords, `land_after`) · `unity.py` (the
-readings) · `voicemix.py` (her treatment, the gap, the narrator readings) · `studio.py` (brief, notes, sketch, shelf, deliver) · `bed.py` (the held layer and its
+`goodbase.py` (the good base, `start(vary=)`) · `recipes.py` (the recipes, `Brief`, `OWNER_V4`,
+tune-led chords, `land_after`) · `unity.py` (the readings) · `musical.py` (the is-it-music
+readings and the two faults) · `voicemix.py` (her treatment, the gap, the narrator readings) · `studio.py` (brief, notes, sketch, shelf, deliver) · `bed.py` (the held layer and its
 voicing) · `blocks.py` (tune, figure, pulse, endings) · `score.py` (sections, the band) · `mix.py`
 (buses, room, glue, bowed EQ) · `engine/options.py` (sound switches and profiles) ·
 `engine/sounds.py` (instruments) · `timing.py` · `tune.py` · `motif.py` · `tunebank.py` ·

@@ -30,6 +30,21 @@
    "readings": {"tune-duty": "55-60 %", "above-tune": "0/16"}},
   {"id": "fp-playful", "path": "../../felt-and-pulse-playful/ref/demo-playful.wav",
    "why": "Felt and pulse, playful: the identity demo he said yes to",
-   "readings": {"tune-duty": "55-60 %", "above-tune": "1/14"}}
+   "readings": {"tune-duty": "55-60 %", "above-tune": "1/14"}},
+  {"id": "own15-r11", "path": "~/Documents/youcoded-campaign/round11/sketches/own15-final.mp4",
+   "why": "round 11: its FIRST 5 SECONDS are 'the most good base sound i've heard yet ... nice/hopeful and well composed' (goodbase.py is these bars written down); after 5 s everything changes every bar",
+   "readings": {"tune-duty": "61 %", "above-tune": "0/11", "root-heard": "100 %", "beats-struck": "100 %", "on-the-grid": "100 %", "rhythm-holds": "1 rhythm in the first 3 bars"}},
+  {"id": "purple-r11", "path": "~/Documents/youcoded-campaign/round11/sketches/purple-full-music.mp3",
+   "why": "round 11 purple full score: 'the music scoring is pretty good!' (the build from quarters to eighths, same three parts throughout)",
+   "readings": {"tune-duty": "69 %", "above-tune": "0/29", "levels-together": "-0.02", "root-heard": "100 %", "beats-struck": "96 %", "on-the-grid": "100 %"}},
+  {"id": "mim-a-r11", "path": "~/Documents/youcoded-campaign/round11/sketches/mim-a.mp4",
+   "why": "round 11 Make it mine A: 'okay' (not liked, not rejected): the base's pattern and piano bass kept, the tune phrases new shapes that never return",
+   "readings": {"root-heard": "100 %", "beats-struck": "97 %", "on-the-grid": "100 %", "tune-returns": "0/2 in the clip"}},
+  {"id": "mim-b-r11", "counter": true, "path": "~/Documents/youcoded-campaign/round11/sketches/mim-b.mp4",
+   "why": "COUNTER-EXAMPLE, round 11 B 'Night drive': 'truly terrible and discordant, barely qualifies as music'. Roots on a sine sub nobody hears, a skipping off-grid pattern on two notes (C, E-flat) whatever the chord, parts coming and going",
+   "readings": {"root-heard": "50 % (worst 4 bars 25 %)", "beats-struck": "44 %", "on-the-grid": "74 %", "electronic-notes": "26 %", "tune-returns": "0/2 in the clip"}},
+  {"id": "mim-c-r11", "counter": true, "path": "~/Documents/youcoded-campaign/round11/sketches/mim-c.mp4",
+   "why": "COUNTER-EXAMPLE, round 11 C 'Piano chop': the same verdict. Two notes a bar on the off-beats only, no chord stated, a pitch-falling low thump, the beat jumping half a beat after the payoff; fails beat-lost and chord-lost",
+   "readings": {"root-heard": "12 %", "beats-struck": "53 % (worst 4 bars 19 %)", "bed-notes-per-bar": "fewest 2", "electronic-notes": "50 %", "tune-returns": "0/1 in the clip"}}
  ]
 }

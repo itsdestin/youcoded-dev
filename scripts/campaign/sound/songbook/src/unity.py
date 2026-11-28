@@ -275,8 +275,14 @@ def rows(band, plans, piece, y=None, st=None):
         R.update(audio_readings(band, plans, piece, y))
     # WHY (2026-11-27): the clear-parts readings (mush, clash, "compressed") for every v4 piece
     R.update(clear_readings(band, plans, piece, y if getattr(band, "stems", None) else None, st))
+    # WHY (2026-11-28, round 11 post-mortem): mim B and C passed every reading above and were
+    # "barely music"; the is-it-music readings (a tune that returns, chords and a beat a listener
+    # can find, parts that last) are what separated them from the clips he liked (musical.py)
+    import musical
+    R.update(musical.readings(band, plans, piece))
     out = []
     for k, (v, near) in R.items():
         out.append(dict(id=k, group="unity", value=v, target="read it next to the shelf (render.sh --shelf)",
-                        ok=True, near=bool(near), meaning=MEANING.get(k, ""), detail="", calibrated=False))
+                        ok=True, near=bool(near), meaning=MEANING.get(k, musical.MEANING.get(k, "")), detail="",
+                        calibrated=False))
     return out
