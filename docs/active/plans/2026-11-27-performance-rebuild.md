@@ -26,6 +26,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | Chrome cut-out keeps its array when unchanged (refreshes on window resize) | Built, reviewed |
 | Session menu rows read one shared, kept copy of tags and pin | Built, reviewed |
 | Menu entrance uses transform instead of margin-top; guard: no keyframe animates layout | Built |
+| Realistic desktop test (Phase 0.3) | **Validity check passed** 2026-11-28 (run-20261129T012304-983a, 3 runs per build): before youcoded#803 vs after, typing with 4 chats streaming: engine stalls 7 -> 1, time frozen 1405 -> 153 ms, IPC replies over 0.1 s 6 -> 0, engine CPU 16.2% -> 6.7%. Fixes on the way: fixture native store at real size, SSH-proof sleep hold, user-service launch, engine CPU metric. Frame delivery still unmeasured (trace returned nothing; failure now recorded). |
 | Keychain launch freeze | **Merged** (youcoded#807). The helper process makes the first wallet call; the main process touches the wallet only after a yes. Measured: 4.5-7.8 s at laptop login, 50 s on a cold desktop wallet. The busctl warm-up did not help and is gone. |
 | New finding: launch `8a74e48a` stalls on a **5 s** rhythm (65% at one phase, 371/hour), cause unknown | Next: the stall profiler also saves one profile of a short (≥300 ms) stall per 10 minutes, under its own small file cap, to name it |
 
