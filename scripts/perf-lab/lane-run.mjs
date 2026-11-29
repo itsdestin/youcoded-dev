@@ -521,6 +521,15 @@ async function runLeg(leg, opts, shared) {
     // On a profiled LAUNCH leg the engine starts paused (--inspect-brk) so its recording covers its very first line: that
     // is where launch time goes (1.4-1.7 s of code loading on the owner's laptop, 2026-11-27 field log).
     const bootProfiled = opts.profile && leg.scenario === 'launch';
+    // A launch leg first starts and closes the same build on the same home once, untimed, so the timed launch is a
+    // typical one: files already read once and the app's compiled-code cache filled. WHY (2026-11-29): every leg gets
+    // a fresh home, so without this each timed launch would be a first-ever launch, which users see once per update.
+    if (leg.scenario === 'launch') {
+      const warm = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false });
+      try { await warm.cdp.evaluate(`new Promise((ok) => { const t0 = performance.now(); (function tick() { if (performance.getEntriesByName('yc:sessions-listed').length || performance.now() - t0 > 30000) return ok(true); setTimeout(tick, 50); })(); })`); await sleep(2000); }
+      finally { await warm.kill(); }
+      writeFileSync(fixture.perfLog, '');
+    }
     const launching = launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect${bootProfiled ? '-brk' : ''}=127.0.0.1:${enginePort(opts)}`] : [] });
     let bootProfile = null;
     if (bootProfiled) {
