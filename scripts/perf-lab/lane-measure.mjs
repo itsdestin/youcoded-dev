@@ -36,7 +36,11 @@ export const METRICS = Object.freeze({
   menuFirstMs: { label: 'Menus, first open (all four)', unit: 'ms', absFloor: 10 },
   menuRepeatMs: { label: 'Menus, repeat opens (all four)', unit: 'ms', absFloor: 10 },
   menuMissing: { label: 'Menus the script could not open', unit: 'menus', absFloor: 1 },
-  cpuPct: { label: 'App CPU use (all its processes)', unit: '%', absFloor: 3 },
+  // WHY "not the test's" (2026-11-29): the family also holds the stand-in `claude` programs; they are not the app, so lane-run
+  // leaves them out (cpuByRole) and the page and graphics shares below say where the rest goes.
+  cpuPct: { label: "App CPU use (all its processes, not the test's)", unit: '%', absFloor: 3 },
+  pageCpuPct: { label: 'Page CPU use (drawing the screen: code, style, layout)', unit: '%', absFloor: 3 },
+  gpuCpuPct: { label: 'Graphics process CPU use (blur, compositing)', unit: '%', absFloor: 3 },
   // The engine (Electron main process) alone: the per-event folder scan (youcoded#803) cost engine time without always
   // crossing the 100 ms stall line on a fast machine, so stall counts alone could miss it.
   engineCpuPct: { label: 'App engine CPU use (main process)', unit: '%', absFloor: 2 },
@@ -46,10 +50,10 @@ export const METRICS = Object.freeze({
 
 /** Which metrics each scenario reports (order = table order). */
 export const SCENARIO_METRICS = Object.freeze({
-  type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'cpuPct'],
+  type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct'],
   menus: ['menuFirstMs', 'menuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
   switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct'],
-  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'cpuPct', 'droppedFrames'],
+  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct', 'droppedFrames'],
 });
 export const SCENARIO_TITLES = Object.freeze({
   type: 'Typing while other chats stream',
@@ -144,6 +148,8 @@ export function legMetrics(scenario, raw) {
   if (raw.ipc) put('ipcOver100', raw.ipc.over100ms);
   if (raw.cpuPct !== undefined) put('cpuPct', raw.cpuPct);
   if (raw.engineCpuPct !== undefined) put('engineCpuPct', raw.engineCpuPct);
+  if (raw.pageCpuPct !== undefined) put('pageCpuPct', raw.pageCpuPct);
+  if (raw.gpuCpuPct !== undefined) put('gpuCpuPct', raw.gpuCpuPct);
   if (scenario === 'type' && raw.ev) { const k = summariseKeys(raw.ev, raw.typed); put('keyOver33', k.over33); put('keyP95Ms', k.p95 ?? undefined); put('keyMaxMs', k.max ?? undefined); }
   if (scenario === 'menus' && raw.menus) { const s = summariseMenus(raw.menus); put('menuFirstMs', s.firstMs); put('menuRepeatMs', s.repeatMs); put('menuMissing', s.missing); }
   if (scenario === 'switch' && raw.switch) { const s = summariseSwitch(raw.switch); put('switchP50Ms', s.p50); put('switchP95Ms', s.p95); put('switchWrongPane', s.wrong); }

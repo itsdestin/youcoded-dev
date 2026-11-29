@@ -32,12 +32,16 @@ export function lanePage() {
       trigger: () => firstVisible(document.querySelectorAll('[data-model-chip]')),
       open: () => !!document.querySelector('[aria-label="Model"], [aria-label="Model and effort"]'),
     },
+    // WHY two shapes (2026-11-29, first full desktop run: "main menu button not found" on every leg): the ||| menu exists only
+    // below 640 px; a wide window shows the Settings gear in its place, which slides out the settings drawer. Either is
+    // "the main menu" for timing.
     main: {
-      trigger: () => firstVisible(document.querySelectorAll('button[aria-label="Open menu"]')),
-      open: () => !!document.querySelector('[role="menu"]'),
+      trigger: () => firstVisible(document.querySelectorAll('button[aria-label="Open menu"]'))
+        || firstVisible([...document.querySelectorAll('button')].filter((b) => b.querySelector('svg path[d^="M10.325 4.317"]') && b.getBoundingClientRect().top < 90)),
+      open: () => !!document.querySelector('[role="menu"]') || !!document.querySelector('div.fixed.w-80.translate-x-0'),
     },
     // The folder picker lives inside the session menu's new-session form: its trigger is a button in the open menu that,
-    // when pressed, shows the folder list (data-folder-switcher-portal). Found by trying each button once (probe).
+    // when pressed, shows the folder list (data-folder-switcher-portal). Found by probeFolder.
     folder: {
       trigger: () => { const menu = document.querySelector('.session-menu'); if (!menu) return null; return L.folderTrigger && visible(L.folderTrigger) ? L.folderTrigger : null; },
       open: () => !!document.querySelector('[data-folder-switcher-portal]'),
@@ -46,17 +50,23 @@ export function lanePage() {
   L.menuNames = Object.keys(MENUS);
   L.box = (name) => { const m = MENUS[name]; const el = m && m.trigger(); return el ? centre(el) : null; };
   L.isOpen = (name) => !!MENUS[name] && MENUS[name].open();
-  // Find the folder-picker trigger: press each button in the open session menu in turn until the folder list appears.
+  // Find the folder-picker trigger. WHY not "press every button" (the old probe, which never found it): the picker exists only
+  // in the session menu's new-session form, and pressing buttons at random can switch chats or close the menu. So: press the
+  // menu's "New session" button, then take the field button that carries the folder drawing.
   L.probeFolder = async () => {
     const menu = document.querySelector('.session-menu');
     if (!menu) return false;
-    const buttons = [...menu.querySelectorAll('button, [role="button"]')].filter(visible);
-    for (const b of buttons) {
-      b.click();
-      await new Promise((r) => setTimeout(r, 250));
-      if (document.querySelector('[data-folder-switcher-portal]')) { L.folderTrigger = b; b.click(); await new Promise((r) => setTimeout(r, 250)); return true; }
+    const pause = () => new Promise((r) => setTimeout(r, 300));
+    const findTrigger = () => firstVisible([...menu.querySelectorAll('button')].filter((b) => b.querySelector('svg path[d^="M3 7v10a2 2 0 002 2h14"]')));
+    if (!findTrigger()) {
+      const add = firstVisible([...menu.querySelectorAll('button')].filter((b) => /^\+?\s*New session$/.test(b.textContent.trim())));
+      if (!add) return false;
+      add.click(); await pause();
     }
-    return false;
+    const t = findTrigger();
+    if (!t) return false;
+    L.folderTrigger = t;
+    return true;
   };
   // After a press: ms from the press to "open AND painted" (two animation frames after it first reads open). null = never opened.
   const twoFrames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));

@@ -42,7 +42,7 @@ export function cpuPercent(before, after, seconds) {
   }
   return { totalPct: total, perPid };
 }
-function procType(pid) {
+export function procType(pid) {
   const c = cmdline(pid);
   const t = /--type=([a-z-]+)/.exec(c);
   if (t) return t[1];

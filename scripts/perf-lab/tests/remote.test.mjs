@@ -146,3 +146,16 @@ test('a run whose service is gone without an exit code is reported as stopped, n
   const run = spawnSync('bash', ['-c', p.replace(/systemctl --user is-active --quiet '[^']+'/, 'false')], { encoding: 'utf8', env: { ...process.env, HOME: '/nonexistent-home' } });
   assert.match(run.stdout, /^EXIT 125$/m);
 });
+
+test('looks and profiles: passed to the desktop, typos refused on the laptop, profiles copied back', async () => {
+  const { LOOK_NAMES } = await import('../remote.mjs');
+  const { LOOKS } = await import('../lane-run.mjs');
+  assert.deepEqual([...LOOK_NAMES].sort(), Object.keys(LOOKS).sort(), 'remote.mjs and lane-run.mjs know the same looks');
+  assert.throws(() => opts(['--candidate-look', 'nope']), /candidate-look takes/);
+  const steps = plan(['--against', 'abcdef1234', '--candidate-look', 'noparticles', '--profile', '--scenarios', 'type', '--repeats', '2']);
+  const start = steps.find((s) => s.id === 'start').script({ display: ':0' });
+  assert.match(start, /--baseline-look 'heavy' --candidate-look 'noparticles' --profile/);
+  assert.deepEqual(steps.filter((s) => s.id.startsWith('fetch-profiles/')).map((s) => s.fetchTo), ['profiles/type-baseline-1.cpuprofile', 'profiles/type-candidate-1.cpuprofile', 'profiles/type-baseline-2.cpuprofile', 'profiles/type-candidate-2.cpuprofile']);
+  assert.equal(plan().filter((s) => s.id.startsWith('fetch-profiles/')).length, 0, 'no profile steps unless asked');
+  assert.doesNotMatch(plan().find((s) => s.id === 'start').script({ display: ':0' }), /--profile/);
+});

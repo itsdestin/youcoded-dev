@@ -3,6 +3,7 @@
 //
 //   node scripts/perf-lab/remote.mjs doctor [--host destin@100.79.40.94]
 //   node scripts/perf-lab/remote.mjs run --build <commit> --against <commit> [--scenarios type,menus,switch,idle]
+//        [--baseline-look heavy|noparticles|noblur|reduced] [--candidate-look ...] [--profile]
 //        [--repeats 3] [--idle-minutes 10] [--host ...] [--ssh-key ~/.ssh/recovery_key] [--keep-remote] [--dry-run]
 //
 // `--build` is the CANDIDATE (the new code), `--against` the BASELINE (what it is compared with). Commit ids are hex ids
@@ -25,7 +26,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { homedir } from 'node:os';
-import { join, resolve } from 'node:path';
+import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { compareLegs, render } from './lane-report.mjs';
 
@@ -43,15 +44,19 @@ export function validateCommit(c, flag) {
   return c;
 }
 
+// The looks lane-run.mjs knows (its LOOKS); kept here so a typo fails on the laptop before anything is built. A test keeps them equal.
+export const LOOK_NAMES = Object.freeze(['heavy', 'noparticles', 'noblur', 'reduced']);
+
 export function parseArgs(argv) {
   const [cmd, ...rest] = argv;
   if (!['run', 'doctor'].includes(cmd)) throw new Error('usage: remote.mjs run --build <commit> --against <commit> [...] | remote.mjs doctor');
-  const o = { cmd, host: DEFAULT_HOST, sshKey: DEFAULT_KEY, scenarios: [...SCENARIOS], repeats: 3, idleMinutes: 10, build: null, against: null, dryRun: false, keepRemote: false, themeDir: null, maxWaitHours: 6, pollSeconds: 30 };
-  const val = { '--build': 'build', '--against': 'against', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--host': 'host', '--ssh-key': 'sshKey', '--theme-dir': 'themeDir', '--max-wait-hours': 'maxWaitHours', '--poll-seconds': 'pollSeconds' };
+  const o = { cmd, host: DEFAULT_HOST, sshKey: DEFAULT_KEY, scenarios: [...SCENARIOS], repeats: 3, idleMinutes: 10, build: null, against: null, dryRun: false, keepRemote: false, themeDir: null, maxWaitHours: 6, pollSeconds: 30, baselineLook: 'heavy', candidateLook: 'heavy', profile: false };
+  const val = { '--build': 'build', '--against': 'against', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--host': 'host', '--ssh-key': 'sshKey', '--theme-dir': 'themeDir', '--max-wait-hours': 'maxWaitHours', '--poll-seconds': 'pollSeconds', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
   for (let i = 0; i < rest.length; i++) {
     const k = rest[i];
     if (k === '--dry-run') { o.dryRun = true; continue; }
     if (k === '--keep-remote') { o.keepRemote = true; continue; }
+    if (k === '--profile') { o.profile = true; continue; }
     if (!val[k] || rest[i + 1] === undefined) throw new Error(`remote.mjs: unknown or incomplete option ${k}`);
     o[val[k]] = rest[++i];
   }
@@ -61,6 +66,7 @@ export function parseArgs(argv) {
     if (typeof o.scenarios === 'string') o.scenarios = o.scenarios === 'all' ? [...SCENARIOS] : o.scenarios.split(',').filter(Boolean);
     for (const s of o.scenarios) if (!SCENARIOS.includes(s)) throw new Error(`--scenarios takes ${SCENARIOS.join(',')} (got ${s})`);
     if (!o.scenarios.length) throw new Error('--scenarios is empty');
+    for (const k of ['baselineLook', 'candidateLook']) if (!LOOK_NAMES.includes(o[k])) throw new Error(`--${k === 'baselineLook' ? 'baseline' : 'candidate'}-look takes ${LOOK_NAMES.join(', ')} (got ${o[k]})`);
     for (const k of ['repeats', 'idleMinutes', 'maxWaitHours', 'pollSeconds']) { o[k] = Number(o[k]); if (!(o[k] > 0)) throw new Error(`--${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)} must be a positive number`); }
   }
   return o;
@@ -195,6 +201,7 @@ export function startScript(id, o, display) {
     `--out "$R/out"`, `--display ${q(display.display)}`, `--baseline "$R/builds/baseline"`, `--candidate "$R/builds/candidate"`,
     `--scenarios ${q(o.scenarios.join(','))}`, `--repeats ${Number(o.repeats)}`, `--idle-minutes ${Number(o.idleMinutes)}`,
     `--baseline-label ${q(o.against.slice(0, 9))}`, `--candidate-label ${q(o.build.slice(0, 9))}`, `--machine 'desktop PC'`,
+    `--baseline-look ${q(o.baselineLook ?? 'heavy')}`, `--candidate-look ${q(o.candidateLook ?? 'heavy')}`, ...(o.profile ? ['--profile'] : []),
   ].join(' ');
   const xauth = display.xauthority ? ` XAUTHORITY=${q(display.xauthority)}` : '';
   // WHY a launcher file: the quoting of a nested bash -c is easy to get wrong; a quoted heredoc is written verbatim, and the
@@ -299,6 +306,8 @@ export function parseDoctor(stdout) {
  * (a local command whose stdout feeds the script) or `fetchTo` (save the script's stdout under the local result folder),
  * `always` (runs even after a failure) and `poll`.
  */
+export const profileFiles = (o) => { const out = []; for (let r = 1; r <= o.repeats; r++) for (const s of o.scenarios) for (const side of ['baseline', 'candidate']) out.push(`profiles/${s}-${side}-${r}.cpuprofile`); return out; };
+
 export function planRun(o, runId, { themeDir = findThemeDir(o.themeDir) } = {}) {
   const steps = [
     { id: 'guard', title: 'Safety check: no other YouCoded running, a screen to use', script: () => guardScript(runId), guard: true },
@@ -310,6 +319,8 @@ export function planRun(o, runId, { themeDir = findThemeDir(o.themeDir) } = {}) 
     { id: 'build-candidate', title: `Build the candidate (${o.build.slice(0, 9)})`, script: () => buildScript(runId, 'candidate') },
     { id: 'start', title: 'Start the test (sleep blocked) and wait for it', script: (ctx) => startScript(runId, o, { display: ctx.display ?? '<DISPLAY from the safety check>', xauthority: ctx.xauthority }), poll: true, runId },
     ...['lane-results.json', 'lane-report.json', 'lane-report.txt', 'run.log', 'build-baseline.json', 'build-candidate.json'].map((f) => ({ id: `fetch-${f}`, title: `Copy ${f} back`, script: () => fetchScript(runId, f), fetchTo: f, optional: true, always: true, onlyIfCreated: true })),
+    // Page CPU profiles (only with --profile): one file per leg, named the way lane-run names them.
+    ...(o.profile ? profileFiles(o).map((f) => ({ id: `fetch-${f}`, title: `Copy ${f} back`, script: () => fetchScript(runId, f), fetchTo: f, optional: true, always: true, onlyIfCreated: true })) : []),
     ...(o.keepRemote ? [] : [{ id: 'cleanup', title: 'Delete the throwaway folder on the desktop', script: () => cleanupScript(runId), always: true, onlyIfCreated: true }]),
   ];
   return steps;
@@ -428,7 +439,7 @@ export async function main(argv = process.argv.slice(2), { exec } = {}) {
   mkdirSync(local, { recursive: true });
   const res = await runPlan(steps, {
     exec: exec ?? defaultExec(o), log: (m) => console.error(m), pollSeconds: o.pollSeconds, maxWaitMs: o.maxWaitHours * 3_600_000,
-    save: (file, text) => writeFileSync(join(local, file), text),
+    save: (file, text) => { mkdirSync(dirname(join(local, file)), { recursive: true }); writeFileSync(join(local, file), text); },
   });
   if (res.refused) { console.error(`REFUSED: ${res.refused.reasons.join('\n         ')}`); return 3; }
   if (res.failed) console.error(`FAILED at ${res.failed.step ?? '?'}: ${String(res.failed.stderr ?? '').trim().slice(-800)}`);

@@ -83,3 +83,29 @@ test('the heavy theme settings are the glass + particle look with effects ON', (
   assert.equal(HEAVY_APPEARANCE.reducedEffects, false);
   assert.equal(HEAVY_APPEARANCE.lookOverrides.glass, 'custom');
 });
+
+test('looks: one build can run against itself with one theme part off; a typo is refused', async () => {
+  const { LOOKS, withLook } = await import('../lane-run.mjs');
+  assert.deepEqual(LOOKS.heavy, HEAVY_APPEARANCE);
+  assert.equal(LOOKS.noparticles.lookOverrides.particles, 'none');
+  assert.equal(LOOKS.noblur.lookOverrides.glassCustom['panels-blur'], 0);
+  assert.equal(LOOKS.noblur.lookOverrides.glassCustom['bubble-blur'], 0);
+  assert.equal(LOOKS.noblur.lookOverrides.glassCustom['panels-opacity'], HEAVY_APPEARANCE.lookOverrides.glassCustom['panels-opacity']);
+  assert.equal(LOOKS.reduced.reducedEffects, true);
+  assert.equal(HEAVY_APPEARANCE.lookOverrides.particles, undefined, 'the owner look is not changed by the variants');
+  const o = parseOptions([...REQUIRED, '--candidate-look', 'noblur', '--profile']);
+  assert.equal(o.baselineLook, 'heavy'); assert.equal(o.candidateLook, 'noblur'); assert.equal(o.profile, true);
+  assert.throws(() => parseOptions([...REQUIRED, '--candidate-look', 'nope']), /unknown look/);
+  assert.equal(withLook('b0cbf2954', 'heavy'), 'b0cbf2954');
+  assert.equal(withLook('b0cbf2954', 'noblur'), 'b0cbf2954 (look: noblur)');
+});
+
+test('CPU by role: the stand-in claude is not the app; page and graphics process are named', async () => {
+  const { cpuByRole } = await import('../lane-run.mjs');
+  const perPid = new Map([[1, 30], [2, 40], [3, 10], [4, 25], [5, 5], [6, 2]]);
+  const roles = new Map([[1, 'main'], [2, 'renderer'], [3, 'gpu-process'], [4, 'fake-claude'], [5, 'utility'], [6, 'node']]);
+  const r = cpuByRole(perPid, roles);
+  assert.equal(r.app, 87); assert.equal(r.engine, 30); assert.equal(r.page, 40); assert.equal(r.gpu, 10); assert.equal(r.harness, 25);
+  assert.ok(SCENARIO_METRICS.type.includes('pageCpuPct') && SCENARIO_METRICS.type.includes('gpuCpuPct'));
+  assert.ok(METRICS.pageCpuPct && METRICS.gpuCpuPct);
+});

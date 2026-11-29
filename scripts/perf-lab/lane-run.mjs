@@ -8,6 +8,8 @@
 //   node lane-run.mjs --out <dir> --display :0 --baseline <checkout> --candidate <checkout>
 //        [--scenarios type,menus,switch,idle] [--repeats 3] [--idle-minutes 10] [--sessions 16] [--streaming 4]
 //        [--history-projects 136 --history-sessions 2220 --history-mb 1470] [--theme-source <dir>] [--cdp-port 9593]
+//        [--baseline-look heavy|noparticles|noblur|reduced] [--candidate-look ...]   (one build vs itself, one theme part off)
+//        [--profile]   (save a page CPU profile per leg under <out>/profiles; sampling costs time, so compare only profiled runs)
 //        [--allow-software-gl]   (smoke only: accepts a software renderer; the leg is marked "smoke", never "ok")
 //
 // SAFETY (same model as real-scale-startup.mjs / launch.mjs, which this reuses):
@@ -29,7 +31,7 @@ import { connect } from './cdp.mjs';
 import { waitForSessionReady } from './scenario-workload.mjs';
 import { readRendererInfo } from './gpu.mjs';
 import { installTheme, parseCell } from './gpu-cost.mjs';
-import { cpuSnapshot, cpuPercent } from './procs.mjs';
+import { cpuSnapshot, cpuPercent, procType } from './procs.mjs';
 import { eventRecorder } from './realism-page.mjs';
 import { analyseRun } from './realism.mjs';
 import { humanAimMs, humanGapMs, humanHoldMs, humanPlan, rng } from './realism-stats.mjs';
@@ -54,13 +56,26 @@ export const HEAVY_APPEARANCE = Object.freeze({
   pagesSeeThrough: true,
 });
 
+/**
+ * Named looks a side can run with, so ONE build can be compared against itself with a single theme part switched off.
+ * WHY (2026-11-29): typing cost ~85% of a core on both builds, and the theme is the suspect; switching off one part per run
+ * (particles, blur) and measuring the drop names the part to fix, instead of guessing. `heavy` is the owner's look.
+ */
+export const LOOKS = Object.freeze({
+  heavy: HEAVY_APPEARANCE,
+  noparticles: { ...HEAVY_APPEARANCE, lookOverrides: { ...HEAVY_APPEARANCE.lookOverrides, particles: 'none' } },
+  noblur: { ...HEAVY_APPEARANCE, lookOverrides: { ...HEAVY_APPEARANCE.lookOverrides, glassCustom: { ...HEAVY_APPEARANCE.lookOverrides.glassCustom, 'panels-blur': 0, 'bubble-blur': 0, 'terminal-blur': 0 } } },
+  reduced: { ...HEAVY_APPEARANCE, reducedEffects: true },
+});
+
 export function parseOptions(argv) {
-  const o = { out: null, display: ':0', baseline: null, candidate: null, scenarios: [...ALL_SCENARIOS], repeats: 3, idleMinutes: 10, sessions: 16, streaming: 4, historyProjects: HISTORY_DEFAULTS.projects, historySessions: HISTORY_DEFAULTS.sessions, historyMB: HISTORY_DEFAULTS.targetMB, themeSource: null, cdpPort: 9593, allowSoftwareGL: false, keep: false, baselineLabel: 'baseline', candidateLabel: 'candidate', machine: null };
-  const names = { '--out': 'out', '--display': 'display', '--baseline': 'baseline', '--candidate': 'candidate', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--sessions': 'sessions', '--streaming': 'streaming', '--history-projects': 'historyProjects', '--history-sessions': 'historySessions', '--history-mb': 'historyMB', '--theme-source': 'themeSource', '--cdp-port': 'cdpPort', '--baseline-label': 'baselineLabel', '--candidate-label': 'candidateLabel', '--machine': 'machine' };
+  const o = { out: null, display: ':0', baseline: null, candidate: null, scenarios: [...ALL_SCENARIOS], repeats: 3, idleMinutes: 10, sessions: 16, streaming: 4, historyProjects: HISTORY_DEFAULTS.projects, historySessions: HISTORY_DEFAULTS.sessions, historyMB: HISTORY_DEFAULTS.targetMB, themeSource: null, cdpPort: 9593, allowSoftwareGL: false, keep: false, baselineLabel: 'baseline', candidateLabel: 'candidate', machine: null, baselineLook: 'heavy', candidateLook: 'heavy', profile: false };
+  const names = { '--out': 'out', '--display': 'display', '--baseline': 'baseline', '--candidate': 'candidate', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--sessions': 'sessions', '--streaming': 'streaming', '--history-projects': 'historyProjects', '--history-sessions': 'historySessions', '--history-mb': 'historyMB', '--theme-source': 'themeSource', '--cdp-port': 'cdpPort', '--baseline-label': 'baselineLabel', '--candidate-label': 'candidateLabel', '--machine': 'machine', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--allow-software-gl') { o.allowSoftwareGL = true; continue; }
     if (k === '--keep') { o.keep = true; continue; }
+    if (k === '--profile') { o.profile = true; continue; }
     const key = names[k];
     if (!key || argv[i + 1] === undefined) throw new Error(`lane-run: unknown or incomplete option ${k}`);
     o[key] = argv[++i];
@@ -71,6 +86,7 @@ export function parseOptions(argv) {
   }
   if (typeof o.scenarios === 'string') o.scenarios = o.scenarios === 'all' ? [...ALL_SCENARIOS] : o.scenarios.split(',').filter(Boolean);
   for (const s of o.scenarios) if (!ALL_SCENARIOS.includes(s)) throw new Error(`lane-run: unknown scenario "${s}" (want ${ALL_SCENARIOS.join(', ')})`);
+  for (const k of ['baselineLook', 'candidateLook']) if (!LOOKS[o[k]]) throw new Error(`lane-run: unknown look "${o[k]}" (want ${Object.keys(LOOKS).join(', ')})`);
   if (!o.out || !o.baseline || !o.candidate) throw new Error('lane-run: --out, --baseline and --candidate are required');
   if (o.streaming > o.sessions) throw new Error('lane-run: --streaming cannot exceed --sessions');
   if (o.sessions < 2) throw new Error('lane-run: need at least 2 sessions');
@@ -167,11 +183,45 @@ async function startTrace(app) {
   };
 }
 
+/**
+ * Splits the app family's CPU by what each process does. WHY (2026-11-29, first full desktop run: "App CPU" 85% while typing,
+ * engine only 34%): the family also holds the test's own fake `claude` programs, which are not the app, and the remaining
+ * cost had to be named as page (React, style, layout, paint recording) or graphics process (compositing, blur, raster)
+ * before any theme fix could be aimed. Pure; `roleOf` maps pid -> procs.mjs procType.
+ */
+export function cpuByRole(perPid, roleOf) {
+  const out = { app: 0, page: 0, gpu: 0, engine: 0, harness: 0 };
+  for (const [pid, pct] of perPid) {
+    const t = roleOf.get(pid) ?? 'other';
+    // Only the stand-in for Claude Code is the test's own; hook relays and other node helpers run for real users too.
+    if (t === 'fake-claude') { out.harness += pct; continue; }
+    out.app += pct;
+    if (t === 'renderer') out.page += pct; else if (t === 'gpu-process') out.gpu += pct; else if (t === 'main') out.engine += pct;
+  }
+  return out;
+}
+
+async function stopProfile(ctx, on) {
+  if (!on) return null;
+  try {
+    const { profile } = await ctx.cdp.send('Profiler.stop');
+    const dir = join(ctx.opts.out, 'profiles');
+    mkdirSync(dir, { recursive: true });
+    const file = join(dir, `${ctx.leg.scenario}-${ctx.leg.side}-${ctx.leg.repeat}.cpuprofile`);
+    writeFileSync(file, JSON.stringify(profile));
+    return file.slice(ctx.opts.out.length + 1);
+  } catch (e) { ctx.notes.push(`profile not saved: ${e.message}`); return null; }
+}
+
 async function startWindow(ctx, { traceFromStart = true } = {}) {
   const { cdp, ids, app } = ctx;
   await cdp.evaluate(`window.__rl.install(${JSON.stringify({ ids })})`);
   await installIpcStallProbe(cdp, { everyMs: 100 });
   const pids = app.family();
+  // Roles are read now, while every process is alive (a /proc cmdline is gone once a process exits).
+  const roleOf = new Map(pids.map((pid) => [pid, procType(pid)]));
+  // A renderer CPU profile only when asked: sampling costs the page time, so a profiled leg's numbers are not comparable.
+  const profiling = ctx.opts.profile ? await cdp.send('Profiler.enable').then(() => cdp.send('Profiler.setSamplingInterval', { interval: 500 })).then(() => cdp.send('Profiler.start')).then(() => true, (e) => { ctx.notes.push(`profile not started: ${e.message}`); return false; }) : false;
   const cpu0 = cpuSnapshot(pids), t0 = process.hrtime.bigint();
   const startEpoch = Date.now();
   let tracer = traceFromStart ? await startTrace(app).catch((e) => { ctx.notes.push(`trace not started: ${e.message}`); return null; }) : null;
@@ -190,7 +240,9 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       // The app's own freeze rows for this leg's window (engine stalls, same detector as the in-app recorder).
       let stallRows = null;
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, cpuPct: cpuP.totalPct, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      const roles = cpuByRole(cpuP.perPid, roleOf);
+      const profile = profiling ? await stopProfile(ctx, profiling) : null;
+      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -385,18 +437,19 @@ async function runLeg(leg, opts, shared) {
     execFileSync('cp', ['-a', '--reflink=auto', `${shared.pristine}/.`, `${fixture.home}/`]);
     const settings = writeFixtureSettings(fixture.home);
     installTheme(fixture, parseCell('devils-garden'), opts.themeSource);
-    writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(HEAVY_APPEARANCE));
+    const lookName = leg.side === 'baseline' ? opts.baselineLook : opts.candidateLook;
+    res.look = lookName;
+    writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(LOOKS[lookName]));
     Object.assign(process.env, settings.env); // launchConfiguration inherits process.env
     app = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false });
     const cdp = app.cdp;
-    // The window is the whole output, as a person uses it (browser-level endpoint: Browser.* is not available on a page connection).
+    // The window fills the screen, as a person uses it: blur and particle cost grow with the area drawn. WHY the app's own
+    // maximize (2026-11-29): Electron has no Browser.getWindowForTarget, so the old CDP resize failed on every leg. This is
+    // this run's own instance, not the owner's app. maximize() toggles, so it is pressed only while the window is small.
     try {
-      const v = await (await fetch(`http://127.0.0.1:${app.cdpPort}/json/version`)).json();
-      const br = await connect(v.webSocketDebuggerUrl);
-      const tg = (await (await fetch(`http://127.0.0.1:${app.cdpPort}/json/list`)).json()).find((t) => t.type === 'page' && !t.url.includes('mode='));
-      const { windowId } = await br.send('Browser.getWindowForTarget', { targetId: tg.id });
-      await br.send('Browser.setWindowBounds', { windowId, bounds: { windowState: 'maximized' } });
-      br.close();
+      const small = await cdp.evaluate('innerWidth < screen.availWidth - 80');
+      if (small) { await cdp.evaluate('window.claude.window.maximize().then(() => true)'); await sleep(800); }
+      if (await cdp.evaluate('innerWidth < screen.availWidth - 80')) res.notes.push(`window not maximized: ${await cdp.evaluate('`${innerWidth}x${innerHeight} of ${screen.availWidth}x${screen.availHeight}`')}`);
     } catch (e) { res.notes.push(`window size failed: ${e.message}`); }
     await sleep(1500);
     const renderer = await readRendererInfo(app.cdpPort, cdp);
@@ -406,14 +459,14 @@ async function runLeg(leg, opts, shared) {
     await cdp.send('Performance.enable').catch(() => {});
     await cdp.evaluate(`(${eventRecorder})()`);
     const picks = shared.picks.slice(0, scenarioSessionCount(leg.scenario, opts));
-    const ctx = { cdp, app, fixture, opts, ids: [], picks: shared.picks, seed: `${shared.seed}:${leg.scenario}:${leg.side}:${leg.repeat}`, notes: res.notes };
+    const ctx = { cdp, app, fixture, opts, leg, ids: [], picks: shared.picks, seed: `${shared.seed}:${leg.scenario}:${leg.side}:${leg.repeat}`, notes: res.notes };
     await openSessions(ctx, picks, { fresh: leg.scenario === 'type' });
-    res.theme = await cdp.evaluate(`({ theme: document.documentElement.dataset.theme, reduced: document.documentElement.hasAttribute('data-reduced-effects'), wallpaper: document.documentElement.hasAttribute('data-wallpaper'), canvases: [...document.querySelectorAll('canvas')].filter(c => c.width > 200).length })`);
-    if (res.theme.theme !== 'devils-garden' || res.theme.reduced) { res.status = 'invalid'; res.reason = `the heavy theme was not active (${JSON.stringify(res.theme)})`; return res; }
+    res.theme = await cdp.evaluate(`({ theme: document.documentElement.dataset.theme, reduced: document.documentElement.hasAttribute('data-reduced-effects'), wallpaper: document.documentElement.hasAttribute('data-wallpaper'), canvases: [...document.querySelectorAll('canvas')].filter(c => c.width > 200).length, width: innerWidth, height: innerHeight, scale: devicePixelRatio })`);
+    if (res.theme.theme !== 'devils-garden' || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
     res.sessionsOpen = ctx.ids.length;
     const raw = await SCENARIOS[leg.scenario](ctx);
     res.metrics = legMetrics(leg.scenario, raw);
-    res.detail = { traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    res.detail = { profile: raw.profile, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
   } catch (e) {
     res.reason = String(e?.message ?? e);
@@ -426,6 +479,8 @@ async function runLeg(leg, opts, shared) {
   return res;
 }
 
+// A side's label names its look only when it is not the owner's own, so an ordinary build-vs-build report reads as before.
+export const withLook = (label, look) => (look === 'heavy' ? label : `${label} (look: ${look})`);
 const scenarioSessionCount = (scenario, opts) => (scenario === 'type' ? opts.sessions - 1 : opts.sessions);
 
 export async function main(argv = process.argv.slice(2)) {
@@ -446,7 +501,7 @@ export async function main(argv = process.argv.slice(2)) {
   renameSync(seedFixture.home, pristine);
   const picks = pickLaneSessions(manifest, opts.sessions);
   const shared = { legRoot, pristine, picks, seed: 'lane-v1' };
-  const results = { meta: { baseline: opts.baselineLabel, candidate: opts.candidateLabel, machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders; ${manifest.totals.nativeFiles} app session files + ${manifest.totals.ccFiles} Claude Code transcripts, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, startedAt: new Date().toISOString() }, legs: [] };
+  const results = { meta: { baseline: withLook(opts.baselineLabel, opts.baselineLook), candidate: withLook(opts.candidateLabel, opts.candidateLook), machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders; ${manifest.totals.nativeFiles} app session files + ${manifest.totals.ccFiles} Claude Code transcripts, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, startedAt: new Date().toISOString() }, legs: [] };
   const save = () => writeFileSync(join(opts.out, 'lane-results.json'), `${JSON.stringify(results, null, 2)}\n`);
   for (const leg of legSchedule(opts)) {
     log(`leg: ${leg.scenario} / ${leg.side} / repeat ${leg.repeat}`);
