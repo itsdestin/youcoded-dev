@@ -34,7 +34,8 @@ test('sizes: file count, project count and total bytes land on the request', () 
     const m = generateHistory(home, SMALL);
     assert.equal(m.totals.files, 30);
     assert.equal(m.totals.ccFiles + m.totals.nativeFiles, 30);
-    assert.ok(m.totals.nativeFiles > 0 && m.totals.ccFiles > m.totals.nativeFiles);
+    // The app's own store holds most files (it is what the per-event scan read); every project still gets a Claude Code file.
+    assert.ok(m.totals.nativeFiles > m.totals.ccFiles && m.totals.ccFiles >= 6);
     const onDisk = measureTree(join(home, '.claude', 'projects')).files + measureTree(join(home, '.youcoded', 'sessions')).files;
     assert.equal(onDisk, 30);
     assert.equal(readdirSync(join(home, 'projects')).length, 6);
@@ -43,7 +44,7 @@ test('sizes: file count, project count and total bytes land on the request', () 
     const target = SMALL.targetMB * 1048576;
     assert.ok(m.totals.bytes > target * 0.75 && m.totals.bytes < target * 1.25, `bytes ${m.totals.bytes} vs target ${target}`);
     // log-normal spread: the biggest file is many times the median, not a flat distribution
-    const sizes = m.files.filter((f) => f.kind === 'cc').map((f) => f.bytes).sort((a, b) => a - b);
+    const sizes = m.files.filter((f) => f.kind === 'native').map((f) => f.bytes).sort((a, b) => a - b);
     assert.ok(sizes.at(-1) > sizes[sizes.length >> 1] * 3);
   } finally { rmSync(base, { recursive: true, force: true }); }
 });
@@ -118,4 +119,14 @@ test('fixture settings turn off sync, remote access and automatic update install
     assert.ok(again.settings);
     assert.equal(read('.youcoded/config.json').updates.autoInstall, false);
   } finally { rmSync(base, { recursive: true, force: true }); }
+});
+
+test('the default plan matches the real app store the slow scan read: 1,820 app session files, 870 MB, in about 136 folders', () => {
+  const b = calibrate();
+  const p = planHistory({}, b);
+  const native = p.files.filter((f) => f.kind === 'native');
+  assert.equal(native.length, 1820);
+  const mb = native.reduce((a, f) => a + f.turns * b.native, 0) / 1048576;
+  assert.ok(Math.abs(mb - 870) < 870 * 0.05, `native MB ${mb.toFixed(0)}`);
+  assert.ok(new Set(native.map((f) => f.project)).size >= 130);
 });

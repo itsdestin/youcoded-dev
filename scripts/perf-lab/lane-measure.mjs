@@ -17,7 +17,9 @@ const r1 = (n) => (typeof n === 'number' && Number.isFinite(n) ? Math.round(n * 
 
 /** Metric catalogue: label (plain words), unit, and the smallest difference worth calling real (absFloor). Lower is always better. */
 export const METRICS = Object.freeze({
-  keyOver16: { label: 'Key presses that took 16 ms or more to show', unit: 'keys', absFloor: 2 },
+  // WHY 33 ms, not 16 (2026-11-28, first desktop run): at 60 Hz one refresh is 16.7 ms, and the browser rounds durations to 8 ms,
+  // so 338 of 339 keys read ">= 16 ms" on both builds. Two refreshes is the first delay a person can see.
+  keyOver33: { label: 'Key presses that took 33 ms or more to show (two screen refreshes)', unit: 'keys', absFloor: 2 },
   keyP95Ms: { label: 'Key press to screen, slowest 1 in 20 keys', unit: 'ms', absFloor: 8 },
   keyMaxMs: { label: 'Key press to screen, worst', unit: 'ms', absFloor: 16 },
   loafOver50: { label: 'Long frames over 50 ms', unit: 'frames', absFloor: 2 },
@@ -35,16 +37,19 @@ export const METRICS = Object.freeze({
   menuRepeatMs: { label: 'Menus, repeat opens (all four)', unit: 'ms', absFloor: 10 },
   menuMissing: { label: 'Menus the script could not open', unit: 'menus', absFloor: 1 },
   cpuPct: { label: 'App CPU use (all its processes)', unit: '%', absFloor: 3 },
+  // The engine (Electron main process) alone: the per-event folder scan (youcoded#803) cost engine time without always
+  // crossing the 100 ms stall line on a fast machine, so stall counts alone could miss it.
+  engineCpuPct: { label: 'App engine CPU use (main process)', unit: '%', absFloor: 2 },
   rhythmPeriodS: { label: 'Repeating freeze period (0 = none)', unit: 's', absFloor: 0.5 },
   timeoutStalls: { label: 'Engine stalls in the idle window', unit: 'stalls', absFloor: 2 },
 });
 
 /** Which metrics each scenario reports (order = table order). */
 export const SCENARIO_METRICS = Object.freeze({
-  type: ['keyOver16', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100'],
+  type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'cpuPct'],
   menus: ['menuFirstMs', 'menuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
-  switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100'],
-  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'cpuPct', 'droppedFrames'],
+  switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct'],
+  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'cpuPct', 'droppedFrames'],
 });
 export const SCENARIO_TITLES = Object.freeze({
   type: 'Typing while other chats stream',
@@ -62,7 +67,7 @@ export function summariseKeys(rows, typed = null) {
   const dur = keys.map((e) => e.dur);
   if (Number.isFinite(typed) && typed > dur.length) for (let i = dur.length; i < typed; i++) dur.push(8);
   const d = describe(dur);
-  return { n: keys.length, over16: keys.filter((e) => e.dur >= 16).length, over104: keys.filter((e) => e.dur >= 104).length, p95: d.p95, max: d.max };
+  return { n: keys.length, over16: keys.filter((e) => e.dur >= 16).length, over33: keys.filter((e) => e.dur >= 33).length, over104: keys.filter((e) => e.dur >= 104).length, p95: d.p95, max: d.max };
 }
 
 /** Long animation frames: how many, how long, and which code the slowest ones ran (top script of each). */
@@ -138,7 +143,8 @@ export function legMetrics(scenario, raw) {
   if (stalls) { put('stallCount', stalls.count); put('stallMs', stalls.totalMs); put('stallMaxMs', stalls.maxMs); put('timeoutStalls', stalls.count); put('rhythmPeriodS', stalls.rhythm[0]?.periodS ?? 0); }
   if (raw.ipc) put('ipcOver100', raw.ipc.over100ms);
   if (raw.cpuPct !== undefined) put('cpuPct', raw.cpuPct);
-  if (scenario === 'type' && raw.ev) { const k = summariseKeys(raw.ev, raw.typed); put('keyOver16', k.over16); put('keyP95Ms', k.p95 ?? undefined); put('keyMaxMs', k.max ?? undefined); }
+  if (raw.engineCpuPct !== undefined) put('engineCpuPct', raw.engineCpuPct);
+  if (scenario === 'type' && raw.ev) { const k = summariseKeys(raw.ev, raw.typed); put('keyOver33', k.over33); put('keyP95Ms', k.p95 ?? undefined); put('keyMaxMs', k.max ?? undefined); }
   if (scenario === 'menus' && raw.menus) { const s = summariseMenus(raw.menus); put('menuFirstMs', s.firstMs); put('menuRepeatMs', s.repeatMs); put('menuMissing', s.missing); }
   if (scenario === 'switch' && raw.switch) { const s = summariseSwitch(raw.switch); put('switchP50Ms', s.p50); put('switchP95Ms', s.p95); put('switchWrongPane', s.wrong); }
   const allowed = new Set(SCENARIO_METRICS[scenario] ?? []);

@@ -57,7 +57,7 @@ It reproduces the conditions where YouCoded actually hitches on Destin's machine
 ## What history it uses
 
 **Recommended: a generated history**
-- It has the same shape as the Z13's: 136 project folders, about 1,800 session files and about 870 MB. Only those three counts, not names or content, are taken from the laptop.
+- It has the same shape as the Z13's own app store: 136 project folders, 1,820 app session files and 870 MB (the folder the per-event scan read), plus 400 Claude Code transcripts (600 MB) for the chats the test opens. Only counts, not names or content, are taken from the laptop.
 - Chat content is generated filler: code blocks, tool calls and long and short replies, in realistic proportions.
 - **Why:** no private conversation is ever copied to another machine, and every run uses identical data, so runs are comparable over weeks.
 - The folder-scan bug depended on file count, not content, so a generated history reproduces it.

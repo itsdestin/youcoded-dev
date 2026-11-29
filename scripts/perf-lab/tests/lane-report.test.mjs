@@ -54,7 +54,7 @@ test('legs that did not run cleanly are listed and left out of the numbers', () 
 
 test('the report text says plainly when nothing differs', () => {
   const legs = [];
-  for (const side of ['baseline', 'candidate']) for (const r of [1, 2, 3]) legs.push(leg('type', side, r, { keyOver16: 10 + r, loafOver50: 5 }));
+  for (const side of ['baseline', 'candidate']) for (const r of [1, 2, 3]) legs.push(leg('type', side, r, { keyOver33: 10 + r, loafOver50: 5 }));
   const text = render(compareLegs({ meta: {}, legs }));
   assert.match(text, /No difference beyond run-to-run noise/);
   assert.doesNotMatch(text, /\)   (BETTER|WORSE)$/m);

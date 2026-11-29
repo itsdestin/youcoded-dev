@@ -10,7 +10,7 @@ test('options: defaults match the design (16 chats, 4 streaming, 10 idle minutes
   const o = parseOptions(REQUIRED);
   assert.equal(o.sessions, 16); assert.equal(o.streaming, 4); assert.equal(o.idleMinutes, 10); assert.equal(o.repeats, 3);
   assert.deepEqual(o.scenarios, [...ALL_SCENARIOS]);
-  assert.equal(o.historyProjects, 136); assert.equal(o.historySessions, 1800); assert.equal(o.historyMB, 870);
+  assert.equal(o.historyProjects, 136); assert.equal(o.historySessions, 2220); assert.equal(o.historyMB, 1470);
   assert.equal(parseOptions([...REQUIRED, '--idle-minutes', '0.5']).idleMinutes, 0.5);
   assert.throws(() => parseOptions(['--out', '/o']), /required/);
   assert.throws(() => parseOptions([...REQUIRED, '--scenarios', 'type,nope']), /unknown scenario/);

@@ -7,7 +7,7 @@
 //
 //   node lane-run.mjs --out <dir> --display :0 --baseline <checkout> --candidate <checkout>
 //        [--scenarios type,menus,switch,idle] [--repeats 3] [--idle-minutes 10] [--sessions 16] [--streaming 4]
-//        [--history-projects 136 --history-sessions 1800 --history-mb 870] [--theme-source <dir>] [--cdp-port 9593]
+//        [--history-projects 136 --history-sessions 2220 --history-mb 1470] [--theme-source <dir>] [--cdp-port 9593]
 //        [--allow-software-gl]   (smoke only: accepts a software renderer; the leg is marked "smoke", never "ok")
 //
 // SAFETY (same model as real-scale-startup.mjs / launch.mjs, which this reuses):
@@ -172,11 +172,13 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       const ipc = await readIpcStallProbe(cdp).catch(() => null);
       const trace = tracer ? await tracer.stop() : null;
       const cpuP = cpuPercent(cpu0, cpuSnapshot(app.family()), Number(process.hrtime.bigint() - t0) / 1e9);
+      // The engine is the family member Electron started without a --type= switch (renderers, GPU and utilities all carry one).
+      const enginePid = pids.find((pid) => { try { return !readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes('--type='); } catch { return false; } });
       await cdp.evaluate('window.__rl.stop && window.__rl.stop(); true').catch(() => {});
       // The app's own freeze rows for this leg's window (engine stalls, same detector as the in-app recorder).
       let stallRows = null;
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated } : null, cpuPct: cpuP.totalPct, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated } : null, cpuPct: cpuP.totalPct, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -405,7 +407,7 @@ async function runLeg(leg, opts, shared) {
     res.reason = String(e?.message ?? e);
   } finally {
     try { await app?.kill(); } catch (e) { res.notes.push(`app teardown: ${e.message}`); res.status = 'failed'; res.reason ??= `teardown: ${e.message}`; }
-    // The leg's home holds a full generated history: remove it now, never leave 870 MB per leg behind.
+    // The leg's home holds a full generated history: remove it now, never leave ~1.5 GB per leg behind.
     if (!opts.keep && fixture) { try { rmSync(fixture.home, { recursive: true, force: true }); } catch { /* removed by the final sweep */ } }
   }
   res.wallMs = Date.now() - t0;
@@ -432,7 +434,7 @@ export async function main(argv = process.argv.slice(2)) {
   renameSync(seedFixture.home, pristine);
   const picks = pickLaneSessions(manifest, opts.sessions);
   const shared = { legRoot, pristine, picks, seed: 'lane-v1' };
-  const results = { meta: { baseline: opts.baselineLabel, candidate: opts.candidateLabel, machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders, ${manifest.totals.files} session files, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, startedAt: new Date().toISOString() }, legs: [] };
+  const results = { meta: { baseline: opts.baselineLabel, candidate: opts.candidateLabel, machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders; ${manifest.totals.nativeFiles} app session files + ${manifest.totals.ccFiles} Claude Code transcripts, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, startedAt: new Date().toISOString() }, legs: [] };
   const save = () => writeFileSync(join(opts.out, 'lane-results.json'), `${JSON.stringify(results, null, 2)}\n`);
   for (const leg of legSchedule(opts)) {
     log(`leg: ${leg.scenario} / ${leg.side} / repeat ${leg.repeat}`);

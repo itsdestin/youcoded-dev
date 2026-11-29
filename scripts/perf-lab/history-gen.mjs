@@ -10,8 +10,8 @@
 //   <home>/.claude/projects/<slug>/<id>.jsonl      Claude Code transcripts (the formats the app's session browser parses)
 //   <home>/.youcoded/sessions/<slug>/<id>.jsonl    the app's own (native) session files
 //   <home>/projects/proj-NNN/                      one real, empty folder per project (cwd of its sessions)
-// Defaults mirror the owner's Z13: 136 project folders, ~1,800 session files, ~870 MB. Only those three COUNTS were taken
-// from the real machine, never names or content.
+// Defaults mirror the owner's Z13 app store: 136 project folders, 1,820 native session files, 870 MB (see DEFAULTS). Only
+// COUNTS were taken from the real machine, never names or content.
 //
 // DETERMINISTIC: same options + same seed give byte-identical files (paths and bytes). File modified-times are the one thing
 // relative to "now" (so "3 days ago" labels read the same run to run) and are NOT part of the bytes.
@@ -19,7 +19,7 @@
 // SAFETY: refuses a target that is, contains, or sits inside the real home's app/Claude folders. It only ever creates files
 // below the target and never reads any existing history.
 //
-// Usage: node scripts/perf-lab/history-gen.mjs --home <dir> [--projects 136] [--sessions 1800] [--target-mb 870] [--seed s] [--manifest <file>]
+// Usage: node scripts/perf-lab/history-gen.mjs --home <dir> [--projects 136] [--sessions 2220] [--target-mb 1470] [--seed s] [--manifest <file>]
 // Node built-ins only (the workspace root has no package.json and must not gain one).
 import { mkdirSync, utimesSync, writeFileSync, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { homedir } from 'node:os';
@@ -30,14 +30,18 @@ import { realisticTranscriptLines } from './content.mjs';
 import { rng } from './realism-stats.mjs';
 import { FAKE_MODEL_ID, FAKE_PROVIDER_ID } from './fake-provider.mjs';
 
+// WHY these numbers (corrected 2026-11-28 after the first desktop run reproduced nothing): the owner's Z13 has 136 folders,
+// 1,820 session files and 870 MB in the app's OWN store (~/.youcoded/sessions) — the folder the per-event scan read
+// (youcoded#803). The first version spread 1,800 files over both stores with 15% native, so the scanned folder held ~270
+// files: a seventh of the real load. Now the native store alone matches the Z13, plus 400 Claude Code transcripts (600 MB)
+// for the chats the lane opens. (The Z13's Claude Code store is 7,838 files / 21 GB; no per-event path scans it.)
 export const DEFAULTS = Object.freeze({
   projects: 136,
-  sessions: 1800,
-  targetMB: 870,
-  // Share of the session files that are the app's own (native) sessions, and the share of BYTES they hold. Native files are
-  // many and small; the Claude Code transcripts carry the bulk, as on the real machine.
-  nativeShare: 0.15,
-  nativeByteShare: 0.04,
+  sessions: 2220,
+  targetMB: 1470,
+  // Share of the session files that are the app's own (native) sessions, and the share of BYTES they hold.
+  nativeShare: 1820 / 2220,
+  nativeByteShare: 870 / 1470,
   // log-normal spread of file sizes: most files small, a long tail of very large ones.
   sigma: 1.4,
   // No single transcript larger than this many turns (~10 KB each): keeps one outlier from eating the whole byte budget.
