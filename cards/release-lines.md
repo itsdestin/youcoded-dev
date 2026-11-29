@@ -132,3 +132,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#805 fixes | The new-comment box stays next to its words when the file's text re-wraps (for example while you drag the file panel wider or narrower).
 - youcoded#806 behind | Nothing visible.
 - youcoded#807 fixes | YouCoded no longer freezes for several seconds when it starts with your Linux computer, while the system password wallet is still starting.
+- youcoded#808 behind | The app stays less busy while several chats reply at once.
