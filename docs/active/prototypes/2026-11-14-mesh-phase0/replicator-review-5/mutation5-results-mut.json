@@ -1,0 +1,284 @@
+[
+ [
+  "X1",
+  "KILLED",
+  14,
+  [
+   "\u00d7 a peer whose copy matches the second version so far, but is LONGER than it, does NOT set its copy aside (the rest of its lines would live nowhere verified) 523ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > guards of the resolution > a peer whose copy matches the second version so far, but is LONGER than it, does NOT set its copy aside (the rest of its lines would live nowhere verified)"
+  ]
+ ],
+ [
+  "X2",
+  "KILLED",
+  18396,
+  [
+   "\u00d7 B keeps its endorsed 6 lines when its replicator folder is put back and a contradicting writer-signed history arrives (and is taken off the fault once the writer, which holds exactly those lines, says so) 3021ms",
+   "FAIL  tests/mesh/replicator-review.test.ts > F6 a paired hostile device cannot make a device do unbounded work > one heads frame naming 2000 unknown versions costs a bounded number of intro requests and keeps a bounded number of entries"
+  ]
+ ],
+ [
+  "X3",
+  "KILLED",
+  10,
+  [
+   "\u00d7 a paired device cannot resolve that state with a self-fork look-alike: only the version's own writer's announcement counts 708ms",
+   "FAIL  tests/mesh/replicator-selffork.test.ts > a writer restored from a backup that chats before it hears the others > a paired device cannot resolve that state with a self-fork look-alike: only the version's own writer's announcement counts"
+  ]
+ ],
+ [
+  "X4",
+  "KILLED",
+  15,
+  [
+   "\u00d7 an ordinary child version of the writer (not a self-fork token) does not take a peer off its fault 519ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > guards of the resolution > an ordinary child version of the writer (not a self-fork token) does not take a peer off its fault"
+  ]
+ ],
+ [
+  "X5",
+  "KILLED",
+  31,
+  [
+   "\u00d7 A restored to before its chat, writes again with only B online; C still holds the first lines: everyone ends in-sync on the writer's chain, the other side kept as a second version, nothing repeated without end 9103ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > two peers, each holding a different side of the writer's chat (seed 14226 class) > A restored to before its chat, writes again with only B online; C still holds the first lines: everyone ends in-sync on the writer's chain, the other side kept as a second version, nothing repeated without end"
+  ]
+ ],
+ [
+  "X6",
+  "SURVIVED",
+  136,
+  []
+ ],
+ [
+  "X7",
+  "KILLED",
+  40,
+  [
+   "\u00d7 two non-writers that both lost their saved signed points do not ask each other for a cover at full speed: the ask is spaced like every other ask 2233ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > a copy that holds lines without a signature, and a peer that cannot serve one (seed 200408) > two non-writers that both lost their saved signed points do not ask each other for a cover at full speed: the ask is spaced like every other ask"
+  ]
+ ],
+ [
+  "X8",
+  "KILLED",
+  38,
+  [
+   "\u00d7 the lines are still in the store and the sync SAYS there is a copy it no longer knows (counted and reported), instead of the chat looking as if they never existed 640ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > a second version whose announcement was lost on every device that held it (seed 202277) > the lines are still in the store and the sync SAYS there is a copy it no longer knows (counted and reported), instead of the chat looking as if they never existed"
+  ]
+ ],
+ [
+  "X9",
+  "KILLED",
+  18,
+  [
+   "\u00d7 a second version id that is already used here for OTHER lines is skipped: a fresh id is derived and the move still happens 498ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > F2e and F1c: two conflicts at once, and a target id that is already taken > a second version id that is already used here for OTHER lines is skipped: a fresh id is derived and the move still happens"
+  ]
+ ],
+ [
+  "X10",
+  "KILLED",
+  10,
+  [
+   "\u00d7 a move whose target already holds OTHER lines is refused loudly and appends nothing onto it (the class guard), and the chat stays marked as being moved 119ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > F1: the second version is never appended onto other content > a move whose target already holds OTHER lines is refused loudly and appends nothing onto it (the class guard), and the chat stays marked as being moved"
+  ]
+ ],
+ [
+  "X11",
+  "KILLED",
+  15,
+  [
+   "\u00d7 a note from an earlier incarnation never retires the chat again (a replayed move) 653ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > guards of the resolution > a note from an earlier incarnation never retires the chat again (a replayed move)"
+  ]
+ ],
+ [
+  "X12",
+  "KILLED",
+  10,
+  [
+   "\u00d7 with the step ceiling at 100 ms and slow reads, a line sent while the move runs is refused (never lost), and one move runs 2415ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > F2: a long move keeps the chat's queue and refuses appends by name > with the step ceiling at 100 ms and slow reads, a line sent while the move runs is refused (never lost), and one move runs"
+  ]
+ ],
+ [
+  "X13",
+  "KILLED",
+  1,
+  [
+   "\u00d7 store AND replicator folder both put back (a restore of the mesh data), the peer unreachable: refused by name, nothing forks 280ms",
+   "FAIL  tests/mesh/replicator-review2.test.ts > the writer never says \"saved\" for an append past a lost tail > store AND replicator folder both put back (a restore of the mesh data), the peer unreachable: refused by name, nothing forks"
+  ]
+ ],
+ [
+  "X14",
+  "KILLED",
+  10,
+  [
+   "\u00d7 own record hash check: a store holding OTHER lines at the recorded count is refused by name 28ms",
+   "FAIL  tests/mesh/replicator-mutants.test.ts > guards the reviewer's mutation run found nothing depending on > own record hash check: a store holding OTHER lines at the recorded count is refused by name"
+  ]
+ ],
+ [
+  "X15",
+  "KILLED",
+  10,
+  [
+   "\u00d7 a device that claims more lines and replays a genuine old batch every 9 minutes cannot keep the writer refusing past the absolute cap 802ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > F3: a replayed batch does not keep a false claim alive > a device that claims more lines and replays a genuine old batch every 9 minutes cannot keep the writer refusing past the absolute cap"
+  ]
+ ],
+ [
+  "X16",
+  "KILLED",
+  14,
+  [
+   "\u00d7 a roster device that announces more versions than the budget gets the rest ignored and counted, and nothing is created for them 5114ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > lower findings > a roster device that announces more versions than the budget gets the rest ignored and counted, and nothing is created for them"
+  ]
+ ],
+ [
+  "X17",
+  "KILLED",
+  10,
+  [
+   "\u00d7 a copy that the writer holds exactly (nothing to extend) asks the writer for its signed head and is taken off the fault without waiting for the next append 385ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > F5: a stale fault clears only when the writer's current history extends the copy > a copy that the writer holds exactly (nothing to extend) asks the writer for its signed head and is taken off the fault without waiting for the next append"
+  ]
+ ],
+ [
+  "X18",
+  "SURVIVED",
+  138,
+  []
+ ],
+ [
+  "X19",
+  "SURVIVED",
+  140,
+  []
+ ],
+ [
+  "X20",
+  "KILLED",
+  11,
+  [
+   "\u00d7 two devices that announce the same child id with different writers: the first announcement stands, the other writer's lines are rejected, and the conflict is named 544ms",
+   "FAIL  tests/mesh/replicator-repair.test.ts > takeovers: forked versions > two devices that announce the same child id with different writers: the first announcement stands, the other writer's lines are rejected, and the conflict is named"
+  ]
+ ],
+ [
+  "X21",
+  "KILLED",
+  10,
+  [
+   "\u00d7 both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost 874ms",
+   "FAIL  tests/mesh/replicator-selffork.test.ts > a writer restored from a backup that chats before it hears the others > both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost"
+  ]
+ ],
+ [
+  "X22",
+  "KILLED",
+  10,
+  [
+   "\u00d7 both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost 906ms",
+   "FAIL  tests/mesh/replicator-selffork.test.ts > a writer restored from a backup that chats before it hears the others > both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost"
+  ]
+ ],
+ [
+  "X23",
+  "KILLED",
+  140,
+  []
+ ],
+ [
+  "X24",
+  "SURVIVED",
+  140,
+  []
+ ],
+ [
+  "X25",
+  "SURVIVED",
+  138,
+  []
+ ],
+ [
+  "X26",
+  "SURVIVED",
+  138,
+  []
+ ],
+ [
+  "X27",
+  "SURVIVED",
+  163,
+  []
+ ],
+ [
+  "X28",
+  "SURVIVED",
+  170,
+  []
+ ],
+ [
+  "X29",
+  "KILLED",
+  17,
+  [
+   "\u00d7 a batch that starts past my head is dropped and asked for again, and nothing is ever parked (guard: no parking of peer lines) 367ms",
+   "FAIL  tests/mesh/replicator-hostile.test.ts > a paired device that is not the writer cannot put lines into my chat > a batch that starts past my head is dropped and asked for again, and nothing is ever parked (guard: no parking of peer lines)"
+  ]
+ ],
+ [
+  "X30",
+  "KILLED",
+  12,
+  [
+   "\u00d7 one device answering completely does not open the gate while another reachable device has not: an empty list from a hostile device, or half a list, changes nothing 382ms",
+   "FAIL  tests/mesh/replicator-review3.test.ts > the writer gate after a start > one device answering completely does not open the gate while another reachable device has not: an empty list from a hostile device, or half a list, changes nothing"
+  ]
+ ],
+ [
+  "X31",
+  "SURVIVED",
+  140,
+  []
+ ],
+ [
+  "X32",
+  "KILLED",
+  10,
+  [
+   "\u00d7 peer same-count-other-hash: a fresh claim of my count with another chain value refuses the append by name 219ms",
+   "FAIL  tests/mesh/replicator-mutants.test.ts > guards the reviewer's mutation run found nothing depending on > peer same-count-other-hash: a fresh claim of my count with another chain value refuses the append by name"
+  ]
+ ],
+ [
+  "X33",
+  "KILLED",
+  11,
+  [
+   "\u00d7 both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost 944ms",
+   "FAIL  tests/mesh/replicator-selffork.test.ts > a writer restored from a backup that chats before it hears the others > both histories are kept: the peers' history stays under the chat, the newer lines move to a second version, every device ends in sync and nothing is lost"
+  ]
+ ],
+ [
+  "X34",
+  "KILLED",
+  48,
+  [
+   "\u00d7 a chat that already has child forks, made before and after the parting point, loses nothing when its writer moves its lines 979ms",
+   "FAIL  tests/mesh/replicator-review4.test.ts > directed self-fork cases the random schedules reach only rarely > a chat that already has child forks, made before and after the parting point, loses nothing when its writer moves its lines"
+  ]
+ ],
+ [
+  "X35",
+  "KILLED",
+  140,
+  []
+ ]
+]

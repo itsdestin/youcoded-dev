@@ -1,0 +1,167 @@
+// Shared types and small helpers of the replicator parts (receive, serve, repair, forks), so each file takes ONE context object and none imports another's internals.
+import { createHash } from 'node:crypto';
+import type { CborValue } from '../crypto/cbor';
+import type { ChatStore, Head } from '../store';
+import type { SignedHeads } from './signed-heads';
+import type { IdMap } from './idmap';
+import type { ReplicatorCrypto, VersionDirectory, VersionDescriptor } from './directory';
+import type { ByteBudget, RateLimiter } from './budget';
+import type { AdvertisedState } from './wire';
+
+/** The part of Link the replicator uses (a real Link satisfies it; so does a fake in a test). */
+export interface ReplicatorLink {
+  sendLive(a: { group: string; kind: string; body: CborValue; to?: Buffer }): boolean;
+  sendDurable(a: { group: string; kind: string; body: CborValue; to?: Buffer; line?: boolean }): Promise<{ counter: number }>;
+  follow(group: string): void;
+  unfollow(group: string): Promise<void>;
+  sync(group: string): Promise<void>;
+  retryPending(): void;
+}
+
+export interface Clock { now(): number; setTimeout(fn: () => void, ms: number): { cancel(): void } }
+export const realClock: Clock = {
+  now: () => Date.now(),
+  setTimeout: (fn, ms) => { const t = setTimeout(fn, ms); t.unref?.(); return { cancel: () => clearTimeout(t) }; },
+};
+
+/** `faulted`: a sticky named fault that only an operator-level decision clears (the writer signed two histories, or two announcements disagree). `peer-repairing`, `stale` and `uncomparable`:
+ *  states in which `in-sync` would claim more than this device knows (review 1, F7). */
+type VState = 'unknown' | 'comparing' | 'in-sync' | 'pulling' | 'serving' | 'refilling' | 'diverged' | 'retired-recopy' | 'stuck' | 'faulted' | 'peer-repairing' | 'stale' | 'uncomparable';
+export interface VersionStatus { state: VState; reason: string | null; lines: number; incarnation: number }
+
+/** A signed statement a holder made about a version, in the shape of an eviction proof's ack (the store's `EvictionProof.acks`). */
+/** A signed statement a holder made about a version (the shape of an eviction proof's ack), with what this device knows about WHEN.
+ *  `round` 0: the holder sent it after its own append. `round` n > 0: it answers MY solicit number n, so it was signed after the holder received that solicit. `receivedAt`: my clock when it arrived. */
+export interface PeerAck { holder: string; version: string; lines: number; hash: string; signature: string; round: number; receivedAt: number }
+
+interface PeerHead { lines: number; hash: string; state: AdvertisedState; at: number; /** came from an equal summary digest, which a hostile device can echo: never evidence for the writer's own gate (review 2, finding 1) */ echo?: boolean }
+export interface PeerInfo { hex: string; id: Buffer; lastSeen: number; heads: Map<string, PeerHead>; acks: Map<string, { lines: number; hash: string; sig: Buffer; at: number; round: number }>; /** when this peer last finished sending ALL its head pages in this process (null = not yet); the writer's start-up evidence (review 2, finding 1) */ headsComplete: number | null; /** pages of the list being received (review 3) */ pages: { of: number; seen: Set<number> } | null; /** version hex -> when this peer's claim of more lines (or another chain value) was first heard; reset only by a batch from it (review 3, finding 6) */ claimSince: Map<string, number>; /** version hex -> when the claim was FIRST heard; ends only when this device's claim is backed by held lines (absolute cap, review 4, F3) */ claimFirst: Map<string, number>; /** when anything from this device was first heard in this process (the gate waits for its heads only for a bounded time, review 4, F4) */ heardAt: number; /** unknown-version intro requests sent in the current period (F6) */ introAsks: number; introPeriodStart: number; /** sum and heads frames of this peer that ask for work are answered at a bounded rate (F6) */ answers: RateLimiter }
+
+/** The source of lines no peer holds (the writer's own chat file, via an adapter): `resupply(wire, from, to)` gives raw lines [from, to) or null. */
+export type SourceRefill = (wire: Buffer, from: number, to: number) => Promise<Buffer[] | null>;
+
+/** Per-version bookkeeping that is NOT durable (everything durable is the store's, or a file in this folder). */
+export interface VRun {
+  stuck: string | null;
+  diverged: string | null;
+  retiredRecopy: boolean;
+  /** The range being refilled after a rollback or damage report, or null. Cleared only on store evidence (repair.ts). */
+  refill: { from: number; end: number } | null;
+  pull: { peer: string; haveLines: number; at: number } | null;
+  seenRejected: number;
+  lastHead: { lines: number; incarnation: number };
+  recopies: number;
+  /** Peers asked to restart from line 0 after a chain mismatch whose base was my own store (once each until the next hello). */
+  rewanted: Set<string>;
+  /** The last signed head of a verified batch, per peer, so the next batch of a session can be verified from the WRITER's chain value rather than my own. */
+  stall: { cancel(): void } | null;
+  /** The writer's lines below this have been pushed to the other devices (durable lane); the rest is pushed by the next flush. */
+  pushedThrough: number | null;
+  pushing: boolean;
+  /** Peers that just failed to serve this version (a nak, or no progress): not asked again until one serves or all are tried. */
+  skip: Set<string>;
+  /** STICKY (review 1, F1/F4): set only by `ctx.fault`, persisted in `faults/`, never cleared by an append, a restart or a recopy. */
+  fault: string | null;
+  /** A fresh incarnation (or a restart after one) has been compared with a peer and found to hold everything anyone claims: only then may the writer append again. */
+  caughtUp: boolean;
+  /** Serving is waiting for read memory (named in status, F5). */
+  serveWait: boolean;
+  /** The highest incarnation this process has used for the version (a rise means the store retired the copy under us, F2). */
+  incarnationSeen: number | null;
+  /** When each peer was last sent a `want` for this version, and when a child last asked for its parent (hot-loop guards, fuzz seed 815612). */
+  wantAt: Map<string, number>;
+  parentAskAt: number | null;
+  parentAskLines: number | null;
+  /** Peers that answered `unavailable` since this version last progressed (finding 3), and how many such answers. */
+  unavailable: Set<string>;
+  unavailableRounds: number;
+  /** The last few solicit rounds I sent for this version (random 48-bit numbers); an ack naming any other non-zero round is not credited. */
+  rounds: number[];
+  /** Why the own records are not in use (the writer runs on the store head plus the peer gate), or null. */
+  ownNote: string | null;
+  /** The device whose unbacked claim the append gate is no longer holding, or null. */
+  discounted: string | null;
+  /** This chat is being moved into a second version (journal on disk, or the move is running): appends refuse by name and a second move cannot start (review 4, F2). */
+  selfForking: boolean;
+  /** The writer's last own-record save did not reach both places: retried at the next append and scrub tick. */
+  ownPending: { lines: number; hash: string } | null;
+  /** This process has seen evidence the writer is at its own latest head (review 2, finding 1). Set only by `Replicator.evidence`. */
+  evidence: boolean;
+}
+
+/** A line larger than one frame, arriving in parts from one peer (receive.ts). Held in memory under `reassemblyBytes`, one per (peer, version). */
+interface Reasm { from: number; of: number; total: number; chunks: Buffer[]; bytes: number; at: number; peer: string; timer: { cancel(): void } | null }
+/** One peer's catch-up of one version that this device is serving (serve.ts). */
+export interface ServeSession { cover?: { lines: number; hash: Buffer; sig: Buffer } | null; peer: string; wire: Buffer; next: number; acked: number; through: number; inFlight: Array<{ end: number; bytes: number }>; lastProgress: number; timer: { cancel(): void } | null; pumping: boolean }
+
+export interface RepCtx {
+  store: ChatStore;
+  link: ReplicatorLink;
+  crypto: ReplicatorCrypto;
+  directory: VersionDirectory;
+  heads: SignedHeads;
+  ids: IdMap;
+  clock: Clock;
+  setId: Buffer;
+  holds: RateLimiter;
+  /** The writer's live push has its own, wider limit: a reply of 50 lines must reach the other devices within seconds, while bulk catch-up is held to a few frames a second. */
+  pushRate: RateLimiter;
+  readBytes: ByteBudget;
+  reassemblyBytes: ByteBudget;
+  sourceRefill?: SourceRefill;
+  peers: Map<string, PeerInfo>;
+  runs: Map<string, VRun>;
+  counters: Map<string, number>;
+  reasm: Map<string, Reasm>;
+  sessions: Map<string, ServeSession>;
+  /** All work on one version runs one at a time (replicator.ts invariant 9's companion). */
+  run<T>(wire: Buffer, fn: () => Promise<T>): Promise<T>;
+  runOf(wire: Buffer): VRun;
+  /** Local id of the current incarnation, registered in the store (a fork is made here when its parent allows). `null` when the version cannot be set up yet. */
+  localOf(wire: Buffer): Promise<{ local: Buffer; incarnation: number; desc: VersionDescriptor } | null>;
+  bump(counter: string): void;
+  sendLive(kind: string, body: CborValue, to?: Buffer): boolean;
+  /** Ask `peer` for lines after what I hold (receiver-driven). */
+  want(wire: Buffer, peer: PeerInfo, opts?: { haveLines?: number; through?: number | null }): Promise<void>;
+  /** Re-judge a version against what every peer last said, and ask for what is missing. */
+  reconsider(wire: Buffer): Promise<void>;
+  advertise(): void;
+  /** Record a sticky fault for this version: in memory and on disk. Never cleared by this module. */
+  fault(wire: Buffer, reason: string): Promise<void>;
+  /** The writer's own divergence: move the lines from `p` into a second version (selffork.ts). */
+  selfFork(wire: Buffer, p: number): void;
+  /** A fault that a verified writer-signed batch has shown to be stale (a peer whose copy the writer's current history extends). */
+  clearFault(wire: Buffer): Promise<void>;
+}
+
+export const hex8 = (b: Buffer): string => b.toString('hex').slice(0, 8);
+
+/** Name of a chat's group at the relay: opaque, one per chat, the same on every device of the set. WHY a hash of the set id and chat id: the relay sees group names in clear and must not learn chat ids. */
+export function chatGroup(setId: Buffer, chatId: string): string {
+  return 'chat.' + createHash('sha256').update('youcoded-mesh/v1/chat-group\0').update(setId).update('\0').update(chatId).digest('hex').slice(0, 32);
+}
+
+/** What a head says about the version's health, for peers: only the point this device can vouch for while it is repairing. */
+export function repairFrom(h: Head): number | null {
+  let from: number | null = null;
+  for (const c of [h.partial?.from, h.rolledBack?.from, h.damagedFromLine]) if (c !== undefined && c !== null) from = from === null ? c : Math.min(from, c);
+  return from;
+}
+
+
+/** What this device can VOUCH for in a version: its head, cut back to the first line the store reports damaged, and (for a device that is not the writer) to the newest line a writer signature
+ *  covers (a forked child's copied prefix counts as covered by its parent's signatures). Acks and adverts say this and no more (review 2, findings 2 and 3). */
+export async function vouchLines(ctx: RepCtx, wire: Buffer, local: Buffer, desc: { writer: Buffer; forkLine: number | null }, head: Head): Promise<{ lines: number; unsignable: boolean }> {
+  let lines = repairFrom(head) ?? head.lines;
+  if (desc.writer.equals(ctx.crypto.self)) return { lines, unsignable: false };
+  // the newest saved writer-signed point that is NOT beyond my head and lies on MY chain (a point beyond my head covers nothing I hold; one on another chain covers other lines)
+  let cap = desc.forkLine ?? 0;
+  const pts = await ctx.heads.pointsAfter(wire, cap);
+  for (let i = pts.length - 1; i >= 0; i--) {
+    const p = pts[i];
+    if (p.lines > lines) continue;
+    if ((await ctx.store.hashAt(local, 0, p.lines).catch(() => null /* benign: no chain value at that count (evicted); this point cannot cover it */)) === p.hash.toString('hex')) { cap = Math.max(cap, p.lines); break; }
+  }
+  if (lines > cap) return { lines: cap, unsignable: true };
+  return { lines, unsignable: false };
+}

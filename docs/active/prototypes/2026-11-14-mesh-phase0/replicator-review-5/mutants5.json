@@ -1,0 +1,212 @@
+[
+ {
+  "id": "X1",
+  "file": "replicator.ts",
+  "old": "if (h2.lines >= hV.lines) { // my lines past p are exactly",
+  "new": "if (true) { // my lines past p are exactly"
+ },
+ {
+  "id": "X2",
+  "file": "replicator.ts",
+  "old": "if (hV.lines < p || (await this.#o.store.hashAt(vv.local, 0, p)) !== (d2.forkHash as Buffer).toString('hex')) return;",
+  "new": "if (hV.lines < p) return;"
+ },
+ {
+  "id": "X3",
+  "file": "replicator.ts",
+  "old": "|| !d2.writer.equals(dV.writer) ||",
+  "new": "||"
+ },
+ {
+  "id": "X4",
+  "file": "replicator.ts",
+  "old": "|| !isSelfForkToken(d2.writer, d2.token)) return;",
+  "new": ") return;"
+ },
+ {
+  "id": "X5",
+  "file": "replicator.ts",
+  "old": " || runV.diverged !== null;",
+  "new": ";"
+ },
+ {
+  "id": "X6",
+  "file": "receive.ts",
+  "old": "return at === d.forkHash.toString('hex') ? d.forkLine : 0;",
+  "new": "return d.forkLine;"
+ },
+ {
+  "id": "X7",
+  "file": "replicator.ts",
+  "old": "if (lastC !== undefined && nowC - lastC < WANT_GAP_MS) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "X8",
+  "file": "replicator.ts",
+  "old": "if (orphans === 0) return;\n    for (let i = 0; i < orphans; i++) this.#ctx.bump('orphan-store-versions');",
+  "new": "return;\n    for (let i = 0; i < orphans; i++) this.#ctx.bump('orphan-store-versions');"
+ },
+ {
+  "id": "X9",
+  "file": "replicator.ts",
+  "old": "if (await this.isPrefixOf(v2v.local, h2, local, head)) return { v2, token };",
+  "new": "return { v2, token };"
+ },
+ {
+  "id": "X10",
+  "file": "replicator.ts",
+  "old": "if (!(await this.isPrefixOf(v2v.local, h2, v.local, head))) throw new Error(",
+  "new": "if (false) throw new Error("
+ },
+ {
+  "id": "X11",
+  "file": "replicator.ts",
+  "old": "if (v.incarnation === j.inc) {",
+  "new": "if (true) {"
+ },
+ {
+  "id": "X12",
+  "file": "replicator.ts",
+  "old": "if (this.#ctx.runOf(wire).selfForking) throw new Error('writer-self-fork-in-progress');",
+  "new": ""
+ },
+ {
+  "id": "X13",
+  "file": "replicator.ts",
+  "old": "if (head.lines < eff.lines) return { reason: 'behind-own-signed-head' };",
+  "new": ""
+ },
+ {
+  "id": "X14",
+  "file": "replicator.ts",
+  "old": "if (mine !== rec.hash) return { reason: 'diverged-from-own-signed-head' };",
+  "new": ""
+ },
+ {
+  "id": "X15",
+  "file": "receive.ts",
+  "old": "if (end > head.lines) peer.claimSince.delete(sk);",
+  "new": "peer.claimSince.delete(sk);"
+ },
+ {
+  "id": "X16",
+  "file": "directory.ts",
+  "old": "&& (this.#announced.get(b.writer.toString('hex')) ?? 0) >= MAX_ANNOUNCED_PER_DEVICE) return 'over-budget';",
+  "new": "&& false) return 'over-budget';"
+ },
+ {
+  "id": "X17",
+  "file": "receive.ts",
+  "old": "!== hex(b.head.hash)) { ctx.bump('lines-refused-faulted'); return; }",
+  "new": "!== 'never') { ctx.bump('lines-refused-faulted'); return; }"
+ },
+ {
+  "id": "X18",
+  "file": "serve.ts",
+  "old": "if (mine !== hex(w.haveHash)) { sendNak(",
+  "new": "if (false) { sendNak("
+ },
+ {
+  "id": "X19",
+  "file": "serve.ts",
+  "old": "if (!ctx.crypto.verify(writer, headMessage(wire, c.lines, c.hash), c.sig)) { ctx.bump('saved-point-bad-signature'); continue; }",
+  "new": ""
+ },
+ {
+  "id": "X20",
+  "file": "receive.ts",
+  "old": "if (!ctx.crypto.verify(desc.writer, headMessage(wire, b.head.lines, b.head.hash), b.head.sig)) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "X21",
+  "file": "receive.ts",
+  "old": "if (await endorsedByWriter(ctx, wire, v.local, b.from, lines, head.lines, desc.writer)) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "X22",
+  "file": "replicator.ts",
+  "old": "await this.#own.clear(wire);\n      this.#ctx.runOf(wire).caughtUp = false;",
+  "new": "this.#ctx.runOf(wire).caughtUp = false;"
+ },
+ {
+  "id": "X23",
+  "file": "replicator.ts",
+  "old": "if (peer.heads.size >= MAX_PEER_HEADS && !peer.heads.has(k)) { this.#ctx.bump('peer-heads-full'); continue; }\n      const prevH",
+  "new": "const prevH"
+ },
+ {
+  "id": "X24",
+  "file": "receive.ts",
+  "old": "ctx.bump('diverged-ask-continued'); await ctx.want(wire, peer, { haveLines: end }); }",
+  "new": "ctx.bump('diverged-ask-continued'); }"
+ },
+ {
+  "id": "X25",
+  "file": "receive.ts",
+  "old": "let base: Buffer; let baseIsMine = false;",
+  "new": "let base: Buffer; let baseIsMine = false; const __m = 1;"
+ },
+ {
+  "id": "X26",
+  "file": "replicator.ts",
+  "old": "if (hV.lines < p || (await",
+  "new": "if (hV.lines < p && false || (await"
+ },
+ {
+  "id": "X27",
+  "file": "replicator.ts",
+  "old": "if (k <= p) { if (h2.lines >= hV.lines) await settle(); return; }",
+  "new": "if (k <= p) { await settle(); return; }"
+ },
+ {
+  "id": "X28",
+  "file": "replicator.ts",
+  "old": "if (mine !== theirs) { await settle(); this.#ctx.bump('self-fork-old-history-kept'); return; }",
+  "new": "if (mine !== theirs) { return; }"
+ },
+ {
+  "id": "X29",
+  "file": "receive.ts",
+  "old": "if (b.from > head.lines) { ctx.bump('lines-ahead-dropped'); await ctx.want(wire, peer); return; }",
+  "new": ""
+ },
+ {
+  "id": "X30",
+  "file": "replicator.ts",
+  "old": "if (!run.evidence && !this.#gate && !this.gateOpen()) return { reason: 'waiting-for-peers' };",
+  "new": ""
+ },
+ {
+  "id": "X31",
+  "file": "replicator.ts",
+  "old": "if (run.fault) return { reason: `faulted-${run.fault}` };",
+  "new": ""
+ },
+ {
+  "id": "X32",
+  "file": "replicator.ts",
+  "old": "const against = h.lines > head.lines || (h.lines === head.lines && h.lines > 0 && h.hash !== head.hash);",
+  "new": "const against = h.lines > head.lines;"
+ },
+ {
+  "id": "X33",
+  "file": "repair.ts",
+  "old": "await ctx.store.setAsideDamaged(cur.local);",
+  "new": ""
+ },
+ {
+  "id": "X34",
+  "file": "forks.ts",
+  "old": "if (ph.lines >= forkLine && (await ctx.store.hashAt(parent.local, 0, forkLine)) === hex(desc.forkHash as Buffer)) {",
+  "new": "if (ph.lines >= forkLine) {"
+ },
+ {
+  "id": "X35",
+  "file": "receive.ts",
+  "old": "if (hash === null) return;\n  const raw = unhex(hash);",
+  "new": "const raw = unhex(hash as string);"
+ }
+]
