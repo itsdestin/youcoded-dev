@@ -2,7 +2,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { cleanupScript, guardScript, newRunId, parseArgs, parseDoctor, parseGuard, planRun, runPlan, sshArgs, validateCommit } from '../remote.mjs';
+import { cleanupScript, guardScript, pollScript, unitName, newRunId, parseArgs, parseDoctor, parseGuard, planRun, runPlan, sshArgs, validateCommit } from '../remote.mjs';
 
 const tool = fileURLToPath(new URL('../remote.mjs', import.meta.url));
 const ARGS = ['run', '--build', 'abcdef1234', '--against', '0123456789ab'];
@@ -100,6 +100,9 @@ test('a full successful run: results are copied back, the folder is deleted last
   assert.ok(saved.includes('lane-results.json') && saved.includes('lane-report.txt'));
   assert.match(startScript, /DISPLAY=':0'/);
   assert.match(startScript, /XAUTHORITY='\/x'/);
+  // The run lives in a user service, not under the SSH login: the desktop kills a login's processes when it ends.
+  assert.match(startScript, /systemd-run --user /);
+  assert.doesNotMatch(startScript, /setsid nohup/);
 });
 
 test('a failed build still copies back what exists and deletes the folder; --keep-remote keeps it', async () => {
@@ -134,4 +137,12 @@ test('ssh is never prompted, uses the given key and runs bash from stdin; run id
   const a = sshArgs({ sshKey: '/k', host: 'u@h' });
   assert.ok(a.includes('BatchMode=yes') && a.includes('/k') && a.slice(-2).join(' ') === 'bash -s');
   assert.match(newRunId(new Date('2026-11-28T10:11:12Z'), () => 0.5), /^run-20261128T101112-[0-9a-f]{4}$/);
+});
+
+test('a run whose service is gone without an exit code is reported as stopped, not left waiting', () => {
+  const p = pollScript('run-20261129T005055-7e8b');
+  assert.match(p, new RegExp(`systemctl --user is-active --quiet '${unitName('run-20261129T005055-7e8b')}'`));
+  assert.match(p, /else echo "EXIT 125"/);
+  const run = spawnSync('bash', ['-c', p.replace(/systemctl --user is-active --quiet '[^']+'/, 'false')], { encoding: 'utf8', env: { ...process.env, HOME: '/nonexistent-home' } });
+  assert.match(run.stdout, /^EXIT 125$/m);
 });

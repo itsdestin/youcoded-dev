@@ -210,18 +210,27 @@ cd "$R/ws"
 python3 "$R/ws/scripts/perf-lab/hold-awake.py" env DISPLAY=${q(display.display)}${xauth} node "$R/ws/scripts/perf-lab/lane-run.mjs" ${args}
 echo $? > "$R/exit-code"
 EOS
-# setsid + nohup: the run outlives a dropped SSH connection.
-setsid nohup bash "$R/start.sh" "$R" > "$R/out/run.log" 2>&1 < /dev/null &
+# WHY a user service, not setsid/nohup (2026-11-28): the desktop has logind's KillUserProcesses on, so everything an SSH login
+# started is killed when that login ends, setsid or not (journal: "session-52.scope: Killing process ... node"). A transient unit
+# under the user's own service manager outlives the SSH session and shares the desktop's session bus (hold-awake needs it).
+systemd-run --user --quiet --collect --unit=${q(unitName(id))} --setenv=PATH="$PATH" --setenv=HOME="$HOME" \
+  bash -c 'exec bash "$1/start.sh" "$1" > "$1/out/run.log" 2>&1 < /dev/null' _ "$R"
 echo STARTED
 `;
 }
+
+/** The desktop service that runs one lane run. Run ids are [A-Za-z0-9-] only, so the name needs no escaping. */
+export const unitName = (id) => `perf-lab-${id}`;
 
 export function pollScript(id) {
   const R = runDir(id);
   return `${PRE}
 R=${R}
 tail -n 3 "$R/out/run.log" 2>/dev/null | sed 's/^/LOG /' || true
-if [ -f "$R/exit-code" ]; then echo "EXIT $(cat "$R/exit-code")"; else echo RUNNING; fi
+# A run that died without writing its exit code (killed, machine slept) must not leave the laptop waiting for hours.
+if [ -f "$R/exit-code" ]; then echo "EXIT $(cat "$R/exit-code")"
+elif systemctl --user is-active --quiet ${q(unitName(id))}; then echo RUNNING
+else echo "EXIT 125"; echo "LOG the run stopped without an exit code (service ${unitName(id)} is gone)"; fi
 `;
 }
 
