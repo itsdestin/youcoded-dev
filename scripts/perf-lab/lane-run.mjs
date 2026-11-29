@@ -42,11 +42,13 @@ import { generateHistory, pickLaneSessions, writeFixtureSettings, DEFAULTS as HI
 import { lanePage } from './lane-page.mjs';
 import { legMetrics, summariseFrames } from './lane-measure.mjs';
 import { compareLegs, render } from './lane-report.mjs';
+import { collectStartup } from './metrics-startup.mjs';
 
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const log = (...a) => console.error('[lane]', ...a);
-export const ALL_SCENARIOS = Object.freeze(['type', 'menus', 'switch', 'idle']);
+// `launch` is last so a default run keeps its old order; every leg records its launch anyway (runLeg), the scenario only reports it.
+export const ALL_SCENARIOS = Object.freeze(['type', 'menus', 'switch', 'idle', 'launch']);
 
 // The owner's glass + particle look, exactly as realism.mjs writes it for `--theme heavy` (settings only, no conversation data).
 // Copied rather than imported because realism.mjs holds it inline inside runBoot; keep the two in step.
@@ -449,6 +451,14 @@ const SCENARIOS = {
     }
     return { ...(await w.stop()), idleMs: total };
   },
+
+  // Time to usable: nothing is done after launch; runLeg already timed it (ctx.launch).
+  async launch(ctx) {
+    // Engine freezes from spawn until now (the keychain freeze was one: 4.5-7.8 s at login).
+    let stallRows = null;
+    try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= ctx.app.spawnedAt); } catch { ctx.notes.push('hitch recorder file not found: launch freezes not measured'); }
+    return { launch: ctx.launch, stallRows };
+  },
 };
 
 // ── one leg ──────────────────────────────────────────────────────────────────
@@ -503,6 +513,13 @@ async function runLeg(leg, opts, shared) {
       if (small) { await cdp.evaluate('window.claude.window.maximize().then(() => true)'); await sleep(800); }
       if (await cdp.evaluate('innerWidth < screen.availWidth - 80')) res.notes.push(`window not maximized: ${await cdp.evaluate('`${innerWidth}x${innerHeight} of ${screen.availWidth}x${screen.availHeight}`')}`);
     } catch (e) { res.notes.push(`window size failed: ${e.message}`); }
+    // Launch timings for every leg (the `launch` scenario reports them): the app's own startup marks plus first paint, read
+    // once the chat list is up. WHY every leg (2026-11-29, owner: launch speed is a priority): a fix elsewhere must not
+    // slow the launch unnoticed, and the marks cost nothing to read.
+    try {
+      await cdp.evaluate(`new Promise((ok) => { const t0 = performance.now(); (function tick() { if (performance.getEntriesByName('yc:sessions-listed').length || performance.now() - t0 > 30000) return ok(true); setTimeout(tick, 50); })(); })`);
+      res.launch = await collectStartup(app, fixture);
+    } catch (e) { res.notes.push(`launch timings not read: ${e.message}`); }
     await sleep(1500);
     const renderer = await readRendererInfo(app.cdpPort, cdp);
     const verdict = gpuVerdict(renderer);
@@ -511,14 +528,14 @@ async function runLeg(leg, opts, shared) {
     await cdp.send('Performance.enable').catch(() => {});
     await cdp.evaluate(`(${eventRecorder})()`);
     const picks = shared.picks.slice(0, scenarioSessionCount(leg.scenario, opts));
-    const ctx = { cdp, app, fixture, opts, leg, ids: [], picks: shared.picks, seed: `${shared.seed}:${leg.scenario}:${leg.side}:${leg.repeat}`, notes: res.notes };
-    await openSessions(ctx, picks, { fresh: leg.scenario === 'type' });
+    const ctx = { cdp, app, fixture, opts, leg, launch: res.launch ?? null, ids: [], picks: shared.picks, seed: `${shared.seed}:${leg.scenario}:${leg.side}:${leg.repeat}`, notes: res.notes };
+    if (leg.scenario !== 'launch') await openSessions(ctx, picks, { fresh: leg.scenario === 'type' });
     res.theme = await cdp.evaluate(`({ theme: document.documentElement.dataset.theme, reduced: document.documentElement.hasAttribute('data-reduced-effects'), wallpaper: document.documentElement.hasAttribute('data-wallpaper'), canvases: [...document.querySelectorAll('canvas')].filter(c => c.width > 200).length, width: innerWidth, height: innerHeight, scale: devicePixelRatio })`);
     if (res.theme.theme !== 'devils-garden' || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
     res.sessionsOpen = ctx.ids.length;
     const raw = await SCENARIOS[leg.scenario](ctx);
     res.metrics = legMetrics(leg.scenario, raw);
-    res.detail = { profile: raw.profile, traceTop: raw.traceTop, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    res.detail = { launch: res.launch ?? null, profile: raw.profile, traceTop: raw.traceTop, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
   } catch (e) {
     res.reason = String(e?.message ?? e);

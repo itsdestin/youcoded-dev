@@ -6,7 +6,7 @@ import { METRICS, SCENARIO_METRICS } from '../lane-measure.mjs';
 
 const REQUIRED = ['--out', '/run/x/out', '--baseline', '/b', '--candidate', '/c'];
 
-test('options: defaults match the design (16 chats, 4 streaming, 10 idle minutes, 3 repeats, all four scenarios)', () => {
+test('options: defaults match the design (16 chats, 4 streaming, 10 idle minutes, 3 repeats, all five scenarios)', () => {
   const o = parseOptions(REQUIRED);
   assert.equal(o.sessions, 16); assert.equal(o.streaming, 4); assert.equal(o.idleMinutes, 10); assert.equal(o.repeats, 3);
   assert.deepEqual(o.scenarios, [...ALL_SCENARIOS]);
@@ -132,4 +132,12 @@ test('threads: CPU per process and thread name, pools summed, busiest first', as
   const before = new Map([['1:1', { pid: 1, name: 'youcoded', ticks: 0 }], ['1:2', { pid: 1, name: 'ThreadPoolForeg1', ticks: 0 }], ['1:3', { pid: 1, name: 'ThreadPoolForeg2', ticks: 0 }], ['2:9', { pid: 2, name: 'Chrome_ChildIOT', ticks: 0 }]]);
   const after = new Map([['1:1', { pid: 1, name: 'youcoded', ticks: 100 }], ['1:2', { pid: 1, name: 'ThreadPoolForeg1', ticks: 150 }], ['1:3', { pid: 1, name: 'ThreadPoolForeg2', ticks: 100 }], ['2:9', { pid: 2, name: 'Chrome_ChildIOT', ticks: 0 }], ['1:4', { pid: 1, name: 'new', ticks: 5 }]]);
   assert.deepEqual(threadPercent(before, after, 10), [{ pid: 1, name: 'ThreadPoolForeg', pct: 25 }, { pid: 1, name: 'youcoded', pct: 10 }]);
+});
+
+test('launch: the app\'s own startup marks become the four launch numbers, and launch freezes count', async () => {
+  const { legMetrics } = await import('../lane-measure.mjs');
+  const m = legMetrics('launch', { launch: { importsDone: 1500, createWindowAt: 1900, firstContentfulPaint: 3100, sessionsListed: 3300 }, stallRows: [{ t: 1, kind: 'main-stall', ms: 4500 }] });
+  assert.equal(m.launchCodeMs, 1500); assert.equal(m.launchWindowMs, 1900); assert.equal(m.launchPaintMs, 3100); assert.equal(m.launchListedMs, 3300);
+  assert.ok(ALL_SCENARIOS.includes('launch'));
+  assert.equal(parseOptions([...REQUIRED, '--scenarios', 'launch']).scenarios[0], 'launch');
 });

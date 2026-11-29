@@ -44,6 +44,11 @@ export const METRICS = Object.freeze({
   // The engine (Electron main process) alone: the per-event folder scan (youcoded#803) cost engine time without always
   // crossing the 100 ms stall line on a fast machine, so stall counts alone could miss it.
   engineCpuPct: { label: 'App engine CPU use (main process)', unit: '%', absFloor: 2 },
+  // Launch, ms from starting the app (lane-run reads the app's own startup marks; metrics-startup.mjs fuses them).
+  launchCodeMs: { label: 'Launch: engine finished loading its code', unit: 'ms', absFloor: 50 },
+  launchWindowMs: { label: 'Launch: window created', unit: 'ms', absFloor: 50 },
+  launchPaintMs: { label: 'Launch: first screen drawn', unit: 'ms', absFloor: 50 },
+  launchListedMs: { label: 'Launch: chats listed (usable)', unit: 'ms', absFloor: 50 },
   rhythmPeriodS: { label: 'Repeating freeze period (0 = none)', unit: 's', absFloor: 0.5 },
   timeoutStalls: { label: 'Engine stalls in the idle window', unit: 'stalls', absFloor: 2 },
 });
@@ -53,6 +58,7 @@ export const SCENARIO_METRICS = Object.freeze({
   type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct'],
   menus: ['menuFirstMs', 'menuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
   switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct'],
+  launch: ['launchCodeMs', 'launchWindowMs', 'launchPaintMs', 'launchListedMs', 'stallCount', 'stallMs'],
   idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct', 'droppedFrames'],
 });
 export const SCENARIO_TITLES = Object.freeze({
@@ -60,6 +66,7 @@ export const SCENARIO_TITLES = Object.freeze({
   menus: 'Opening menus',
   switch: 'Switching chats',
   idle: 'Sitting idle with 16 chats open',
+  launch: 'Opening the app',
 });
 
 /** Key presses (and their echo) the browser measured, from the recorder's Event Timing rows. */
@@ -153,6 +160,7 @@ export function legMetrics(scenario, raw) {
   if (scenario === 'type' && raw.ev) { const k = summariseKeys(raw.ev, raw.typed); put('keyOver33', k.over33); put('keyP95Ms', k.p95 ?? undefined); put('keyMaxMs', k.max ?? undefined); }
   if (scenario === 'menus' && raw.menus) { const s = summariseMenus(raw.menus); put('menuFirstMs', s.firstMs); put('menuRepeatMs', s.repeatMs); put('menuMissing', s.missing); }
   if (scenario === 'switch' && raw.switch) { const s = summariseSwitch(raw.switch); put('switchP50Ms', s.p50); put('switchP95Ms', s.p95); put('switchWrongPane', s.wrong); }
+  if (scenario === 'launch' && raw.launch) { const L = raw.launch; put('launchCodeMs', L.importsDone ?? undefined); put('launchWindowMs', L.createWindowAt ?? undefined); put('launchPaintMs', L.firstContentfulPaint ?? undefined); put('launchListedMs', L.sessionsListed ?? undefined); }
   const allowed = new Set(SCENARIO_METRICS[scenario] ?? []);
   return Object.fromEntries(Object.entries(m).filter(([k]) => allowed.has(k)));
 }

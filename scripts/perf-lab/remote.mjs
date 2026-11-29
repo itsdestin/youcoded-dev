@@ -33,7 +33,7 @@ import { compareLegs, render } from './lane-report.mjs';
 const ROOT = resolve(fileURLToPath(new URL('../..', import.meta.url)));
 export const DEFAULT_HOST = 'destin@100.79.40.94';
 export const DEFAULT_KEY = join(homedir(), '.ssh', 'recovery_key');
-const SCENARIOS = ['type', 'menus', 'switch', 'idle'];
+const SCENARIOS = ['type', 'menus', 'switch', 'idle', 'launch'];
 export const REMOTE_BASE = '$HOME/perf-lab-runs';
 
 /** Single-quote a value for a shell. */
