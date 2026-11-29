@@ -155,7 +155,16 @@ test('looks and profiles: passed to the desktop, typos refused on the laptop, pr
   const steps = plan(['--against', 'abcdef1234', '--candidate-look', 'noparticles', '--profile', '--scenarios', 'type', '--repeats', '2']);
   const start = steps.find((s) => s.id === 'start').script({ display: ':0' });
   assert.match(start, /--baseline-look 'heavy' --candidate-look 'noparticles' --profile/);
-  assert.deepEqual(steps.filter((s) => s.id.startsWith('fetch-profiles/')).map((s) => s.fetchTo), ['profiles/type-baseline-1.cpuprofile', 'profiles/type-candidate-1.cpuprofile', 'profiles/type-baseline-2.cpuprofile', 'profiles/type-candidate-2.cpuprofile']);
+  assert.deepEqual(steps.filter((s) => s.id.startsWith('fetch-profiles/')).map((s) => s.fetchTo), ['profiles/type-baseline-1.cpuprofile', 'profiles/engine-type-baseline-1.cpuprofile', 'profiles/type-candidate-1.cpuprofile', 'profiles/engine-type-candidate-1.cpuprofile', 'profiles/type-baseline-2.cpuprofile', 'profiles/engine-type-baseline-2.cpuprofile', 'profiles/type-candidate-2.cpuprofile', 'profiles/engine-type-candidate-2.cpuprofile']);
   assert.equal(plan().filter((s) => s.id.startsWith('fetch-profiles/')).length, 0, 'no profile steps unless asked');
   assert.doesNotMatch(plan().find((s) => s.id === 'start').script({ display: ':0' }), /--profile/);
+});
+
+test('profile names match between the desktop side and the laptop side', async () => {
+  const { profileName } = await import('../lane-run.mjs');
+  const { profileFiles } = await import('../remote.mjs');
+  const leg = { scenario: 'type', side: 'candidate', repeat: 2 };
+  const files = profileFiles({ repeats: 2, scenarios: ['type'] });
+  assert.ok(files.includes(`profiles/${profileName('page', leg)}`));
+  assert.ok(files.includes(`profiles/${profileName('engine', leg)}`));
 });

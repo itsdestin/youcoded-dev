@@ -109,3 +109,20 @@ test('CPU by role: the stand-in claude is not the app; page and graphics process
   assert.ok(SCENARIO_METRICS.type.includes('pageCpuPct') && SCENARIO_METRICS.type.includes('gpuCpuPct'));
   assert.ok(METRICS.pageCpuPct && METRICS.gpuCpuPct);
 });
+
+test('trace summary: browser work summed by name on the page and graphics threads only', async () => {
+  const { traceTop } = await import('../lane-run.mjs');
+  const ev = [
+    { ph: 'M', name: 'thread_name', pid: 1, tid: 1, args: { name: 'CrRendererMain' } },
+    { ph: 'M', name: 'thread_name', pid: 2, tid: 5, args: { name: 'VizCompositorThread' } },
+    { ph: 'M', name: 'thread_name', pid: 1, tid: 9, args: { name: 'ThreadPoolForegroundWorker' } },
+    { ph: 'X', name: 'Layout', pid: 1, tid: 1, dur: 3000 }, { ph: 'X', name: 'Layout', pid: 1, tid: 1, dur: 2000 },
+    { ph: 'X', name: 'Paint', pid: 1, tid: 1, dur: 1000 },
+    { ph: 'X', name: 'Draw', pid: 2, tid: 5, dur: 4000 },
+    { ph: 'X', name: 'Ignored', pid: 1, tid: 9, dur: 9000 }, { ph: 'B', name: 'Open', pid: 1, tid: 1 },
+  ];
+  const t = traceTop(ev);
+  assert.deepEqual(t.CrRendererMain, [{ name: 'Layout', ms: 5, count: 2 }, { name: 'Paint', ms: 1, count: 1 }]);
+  assert.deepEqual(t.VizCompositorThread, [{ name: 'Draw', ms: 4, count: 1 }]);
+  assert.equal(t.ThreadPoolForegroundWorker, undefined);
+});

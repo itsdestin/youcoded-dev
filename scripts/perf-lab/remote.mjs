@@ -306,7 +306,8 @@ export function parseDoctor(stdout) {
  * (a local command whose stdout feeds the script) or `fetchTo` (save the script's stdout under the local result folder),
  * `always` (runs even after a failure) and `poll`.
  */
-export const profileFiles = (o) => { const out = []; for (let r = 1; r <= o.repeats; r++) for (const s of o.scenarios) for (const side of ['baseline', 'candidate']) out.push(`profiles/${s}-${side}-${r}.cpuprofile`); return out; };
+// Same names as lane-run.mjs profileName: page profiles are bare, engine profiles carry an engine- prefix.
+export const profileFiles = (o) => { const out = []; for (let r = 1; r <= o.repeats; r++) for (const s of o.scenarios) for (const side of ['baseline', 'candidate']) for (const k of ['', 'engine-']) out.push(`profiles/${k}${s}-${side}-${r}.cpuprofile`); return out; };
 
 export function planRun(o, runId, { themeDir = findThemeDir(o.themeDir) } = {}) {
   const steps = [

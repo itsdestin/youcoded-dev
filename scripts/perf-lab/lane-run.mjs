@@ -201,16 +201,64 @@ export function cpuByRole(perPid, roleOf) {
   return out;
 }
 
-async function stopProfile(ctx, on) {
-  if (!on) return null;
+export const enginePort = (opts) => opts.cdpPort + 1;
+
+/** Start sampling the page (and, when its inspector answers, the engine). Returns what stopProfile needs. */
+async function startProfile(ctx) {
+  const on = { page: false, engine: null };
+  const begin = (c) => c.send('Profiler.enable').then(() => c.send('Profiler.setSamplingInterval', { interval: 500 })).then(() => c.send('Profiler.start'));
+  try { await begin(ctx.cdp); on.page = true; } catch (e) { ctx.notes.push(`page profile not started: ${e.message}`); }
+  // WHY the engine too (2026-11-29): typing with 4 chats replying cost the engine ~34% of a core whatever the theme, and the
+  // page profile was mostly the browser's own drawing work; the engine's share needs its own recording to be named.
   try {
-    const { profile } = await ctx.cdp.send('Profiler.stop');
-    const dir = join(ctx.opts.out, 'profiles');
-    mkdirSync(dir, { recursive: true });
-    const file = join(dir, `${ctx.leg.scenario}-${ctx.leg.side}-${ctx.leg.repeat}.cpuprofile`);
-    writeFileSync(file, JSON.stringify(profile));
-    return file.slice(ctx.opts.out.length + 1);
-  } catch (e) { ctx.notes.push(`profile not saved: ${e.message}`); return null; }
+    const list = await (await fetch(`http://127.0.0.1:${enginePort(ctx.opts)}/json/list`, { signal: AbortSignal.timeout(3000) })).json();
+    const eng = await connect(list[0].webSocketDebuggerUrl);
+    await begin(eng); on.engine = eng;
+  } catch (e) { ctx.notes.push(`engine profile not started: ${e.message}`); }
+  return on;
+}
+
+async function stopProfile(ctx, on) {
+  const dir = join(ctx.opts.out, 'profiles');
+  const saved = {};
+  const save = async (c, kind) => {
+    try {
+      const { profile } = await c.send('Profiler.stop');
+      mkdirSync(dir, { recursive: true });
+      const file = join(dir, profileName(kind, ctx.leg));
+      writeFileSync(file, JSON.stringify(profile));
+      saved[kind] = file.slice(ctx.opts.out.length + 1);
+    } catch (e) { ctx.notes.push(`${kind} profile not saved: ${e.message}`); }
+  };
+  if (on.page) await save(ctx.cdp, 'page');
+  if (on.engine) { await save(on.engine, 'engine'); on.engine.close(); }
+  return saved;
+}
+
+/** One file per leg and kind; remote.mjs fetches by the same names. */
+export const profileName = (kind, leg) => `${kind === 'page' ? '' : `${kind}-`}${leg.scenario}-${leg.side}-${leg.repeat}.cpuprofile`;
+
+/**
+ * Busiest browser work by name, from the trace, per process role. WHY (2026-11-29): the page profile showed ~25% of a core
+ * as "(program)" — the browser's own style, layout and paint, which a JS profile cannot split. The trace already records
+ * those steps; summing them by name says which one to cut. Pure; returns [{ name, ms, count }] per thread, top 12.
+ */
+export function traceTop(events, top = 12) {
+  const threads = new Map();
+  for (const e of events) if (e.ph === 'M' && e.name === 'thread_name') threads.set(`${e.pid}:${e.tid}`, e.args?.name ?? '?');
+  const sums = new Map();
+  for (const e of events) {
+    if (e.ph !== 'X' || !(e.dur > 0)) continue;
+    const t = threads.get(`${e.pid}:${e.tid}`);
+    if (!t || !/^(CrRendererMain|VizCompositorThread|CrGpuMain|Compositor)$/.test(t)) continue;
+    const k = `${t}\u0000${e.name}`;
+    const r = sums.get(k) ?? { ms: 0, count: 0 };
+    r.ms += e.dur / 1000; r.count++; sums.set(k, r);
+  }
+  const out = {};
+  for (const [k, r] of sums) { const [t, name] = k.split('\u0000'); (out[t] ??= []).push({ name, ms: Math.round(r.ms), count: r.count }); }
+  for (const t of Object.keys(out)) out[t] = out[t].sort((a, b) => b.ms - a.ms).slice(0, top);
+  return out;
 }
 
 async function startWindow(ctx, { traceFromStart = true } = {}) {
@@ -221,7 +269,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
   // Roles are read now, while every process is alive (a /proc cmdline is gone once a process exits).
   const roleOf = new Map(pids.map((pid) => [pid, procType(pid)]));
   // A renderer CPU profile only when asked: sampling costs the page time, so a profiled leg's numbers are not comparable.
-  const profiling = ctx.opts.profile ? await cdp.send('Profiler.enable').then(() => cdp.send('Profiler.setSamplingInterval', { interval: 500 })).then(() => cdp.send('Profiler.start')).then(() => true, (e) => { ctx.notes.push(`profile not started: ${e.message}`); return false; }) : false;
+  const profiling = ctx.opts.profile ? await startProfile(ctx) : null;
   const cpu0 = cpuSnapshot(pids), t0 = process.hrtime.bigint();
   const startEpoch = Date.now();
   let tracer = traceFromStart ? await startTrace(app).catch((e) => { ctx.notes.push(`trace not started: ${e.message}`); return null; }) : null;
@@ -242,7 +290,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
       const roles = cpuByRole(cpuP.perPid, roleOf);
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -441,7 +489,8 @@ async function runLeg(leg, opts, shared) {
     res.look = lookName;
     writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(LOOKS[lookName]));
     Object.assign(process.env, settings.env); // launchConfiguration inherits process.env
-    app = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false });
+    // --profile also opens the engine's inspector (this run's own instance) so its CPU can be recorded like the page's.
+    app = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect=127.0.0.1:${enginePort(opts)}`] : [] });
     const cdp = app.cdp;
     // The window fills the screen, as a person uses it: blur and particle cost grow with the area drawn. WHY the app's own
     // maximize (2026-11-29): Electron has no Browser.getWindowForTarget, so the old CDP resize failed on every leg. This is
@@ -466,7 +515,7 @@ async function runLeg(leg, opts, shared) {
     res.sessionsOpen = ctx.ids.length;
     const raw = await SCENARIOS[leg.scenario](ctx);
     res.metrics = legMetrics(leg.scenario, raw);
-    res.detail = { profile: raw.profile, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    res.detail = { profile: raw.profile, traceTop: raw.traceTop, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
   } catch (e) {
     res.reason = String(e?.message ?? e);
