@@ -205,6 +205,21 @@ export function cpuByRole(perPid, roleOf) {
 
 export const enginePort = (opts) => opts.cdpPort + 1;
 
+/** Attach to the paused engine (--inspect-brk), start sampling, let it run. Returns the inspector connection. */
+async function startBootProfile(opts) {
+  const deadline = Date.now() + 20_000;
+  let list = null;
+  while (!list) {
+    try { list = await (await fetch(`http://127.0.0.1:${enginePort(opts)}/json/list`, { signal: AbortSignal.timeout(1000) })).json(); } catch { if (Date.now() > deadline) throw new Error('engine inspector never answered'); await sleep(100); }
+  }
+  const eng = await connect(list[0].webSocketDebuggerUrl);
+  await eng.send('Profiler.enable');
+  await eng.send('Profiler.setSamplingInterval', { interval: 250 });
+  await eng.send('Profiler.start');
+  await eng.send('Runtime.runIfWaitingForDebugger');
+  return eng;
+}
+
 /** Start sampling the page (and, when its inspector answers, the engine). Returns what stopProfile needs. */
 async function startProfile(ctx) {
   const on = { page: false, engine: null };
@@ -503,7 +518,16 @@ async function runLeg(leg, opts, shared) {
     writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(LOOKS[lookName]));
     Object.assign(process.env, settings.env); // launchConfiguration inherits process.env
     // --profile also opens the engine's inspector (this run's own instance) so its CPU can be recorded like the page's.
-    app = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect=127.0.0.1:${enginePort(opts)}`] : [] });
+    // On a profiled LAUNCH leg the engine starts paused (--inspect-brk) so its recording covers its very first line: that
+    // is where launch time goes (1.4-1.7 s of code loading on the owner's laptop, 2026-11-27 field log).
+    const bootProfiled = opts.profile && leg.scenario === 'launch';
+    const launching = launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect${bootProfiled ? '-brk' : ''}=127.0.0.1:${enginePort(opts)}`] : [] });
+    let bootProfile = null;
+    if (bootProfiled) {
+      launching.catch(() => {});
+      try { bootProfile = await startBootProfile(opts); } catch (e) { res.notes.push(`launch profile not started: ${e.message}`); }
+    }
+    app = await launching;
     const cdp = app.cdp;
     // The window fills the screen, as a person uses it: blur and particle cost grow with the area drawn. WHY the app's own
     // maximize (2026-11-29): Electron has no Browser.getWindowForTarget, so the old CDP resize failed on every leg. This is
@@ -520,6 +544,13 @@ async function runLeg(leg, opts, shared) {
       await cdp.evaluate(`new Promise((ok) => { const t0 = performance.now(); (function tick() { if (performance.getEntriesByName('yc:sessions-listed').length || performance.now() - t0 > 30000) return ok(true); setTimeout(tick, 50); })(); })`);
       res.launch = await collectStartup(app, fixture);
     } catch (e) { res.notes.push(`launch timings not read: ${e.message}`); }
+    if (bootProfile) {
+      try {
+        const { profile } = await bootProfile.send('Profiler.stop');
+        const dir = join(opts.out, 'profiles'); mkdirSync(dir, { recursive: true });
+        writeFileSync(join(dir, profileName('engine', leg)), JSON.stringify(profile));
+      } catch (e) { res.notes.push(`launch profile not saved: ${e.message}`); } finally { bootProfile.close(); }
+    }
     await sleep(1500);
     const renderer = await readRendererInfo(app.cdpPort, cdp);
     const verdict = gpuVerdict(renderer);
