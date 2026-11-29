@@ -71,3 +71,36 @@ export async function machineBusyPct(seconds) {
   const a = read(); await new Promise((r) => setTimeout(r, seconds * 1000)); const b = read();
   return 100 * (1 - (b.idle - a.idle) / (b.total - a.total));
 }
+
+/**
+ * Per-thread CPU ticks for some pids, keyed "pid:tid" -> { pid, name, ticks }. WHY (2026-11-29): the engine used ~34% of
+ * a core while its JavaScript thread was ~97% idle, so the cost was in its helper threads (file I/O pool, IPC, ...);
+ * thread names (/proc/<pid>/task/<tid>/comm) say which.
+ */
+export function threadSnapshot(pids) {
+  const m = new Map();
+  for (const pid of pids) {
+    let tids = [];
+    try { tids = readdirSync(`/proc/${pid}/task`); } catch { continue; }
+    for (const tid of tids) {
+      try {
+        const ticks = parseStatTicks(readFileSync(`/proc/${pid}/task/${tid}/stat`, 'utf8'));
+        const name = readFileSync(`/proc/${pid}/task/${tid}/comm`, 'utf8').trim();
+        m.set(`${pid}:${tid}`, { pid, name, ticks });
+      } catch { /* exited */ }
+    }
+  }
+  return m;
+}
+
+/** CPU % per (pid, thread name), threads of one name summed (pools have many). Pure. Top `top`, busiest first. */
+export function threadPercent(before, after, seconds, top = 10) {
+  const sums = new Map();
+  for (const [k, a] of after) {
+    const b = before.get(k); if (!b) continue;
+    const key = `${a.pid}\u0000${a.name.replace(/\d+$/, '')}`;
+    sums.set(key, (sums.get(key) ?? 0) + ((a.ticks - b.ticks) / HZ / seconds) * 100);
+  }
+  return [...sums].map(([k, pct]) => { const [pid, name] = k.split('\u0000'); return { pid: Number(pid), name, pct: Math.round(pct * 10) / 10 }; })
+    .filter((r) => r.pct > 0).sort((x, y) => y.pct - x.pct).slice(0, top);
+}

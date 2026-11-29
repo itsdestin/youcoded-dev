@@ -31,7 +31,7 @@ import { connect } from './cdp.mjs';
 import { waitForSessionReady } from './scenario-workload.mjs';
 import { readRendererInfo } from './gpu.mjs';
 import { installTheme, parseCell } from './gpu-cost.mjs';
-import { cpuSnapshot, cpuPercent, procType } from './procs.mjs';
+import { cpuSnapshot, cpuPercent, procType, threadSnapshot, threadPercent } from './procs.mjs';
 import { eventRecorder } from './realism-page.mjs';
 import { analyseRun } from './realism.mjs';
 import { humanAimMs, humanGapMs, humanHoldMs, humanPlan, rng } from './realism-stats.mjs';
@@ -270,7 +270,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
   const roleOf = new Map(pids.map((pid) => [pid, procType(pid)]));
   // A renderer CPU profile only when asked: sampling costs the page time, so a profiled leg's numbers are not comparable.
   const profiling = ctx.opts.profile ? await startProfile(ctx) : null;
-  const cpu0 = cpuSnapshot(pids), t0 = process.hrtime.bigint();
+  const cpu0 = cpuSnapshot(pids), threads0 = threadSnapshot(pids), t0 = process.hrtime.bigint();
   const startEpoch = Date.now();
   let tracer = traceFromStart ? await startTrace(app).catch((e) => { ctx.notes.push(`trace not started: ${e.message}`); return null; }) : null;
   return {
@@ -289,8 +289,11 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       let stallRows = null;
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
       const roles = cpuByRole(cpuP.perPid, roleOf);
+      // Busiest threads of the app's own processes, each labelled with its process role.
+      const threads = threadPercent(threads0, threadSnapshot(pids), Number(process.hrtime.bigint() - t0) / 1e9, 30)
+        .filter((t) => roleOf.get(t.pid) !== 'fake-claude').slice(0, 12).map((t) => ({ role: roleOf.get(t.pid) ?? 'other', thread: t.name, pct: t.pct }));
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -515,7 +518,7 @@ async function runLeg(leg, opts, shared) {
     res.sessionsOpen = ctx.ids.length;
     const raw = await SCENARIOS[leg.scenario](ctx);
     res.metrics = legMetrics(leg.scenario, raw);
-    res.detail = { profile: raw.profile, traceTop: raw.traceTop, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    res.detail = { profile: raw.profile, traceTop: raw.traceTop, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
   } catch (e) {
     res.reason = String(e?.message ?? e);

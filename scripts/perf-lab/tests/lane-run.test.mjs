@@ -126,3 +126,10 @@ test('trace summary: browser work summed by name on the page and graphics thread
   assert.deepEqual(t.VizCompositorThread, [{ name: 'Draw', ms: 4, count: 1 }]);
   assert.equal(t.ThreadPoolForegroundWorker, undefined);
 });
+
+test('threads: CPU per process and thread name, pools summed, busiest first', async () => {
+  const { threadPercent } = await import('../procs.mjs');
+  const before = new Map([['1:1', { pid: 1, name: 'youcoded', ticks: 0 }], ['1:2', { pid: 1, name: 'ThreadPoolForeg1', ticks: 0 }], ['1:3', { pid: 1, name: 'ThreadPoolForeg2', ticks: 0 }], ['2:9', { pid: 2, name: 'Chrome_ChildIOT', ticks: 0 }]]);
+  const after = new Map([['1:1', { pid: 1, name: 'youcoded', ticks: 100 }], ['1:2', { pid: 1, name: 'ThreadPoolForeg1', ticks: 150 }], ['1:3', { pid: 1, name: 'ThreadPoolForeg2', ticks: 100 }], ['2:9', { pid: 2, name: 'Chrome_ChildIOT', ticks: 0 }], ['1:4', { pid: 1, name: 'new', ticks: 5 }]]);
+  assert.deepEqual(threadPercent(before, after, 10), [{ pid: 1, name: 'ThreadPoolForeg', pct: 25 }, { pid: 1, name: 'youcoded', pct: 10 }]);
+});
