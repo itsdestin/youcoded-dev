@@ -188,7 +188,7 @@ echo BUILD_OK ${side}
 `;
 }
 
-/** Start lane-run detached (it survives an SSH drop) with sleep blocked; the laptop polls for its exit-code file. */
+/** Start lane-run detached (it survives an SSH drop) with sleep and screen lock held off; the laptop polls for its exit-code file. */
 export function startScript(id, o, display) {
   const R = runDir(id);
   const args = [
@@ -206,8 +206,8 @@ cat > "$R/start.sh" <<'EOS'
 set -u
 R="$1"
 cd "$R/ws"
-# systemd-inhibit blocks sleep and idle for as long as the run lasts.
-systemd-inhibit --what=sleep:idle --who=perf-lab --why="realistic performance test" --mode=block env DISPLAY=${q(display.display)}${xauth} node "$R/ws/scripts/perf-lab/lane-run.mjs" ${args}
+# hold-awake.py keeps the desktop awake and its screen unlocked for as long as the run lasts (systemd-inhibit is refused over SSH).
+python3 "$R/ws/scripts/perf-lab/hold-awake.py" env DISPLAY=${q(display.display)}${xauth} node "$R/ws/scripts/perf-lab/lane-run.mjs" ${args}
 echo $? > "$R/exit-code"
 EOS
 # setsid + nohup: the run outlives a dropped SSH connection.
@@ -244,7 +244,7 @@ echo "NODE=$(node -v 2>/dev/null || echo missing)"
 echo "WEBSOCKET=$(node -e "process.stdout.write(typeof WebSocket==='function'?'yes':'no')" 2>/dev/null || echo no)"
 echo "GIT=$(git --version 2>/dev/null || echo missing)"
 echo "NPM=$(npm -v 2>/dev/null || echo missing)"
-echo "INHIBIT=$(command -v systemd-inhibit >/dev/null && echo yes || echo no)"
+echo "INHIBIT=$(python3 -c 'import dbus; dbus.SessionBus().get_object("org.freedesktop.PowerManagement", "/org/freedesktop/PowerManagement/Inhibit")' >/dev/null 2>&1 && echo yes || echo no)"
 echo "GPU=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null | head -n1 || echo none)"
 echo "FREE_GB=$(df -P "$HOME" | awk 'NR==2{printf "%d", $4/1048576}')"
 envof() { systemctl --user show-environment 2>/dev/null | sed -n "s/^$1=//p" | head -n1; }
@@ -273,7 +273,7 @@ export function parseDoctor(stdout) {
     { name: 'Node (22 or newer, needed for the lab)', ok: major >= 22 && kv.WEBSOCKET === 'yes', detail: `${kv.NODE ?? 'missing'}, built-in WebSocket ${kv.WEBSOCKET ?? '?'}` },
     { name: 'git', ok: !!kv.GIT && kv.GIT !== 'missing', detail: kv.GIT ?? 'missing' },
     { name: 'npm', ok: !!kv.NPM && kv.NPM !== 'missing', detail: kv.NPM ?? 'missing' },
-    { name: 'Sleep blocker (systemd-inhibit)', ok: kv.INHIBIT === 'yes', detail: kv.INHIBIT ?? '?' },
+    { name: 'Sleep blocker (desktop power manager over the session bus)', ok: kv.INHIBIT === 'yes', detail: kv.INHIBIT ?? '?' },
     { name: 'Graphics card', ok: !!kv.GPU && kv.GPU !== 'none', detail: kv.GPU ?? 'none' },
     { name: 'Free disk (15 GB or more)', ok: free >= 15, detail: `${free} GB free` },
     { name: 'Graphical session (screen to drive)', ok: !!kv.DISPLAY, detail: kv.DISPLAY ? `DISPLAY ${kv.DISPLAY}${kv.WAYLAND_DISPLAY ? `, Wayland ${kv.WAYLAND_DISPLAY}` : ''}, screen access ${kv.XAUTHORITY_SET}` : 'none found: nobody signed in at the desktop?' },

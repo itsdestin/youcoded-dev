@@ -1758,7 +1758,7 @@ scenarios), `lane-page.mjs` (in-page helper), `lane-measure.mjs` (raw readings t
 - Fixture settings: analytics off (env), no sync configured, remote-access server off, automatic update install off. The
   app may still make its own read-only update or registry checks; this is not proven off at the network level.
 - Everything lives in one folder, deleted at the end (and after a failure, unless `--keep-remote`). A sweep at the start removes
-  `run-*` folders older than a day, inside `~/perf-lab-runs` only. Sleep is blocked with `systemd-inhibit` for the run.
+  `run-*` folders older than a day, inside `~/perf-lab-runs` only. Sleep and screen lock are held off for the run by `hold-awake.py`, which asks the desktop's power manager over the session bus (`systemd-inhibit` is refused from SSH).
 - Only runs when started by hand. It takes over the desktop's screen while running.
 
 **How to run.**

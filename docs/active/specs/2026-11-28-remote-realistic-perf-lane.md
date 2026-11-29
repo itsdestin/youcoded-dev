@@ -37,7 +37,7 @@ It reproduces the conditions where YouCoded actually hitches on Destin's machine
 2. **The desktop prepares, in a throwaway folder:**
    - checks out both commits from GitHub and builds each one;
    - makes a fixture HOME (see "What history it uses");
-   - blocks sleep for the length of the run (`systemd-inhibit`).
+   - keeps the desktop awake and its screen unlocked for the length of the run (`hold-awake.py`, through the desktop's own power manager; `systemd-inhibit` is refused over SSH).
 3. **It runs each scenario 3 times per build, alternating builds** (A, B, A, B…) so drift in the machine's state does not favour one side:
    - **Type while others work:** a fresh chat with the heavy particle-and-glass theme. A typing pattern is played into it while 4 of 16 Claude Code chats stream fake replies from `fake-claude.cjs` (no real model, no cost, no network).
    - **Open every menu:** session menu, model picker, folder picker and ||| menu, 10 times each, first open and repeat opens.

@@ -25,7 +25,7 @@ test('--dry-run prints every remote command and executes nothing (no ssh, no tar
   assert.equal(r.status, 0, r.stderr);
   for (const id of ['guard', 'sweep', 'mkdir', 'upload', 'sources', 'build-baseline', 'build-candidate', 'start', 'cleanup']) assert.match(r.stdout, new RegExp(`### ${id}:`));
   assert.match(r.stdout, /DRY RUN: nothing is executed/);
-  assert.match(r.stdout, /systemd-inhibit --what=sleep:idle/);
+  assert.match(r.stdout, /hold-awake\.py/);
 });
 
 test('the safety check is the first step, and nothing is created before it', () => {
