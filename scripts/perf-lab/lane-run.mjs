@@ -529,6 +529,9 @@ async function runLeg(leg, opts, shared) {
       try { await warm.cdp.evaluate(`new Promise((ok) => { const t0 = performance.now(); (function tick() { if (performance.getEntriesByName('yc:sessions-listed').length || performance.now() - t0 > 30000) return ok(true); setTimeout(tick, 50); })(); })`); await sleep(2000); }
       finally { await warm.kill(); }
       writeFileSync(fixture.perfLog, '');
+      // Did the warm-up leave a compiled-code cache behind (youcoded compile-cache-dir.ts)? Said in the notes, so a launch
+      // number that did not improve comes with its reason.
+      try { const out = execFileSync('bash', ['-c', `find "${fixture.home}/.cache" -path '*compile-cache*' -type f | wc -l; du -sk "${fixture.home}/.cache" 2>/dev/null | cut -f1`], { encoding: 'utf8' }).trim().split('\n'); res.notes.push(`compile cache after warm-up: ${out[0]} files, .cache ${out[1]} KB`); } catch { /* note only */ }
     }
     const launching = launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect${bootProfiled ? '-brk' : ''}=127.0.0.1:${enginePort(opts)}`] : [] });
     let bootProfile = null;
