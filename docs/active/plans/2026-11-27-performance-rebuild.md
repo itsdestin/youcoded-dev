@@ -15,7 +15,7 @@ Every slowdown found belongs to one of six classes. Each class gets **one mechan
 
 The plan prefers deleting work over adding machinery. The review showed that several first-draft fixes would have rebuilt things the code already does well, so **every fix is now gated on a measurement or a proven cause**, and nothing is built speculatively.
 
-## Progress (2026-11-28)
+## Progress (2026-11-29)
 
 | Item | State |
 |---|---|
@@ -28,6 +28,12 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | Menu entrance uses transform instead of margin-top; guard: no keyframe animates layout | Built |
 | Realistic desktop test (Phase 0.3) | **Validity check passed** 2026-11-28 (run-20261129T012304-983a, 3 runs per build): before youcoded#803 vs after, typing with 4 chats streaming: engine stalls 7 -> 1, time frozen 1405 -> 153 ms, IPC replies over 0.1 s 6 -> 0, engine CPU 16.2% -> 6.7%. Fixes on the way: fixture native store at real size, SSH-proof sleep hold, user-service launch, engine CPU metric. Frame delivery still unmeasured (trace returned nothing; failure now recorded). |
 | Keychain launch freeze | **Merged** (youcoded#807). The helper process makes the first wallet call; the main process touches the wallet only after a yes. Measured: 4.5-7.8 s at laptop login, 50 s on a cold desktop wallet. The busctl warm-up did not help and is gone. |
+| Namer folder walk per streamed event | **Merged** (youcoded#808). Engine profile on the lane: `namingIdentity` → `isNativeSessionId` → readdir+lstat of all 1,820 native session files per event. Typing with 4 chats streaming: engine CPU 34.3% -> 30.5%, whole app 85.1% -> 76.8%. |
+| Per-event trap test | Built: `create-runtime.test.ts` drives the record AND the namer for 17 Claude Code chats x 60 events and counts folder listings (must be 0); seen red with the old check. `verify.sh` runs it and the blocking-call ratchet on every related run. |
+| Theme cost split (lane, typing, same build) | Particles off: -11 points (page -4, graphics -4.5, engine -3). Blur off: -6 (graphics). Reduced effects: -16. **Idle: particles off 33% -> 1.4% of a core** — the whole idle cost; a look decision for Destin. |
+| Hidden chats' scroll-fade animations | Built, measuring: 366 scroll-linked animations ran in hidden panes while typing in an empty chat; `[aria-hidden]` panes now stop them. |
+| Launch | Desktop lane: usable in ~0.9 s (code 0.5 s, window 0.66 s, first paint 0.9-1.0 s). Laptop field log: 6-11 s, mostly the keychain freeze (#807). Compile cache: first version 0.1 s SLOWER (Electron never saved it); now saved right after startup, re-measuring. |
+| Release go/no-go reads the field log | Built (youcoded-admin branch), awaiting Destin. |
 | New finding: launch `8a74e48a` stalls on a **5 s** rhythm (65% at one phase, 371/hour), cause unknown | Next: the stall profiler also saves one profile of a short (≥300 ms) stall per 10 minutes, under its own small file cap, to name it |
 
 ## The six classes
