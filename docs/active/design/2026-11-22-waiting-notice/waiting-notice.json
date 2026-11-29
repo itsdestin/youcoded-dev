@@ -2868,9 +2868,8 @@
     {
      "id": "g-held-else",
      "call": "Held back in a chat you aren't in",
-     "why": "A short floating notice names the chat.",
-     "picture": "pictures/a/dev-toast-held-elsewhere.png",
-     "picture_name": "Now"
+     "why": "No floating notice any more: the held-back notice waits in that chat's own strip until you open it.",
+     "resolved": "Dropped the floating notice, as you asked in chat."
     },
     {
      "id": "g-cant",
@@ -3340,14 +3339,6 @@
    "path": "The strip when Claude is waiting on a question",
    "headline": "Message held back",
    "screen": "wording/dev-toast-strip-held.html"
-  },
-  {
-   "id": "WD-held-else",
-   "words": true,
-   "surface": "Notices",
-   "path": "The floating notice naming the chat",
-   "headline": "Held back in another chat",
-   "screen": "wording/dev-toast-held-elsewhere.html"
   },
   {
    "id": "WD-send-unsure",
