@@ -534,6 +534,9 @@ async function runLeg(leg, opts, shared) {
     if (res.theme.theme !== 'devils-garden' || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
     res.sessionsOpen = ctx.ids.length;
     const raw = await SCENARIOS[leg.scenario](ctx);
+    // What is still animating at the end of the leg. WHY (2026-11-29): at idle the page spent ~10% of a core in the browser's
+    // own per-frame work with almost no app code running, which is what running CSS animations cost; this names them.
+    res.animations = await cdp.evaluate(`(() => { const out = {}; for (const a of document.getAnimations()) { if (a.playState !== 'running') continue; const t = a.effect && a.effect.target; const k = (a.animationName || a.constructor.name) + ' @ ' + (t ? (t.tagName.toLowerCase() + (t.className && typeof t.className === 'string' ? '.' + t.className.trim().split(/\\s+/).slice(0, 3).join('.') : '')) : '?'); out[k] = (out[k] || 0) + 1; } return Object.entries(out).sort((a, b) => b[1] - a[1]).slice(0, 15); })()`).catch((e) => [['error', e.message]]);
     res.metrics = legMetrics(leg.scenario, raw);
     res.detail = { launch: res.launch ?? null, profile: raw.profile, traceTop: raw.traceTop, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
