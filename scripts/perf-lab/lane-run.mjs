@@ -152,8 +152,19 @@ async function startTrace(app) {
   const done = new Promise((ok) => { finish = ok; });
   browser.on('Tracing.dataCollected', (p) => { for (const e of p.value ?? []) { if (trace.events.length < 150_000) trace.events.push(e); else trace.truncated = true; } });
   browser.on('Tracing.tracingComplete', (p) => { trace.complete = !p?.stream && p?.dataLossOccurred === false; finish(); });
+  // WHY the 90 s wait and the recorded error (2026-11-28, first desktop run: 0 events, never complete, and no note saying why):
+  // the old 10 s wait may be too short to drain 90 s of a busy app, and a failed Tracing.end was swallowed. Now any failure is
+  // written to the leg's notes, so a missing frame count always comes with its reason.
   await browser.send('Tracing.start', { categories: 'devtools.timeline,blink,cc,viz,gpu,disabled-by-default-devtools.timeline.frame', options: 'record-as-much-as-possible', transferMode: 'ReportEvents' });
-  return { async stop() { try { await browser.send('Tracing.end'); await Promise.race([done, sleep(10_000)]); } finally { browser.close(); } return trace; } };
+  return {
+    async stop() {
+      try {
+        await browser.send('Tracing.end');
+        if (await Promise.race([done.then(() => 'done'), sleep(90_000).then(() => 'timeout')]) === 'timeout') trace.error = `trace did not finish within 90 s (${trace.events.length} events so far)`;
+      } catch (e) { trace.error = `trace end failed: ${e?.message ?? e}`; } finally { browser.close(); }
+      return trace;
+    },
+  };
 }
 
 async function startWindow(ctx, { traceFromStart = true } = {}) {
@@ -171,6 +182,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       const R = await cdp.evaluate('window.__rl.read()');
       const ipc = await readIpcStallProbe(cdp).catch(() => null);
       const trace = tracer ? await tracer.stop() : null;
+      if (trace?.error) ctx.notes.push(trace.error);
       const cpuP = cpuPercent(cpu0, cpuSnapshot(app.family()), Number(process.hrtime.bigint() - t0) / 1e9);
       // The engine is the family member Electron started without a --type= switch (renderers, GPU and utilities all carry one).
       const enginePid = pids.find((pid) => { try { return !readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes('--type='); } catch { return false; } });
@@ -178,7 +190,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       // The app's own freeze rows for this leg's window (engine stalls, same detector as the in-app recorder).
       let stallRows = null;
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated } : null, cpuPct: cpuP.totalPct, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, cpuPct: cpuP.totalPct, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
