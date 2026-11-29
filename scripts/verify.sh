@@ -264,6 +264,16 @@ if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
   REL+=("${SCANNERS[@]:-}")
 fi
 
+# Performance traps, on every related run. WHY (perf plan 2026-11-27, Phase 4): a per-event folder walk shipped three
+# times in three different files (youcoded#803, #808 and the record's live source); each lives OUTSIDE the trap's
+# import graph often enough (ipc-handlers.ts, transcript watchers) that `vitest related` would skip the test that
+# catches it. create-runtime.test.ts counts folder listings while chats stream; main-blocking-calls.test.ts is the
+# blocking-call ratchet. Together ~1.5 s.
+PERF_TRAPS=(tests/create-runtime.test.ts tests/main-blocking-calls.test.ts)
+if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
+  for t in "${PERF_TRAPS[@]}"; do [[ -f "$DESKTOP/$t" ]] && REL+=("$t"); done
+fi
+
 # ---------- run the checks, in parallel ----------
 #
 # tsc, vitest, knip and eslint are independent and each takes tens of seconds,
