@@ -1,0 +1,3 @@
+#!/bin/zsh
+D=/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/youcoded/desktop
+cd $D && VITE_CONFIG_NATIVE_IGNORE_WARNING=true timeout ${TMO:-580} node_modules/.bin/vitest run --config /home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-6/vitest.r6.config.ts "$@" 2>&1 | grep -v "^$" | tail -${TAILN:-60}

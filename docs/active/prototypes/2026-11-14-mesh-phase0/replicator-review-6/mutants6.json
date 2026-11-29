@@ -1,0 +1,170 @@
+[
+ {
+  "id": "N1",
+  "file": "serve.ts",
+  "old": "if (!peer.wantsIn.take()) { ctx.bump('want-rate-limited'); return; }",
+  "new": "/* mutated: no wantsIn limit */"
+ },
+ {
+  "id": "N2",
+  "file": "receive.ts",
+  "old": "if (!peer.introOut.take()) { ctx.bump('intro-ask-rate-limited'); return; }",
+  "new": "/* mutated */"
+ },
+ {
+  "id": "N3",
+  "file": "replicator.ts",
+  "old": "if (lastHave !== undefined && lastAt !== undefined && opts.haveLines <= lastHave && nowE - lastAt < WANT_GAP_MS) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "N4",
+  "file": "replicator.ts",
+  "old": "if (!opts.solicit && opts.haveLines !== undefined && !opts.restart) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "N5",
+  "file": "replicator.ts",
+  "old": "run.pushedThrough = run.pushedThrough === null ? head.lines : Math.min(run.pushedThrough, head.lines);",
+  "new": "if (run.pushedThrough === null) run.pushedThrough = head.lines;"
+ },
+ {
+  "id": "N6",
+  "file": "replicator.ts",
+  "old": "const wait = Math.min(30_000 * 2 ** (run.moveAttempts - 1), 1_800_000);",
+  "new": "const wait = 30_000;"
+ },
+ {
+  "id": "N7",
+  "file": "replicator.ts",
+  "old": "if (run.selfForking && run.moveAttempts >= 3) return early('stuck',",
+  "new": "if (false) return early('stuck',"
+ },
+ {
+  "id": "N8",
+  "file": "replicator.ts",
+  "old": "if (this.#moveRetryPending.has(rk)) return; this.#moveRetryPending.add(rk);",
+  "new": "this.#moveRetryPending.add(rk);"
+ },
+ {
+  "id": "N9",
+  "file": "replicator.ts",
+  "old": "run.selfForking = false; run.moveAttempts = 0; run.moveError = null;",
+  "new": "run.selfForking = false;"
+ },
+ {
+  "id": "N10",
+  "file": "replicator.ts",
+  "old": "if (hd && hd.lines >= hx.lines && (await store.hashAt(lv.local, 0, hx.lines).catch(() => null /* benign: see above */)) === hx.hash) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "N11",
+  "file": "replicator.ts",
+  "old": "const p = lo; if (p >= hx.lines) { this.#unlisted.delete(xk); return; }",
+  "new": "const p = lo;"
+ },
+ {
+  "id": "N12",
+  "file": "replicator.ts",
+  "old": "if (!(await this.isPrefixOf(wv.local, h2, x, hx))) throw new Error('recovered version holds other lines than the copy; nothing is appended onto it');",
+  "new": "/* mutated */"
+ },
+ {
+  "id": "N13",
+  "file": "replicator.ts",
+  "old": "if (made >= MAX_RECOVER_PER_START) break; made++;",
+  "new": "made++;"
+ },
+ {
+  "id": "N14",
+  "file": "replicator.ts",
+  "old": "for (const f of found) this.#orphanIds.add(f.x.toString('hex')); this.#reserveForOrphans();",
+  "new": "/* mutated: orphans not reserved */"
+ },
+ {
+  "id": "N15",
+  "file": "replicator.ts",
+  "old": "return n > 0 ? { ...st, unlistedCopies: n } : st;",
+  "new": "return st;"
+ },
+ {
+  "id": "N16",
+  "file": "replicator.ts",
+  "old": "const token = `${this.#ctx.crypto.self.toString('hex')}:recovered:${xk.slice(0, 32)}`;",
+  "new": "const token = `${this.#ctx.crypto.self.toString('hex')}:recovered:${xk.slice(0, 32)}:${Date.now()}`;"
+ },
+ {
+  "id": "N17",
+  "file": "replicator.ts",
+  "old": "let lo = 0; let hi = Math.min(hx.lines, ha.lines);",
+  "new": "let lo = 0; let hi = 0;"
+ },
+ {
+  "id": "N18",
+  "file": "receive.ts",
+  "old": "if (!iAmWriter && usedBytes + newBytes > ctx.writerBytesBudget) { ctx.bump('writer-bytes-over-budget'); run.stuck = 'writer-over-byte-budget'; return; }",
+  "new": "/* mutated */"
+ },
+ {
+  "id": "N19",
+  "file": "receive.ts",
+  "old": "if (!iAmWriter) ctx.writerBytes.set(wkey, usedBytes + newBytes);",
+  "new": "/* mutated */"
+ },
+ {
+  "id": "N20",
+  "file": "replicator.ts",
+  "old": "this.#ctx.clock.now() - (run.wantAt.get(`cs:${wp.hex}`) ?? -Infinity) >= STALE_ASK_REPEAT_MS",
+  "new": "!run.rewanted.has(`cover:${wp.hex}`)"
+ },
+ {
+  "id": "N21",
+  "file": "forks.ts",
+  "old": "if (e instanceof RangeError && /too many retired incarnations/.test(e.message)) {",
+  "new": "if (false) {"
+ },
+ {
+  "id": "N22",
+  "file": "directory.ts",
+  "old": "!(this.#covered?.(b.version) ?? false) && (this.#announced.get(b.writer.toString('hex')) ?? 0) + this.#reserved >= MAX_ANNOUNCED_PER_DEVICE",
+  "new": "(this.#announced.get(b.writer.toString('hex')) ?? 0) >= MAX_ANNOUNCED_PER_DEVICE"
+ },
+ {
+  "id": "N23",
+  "file": "replicator.ts",
+  "old": "#orphanTaughtAgain(wire: Buffer): void { let any = false;",
+  "new": "#orphanTaughtAgain(wire: Buffer): void { return; let any = false;"
+ },
+ {
+  "id": "N24",
+  "file": "replicator.ts",
+  "old": "if (hx.lines === 0) { this.#unlisted.delete(xk); return; }",
+  "new": "if (false) { return; }"
+ },
+ {
+  "id": "N25",
+  "file": "replicator.ts",
+  "old": "if (!f.anc) this.#ctx.bump('orphan-unrecoverable');",
+  "new": "/* mutated */"
+ },
+ {
+  "id": "N26",
+  "file": "replicator.ts",
+  "old": "for (let hop = 0; cur && hop < 8; hop++)",
+  "new": "for (let hop = 0; cur && hop < 1; hop++)"
+ },
+ {
+  "id": "N27",
+  "file": "replicator.ts",
+  "old": "if (k <= p) { await settle(); return; }",
+  "new": "if (k <= p) { return; }"
+ },
+ {
+  "id": "N28",
+  "file": "receive.ts",
+  "old": "restart: true }); }",
+  "new": "}); }"
+ }
+]
