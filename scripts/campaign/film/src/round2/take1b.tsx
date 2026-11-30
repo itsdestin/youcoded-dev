@@ -18,7 +18,7 @@ import React from 'react';
 import { AbsoluteFill, Audio, staticFile, useCurrentFrame } from 'remotion';
 import { C, DMSANS, EASE_IN, EASE_IN_OUT, EASE_OUT, FPS, MONO } from '../brand';
 import { EndCard, Line } from '../kit';
-import { LAST_WORD_END, Q } from './take1b-cues';
+import { END_CARD_AT, FILM_FRAMES, LAST_WORD_END, Q } from './take1b-cues';
 import { LOCK_SIZE, Lock, OwnScreen, RealApp, SameScreen, WALL_VARIETY, look, lookFor, r4, tileCenter } from './take1b-screens';
 import { BackWall, DayRoom, Dev, Device, PLANK, PriceTag, Shelves, WORLD, WallGlow, dev } from './take1b-world';
 import TYPE from '../../public/stills/r4/golden-sunbreak-phone-type.json';
@@ -42,8 +42,11 @@ const CUT_PRIVACY = Q.privacy + 0.1;                 // the "own nothing." headl
 // so the words sit on a calm backdrop; the words leave completely; only then does the calm wall give way to the
 // end card, already whole (never a ghost of the headline over the wall, never a half-built card).
 const CALM0 = Q.open - 0.15;
-const END_FADE = Math.max(LAST_WORD_END + 0.2, Q.open + 2.3);    // the headline is gone by here
-const END_CARD = END_FADE + 0.06, END_X = 0.3;                   // then a short dissolve to the end card
+// WHY the card from the score's timing (round 13): the music's name lands two beats after the bar line that
+// follows her last word, so the card comes when the music says the name, and the headline leaves just before
+const END_CARD = END_CARD_AT, END_X = 0.3;                       // a short dissolve to the end card
+const END_FADE = END_CARD - 0.06;                                // the headline is gone by here
+if (END_FADE < Math.max(LAST_WORD_END + 0.2, Q.open + 2.3)) throw new Error('take1b: the end card would come before the headline has had its time');
 // (1) the two moments the TV rearranges every screen
 // WHY TECH a beat early (review: the row-0 pour delay put the snap 0.3 s after "technology" began): the person's shelf
 // lands its snap just as the word starts
@@ -146,7 +149,7 @@ for (const h of HEADS) {
   const words = h.text.split(/\s+/).length;
   if (h.out - h.at < 1.2 + 0.25 * words) throw new Error(`take1b: headline "${h.text}" is up ${(h.out - h.at).toFixed(2)} s, needs ${1.2 + 0.25 * words} s`);
 }
-if (END_CARD + 2.5 > 75) throw new Error('take1b: the end card would be held under 2.5 s');
+if (END_CARD + 2.5 > FILM_FRAMES / FPS) throw new Error('take1b: the end card would be held under 2.5 s');
 if (WALL_VARIETY < 20) throw new Error(`take1b: the wall uses only ${WALL_VARIETY} different stills, needs 20`);
 if (GREET_AT(GREET.length - 1) > Q.aTechnology - 0.3) throw new Error('take1b: the assistant\'s greeting would still be arriving at "A technology"');
 if (LAND - TV_OFF < 0.2) throw new Error('take1b: the person\'s phone would open before their card has left the TV');
@@ -748,7 +751,8 @@ export const Take1B: React.FC = () => {
   const cardMask = 'radial-gradient(ellipse 62% 58% at 50% 48%, transparent 45%, #000 100%)';
   return (
     <AbsoluteFill style={{ background: C.night, overflow: 'hidden' }}>
-      <Audio src={staticFile('audio/voice-take1-lily.wav')} />
+      {/* WHY the whole mix (round 13): her voice and the score were built as one job (film_r13_screens.py) */}
+      <Audio src={staticFile('audio/fairytale-screens-r13.wav')} />
       {/* the room: plum-black (the reviewer found the old plum lifted and muddy), lit a little from above */}
       <AbsoluteFill style={{ background: 'linear-gradient(180deg,#1C1027 0%,#120A1B 55%,#0B0611 100%)' }} />
       {world}

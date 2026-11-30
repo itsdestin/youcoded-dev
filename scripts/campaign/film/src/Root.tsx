@@ -4,6 +4,7 @@ import { FPS } from './brand';
 import { Banner, LinkedIn, LinkedInIcon, Poster, WordmarkAiSheet, type LinkedInProps } from './posters';
 import { Take1 } from './round2/take1';
 import { Take1B } from './round2/take1b';
+import { FILM_FRAMES as T1B_FRAMES } from './round2/take1b-cues';
 import { Take1C } from './round2/take1c';
 import { Take2 } from './round2/take2';
 import { Take3, T3_FRAMES } from './round2/take3';
@@ -51,7 +52,8 @@ export const Root: React.FC = () => (
     {/* WHY 75 s exactly: Destin's length for the fairytale (2026-11-20); the narration ends at 71.5 s. */}
     <Composition id="take1" component={Take1} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} defaultProps={{ narrator: true }} />
     <Composition id="take1-type" component={Take1} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} defaultProps={{ narrator: false }} />
-    <Composition id="take1b" component={Take1B} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} />
+    {/* WHY from the cues (round 13): the storyteller's untightened read runs longer than 75 s */}
+    <Composition id="take1b" component={Take1B} fps={FPS} width={1920} height={1080} durationInFrames={T1B_FRAMES} />
     <Composition id="take1c" component={Take1C} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} />
     <Composition id="take2" component={Take2} fps={FPS} width={1920} height={1080} durationInFrames={60 * FPS} />
     <Composition id="take3" component={Take3} fps={FPS} width={1080} height={1920} durationInFrames={T3_FRAMES} />

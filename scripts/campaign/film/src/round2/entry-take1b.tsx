@@ -4,5 +4,6 @@ import React from 'react';
 import { Composition, registerRoot } from 'remotion';
 import { FPS } from '../brand';
 import { Take1B } from './take1b';
-const Root: React.FC = () => <Composition id="take1b" component={Take1B} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} />;
+import { FILM_FRAMES } from './take1b-cues';
+const Root: React.FC = () => <Composition id="take1b" component={Take1B} fps={FPS} width={1920} height={1080} durationInFrames={FILM_FRAMES} />;
 registerRoot(Root);

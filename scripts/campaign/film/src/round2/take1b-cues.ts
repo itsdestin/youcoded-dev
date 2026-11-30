@@ -1,7 +1,11 @@
 // Take 1B: every cut, reveal and word on screen is pinned to the narrator's recorded word times.
 // WHY: hand-typed seconds drift the moment the voice is re-recorded; a phrase anchor re-times the whole
 // film by itself, and a phrase that disappears from the recording stops the render with a clear message.
-import raw from './take1-words-lily.json';
+// WHY the storyteller's second read (round 13): the narrator Destin chose in round 12 ("story-2"), untightened,
+// with her pauses placed on the music's bars by scripts/campaign/sound/songbook/src/film_r13_screens.py, which
+// writes this word list and take1b-timing.json together. Lily's word list (take1-words-lily.json) stays for take1c
+import raw from './take1-words-storyteller-v2.json';
+import timing from './take1b-timing.json';
 
 type Word = { w: string; start: number; end: number };
 const WORDS = raw as Word[];
@@ -26,6 +30,11 @@ export const at = (phrase: string, nth = 1) => find(phrase, nth).start;
 export const end = (phrase: string, nth = 1) => find(phrase, nth).end;
 /** The last spoken word's end: the end card follows it. */
 export const LAST_WORD_END = WORDS[WORDS.length - 1].end;
+/** When the end card arrives and how long the film runs. WHY from the score: the music's name (the you-co-ded
+ * logo) lands on a bar of the music, so the card is placed from that landing (just before it), not from the
+ * last word alone. */
+export const END_CARD_AT: number = timing.endCard;
+export const FILM_FRAMES: number = timing.frames;
 
 /** Every moment the film uses, by spoken line. WHY one table: the timeline reads like the script. */
 export const Q = {
