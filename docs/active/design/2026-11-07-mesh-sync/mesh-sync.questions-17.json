@@ -1,0 +1,196 @@
+{
+ "title": "Your chats on every device — round 17: 4 rare cases",
+ "key": "mesh-sync-questions-17",
+ "out": "mesh-sync.questions-17.html",
+ "stage": "ask",
+ "steps": [
+  {
+   "id": "G-1",
+   "page": "When something has gone wrong with a device",
+   "intro": "Six independent reviews tried to break the part that keeps chats in step across devices. These four cases are what is left that changes what a person sees. All four are rare: each needs a device to be restored from an old copy, damaged, or tampered with. Nothing here is visible in the app today, because this feature is still switched off. Example used throughout: a chat called 'Trip planning', started on your laptop, also on your phone."
+  },
+  {
+   "id": "R-1",
+   "words": true,
+   "surface": "Chats",
+   "path": "A chat that will not take new messages",
+   "headline": "Your laptop is restored from an old copy and the newest messages of a chat exist nowhere. Should you be able to carry on?",
+   "today": "The laptop knows it once had newer messages in 'Trip planning' than it holds now. It asks your other devices for them. If none has them, the chat refuses new messages for good and says why: the newer messages are missing, and it names any device it has not heard from.",
+   "problem": "It is safe, but it is a dead end. The chat can never be used again, even after you accept the messages are gone. The only way out today is clearing data by hand.",
+   "proposal": "Add one button to that notice: 'Continue in a new chat'. It starts a new chat holding every message the laptop still has. The old chat stays in the list, frozen and readable. If an old device later turns up holding the missing messages, they still arrive in the old chat.",
+   "options": [
+    {
+     "id": "new-chat",
+     "label": "Offer 'Continue in a new chat'",
+     "pros": [
+      "You can keep working straight away.",
+      "Nothing is thrown away. The missing messages can still come back later.",
+      "You choose when to give up waiting. Nothing happens on its own."
+     ],
+     "cons": [
+      "You end up with two chats with similar names: the frozen one and the new one.",
+      "One more button and notice for me to bring you for wording."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep-refusing",
+     "label": "Keep refusing, no button",
+     "pros": [
+      "Nothing new to approve.",
+      "No chance of a second chat appearing."
+     ],
+     "cons": [
+      "The chat is unusable for good.",
+      "A person with no technical skill has no way out."
+     ]
+    },
+    {
+     "id": "forget",
+     "label": "Let the same chat carry on and forget the missing messages",
+     "pros": [
+      "Simplest to use: one chat, it just works again."
+     ],
+     "cons": [
+      "If an old device later turns up with the missing messages, they can no longer be put back in this chat.",
+      "It is the only option where something is given up for good."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-2",
+   "words": true,
+   "surface": "Chats",
+   "path": "Two devices that cannot agree",
+   "headline": "Two devices hold different histories of one chat and neither can prove its own. What should happen?",
+   "today": "This needs two things at once: the laptop was restored from an old copy and then wrote new messages, and the phone, holding the older messages, lost the saved proof that they are genuine. Each device refuses the other's messages. Both show a warning. Nothing is overwritten and nothing is lost.",
+   "problem": "The warning never goes away. The two devices stay out of step on that chat for good, and the person is not offered any way to settle it.",
+   "proposal": "Keep both, automatically, as two chats: 'Trip planning' follows the laptop that writes it, and the phone's older messages appear as a second chat marked as recovered. No question is asked.",
+   "options": [
+    {
+     "id": "keep-both",
+     "label": "Keep both as two chats, no question",
+     "pros": [
+      "The warning clears by itself.",
+      "Every message stays readable on every device.",
+      "Same idea you already approved: one chat, occasionally a copy, nothing lost."
+     ],
+     "cons": [
+      "A second chat appears without you tapping anything.",
+      "You tidy up by deleting the one you do not want."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Ask which device's version to keep",
+     "pros": [
+      "You are in control of what the chat list shows.",
+      "Only one chat stays in the list."
+     ],
+     "cons": [
+      "A question most people cannot answer: they do not know which device is right.",
+      "The side you did not pick is kept on disk but out of sight, so it can be forgotten."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave it: both devices keep warning",
+     "pros": [
+      "Nothing new to approve.",
+      "Nothing moves on its own."
+     ],
+     "cons": [
+      "The warning is permanent.",
+      "The two devices never match on that chat again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-3",
+   "words": true,
+   "surface": "Chats",
+   "path": "A chat stuck on one device",
+   "headline": "Should a stuck chat offer a 'Start this chat over on this device' button?",
+   "today": "In a few rare cases one device's copy of a chat gets stuck, for example after being repaired more than 32 times. The chat says it is stuck and why. There is no button. The way out is clearing data by hand.",
+   "problem": "A person with no technical skill cannot fix it, even though the other devices hold a good copy.",
+   "proposal": "Put a button on the stuck notice: 'Start this chat over on this device'. The device's copy is set aside, kept on disk, not deleted. A fresh copy is fetched from your other devices. You would see the chat reload once.",
+   "options": [
+    {
+     "id": "offer",
+     "label": "Yes, offer the button",
+     "pros": [
+      "One tap fixes a chat that is otherwise unusable on that device.",
+      "The old copy is kept, never deleted."
+     ],
+     "cons": [
+      "If the stuck copy held messages no other device has, they do not come back into the chat. They appear as a separate chat marked as recovered.",
+      "Needs the other devices to be reachable. If none is, the chat stays empty on this device until one is."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "no-button",
+     "label": "No button",
+     "pros": [
+      "Nothing new to approve.",
+      "Nothing can be set aside by a mistaken tap."
+     ],
+     "cons": [
+      "The chat stays stuck on that device.",
+      "Only someone technical can fix it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-4",
+   "words": true,
+   "surface": "Chats",
+   "path": "A recovered chat",
+   "headline": "When a recovered chat could not be checked against the device that wrote it, should the list always say so?",
+   "today": "If the records of a chat are lost but its messages are still on one device's disk, that device now brings the chat back as a 'recovered' chat. Sometimes it can prove the messages are the original writer's. Sometimes it cannot, for example when the proof was lost too. The app records which, but nothing is shown yet. How the label looks comes to you later as drawn designs. This question is only the rule.",
+   "problem": "An unchecked recovered chat could, in the worst case, contain messages slipped in by someone who had got hold of one of your paired devices. Without a mark it would look like any other chat.",
+   "proposal": "Every recovered chat says 'Recovered on <device>'. If it could not be checked, the label also says so, in the list, always.",
+   "options": [
+    {
+     "id": "always",
+     "label": "Always say 'not checked' in the list",
+     "pros": [
+      "You can never mistake an unchecked chat for a normal one.",
+      "Honest by default, which is what earns trust."
+     ],
+     "cons": [
+      "A slightly alarming label on a chat that is almost always genuine.",
+      "A longer label in the chat list, tight on a phone."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "on-tap",
+     "label": "Say 'Recovered' in the list, 'not checked' only when tapped",
+     "pros": [
+      "Calmer list.",
+      "Shorter label."
+     ],
+     "cons": [
+      "The warning is one tap away, so many people will never see it."
+     ]
+    },
+    {
+     "id": "folder",
+     "label": "Put recovered chats in a separate 'Recovered' folder",
+     "pros": [
+      "Nothing surprising appears in the main list."
+     ],
+     "cons": [
+      "You may not find a chat you are looking for.",
+      "One more place to look and to explain."
+     ]
+    }
+   ]
+  }
+ ]
+}
