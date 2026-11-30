@@ -1,0 +1,194 @@
+[
+ {
+  "id": "M1",
+  "file": "serve.ts",
+  "old": "if (free && mine < MAX_SESSIONS_PER_PEER && !(othersWaiting && mine >= share)) return true;",
+  "new": "if (free && mine < MAX_SESSIONS_PER_PEER) return true;"
+ },
+ {
+  "id": "M2",
+  "file": "serve.ts",
+  "old": "|| ctx.serveQueue.filter((q) => q.peer.hex === peer.hex).length >= MAX_QUEUED_PER_PEER)",
+  "new": "|| false)"
+ },
+ {
+  "id": "M3",
+  "file": "serve.ts",
+  "old": "if (ctx.serveQueue.length >= MAX_QUEUED_WANTS ||",
+  "new": "if (false ||"
+ },
+ {
+  "id": "M4",
+  "file": "serve.ts",
+  "old": "ctx.serveQueue = ctx.serveQueue.filter((q) => now - q.at <= QUEUED_WANT_TTL_MS);",
+  "new": "void now;"
+ },
+ {
+  "id": "M5",
+  "file": "serve.ts",
+  "old": "if (n < bestN) { best = i; bestN = n; }",
+  "new": "if (best < 0) { best = i; bestN = n; }"
+ },
+ {
+  "id": "M6",
+  "file": "serve.ts",
+  "old": "if (have >= 0) { ctx.serveQueue[have] = { peer, w, at: ctx.clock.now() }; return false; }",
+  "new": "if (false) { return false; }"
+ },
+ {
+  "id": "M7",
+  "file": "serve.ts",
+  "old": "if (ctx.clock.now() - s.lastProgress >= SESSION_STALL_MS) { releaseSession(ctx, key);",
+  "new": "if (ctx.clock.now() - s.lastProgress >= SESSION_STALL_MS) { ctx.sessions.delete(key);"
+ },
+ {
+  "id": "M8",
+  "file": "replicator.ts",
+  "old": "const lv = await this.localOf(wire); if (!lv) continue;\n      const wk = d.writer.toString('hex'); const bytes = await this.#o.store.versionBytes(lv.local).catch(() => 0);",
+  "new": "const lv = await this.localOf(wire); if (!lv) continue;\n      const wk = d.writer.toString('hex'); const bytes = 0 * (await this.#o.store.versionBytes(lv.local).catch(() => 0));"
+ },
+ {
+  "id": "M9",
+  "file": "replicator.ts",
+  "old": "if (await fs.exists(f)) return;\n    this.#ctx.bump('orphan-quarantined');",
+  "new": "this.#ctx.bump('orphan-quarantined');"
+ },
+ {
+  "id": "M10",
+  "file": "replicator.ts",
+  "old": "if (seen.has(key)) { this.#unlisted.delete(f.x.toString('hex')); this.#ctx.bump('orphan-duplicate-copy'); continue; } seen.add(key);",
+  "new": "seen.add(key);"
+ },
+ {
+  "id": "M11",
+  "file": "replicator.ts",
+  "old": "found.sort((a, b) => (a.x.toString('hex') < b.x.toString('hex') ? -1 : 1));",
+  "new": "void 0;"
+ },
+ {
+  "id": "M12",
+  "file": "replicator.ts",
+  "old": "for (const d of devs) if (this.#ctx.crypto.verify(d, headMessage(wire, pt.lines, pt.hash), pt.sig)) return 'writer-verified';",
+  "new": "for (const d of devs) if (true) return 'writer-verified';"
+ },
+ {
+  "id": "M13",
+  "file": "replicator.ts",
+  "old": "if (pt.lines !== hx.lines || pt.hash.toString('hex') !== hx.hash) continue;",
+  "new": "if (pt.hash.toString('hex') !== hx.hash) continue;"
+ },
+ {
+  "id": "M14",
+  "file": "replicator.ts",
+  "old": "if (pt.lines !== hx.lines || pt.hash.toString('hex') !== hx.hash) continue;",
+  "new": "if (pt.lines !== hx.lines) continue;"
+ },
+ {
+  "id": "M15",
+  "file": "replicator.ts",
+  "old": "const token = this.#directory.describe(idFor(tokenFor(other))) ? tokenFor(other) : tokenFor(origin);",
+  "new": "const token = tokenFor(origin);"
+ },
+ {
+  "id": "M16",
+  "file": "selffork.ts",
+  "old": "return m && m[1] === writer.toString('hex') ?",
+  "new": "return m ?"
+ },
+ {
+  "id": "M17",
+  "file": "wire.ts",
+  "old": "if (parent === null && token !== null && !/^[0-9a-f]+:recovered:(unverified|writer-verified):[0-9a-f]+$/.test(token)) throw new RangeError('fork fields');",
+  "new": "void 0;"
+ },
+ {
+  "id": "M18",
+  "file": "replicator.ts",
+  "old": "return early('stuck', `store-read-failed (${e.code})`);",
+  "new": "/* swallowed */"
+ },
+ {
+  "id": "M19",
+  "file": "replicator.ts",
+  "old": "if (holders.length === 0 && pending.length === 0 && roster.length > unheard.length)",
+  "new": "if (holders.length === 0 && roster.length > unheard.length)"
+ },
+ {
+  "id": "M20",
+  "file": "replicator.ts",
+  "old": "if (holders.length === 0 && pending.length === 0 && roster.length > unheard.length)",
+  "new": "if (pending.length === 0 && roster.length > unheard.length)"
+ },
+ {
+  "id": "M21",
+  "file": "replicator.ts",
+  "old": "if (!ok) sawFull = true; else if (sawFull) {",
+  "new": "if (!ok) sawFull = true; else {"
+ },
+ {
+  "id": "M22",
+  "file": "replicator.ts",
+  "old": "if (mark) out = { ...out, recovered: { by: mark.by, origin: mark.origin } };",
+  "new": "void mark;"
+ },
+ {
+  "id": "M23",
+  "file": "serve.ts",
+  "old": "if (free && mine < MAX_SESSIONS_PER_PEER && !(othersWaiting",
+  "new": "if (free && !(othersWaiting"
+ },
+ {
+  "id": "M24",
+  "file": "serve.ts",
+  "old": "if (n >= MAX_SESSIONS_PER_PEER || (othersWaiting && n >= shareOf(ctx, pk))) continue;",
+  "new": "void 0;"
+ },
+ {
+  "id": "M25",
+  "file": "replicator.ts",
+  "old": "if (made >= (this.#o.maxRecoverPerStart ?? MAX_RECOVER_PER_START)) break;",
+  "new": "void 0;"
+ },
+ {
+  "id": "M26",
+  "file": "replicator.ts",
+  "old": "const contentKey = createHash('sha256').update(`${hx.lines}:${hx.hash}`).digest('hex').slice(0, 32);",
+  "new": "const contentKey = xk.slice(0, 32);"
+ },
+ {
+  "id": "M27",
+  "file": "replicator.ts",
+  "old": "if (hx.lines === 0) { this.#unlisted.delete(xk); this.#ctx.bump('orphan-empty-skipped'); return; }",
+  "new": "void 0;"
+ },
+ {
+  "id": "M28",
+  "file": "wire.ts",
+  "old": "if (parent !== null && token === null) throw new RangeError('fork fields');",
+  "new": "void 0;"
+ },
+ {
+  "id": "M29",
+  "file": "replicator.ts",
+  "old": "{ this.#unlisted.delete(xk); this.#ctx.bump('orphan-represented'); return; } }",
+  "new": "{ void 0; } }"
+ },
+ {
+  "id": "M30",
+  "file": "replicator.ts",
+  "old": "if (!d || d.writer.equals(this.#ctx.crypto.self)) continue;\n      const lv",
+  "new": "if (!d) continue;\n      const lv"
+ },
+ {
+  "id": "M31",
+  "file": "replicator.ts",
+  "old": "if (x.damaged || x.chatId === null) { await this.noteQuarantined(x.version.toString('hex'), x.damaged ?? 'unreadable meta'); continue; }",
+  "new": "void 0;"
+ },
+ {
+  "id": "M32",
+  "file": "serve.ts",
+  "old": "const share = shareOf(ctx, peer.hex);",
+  "new": "const share = 99;"
+ }
+]
