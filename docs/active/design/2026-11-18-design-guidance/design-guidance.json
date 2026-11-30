@@ -839,7 +839,231 @@
           }
         }
       ],
-      "reopened": "You picked situations in the side panel, and asked to try the picture on the right with the facts on the left, and the where-it-is trail as the popup's title."
+      "resolved": "Facts left, picture right. Your questions about the labels and the situations are the two topics after this one, both with new drawings."
+    },
+    {
+      "id": "K-5",
+      "words": true,
+      "surface": "Work board",
+      "path": "Surfaces tab → a surface",
+      "headline": "Which facts earn a place in a surface's popup?",
+      "calls": [
+        {
+          "id": "f-job",
+          "call": "Keep: what it is for",
+          "why": "The one line saying the surface's job. It is the fastest way to know what you are looking at.",
+          "more": {
+            "today": "Shown under the title.",
+            "problem": "None.",
+            "change": "Stays at the top of the left column."
+          }
+        },
+        {
+          "id": "f-template",
+          "call": "Keep: its surface template",
+          "why": "The card naming the template it follows, with its picture. Click it to see the template and every surface using it.",
+          "more": {
+            "today": "Added in this rebuild.",
+            "problem": "None.",
+            "change": "Stays under the job line."
+          }
+        },
+        {
+          "id": "f-situations",
+          "call": "Keep: situations",
+          "why": "Every version of the surface you can view. Their explanations are the next topic.",
+          "more": {
+            "today": "A strip under the picture.",
+            "problem": "They were not explained.",
+            "change": "A list in the left column, each one explained."
+          }
+        },
+        {
+          "id": "f-work",
+          "call": "Keep, only when there is some: work changing it",
+          "why": "Open work items that will change this surface, so you know a picture may soon be out of date.",
+          "more": {
+            "today": "Always shown, usually saying there is nothing.",
+            "problem": "An empty heading is dead space.",
+            "change": "Shown only when a work item names this surface."
+          }
+        },
+        {
+          "id": "f-kind",
+          "call": "Cut: kind (popup, full screen, menu)",
+          "why": "What sort of surface it is. Used to group surfaces on the tab.",
+          "more": {
+            "today": "A label in the popup.",
+            "problem": "The template card already says it, more precisely.",
+            "change": "Kept as the tab's grouping, gone from the popup."
+          }
+        },
+        {
+          "id": "f-place",
+          "call": "Cut: place (Leaving & updating)",
+          "why": "Which part of the app it belongs to. Used to group surfaces on the tab.",
+          "more": {
+            "today": "A label in the popup.",
+            "problem": "The where-it-is title already says where it lives.",
+            "change": "Kept as a filter on the tab, gone from the popup."
+          }
+        },
+        {
+          "id": "f-clicks",
+          "call": "Cut: clicks to reach",
+          "why": "How many clicks from the main window.",
+          "more": {
+            "today": "A label in the popup.",
+            "problem": "The where-it-is title shows the same path, step by step.",
+            "change": "Gone from the popup."
+          }
+        },
+        {
+          "id": "f-flags",
+          "call": "Cut: has typing, phone version, error picture",
+          "why": "Filters for finding surfaces on the tab.",
+          "more": {
+            "today": "Labels in the popup.",
+            "problem": "Phone and error versions already appear in the situations list; typing tells you little.",
+            "change": "Kept as filters on the tab, gone from the popup."
+          }
+        },
+        {
+          "id": "f-first",
+          "call": "Keep when true: shown only before first use",
+          "why": "Marks screens that only appear during first-time setup.",
+          "more": {
+            "today": "A label in the popup.",
+            "problem": "Without it, a setup screen looks like one you could reach any time.",
+            "change": "A short line under the job line, only on those screens."
+          }
+        }
+      ]
+    },
+    {
+      "id": "K-6",
+      "words": true,
+      "visual": true,
+      "surface": "Work board",
+      "path": "Surfaces tab → a surface → situations",
+      "headline": "How should each situation explain itself?",
+      "today": "Situations are names only: Usual, Bare, Meta unreadable. Nothing says what each one is or when someone would meet it.",
+      "checked": "Read the screen list in the app's workbench 2026-11-30: situations carry only a name and a note in the code.",
+      "problem": "You cannot tell what Bare or Meta unreadable means, or how it differs from Usual, without asking.",
+      "proposal": "Every situation gets two short lines written once: what it is, and when someone meets it. A check fails a new situation that has none. Both drawings use the trimmed facts.",
+      "options": [
+        {
+          "id": "line-under",
+          "label": "A card under the picture",
+          "recommended": true,
+          "picture": "pictures/kit4-Q7.png",
+          "summary": "The chosen situation's two lines sit in a card under the picture. Hover any situation in the list to read its line before clicking.",
+          "pros": [
+            "The list stays short, so all situations fit without scrolling.",
+            "The explanation sits right beside the picture it describes.",
+            "Room for both lines: what it is and when."
+          ],
+          "cons": [
+            "You see one explanation at a time, or hover to read others."
+          ],
+          "reuse": {
+            "from": [
+              "Surfaces popup: picture, situations list",
+              "Card style used across the Work board",
+              "Hover notes already on the board"
+            ],
+            "new": [
+              "Situation card under the picture"
+            ]
+          }
+        },
+        {
+          "id": "line-in-rows",
+          "label": "A line in every row",
+          "picture": "pictures/kit4-Q8.png",
+          "summary": "Each situation's row carries its what-it-is line under its name.",
+          "pros": [
+            "Every situation compared at a glance."
+          ],
+          "cons": [
+            "Rows get tall: seven situations already run off the bottom and scroll.",
+            "Only one line fits, so when you'd meet it is left out."
+          ],
+          "reuse": {
+            "from": [
+              "Surfaces popup: situations list"
+            ],
+            "new": [
+              "Two-line situation rows"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "PR-1",
+      "page": "Ideas worth borrowing from other tools",
+      "intro": "Two helpers studied the best-known tools for AI-built UI. Tick what to adopt here; the rest stays out or becomes its own work.",
+      "stage": "design"
+    },
+    {
+      "id": "R-1",
+      "words": true,
+      "surface": "Design guidance",
+      "path": "Tools for AI-built UI",
+      "headline": "What to borrow from shadcn, Storybook, Vercel and others",
+      "calls": [
+        {
+          "id": "b-lookup",
+          "call": "Adopt: a parts list agents must look up first",
+          "why": "Shadcn and Storybook give agents a searchable list of every part. Ours would be made from the Design kit, so it never goes stale.",
+          "more": {
+            "today": "Agents read a long guide and guess which part to use.",
+            "problem": "Guessing is how look-alikes get made, the top cause of your corrections.",
+            "change": "Before building, an agent searches the list: name, job, picture, and use this instead of that."
+          }
+        },
+        {
+          "id": "b-compare",
+          "call": "Adopt: compare new screens with the kit's pictures",
+          "why": "Playwright, the tool behind our own screenshot rig, can compare a new picture with an approved one.",
+          "more": {
+            "today": "New screens are only judged by you, on a deck.",
+            "problem": "Differences from approved designs reach you before anything catches them.",
+            "change": "A changed screen is compared with its template's picture, and differences show up on the deck."
+          }
+        },
+        {
+          "id": "b-skip-tools",
+          "call": "Skip: installing Storybook, shadcn, v0 or Figma tools",
+          "why": "Each is built around its own parts or design files, not ours.",
+          "more": {
+            "today": "We have our own parts, pictures and screenshot tools.",
+            "problem": "Adding them means a second system to keep in step.",
+            "change": "We copy their ideas, not the tools."
+          }
+        },
+        {
+          "id": "b-chat-ui",
+          "call": "Own work later: rich cards and mini-apps in chat",
+          "why": "MCP Apps lets a tool show a chart or form inside chat, and already works in Claude and ChatGPT.",
+          "more": {
+            "today": "The assistant's answers in chat are text and fixed cards.",
+            "problem": "Tools built for Claude and ChatGPT cannot show their screens in YouCoded.",
+            "change": "Becomes its own work item, for a separate decision. Not part of this rebuild."
+          }
+        },
+        {
+          "id": "b-safe-pages",
+          "call": "Own work later: simple Pages from approved parts",
+          "why": "Google's A2UI and Vercel's json-render let the assistant describe a screen that the app draws from approved, themed parts.",
+          "more": {
+            "today": "Pages are free-form code the assistant writes.",
+            "problem": "Free-form pages can break or drift from the theme.",
+            "change": "Gets noted on the Pages kit work item, to weigh when that work starts."
+          }
+        }
+      ]
     }
   ]
 }

@@ -43,11 +43,31 @@
     const z = left.querySelector('.dimg'); z.style.height = '420px'; z.style.overflow = 'hidden';
     const zi = z.querySelector('img'); zi.style.maxHeight = '100%'; zi.style.objectFit = 'contain';
   }
-  if (d === 'Q3' || d === 'Q4' || d === 'Q5' || d === 'Q6') {
+  if (['Q3','Q4','Q5','Q6','Q7','Q8'].includes(d)) {
     // Side panel = template on top, then the situations as a list that fills the rest.
     // The strip under the picture goes, so the picture grows taller.
     const strip = left.querySelector('.sstrip');
+    // Q7/Q8 (Destin, 2026-11-27): each situation says what it is, when you'd meet it and how it
+    // differs from the usual one. Q7 = one line under the picture for the chosen situation plus a
+    // hover note per row; Q8 = every row carries its line.
+    const ABOUT = {
+      'Usual': ['A session with a name, a tag and its lists, as most people see it.', 'Closing a session you have worked in.'],
+      'Bare': ['A session with nothing added yet: no tags, no note.', 'Closing a brand-new session.'],
+      'Meta unreadable': ['The session’s saved details could not be read, so an error box with Try again takes the place of its cards.', 'Rare: the saved session file is damaged or missing.'],
+      'Note': ['A session that carries only a note.', 'Closing a session you left a note on earlier.'],
+      'Note typing': ['A note being written in place after “+ Add a note”.', 'While leaving a note for next time.'],
+      'Phone': ['The same popup on a phone-width screen.', 'On the Android app or a narrow window.'],
+      'Tag edit': ['A tag clicked open for editing inside the Tags card.', 'Renaming or recolouring a tag.'],
+    };
     const items = [...strip.querySelectorAll('button')].map(b => {
+      if (d === 'Q7' || d === 'Q8') {
+        const img = b.querySelector('img').getAttribute('src');
+        const on = b.getAttribute('aria-pressed') === 'true';
+        const n = b.textContent.trim(); const a = ABOUT[n] || ['', ''];
+        // WHY white-space: filter pills never wrap; a row carrying a sentence must.
+        const sub = d === 'Q8' ? `<span class="t-2xs" style="opacity:.75;line-height:1.35;white-space:normal">${a[0]}</span>` : '';
+        return `<button class="fchip" aria-pressed="${on}" ${d === 'Q7' ? `data-tip="${a[0]}"` : ''} style="display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:${d === 'Q8' ? 'start' : 'center'};padding:${d === 'Q8' ? '6px 8px' : '4px 8px'};text-align:left;width:100%;height:auto;white-space:normal;min-width:0;overflow:hidden;border-radius:${d === 'Q8' ? '10px' : ''}"><img src="${img}" style="width:44px;height:30px;object-fit:cover;object-position:top;border-radius:4px"><span style="display:flex;flex-direction:column;gap:2px"><span>${n}</span>${sub}</span></button>`;
+      }
       const img = b.querySelector('img').getAttribute('src');
       const on = b.getAttribute('aria-pressed') === 'true';
       return `<button class="fchip" aria-pressed="${on}" style="display:grid;grid-template-columns:44px 1fr;gap:8px;align-items:center;padding:4px 8px;text-align:left;width:100%"><img src="${img}" style="width:44px;height:30px;object-fit:cover;object-position:top;border-radius:4px">${b.textContent.trim()}</button>`;
@@ -59,8 +79,8 @@
     facts.style.cssText = 'display:flex;flex-direction:column;gap:10px';
     // Q4 = Q3 mirrored, and the "where it is" trail replaces the plain title in the header
     // (Destin, 2026-11-25: "putting the main image on the right and the text and such on the left").
-    const mirror = d === 'Q4' || d === 'Q5';
-    const crumbHead = d === 'Q4' || d === 'Q5' || d === 'Q6';
+    const mirror = ['Q4','Q5','Q7','Q8'].includes(d);
+    const crumbHead = ['Q4','Q5','Q6','Q7','Q8'].includes(d);
     if (mirror) {
       const cols = getComputedStyle(grid).gridTemplateColumns.split(' ');
       grid.style.gridTemplateColumns = cols.reverse().join(' ');
@@ -69,6 +89,21 @@
     if (crumbHead) {
       const h = document.getElementById('dti');
       if (h) { h.innerHTML = crumbs; h.querySelector('.crumbs').style.fontSize = 'inherit'; }
+    }
+    if (d === 'Q7' || d === 'Q8') {
+      // Trimmed facts: only the job line, the template and the situations (plus open work when any).
+      if (d === 'Q7') {
+        const a = ABOUT['Usual'];
+        const cap = document.createElement('div');
+        cap.className = 'card';
+        cap.style.cssText = 'padding:10px 12px;margin-top:10px;display:flex;flex-direction:column;gap:4px';
+        cap.innerHTML = `<b class="t-sm">Usual</b><span class="t-sm">${a[0]}</span><span class="t-xs muted">When: ${a[1]}</span>`;
+        left.appendChild(cap);
+        zoom.style.height = '510px';
+      }
+      facts.innerHTML = `<p class="t-sm" style="margin:0">${job}</p>` + tplCard(48)
+        + `<div class="eyebrow" style="margin-top:4px">Situations</div><div style="display:flex;flex-direction:column;gap:4px">${items}</div>`;
+      window.__done = 1; return;
     }
     facts.innerHTML = `<div>${crumbHead ? '' : crumbs}<p class="t-sm" style="margin:${crumbHead ? 0 : 6}px 0 0">${job}</p></div>`
       + `<div style="display:flex;flex-wrap:wrap;gap:6px">${chips}</div>`
