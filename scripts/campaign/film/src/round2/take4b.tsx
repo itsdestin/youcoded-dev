@@ -160,8 +160,11 @@ export const Take4B: React.FC = () => {
   const textDrift = interpolate(frame, [0, T4B_FRAMES], [0.3 * u, -0.3 * u]);
   // `light`: the ink is white (a dark field), so the wordmark takes its night colours while the edge has not passed
   const word = (c: Cue, k: 'a' | 'b', light = false) => (c.look === 'youcoded' && k === 'a'
-    // WHY the joined youcoded.ai logo as the first word (as the 30 s film): the brand's end-line treatment
-    ? <span style={{ display: 'inline-block', transform: `translateY(${0.06 * g.text.small}px)` }}><Wordmark size={g.text.small * 1.04} ai="same" dark={light} /></span>
+    // WHY the joined youcoded.ai logo as the first word (as the 30 s film): the brand's end-line treatment.
+    // WHY -0.03 (review, 2026-11-30): at +0.06 the logo's baseline sat 7-8 px BELOW " is" on the 3 s end card
+    // (measured on the rendered frames, tall and wide); the Roll box is top-aligned, so the Outfit logo needs a
+    // small lift, not a drop, to share the DM Sans baseline
+    ? <span style={{ display: 'inline-block', transform: `translateY(${-0.03 * g.text.small}px)` }}><Wordmark size={g.text.small * 1.04} ai="same" dark={light} /></span>
     : <>{c[k]}{k === 'b' ? '.' : ''}</>);
   const hero = heroFor(cue.b + '.');
   return (
