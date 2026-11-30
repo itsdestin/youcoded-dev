@@ -1,0 +1,133 @@
+{
+ "_why": "Take 4, round 13 (14 s): the cue table for BOTH the tight cut (take4.tsx with props) and the bolder film (take4b.tsx). 'at' is the MUSIC time of each change, from scripts/campaign/sound/songbook/src/film_r13_purple.py schedule() (120 BPM, bar 2 s: one colour for a bar, every 2 beats for 2 bars, every beat for 2 bars, a 2-beat breath, the name at 11.0 s). The fastest rate is every beat (2 full-frame colour changes a second): Destin's safety rule allows at most 3. The picture LEADS each music change by leadS (0.15 s, his pick on 'Own everything'). 'still' names the real app photograph already taken by take4-stills.mjs for that look and model (no new photographs were needed). Words: the take's own first six lines, then each new colour 'is the new' colour before it, as in the 30 s film.",
+ "leadS": 0.15,
+ "end": 14,
+ "cues": [
+  {
+   "at": 0,
+   "a": "purple",
+   "b": "orange",
+   "look": "orange",
+   "hex": "#E8692E",
+   "model": "anthropic/claude-sonnet-4-6",
+   "still": "00-orange.png"
+  },
+  {
+   "at": 2,
+   "a": "purple",
+   "b": "green",
+   "look": "green",
+   "hex": "#2F9E5B",
+   "model": "openai/gpt-5.1",
+   "still": "01-green.png"
+  },
+  {
+   "at": 3,
+   "a": "purple",
+   "b": "blue",
+   "look": "blue",
+   "hex": "#2F6FD8",
+   "model": "google/gemini-3-pro",
+   "still": "02-blue.png"
+  },
+  {
+   "at": 4,
+   "a": "pink",
+   "b": "blue",
+   "look": "pink",
+   "hex": "#E0559A",
+   "model": "google/gemini-3-pro",
+   "still": "03-pink.png"
+  },
+  {
+   "at": 5,
+   "a": "teal",
+   "b": "orange",
+   "look": "teal",
+   "hex": "#12898A",
+   "model": "anthropic/claude-sonnet-4-6",
+   "still": "04-teal.png"
+  },
+  {
+   "at": 6,
+   "a": "gold",
+   "b": "green",
+   "look": "gold",
+   "hex": "#C99A1B",
+   "model": "openai/gpt-5.1",
+   "still": "05-gold.png"
+  },
+  {
+   "at": 6.5,
+   "a": "mint",
+   "b": "gold",
+   "look": "mint",
+   "hex": "#6FD3A8",
+   "model": "meta-llama/llama-4-maverick",
+   "still": "06-mint.png"
+  },
+  {
+   "at": 7,
+   "a": "coral",
+   "b": "mint",
+   "look": "coral",
+   "hex": "#F06B5B",
+   "model": "qwen/qwen3-max",
+   "still": "07-coral.png"
+  },
+  {
+   "at": 7.5,
+   "a": "navy",
+   "b": "coral",
+   "look": "navy",
+   "hex": "#22336B",
+   "model": "deepseek/DeepSeek-V3.2",
+   "still": "08-navy.png"
+  },
+  {
+   "at": 8,
+   "a": "lime",
+   "b": "navy",
+   "look": "lime",
+   "hex": "#9CCB3B",
+   "model": "mistralai/mistral-large",
+   "still": "09-lime.png"
+  },
+  {
+   "at": 8.5,
+   "a": "rose",
+   "b": "lime",
+   "look": "rose",
+   "hex": "#D44F7A",
+   "model": "moonshotai/kimi-k2",
+   "still": "10-rose.png"
+  },
+  {
+   "at": 9,
+   "a": "sky",
+   "b": "rose",
+   "look": "sky",
+   "hex": "#6EC1EE",
+   "model": "x-ai/grok-4",
+   "still": "11-sky.png"
+  },
+  {
+   "at": 9.5,
+   "a": "plum",
+   "b": "sky",
+   "look": "plum",
+   "hex": "#6A2E68",
+   "model": "anthropic/claude-sonnet-4-6",
+   "still": "24-plum.png"
+  },
+  {
+   "at": 11,
+   "a": "youcoded",
+   "b": "everything",
+   "look": "youcoded",
+   "hex": "#F7F0FB",
+   "model": "Qwen3.5-9B-UD-Q4_K_XL.gguf",
+   "still": "25-youcoded.png"
+  }
+ ]
+}

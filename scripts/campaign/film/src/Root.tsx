@@ -7,7 +7,8 @@ import { Take1B } from './round2/take1b';
 import { Take1C } from './round2/take1c';
 import { Take2 } from './round2/take2';
 import { Take3, T3_FRAMES } from './round2/take3';
-import { Take4, T4_FRAMES } from './round2/take4';
+import { Take4, T4_FRAMES, T4_R13_FRAMES } from './round2/take4';
+import { Take4B, T4B_FRAMES } from './round2/take4b';
 import { Hero30, Hero60, ShortFounder, ShortHouse, ShortRent, ShortYours } from './films';
 
 // Poster sizes: name → pixels. Social 4:5 and 9:16 are the brand guide's two; the rest are the
@@ -58,6 +59,11 @@ export const Root: React.FC = () => (
     {/* Take 4, "Purple is the new orange": 30 s on the approved round-11 purple score (round2/take4.tsx). */}
     <Composition id="take4" component={Take4} fps={FPS} width={1080} height={1920} durationInFrames={T4_FRAMES} />
     <Composition id="take4-wide" component={Take4} fps={FPS} width={1920} height={1080} durationInFrames={T4_FRAMES} />
+    {/* Round 13 (14 s, music film_r13_purple.py): A "tight" = the same picture cut down; B "bolder" = rethought (take4b.tsx). */}
+    <Composition id="take4a" component={Take4} fps={FPS} width={1080} height={1920} durationInFrames={T4_R13_FRAMES} defaultProps={{ cut: 'r13' as const }} />
+    <Composition id="take4a-wide" component={Take4} fps={FPS} width={1920} height={1080} durationInFrames={T4_R13_FRAMES} defaultProps={{ cut: 'r13' as const }} />
+    <Composition id="take4b" component={Take4B} fps={FPS} width={1080} height={1920} durationInFrames={T4B_FRAMES} />
+    <Composition id="take4b-wide" component={Take4B} fps={FPS} width={1920} height={1080} durationInFrames={T4B_FRAMES} />
     {IDEAS.flatMap((idea) => Object.entries(POSTER_SIZES).map(([name, [w, h]]) => (
       <Still key={`${idea}-${name}`} id={`poster-${idea}-${name}`} component={Poster} width={w} height={h} defaultProps={{ idea }} />
     )))}
