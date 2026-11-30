@@ -3,10 +3,10 @@
 // WHY phrases: a cue names a short phrase from the script and reads the starred word's start from the
 // timing file, so a re-recorded voice re-times the whole film. A phrase that is no longer spoken stops
 // the render with a message naming the cue, instead of silently drifting off the words.
-import raw from './take1-words-lily.json';
+// WHY VOICE (round 13): the read is chosen per entry (take1c-voice.ts); Lily's unless an entry selects another
+import { VOICE, Word } from './take1c-voice';
 
-type Word = { w: string; start: number; end: number };
-const WORDS = raw as Word[];
+const WORDS = VOICE.words;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z'-]/g, '');
 const TOKENS = WORDS.map((x) => norm(x.w));
 

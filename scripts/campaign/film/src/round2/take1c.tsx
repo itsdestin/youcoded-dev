@@ -16,6 +16,7 @@ import { ACCEPT_CUT, BARGAIN, DROP_LAND, HANDFUL, HOWEVER, JUNE_CUT, NOTHING, QU
 import { ANYONE, EMBLEM, EVERYTHING, FREE, OURS, OURS_HAND, QUILL_LIFT, QUILL_PERCH, TREASURE, TREASURE_MARKS, VI_CAM } from './take1c-spreads-b';
 import { Headline } from './take1c-page';
 import { CLOSE_DUR, COVER_DUR, CUT, CUT_TURNS, Q, TURN, TURN_DUR } from './take1c-time';
+import { VOICE } from './take1c-voice';
 
 // ---------- the order of the book ----------
 // WHY no riffle (round six plan): one page turn to the last spread, so the sharing gets the whole of line 9
@@ -182,7 +183,8 @@ const SHOTS: Shot[] = [
   // WHY round nine: the glide starts as the cover swings and is done 0.2 s after it shuts (it used to start after,
   // and the end card then had half a second on screen)
   at(TURN.close + 0.12, VI_CAM.wide.x, VI_CAM.wide.y - 4, VI_CAM.wide.z * 1.03), at(TURN.close + CLOSE_DUR + 0.2, CAM_END.x, CAM_END.y, CAM_END.z, CAM_END.tilt),
-  at(75, CAM_END.x, CAM_END.y, CAM_END.z, CAM_END.tilt),
+  // WHY the film's own length (round 13): a slower read makes the film longer than 75 s; the camera holds to its end
+  at(Math.max(75, VOICE.length), CAM_END.x, CAM_END.y, CAM_END.z, CAM_END.tilt),
 ];
 // WHY checked: an out-of-order key would make the camera snap, and the keys are computed from word times.
 SHOTS.forEach((s, i) => { if (i && s.t <= SHOTS[i - 1].t) throw new Error(`take1c camera key ${i} (t=${s.t.toFixed(2)}) is not after key ${i - 1} (t=${SHOTS[i - 1].t.toFixed(2)})`); });
@@ -388,7 +390,8 @@ export const Take1C: React.FC = () => {
   return (
     <AbsoluteFill style={{ background: C.night }}>
       {/* WHY the narrator only (round six): the old music was rejected; a new score comes later */}
-      <Audio src={staticFile('audio/voice-take1-lily.wav')} />
+      {/* WHY conditional (round 13): the storyteller film is rendered muted; its voice and score are mixed as one */}
+      {VOICE.audio && <Audio src={staticFile(VOICE.audio)} />}
       {/* WHY beneath the book: it builds while the book leaves, and is whole the moment the cover has gone */}
       {t >= CARD && <EndCard at={CARD} />}
       {showBook && (

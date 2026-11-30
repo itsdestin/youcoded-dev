@@ -2,6 +2,7 @@
 // WHY one table: the page turns, ink, camera and headlines all read the same names, so a picture can never
 // drift off the word it illustrates, and changing the recording re-times everything at once.
 import { E, LAST_WORD_END, T } from './take1c-cues';
+import { VOICE } from './take1c-voice';
 
 export const Q = {
   // (1) the handful
@@ -158,7 +159,9 @@ export const TURN = {
   // WHY the book starts to shut halfway through "everything" (round nine review, a BLOCKER: the end card was
   // readable for only about half a second): the cover swings over while she finishes the word, so the end card
   // is built a second sooner and holds about two seconds
-  close: Q.everything2 + 0.42,
+  // WHY + closeDelay (round 13): a read timed to its own score closes the book so the quill lands on the cover
+  // just before the music's name (0 for Lily's read: unchanged)
+  close: Q.everything2 + 0.42 + VOICE.closeDelay,
 };
 /** Turns that are hard cuts (the new spread is simply there on the next frame). */
 export const CUT_TURNS = new Set<number>([TURN.nothing, TURN.treasure, TURN.ours]);

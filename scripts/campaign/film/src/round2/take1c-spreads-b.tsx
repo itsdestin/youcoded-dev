@@ -621,7 +621,9 @@ const THEO_WIN = { a: Q.foundation - 0.02, draw: 0.44, content: Q.foundation + 0
 // WHY June asks during "of these monopolies" and is drawn on "for anyone": her window is finished as the camera pulls
 // back, so the held wide (from "who") shows all three windows complete
 const JUNE_ASK = { at: Q.monopolies1 - 0.1, dur: 0.7 };
-const JUNE_WIN = { a: Q.forAnyone - 0.08, draw: 0.44, content: Q.anyone + 0.1 };
+// WHY the min (round 13): the storyteller says "anyone who asks" in 0.78 s (Lily 1.11 s), so the content starts a
+// hair sooner for her, just enough to be complete on "asks"; Lily's timing is unchanged
+const JUNE_WIN = { a: Q.forAnyone - 0.08, draw: 0.44, content: Math.min(Q.anyone + 0.1, Q.asks - 0.72) };
 if (THEO_ASK.at + THEO_ASK.dur > THEO_WIN.a + 0.1) throw new Error('take1c: Theo must finish asking before his window is drawn');
 if (JUNE_WIN.content + 0.7 > Q.asks) throw new Error('take1c: June\'s window must be finished by "asks", so the held frame is complete');
 /** The camera for chapter vi (take1c.tsx reads it): close on the right page for Theo, a short drift to June, then
@@ -805,14 +807,17 @@ const OursArt: React.FC = () => {
     { t: Q.itCosts - 0.06, x: 860, y: -10, z: 120, r: 200, s: QS, ease: EASE_OUT },
     // and in from the top edge of Theo's close-up, down into his hand
     { t: Q.itCosts - 0.04, x: TL.x + 210, y: 500, z: 80, r: 260, s: QS },
-    { t: Q.itCosts + 0.22, x: tn.x, y: tn.y, r: -20, s: QS, ease: EASE_OUT },
+    // WHY the min (round 13): the storyteller says "What it" 0.19 s apart (Lily far slower), so the catch must
+    // finish before the dart on "it"; Lily's timing is unchanged
+    { t: Math.min(Q.itCosts + 0.22, Q.it2 - 0.08), x: tn.x, y: tn.y, r: -20, s: QS, ease: EASE_OUT },
     // "it": the quill darts across the string and back to his hand
     { t: Q.it2 - 0.06, x: DANGLE.x + 60, y: strY + 18, r: -60, s: QS },
     { t: snip, x: DANGLE.x - 50, y: strY - 8, r: -100, s: QS, ease: EASE_IN },
     { t: Q.costs + 0.32, x: tn.x, y: tn.y, r: -20, s: QS, ease: EASE_OUT },
     // tossed on, across the gutter to June
     { t: Q.ourData - 0.08, x: 790, y: 620, z: 160, r: 150, s: QS, ease: EASE_IN },
-    { t: Q.ourData + 0.24, x: jn.x, y: jn.y, r: 0, s: QS, ease: EASE_OUT },
+    // WHY the min (round 13): her "And what" is 0.2 s apart; the catch lands before the wave (Lily unchanged)
+    { t: Math.min(Q.ourData + 0.24, Q.whatHappens - 0.04), x: jn.x, y: jn.y, r: 0, s: QS, ease: EASE_OUT },
     // "what": she waves it at the hat (round eight review: nothing happened for 0.8 s after the catch), and on
     // "happens" her things follow it home
     { t: Q.whatHappens, x: jn.x, y: jn.y, r: 0, s: QS },
