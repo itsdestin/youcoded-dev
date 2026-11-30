@@ -446,6 +446,10 @@ def _piece():
         tune=[],
         owner_over=dict(pulse="chord", swing="straight", sustain="pad"), touch=G.FIG_TOUCH,
         tune_fit="allow",
+        # WHY logo="piano" (fresh review, round 13): the recipe's default "quiet" logo adds a held-string swell
+        # (viola/violin on E-flat 3 to E-flat 5) and a sine sub under the name. Standing rule: no strings; the
+        # approved own15 final and the storybook film both end on the piano-only logo for this reason
+        logo="piano",
         notes="round 13 screens: the whole fairytale, composed around the storyteller's second read "
               f"({BPM:g} bpm, C minor, she rests on C)",
         voice_mux=dict(path=_os.path.join(WORK, "voice.wav"), t_from=0.0, start_at=0.0, gap_lu=GAP))
