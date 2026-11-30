@@ -1,0 +1,237 @@
+{
+  "title": "Campaign films: round 13, all of them together",
+  "key": "films13",
+  "out": "campaign-films-13.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "O-1",
+      "words": true,
+      "surface": "Campaign films",
+      "path": "Before you start",
+      "headline": "Every film, close to finished, one page each, then one page comparing them all.",
+      "changed": "Each page plays one film with sound and asks if it is nearly done. The last page asks how they feel together.",
+      "notice": "Nobody here can hear. Everything was checked by measuring and by still frames, so your ears are the only real test. Turn the sound up once.",
+      "yes": "Got it",
+      "no": "Wait"
+    },
+    {
+      "id": "P-MIM",
+      "page": "Make it mine",
+      "intro": "The full minute, built from D, the clip you picked. Then the 15-second cut you approved last round."
+    },
+    {
+      "id": "MIM-1",
+      "words": true,
+      "surface": "Make it mine",
+      "path": "The whole 60-second film",
+      "headline": "Is the full Make it mine film near-final?",
+      "today": "The picture is the cut you approved, unchanged. The music is D, the one you picked, stretched to the full minute. The little three-note tune plays three times.",
+      "problem": "Honest doubts: from about 7 to 43 seconds the music barely gets louder or softer, so it may feel like 'D, but longer'. The softer ending on the name is new; nobody has heard it.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change in the note.",
+      "media": [
+        {"label": "Make it mine, 60 seconds", "src": "media-r13/make-it-mine.mp4", "summary": "Wide only, like every Make it mine film so far."}
+      ],
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked; only the final polish pass touches it"], "cons": ["Middle stays as even as it is"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes from your note, nothing rebuilt"], "cons": ["One more round for this film"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest; may lose what you liked in D"]}
+      ]
+    },
+    {
+      "id": "MIM15-1",
+      "words": true,
+      "surface": "Make it mine, 15 seconds",
+      "path": "The whole 15-second cut",
+      "headline": "Is the 15-second cut near-final?",
+      "today": "Exactly the round-11 clip you kept, sound unchanged. Only the end card changed: it now shows the single joined youcoded.ai logo.",
+      "problem": "Honest doubts: the new logo is a little wider, so the gap above the small line under it is tighter. There is no phone-shaped version: making one means cropping the real app window, which the rules forbid, or making a new film.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change. If you want a phone-shaped version, say so in the note.",
+      "media": [
+        {"label": "15-second cut", "src": "media-r13/own-15s-wide.mp4", "summary": "Tokyo and the desert, ending on the logo. Wide only."}
+      ],
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Already approved sound, now with the right logo"], "cons": ["No phone-shaped version"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small end-card fixes from your note"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Reopens a clip you already approved"]}
+      ]
+    },
+    {
+      "id": "P-OWN",
+      "page": "Own everything",
+      "intro": "The 10-second words-only film, in phone shape and screen shape."
+    },
+    {
+      "id": "OWN-1",
+      "words": true,
+      "surface": "Own everything",
+      "path": "The whole 10-second film, both shapes",
+      "headline": "Is Own everything near-final?",
+      "today": "The round-8 film you liked, with its music unchanged. It now ends on the single joined youcoded.ai logo.",
+      "problem": "Honest doubts: its music was made before your later rules. It has faint held strings and much deeper bass than anything you liked since, so it is the one most likely to stand out next to the others. The page turn passes through flat grey for half a second.",
+      "proposal": "Yes keeps it as it is. Nearly: we remake its music on the same base as the others, keeping the picture. No: say what to change.",
+      "media": [
+        {"label": "Own everything, tall", "src": "media-r13/own-everything-tall.mp4", "summary": "Phone shape."},
+        {"label": "Own everything, wide", "src": "media-r13/own-everything-wide.mp4", "summary": "Screen shape."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Keeps a film you already liked"], "cons": ["Its sound may not match the rest"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Music brought in line with the other films", "No strings, softer bass"], "cons": ["New music nobody has heard"], "recommended": true},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "P-PURPLE",
+      "page": "Purple is the new orange",
+      "intro": "You asked for it much shorter and more interesting to look at. Both new versions are 14 seconds instead of 30."
+    },
+    {
+      "id": "PURPLE-1",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The whole 14-second film, both versions, both shapes",
+      "headline": "Which purple version should go forward: A tight, or B bolder?",
+      "today": "A is the old film cut down: same look, 13 colours, faster. B shows the whole app larger, enlarges its model row, and sweeps each colour out from the model name while the colour word rolls in.",
+      "problem": "Honest doubts: A is mostly shorter, not more interesting. B is livelier, but its enlarged row covers part of the app's message box, which may break your never-hide-the-app rule; moving it needs a redesign. B's app is still only half the screen wide.",
+      "proposal": "Pick one to finish. Other: say what you want instead.",
+      "media": [
+        {"label": "A tight, tall", "src": "media-r13/purple-a-tall.mp4", "summary": "Phone shape."},
+        {"label": "A tight, wide", "src": "media-r13/purple-a-wide.mp4", "summary": "Sentence left, phone right."},
+        {"label": "B bolder, tall", "src": "media-r13/purple-b-tall.mp4", "summary": "Phone shape; the bottom fifth kept clear for a phone's own buttons."},
+        {"label": "B bolder, wide", "src": "media-r13/purple-b-wide.mp4", "summary": "Words left, app right."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "A tight", "pros": ["Nothing in the app is covered", "Simplest"], "cons": ["Mostly just shorter", "Model names small in the wide one"]},
+        {"id": "b", "label": "B bolder", "pros": ["More movement, model names easy to read"], "cons": ["Covers part of the app's message box", "Still a sentence above a phone"]}
+      ]
+    },
+    {
+      "id": "PURPLE-2",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The version you picked above",
+      "headline": "Is the version you picked near-final?",
+      "today": "Both are 14 seconds and end on \"youcoded.ai is the new everything.\" Each colour change lands just before its note.",
+      "problem": "Honest doubts: the three-note tune plays only once, on the name. The slow build of the 30-second film is gone.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change in the note.",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked for the final polish pass"], "cons": ["Keeps whatever doubts are listed above"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes from your note"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "P-SCREENS",
+      "page": "Fairytale: wall of screens",
+      "intro": "The whole fairytale, read by the storyteller you picked, with the music built around her."
+    },
+    {
+      "id": "SCR-1",
+      "words": true,
+      "surface": "Fairytale, screens",
+      "path": "The whole 96-second film",
+      "headline": "Is the wall-of-screens fairytale near-final?",
+      "today": "Her words match the script. The music stays out of her way while she speaks and moves in her pauses. The three-note tune comes once, at the end, after she finishes. Only the phone near the end is the real app.",
+      "problem": "Honest doubts: it runs 96 seconds, not the planned 75; shorter means her faster read, which you called too harsh. Under her, the music is mostly one held chord and one low note, which may feel static.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change in the note.",
+      "media": [
+        {"label": "Fairytale, wall of screens", "src": "media-r13/fairytale-screens.mp4"}
+      ],
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked for the final polish pass"], "cons": ["Stays 96 seconds"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes from your note"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "P-BOOK",
+      "page": "Fairytale: storybook",
+      "intro": "The same story and the same reader, told as an illustrated book."
+    },
+    {
+      "id": "BOOK-1",
+      "words": true,
+      "surface": "Fairytale, storybook",
+      "path": "The whole 95-second film",
+      "headline": "Is the storybook fairytale near-final?",
+      "today": "Same reader, same rules: the music moves in her pauses and the tune waits until she is done. A loud piano chord on her last word was moved to just after it.",
+      "problem": "Honest doubts: a soft high piano note plays once a bar under her, often the same note several bars running; you have called high notes 'thrown in' before. The music under her is very even. It runs 95 seconds, not 75.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change in the note.",
+      "media": [
+        {"label": "Fairytale, storybook", "src": "media-r13/fairytale-book.mp4"}
+      ],
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked for the final polish pass"], "cons": ["Keeps the high note under her"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes, such as dropping the high note"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "FT-1",
+      "words": true,
+      "surface": "Fairytale",
+      "path": "Both fairytale films above",
+      "headline": "Which fairytale should go forward: wall of screens, storybook, or both?",
+      "today": "Two films tell the same story with the same reader. The screens one ends on the real app; the storybook one shows no app.",
+      "problem": "Finishing both doubles the polish work, and two films of the same story may compete with each other.",
+      "proposal": "Pick which to finish. The other is set aside, not deleted.",
+      "options": [
+        {"id": "screens", "label": "Wall of screens", "pros": ["Shows the real app"], "cons": ["Busier picture"]},
+        {"id": "book", "label": "Storybook", "pros": ["Calmer, more like a fairytale"], "cons": ["Never shows the app"]},
+        {"id": "both", "label": "Both", "pros": ["Two looks for different places"], "cons": ["Twice the polish work", "Same story twice"]}
+      ]
+    },
+    {
+      "id": "P-ALL",
+      "page": "Across all of them",
+      "intro": "Think back over every film on the earlier pages."
+    },
+    {
+      "id": "ALL-1",
+      "words": true,
+      "surface": "Campaign films",
+      "path": "Every film together",
+      "headline": "Does the music feel like one brand across all the films?",
+      "today": "Every film except Own everything starts from the same base: soft piano, quiet clean electronics, the three-note tune.",
+      "problem": "Nobody here can hear whether they actually feel related. Own everything's older music is the most likely odd one out.",
+      "proposal": "Pick the closest answer; the note says which film feels out of place.",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["The shared sound stays as it is"], "cons": []},
+        {"id": "nearly", "label": "Nearly", "pros": ["Only the films you name are adjusted"], "cons": ["A small extra round"]},
+        {"id": "no", "label": "No", "pros": ["The shared base is rethought"], "cons": ["Every film's music changes"]}
+      ]
+    },
+    {
+      "id": "ALL-2",
+      "words": true,
+      "surface": "Campaign films",
+      "path": "Every film together",
+      "headline": "Does each film still feel like its own piece?",
+      "today": "Each film changes one or two things from the shared base, such as speed or how busy the piano is.",
+      "problem": "Starting from one base can make them all sound the same. Make it mine and the two fairytales may feel especially alike.",
+      "proposal": "Pick the closest answer; the note says which films feel too similar.",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Each keeps its music"], "cons": []},
+        {"id": "nearly", "label": "Nearly", "pros": ["Only the films you name get more of their own character"], "cons": ["Risk of drifting from the brand"]},
+        {"id": "no", "label": "No", "pros": ["Each film's music made more distinct"], "cons": ["Biggest change; may weaken the shared sound"]}
+      ]
+    },
+    {
+      "id": "ALL-3",
+      "words": true,
+      "surface": "Campaign films",
+      "path": "The two fairytales",
+      "headline": "Is the narrator now sitting right against the music?",
+      "today": "In the screens film the music sits about as far under her as in the clip you approved. In the storybook the music is a little louder under her than in that clip.",
+      "problem": "You have said before that she was too loud against the music. Her softest words set how loud the music can go, so it cannot rise much without hiding them.",
+      "proposal": "Pick the closest answer; the note says which film and whether she should be louder or softer.",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Both films stay as they are"], "cons": []},
+        {"id": "nearly", "label": "Nearly", "pros": ["A small level change on the film you name"], "cons": ["Her quietest words may get harder to hear"]},
+        {"id": "no", "label": "No", "pros": ["Balance rethought"], "cons": ["Music around her rebuilt"]}
+      ]
+    }
+  ]
+}
