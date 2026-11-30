@@ -1,5 +1,5 @@
 {
- "title": "Your chats on every device — round 17: 4 rare cases",
+ "title": "Your chats on every device — round 17: 5 rare cases",
  "key": "mesh-sync-questions-17",
  "out": "mesh-sync.questions-17.html",
  "stage": "ask",
@@ -7,7 +7,7 @@
   {
    "id": "G-1",
    "page": "When something has gone wrong with a device",
-   "intro": "Six independent reviews tried to break the part that keeps chats in step across devices. These four cases are what is left that changes what a person sees. All four are rare: each needs a device to be restored from an old copy, damaged, or tampered with. Nothing here is visible in the app today, because this feature is still switched off. Example used throughout: a chat called 'Trip planning', started on your laptop, also on your phone."
+   "intro": "Seven independent reviews tried to break the part that keeps chats in step across devices. These five cases are what is left that changes what a person sees. All are rare: each needs a device to be restored from an old copy, damaged, or tampered with. Nothing here is visible in the app today, because this feature is still switched off. Example used throughout: a chat called 'Trip planning', started on your laptop, also on your phone."
   },
   {
    "id": "R-1",
@@ -66,18 +66,19 @@
    "headline": "Two devices hold different histories of one chat and neither can prove its own. What should happen?",
    "today": "This needs two things at once: the laptop was restored from an old copy and then wrote new messages, and the phone, holding the older messages, lost the saved proof that they are genuine. Each device refuses the other's messages. Both show a warning. Nothing is overwritten and nothing is lost.",
    "problem": "The warning never goes away. The two devices stay out of step on that chat for good, and the person is not offered any way to settle it.",
-   "proposal": "Keep both, automatically, as two chats: 'Trip planning' follows the laptop that writes it, and the phone's older messages appear as a second chat marked as recovered. No question is asked.",
+   "proposal": "Keep both, automatically. 'Trip planning' follows the laptop that writes it, on every device. The phone's older messages stay on the phone, shown there as a recovered copy of the chat. No question is asked.",
    "options": [
     {
      "id": "keep-both",
-     "label": "Keep both as two chats, no question",
+     "label": "Keep both, no question",
      "pros": [
       "The warning clears by itself.",
-      "Every message stays readable on every device.",
+      "No message is thrown away or hidden.",
       "Same idea you already approved: one chat, occasionally a copy, nothing lost."
      ],
      "cons": [
-      "A second chat appears without you tapping anything.",
+      "A recovered copy appears on the phone without you tapping anything.",
+      "The recovered copy shows only on the device that holds it, unless you choose to keep it everywhere (question 5).",
       "You tidy up by deleting the one you do not want."
      ],
      "recommended": true
@@ -126,7 +127,7 @@
       "The old copy is kept, never deleted."
      ],
      "cons": [
-      "If the stuck copy held messages no other device has, they do not come back into the chat. They appear as a separate chat marked as recovered.",
+      "If the stuck copy held messages no other device has, they do not come back into the chat. They show on this device as a recovered copy.",
       "Needs the other devices to be reachable. If none is, the chat stays empty on this device until one is."
      ],
      "recommended": true
@@ -150,10 +151,10 @@
    "words": true,
    "surface": "Chats",
    "path": "A recovered chat",
-   "headline": "When a recovered chat could not be checked against the device that wrote it, should the list always say so?",
-   "today": "If the records of a chat are lost but its messages are still on one device's disk, that device now brings the chat back as a 'recovered' chat. Sometimes it can prove the messages are the original writer's. Sometimes it cannot, for example when the proof was lost too. The app records which, but nothing is shown yet. How the label looks comes to you later as drawn designs. This question is only the rule.",
-   "problem": "An unchecked recovered chat could, in the worst case, contain messages slipped in by someone who had got hold of one of your paired devices. Without a mark it would look like any other chat.",
-   "proposal": "Every recovered chat says 'Recovered on <device>'. If it could not be checked, the label also says so, in the list, always.",
+   "headline": "When a recovered copy could not be checked against the device that wrote it, should the list always say so?",
+   "today": "If the records of a chat are lost but its messages are still on one device's disk, that device shows them as a 'recovered copy'. It shows only on that device. Sometimes the device can prove the messages are the original writer's. Sometimes it cannot, for example when the proof was lost too. The app works out which, but nothing is shown yet. How the label looks comes to you later as drawn designs. This question is only the rule.",
+   "problem": "An unchecked recovered copy could, in the worst case, contain messages slipped in by someone who had got hold of one of your paired devices. Without a mark it would look like any other chat.",
+   "proposal": "Every recovered copy says 'Recovered copy'. If it could not be checked, the label also says so, in the list, always.",
    "options": [
     {
      "id": "always",
@@ -170,7 +171,7 @@
     },
     {
      "id": "on-tap",
-     "label": "Say 'Recovered' in the list, 'not checked' only when tapped",
+     "label": "Say 'Recovered copy' in the list, 'not checked' only when tapped",
      "pros": [
       "Calmer list.",
       "Shorter label."
@@ -181,13 +182,63 @@
     },
     {
      "id": "folder",
-     "label": "Put recovered chats in a separate 'Recovered' folder",
+     "label": "Put recovered copies in a separate 'Recovered' folder",
      "pros": [
       "Nothing surprising appears in the main list."
      ],
      "cons": [
       "You may not find a chat you are looking for.",
       "One more place to look and to explain."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R-5",
+   "words": true,
+   "surface": "Chats",
+   "path": "A recovered copy",
+   "headline": "Should a recovered copy have a 'Keep on all my devices' button?",
+   "today": "A recovered copy shows only on the device that holds it. It never travels to your other devices on its own. I chose that on purpose after the seventh review: when devices sent recovered copies to each other automatically, reviewers kept finding ways it could create duplicate chats, or let a tampered device pass off messages as checked.",
+   "problem": "If the recovered copy is on your phone, you cannot read it on your laptop. If that phone is lost, the copy is lost with it.",
+   "proposal": "Add a button on a recovered copy: 'Keep on all my devices'. It turns the copy into an ordinary new chat, written by that device, which then reaches your other devices the normal, already-reviewed way. The new chat notes where it was recovered from.",
+   "options": [
+    {
+     "id": "button",
+     "label": "Yes, add the button",
+     "recommended": true,
+     "pros": [
+      "You decide which recovered copies are worth keeping everywhere.",
+      "Uses the ordinary way chats travel, which has been reviewed seven times.",
+      "Nothing spreads to other devices unless you tap."
+     ],
+     "cons": [
+      "One more button, and wording to bring you.",
+      "Until you tap, the copy lives on one device only.",
+      "If you keep an unchecked copy, the new chat still carries the 'not checked' note from question 4."
+     ]
+    },
+    {
+     "id": "auto",
+     "label": "Send recovered copies to all devices automatically",
+     "pros": [
+      "Nothing to tap. The copy is everywhere, so one lost device does not lose it."
+     ],
+     "cons": [
+      "This is the behaviour reviewers broke three times in a row.",
+      "Chats could appear on all your devices without you doing anything.",
+      "I would not call it safe without several more review rounds."
+     ]
+    },
+    {
+     "id": "local",
+     "label": "No button: a recovered copy stays on its device",
+     "pros": [
+      "Simplest. Nothing new to approve."
+     ],
+     "cons": [
+      "No way to read it on another device.",
+      "Lost if that device is lost."
      ]
     }
    ]
