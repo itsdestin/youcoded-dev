@@ -438,6 +438,17 @@ def _piece():
         k += s.bars
     if k != tl["n"]:
         raise SystemExit(f"book13: the recipe made {k} body bars, the plan needs {tl['n']}")
+    for s in p.sections:
+        if getattr(s, "ending", False):
+            # WHY "after" and 1 s (round 13 fresh review): the ending section (the logo, she is
+            # silent) plays 6 dB over the body, and the default 3 s ramp is centred on its line, so the
+            # music rose from 88.9 s, under "to open source everything."; now the rise starts on the
+            # line (0.37 s before her last syllable ends) and is fully up by the logo's landing
+            s.ramp_at, s.ramp = "after", 1.0
+    # WHY (same review): the short ending's held chord (B-flat 1, E-flat 3, A-flat 3) fell on the
+    # ending bar's first beat, 0.37 s before she finishes "everything."; one beat later it is struck
+    # with the logo's first pick-up note, 0.21 s after her (blocks.py, ending_chord_at)
+    p.ending_chord_at = 1.0
     import tune as T
     from dsp import note
     # WHY: the point of the key choice; every chord she ends a sentence over holds C

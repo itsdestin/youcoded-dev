@@ -1069,9 +1069,16 @@ def play_accomp(band, p, dyn, piece, plans):
         # and the logo's pick-up notes lead to the landing
         bar = p.bars[0]
         beat = bar.beat + p.blen - 2.0
+        # WHY ending_chord_at (round 13 book review): in a narrated film the short ending's bar can
+        # start while she is still saying her last word, and this chord (E-flat 3 and A-flat 3, in
+        # her range, the firmest strike of the film) then landed on it. A piece may move the chord
+        # later by this many beats (1 = with the logo's first pick-up note); 0 (every other piece)
+        # leaves it exactly where it was.
+        late = float(getattr(piece, "ending_chord_at", 0.0) or 0.0)
+        beat += late
         quiet = piece.logo in ("quiet", "none")
         for q, nm in enumerate(["Bb1", "Eb3", "Ab3"]):
-            band.piano("piano", beat + 0.015 * q, m_(nm), 2.0, (0.34 if q == 0 else 0.28) * dyn.v(beat)
+            band.piano("piano", beat + 0.015 * q, m_(nm), 2.0 - late, (0.34 if q == 0 else 0.28) * dyn.v(beat)
                        * (1.2 if piece.logo == "piano" else (0.85 if quiet else 1.0)), tone=-0.2, pedal=True)
         if (p.accomp in ("bounce", "rocking") or "pizz" in p.layers) and piece.logo not in ("piano", "quiet", "none"):
             band.pizz("vc", beat, m_("Bb2"), 0.58 * dyn.v(beat), p=0.05)
