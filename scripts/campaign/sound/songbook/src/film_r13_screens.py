@@ -18,9 +18,12 @@ WHAT IS NEW AGAINST ROUND 12's voice-1 (the approved 23-second clip; film_r12_vo
   the thread  round 12's honest doubt was that the piano stopped for 13 s under her; over 90 s that would
             feel like music that stops and starts. So under her words the piano keeps ONE very soft,
             steady thing going: the chord's low root (C2, A-flat 2, F2, B-flat 1: all under her lowest
-            pitch, C3) struck on beats 1 and 3 of every bar, about 0.87 notes a second (the songbook allows
-            about one soft attack a second under her). The base's rocking pattern still plays only in
-            her pauses, as round 12. The soft pad holds the chord above her (F4-E-flat 5) throughout.
+            pitch, C3) struck on beat 1 of every bar and held, the good base's own bass, about 0.43 notes a
+            second. (First tried on beats 1 and 3: the listening check put that version's deep-bass share at
+            0.13-0.19, liked clips 0.02-0.03, and it sat under round 12's voice-1 on predicted enjoyment;
+            a root struck twice a bar is also close to the "low pulse" he ruled out.) The base's rocking
+            pattern still plays only in her pauses, as round 12. The soft pad holds the chord above her
+            (F4-E-flat 5) throughout.
   key       she comes to rest on C3 at 29 of her 31 phrase ends (measured; the other two on E-flat 3 and
             D3), so the music is in C minor and EVERY chord sounding while she speaks holds C (the pad asks
             for it, two octaves above her). E-flat major (no C) is kept back for the name: the first and
@@ -91,14 +94,14 @@ END_EARLY = (0.12, 0.45)
 END_TARGET = 0.25
 ROCK = "b 2 3 2 4 2 3 2"
 AFTER, BEFORE, AFTER_FILL = 0.08, 0.10, 0.50     # as round 12 (film_r12_voice.py), same reasons
-THREAD_BEATS = (0, 4)                            # eighth-note steps of the thread under her: beats 1 and 3
+THREAD_BEATS = (0,)                              # eighth-note steps of the thread under her: beat 1 (see the docstring)
 # WHY 1.0 s of picture after the card arrives before the music's name (and 3.0 s after it to the end):
 # the card fades in over 0.3 s (take1b END_X); the name is fully seen at about +0.13 s, and the music
 # lands about 0.08 s after that (SONGBOOK: the music just after the picture, 0.05-0.15 s)
 CARD_BEFORE_LAND = 0.21
 TAIL_AFTER_LAND = 3.0
 GAP_LU = 7.0
-GAP = 13.0           # the gap deliver() found (written here so an ordinary render measures the film as delivered)
+GAP = 13.5           # the gap deliver() found (written here so an ordinary render measures the film as delivered)
 TARGET_LUFS = -16.0  # the delivered film's loudness (plain gain; lowered if her peaks meet -1 dBTP)
 EQ = ((3200.0, -2.0), (7000.0, -1.0))     # round 12's de-harsh for this voice
 RIDE_DB = 6.0
@@ -398,7 +401,7 @@ def bar_chords():
 def figures():
     """Per body bar, 8 eighths: the base's rocking pattern where she is silent (a note keeps its place when
     it falls AFTER_FILL s after her last sound and BEFORE s before her next), and under her the thread: the
-    chord's low root on beats 1 and 3, nothing else struck."""
+    chord's low root on beat 1, held, nothing else struck."""
     st = BAR / 8
     out = []
     spans = PLAN["spans"]
@@ -411,7 +414,7 @@ def figures():
             if busy:
                 # WHY the thread (round 13): "over a whole film the music must not feel like it stops and
                 # starts". The root sits under her lowest pitch (C3, 131 Hz: the roots here are B-flat 1 to
-                # A-flat 2, 58-104 Hz), struck about 0.87 times a second, which the songbook allows under her
+                # A-flat 2, 58-104 Hz), struck once a bar (0.43 a second) and held: the good base's own bass
                 toks.append("b" if i in THREAD_BEATS else "r")
             else:
                 toks.append(tok)
