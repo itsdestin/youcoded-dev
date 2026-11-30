@@ -141,7 +141,10 @@ export const Take4B: React.FC = () => {
   const g = geometry(W, H, u);
   let i = 0;
   while (i + 1 < CUES.length && frame >= STARTS[i + 1]) i++;
-  const since = frame - STARTS[i];
+  // WHY + 1 (measured on the first render): at since = 0 the circle had no size, so the change first showed one frame
+  // later, 0.10 s before the note instead of Destin's 0.13-0.15 s; counting the cue frame as the first step of the
+  // sweep and the roll puts the first visible change on the cue frame
+  const since = frame - STARTS[i] + 1;
   const dur = sweepFrames(i);
   const p = i === 0 ? 1 : interpolate(since, [0, dur], [0, 1], { ...clamp, easing: EASE_OUT });
   // The sweep: cue i opens as a circle from the lens's model chip over cue i-1, out to the farthest corner.
