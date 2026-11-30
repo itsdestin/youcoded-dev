@@ -133,3 +133,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#806 behind | Nothing visible.
 - youcoded#807 fixes | YouCoded no longer freezes for several seconds when it starts with your Linux computer, while the system password wallet is still starting.
 - youcoded#808 behind | The app stays less busy while several chats reply at once.
+- youcoded#809 behind | YouCoded opens a little faster, and uses less power while chats sit in the background.
