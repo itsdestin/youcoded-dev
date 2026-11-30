@@ -168,3 +168,15 @@ test('profile names match between the desktop side and the laptop side', async (
   assert.ok(files.includes(`profiles/${profileName('page', leg)}`));
   assert.ok(files.includes(`profiles/${profileName('engine', leg)}`));
 });
+
+test('a laptop that sleeps mid-run does not give up on the run: only awake waiting counts', async () => {
+  let clock = 0, polls = 0;
+  const exec = async (step) => {
+    if (step.id === 'poll') { polls++; if (polls === 1) clock += 10 * 3_600_000; return polls < 3 ? { code: 255, stdout: '' } : { code: 0, stdout: 'EXIT 0' }; }
+    return { code: 0, stdout: '' };
+  };
+  const steps = [{ id: 'start', title: 'start', script: () => '', poll: true, runId: 'run-x' }];
+  const r = await runPlan(steps, { exec, sleep: async (ms) => { clock += ms; }, now: () => clock, pollSeconds: 30, maxWaitMs: 3_600_000 });
+  assert.equal(r.ok, true);
+  assert.equal(polls, 3);
+});

@@ -392,16 +392,20 @@ export async function runPlan(steps, { exec, log = () => {}, sleep = (ms) => new
     if (step.fetchTo) { if (r.code === 0) save(step.fetchTo, r.stdout); else if (!step.optional) failed = { step: step.id, stderr: r.stderr }; continue; }
     if (r.code !== 0) { failed = { step: step.id, code: r.code, stderr: r.stderr, stdout: r.stdout }; continue; }
     if (step.poll) {
-      const t0 = now();
+      // WHY "awake time", not wall time (2026-11-30): the laptop slept overnight mid-run; on waking, the first poll
+      // (network not back yet) saw hours gone and gave up on a run that had finished fine on the desktop. A gap far
+      // longer than one poll is this computer sleeping, not the run taking long, so it does not count.
+      let waited = 0, last = now();
       for (;;) {
         await sleep(pollSeconds * 1000);
+        const t = now(); waited += Math.min(t - last, pollSeconds * 3000); last = t;
         const p = await exec({ id: 'poll', title: 'poll' }, pollScript(step.runId));
         const lines = String(p.stdout).split('\n');
         for (const l of lines.filter((x) => x.startsWith('LOG '))) log(l.slice(4));
         const ex = lines.find((x) => x.startsWith('EXIT '));
         if (ex) { const code = Number(ex.slice(5)); if (code !== 0 && code !== 3) failed = { step: 'run', code, stderr: `lane-run stopped with exit code ${code} (see run.log)` }; break; }
         if (p.code === 255) log('(connection lost; the run continues on the desktop, retrying)');
-        if (now() - t0 > maxWaitMs) { failed = { step: 'run', stderr: 'gave up waiting; the run may still be going on the desktop' }; break; }
+        if (waited > maxWaitMs) { failed = { step: 'run', stderr: 'gave up waiting; the run may still be going on the desktop' }; break; }
       }
     }
   }
