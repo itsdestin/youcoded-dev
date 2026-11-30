@@ -5,8 +5,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { AbsoluteFill, Audio, Sequence, continueRender, delayRender, interpolate, interpolateColors, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont as loadCaveat } from '@remotion/google-fonts/Caveat';
-import { C, DMSANS, EASE_IN_OUT, EASE_OUT, FPS, OUTFIT } from '../brand';
-import { Lockup, ramp } from '../kit';
+import { C, DMSANS, EASE_IN_OUT, EASE_OUT, FPS } from '../brand';
+import { Icon, Wordmark, ramp } from '../kit';
 
 const HAND = loadCaveat('normal', { weights: ['700'], subsets: ['latin'] }).fontFamily;
 const linear = (x: number) => x;
@@ -348,16 +348,23 @@ const AddLine: React.FC<{ text: string; at: number; next?: number }> = ({ text, 
   const settle = next == null ? 0 : ramp(frame, next, next + BEAT, EASE_OUT);
   return <div style={{ opacity: e.opacity, transform: `translateY(${e.y}em)`, color: interpolateColors(settle, [0, 1], [C.purple, C.plum]) }}>{text}</div>;
 };
-/** The poster's foot (posters.tsx `Foot`, light): icon + name, then the address and platforms. */
-const Foot: React.FC<{ u: number; row: boolean }> = ({ u, row }) => (
-  <div style={{ display: 'flex', flexDirection: row ? 'row' : 'column', alignItems: row ? 'center' : 'flex-start', gap: row ? 3 * u : 1.5 * u }}>
-    <Lockup icon={5.2 * u} />
-    <div style={{ display: 'flex', flexDirection: 'row', alignItems: 'baseline', gap: 1.4 * u, whiteSpace: 'nowrap' }}>
-      <span style={{ fontFamily: OUTFIT, fontWeight: 600, fontSize: 2.1 * u, color: C.plum, letterSpacing: '-0.01em' }}>youcoded.ai</span>
-      <span style={{ fontFamily: DMSANS, fontWeight: 500, fontSize: 1.45 * u, color: C.plum2 }}>Free · Windows · Mac · Linux · Android</span>
+/** The poster's foot, light: the icon with the joined youcoded.ai logo, then the platforms.
+ *  WHY the joined logo (round 13; brand guide §3, Destin 2026-11-27: "i want to stop putting "youcoded.ai" next to
+ *  bare "youcoded""): the round-8 foot set the bare "youcoded" lockup and a separate "youcoded.ai" address side by
+ *  side. Now the name and the address are ONE mark (`Wordmark ai="same"`), with the icon at the lockup's own
+ *  proportions (name 0.72 of the icon, gap a quarter of it), and no separate address anywhere. */
+const Foot: React.FC<{ u: number; row: boolean }> = ({ u, row }) => {
+  const icon = 5.2 * u;
+  return (
+    <div style={{ display: 'flex', flexDirection: row ? 'row' : 'column', alignItems: row ? 'center' : 'flex-start', gap: row ? 3 * u : 1.5 * u }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: icon * 0.25 }}>
+        <Icon size={icon} />
+        <div style={{ transform: `translateY(${-icon * 0.035}px)` }}><Wordmark size={icon * 0.71875} ai="same" /></div>
+      </div>
+      <span style={{ fontFamily: DMSANS, fontWeight: 500, fontSize: 1.45 * u, color: C.plum2, whiteSpace: 'nowrap' }}>Free · Windows · Mac · Linux · Android</span>
     </div>
-  </div>
-);
+  );
+};
 // WHY the light page's first line starts 0.05 s (1.5 frames) early, as FIRST_LEAD does for frame 0: started
 // exactly on 5.0 the frame on the downbeat was an empty light page; now it already shows the words arriving.
 const PAGE_LEAD = 0.05;
@@ -413,7 +420,9 @@ const onBeat = (frame: number, at: number) => (frame >= Math.round(at * FPS) ? 1
 
 export const Take3: React.FC<{ narrator?: boolean }> = () => (
   <AbsoluteFill style={{ background: C.night }}>
-    <Audio src={staticFile('audio/sb-take3-mix.wav')} />
+    {/* WHY own-r13-mix.wav (round 13): the approved round-8 mix, note for note, 0.15 s after the picture (his
+        alignment pick "c") and at the campaign's -16 LUFS. Made by take3-audio.py; see that file. */}
+    <Audio src={staticFile('audio/own-r13-mix.wav')} />
     <Scene from={0} to={T3.data}><Nothing /></Scene>
     <Scene from={T3.data} to={T3.total} dissolve={T3.dissolve}><OwnAll /></Scene>
   </AbsoluteFill>
