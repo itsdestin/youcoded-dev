@@ -188,7 +188,8 @@ cd "$R/builds/${side}/desktop"
 # A separate clone with its own node_modules: nothing is shared with the desktop's own checkout.
 nice -n 10 npm ci --no-audit --no-fund
 nice -n 10 node scripts/generate-preload-channels.mjs
-nice -n 10 node "$R/ws/scripts/perf-lab/build.mjs" "$R/builds/${side}" > "$R/out/build-${side}.json"
+# A hung install or build fails after an hour instead of holding the run forever (review 2026-11-30).
+timeout 3600 nice -n 10 node "$R/ws/scripts/perf-lab/build.mjs" "$R/builds/${side}" > "$R/out/build-${side}.json"
 test -x "$R/builds/${side}/desktop/release/linux-unpacked/youcoded"
 echo BUILD_OK ${side}
 `;
@@ -237,6 +238,9 @@ tail -n 3 "$R/out/run.log" 2>/dev/null | sed 's/^/LOG /' || true
 # A run that died without writing its exit code (killed, machine slept) must not leave the laptop waiting for hours.
 if [ -f "$R/exit-code" ]; then echo "EXIT $(cat "$R/exit-code")"
 elif systemctl --user is-active --quiet ${q(unitName(id))}; then echo RUNNING
+# Asked twice, 5 s apart: one failed systemctl call must not read as "the run died" (review 2026-11-30).
+elif sleep 5 && systemctl --user is-active --quiet ${q(unitName(id))}; then echo RUNNING
+elif [ -f "$R/exit-code" ]; then echo "EXIT $(cat "$R/exit-code")"
 else echo "EXIT 125"; echo "LOG the run stopped without an exit code (service ${unitName(id)} is gone)"; fi
 `;
 }
@@ -261,6 +265,7 @@ echo "WEBSOCKET=$(node -e "process.stdout.write(typeof WebSocket==='function'?'y
 echo "GIT=$(git --version 2>/dev/null || echo missing)"
 echo "NPM=$(npm -v 2>/dev/null || echo missing)"
 echo "INHIBIT=$(python3 -c 'import dbus; dbus.SessionBus().get_object("org.freedesktop.PowerManagement", "/org/freedesktop/PowerManagement/Inhibit")' >/dev/null 2>&1 && echo yes || echo no)"
+echo "SCREENLOCK=$(python3 -c 'import dbus; dbus.SessionBus().get_object("org.freedesktop.ScreenSaver", "/ScreenSaver")' >/dev/null 2>&1 && echo yes || echo no)"
 echo "GPU=$(nvidia-smi --query-gpu=name,driver_version --format=csv,noheader 2>/dev/null | head -n1 || echo none)"
 echo "FREE_GB=$(df -P "$HOME" | awk 'NR==2{printf "%d", $4/1048576}')"
 envof() { systemctl --user show-environment 2>/dev/null | sed -n "s/^$1=//p" | head -n1; }
@@ -290,6 +295,8 @@ export function parseDoctor(stdout) {
     { name: 'git', ok: !!kv.GIT && kv.GIT !== 'missing', detail: kv.GIT ?? 'missing' },
     { name: 'npm', ok: !!kv.NPM && kv.NPM !== 'missing', detail: kv.NPM ?? 'missing' },
     { name: 'Sleep blocker (desktop power manager over the session bus)', ok: kv.INHIBIT === 'yes', detail: kv.INHIBIT ?? '?' },
+    // A locked or blanked screen stops frames reaching the screen and spoils the frame numbers (hold-awake.py holds both).
+    { name: 'Screen-lock blocker (screen saver over the session bus)', ok: kv.SCREENLOCK === 'yes', detail: kv.SCREENLOCK ?? '?' },
     { name: 'Graphics card', ok: !!kv.GPU && kv.GPU !== 'none', detail: kv.GPU ?? 'none' },
     { name: 'Free disk (15 GB or more)', ok: free >= 15, detail: `${free} GB free` },
     { name: 'Graphical session (screen to drive)', ok: !!kv.DISPLAY, detail: kv.DISPLAY ? `DISPLAY ${kv.DISPLAY}${kv.WAYLAND_DISPLAY ? `, Wayland ${kv.WAYLAND_DISPLAY}` : ''}, screen access ${kv.XAUTHORITY_SET}` : 'none found: nobody signed in at the desktop?' },
@@ -340,6 +347,10 @@ export function sshExec(o, script) {
   return new Promise((res) => {
     const ssh = spawn('ssh', sshArgs(o), { stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '', stderr = '';
+    // utf8 decoding across chunks (a character split between two reads must not turn into U+FFFD), and a dead ssh must
+    // not crash this process with an unhandled EPIPE before cleanup can run (review 2026-11-30).
+    ssh.stdout.setEncoding('utf8'); ssh.stderr.setEncoding('utf8');
+    ssh.stdin.on('error', () => {});
     ssh.stdout.on('data', (d) => { stdout += d; });
     ssh.stderr.on('data', (d) => { stderr += d; });
     ssh.on('error', (e) => res({ code: 255, stdout, stderr: String(e) }));
@@ -354,6 +365,8 @@ export function sshUpload(o, script, localPipe) {
     const args = ['-i', o.sshKey, '-o', 'BatchMode=yes', '-o', 'ConnectTimeout=15', o.host, `bash -c ${q(script)}`];
     const ssh = spawn('ssh', args, { stdio: ['pipe', 'pipe', 'pipe'] });
     let stdout = '', stderr = '';
+    ssh.stdout.setEncoding('utf8'); ssh.stderr.setEncoding('utf8');
+    ssh.stdin.on('error', () => {});
     ssh.stdout.on('data', (d) => { stdout += d; });
     ssh.stderr.on('data', (d) => { stderr += d; });
     ssh.on('error', (e) => res({ code: 255, stdout, stderr: String(e) }));
@@ -375,11 +388,21 @@ export async function runPlan(steps, { exec, log = () => {}, sleep = (ms) => new
   const ctx = {};
   const results = [];
   let failed = null, refused = null, created = false;
+  // WHY (review 2026-11-30): cleanup used to delete the desktop folder whatever happened, so a run the laptop gave up
+  // on (still going) lost its folder under it, and one failed copy-back lost hours of results. Once the run has
+  // started, the folder is deleted only after it finished AND its results are safely on this computer.
+  let started = false, stillGoing = false, resultsSaved = false;
   for (const step of steps) {
     if (failed && !step.always) continue;
     if (step.onlyIfCreated && !created) continue;
+    if (step.id === 'cleanup' && started && (stillGoing || !resultsSaved)) {
+      log(`== cleanup: kept ~/perf-lab-runs folder on the desktop (${stillGoing ? 'the run may still be going' : 'its results did not reach this computer'}); the next run's sweep removes it after a day`);
+      continue;
+    }
     log(`== ${step.id}: ${step.title}`);
-    const r = await exec(step, step.script(ctx));
+    let r = await exec(step, step.script(ctx));
+    // A copy-back over a flaky link is retried, not silently skipped.
+    for (let i = 0; step.fetchTo && r.code === 255 && i < 3; i++) { await sleep(10_000); r = await exec(step, step.script(ctx)); }
     results.push({ id: step.id, code: r.code });
     if (step.id === 'mkdir' && r.code === 0) created = true;
     if (r.code === 255 && step.id === 'guard') { failed = refused = { reasons: ['the desktop is not reachable over SSH (asleep, off, or off the private network?). Run "doctor" for details.'], detail: r.stderr?.trim() }; continue; }
@@ -389,9 +412,10 @@ export async function runPlan(steps, { exec, log = () => {}, sleep = (ms) => new
       ctx.display = g.display; ctx.xauthority = g.xauthority;
       continue;
     }
-    if (step.fetchTo) { if (r.code === 0) save(step.fetchTo, r.stdout); else if (!step.optional) failed = { step: step.id, stderr: r.stderr }; continue; }
+    if (step.fetchTo) { if (r.code === 0) { save(step.fetchTo, r.stdout); if (step.fetchTo === 'lane-results.json') resultsSaved = true; } else if (!step.optional) failed = { step: step.id, stderr: r.stderr }; continue; }
     if (r.code !== 0) { failed = { step: step.id, code: r.code, stderr: r.stderr, stdout: r.stdout }; continue; }
     if (step.poll) {
+      started = true;
       // WHY "awake time", not wall time (2026-11-30): the laptop slept overnight mid-run; on waking, the first poll
       // (network not back yet) saw hours gone and gave up on a run that had finished fine on the desktop. A gap far
       // longer than one poll is this computer sleeping, not the run taking long, so it does not count.
@@ -405,7 +429,7 @@ export async function runPlan(steps, { exec, log = () => {}, sleep = (ms) => new
         const ex = lines.find((x) => x.startsWith('EXIT '));
         if (ex) { const code = Number(ex.slice(5)); if (code !== 0 && code !== 3) failed = { step: 'run', code, stderr: `lane-run stopped with exit code ${code} (see run.log)` }; break; }
         if (p.code === 255) log('(connection lost; the run continues on the desktop, retrying)');
-        if (waited > maxWaitMs) { failed = { step: 'run', stderr: 'gave up waiting; the run may still be going on the desktop' }; break; }
+        if (waited > maxWaitMs) { stillGoing = true; failed = { step: 'run', stderr: 'gave up waiting; the run may still be going on the desktop' }; break; }
       }
     }
   }

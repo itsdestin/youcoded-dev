@@ -125,7 +125,7 @@ test('a run that stops with an error code is a failure; one that finishes with u
 });
 
 test('doctor output is read into plain pass/fail lines', () => {
-  const good = 'HOST=DestinsLinuxPC\nNODE=v26.1.0\nWEBSOCKET=yes\nGIT=git version 2.50\nNPM=11\nINHIBIT=yes\nGPU=NVIDIA GeForce RTX 4070 SUPER, 580\nFREE_GB=300\nDISPLAY=:0\nWAYLAND_DISPLAY=wayland-0\nXAUTHORITY_SET=yes\nAPP_CLONE=yes\nDOCTOR_DONE\n';
+  const good = 'HOST=DestinsLinuxPC\nNODE=v26.1.0\nWEBSOCKET=yes\nGIT=git version 2.50\nNPM=11\nINHIBIT=yes\nSCREENLOCK=yes\nGPU=NVIDIA GeForce RTX 4070 SUPER, 580\nFREE_GB=300\nDISPLAY=:0\nWAYLAND_DISPLAY=wayland-0\nXAUTHORITY_SET=yes\nAPP_CLONE=yes\nDOCTOR_DONE\n';
   assert.ok(parseDoctor(good).every((c) => c.ok));
   const bad = parseDoctor(good.replace('v26.1.0', 'v18.0.0').replace('FREE_GB=300', 'FREE_GB=3').replace('DISPLAY=:0', 'DISPLAY=') + 'FOREIGN_YOUCODED 9 /opt/YouCoded/youcoded\n');
   const failed = bad.filter((c) => !c.ok).map((c) => c.name);
@@ -179,4 +179,29 @@ test('a laptop that sleeps mid-run does not give up on the run: only awake waiti
   const r = await runPlan(steps, { exec, sleep: async (ms) => { clock += ms; }, now: () => clock, pollSeconds: 30, maxWaitMs: 3_600_000 });
   assert.equal(r.ok, true);
   assert.equal(polls, 3);
+});
+
+test('the desktop folder is kept when the run may still be going, or its results never arrived; a flaky copy-back is retried', async () => {
+  // Still going: the poll never says EXIT and the wait runs out.
+  const going = fake({ poll: { code: 0, stdout: 'RUNNING\n', stderr: '' } });
+  const r1 = await runPlan(plan(), { exec: going.exec, sleep: async () => {}, save: () => {}, maxWaitMs: 1 });
+  assert.equal(r1.ok, false);
+  assert.ok(!going.ran.includes('cleanup'), 'no delete under a live run');
+  // Results never arrived: every copy of lane-results.json fails.
+  const lost = fake({ 'fetch-lane-results.json': { code: 255, stdout: '', stderr: 'reset' } });
+  await runPlan(plan(), { exec: lost.exec, sleep: async () => {}, save: () => {} });
+  assert.equal(lost.ran.filter((x) => x === 'fetch-lane-results.json').length, 4, 'one try plus three retries');
+  assert.ok(!lost.ran.includes('cleanup'));
+  // A copy that fails once then works is saved, and the folder is then deleted.
+  let tries = 0; const saved = [];
+  const flaky = fake();
+  const exec = async (step, script) => (step.id === 'fetch-lane-results.json' && tries++ === 0 ? (flaky.ran.push(step.id), { code: 255, stdout: '', stderr: '' }) : flaky.exec(step, script));
+  await runPlan(plan(), { exec, sleep: async () => {}, save: (n) => saved.push(n) });
+  assert.ok(saved.includes('lane-results.json'));
+  assert.equal(flaky.ran.at(-1), 'cleanup');
+});
+
+test('a single failed systemctl answer does not read as a dead run: the unit is asked twice', () => {
+  const p = pollScript('run-20261129T005055-7e8b');
+  assert.equal((p.match(/systemctl --user is-active --quiet/g) || []).length, 2);
 });

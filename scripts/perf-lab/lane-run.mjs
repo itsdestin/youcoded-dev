@@ -169,7 +169,7 @@ async function startTrace(app) {
   let finish;
   const done = new Promise((ok) => { finish = ok; });
   browser.on('Tracing.dataCollected', (p) => { for (const e of p.value ?? []) { if (trace.events.length < 150_000) trace.events.push(e); else trace.truncated = true; } });
-  browser.on('Tracing.tracingComplete', (p) => { trace.complete = !p?.stream && p?.dataLossOccurred === false; finish(); });
+  browser.on('Tracing.tracingComplete', (p) => { trace.complete = !p?.stream && p?.dataLossOccurred !== true; finish(); });
   // WHY the 90 s wait and the recorded error (2026-11-28, first desktop run: 0 events, never complete, and no note saying why):
   // the old 10 s wait may be too short to drain 90 s of a busy app, and a failed Tracing.end was swallowed. Now any failure is
   // written to the leg's notes, so a missing frame count always comes with its reason.
@@ -294,23 +294,32 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
     startTrace: async () => { tracer = await startTrace(app).catch((e) => { ctx.notes.push(`trace not started: ${e.message}`); return null; }); },
     async stop() {
       const endEpoch = Date.now();
+      // CPU is read FIRST, before the trace is drained: draining can take up to 90 s of heavy work in the page and
+      // graphics processes, which is the test's cost, not the app's (review 2026-11-30). CPU is still measured with
+      // tracing on, so absolute figures carry its overhead; both builds carry it equally.
+      const seconds = Number(process.hrtime.bigint() - t0) / 1e9;
+      const cpuP = cpuPercent(cpu0, cpuSnapshot(app.family()), seconds);
+      const threadsAfter = threadSnapshot(pids);
       const R = await cdp.evaluate('window.__rl.read()');
       const ipc = await readIpcStallProbe(cdp).catch(() => null);
       const trace = tracer ? await tracer.stop() : null;
       if (trace?.error) ctx.notes.push(trace.error);
-      const cpuP = cpuPercent(cpu0, cpuSnapshot(app.family()), Number(process.hrtime.bigint() - t0) / 1e9);
-      // The engine is the family member Electron started without a --type= switch (renderers, GPU and utilities all carry one).
-      const enginePid = pids.find((pid) => { try { return !readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes('--type='); } catch { return false; } });
+      // A trace cut short (event cap) or that lost data would count frames over a shorter window for the busier build,
+      // flattering it: its frame numbers are left out, and the note says why (review 2026-11-30).
+      const traceUsable = !!trace && trace.events.length > 0 && !trace.truncated && trace.complete;
+      if (trace && trace.events.length && !traceUsable) ctx.notes.push(`frame counts left out: the trace was ${trace.truncated ? 'cut at its event cap' : 'incomplete'}`);
+      // The engine is the process procType calls 'main' (the fake claude and pty workers also lack a --type= switch).
+      const enginePid = pids.find((pid) => roleOf.get(pid) === 'main');
       await cdp.evaluate('window.__rl.stop && window.__rl.stop(); true').catch(() => {});
       // The app's own freeze rows for this leg's window (engine stalls, same detector as the in-app recorder).
       let stallRows = null;
       try { stallRows = readLines(filesFor(ctx.fixture.userData), 0).rows.filter((r) => r.t >= startEpoch && r.t <= endEpoch + 2000); } catch { ctx.notes.push('hitch recorder file not found: engine stalls not measured on this build'); }
       const roles = cpuByRole(cpuP.perPid, roleOf);
       // Busiest threads of the app's own processes, each labelled with its process role.
-      const threads = threadPercent(threads0, threadSnapshot(pids), Number(process.hrtime.bigint() - t0) / 1e9, 30)
+      const threads = threadPercent(threads0, threadsAfter, seconds, 30)
         .filter((t) => roleOf.get(t.pid) !== 'fake-claude').slice(0, 12).map((t) => ({ role: roleOf.get(t.pid) ?? 'other', thread: t.name, pct: t.pct }));
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: trace && trace.events.length ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -576,7 +585,12 @@ async function runLeg(leg, opts, shared) {
     res.theme = await cdp.evaluate(`({ theme: document.documentElement.dataset.theme, reduced: document.documentElement.hasAttribute('data-reduced-effects'), wallpaper: document.documentElement.hasAttribute('data-wallpaper'), canvases: [...document.querySelectorAll('canvas')].filter(c => c.width > 200).length, width: innerWidth, height: innerHeight, scale: devicePixelRatio })`);
     if (res.theme.theme !== 'devils-garden' || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
     res.sessionsOpen = ctx.ids.length;
-    const raw = await SCENARIOS[leg.scenario](ctx);
+    // A leg that hangs (a page that stops answering the test's calls) fails on its own instead of stalling the whole run
+    // until the laptop gives up (review 2026-11-30). The limit is far above any healthy leg: idle minutes plus 15.
+    const limitMs = (opts.idleMinutes + 15) * 60_000;
+    let watchdog;
+    const raw = await Promise.race([SCENARIOS[leg.scenario](ctx), new Promise((_, no) => { watchdog = setTimeout(() => no(new Error(`leg did not finish within ${Math.round(limitMs / 60_000)} min`)), limitMs); })])
+      .finally(() => clearTimeout(watchdog));
     // What is still animating at the end of the leg. WHY (2026-11-29): at idle the page spent ~10% of a core in the browser's
     // own per-frame work with almost no app code running, which is what running CSS animations cost; this names them.
     res.animations = await cdp.evaluate(`(() => { const out = {}; for (const a of document.getAnimations()) { if (a.playState !== 'running') continue; const t = a.effect && a.effect.target; const k = (a.animationName || a.constructor.name) + ' @ ' + (t ? (t.tagName.toLowerCase() + (t.className && typeof t.className === 'string' ? '.' + t.className.trim().split(/\\s+/).slice(0, 3).join('.') : '')) : '?'); out[k] = (out[k] || 0) + 1; } return Object.entries(out).sort((a, b) => b[1] - a[1]).slice(0, 15); })()`).catch((e) => [['error', e.message]]);
