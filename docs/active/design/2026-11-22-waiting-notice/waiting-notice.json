@@ -2933,9 +2933,10 @@
     {
      "id": "g-handoff",
      "call": "Couldn't finish moving a chat",
-     "why": "The move screen's own Try again; the sentence on top.",
+     "why": "The move screen's own Try again on the same solid band as every other notice (it was a see-through red box); the sentence on top.",
      "picture": "pictures/a/chat-handoff-note.png",
-     "picture_name": "Now"
+     "picture_name": "Now",
+     "resolved": "Now the same solid band as the other notices, as you asked in chat."
     },
     {
      "id": "g-theme",
