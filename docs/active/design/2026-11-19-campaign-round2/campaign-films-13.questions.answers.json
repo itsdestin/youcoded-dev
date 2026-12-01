@@ -1,0 +1,93 @@
+{
+ "deck": "films13",
+ "started": "2026-12-01T22:45:21.940Z",
+ "submitted": "2026-12-01T22:53:34Z",
+ "cur": 6,
+ "answers": {
+  "O-1": {
+   "v": "yes",
+   "t": 1796165128060,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "MIM-1": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796165240975,
+   "seconds": 57,
+   "theme": "devils-garden"
+  },
+  "MIM15-1": {
+   "v": "pick",
+   "pick": "no",
+   "t": 1796165240975,
+   "note": "i think the 15s cut should be just one theme change and cram in shorter smarthome/finance cuts. ",
+   "seconds": 57,
+   "theme": "devils-garden"
+  },
+  "OWN-1": {
+   "note": "i dont really like the sound effects for the pencil still. feels incongruent with the music. also too many steps/too much time allocated to the scratch-out and rewrite",
+   "t": 1796165301673,
+   "v": "pick",
+   "pick": "nearly",
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "PURPLE-1": {
+   "v": "other",
+   "t": 1796165428793,
+   "note": "i think you should dedicate a single opus agent to reviewing all instructions/commentary from my previous messages and decks for this specific add, then create 3 unique variants of this add that approach the styling/design in more interesting/unique ways (while still sticking to our brand/design guidance and such). ways that we can make this message feel more impactful/sticky",
+   "seconds": 64,
+   "theme": "devils-garden"
+  },
+  "PURPLE-2": {
+   "v": "other",
+   "t": 1796165428793,
+   "seconds": 64,
+   "theme": "devils-garden"
+  },
+  "SCR-1": {
+   "v": "pick",
+   "seconds": 44,
+   "theme": "devils-garden",
+   "t": 1796165576911,
+   "pick": "yes"
+  },
+  "BOOK-1": {
+   "v": "pick",
+   "pick": "no",
+   "t": 1796165612440,
+   "note": "still lots of visual oddities here, and i'm realizing i really don't like this voice as much as i thought i did from the short earlier clips",
+   "seconds": 65,
+   "theme": "devils-garden"
+  },
+  "FT-1": {
+   "v": "other",
+   "t": 1796165612440,
+   "note": "still not yet sure. i think wall of screens is much closer to final, and that will probably be the first version we actually utilize publicly, but we may come back to the storybook version later",
+   "seconds": 65,
+   "theme": "devils-garden"
+  },
+  "ALL-1": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796165533494,
+   "seconds": 3,
+   "theme": "devils-garden"
+  },
+  "ALL-2": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796165533494,
+   "seconds": 3,
+   "theme": "devils-garden"
+  },
+  "ALL-3": {
+   "v": "pick",
+   "pick": "no",
+   "t": 1796165533494,
+   "seconds": 3,
+   "theme": "devils-garden"
+  }
+ }
+}
