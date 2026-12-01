@@ -1,0 +1,182 @@
+[
+ {
+  "id": "C-SLOT",
+  "file": "serve.ts",
+  "old": "if (ctx.sessions.get(key) === s && s.next >= s.through) { s.timer?.cancel(); releaseSession(ctx, key); return; }",
+  "new": "/* mutant: slot not freed at last send */"
+ },
+ {
+  "id": "C-PACE",
+  "file": "replicator.ts",
+  "old": "if (!opts.solicit && !peer.wantOut.take()) {",
+  "new": "if (false && !peer.wantOut.take()) {"
+ },
+ {
+  "id": "C-PUSH-OFF",
+  "file": "replicator.ts",
+  "old": "if (peer.headsComplete === now) this.pushIntrosTo(peer);",
+  "new": ""
+ },
+ {
+  "id": "C-PUSH-ALL",
+  "file": "replicator.ts",
+  "old": "if (!peer.listed?.has(wv.toString('hex'))) todo.push(wv);",
+  "new": "todo.push(wv);"
+ },
+ {
+  "id": "C-PUSH-GAP",
+  "file": "replicator.ts",
+  "old": "if (peer.introPushAt !== null && now - peer.introPushAt < INTRO_PUSH_GAP_MS) return;",
+  "new": ""
+ },
+ {
+  "id": "C-PUSH-RATE",
+  "file": "replicator.ts",
+  "old": "while (todo.length > 0 && peer.introPush.take()) {",
+  "new": "while (todo.length > 0) {"
+ },
+ {
+  "id": "C-HEADS-AFTER",
+  "file": "replicator.ts",
+  "old": "else void this.sendHeads(peer, false).catch((e: unknown) => this.#fail({ what: 'tell a device what this device holds after announcing chats to it', cause: e, where: 'mesh.replicator' }));",
+  "new": ""
+ },
+ {
+  "id": "C-QPICK",
+  "file": "serve.ts",
+  "old": "if (n < bestN) { best = i; bestN = n; }",
+  "new": "if (best < 0) { best = i; bestN = n; }"
+ },
+ {
+  "id": "C-QSHARE",
+  "file": "serve.ts",
+  "old": "if (n >= MAX_SESSIONS_PER_PEER || (othersWaiting && n >= shareOf(ctx, pk))) continue;",
+  "new": "if (n >= MAX_SESSIONS_PER_PEER) continue;"
+ },
+ {
+  "id": "C-HOLDS6",
+  "file": "budget.ts",
+  "old": "export const MAX_HOLDS_PER_SECOND = 60;",
+  "new": "export const MAX_HOLDS_PER_SECOND = 6;"
+ },
+ {
+  "id": "D-WAIT",
+  "file": "replicator.ts",
+  "old": "if (holders.length === 0 && ((pending.length === 0 && roster.length > unheard.length) || waited)) return",
+  "new": "if (holders.length === 0 && ((pending.length === 0 && roster.length > unheard.length))) return"
+ },
+ {
+  "id": "D-HOLDERS",
+  "file": "replicator.ts",
+  "old": "if (holders.length === 0 && ((pending.length === 0",
+  "new": "if (((pending.length === 0"
+ },
+ {
+  "id": "B-STALE",
+  "file": "replicator.ts",
+  "old": "|| r.fault === 'writer-signed-two-histories' || r.fault === 'unsigned-lines-contradicted')) void this.reconsider(e.version);",
+  "new": ")) void this.reconsider(e.version);"
+ },
+ {
+  "id": "B-STALE-TIMER",
+  "file": "replicator.ts",
+  "old": "this.#ctx.clock.setTimeout(() => { if (run.fault && !this.#stopped) void this.reconsider(wire)",
+  "new": "void (() => { if (run.fault && !this.#stopped) void this.reconsider(wire)"
+ },
+ {
+  "id": "E-SWEEP",
+  "file": "replicator.ts",
+  "old": "for (const n of await fsx.readdir(pd).catch(() => [] as string[] /* benign: no probe folder */)) await fsx.unlink",
+  "new": "for (const n of [] as string[]) await fsx.unlink"
+ },
+ {
+  "id": "E-ONEFILE",
+  "file": "replicator.ts",
+  "old": "const f = nodePath.join(dir, 'space');",
+  "new": "const f = nodePath.join(dir, 'space-' + rk.slice(0, 8));"
+ },
+ {
+  "id": "U-COVER",
+  "file": "replicator.ts",
+  "old": "if (!hx || hx.lines === 0 || (await this.coveredByListed(x, hx))) continue;",
+  "new": "if (!hx || hx.lines === 0) continue;"
+ },
+ {
+  "id": "U-COVER-STATUS",
+  "file": "replicator.ts",
+  "old": "if (hx && hx.lines > 0 && !(await this.coveredByListed(f.x, hx))) this.#unlisted.set",
+  "new": "if (hx && hx.lines > 0) this.#unlisted.set"
+ },
+ {
+  "id": "U-COVER-LEN",
+  "file": "replicator.ts",
+  "old": "if (hd && hd.lines >= hx.lines && (await",
+  "new": "if (hd && (await"
+ },
+ {
+  "id": "U-LONGER",
+  "file": "replicator.ts",
+  "old": "if (inLonger) continue;",
+  "new": ""
+ },
+ {
+  "id": "U-GROUP",
+  "file": "replicator.ts",
+  "old": "const key = `${hx.lines}:${hx.hash}`;",
+  "new": "const key = `${xk}`;"
+ },
+ {
+  "id": "U-WRITER",
+  "file": "replicator.ts",
+  "old": "this.#ctx.crypto.verify(writer, headMessage(wire, pt.lines, pt.hash), pt.sig)) return 'writer-verified'",
+  "new": "this.#ctx.crypto.verify(this.#ctx.crypto.self, headMessage(wire, pt.lines, pt.hash), pt.sig) || this.#ctx.crypto.verify(writer, headMessage(wire, pt.lines, pt.hash), pt.sig)) return 'writer-verified'"
+ },
+ {
+  "id": "U-SIG",
+  "file": "replicator.ts",
+  "old": "&& this.#ctx.crypto.verify(writer, headMessage(wire, pt.lines, pt.hash), pt.sig)) return 'writer-verified'",
+  "new": ") return 'writer-verified'"
+ },
+ {
+  "id": "U-COUNT",
+  "file": "replicator.ts",
+  "old": "if (pt.lines === hx.lines && pt.hash",
+  "new": "if (pt.lines <= hx.lines && pt.hash"
+ },
+ {
+  "id": "U-CHAIN",
+  "file": "replicator.ts",
+  "old": "pt.lines === hx.lines && pt.hash.toString('hex') === hx.hash &&",
+  "new": "pt.lines === hx.lines &&"
+ },
+ {
+  "id": "U-ROOT",
+  "file": "replicator.ts",
+  "old": "const writer = anc ? this.#directory.describe(anc)?.writer : undefined; if (!writer) return 'unverified';",
+  "new": "const writer = anc ? this.#directory.describe(anc)?.writer : this.#ctx.crypto.self; if (!writer) return 'unverified';"
+ },
+ {
+  "id": "U-RETEACH",
+  "file": "replicator.ts",
+  "old": "this.#unlisted.delete(k); this.#candidates.delete(k);",
+  "new": "this.#unlisted.delete(k);"
+ },
+ {
+  "id": "U-RETEACH-RESERVE",
+  "file": "replicator.ts",
+  "old": "if (any) this.#reserveForOrphans(); }",
+  "new": "}"
+ },
+ {
+  "id": "U-QUAR",
+  "file": "replicator.ts",
+  "old": "if (this.#quarantined.has(xk)) continue;",
+  "new": ""
+ },
+ {
+  "id": "U-WIRE-TOKEN",
+  "file": "wire.ts",
+  "old": "|| (parent === null) !== (token === null)) throw new RangeError('fork fields');",
+  "new": ") throw new RangeError('fork fields');"
+ }
+]
