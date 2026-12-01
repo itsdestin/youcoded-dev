@@ -30,7 +30,7 @@ export function lanePage() {
     session: {
       // Document-wide, but only buttons in the header band (the folder list uses the same chevron further down the page).
       trigger: () => firstVisible([...document.querySelectorAll('button')].filter((b) => b.querySelector('svg path[d="M19 9l-7 7-7-7"]') && b.getBoundingClientRect().top < 90)),
-      open: () => !!document.querySelector('.session-menu'),
+      open: () => !!document.querySelector('.session-menu:not([data-warmup])'),
     },
     model: {
       trigger: () => firstVisible(document.querySelectorAll('[data-model-chip]')),
@@ -47,7 +47,7 @@ export function lanePage() {
     // The folder picker lives inside the session menu's new-session form: its trigger is a button in the open menu that,
     // when pressed, shows the folder list (data-folder-switcher-portal). Found by probeFolder.
     folder: {
-      trigger: () => { const menu = document.querySelector('.session-menu'); if (!menu) return null; return L.folderTrigger && visible(L.folderTrigger) ? L.folderTrigger : null; },
+      trigger: () => { const menu = document.querySelector('.session-menu:not([data-warmup])'); if (!menu) return null; return L.folderTrigger && visible(L.folderTrigger) ? L.folderTrigger : null; },
       open: () => !!document.querySelector('[data-folder-switcher-portal]'),
     },
   };
@@ -58,7 +58,7 @@ export function lanePage() {
   // in the session menu's new-session form, and pressing buttons at random can switch chats or close the menu. So: press the
   // menu's "New session" button, then take the field button that carries the folder drawing.
   L.probeFolder = async () => {
-    const menu = document.querySelector('.session-menu');
+    const menu = document.querySelector('.session-menu:not([data-warmup])');
     if (!menu) return false;
     const pause = () => new Promise((r) => setTimeout(r, 300));
     const findTrigger = () => firstVisible([...menu.querySelectorAll('button')].filter((b) => b.querySelector('svg path[d^="M3 7v10a2 2 0 002 2h14"]')));
