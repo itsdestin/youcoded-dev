@@ -1587,3 +1587,12 @@ recurred — the repetition is the data.
 - Two nightly Windows test failures fixed and reproduced (slow Chrome start; heartbeat test moving the fake clock before the next timer existed) → applied: youcoded#802.
 - Destin's words filed: E-2 yes but "fully understand downsides" → card #287; unanswered round-4 items → cards #288-#291; remaining approved work → #292-#294.
 - deleted/merged: three hand-typed repo lists (start-up report, close-out, audit-anchors) now read `scripts/workspace-repos.json`; four homemade lock implementations replaced by `scripts/lib/lock.mjs`.
+
+## 2026-12-01 — stuck "waiting on something" notice, notice triage, wording pass, to merge (session/waiting-notice, both repos)
+- Wording-deck `screen` steps were not editable: the notice band sat inside the locked input area, floating notices let clicks through to the chat, and frames set up while off-screen never retried → applied: `scripts/ui-review/deck/page.js` + `deck-render.test.mjs` (Destin: "that deck is broken").
+- One notice (move-a-chat failure) kept the see-through `ErrorState` box floating over the chat after every other notice moved to the solid band; the triage missed it and Destin spotted it → applied: `PendingHandoffView` uses `NoticeBand`, pinning test, design-guide line "a notice that floats over the chat is never ErrorState".
+- `walkthrough-check` cannot read a growing deck (looks for a separate `.after.json`), so the done gate could not confirm a finished feature-flow deck → card #295.
+- Destin dropped the floating "held back in another chat" notice → applied (app branch); `cc-dependencies.md` still described the old toast → applied.
+- `shoot --before HEAD` failed (it takes a worktree name; `--before-file <path>@HEAD` is the one-file route) → dropped: README says so, my misuse (1 call).
+- Pushing the archive move re-sent 57 MB of pictures the server already had and timed out (HTTP 408) five times; `git -c pack.useSparse=false push` sent 22 KB. One retry was also lost to zsh reading `$c:refs` as the `:r` modifier → dropped: one-off network/size pairing; `${c}:refs` and the sparse switch are noted here for the next archive of a picture-heavy deck (~8 calls).
+- deleted/merged: the held-elsewhere floating notice, its BuddyChat toast state and its workbench practice screen.
