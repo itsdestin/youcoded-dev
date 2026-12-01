@@ -1594,4 +1594,5 @@ recurred — the repetition is the data.
 - `walkthrough-check` cannot read a growing deck (looks for a separate `.after.json`), so the done gate could not confirm a finished feature-flow deck → card #295.
 - Destin dropped the floating "held back in another chat" notice → applied (app branch); `cc-dependencies.md` still described the old toast → applied.
 - `shoot --before HEAD` failed (it takes a worktree name; `--before-file <path>@HEAD` is the one-file route) → dropped: README says so, my misuse (1 call).
+- Pushing the archive move re-sent 57 MB of pictures the server already had and timed out (HTTP 408) five times; `git -c pack.useSparse=false push` sent 22 KB. One retry was also lost to zsh reading `$c:refs` as the `:r` modifier → dropped: one-off network/size pairing; `${c}:refs` and the sparse switch are noted here for the next archive of a picture-heavy deck (~8 calls).
 - deleted/merged: the held-elsewhere floating notice, its BuddyChat toast state and its workbench practice screen.
