@@ -924,3 +924,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-11-18 #266 A helper report can be delivered twice if the app quits mid-delivery (youcoded#773)
 - [x] 2026-11-19 #278 Queued messages refused while a background agent waits on a question (youcoded#781)
 - [x] 2026-11-19 #7 Chat view glitches: vanishing, stuck or misdrawn messages (youcoded#782)
+- [x] 2026-12-01 #297 Stuck 'waiting on something' notice; every notice in its right place (youcoded#811, youcoded-dev#404)
