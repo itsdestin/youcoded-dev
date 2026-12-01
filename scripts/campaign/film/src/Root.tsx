@@ -10,6 +10,9 @@ import { Take2 } from './round2/take2';
 import { Take3, T3_FRAMES } from './round2/take3';
 import { Take4, T4_FRAMES, T4_R13_FRAMES } from './round2/take4';
 import { Take4B, T4B_FRAMES } from './round2/take4b';
+import { Take4V1, T4V1_FRAMES } from './round2/take4v1';
+import { Take4V2, T4V2_FRAMES } from './round2/take4v2';
+import { Take4V3, T4V3_FRAMES } from './round2/take4v3';
 import { Hero30, Hero60, ShortFounder, ShortHouse, ShortRent, ShortYours } from './films';
 
 // Poster sizes: name → pixels. Social 4:5 and 9:16 are the brand guide's two; the rest are the
@@ -66,6 +69,14 @@ export const Root: React.FC = () => (
     <Composition id="take4a-wide" component={Take4} fps={FPS} width={1920} height={1080} durationInFrames={T4_R13_FRAMES} defaultProps={{ cut: 'r13' as const }} />
     <Composition id="take4b" component={Take4B} fps={FPS} width={1080} height={1920} durationInFrames={T4B_FRAMES} />
     <Composition id="take4b-wide" component={Take4B} fps={FPS} width={1920} height={1080} durationInFrames={T4B_FRAMES} />
+    {/* Round 14: three different ideas of the purple film, each on its own cut of the purple score (film_r14_purple.py):
+        v1 the wheel, v2 the pull-back, v3 three into one (round2/take4v1-3.tsx, shared take4-r14.tsx). */}
+    <Composition id="take4v1" component={Take4V1} fps={FPS} width={1080} height={1920} durationInFrames={T4V1_FRAMES} />
+    <Composition id="take4v1-wide" component={Take4V1} fps={FPS} width={1920} height={1080} durationInFrames={T4V1_FRAMES} />
+    <Composition id="take4v2" component={Take4V2} fps={FPS} width={1080} height={1920} durationInFrames={T4V2_FRAMES} />
+    <Composition id="take4v2-wide" component={Take4V2} fps={FPS} width={1920} height={1080} durationInFrames={T4V2_FRAMES} />
+    <Composition id="take4v3" component={Take4V3} fps={FPS} width={1080} height={1920} durationInFrames={T4V3_FRAMES} />
+    <Composition id="take4v3-wide" component={Take4V3} fps={FPS} width={1920} height={1080} durationInFrames={T4V3_FRAMES} />
     {IDEAS.flatMap((idea) => Object.entries(POSTER_SIZES).map(([name, [w, h]]) => (
       <Still key={`${idea}-${name}`} id={`poster-${idea}-${name}`} component={Poster} width={w} height={h} defaultProps={{ idea }} />
     )))}

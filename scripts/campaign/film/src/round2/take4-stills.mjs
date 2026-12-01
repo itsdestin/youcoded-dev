@@ -16,7 +16,7 @@ import { ensureBuild, openBrowser } from '../../../../shoot/engine.mjs';
 
 const FILM = resolve(import.meta.dirname, '..', '..');
 const WORKTREE = resolve(FILM, '..', '..', '..');
-const OUT = join(FILM, 'public', 'stills', 'take4');
+const OUT = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : join(FILM, 'public', 'stills', 'take4');
 const CUES = JSON.parse(readFileSync(join(import.meta.dirname, 'take4-cues.json'), 'utf8')).cues;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -84,6 +84,11 @@ const BASE = 'mode=workbench&child=1&scenario=site&latency=0&replySpeed=4&replyC
 // WHY 540 (review, 2026-11-28): with the brand font the messages are shorter, and at 620 the tall film's crop showed
 // only the fragment "block?" over empty wallpaper on the ending frame; 540 brings the last message whole into view.
 const PHONE = { w: 390, h: 540, dpr: 3 };
+// WHY --dpr / --out (round 14, the pull-back film): its opening is so close on the model chip that the 3x photographs
+// would be enlarged about twice and go soft; the same app, the same window size, photographed at a higher pixel
+// density into its own folder (layout is unchanged: device scale never changes the page's layout).
+const argOf = (k) => (process.argv.includes(k) ? process.argv[process.argv.indexOf(k) + 1] : null);
+if (argOf('--dpr')) PHONE.dpr = Number(argOf('--dpr'));
 
 const only = process.argv.includes('--only') ? new Set(process.argv[process.argv.indexOf('--only') + 1].split(',').map(Number)) : null;
 const dist = await ensureBuild(join(WORKTREE, 'youcoded'), (m) => console.error('[build]', m));
