@@ -558,6 +558,13 @@ async function runLeg(leg, opts, shared) {
       if (small) { await cdp.evaluate('window.claude.window.maximize().then(() => true)'); await sleep(800); }
       if (await cdp.evaluate('innerWidth < screen.availWidth - 80')) res.notes.push(`window not maximized: ${await cdp.evaluate('`${innerWidth}x${innerHeight} of ${screen.availWidth}x${screen.availHeight}`')}`);
     } catch (e) { res.notes.push(`window size failed: ${e.message}`); }
+    // The page is told it is the window in use. WHY (2026-11-30): theme particles now pause while another app has focus
+    // (youcoded particle-gate.ts), and the lane's window on the desktop PC's unattended screen may never hold real focus —
+    // without this every leg would measure particles as off, whatever the look says.
+    try {
+      await cdp.send('Emulation.setFocusEmulationEnabled', { enabled: true });
+      if (!(await cdp.evaluate('document.hasFocus()'))) res.notes.push('page reports no focus: particles may be paused in this leg');
+    } catch (e) { res.notes.push(`focus emulation failed: ${e.message}`); }
     // Launch timings for every leg (the `launch` scenario reports them): the app's own startup marks plus first paint, read
     // once the chat list is up. WHY every leg (2026-11-29, owner: launch speed is a priority): a fix elsewhere must not
     // slow the launch unnoticed, and the marks cost nothing to read.
