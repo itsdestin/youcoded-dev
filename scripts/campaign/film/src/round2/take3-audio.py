@@ -1,40 +1,47 @@
-# Own everything (take3), round 13: the delivered soundtrack, made from the APPROVED round-8 mix without changing a note.
+# Own everything (take3), round 14: the delivered soundtracks, made from the songbook's render of the NEW score
+# (scripts/campaign/sound/songbook/src/film_r14_own.py) without changing a note.
 #
-# Input: public/audio/sb-take3-mix.wav, the exact file heard in round 8 (round8/own-tall.mp4, -16.9 LUFS) and in the
-#        music-review "align" clips. It is NOT re-rendered from film_own.py: a re-render today differs from it (the
-#        toolkit's sound changed on 2026-11-25; measured 37 % RMS difference), and the approved music is this file.
-# Output: public/audio/own-r13-mix.wav, which take3.tsx plays.
+# Inputs (render.sh r14-own, from the songbook):  out/films/r14-own-no-pen.wav  -> version a, the music alone
+#                                                 out/films/r14-own.wav         -> version b, + the soft pencil
+# Outputs: public/audio/own-r14-a.wav, own-r14-b.wav, which take3.tsx plays (prop pen="a" | "b").
 #
-# Only three things change, none of them musical:
-#  1. WHY 0.15 s later (exactly 7200 samples at 48 kHz): Destin's pick on the alignment review was "c" (the music about
-#     0.15 s after the picture). That review's own-c-music-late.mp4 is this same mix delayed by exactly 0.150 s
-#     (measured by cross-correlation, 0.9985 match); round 8's film still played it locked to the picture.
-#  2. WHY -16.0 LUFS (was -16.9): every other delivered film is -16.0, so the campaign plays at one loudness. A plain
-#     gain of about +0.9 dB; the true peak stays near -2.7 dBTP, under the -1 dBTP limit.
-#  3. WHY a 0.10 s fade on the last samples: the delay pushes the last 0.15 s of the mix's own fade past the film's
-#     end, so the cut would stop on a sound about 40 dB down instead of silence; this finishes it at zero.
+# Only two things change, none of them musical:
+#  1. WHY 0.15 s later (exactly 7200 samples at 48 kHz): Destin's alignment pick "c" (the music about 0.15 s after
+#     the picture). The score was rendered 0.15 s shorter than the film for exactly this, so its own ending and
+#     fade finish on the film's last frame; nothing is cut off.
+#  2. WHY -16.0 LUFS (or just under, see `gain`): every delivered film plays at one loudness. Both versions get the SAME gain (measured on a),
+#     so the only difference between a and b is the pencil itself.
+# (Round 13's version of this script delayed the approved round-8 file; that file is no longer used: its faint
+#  strings and deep sine bass are now forbidden, and its timing no longer fits the cut.)
 # Run from the film folder with the songbook's Python:  ../sound/felt-and-pulse/.venv/bin/python -I src/round2/take3-audio.py
 import numpy as np
 import pyloudnorm as pyln
 import soundfile as sf
-
-SRC, OUT = 'public/audio/sb-take3-mix.wav', 'public/audio/own-r13-mix.wav'
-LAG_S, TARGET, FADE_S = 0.15, -16.0, 0.10
-
-x, sr = sf.read(SRC, always_2d=True)
-n = len(x)
-lag = int(round(LAG_S * sr))
-y = np.concatenate([np.zeros((lag, x.shape[1])), x])[:n]          # same length (10.0 s) as the film
-f = int(FADE_S * sr)
-y[-f:] *= np.linspace(1.0, 0.0, f)[:, None]
-meter = pyln.Meter(sr)
-before = meter.integrated_loudness(y)
-y = y * 10 ** ((TARGET - before) / 20)
-after = meter.integrated_loudness(y)
-# true peak by 4x oversampling, the same idea as the songbook's clipping check
 from scipy.signal import resample_poly
-tp = 20 * np.log10(np.max(np.abs(resample_poly(y, 4, 1, axis=0))) + 1e-12)
-assert tp < -1.0, f'true peak {tp:.2f} dBTP'
-sf.write(OUT, y, sr, subtype='PCM_24')
-print(f'{OUT}: {n / sr:.3f} s, lag {lag} samples, {before:.2f} -> {after:.2f} LUFS, true peak {tp:.2f} dBTP, '
-      f'first sample {np.abs(y[0]).max():.1e}, last sample {np.abs(y[-1]).max():.1e}')
+
+SB = '../sound/songbook/out/films/'
+SRC = {'a': SB + 'r14-own-no-pen.wav', 'b': SB + 'r14-own.wav'}
+LAG_S, TARGET, FILM_S = 0.15, -16.0, 379 / 30
+
+gain = None
+for k in ('a', 'b'):
+    x, sr = sf.read(SRC[k], always_2d=True)
+    lag = int(round(LAG_S * sr))
+    n = int(round(FILM_S * sr))
+    y = np.concatenate([np.zeros((lag, x.shape[1])), x])
+    y = np.concatenate([y, np.zeros((max(0, n - len(y)), x.shape[1]))])[:n]
+    meter = pyln.Meter(sr)
+    before = meter.integrated_loudness(y)
+    if gain is None:
+        # WHY capped: the score's loudest moment (the logo chord) puts its true peak near -1.3 dBTP at the
+        # songbook's -16.5 LUFS, so the full +0.5 dB would pass the -1 dBTP limit. Never a limiter on the music:
+        # it plays a fraction of a dB under -16 instead (reported).
+        raw_tp = 20 * np.log10(np.max(np.abs(resample_poly(y, 4, 1, axis=0))) + 1e-12)
+        gain = min(TARGET - before, -1.2 - raw_tp)
+    y = y * 10 ** (gain / 20)
+    tp = 20 * np.log10(np.max(np.abs(resample_poly(y, 4, 1, axis=0))) + 1e-12)
+    assert tp < -1.0, f'{k}: true peak {tp:.2f} dBTP'
+    out = f'public/audio/own-r14-{k}.wav'
+    sf.write(out, y, sr, subtype='PCM_24')
+    print(f'{out}: {n / sr:.3f} s, lag {lag} samples, {meter.integrated_loudness(y):.2f} LUFS, true peak {tp:.2f} dBTP, '
+          f'last sample {np.abs(y[-1]).max():.1e}')

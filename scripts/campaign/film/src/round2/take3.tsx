@@ -25,7 +25,29 @@ const linear = (x: number) => x;
 // fits the eight lines, the strike, the hand and a 2 s hold. Beats fall between frames at 30 fps (18.75 frames);
 // every animation is interpolated on continuous time, so they still land evenly, not 18/19/19/19.
 //
-// FOR THE COMPOSER, the hits (seconds, beat number from 0 at 96 BPM):
+// WHY round 14 (Destin, round 13 "nearly": "too many steps/too much time allocated to the scratch-out and
+// rewrite"): the correction is now ONE marker stroke and the handwriting with its full stop in the same sweep
+// (was two strokes, the writing, a separate tap of the full stop and a hold: five steps over a whole bar). It
+// takes a 3-beat bar (beats 4-6) instead of a 4-beat one, and the time it gave back, plus 2.6 s more, goes to
+// the light page: each "own your ..." line now gets two beats (1.25 s, was 0.625 s) so it reads with the sound
+// off, "everything." holds for four, and the name keeps a 2 s still hold. The music is new for this cut
+// (songbook src/film_r14_own.py) and its table below replaces round 8's.
+//
+// FOR THE COMPOSER, the hits (seconds, beat number from 0 at 96 BPM), round 14:
+//   bar 1 -- the statement (unchanged)
+//   you'll own 0.000 (beat 0) / nothing. 0.625 (1) / and you'll 1.250 (2) / be happy. 1.875 (3)
+//   bar 2 (3 beats) -- the correction
+//   stroke          2.500  (beat 4)     ONE marker stroke through "nothing." (0.2 s)
+//   hand writes     2.8125 (beat 4.5)   "everything." written below, full stop included, done by 3.31
+//   page turns      3.750  (beat 6)     the dark field deepens to purple over half a beat; the words leave
+//                                       from beat 6.25; the light page fades up over purple from beat 6.5
+//   bar 3 -- own your data.  4.375 (beat 7) / intelligence.  5.625 (beat 9)
+//   bar 4 -- software.       6.875 (beat 11) / everything.   8.125 (beat 13)
+//   (two beats: the music's ending lead-in, the finished poster still)
+//   name / logo    10.625  (beat 17)
+//   end of film    12.633  (frame 379)   the finished poster with the name holds 2.0 s
+//
+// ROUND 8-13's table, for the record (one bar per job, one line per beat, 10.0 s):
 //   bar 1 -- the statement
 //   you'll own      0.000  (beat 0)     film opens on the words (already settled on frame 0)
 //   nothing.        0.625  (beat 1)
@@ -51,6 +73,18 @@ const BEAT = 60 / BPM;                                  // 0.625 s
 const b = (beat: number) => beat * BEAT;
 export const T3 = {
   youllOwn: b(0), nothing: b(1), andYoull: b(2), beHappy: b(3),
+  // WHY one stroke (round 14): see the header; 0.2 s is a real fast hand, and it lands on the bar line.
+  strike1: [b(4), b(4) + 0.2] as const,
+  write: b(4.5),
+  // WHY the turn starts on beat 6 and takes a whole beat, half of it through purple: see `Turn`.
+  dissolve: b(6.5), turn: b(6),
+  data: b(7), intelligence: b(9), software: b(11), everything: b(13),
+  end: b(17),
+  total: 379 / FPS,
+};
+// Round 8-13's timings, unused, kept so the hit table above can be compared:
+export const T3_R13 = {
+  youllOwn: b(0), nothing: b(1), andYoull: b(2), beHappy: b(3),
   // WHY the marker keeps its stroke lengths (0.18 s and 0.17 s, ~5 frames each): that is the speed of a real
   // fast hand. The two strokes sit on the beat and the half-beat, so the pen's rhythm is the music's.
   strike1: [b(4), b(4) + 0.18] as const,                          // the marker hits "nothing."
@@ -63,8 +97,6 @@ export const T3 = {
   // turn is a page turn the music can carry, and the light page's first words land on the bar's downbeat.
   dissolve: b(7),
   data: b(8), intelligence: b(9), software: b(10), everything: b(11),
-  // WHY the name one beat after "everything." like every other line: it lands on the downbeat of the last bar,
-  // and with the shared entrance the headline is still by then.
   end: b(12),
   total: b(16),
 };
@@ -134,6 +166,18 @@ const Grain: React.FC<{ dark?: boolean }> = ({ dark }) => (
   </AbsoluteFill>
 );
 
+// WHY the turn passes through purple (round 13 doubt, Destin's task for round 14): a straight crossfade from
+// the night field to the light page went through a flat grey for about half a second (frames 138-145), because
+// the average of near-black and near-white is grey. Now the dark field itself deepens into the brand's purple
+// over the first half of the beat (under the words, which stay readable), and the light page fades up over that
+// purple in the second half, so every in-between frame is a purple or a lilac, never grey.
+const Turn: React.FC = () => {
+  const frame = useCurrentFrame();
+  const p = ramp(frame, T3.turn, T3.dissolve, linear);
+  if (p <= 0) return null;
+  return <AbsoluteFill style={{ opacity: p, background: `radial-gradient(150% 110% at 100% 100%, #C387D3 0%, ${C.purple} 45%, #6E3585 100%)` }} />;
+};
+
 // ---------- arrivals ----------
 /** A piece of type arriving on its beat with the film's one shared entrance (see `entrance`). */
 const Arrive: React.FC<{ at: number; children: React.ReactNode }> = ({ at, children }) => {
@@ -161,7 +205,7 @@ const sample = (segs: [Pt, Pt, Pt, Pt][]) => {
   return { pts, len };
 };
 const STROKE1 = sample([[[1, 24], [18, 14], [40, 27], [62, 17]], [[62, 17], [84, 7], [90, 13], [99, 18]]]);
-const STROKE2 = sample([[[3, 30], [25, 22], [48, 33], [72, 24]], [[72, 24], [96, 15], [92, 23], [98, 26]]]);
+// (round 14: the poster's second stroke, "M3,30 C25,22 ...", is no longer drawn: one stroke, see T3.strike1)
 /** The first `p` (0..1) of a sampled stroke as an SVG path; `reverse` draws it from its far end. */
 const partial = (s: typeof STROKE1, p: number, reverse = false) => {
   if (p <= 0) return '';
@@ -189,9 +233,10 @@ const penCurve = (x: number) => {
 // ---------- the handwriting ----------
 // Relative time each letter takes the hand (loops and descenders are slower than a straight v or r).
 const LETTER_TIME: Record<string, number> = { e: 1, v: 0.85, r: 0.75, y: 1.35, t: 0.9, h: 1.2, i: 0.55, n: 1, g: 1.45 };
-// WHY SWEEP + STOP_AFTER = one beat (0.625 s): the full stop is tapped on beat 6 (see T3.write)
-const SWEEP = 0.54;           // seconds for "everything" without the full stop
-const STOP_AFTER = 0.085;     // the pen lifts, then taps the full stop (Caveat's bold i has no dot to add)
+// WHY round 14: the full stop is part of the same sweep (no lift and separate tap: one step fewer). The word
+// takes 0.44 s and the stop is drawn straight after it (0.07 s), so the whole writing is 0.5 s.
+const SWEEP = 0.44;           // seconds for "everything" without the full stop
+const STOP_AFTER = 0;         // no pause before the full stop (Caveat's bold i has no dot to add)
 type Measure = { w: number; xs: number[] };   // text width and each letter's left edge, in unrotated px
 /** "everything." written on in Caveat, exactly where and how the poster sets it. The real text is revealed by a
  *  soft-edged, slanted wipe that follows a hand's rhythm letter by letter, and the full stop is tapped last.
@@ -270,7 +315,6 @@ const Hand: React.FC<{ text: string; size: number; at: number; anchorRight?: boo
 const Struck: React.FC<{ size: number; anchorRight?: boolean }> = ({ size, anchorRight }) => {
   const frame = useCurrentFrame();
   const p1 = penCurve(ramp(frame, T3.strike1[0], T3.strike1[1], linear));
-  const p2 = penCurve(ramp(frame, T3.strike2[0], T3.strike2[1], linear));
   // WHY the word greys as the first stroke crosses it: on the poster the struck word is faded; here you watch
   // the marker take it away.
   const fade = ramp(frame, T3.strike1[0] + 0.05, T3.strike1[1] + 0.25, EASE_OUT);
@@ -279,7 +323,6 @@ const Struck: React.FC<{ size: number; anchorRight?: boolean }> = ({ size, ancho
       <span style={{ color: interpolateColors(fade, [0, 1], [C.nightText, C.nightText2]), opacity: 1 - 0.45 * fade }}>nothing.</span>
       <svg viewBox="0 0 100 40" preserveAspectRatio="none" style={{ position: 'absolute', left: '-4%', width: '106%', top: '34%', height: '44%', overflow: 'visible' }}>
         {p1 > 0 && <path d={partial(STROKE1, p1)} fill="none" stroke={C.purpleNight} strokeWidth={size * 0.075} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
-        {p2 > 0 && <path d={partial(STROKE2, p2, true)} fill="none" stroke={C.purpleNight} strokeWidth={size * 0.05} strokeLinecap="round" strokeLinejoin="round" vectorEffect="non-scaling-stroke" opacity={0.85} />}
       </svg>
       <Hand text="everything." size={size} at={T3.write} anchorRight={anchorRight} />
     </span>
@@ -295,10 +338,12 @@ const FIRST_LEAD = 0.25;
 // WHY the dark page's words leave first, on beat 7, over half a beat (EASE_OUT: fastest on the beat itself):
 // fading only the whole scene left the white words showing through the brightening field as a pale ghost on
 // the light page (frames 147-149 of the first 96 BPM render). Gone by beat 7.5, they never meet the light.
+// WHY round 14: the words stay a quarter-beat into the turn (white reads fine on the deepening purple) and are
+// gone by beat 6.75, as the light page is half up; the finished correction is read whole for about 0.6 s.
 const WORDS_OUT = BEAT / 2;
 const Nothing: React.FC = () => {
   const frame = useCurrentFrame();
-  const out = 1 - ramp(frame, T3.dissolve, T3.dissolve + WORDS_OUT, EASE_OUT);
+  const out = 1 - ramp(frame, T3.turn + BEAT / 4, T3.turn + BEAT / 4 + WORDS_OUT, EASE_OUT);
   const { wide, m, mt, size } = useLayout();
   const row = rowStyle(size, C.nightText);
   // WHY the room under the struck line is there from the first frame (was: opened by a reflow during the second
@@ -307,7 +352,7 @@ const Nothing: React.FC = () => {
   // never moves, and the finished frame is the poster's layout exactly.
   const open = 1;
   return (
-    <AbsoluteFill><Wash dark />
+    <AbsoluteFill><Wash dark /><Turn />
       <div style={{ position: 'absolute', left: m, right: m, top: mt, opacity: out }}>
         {wide ? (<>
           <div style={{ ...row, marginBottom: GAP * size * open }}>
@@ -418,11 +463,12 @@ const Scene: React.FC<{ from: number; to: number; dissolve?: number; children: R
 /** 1 from the beat on, 0 during the dissolve before it. */
 const onBeat = (frame: number, at: number) => (frame >= Math.round(at * FPS) ? 1 : 0);
 
-export const Take3: React.FC<{ narrator?: boolean }> = () => (
+export const Take3: React.FC<{ narrator?: boolean; pen?: 'a' | 'b' }> = ({ pen = 'a' }) => (
   <AbsoluteFill style={{ background: C.night }}>
-    {/* WHY own-r13-mix.wav (round 13): the approved round-8 mix, note for note, 0.15 s after the picture (his
-        alignment pick "c") and at the campaign's -16 LUFS. Made by take3-audio.py; see that file. */}
-    <Audio src={staticFile('audio/own-r13-mix.wav')} />
+    {/* WHY own-r14-a/b.wav (round 14): the new score for this cut (songbook film_r14_own.py), 0.15 s after the
+        picture (his alignment pick "c"), at -16 LUFS. "a" is the music alone (it marks the stroke on its bar
+        line); "b" adds a far softer pencil pitched to the chord. Made by take3-audio.py; see that file. */}
+    <Audio src={staticFile(`audio/own-r14-${pen}.wav`)} />
     <Scene from={0} to={T3.data}><Nothing /></Scene>
     <Scene from={T3.data} to={T3.total} dissolve={T3.dissolve}><OwnAll /></Scene>
   </AbsoluteFill>
