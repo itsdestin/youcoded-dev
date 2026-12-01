@@ -85,9 +85,37 @@ SHOTS = [(1, 0, 112),          # the plain app (round 11 frames 0-111)
          (0, 39.40, 28),       # bills found, the total counting up
          (0, 43.14, 56),       # the kawaii email
          (1, 393, 57)]         # the end card (round 13's, joined logo)
+# REVIEW FIX (round 14, fresh reviewer): the bills shot (s6) and the email shot (s7) show the SAME
+# finance page, but the bills shot ends on the window filling the frame (box x 204-1715, y 25-1054 on
+# its last frame) and the email shot opens on it 29 % smaller and 270 px further left (x 155-1223,
+# y 176-903), because the 60 s film had a chat scene between them. Cut straight together, the page
+# visibly snapped smaller in one frame (a jump cut). WHY this fix: over the bills shot's last 10
+# frames (10.90-11.23 s, after the count-up has settled) the camera pulls back, eased, from the full
+# frame to exactly the email shot's first framing, so the cut at the bar line is invisible and the
+# email slides in on a still page. It only moves and scales the whole real capture (a camera move, as
+# the 60 s film uses); nothing on the app's interface is covered, drawn or changed. The space the
+# shrinking frame uncovers is filled by the email shot's own first frame, so the background matches.
+PULL_FRAMES = 10                                  # 0.33 s, ending on the bar-7 cut
+PULL_SCALE = 0.7067                               # 1068/1511 (width) and 727/1029 (height), measured
+PULL_X, PULL_Y = 10.83, 158.3                     # top-left of the scaled frame on its last pull frame
+_E = f"(min(t*30/{PULL_FRAMES - 1}\\,1)*min(t*30/{PULL_FRAMES - 1}\\,1)*(3-2*min(t*30/{PULL_FRAMES - 1}\\,1)))"
+
+
+def _pullback():
+    keep = SHOTS[6][2] - PULL_FRAMES
+    return (f"[s6]split[s6a][s6b];[s6a]trim=end_frame={keep}[s6k];"
+            f"[s6b]trim=start_frame={keep},setpts=PTS-STARTPTS,"
+            f"scale=w='trunc(1920*(1-{1 - PULL_SCALE:.4f}*{_E})/2)*2':h='trunc(1080*(1-{1 - PULL_SCALE:.4f}*{_E})/2)*2':eval=frame[s6z];"
+            f"[s7]split[s7m][s7p];[s7p]trim=end_frame=1,loop=loop={PULL_FRAMES - 1}:size=1,setpts=N/30/TB[plate];"
+            f"[plate][s6z]overlay=x='{PULL_X}*{_E}':y='{PULL_Y}*{_E}':eval=frame:shortest=1[s6p];"
+            f"[s6k][s6p]concat=n=2:v=1:a=0[s6f]")
+
+
+_ORDER = ["s0", "s1", "s2", "s3", "s4", "s5", "s6f", "s7m", "s8"]
 CUT = ("ffmpeg -y -i " + SRC60 + " -i " + SRC15 + " -filter_complex \""
        + ";".join(_seg(f"s{i}", *shot) for i, shot in enumerate(SHOTS)) + ";"
-       + "".join(f"[s{i}]" for i in range(len(SHOTS))) + f"concat=n={len(SHOTS)}:v=1:a=0[v]\""
+       + _pullback() + ";"
+       + "".join(f"[{s}]" for s in _ORDER) + f"concat=n={len(_ORDER)}:v=1:a=0[v]\""
        + " -map '[v]' -an -c:v libx264 -crf 16 -pix_fmt yuv420p mim15-picture.mp4")
 
 BRIEF = R.Brief("type-only", 15.0, ("quick", "bright", "playful", "warm"), "present",
