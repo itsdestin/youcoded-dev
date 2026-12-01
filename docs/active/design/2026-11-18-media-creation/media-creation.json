@@ -1039,77 +1039,85 @@
       "visual": true,
       "surface": "Chat",
       "path": "A message being read aloud",
-      "headline": "How should a message show it is being read aloud, with a way to stop?",
+      "headline": "While a message is read aloud, how do you pause or stop it?",
       "today": "Read aloud sits in every message's right-click menu, under Ask about this. Nothing shows a message is playing yet.",
-      "problem": "Without a visible Stop, the only way to end a long reading would be to wait.",
-      "proposal": "A small box under the message, like the picture and sound boxes, saying it is reading, with Stop.",
-      "checked": "Drawn on 2026-11-19 in the app's design workbench from the app's own parts.",
+      "problem": "A long reading needs a visible way to pause or stop, and it should be clear which message is playing.",
+      "proposal": "Turn the message itself into the player: the sound card's play line appears under the text while it reads.",
+      "checked": "Redrawn on 2026-12-01 in the app's design workbench from the approved sound card, the chat's Jump to bottom pill and the app's icon buttons.",
       "options": [
         {
-          "id": "playing-box",
-          "label": "Box under the message",
+          "id": "player-line",
+          "label": "The message becomes the player",
           "recommended": true,
-          "picture": "pictures/design5-media-read-aloud-playing-box.png",
-          "summary": "The same box as pictures and sound: Reading aloud, the voice, and Stop.",
+          "picture": "pictures/design6-media-read-aloud-player-line.png",
+          "summary": "The approved sound card's play line under the text: pause, a wave that fills as it reads, the time and Stop.",
           "pros": [
-            "Looks like every other made-thing box.",
-            "Clear which message is playing."
+            "Looks like the sound card you already approved.",
+            "Pause and the time come free.",
+            "No doubt which message is playing."
           ],
           "cons": [
-            "Adds a line under the message while it plays."
+            "Scroll away and the controls go with the message."
           ],
           "reuse": {
             "from": [
-              "The picture and sound box",
-              "The app's Stop button"
-            ],
-            "new": [
-              "the reading line"
-            ]
-          }
-        },
-        {
-          "id": "playing-pinned",
-          "label": "Band above the message box",
-          "picture": "pictures/design5-media-read-aloud-playing-pinned.png",
-          "summary": "The band voice typing uses for Listening, showing the start of the message and Stop.",
-          "pros": [
-            "Stop stays in view even after scrolling away."
-          ],
-          "cons": [
-            "Less clear which message is being read."
-          ],
-          "reuse": {
-            "from": [
-              "Voice typing's Listening band",
-              "The app's Stop button"
-            ],
-            "new": [
-              "the reading text"
-            ]
-          }
-        },
-        {
-          "id": "playing-corner",
-          "label": "Quiet line in the message",
-          "picture": "pictures/design5-media-read-aloud-playing-corner.png",
-          "summary": "A small Reading aloud line at the foot of the message with a stop icon.",
-          "pros": [
-            "Takes the least room."
-          ],
-          "cons": [
-            "The stop icon is small and easy to miss."
-          ],
-          "reuse": {
-            "from": [
+              "The approved sound card's play line",
               "The app's small icon buttons"
             ],
             "new": [
-              "the reading line"
+              "the play line inside a message"
+            ]
+          }
+        },
+        {
+          "id": "outline",
+          "label": "Outline and a corner pill",
+          "picture": "pictures/design6-media-read-aloud-outline.png",
+          "summary": "The message being read gets an outline in your theme's colour, and a small Reading pill with pause and Stop sits on its corner.",
+          "pros": [
+            "The playing message stands out at a glance.",
+            "Adds no height to the message."
+          ],
+          "cons": [
+            "The pill covers a corner of the text.",
+            "Scroll away and the controls go with the message."
+          ],
+          "reuse": {
+            "from": [
+              "The app's floating pill look",
+              "The app's small icon buttons"
+            ],
+            "new": [
+              "the outline",
+              "the corner pill"
+            ]
+          }
+        },
+        {
+          "id": "float",
+          "label": "Floating pill over the chat",
+          "picture": "pictures/design6-media-read-aloud-float.png",
+          "summary": "The Jump to bottom pill carries Reading, the start of the message, pause and Stop. It stays in view as you scroll; click its words to go back to the message.",
+          "pros": [
+            "Pause and Stop are always in reach.",
+            "Uses a pill people already know from the chat."
+          ],
+          "cons": [
+            "Sits on top of the chat while it reads.",
+            "Shares its spot with Jump to bottom."
+          ],
+          "reuse": {
+            "from": [
+              "The chat's Jump to bottom pill",
+              "The app's small icon buttons"
+            ],
+            "new": [
+              "the player inside the pill"
             ]
           }
         }
-      ]
+      ],
+      "reopened": "You turned down the box under the message, the band above the message box and the quiet line."
     },
     {
       "id": "Q-d-voice",
@@ -1251,7 +1259,8 @@
             ]
           }
         }
-      ]
+      ],
+      "resolved": "Kept the menu on the microphone and named its two choices in your words: Speech to text, and Attach a recording."
     },
     {
       "id": "L-voice-states",
