@@ -1,9 +1,9 @@
 ---
-status: active
+status: shipped
 ---
 # Waiting-notice build design: adversarial review 2 (2026-11-26)
 
-Scope: only "Revision 1" of `docs/active/plans/2026-11-26-waiting-notice-build.md`, checked against
+Scope: only "Revision 1" of `docs/archive/plans/2026-11-26-waiting-notice-build.md`, checked against
 `youcoded/desktop/src` on `session/waiting-notice`. Paths below are under `youcoded/desktop/src/`.
 Round-1 findings that the revision fixes are not repeated. Unconfirmed items were dropped.
 

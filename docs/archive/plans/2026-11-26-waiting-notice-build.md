@@ -1,13 +1,13 @@
 ---
-status: active
+status: shipped
 ---
 # Waiting-notice: build design
 
-Approved UI: the growing deck `docs/active/design/2026-11-22-waiting-notice/waiting-notice.json`
+Approved UI: the growing deck `docs/archive/design/2026-11-22-waiting-notice/waiting-notice.json`
 (before-build walkthrough pages P-b1..P-b5, all ticked 2026-11-26) with its answers files. Every
 row of `W-asked` must be traceable to code. Per-notice placement and wording: lists `L-sort-failed`,
 `L-sort-cant`, `R-unsure` (rows' `call` = new wording, `why` = placement), overridden by `R-fyi`,
-`R-remote`, `R-screen` (yes). Independent review: `docs/active/reviews/2026-11-25-waiting-notice-final-review.md`.
+`R-remote`, `R-screen` (yes). Independent review: `docs/archive/reviews/2026-11-25-waiting-notice-final-review.md`.
 App branch `session/waiting-notice` in `worktrees/sessions/waiting-notice/youcoded`.
 
 Already built: `state/chat-notice-store.ts`, `components/ChatNoticeStrip.tsx`, StatusStrip error tone,

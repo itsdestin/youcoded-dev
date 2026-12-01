@@ -5,11 +5,11 @@
  },
  "W-asked/held": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/hooks/useBlockedSend.ts:42-52 (stillTrue = sendBlock(...) re-read; strip cleared on send); components/ChatNoticeStrip.tsx useNoticeRecheck; tests/send-blocked-by-popup.test.tsx; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held/halftone-dimension.png; vitest (8 files: floating-notices, chat-notice-strip, waiting-notice-review-fixes, send-blocked-by-popup, skill-scanner, slash-command-dispatcher, session-summary-dots, RemoteUnsupportedNotice) — 102 passed"
+  "proof": "youcoded/desktop/src/renderer/hooks/useBlockedSend.ts:42-52 (stillTrue = sendBlock(...) re-read; strip cleared on send); components/ChatNoticeStrip.tsx useNoticeRecheck; tests/send-blocked-by-popup.test.tsx; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held/halftone-dimension.png; vitest (8 files: floating-notices, chat-notice-strip, waiting-notice-review-fixes, send-blocked-by-popup, skill-scanner, slash-command-dispatcher, session-summary-dots, RemoteUnsupportedNotice) — 102 passed"
  },
  "W-asked/buttons": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/components/NoticeBand.tsx:40-47 (Dismiss secondary first, primary last); components/ui/Toast.tsx:150-ish ordered actions with outlined Dismiss first; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-failed/halftone-dimension.png"
+  "proof": "youcoded/desktop/src/renderer/components/NoticeBand.tsx:40-47 (Dismiss secondary first, primary last); components/ui/Toast.tsx:150-ish ordered actions with outlined Dismiss first; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-failed/halftone-dimension.png"
  },
  "W-asked/rule": {
   "verdict": "built",
@@ -17,11 +17,11 @@
  },
  "W-asked/cant": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/state/raise-notice.ts raiseBusy (Stop, leaves when reply ends), raiseNotRunning, raiseNotice leave:'next-action'; NoticeBand always draws Dismiss; Browse skills at raise-notice.ts browseSkillsAction; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/chat/commands#native/halftone-dimension.png"
+  "proof": "youcoded/desktop/src/renderer/state/raise-notice.ts raiseBusy (Stop, leaves when reply ends), raiseNotRunning, raiseNotice leave:'next-action'; NoticeBand always draws Dismiss; Browse skills at raise-notice.ts browseSkillsAction; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/chat/commands#native/halftone-dimension.png"
  },
  "W-asked/prevent": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/utils/drawer-availability.ts (commandOfferedIn hides claude-code-only commands in native chats; skillUnavailableReason greys with reason; unreadable mark); components/CommandDrawer.tsx:16; state/native-slash-actions.ts:183 raiseWhichSkill; pictures docs/active/design/2026-11-22-waiting-notice/pictures/after/chat/skills#native-greyed, chat/skills#unreadable, chat#which-skill; tests skill-scanner, command-drawer-add-skills"
+  "proof": "youcoded/desktop/src/renderer/utils/drawer-availability.ts (commandOfferedIn hides claude-code-only commands in native chats; skillUnavailableReason greys with reason; unreadable mark); components/CommandDrawer.tsx:16; state/native-slash-actions.ts:183 raiseWhichSkill; pictures docs/archive/design/2026-11-22-waiting-notice/pictures/after/chat/skills#native-greyed, chat/skills#unreadable, chat#which-skill; tests skill-scanner, command-drawer-add-skills"
  },
  "W-asked/limits": {
   "verdict": "built",
@@ -40,7 +40,7 @@
  },
  "W-asked/theme": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/App.tsx:4235-4237 (no session -> setPageCreate(THEME_NEW_CHAT)); components/pages/PageCreateDialog.tsx:38-45 title 'Build a new theme'; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/settings/theme-new-chat/halftone-dimension.png (also approved drawing pictures/r4/new-chat-popup.png)"
+  "proof": "youcoded/desktop/src/renderer/App.tsx:4235-4237 (no session -> setPageCreate(THEME_NEW_CHAT)); components/pages/PageCreateDialog.tsx:38-45 title 'Build a new theme'; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/settings/theme-new-chat/halftone-dimension.png (also approved drawing pictures/r4/new-chat-popup.png)"
  },
  "W-asked/fyi": {
   "verdict": "built differently",
@@ -51,23 +51,23 @@
  },
  "W-asked/screen": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/components/ScreenNotice.tsx; components/ResumeBrowser.tsx; App.tsx:2748-2756 raiseResumeNotice (screen if open, else floating); PendingHandoffView.tsx; pictures docs/active/design/2026-11-22-waiting-notice/pictures/after/chat/resume#failed, chat/resume#unavailable, chat/handoff#note"
+  "proof": "youcoded/desktop/src/renderer/components/ScreenNotice.tsx; components/ResumeBrowser.tsx; App.tsx:2748-2756 raiseResumeNotice (screen if open, else floating); PendingHandoffView.tsx; pictures docs/archive/design/2026-11-22-waiting-notice/pictures/after/chat/resume#failed, chat/resume#unavailable, chat/handoff#note"
  },
  "W-asked/card": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/components/ControlFailureCard.tsx (ErrorState + Try again); state/control-failure-retry.ts:24 dispatches CONTROL_FAILURE_CLEARED on success; tests/native-compact.test.ts, chat-reducer.test.ts; pictures docs/active/design/2026-11-22-waiting-notice/pictures/after/chat#control-failure-compact/halftone-dimension.png"
+  "proof": "youcoded/desktop/src/renderer/components/ControlFailureCard.tsx (ErrorState + Try again); state/control-failure-retry.ts:24 dispatches CONTROL_FAILURE_CLEARED on success; tests/native-compact.test.ts, chat-reducer.test.ts; pictures docs/archive/design/2026-11-22-waiting-notice/pictures/after/chat#control-failure-compact/halftone-dimension.png"
  },
  "W-asked/dot": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/state/chat-notice-store.ts addUnseenFailure/markFailureSeen; hooks/useSessionAttention.ts:60 withFailureDots; App.tsx:986,1030; tests/session-summary-dots.test.tsx; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/chat/sessions#failure-dot/halftone-dimension.png"
+  "proof": "youcoded/desktop/src/renderer/state/chat-notice-store.ts addUnseenFailure/markFailureSeen; hooks/useSessionAttention.ts:60 withFailureDots; App.tsx:986,1030; tests/session-summary-dots.test.tsx; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/chat/sessions#failure-dot/halftone-dimension.png"
  },
  "W-asked/turns": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/state/floating-notices.ts (routine slot + needsYou list, closeNeedsYou brings next); components/FloatingNotices.tsx; tests/floating-notices.test.tsx; picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#two-needs-you-and-quick/halftone-dimension.png"
+  "proof": "youcoded/desktop/src/renderer/state/floating-notices.ts (routine slot + needsYou list, closeNeedsYou brings next); components/FloatingNotices.tsx; tests/floating-notices.test.tsx; picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#two-needs-you-and-quick/halftone-dimension.png"
  },
  "W-asked/phone": {
   "verdict": "built",
-  "proof": "youcoded/desktop/src/renderer/components/NoticeBand.tsx:33-47 (actionBelow when narrow); pictures docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held-phone, dev/toast#strip-failed-phone, dev/toast#n-compact-busy-phone"
+  "proof": "youcoded/desktop/src/renderer/components/NoticeBand.tsx:33-47 (actionBelow when narrow); pictures docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held-phone, dev/toast#strip-failed-phone, dev/toast#n-compact-busy-phone"
  },
  "W-asked/times": {
   "verdict": "built",
@@ -79,23 +79,23 @@
  },
  "W-screens/g-held": {
   "verdict": "built",
-  "proof": "picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held/halftone-dimension.png beside docs/active/design/2026-11-22-waiting-notice/pictures/r4/strip-held.png; code useBlockedSend.ts"
+  "proof": "picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-held/halftone-dimension.png beside docs/archive/design/2026-11-22-waiting-notice/pictures/r4/strip-held.png; code useBlockedSend.ts"
  },
  "W-screens/g-cant": {
   "verdict": "built",
-  "proof": "picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#n-compact-busy/halftone-dimension.png beside pictures/r4/strip-cant.png; code raise-notice.ts raiseBusy"
+  "proof": "picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#n-compact-busy/halftone-dimension.png beside pictures/r4/strip-cant.png; code raise-notice.ts raiseBusy"
  },
  "W-screens/g-failed": {
   "verdict": "built",
-  "proof": "picture docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-failed/halftone-dimension.png beside pictures/r4/strip-failed.png (Dismiss + Try again); not re-shot"
+  "proof": "picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#strip-failed/halftone-dimension.png beside pictures/r4/strip-failed.png (Dismiss + Try again); not re-shot"
  },
  "W-screens/g-k7": {
   "verdict": "built",
-  "proof": "pictures docs/active/design/2026-11-22-waiting-notice/pictures/after/dev/toast#... and docs/.../pictures/r4/k7-saved-password-expired.png; code FloatingNotices.tsx + Toast.tsx (Dismiss left outlined, main filled right)"
+  "proof": "pictures docs/archive/design/2026-11-22-waiting-notice/pictures/after/dev/toast#... and docs/.../pictures/r4/k7-saved-password-expired.png; code FloatingNotices.tsx + Toast.tsx (Dismiss left outlined, main filled right)"
  },
  "W-screens/g-theme": {
   "verdict": "built",
-  "proof": "picture docs/active/design/2026-11-22-waiting-notice/pictures/after/settings/theme-new-chat/halftone-dimension.png beside pictures/r4/new-chat-popup.png; PageCreateDialog.tsx:38-45"
+  "proof": "picture docs/archive/design/2026-11-22-waiting-notice/pictures/after/settings/theme-new-chat/halftone-dimension.png beside pictures/r4/new-chat-popup.png; PageCreateDialog.tsx:38-45"
  },
  "W-behind/b1": {
   "verdict": "built",

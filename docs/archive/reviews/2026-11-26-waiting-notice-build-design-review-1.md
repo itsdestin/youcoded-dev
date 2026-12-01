@@ -1,9 +1,9 @@
 ---
-status: active
+status: shipped
 ---
 # Waiting-notice build design: adversarial review 1 (2026-11-26)
 
-Reviewed: `docs/active/plans/2026-11-26-waiting-notice-build.md` against the code in
+Reviewed: `docs/archive/plans/2026-11-26-waiting-notice-build.md` against the code in
 `youcoded/desktop/src/renderer` (branch `session/waiting-notice`). Paths below are relative to that
 folder. Anything I could not confirm is left out.
 
