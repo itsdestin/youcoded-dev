@@ -35,6 +35,11 @@ export const METRICS = Object.freeze({
   switchWrongPane: { label: 'Clicks that showed the wrong chat or none', unit: 'clicks', absFloor: 1 },
   menuFirstMs: { label: 'Menus, first open (all four)', unit: 'ms', absFloor: 10 },
   menuRepeatMs: { label: 'Menus, repeat opens (all four)', unit: 'ms', absFloor: 10 },
+  // From letting go of the button (menus open on the click): the app's own share, without the 60-140 ms simulated hold.
+  menuReleaseFirstMs: { label: 'Menus, first open from letting go (all four)', unit: 'ms', absFloor: 10 },
+  menuReleaseRepeatMs: { label: 'Menus, repeat opens from letting go (all four)', unit: 'ms', absFloor: 10 },
+  sessionMenuFirstMs: { label: 'Session menu, first open from letting go', unit: 'ms', absFloor: 10 },
+  sessionMenuRepeatMs: { label: 'Session menu, repeat opens from letting go', unit: 'ms', absFloor: 10 },
   menuMissing: { label: 'Menus the script could not open', unit: 'menus', absFloor: 1 },
   // WHY "not the test's" (2026-11-29): the family also holds the stand-in `claude` programs; they are not the app, so lane-run
   // leaves them out (cpuByRole) and the page and graphics shares below say where the rest goes.
@@ -56,7 +61,7 @@ export const METRICS = Object.freeze({
 /** Which metrics each scenario reports (order = table order). */
 export const SCENARIO_METRICS = Object.freeze({
   type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct'],
-  menus: ['menuFirstMs', 'menuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
+  menus: ['menuFirstMs', 'menuRepeatMs', 'menuReleaseFirstMs', 'menuReleaseRepeatMs', 'sessionMenuFirstMs', 'sessionMenuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
   switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct'],
   launch: ['launchCodeMs', 'launchWindowMs', 'launchPaintMs', 'launchListedMs', 'stallCount', 'stallMs'],
   idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct', 'droppedFrames'],
@@ -120,7 +125,7 @@ export function summariseFrames(events, window = {}) {
 /** Per-menu open timings -> first-open and repeat-open medians over all menus that opened. */
 export function summariseMenus(menus) {
   const per = {};
-  const firsts = [], repeats = [];
+  const firsts = [], repeats = [], relFirsts = [], relRepeats = [];
   let missing = 0;
   for (const [name, m] of Object.entries(menus ?? {})) {
     if (!m || m.error || !Array.isArray(m.opens) || m.opens.length === 0) { missing++; per[name] = { error: m?.error ?? 'no opens measured' }; continue; }
@@ -128,9 +133,15 @@ export function summariseMenus(menus) {
     firsts.push(first);
     repeats.push(...rest);
     per[name] = { firstMs: r1(first), repeats: describe(rest), n: m.opens.length };
+    // Release-based timings (older results have none; a null entry = no release seen for that open).
+    const rel = Array.isArray(m.releases) ? m.releases : [];
+    if (rel.length && typeof rel[0] === 'number') { relFirsts.push(rel[0]); per[name].releaseFirstMs = r1(rel[0]); }
+    const relRest = rel.slice(1).filter((v) => typeof v === 'number');
+    relRepeats.push(...relRest);
+    if (relRest.length) per[name].releaseRepeatMs = r1(describe(relRest).median);
   }
   const med = (a) => describe(a).median;
-  return { per, firstMs: r1(med(firsts)), repeatMs: r1(med(repeats)), missing };
+  return { per, firstMs: r1(med(firsts)), repeatMs: r1(med(repeats)), releaseFirstMs: relFirsts.length ? r1(med(relFirsts)) : null, releaseRepeatMs: relRepeats.length ? r1(med(relRepeats)) : null, missing };
 }
 
 /** Click-to-settled timings of the switching run -> typical and slowest 1 in 20, plus clicks that showed the wrong chat. */
@@ -158,7 +169,7 @@ export function legMetrics(scenario, raw) {
   if (raw.pageCpuPct !== undefined) put('pageCpuPct', raw.pageCpuPct);
   if (raw.gpuCpuPct !== undefined) put('gpuCpuPct', raw.gpuCpuPct);
   if (scenario === 'type' && raw.ev) { const k = summariseKeys(raw.ev, raw.typed); put('keyOver33', k.over33); put('keyP95Ms', k.p95 ?? undefined); put('keyMaxMs', k.max ?? undefined); }
-  if (scenario === 'menus' && raw.menus) { const s = summariseMenus(raw.menus); put('menuFirstMs', s.firstMs); put('menuRepeatMs', s.repeatMs); put('menuMissing', s.missing); }
+  if (scenario === 'menus' && raw.menus) { const s = summariseMenus(raw.menus); put('menuFirstMs', s.firstMs); put('menuRepeatMs', s.repeatMs); put('menuReleaseFirstMs', s.releaseFirstMs); put('menuReleaseRepeatMs', s.releaseRepeatMs); put('sessionMenuFirstMs', s.per.session?.releaseFirstMs); put('sessionMenuRepeatMs', s.per.session?.releaseRepeatMs); put('menuMissing', s.missing); }
   if (scenario === 'switch' && raw.switch) { const s = summariseSwitch(raw.switch); put('switchP50Ms', s.p50); put('switchP95Ms', s.p95); put('switchWrongPane', s.wrong); }
   if (scenario === 'launch' && raw.launch) { const L = raw.launch; put('launchCodeMs', L.importsDone ?? undefined); put('launchWindowMs', L.createWindowAt ?? undefined); put('launchPaintMs', L.firstContentfulPaint ?? undefined); put('launchListedMs', L.sessionsListed ?? undefined); }
   const allowed = new Set(SCENARIO_METRICS[scenario] ?? []);

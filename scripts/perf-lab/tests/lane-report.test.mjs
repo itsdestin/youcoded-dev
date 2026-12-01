@@ -91,6 +91,17 @@ test('a rhythm is found when many stalls repeat on a timer, and only then', () =
   assert.equal(summariseStalls(random).rhythm.length, 0);
 });
 
+test('menu timings from letting go leave out the simulated hold, and older results without them read as none', () => {
+  const s = summariseMenus({ session: { opens: [180, 120, 130], releases: [90, 25, null] }, main: { opens: [140, 110], releases: [40, 15] } });
+  assert.equal(s.per.session.releaseFirstMs, 90);
+  assert.equal(s.per.session.releaseRepeatMs, 25); // the null open is skipped, not counted as zero
+  assert.equal(s.releaseFirstMs, 65); // median of 90 and 40
+  assert.equal(s.releaseRepeatMs, 20); // median of 25 and 15
+  const old = summariseMenus({ session: { opens: [80, 20] } });
+  assert.equal(old.releaseFirstMs, null);
+  assert.equal(old.per.session.releaseFirstMs, undefined);
+});
+
 test('menus and switching: missing menus are counted, first open is kept apart from repeats', () => {
   const s = summariseMenus({ session: { opens: [80, 20, 22, 21] }, model: { error: 'not found', opens: [] }, main: { opens: [30, 10, 12] } });
   assert.equal(s.missing, 1);

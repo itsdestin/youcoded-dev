@@ -385,7 +385,7 @@ const SCENARIOS = {
     const menus = {};
     const windows = [];
     const openClose = async (name) => {
-      const opens = [];
+      const opens = [], releases = [];
       for (let i = 0; i < OPENS; i++) {
         const box = await ctx.cdp.evaluate(`window.__lane.box(${JSON.stringify(name)})`);
         if (!box) return { error: `the "${name}" menu button was not found on this build`, opens };
@@ -394,14 +394,15 @@ const SCENARIOS = {
         const ms = await ctx.cdp.evaluate(`window.__lane.opened(${JSON.stringify(name)})`);
         const to = await ctx.cdp.evaluate('window.__lane.now()');
         windows.push({ menu: name, open: i + 1, from, to });
-        if (ms === null) return { error: `the "${name}" menu never opened`, opens };
+        if (ms === null) return { error: `the "${name}" menu never opened`, opens, releases };
         opens.push(ms);
+        releases.push(await ctx.cdp.evaluate('window.__lane.releaseMs'));
         await sleep(350);
         await escape(ctx.cdp);
         if (!(await ctx.cdp.evaluate(`window.__lane.closed(${JSON.stringify(name)})`))) { await escape(ctx.cdp); await sleep(300); }
         await sleep(450);
       }
-      return { opens };
+      return { opens, releases };
     };
     menus.session = await openClose('session');
     menus.model = await openClose('model');

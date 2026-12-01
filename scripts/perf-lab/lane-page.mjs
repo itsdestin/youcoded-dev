@@ -13,7 +13,11 @@ export function lanePage() {
   // The browser timestamp of the most recent pointer press: the start of every "press to result" measure.
   L.t0 = 0;
   if (!L.listening) {
-    window.addEventListener('pointerdown', (e) => { L.t0 = e.timeStamp; }, { capture: true, passive: true });
+    window.addEventListener('pointerdown', (e) => { L.t0 = e.timeStamp; L.t1 = 0; }, { capture: true, passive: true });
+    // WHY the release too (2026-11-30): a menu opens on the click, i.e. when the button is LET GO, and the lane's simulated
+    // finger holds it 60-140 ms. Press-to-painted alone therefore counted the hold as the app's time; release-to-painted is
+    // what the app itself spends.
+    window.addEventListener('pointerup', (e) => { L.t1 = e.timeStamp; }, { capture: true, passive: true });
     L.listening = true;
   }
   const visible = (el) => { if (!el) return false; const r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.right > 0 && r.bottom > 0 && r.left < innerWidth && r.top < innerHeight; };
@@ -70,10 +74,12 @@ export function lanePage() {
   };
   // After a press: ms from the press to "open AND painted" (two animation frames after it first reads open). null = never opened.
   const twoFrames = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+  // Also sets L.releaseMs: the same end point measured from the release (null when no release was seen).
   L.opened = (name, timeoutMs = 4000) => new Promise((resolve) => {
     const start = performance.now();
+    L.releaseMs = null;
     const tick = async () => {
-      if (L.isOpen(name)) { await twoFrames(); return resolve(Math.round((performance.now() - L.t0) * 10) / 10); }
+      if (L.isOpen(name)) { await twoFrames(); const end = performance.now(); L.releaseMs = L.t1 ? Math.round((end - L.t1) * 10) / 10 : null; return resolve(Math.round((end - L.t0) * 10) / 10); }
       if (performance.now() - start > timeoutMs) return resolve(null);
       requestAnimationFrame(tick);
     };
