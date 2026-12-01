@@ -1,0 +1,76 @@
+{
+ "deck": "alternatives-page",
+ "started": "2026-12-01T22:41:17.727Z",
+ "submitted": "2026-12-01T22:42:37Z",
+ "cur": 1,
+ "answers": {
+  "U-who": {
+   "v": "yes",
+   "t": 1796164917235,
+   "seconds": 8,
+   "theme": "halftone-dimension"
+  },
+  "U-promise": {
+   "v": "yes",
+   "t": 1796164917235,
+   "seconds": 8,
+   "theme": "halftone-dimension"
+  },
+  "U-rivals": {
+   "v": "yes",
+   "t": 1796164917235,
+   "seconds": 8,
+   "theme": "halftone-dimension"
+  },
+  "U-honest": {
+   "v": "yes",
+   "t": 1796164917235,
+   "seconds": 8,
+   "theme": "halftone-dimension"
+  },
+  "U-proof": {
+   "v": "yes",
+   "t": 1796164917235,
+   "seconds": 8,
+   "theme": "halftone-dimension"
+  },
+  "Q-shape": {
+   "v": "pick",
+   "pick": "hub",
+   "t": 1796164956663,
+   "seconds": 13,
+   "theme": "halftone-dimension"
+  },
+  "Q-deepseek": {
+   "v": "pick",
+   "pick": "setting",
+   "t": 1796164956663,
+   "seconds": 13,
+   "theme": "halftone-dimension"
+  },
+  "Q-picture": {
+   "v": "wrote",
+   "text": "idk",
+   "t": 1796164956663,
+   "seconds": 13,
+   "theme": "halftone-dimension"
+  }
+ },
+ "built": {
+  "at": "2026-11-28T08:04:45Z",
+  "branch": "session/discoverability",
+  "commit": "d94d947bf8572ce71223889e78e18d919d4cb273",
+  "spec_sha256": "fa6b40c9f3722554cc1983f87511fde75a8154a212c70399295be02e24ca8470",
+  "spec_dirty": true,
+  "ids": [
+   "U-who",
+   "U-promise",
+   "U-rivals",
+   "U-honest",
+   "U-proof",
+   "Q-shape",
+   "Q-deepseek",
+   "Q-picture"
+  ]
+ }
+}

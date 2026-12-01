@@ -4,7 +4,7 @@
   "out": "alternatives-page.html",
   "grows": true,
   "tag": "feature",
-  "stage": "understanding",
+  "stage": "design",
   "rounds_before": 0,
   "retired": {},
   "steps": [
@@ -170,7 +170,246 @@
       "today": "Nothing is drawn yet. Next round I bring two to four drawn designs to choose between.",
       "checked": "No design work exists for this page as of 2026-11-28.",
       "problem": "A picture in your head now saves a round of designs that miss it.",
-      "proposal": "A sentence is plenty; leave it blank to see designs first."
+      "proposal": "A sentence is plenty; leave it blank to see designs first.",
+      "resolved": "Nothing pictured yet, so I drew three designs of each page to react to instead."
+    },
+    {
+      "id": "P-design",
+      "page": "How the pages look",
+      "intro": "Rough drafts: real app recordings, placeholder words. Pick a layout; wording is edited last, on the real pages.",
+      "stage": "design"
+    },
+    {
+      "id": "D-hub",
+      "words": true,
+      "visual": true,
+      "surface": "Website",
+      "path": "youcoded.ai/alternatives, the main page",
+      "headline": "Which layout should the main page for people leaving ChatGPT, Claude or Gemini use?",
+      "today": "No such page exists. The homepage starts from zero and never names the apps a visitor already uses.",
+      "checked": "Drafts built 2026-12-01 from the site's own fonts, colours and recordings in youcoded/docs/media.",
+      "problem": "Someone arriving from a 'chatgpt alternative' search should see their app named at once, then why youcoded, without reading about three other apps first.",
+      "proposal": "Pick the shape. All three keep the same three reasons and real recordings; the words are placeholders.",
+      "options": [
+        {
+          "id": "pick-first",
+          "label": "Pick your app first",
+          "recommended": true,
+          "picture": "alternatives-designs/hub-a.png",
+          "summary": "Names their app in the headline, then four cards: 'Coming from ChatGPT / Claude / Gemini / DeepSeek, Kimi, Qwen', each opening that app's page. Three reasons with recordings below.",
+          "pros": [
+            "A searcher sees their app named within seconds.",
+            "Sends each person straight to the page written for them."
+          ],
+          "cons": [
+            "Longest of the three.",
+            "The headline names rivals, so it reads as a switching page, not a general one."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        },
+        {
+          "id": "show-first",
+          "label": "Show it first",
+          "picture": "alternatives-designs/hub-b.png",
+          "summary": "Opens on the 'Make it mine' idea and a big recording; the three reasons as cards; 'Where are you coming from?' cards at the end.",
+          "pros": [
+            "Feels like the ads, for people who saw one.",
+            "The app is the first thing they see."
+          ],
+          "cons": [
+            "Their app isn't named until the bottom.",
+            "Closer to the homepage, so less of its own reason to exist."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        },
+        {
+          "id": "switcher",
+          "label": "One switcher",
+          "picture": "alternatives-designs/hub-c.png",
+          "summary": "A row of app names under the headline; picking one swaps a short paragraph written for that app, with a link to its full page.",
+          "pros": [
+            "Shortest page.",
+            "Each app's pitch is right at the top once picked."
+          ],
+          "cons": [
+            "Only one app's words show at a time, so Google reads the ChatGPT words first and may rank it only for ChatGPT.",
+            "One more thing to click before the pitch."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-app",
+      "words": true,
+      "visual": true,
+      "surface": "Website",
+      "path": "youcoded.ai/alternatives/deepseek (each app gets one)",
+      "headline": "Which layout should each app's own page use? Shown with the DeepSeek, Kimi and Qwen page.",
+      "today": "No such pages exist. Pages ranking for 'run DeepSeek privately' are mostly how-tos that start with typing commands.",
+      "checked": "DeepSeek privacy policy dated 2025-02-14; offline Qwen models and OpenRouter in youcoded's source, read 2026-11-28; drafts built 2026-12-01.",
+      "problem": "Each app's page has to answer what that app's searchers care about (for DeepSeek: where their words go) and stay short and unlike the main page.",
+      "proposal": "Pick one layout for every app's page; the ChatGPT, Claude and Gemini pages follow it with their own facts. The privacy setting you chose gets a line once it's built.",
+      "options": [
+        {
+          "id": "answer-first",
+          "label": "Answer the worry first",
+          "recommended": true,
+          "picture": "alternatives-designs/ds-a.png",
+          "summary": "Headline, then a 'Where your words go' box with three honest lines (their app, the same AI in youcoded, an AI on your own computer), then two recordings.",
+          "pros": [
+            "Answers why they searched before anything else.",
+            "Each app's box holds its own facts, so the pages stay different from each other."
+          ],
+          "cons": [
+            "The facts box needs re-checking whenever a company changes its policy."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        },
+        {
+          "id": "steps",
+          "label": "Three steps",
+          "picture": "alternatives-designs/ds-b.png",
+          "summary": "Download, pick an offline model, make it yours, as three numbered cards, then one recording and the honest note about full DeepSeek.",
+          "pros": [
+            "Beats the terminal how-tos at their own game.",
+            "Clear for people new to all this."
+          ],
+          "cons": [
+            "Fits the DeepSeek page; the ChatGPT and Claude pages have no steps to show."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        },
+        {
+          "id": "one-screen",
+          "label": "One screen",
+          "picture": "alternatives-designs/ds-c.png",
+          "summary": "Headline, one paragraph, one recording and a download button, then a link back to the main page.",
+          "pros": [
+            "Quickest to read.",
+            "Little to keep accurate."
+          ],
+          "cons": [
+            "Thin pages rank poorly and can look like filler to Google.",
+            "No room for the privacy story."
+          ],
+          "reuse": {
+            "from": [
+              "The homepage's top bar, fonts and colours",
+              "The homepage's real app recordings",
+              "The homepage's download buttons and not-affiliated line"
+            ],
+            "new": [
+              "The 'What are you using now?' cards linking to each app's page"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "L-defaults",
+      "words": true,
+      "surface": "Website",
+      "path": "The new pages",
+      "headline": "Defaults and smaller decisions",
+      "calls": [
+        {
+          "id": "r-phone",
+          "call": "On a phone, every side-by-side picture and text stacks: words first, picture under.",
+          "why": "Most search visits arrive on phones; words first keeps the answer above the fold.",
+          "more": {
+            "today": "The drafts show a computer screen only.",
+            "problem": "Side-by-side doesn't fit a phone.",
+            "change": "Everything stacks, words first."
+          }
+        },
+        {
+          "id": "r-apps",
+          "call": "Four app pages: ChatGPT, Claude, Gemini, and one shared DeepSeek, Kimi and Qwen page.",
+          "why": "Kimi, Qwen and GLM searchers share the same open-model story; separate pages would repeat each other.",
+          "more": {
+            "today": "No app pages exist.",
+            "problem": "Five near-identical open-model pages would break your one-unique-page rule.",
+            "change": "Open models share a page; MiniMax and GLM are named on it."
+          }
+        },
+        {
+          "id": "r-addresses",
+          "call": "Addresses: youcoded.ai/alternatives, then /alternatives/chatgpt, /claude, /gemini, /open-models.",
+          "why": "Plain words in the address help search engines and people reading a result.",
+          "more": {
+            "today": "The site has one address.",
+            "problem": "Each page needs one.",
+            "change": "These five."
+          }
+        },
+        {
+          "id": "r-homelink",
+          "call": "The homepage gets one small link to the main page, in its question section.",
+          "why": "Search engines find pages through links; one quiet link keeps the homepage as it is.",
+          "more": {
+            "today": "The homepage links nowhere new.",
+            "problem": "An unlinked page is found slowly.",
+            "change": "One link, no new section."
+          }
+        },
+        {
+          "id": "r-dates",
+          "call": "Every fact about another company shows the date it was checked.",
+          "why": "Policies change; a dated line stays honest after they do.",
+          "more": {
+            "today": "No such facts on the site.",
+            "problem": "An old claim can turn false.",
+            "change": "A date beside each one."
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "not_the_app": "rough drafts of new youcoded.ai web pages, built from the site's real app recordings"
 }
