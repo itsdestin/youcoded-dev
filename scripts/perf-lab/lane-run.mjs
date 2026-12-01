@@ -173,7 +173,7 @@ async function startTrace(app) {
   // WHY the 90 s wait and the recorded error (2026-11-28, first desktop run: 0 events, never complete, and no note saying why):
   // the old 10 s wait may be too short to drain 90 s of a busy app, and a failed Tracing.end was swallowed. Now any failure is
   // written to the leg's notes, so a missing frame count always comes with its reason.
-  await browser.send('Tracing.start', { categories: 'devtools.timeline,blink,cc,viz,gpu,disabled-by-default-devtools.timeline.frame', options: 'record-as-much-as-possible', transferMode: 'ReportEvents' });
+  await browser.send('Tracing.start', { categories: 'devtools.timeline,blink,blink.user_timing,cc,viz,gpu,disabled-by-default-devtools.timeline.frame', options: 'record-as-much-as-possible', transferMode: 'ReportEvents' });
   return {
     async stop() {
       try {
@@ -278,6 +278,40 @@ export function traceTop(events, top = 12) {
   return out;
 }
 
+/**
+ * What each thread did during each timed open, from the trace: the page marks `lane-open:<menu>:<n>` just before the press
+ * and `lane-opened` once the menu is open and painted (lane-page.mjs). WHY (2026-11-30): the session menu's FIRST open took
+ * ~170 ms from letting go while the page's own code was idle for most of it; the whole-run totals (traceTop) cannot say
+ * which thread the time went to, so the cost of one open was invisible. Only the first `perMenu` opens of each menu are
+ * kept, so the result stays small. Pure.
+ */
+export function openSlices(events, perMenu = 2, top = 6) {
+  const threads = new Map();
+  for (const e of events) if (e.ph === 'M' && e.name === 'thread_name') threads.set(`${e.pid}:${e.tid}`, e.args?.name ?? '?');
+  const marks = events.filter((e) => (e.ph === 'R' || e.ph === 'I' || e.ph === 'i' || e.ph === 'b' || e.ph === 'n') && typeof e.name === 'string' && e.name.startsWith('lane-open')).sort((a, b) => a.ts - b.ts);
+  const out = {};
+  for (let i = 0; i < marks.length; i++) {
+    const m = /^lane-open:([^:]+):(\d+)$/.exec(marks[i].name);
+    if (!m || Number(m[2]) > perMenu) continue;
+    const end = marks.slice(i + 1).find((x) => x.name === 'lane-opened');
+    if (!end) continue;
+    const from = marks[i].ts, to = end.ts;
+    const sums = new Map();
+    for (const e of events) {
+      if (e.ph !== 'X' || !(e.dur > 0) || e.ts < from || e.ts > to) continue;
+      const t = threads.get(`${e.pid}:${e.tid}`);
+      if (!t || !/^(CrRendererMain|VizCompositorThread|CrGpuMain|Compositor)$/.test(t)) continue;
+      const k = `${t}\u0000${e.name}`;
+      sums.set(k, (sums.get(k) ?? 0) + e.dur / 1000);
+    }
+    const byThread = {};
+    for (const [k, ms] of sums) { const [t, name] = k.split('\u0000'); (byThread[t] ??= []).push({ name, ms: Math.round(ms * 10) / 10 }); }
+    for (const t of Object.keys(byThread)) byThread[t] = byThread[t].sort((a, b) => b.ms - a.ms).slice(0, top);
+    out[`${m[1]}:${m[2]}`] = { ms: Math.round((to - from) / 100) / 10, threads: byThread };
+  }
+  return out;
+}
+
 async function startWindow(ctx, { traceFromStart = true } = {}) {
   const { cdp, ids, app } = ctx;
   await cdp.evaluate(`window.__rl.install(${JSON.stringify({ ids })})`);
@@ -319,7 +353,7 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       const threads = threadPercent(threads0, threadsAfter, seconds, 30)
         .filter((t) => roleOf.get(t.pid) !== 'fake-claude').slice(0, 12).map((t) => ({ role: roleOf.get(t.pid) ?? 'other', thread: t.name, pct: t.pct }));
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, openSlices: trace && trace.events.length ? openSlices(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -389,7 +423,7 @@ const SCENARIOS = {
       for (let i = 0; i < OPENS; i++) {
         const box = await ctx.cdp.evaluate(`window.__lane.box(${JSON.stringify(name)})`);
         if (!box) return { error: `the "${name}" menu button was not found on this build`, opens };
-        const from = await ctx.cdp.evaluate('window.__lane.now()');
+        const from = await ctx.cdp.evaluate(`(performance.mark(${JSON.stringify(`lane-open:${name}:${i + 1}`)}), window.__lane.now())`);
         await press(ctx.cdp, box, r);
         const ms = await ctx.cdp.evaluate(`window.__lane.opened(${JSON.stringify(name)})`);
         const to = await ctx.cdp.evaluate('window.__lane.now()');
@@ -603,7 +637,7 @@ async function runLeg(leg, opts, shared) {
     // own per-frame work with almost no app code running, which is what running CSS animations cost; this names them.
     res.animations = await cdp.evaluate(`(() => { const out = {}; for (const a of document.getAnimations()) { if (a.playState !== 'running') continue; const t = a.effect && a.effect.target; const k = (a.animationName || a.constructor.name) + ' @ ' + (t ? (t.tagName.toLowerCase() + (t.className && typeof t.className === 'string' ? '.' + t.className.trim().split(/\\s+/).slice(0, 3).join('.') : '')) : '?'); out[k] = (out[k] || 0) + 1; } return Object.entries(out).sort((a, b) => b[1] - a[1]).slice(0, 15); })()`).catch((e) => [['error', e.message]]);
     res.metrics = legMetrics(leg.scenario, raw);
-    res.detail = { launch: res.launch ?? null, profile: raw.profile, traceTop: raw.traceTop, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
+    res.detail = { launch: res.launch ?? null, profile: raw.profile, traceTop: raw.traceTop, openSlices: raw.openSlices, threads: raw.threads, harnessCpuPct: raw.harnessCpuPct, traceInfo: raw.traceInfo, typed: raw.typed, menus: raw.menus, openWindows: raw.openWindows, switch: raw.switch, idleMs: raw.idleMs, stallRows: raw.stallRows?.length ?? null, loafWorst: (raw.loaf ?? []).slice().sort((a, b) => b[1] - a[1]).slice(0, 5) };
     res.status = verdict.ok ? 'ok' : 'smoke';
   } catch (e) {
     res.reason = String(e?.message ?? e);

@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { ALL_SCENARIOS, foreignYouCodedProcesses, gpuVerdict, HEAVY_APPEARANCE, legSchedule, parseOptions, typingGaps } from '../lane-run.mjs';
+import { ALL_SCENARIOS, foreignYouCodedProcesses, gpuVerdict, HEAVY_APPEARANCE, legSchedule, openSlices, parseOptions, typingGaps } from '../lane-run.mjs';
 import { lanePage } from '../lane-page.mjs';
 import { METRICS, SCENARIO_METRICS } from '../lane-measure.mjs';
 
@@ -140,4 +140,23 @@ test('launch: the app\'s own startup marks become the four launch numbers, and l
   assert.equal(m.launchCodeMs, 1500); assert.equal(m.launchWindowMs, 1900); assert.equal(m.launchPaintMs, 3100); assert.equal(m.launchListedMs, 3300);
   assert.ok(ALL_SCENARIOS.includes('launch'));
   assert.equal(parseOptions([...REQUIRED, '--scenarios', 'launch']).scenarios[0], 'launch');
+});
+
+test('openSlices: each timed open gets what each thread did between its press mark and its opened mark, nothing outside', () => {
+  const ev = [
+    { ph: 'M', name: 'thread_name', pid: 1, tid: 1, args: { name: 'CrRendererMain' } },
+    { ph: 'M', name: 'thread_name', pid: 2, tid: 9, args: { name: 'VizCompositorThread' } },
+    { ph: 'R', name: 'lane-open:session:1', ts: 1000, pid: 1, tid: 1 },
+    { ph: 'X', name: 'UpdateLayoutTree', ts: 2000, dur: 15000, pid: 1, tid: 1 },
+    { ph: 'X', name: 'DrawFrame', ts: 30000, dur: 120000, pid: 2, tid: 9 },
+    { ph: 'R', name: 'lane-opened', ts: 171000, pid: 1, tid: 1 },
+    { ph: 'X', name: 'UpdateLayoutTree', ts: 180000, dur: 99000, pid: 1, tid: 1 }, // after the open: not counted
+    { ph: 'R', name: 'lane-open:session:3', ts: 300000, pid: 1, tid: 1 }, // past perMenu: skipped
+    { ph: 'R', name: 'lane-opened', ts: 310000, pid: 1, tid: 1 },
+  ];
+  const s = openSlices(ev, 2);
+  assert.deepEqual(Object.keys(s), ['session:1']);
+  assert.equal(s['session:1'].ms, 170);
+  assert.deepEqual(s['session:1'].threads.CrRendererMain, [{ name: 'UpdateLayoutTree', ms: 15 }]);
+  assert.deepEqual(s['session:1'].threads.VizCompositorThread, [{ name: 'DrawFrame', ms: 120 }]);
 });

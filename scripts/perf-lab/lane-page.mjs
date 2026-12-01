@@ -79,7 +79,7 @@ export function lanePage() {
     const start = performance.now();
     L.releaseMs = null;
     const tick = async () => {
-      if (L.isOpen(name)) { await twoFrames(); const end = performance.now(); L.releaseMs = L.t1 ? Math.round((end - L.t1) * 10) / 10 : null; return resolve(Math.round((end - L.t0) * 10) / 10); }
+      if (L.isOpen(name)) { await twoFrames(); const end = performance.now(); performance.mark('lane-opened'); L.releaseMs = L.t1 ? Math.round((end - L.t1) * 10) / 10 : null; return resolve(Math.round((end - L.t0) * 10) / 10); }
       if (performance.now() - start > timeoutMs) return resolve(null);
       requestAnimationFrame(tick);
     };
