@@ -1,40 +1,61 @@
 {
  "deck": "design-guidance",
- "started": "2026-11-27T23:17:03.112Z",
- "submitted": "2026-11-27T23:20:01Z",
- "cur": 0,
+ "started": "2026-12-01T22:31:48.550Z",
+ "submitted": "2026-12-01T22:34:27Z",
+ "cur": 1,
  "answers": {
-  "K-4": {
-   "v": "pick",
-   "pick": "facts-left",
-   "t": 1795821600376,
+  "K-5": {
+   "ok": {
+    "f-job": true,
+    "f-template": true,
+    "f-situations": true,
+    "f-work": true,
+    "f-kind": true,
+    "f-place": true,
+    "f-clicks": true,
+    "f-flags": true,
+    "f-first": true
+   },
+   "t": 1796164447803,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "K-6": {
    "marks": [
     {
-     "pic": "option facts-left",
-     "x": 12.5,
-     "y": 21.8,
-     "w": 22.3,
-     "h": 10.5,
-     "text": "it not entirely clear to me what all of these are, or that they're all actually useful/helpful context when looking at this detail page. what are they for, how are they supposed to be used, and how can we make them clearer and more useful? which actually add value, and which should be removed?"
-    },
-    {
-     "pic": "option facts-left",
+     "pic": "option line-under",
      "x": 16.7,
-     "y": 46.6,
-     "w": 17.8,
-     "h": 35.3,
-     "text": "i also think, for all of our surfaces, the \"situations\" need to be clearer/more intuitive. there needs to be some mechanism (either a hover note or a new text box) that actually explains what a specific situation is, when a user would encounter it, how it differs from and is simlar to the others, etc."
+     "y": 37.4,
+     "w": 14,
+     "h": 34.7,
+     "text": "i still don't love the names for each situation. these could be clearer/more inutitive. \"usual\" is just unnatural for example."
     }
    ],
-   "seconds": 35,
-   "theme": "halftone-dimension"
+   "v": "other",
+   "t": 1796164447803,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "R-1": {
+   "ok": {
+    "b-lookup": true,
+    "b-compare": true,
+    "b-skip-tools": true,
+    "b-chat-ui": true,
+    "b-safe-pages": true
+   },
+   "t": 1796164467075,
+   "v": "yes",
+   "seconds": 19,
+   "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-11-27T23:15:41Z",
+  "at": "2026-11-30T21:00:01Z",
   "branch": "session/150-design-guidance-rebuild",
-  "commit": "abcd586e66f77b4ddf1e9a3726b882381a4db546",
-  "spec_sha256": "238a2e9fb1569837ffbc58bd81cc930c588c60ff3f5dcd8153da241d94bacaad",
+  "commit": "33cf975a84c8d1d22901915836f38966da10a283",
+  "spec_sha256": "e7ab5cbaceab2ddb99ffd21fa0e89f9b8030120403f05633486a05e32625a81d",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -59,7 +80,10 @@
    "K-1",
    "K-2",
    "K-3",
-   "K-4"
+   "K-4",
+   "K-5",
+   "K-6",
+   "R-1"
   ]
  }
 }

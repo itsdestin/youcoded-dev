@@ -998,6 +998,68 @@
             ]
           }
         }
+      ],
+      "resolved": "A card under the picture, the drawing your note was on. Your note about the names is the next topic, with new names drawn."
+    },
+    {
+      "id": "K-7",
+      "words": true,
+      "visual": true,
+      "surface": "Work board",
+      "path": "Surfaces tab → a surface → situations",
+      "headline": "What should the situations be called?",
+      "today": "Names are short code labels: Usual, Bare, Meta unreadable, Note typing. Elsewhere: cc, native, stress, pointed, fold open. About 125 situations across all surfaces.",
+      "checked": "Your note on the last drawing, 2026-12-01, and every situation name in the app's screen list.",
+      "problem": "Names like Usual and Bare are unnatural, and code words like meta or cc mean nothing to a reader.",
+      "proposal": "Rename all of them to plain words that say what is on screen: the person's action (Writing a note), what is there (Only a note) or what went wrong (Details won’t load). A check fails a name with a code word or a lone describing word like Bare. The drawings differ in whether the list is grouped.",
+      "options": [
+        {
+          "id": "grouped",
+          "label": "Plain names under headings",
+          "recommended": true,
+          "picture": "pictures/kit5-Q10.png",
+          "summary": "The same plain names, sorted under short headings: Normal, While you change something, When something goes wrong, Other screen sizes.",
+          "pros": [
+            "The headings show how situations relate, without reading each explanation.",
+            "Problem versions are easy to find on every surface.",
+            "Same headings on every surface, so lists read the same way."
+          ],
+          "cons": [
+            "Taller list: headings take a line each.",
+            "A surface with only two situations gets headings it hardly needs, so those would show none."
+          ],
+          "reuse": {
+            "from": [
+              "Surfaces popup: situations list",
+              "Small grey labels used across the Work board"
+            ],
+            "new": [
+              "Situation headings"
+            ]
+          }
+        },
+        {
+          "id": "flat",
+          "label": "Plain names, one list",
+          "picture": "pictures/kit5-Q9.png",
+          "summary": "The same plain names in one list, the typical one first.",
+          "pros": [
+            "Shortest list.",
+            "Nothing new to keep in step."
+          ],
+          "cons": [
+            "How situations relate is only in each one's explanation card.",
+            "A problem version can sit anywhere in the list."
+          ],
+          "reuse": {
+            "from": [
+              "Surfaces popup: situations list"
+            ],
+            "new": [
+              "Nothing new"
+            ]
+          }
+        }
       ]
     },
     {
@@ -1050,7 +1112,7 @@
           "more": {
             "today": "The assistant's answers in chat are text and fixed cards.",
             "problem": "Tools built for Claude and ChatGPT cannot show their screens in YouCoded.",
-            "change": "Becomes its own work item, for a separate decision. Not part of this rebuild."
+            "change": "Filed as its own work item, #296, for a separate decision. Not part of this rebuild."
           }
         },
         {
@@ -1060,7 +1122,7 @@
           "more": {
             "today": "Pages are free-form code the assistant writes.",
             "problem": "Free-form pages can break or drift from the theme.",
-            "change": "Gets noted on the Pages kit work item, to weigh when that work starts."
+            "change": "Noted on the Pages work item, #90, to weigh when that work starts."
           }
         }
       ]
