@@ -3,3 +3,14 @@
 0dbaf88f713232ddf82669726b31e320030f58db:docs/active/investigations/2026-11-08-local-model-speed-and-context-faults.md:generic-api-key:28
 # Not a secret: prose in the mesh threat model ("generation key, device id, session id") trips generic-api-key.
 c76ced37dc75311b67381392ee36f875304c231c:docs/active/investigations/2026-11-14-mesh-phase0/threat-model.md:generic-api-key:125
+# Not secrets: public test fakes. Review 5's commit swept in copies of the app's own test file
+# desktop/tests/mesh/mesh-roster-vectors.json (identical bytes, already public and allow-listed in the app repo).
+# Destin OK'd it 2026-12-01 (option A). The copies are untracked again in the same commit as this note.
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/fixcheck/tests/mesh/mesh-roster-vectors.json:generic-api-key:3
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/fixcheck/tests/mesh/mesh-roster-vectors.json:generic-api-key:5
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/fixcheck/tests/mesh/mesh-roster-vectors.json:generic-api-key:14
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/fixcheck/tests/mesh/mesh-roster-vectors.json:generic-api-key:31
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/mut/tests/mesh/mesh-roster-vectors.json:generic-api-key:3
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/mut/tests/mesh/mesh-roster-vectors.json:generic-api-key:5
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/mut/tests/mesh/mesh-roster-vectors.json:generic-api-key:14
+40515c676c7eebb11d8c2e038ce3a7bb52782ddc:docs/active/prototypes/2026-11-14-mesh-phase0/replicator-review-5/mut/tests/mesh/mesh-roster-vectors.json:generic-api-key:31
