@@ -1,0 +1,44 @@
+{
+ "deck": "mesh-sync-questions-17",
+ "started": "2026-12-01T04:19:18.615Z",
+ "submitted": "2026-12-01T04:32:43Z",
+ "cur": 0,
+ "answers": {
+  "R-1": {
+   "v": "pick",
+   "pick": "new-chat",
+   "t": 1796099561891,
+   "seconds": 161,
+   "theme": "devils-garden"
+  },
+  "R-2": {
+   "v": "pick",
+   "pick": "keep-both",
+   "t": 1796099561891,
+   "seconds": 161,
+   "theme": "devils-garden"
+  },
+  "R-3": {
+   "v": "pick",
+   "pick": "offer",
+   "t": 1796099561891,
+   "note": "",
+   "seconds": 161,
+   "theme": "devils-garden"
+  },
+  "R-4": {
+   "v": "other",
+   "t": 1796099561891,
+   "note": "this sounds like we're overcomplicating/overengineering. why is this system so complex? idek what you're asking.",
+   "seconds": 161,
+   "theme": "devils-garden"
+  },
+  "R-5": {
+   "v": "other",
+   "t": 1796099561891,
+   "note": "brother what? it feels like you've drifted quite a bit from our original design and my specific requests/requirements from our review deck. this is extremely overcomplicated.  far too much for me or a user to think through for a simple restoration from backup",
+   "seconds": 161,
+   "theme": "devils-garden"
+  }
+ }
+}
