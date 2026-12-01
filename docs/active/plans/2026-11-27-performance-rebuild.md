@@ -30,7 +30,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | Keychain launch freeze | **Merged** (youcoded#807). The helper process makes the first wallet call; the main process touches the wallet only after a yes. Measured: 4.5-7.8 s at laptop login, 50 s on a cold desktop wallet. The busctl warm-up did not help and is gone. |
 | Namer folder walk per streamed event | **Merged** (youcoded#808). Engine profile on the lane: `namingIdentity` → `isNativeSessionId` → readdir+lstat of all 1,820 native session files per event. Typing with 4 chats streaming: engine CPU 34.3% -> 30.5%, whole app 85.1% -> 76.8%. |
 | Per-event trap test | Built: `create-runtime.test.ts` drives the record AND the namer for 17 Claude Code chats x 60 events and counts folder listings (must be 0); seen red with the old check. `verify.sh` runs it and the blocking-call ratchet on every related run. |
-| Theme cost split (lane, typing, same build) | Particles off: -11 points (page -4, graphics -4.5, engine -3). Blur off: -6 (graphics). Reduced effects: -16. **Idle: particles off 33% -> 1.4% of a core** — the whole idle cost; a look decision for Destin. |
+| Theme cost split (lane, typing, same build) | Particles off: -11 points (page -4, graphics -4.5, engine -3). Blur off: -6 (graphics). Reduced effects: -16. **Idle: particles off 33% -> 1.4% of a core** — the whole idle cost. Destin (2026-11-30) chose: pause particles while another app has focus (desktop only; app branch `particle-gate.ts`). |
 | Hidden chats' scroll-fade animations | **Merged** (youcoded#809): 366 scroll-linked animations ran in hidden panes while typing in an empty chat; `[aria-hidden]` panes now stop them. Idle whole app 40.3% -> 36.9%; typing page 34% -> 26.7% (within spread). |
 | Launch | Desktop lane: usable in ~0.9 s (code 0.5 s, window 0.66 s, first paint 0.9-1.0 s). Laptop field log: 6-11 s, mostly the keychain freeze (#807). Compile cache **merged** (youcoded#809, desktop and Android backend): first version 0.1 s SLOWER (Electron never saved it); saved right after startup it is ~0.1 s faster at every step (code 507 -> 416 ms, usable 887 -> 804 ms). Android unmeasured (no phone attached). |
 | Release go/no-go reads the field log | Built (youcoded-admin branch), awaiting Destin. |
@@ -45,7 +45,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | **C1 Engine blocks** | The per-event and per-timer paths do no synchronous disk or process work. Blocking calls that the lane or trap test show to be hot are converted; every other allowlisted call is reviewed and regrouped with a reason (install, sync and startup paths keep their lock and ordering semantics). | Trap test (call counts, not time), and `SessionRecords.note/summaries/facts` added to `PROTECTED` in `main-blocking-calls.test.ts` |
 | **C2 Work out of proportion to change and audience** | Fix only what is measured. The status and summary pushes are already async, diffed, audience-gated and event-driven, and stay as they are. | Trap test asserts the work does not grow with history size or event count |
 | **C3 Continuous motion on the busy page thread** | Chrome-geometry diffing first (certain). Particles in a worker only if a lane A/B shows it removes the stutter. | Existing `mascot-rig-pauses-when-hidden` and `no-unstepped-infinite-animation`; a motion-loop lint rule if the worker lands |
-| **C4 Paint-expensive stacking** | `dropdown-in` becomes transform plus opacity; the per-row stagger is removed; one cached session-info read for all rows. A shared Popover primitive is optional and goes through the deck gate. | Stylesheet test: no keyframes on layout properties, no per-row stagger in a blurred panel |
+| **C4 Paint-expensive stacking** | `dropdown-in` becomes transform plus opacity; the per-row stagger STAYS (Destin tried both live and kept it, 2026-11-30: `design/2026-11-30-session-menu-entrance/`); one cached session-info read for all rows. A shared Popover primitive is optional and goes through the deck gate. | Stylesheet test: no keyframes on layout properties, no per-row stagger in a blurred panel |
 | **C5 Heavy compute on the page thread** | Sheet and docx parsing in a worker | Lane long-frame budget |
 | **C6 Measurement blind to real use** | Field loop plus realistic lane (Phase 0) | Release gate reads the owner's field log, locally only |
 
@@ -121,7 +121,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 
 ### Phase 3 - menus
 
-- **3a (CSS, visible but tiny):** `dropdown-in` becomes transform plus opacity, and the 20 ms row stagger is removed. Shown to Destin before and after.
+- **3a (CSS, visible but tiny):** `dropdown-in` becomes transform plus opacity, the 20 ms row stagger was kept by Destin after trying both live (2026-11-30).
 - **3b (optional):** a shared Popover primitive, only if 3a leaves real duplication. It must respect `session-strip-motion.md` (Shift-hold switcher, drag reorder), the existing `Overlay.tsx` and `anchor-position.ts`, and the one-blur rule. Deck gate.
 
 ### Phase 4 - lock it in
