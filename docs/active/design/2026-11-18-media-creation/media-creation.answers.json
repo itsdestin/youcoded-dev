@@ -1,7 +1,6 @@
 {
  "deck": "media-creation",
  "started": "2026-11-19T01:59:12.894Z",
- "submitted": "2026-11-19T02:01:57Z",
  "cur": 2,
  "answers": {
   "Q-d-voice": {
@@ -100,5 +99,6 @@
    "L-failures",
    "L-phone"
   ]
- }
+ },
+ "sent_before": "2026-11-19T02:01:57Z"
 }
