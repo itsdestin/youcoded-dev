@@ -43,7 +43,7 @@ const linear = (x: number) => x;
 //                                       from beat 6.25; the light page fades up over purple from beat 6.5
 //   bar 3 -- own your data.  4.375 (beat 7) / intelligence.  5.625 (beat 9)
 //   bar 4 -- software.       6.875 (beat 11) / everything.   8.125 (beat 13)
-//   (two beats: the music's ending lead-in, the finished poster still)
+//   (four beats, 2.5 s: "everything." alone for two, then the finished poster still while the music leads in)
 //   name / logo    10.625  (beat 17)
 //   end of film    12.633  (frame 379)   the finished poster with the name holds 2.0 s
 //
@@ -239,7 +239,7 @@ const SWEEP = 0.44;           // seconds for "everything" without the full stop
 const STOP_AFTER = 0;         // no pause before the full stop (Caveat's bold i has no dot to add)
 type Measure = { w: number; xs: number[] };   // text width and each letter's left edge, in unrotated px
 /** "everything." written on in Caveat, exactly where and how the poster sets it. The real text is revealed by a
- *  soft-edged, slanted wipe that follows a hand's rhythm letter by letter, and the full stop is tapped last.
+ *  soft-edged, slanted wipe that follows a hand's rhythm letter by letter, the full stop drawn in the same sweep.
  *  WHY reveal the real font (not a drawn path): the letterforms must be identical to the approved poster's. */
 const Hand: React.FC<{ text: string; size: number; at: number; anchorRight?: boolean }> = ({ text, size, at, anchorRight }) => {
   const frame = useCurrentFrame();
@@ -281,7 +281,7 @@ const Hand: React.FC<{ text: string; size: number; at: number; anchorRight?: boo
       if (t < acc + d) { const q = (t - acc) / d; front = mz.xs[i] + (mz.xs[i + 1] - mz.xs[i]) * (EASE_IN_OUT(q) * 0.85 + q * 0.15); break; }
       acc += d;
     }
-    // ...then the pen lifts and taps the full stop in two frames. WHY the end is the full width plus the edge:
+    // ...then the full stop, wiped on in two frames with no lift (round 14). WHY the end is the full width plus the edge:
     // Chrome reports a shaped letter pair ("g.") as one cluster split down the middle, so the stop's own edge
     // is not reliable; sweeping past the whole line always finishes clean.
     if (t >= SWEEP + STOP_AFTER) front = mz.xs[word.length] + (mz.w + fs * 0.5 - mz.xs[word.length]) * ramp(frame, at + SWEEP + STOP_AFTER, at + SWEEP + STOP_AFTER + 0.07, linear);
@@ -311,7 +311,7 @@ const Hand: React.FC<{ text: string; size: number; at: number; anchorRight?: boo
   );
 };
 
-/** "nothing." as printed, then struck twice by the marker and corrected below in handwriting (posters.tsx `Struck`). */
+/** "nothing." as printed, then struck once by the marker (round 14; the poster draws two strokes) and corrected below in handwriting (posters.tsx `Struck`). */
 const Struck: React.FC<{ size: number; anchorRight?: boolean }> = ({ size, anchorRight }) => {
   const frame = useCurrentFrame();
   const p1 = penCurve(ramp(frame, T3.strike1[0], T3.strike1[1], linear));
