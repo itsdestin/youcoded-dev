@@ -20,10 +20,15 @@ export const T4V2_FRAMES = framesOf('v2');
 const STARTS = CUES.map(startOf);
 const LAST = CUES.length - 1;
 // Every photograph of the app (the 30 s film's 26 looks), for the wall around the centre app.
-const ALL: Cue[] = (table.cues as Omit<Cue, 'still'>[]).map((c, k) => ({ ...c, still: `${String(k).padStart(2, '0')}-${c.look}.png` }));
+// WHY youcoded's own look is left out (round 14 review): the wide wall used all 26, so a second youcoded-purple app
+// sat at the bottom-right corner beside the centre one on the ending, and "the one that turns purple" had a twin
+const ALL: Cue[] = (table.cues as Omit<Cue, 'still'>[]).map((c, k) => ({ ...c, still: `${String(k).padStart(2, '0')}-${c.look}.png` }))
+  .filter((c) => c.look !== 'youcoded');
 // WHY a fixed shuffle (not the table order): neighbouring tiles in the table's order run through similar hues
 // (mint, coral...), so the wall would read as bands; a fixed order keeps it varied and identical on every render
-const ORDER = [17, 3, 22, 9, 14, 0, 19, 6, 24, 11, 2, 21, 8, 15, 4, 23, 10, 1, 18, 13, 5, 20, 7, 16, 12, 25];
+// (25 entries: youcoded's own look is not on the wall; the wide wall's 26th neighbour repeats the first, indigo,
+// at the far corner from it)
+const ORDER = [17, 3, 22, 9, 14, 0, 19, 6, 24, 11, 2, 21, 8, 15, 4, 23, 10, 1, 18, 13, 5, 20, 7, 16, 12];
 // the looks re-photographed at 6x (take4-stills.mjs --only 0,1,2,3,4,5,6 --dpr 6 --out public/stills/take4-hd)
 const HD = new Set(['00-orange.png', '01-green.png', '02-blue.png', '03-pink.png', '04-teal.png', '05-gold.png', '06-mint.png']);
 const G = 110;                                   // the gap between apps on the wall, photograph px
@@ -82,7 +87,12 @@ export const Take4V2: React.FC = () => {
   // The centre app on the ending: lifts a little toward the viewer.
   // WHY 1.12 (first render 1.22): bigger, it spread over its neighbours' edges, covering other apps; at 1.12 it grows
   // into the gap between apps and touches none
-  const lift = interpolate(frame, [STARTS[LAST], STARTS[LAST] + 18], [1, 1.12], { ...clamp, easing: EASE_OUT });
+  // WHY the others now step back (round 14 review, end frames): at 1.12 on its own the purple app was hard to find
+  // among 25 pastel apps on a lavender field, so the film's payoff ("the middle one is us") did not land. The other
+  // apps ease back a little (0.94, 75 % strength) while it lifts to 1.16 with a soft brand-purple glow around it,
+  // outside the photograph; nothing covers any app (the gaps measured: 145 px across, 159 px up, apps need 94/130).
+  const endP = interpolate(frame, [STARTS[LAST], STARTS[LAST] + 18], [0, 1], { ...clamp, easing: EASE_OUT });
+  const lift = 1 + 0.16 * endP;
   const tiles: React.ReactElement[] = [];
   let n = 0;
   for (let rr = 0; rr < rows; rr++) for (let c = 0; c < cols; c++) {
@@ -92,14 +102,15 @@ export const Take4V2: React.FC = () => {
     const x = ax + (wx - fx) * s, y = ay + (wy - fy) * s;
     const w = SHOT_W * s, h = SHOT_H * s;
     if (x > W || y > H || x + w < 0 || y + h < 0) continue;
-    const k = centre ? lift : 1;
+    const k = centre ? lift : 1 - 0.06 * endP;
     // WHY the other apps fade in as the camera pulls back (first wide render): in the wide close-up the app beside
     // the centre one was already in frame, a stray corner and button the viewer could not place
-    const nOp = centre ? 1 : interpolate(q, [0.22, 0.4], [0, 1], clamp);
+    const nOp = centre ? 1 : interpolate(q, [0.22, 0.4], [0, 1], clamp) * (1 - 0.25 * endP);
+    const glow = centre && endP > 0 ? `, 0 0 ${140 * s}px ${30 * s * endP}px rgba(151,80,170,${0.55 * endP})` : '';
     tiles.push(
       <div key={`${rr}-${c}`} style={{ position: 'absolute', left: x, top: y, width: w, height: h, borderRadius: 64 * s, overflow: 'hidden',
         transform: `scale(${k})`, zIndex: centre ? 2 : 1, opacity: nOp,
-        boxShadow: `0 ${30 * s}px ${90 * s}px rgba(20,11,30,${centre ? 0.34 : 0.2})` }}>
+        boxShadow: `0 ${30 * s}px ${90 * s}px rgba(20,11,30,${centre ? 0.34 : 0.2})${glow}` }}>
         <Img src={centre && HD.has(pic.still) ? staticFile(`stills/take4-hd/${pic.still}`) : photo(pic)} style={{ width: '100%', height: '100%', display: 'block' }} />
       </div>);
   }
