@@ -1,0 +1,117 @@
+{
+  "title": "Campaign films: round 14",
+  "key": "films14",
+  "out": "campaign-films-14.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "P-MIM15",
+      "page": "Make it mine, 15 seconds",
+      "intro": "The new short cut: one look change, then quick home and money shots."
+    },
+    {
+      "id": "MIM15-1",
+      "words": true,
+      "surface": "Make it mine, 15 seconds",
+      "path": "The whole 15-second cut",
+      "headline": "Is the new 15-second cut near-final?",
+      "today": "One look change, plain purple to rainy Tokyo. Then home, money, bills, the morning email, and the youcoded.ai name. Same music as before.",
+      "problem": "Honest doubts: the quick shots last under a second, too short to read the numbers. Tokyo holds still for almost 3 seconds. Home shows Favorites twice. A faint warm blur sits behind the home and money pages. Still no phone shape.",
+      "proposal": "Yes marks it near-final. Nearly or No: say what to change in the note.",
+      "media": [
+        {"label": "15-second cut", "src": "media-r14/mim-15s-wide.mp4", "summary": "Wide only."}
+      ],
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked for the final polish pass"], "cons": ["Quick shots stay too short to read"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes from your note"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "P-OWN",
+      "page": "Own everything",
+      "intro": "The crossing-out is now one stroke, and the music is new. Two versions: with and without the pencil sound."
+    },
+    {
+      "id": "OWN-1",
+      "words": true,
+      "surface": "Own everything",
+      "path": "The whole 12-second film, both versions, both shapes",
+      "headline": "Which should go forward: a, no pencil sound, or b, soft pencil sound?",
+      "today": "Both are the same picture and music. a has no pencil sound. In b the pencil is very quiet and follows the music's notes.",
+      "problem": "Honest doubts: in b the pencil sound starts a moment after the pen, when the line is almost drawn. In a, the crossing-out has no sound of its own.",
+      "proposal": "Pick one to finish. Other: say what you want instead.",
+      "media": [
+        {"label": "a, tall", "src": "media-r14/own-a-tall.mp4", "summary": "No pencil sound. Phone shape."},
+        {"label": "a, wide", "src": "media-r14/own-a-wide.mp4", "summary": "No pencil sound. Screen shape."},
+        {"label": "b, tall", "src": "media-r14/own-b-tall.mp4", "summary": "Soft pencil sound. Phone shape."},
+        {"label": "b, wide", "src": "media-r14/own-b-wide.mp4", "summary": "Soft pencil sound. Screen shape."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "a", "label": "a, no pencil", "pros": ["Only the music, nothing to clash with it"], "cons": ["The crossing-out is silent"]},
+        {"id": "b", "label": "b, soft pencil", "pros": ["The writing feels physical"], "cons": ["Sound lands a moment after the pen"]}
+      ]
+    },
+    {
+      "id": "OWN-2",
+      "words": true,
+      "surface": "Own everything",
+      "path": "The version you picked above",
+      "headline": "Is the version you picked near-final?",
+      "today": "It runs about 12.5 seconds. The correction now takes under a second.",
+      "problem": "Honest doubts: the end is still for a long time; about a third of the film nothing moves. It is longer than the 10 seconds you asked for. It ends on its loudest note.",
+      "proposal": "Yes marks it near-final. Nearly: say what to change; for example the logo could come in a second sooner. No: say what to change.",
+      "options": [
+        {"id": "yes", "label": "Yes", "pros": ["Locked for the final polish pass"], "cons": ["Keeps the long still ending"]},
+        {"id": "nearly", "label": "Nearly", "pros": ["Small fixes, such as an earlier logo"], "cons": ["One more round"]},
+        {"id": "no", "label": "No", "pros": ["Rethought from your note"], "cons": ["Slowest"]}
+      ]
+    },
+    {
+      "id": "P-PURPLE",
+      "page": "Purple is the new orange",
+      "intro": "Three new ideas for the same message, as you asked."
+    },
+    {
+      "id": "PURPLE-1",
+      "words": true,
+      "surface": "Purple is the new orange",
+      "path": "The three new ideas, phone shape",
+      "headline": "Which purple idea should go forward?",
+      "today": "1, the wheel: twelve apps spin like a slot machine and stop on purple. 2, the pull-back: starts close on the model name, pulls back to a wall of apps, the middle one turns purple. 3, three into one: three apps land on the three notes, merge, then change colour.",
+      "problem": "Honest doubts: 1 still looks like words above a phone when it stops. 2 moves fastest from 5 to 8 seconds and may feel rushed. 3 goes back to last round's look after 4 seconds. Nobody has watched them moving.",
+      "proposal": "Pick one to work on, or None. Screen-shape versions of all three are under the next question.",
+      "media": [
+        {"label": "1, the wheel", "src": "media-r14/purple-1-tall.mp4", "summary": "12 seconds."},
+        {"label": "2, the pull-back", "src": "media-r14/purple-2-tall.mp4", "summary": "14 seconds."},
+        {"label": "3, three into one", "src": "media-r14/purple-3-tall.mp4", "summary": "14 seconds."}
+      ],
+      "mediaLayout": "row",
+      "options": [
+        {"id": "wheel", "label": "1, the wheel", "pros": ["Fun motion, clear stop on purple"], "cons": ["Looks like last round when still", "Model names tiny"]},
+        {"id": "pullback", "label": "2, the pull-back", "pros": ["The most new", "Ending lands on one purple app"], "cons": ["Middle may feel rushed", "Other apps may look faded"], "recommended": true},
+        {"id": "three", "label": "3, three into one", "pros": ["Fresh opening on the tune"], "cons": ["Second half is last round's look"]},
+        {"id": "none", "label": "None", "pros": ["Say what to try instead"], "cons": ["Another round of new ideas"]}
+      ]
+    },
+    {
+      "id": "PURPLE-2",
+      "words": true,
+      "answer": "words",
+      "prompt": "What should change about the one you picked?",
+      "surface": "Purple is the new orange",
+      "path": "The idea you picked above",
+      "headline": "What about the one you picked should change?",
+      "today": "These are the same three ideas in screen shape.",
+      "problem": "Honest doubts: in the wide wheel, the spinning apps run off the top and bottom edges. All three are first drafts.",
+      "proposal": "Write what to change. Nothing is fine too.",
+      "media": [
+        {"label": "1, the wheel, wide", "src": "media-r14/purple-1-wide.mp4"},
+        {"label": "2, the pull-back, wide", "src": "media-r14/purple-2-wide.mp4"},
+        {"label": "3, three into one, wide", "src": "media-r14/purple-3-wide.mp4"}
+      ],
+      "mediaLayout": "row"
+    }
+  ]
+}
