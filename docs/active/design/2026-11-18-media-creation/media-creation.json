@@ -1039,27 +1039,25 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "Is this the right look for the outline while a reply is read out loud?",
+   "headline": "How big should the Reading tab on the outline be?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "The outline you picked had a tall pill sitting on the reply's corner, sticking out above it. Two replies in a row sit only a hair apart, so the pill would cover the reply above.",
-   "proposal": "A small tab, half the old height, hangs down from the reply's top edge in the outline's own colour, so the tab and outline read as one shape. It stays inside the reply, so the gap between replies doesn't change.",
-   "checked": "Built into the real chat in the practice copy of the app on 2026-12-02, photographed with the app's screenshot tool, and checked in a dark, a light and a wallpaper theme.",
+   "problem": "The small tab was too small and cramped. The reply's text starts only a little below its top edge, so a bigger tab either crowds the first line or the reply has to make room for it.",
+   "proposal": "Make the tab bigger and roomier, and while a reply is read, add a little space at its top so the tab never touches the text.",
+   "checked": "Built into the real chat in the practice copy of the app on 2026-12-03, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
    "options": [
     {
-     "id": "outline-tab",
-     "label": "Outline with a tab on the top edge",
+     "id": "tab-room",
+     "label": "Bigger tab, reply makes room",
      "recommended": true,
-     "picture": "pictures/design7-media-read-aloud-outline.png",
-     "summary": "Look at the middle reply: it is outlined, and a small Reading tab with pause and stop hangs from its top edge, near the right.",
+     "picture": "pictures/design8-media-read-aloud-tab-room.png",
+     "summary": "Look at the middle reply: the tab is bigger and roomier, and the reply's text sits a little lower while it is read, so the tab has its own space.",
      "pros": [
-      "The tab and the outline look like one piece.",
-      "Nothing sticks out above the reply, and the gap between replies is unchanged.",
-      "Half the height of the old pill."
+      "Biggest, easiest buttons to hit.",
+      "Words and buttons have room around them.",
+      "The tab never touches the text."
      ],
      "cons": [
-      "The buttons are small: harder to hit on a phone.",
-      "The tab sits in the reply's top margin, close to the first line of text.",
-      "Scroll away and the buttons go with the reply. No time or progress shown."
+      "The reply's text moves down a little when reading starts, and back when it stops."
      ],
      "reuse": {
       "from": [
@@ -1067,13 +1065,37 @@
        "The app's small tooltips"
       ],
       "new": [
-       "the tab on the top edge"
+       "the Reading tab",
+       "extra space at the top of a reply while it reads"
+      ]
+     }
+    },
+    {
+     "id": "tab",
+     "label": "Roomier tab, nothing moves",
+     "picture": "pictures/design8-media-read-aloud-tab.png",
+     "summary": "Look at the middle reply: the tab is a bit bigger with more room inside, in the same spot. The reply's text doesn't move.",
+     "pros": [
+      "Nothing on screen moves when reading starts.",
+      "Roomier than the last version."
+     ],
+     "cons": [
+      "Still fairly small.",
+      "A long first line runs just under the tab, almost touching it."
+     ],
+     "reuse": {
+      "from": [
+       "The outline from your pick",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the Reading tab"
       ]
      }
     }
    ],
-   "reopened": "You picked the outline and asked for the pill at half the height, blended into the outline, not over the reply above, with the same gap between replies.",
-   "reframed": "This is the outline remade that way, photographed in the real chat. The other two designs are gone."
+   "reopened": "You said the small tab was not quite what you imagined: a bit too small, and the words and buttons too tight inside it.",
+   "reframed": "Two bigger, roomier tabs, photographed in the real chat: one where the reply makes room for it, one where nothing moves."
   },
   {
    "id": "Q-d-voice",
