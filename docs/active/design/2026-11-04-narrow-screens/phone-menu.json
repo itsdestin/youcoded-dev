@@ -241,13 +241,13 @@
    "path": "Top of every chat",
    "words": true,
    "headline": "Is the top bar right now?",
-   "reopened": "You asked for the lights a touch right and higher, and much less space between the menu icon and the name, so they read as one button.",
-   "picture": "images/phone-menu/bar-alternative-3.png",
+   "reopened": "You asked for the pair a touch higher with equal space above and below, a much smaller gap after the menu icon, and lights slightly further right.",
+   "picture": "images/phone-menu/bar-alternative-4.png",
    "caption": "The reworked top bar, in the practice app.",
-   "today": "The last version had the lights a little low and slightly left of the name, and a wide gap between the menu icon and the name.",
-   "checked": "Rebuilt and photographed in the practice app on 2026-12-03.",
-   "problem": "The menu icon and the name looked like two separate buttons.",
-   "proposal": "The name now sits about half as far from the menu icon. The lights moved a hair right and up, just under the name. Tapping anywhere on the pair still opens the menu.",
+   "today": "The last version sat a little low in the bar, with a visible gap between the menu icon and the name.",
+   "checked": "Rebuilt and photographed in the practice app on 2026-12-03, and measured the space above and below.",
+   "problem": "The menu icon and the name still read as two pieces, and the pair sat low.",
+   "proposal": "The name now starts right after the menu icon. The pair is centred in the bar, with equal space above the name and below the lights. The lights moved a little further right.",
    "reuse": {
     "from": [
      "the approved bar's lights",
@@ -267,19 +267,20 @@
    "path": "Tap the name at top left",
    "words": true,
    "headline": "Is the redrawn menu right?",
-   "reopened": "You asked again for no horizontal lines, and for Settings at the right-hand end of the tile row.",
-   "picture": "images/phone-menu/menu-3.png",
+   "reopened": "You asked to keep some lines, but the app's tapered ones, and to put the warning dot on the gear icon itself.",
+   "picture": "images/phone-menu/menu-4.png",
    "caption": "The redrawn menu, in the practice app.",
-   "today": "The last version still had a thin line above the tile row, and Settings was the first tile.",
-   "checked": "Found the line in the session list's code and photographed the menu in the practice app on 2026-12-03.",
-   "problem": "A line above the tiles broke the guide's no-lines rule, and Settings sat where you did not want it.",
-   "proposal": "The line is gone; space alone separates the tiles. Settings is the last tile, at the right. When it has a warning dot and the row is too long to fit, the row opens scrolled to the end so the dot is in view.",
+   "today": "The last version had no lines at all, and the warning dot sat in the tile's corner.",
+   "checked": "Used the same tapered line the app's popups draw under their title; photographed in the practice app on 2026-12-03.",
+   "problem": "With no lines the parts ran together, and the dot in the corner did not read as the gear's.",
+   "proposal": "A tapered line under the Chats title, as every popup has, and one above the tile row. Neither reaches the screen's edges. The warning dot sits on the gear icon itself.",
    "reuse": {
     "from": [
      "phone Settings' header",
      "the app's search box",
      "the app's sideways edge fade",
-     "pinned pages' own icons"
+     "pinned pages' own icons",
+     "the popups' tapered line"
     ],
     "new": [
      "the row of boxed tiles"
