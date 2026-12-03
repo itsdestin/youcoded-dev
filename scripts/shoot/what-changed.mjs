@@ -68,7 +68,12 @@ if (opt.retake) {
   const failed = JSON.parse(readFileSync(join(run, 'changes.json'), 'utf8')).screens.filter((s) => s.status === 'failed');
   let fixed = 0;
   for (const [side, dir] of [['before', meta.before.dir], ['after', meta.after.dir]]) {
-    const mine = failed.filter((s) => String(s.reason).startsWith(`${side}:`));
+    // WHY this side's own record, not the reason's first word (2026-12-01): a picture lost on BOTH sides carries one
+    // reason, naming one side. A retake then fixed that side only and the other side's loss surfaced afterwards
+    // (850 of 1,352 after a busy run), needing a second retake nobody knew to run.
+    let lost = new Set();
+    try { lost = new Set(JSON.parse(readFileSync(join(run, side, 'manifest.json'), 'utf8')).filter((m) => !m.ok).map((m) => `${m.name}|${m.theme}`)); } catch { /* no record: fall back to the reason below */ }
+    const mine = failed.filter((s) => lost.has(`${s.name}|${s.theme}`) || String(s.reason).startsWith(`${side}:`));
     if (!mine.length) continue;
     const tmp = join(run, `retake-${side}`);
     spawnSync(process.execPath, [join(HERE, 'shoot.mjs'), ...new Set(mine.map((s) => s.name)), '--worktree', dir, '--themes', [...new Set(mine.map((s) => s.theme))].join(','), '--out', tmp, '--no-montage', '--freeze'], { stdio: 'inherit' });

@@ -320,7 +320,11 @@ async function makeTab(b, targetId) {
       // chat: 9 file and project screens went "no opener registered" in the full check and passed alone. Each screen
       // starts with that one memory emptied, once, here (not on every load: a journey may reload on purpose).
       // Only that one key: emptying everything made two different screens draw the same picture (chat = dev/toast#none).
-      await evaluate(`try{sessionStorage.removeItem('youcoded-desktop-place')}catch{}`, 5000).catch(() => {});
+      // WHY the status bar's widget choices too (2026-12-01): the workbench's statusbar-* screens switch every widget on
+      // and save that; the next screens in the same tab then drew those switches on. Which tab a screen lands in varies
+      // by run, so "Status bar widgets" on a phone read as changed since the release (three switches on vs off) when
+      // nothing had changed. The statusbar-* screens set it again themselves on load.
+      await evaluate(`try{sessionStorage.removeItem('youcoded-desktop-place');localStorage.removeItem('youcoded-statusbar-widgets')}catch{}`, 5000).catch(() => {});
       if (themeScript) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: themeScript });
       const effects = reducedEffects ? `localStorage.setItem('youcoded-reduced-effects','1');` : '';
       themeScript = (await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('youcoded-theme',${JSON.stringify(theme)});${effects}}catch{}` })).identifier;
