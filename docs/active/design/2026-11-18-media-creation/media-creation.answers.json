@@ -1,60 +1,24 @@
 {
  "deck": "media-creation",
- "started": "2026-11-19T01:59:12.894Z",
- "submitted": "2026-12-01T22:40:29Z",
- "cur": 2,
+ "started": "2026-12-03T02:46:16.175Z",
+ "submitted": "2026-12-03T02:53:20Z",
+ "cur": 0,
  "answers": {
-  "Q-d-voice": {
-   "v": "pick",
-   "pick": "card",
-   "t": 1795053677516,
-   "seconds": 31,
-   "theme": "ivory-schematic"
-  },
-  "Q-d-record": {
-   "v": "pick",
-   "pick": "mic-menu",
-   "t": 1795053677516,
-   "note": "speech to text or attach a recording",
-   "seconds": 31,
-   "theme": "ivory-schematic"
-  },
-  "L-voice-states": {
-   "ok": {
-    "V-menu": true,
-    "V-first": true
-   },
-   "t": 1795053677516,
-   "v": "yes",
-   "seconds": 31,
-   "theme": "ivory-schematic"
-  },
   "Q-d-read": {
-   "note": "dont like any of these",
-   "t": 1795053677516,
-   "v": "other",
-   "seconds": 31,
-   "theme": "ivory-schematic"
-  },
-  "L-phone": {
-   "ok": {
-    "F-approval": true,
-    "F-picture": true,
-    "F-sound": true,
-    "F-limit": true
-   },
-   "t": 1795053717148,
-   "v": "yes",
-   "seconds": 13,
-   "theme": "ivory-schematic"
+   "v": "pick",
+   "pick": "outline",
+   "t": 1796266399261,
+   "note": "i want to make the pill half as tall as it is and make the outline blend into the outline of the text bubble. it shouldn't overlap the bubble above, but we also cant change the spacing between text bubbles.",
+   "seconds": 106,
+   "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-11-19T00:30:06Z",
+  "at": "2026-12-03T02:35:55Z",
   "branch": "session/267-media-creation",
-  "commit": "415008cdf1d692f24f86555fdd61c59ba30317f2",
-  "spec_sha256": "1fae67002348e04c9c06e85f5c12a510d28fedfdf5d9f3437b345002611ab830",
-  "spec_dirty": true,
+  "commit": "9eb4e198bcdb7ed332d818d3b5b3e59443865334",
+  "spec_sha256": "79d3daab96d805a43130e0625a496f57bdd2ab1cf69bcc97af0ac49d313d24dc",
+  "spec_dirty": false,
   "ids": [
    "U-order",
    "U-chat-only",
@@ -100,6 +64,5 @@
    "L-failures",
    "L-phone"
   ]
- },
- "sent_before": "2026-11-19T02:01:57Z"
+ }
 }
