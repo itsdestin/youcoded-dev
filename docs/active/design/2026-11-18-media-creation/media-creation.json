@@ -1039,25 +1039,26 @@
       "visual": true,
       "surface": "Chat",
       "path": "A message being read aloud",
-      "headline": "While a message is read aloud, how do you pause or stop it?",
-      "today": "Read aloud sits in every message's right-click menu, under Ask about this. Nothing shows a message is playing yet.",
-      "problem": "A long reading needs a visible way to pause or stop, and it should be clear which message is playing.",
-      "proposal": "Turn the message itself into the player: the sound card's play line appears under the text while it reads.",
-      "checked": "Redrawn on 2026-12-01 in the app's design workbench from the approved sound card, the chat's Jump to bottom pill and the app's icon buttons.",
+      "headline": "While a reply is being read out loud, where should its pause and stop buttons be?",
+      "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
+      "problem": "Replies can take a minute to read. You need to see which one is playing and be able to pause or stop it without hunting.",
+      "proposal": "Put the player inside the reply itself, the same play line as the sound card you approved: pause, a wave that fills as it reads, the time, and stop.",
+      "checked": "Built into the real chat in the practice copy of the app on 2026-12-01 and photographed with the app's screenshot tool.",
       "options": [
         {
           "id": "player-line",
-          "label": "The message becomes the player",
+          "label": "Player in the reply",
           "recommended": true,
           "picture": "pictures/design6-media-read-aloud-player-line.png",
-          "summary": "The approved sound card's play line under the text: pause, a wave that fills as it reads, the time and Stop.",
+          "summary": "Look at the middle reply: a play line appears at its foot while it reads, with pause, a filling wave, the time, and stop.",
           "pros": [
-            "Looks like the sound card you already approved.",
-            "Pause and the time come free.",
-            "No doubt which message is playing."
+            "Same play line as the sound card you approved.",
+            "You see how far it has read and how long is left.",
+            "No doubt which reply is playing."
           ],
           "cons": [
-            "Scroll away and the controls go with the message."
+            "Scroll away from the reply and the buttons scroll away with it.",
+            "Adds a line to the reply while it reads."
           ],
           "reuse": {
             "from": [
@@ -1065,22 +1066,23 @@
               "The app's small icon buttons"
             ],
             "new": [
-              "the play line inside a message"
+              "the play line inside a reply"
             ]
           }
         },
         {
           "id": "outline",
-          "label": "Outline and a corner pill",
+          "label": "Outline and corner pill",
           "picture": "pictures/design6-media-read-aloud-outline.png",
-          "summary": "The message being read gets an outline in your theme's colour, and a small Reading pill with pause and Stop sits on its corner.",
+          "summary": "Look at the middle reply: it gets an outline, and a small Reading pill with pause and stop sits on its top corner.",
           "pros": [
-            "The playing message stands out at a glance.",
-            "Adds no height to the message."
+            "The reply being read stands out at a glance.",
+            "Adds nothing to the reply's height."
           ],
           "cons": [
-            "The pill covers a corner of the text.",
-            "Scroll away and the controls go with the message."
+            "The pill covers a little of the reply's corner.",
+            "Scroll away and the buttons go with it.",
+            "No time or progress shown."
           ],
           "reuse": {
             "from": [
@@ -1095,16 +1097,15 @@
         },
         {
           "id": "float",
-          "label": "Floating pill over the chat",
+          "label": "Floating pill at the top",
           "picture": "pictures/design6-media-read-aloud-float.png",
-          "summary": "The Jump to bottom pill carries Reading, the start of the message, pause and Stop. It stays in view as you scroll; click its words to go back to the message.",
+          "summary": "Look at the top of the chat: a pill floats there while a reply reads, showing its first words, pause and stop. Click the words to jump back to that reply.",
           "pros": [
-            "Pause and Stop are always in reach.",
-            "Uses a pill people already know from the chat."
+            "Pause and stop stay in reach wherever you scroll."
           ],
           "cons": [
-            "Sits on top of the chat while it reads.",
-            "Shares its spot with Jump to bottom."
+            "Covers a strip of the chat while it reads.",
+            "The reply itself doesn't show it is playing."
           ],
           "reuse": {
             "from": [
@@ -1112,12 +1113,13 @@
               "The app's small icon buttons"
             ],
             "new": [
-              "the player inside the pill"
+              "the reading pill"
             ]
           }
         }
       ],
-      "reopened": "You turned down the box under the message, the band above the message box and the quiet line."
+      "reopened": "You turned down the box under the message, the band above the message box and the quiet line, and said you needed to see it.",
+      "reframed": "Each choice is now a photo of the real chat, part-way through reading a reply, so you can see where pause and stop sit."
     },
     {
       "id": "Q-d-voice",
