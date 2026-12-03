@@ -1,38 +1,44 @@
 {
  "deck": "phone-menu-alternative",
- "started": "2026-11-28T10:49:40.236Z",
- "submitted": "2026-11-28T11:01:19Z",
+ "started": "2026-12-01T22:36:38.309Z",
+ "submitted": "2026-12-01T22:39:23Z",
  "cur": 0,
  "answers": {
   "D-1": {
-   "note": "i think we should swap the status dot before name for an extra status dot below but with a selection ring of some sort around it, kinda like selection rings in the normal session switcher. reduce space between text and status dots by a lotttt and better center/balance the combined text/dots against the 3-line menu. remove the separate status dot from the 3-line menu, the backup/other error status dot should go on the specific settings menu/row button at the bottom, not on this 3-line menu.",
-   "t": 1795863678409,
-   "v": "other",
-   "seconds": 233,
+   "note": "think the dots need to move very very slightly to the right, and also move up a bit more so they're tighter with the text above. then the space between the 3-line menu and the session name needs to be greatly reduced so they appear more like a single unit/button.",
+   "t": 1796164762229,
+   "v": "no",
+   "seconds": 33,
    "theme": "halftone-dimension"
   },
   "D-2": {
-   "note": "need to review design guide. no full horizontal lines, need to improve button structure/separation, etc. ui guide should help with this. the header styling and such of this screen need to be fixed to look like other screens. i want to make settings appear as a normal icon next to projects/pages/etc. and keep pinnable pages in the list as their own icons with a premium/polished scrolling effect where text/title of menu and the correct page fade in for selected page.",
-   "t": 1795863678409,
-   "v": "pick",
-   "pick": "tiles",
-   "seconds": 233,
+   "note": " no. review the design guide. no horizonatal lines allowed. also i think setting should be at the righthand side",
+   "t": 1796164762229,
+   "v": "no",
+   "seconds": 33,
    "theme": "halftone-dimension"
   },
-  "D-3": {
+  "D-4": {
    "v": "pick",
-   "pick": "read-first",
-   "t": 1795863678409,
-   "seconds": 233,
+   "pick": "fade-out",
+   "t": 1796164762229,
+   "seconds": 33,
+   "theme": "halftone-dimension"
+  },
+  "D-5": {
+   "v": "pick",
+   "pick": "tile-only",
+   "t": 1796164762229,
+   "seconds": 33,
    "theme": "halftone-dimension"
   }
  },
  "built": {
-  "at": "2026-11-28T07:59:14Z",
+  "at": "2026-11-28T11:19:11Z",
   "branch": "session/narrow-screen-proposals",
-  "commit": "241dfe73ca08f72f6193026de30b06715d455ea8",
-  "spec_sha256": "55d9d67841b82b8a768c98992d8cc2c46dae64013bf187b741733eb2272f093e",
-  "spec_dirty": true,
+  "commit": "cba734af5be5a3c3fbe6fc932dedef62f07f31fd",
+  "spec_sha256": "1debc5877d11215753bfb2daba70bc5fcfcd801b2bdca0a871262466e21262c9",
+  "spec_dirty": false,
   "ids": [
    "U-1",
    "U-2",
@@ -49,7 +55,9 @@
    "Q-3",
    "D-1",
    "D-2",
-   "D-3"
+   "D-3",
+   "D-4",
+   "D-5"
   ]
  }
 }

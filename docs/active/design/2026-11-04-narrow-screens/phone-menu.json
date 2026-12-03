@@ -1,405 +1,405 @@
 {
-  "title": "Phone menu: the full-screen alternative",
-  "key": "phone-menu-alternative",
-  "out": "phone-menu.html",
-  "grows": true,
-  "tag": "feature",
-  "stage": "design",
-  "steps": [
+ "title": "Phone menu: the full-screen alternative",
+ "key": "phone-menu-alternative",
+ "out": "phone-menu.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "steps": [
+  {
+   "id": "PU-1",
+   "page": "How I understand the alternative",
+   "intro": "Mark each line Holds or Fails. A note on any of them is welcome.",
+   "stage": "understanding"
+  },
+  {
+   "id": "U-1",
+   "surface": "Phone layout",
+   "path": "What I think you want",
+   "words": true,
+   "headline": "This is a second option to compare against the layout you already approved. Neither is chosen yet.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "I build it as a switch in the practice app, beside the approved layout, so you can click through both. The real app does not change.",
+   "notice": "You end up with two clickable versions side by side and pick one, or mix them."
+  },
+  {
+   "id": "U-2",
+   "surface": "Phone top bar",
+   "path": "Top left of the screen",
+   "words": true,
+   "headline": "The three-line menu and the session name become one button on the left.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "There is no separate three-line button and no session dropdown. Tapping the name opens the new full-screen menu.",
+   "notice": "One tap target on the left instead of two. The name stops being centred and starts right after the menu icon."
+  },
+  {
+   "id": "U-3",
+   "surface": "Phone top bar",
+   "path": "Under the session name",
+   "words": true,
+   "headline": "The status dots move to the left, lined up with the start of the menu icon and name.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Today's approved design centres the dots under a centred name. Here they start at the left edge of the combined button.",
+   "notice": "The dots read as part of the menu button rather than floating in the middle.",
+   "resolved": "Built that way: the lights stay under the name, right of the menu icon, starting at the name's left edge instead of centred."
+  },
+  {
+   "id": "U-4",
+   "surface": "Phone top bar",
+   "path": "Top right of the screen",
+   "words": true,
+   "headline": "Session files gets its own button again, beside the terminal switch, with no number on it.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Today on a phone, Session files is a row in the three-line menu showing a count, like \"Session files (3)\". Here it is a button at top right, icon only.",
+   "notice": "Files for this chat are one tap away instead of two. You no longer see how many there are until you open it."
+  },
+  {
+   "id": "U-5",
+   "surface": "Full-screen menu",
+   "path": "Tap the name at top left",
+   "words": true,
+   "headline": "The menu fills the screen: New session at the top, then Active sessions, then Previous sessions.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "This replaces both today's three-line menu and the session dropdown. It works like the ChatGPT, Claude and Gemini phone apps: one list of every chat, open ones first.",
+   "notice": "Everything about chats is in one place, and past chats are visible without asking for them."
+  },
+  {
+   "id": "U-6",
+   "surface": "Full-screen menu",
+   "path": "The Previous sessions section",
+   "words": true,
+   "headline": "On a phone there is no separate Resume button. Tapping a past chat reopens it.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Today you press Resume to open a separate page of past chats, then pick one. Here past chats are already listed in the menu.",
+   "notice": "Reopening a past chat takes one tap from the menu instead of two plus a page.",
+   "resolved": "Your worry about when a past chat counts as reopened, and keeping the X to end a chat, is now its own question on the design page."
+  },
+  {
+   "id": "U-7",
+   "surface": "Full-screen menu",
+   "path": "The New session button at the top",
+   "words": true,
+   "headline": "New session still opens the full form, with every option it has today.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Folder, model, permissions and the rest stay. Only where the form appears changes, to fit the full-screen menu.",
+   "notice": "Nothing you can set when starting a chat goes away."
+  },
+  {
+   "id": "U-8",
+   "surface": "Full-screen menu",
+   "path": "Below the sessions",
+   "words": true,
+   "headline": "Projects, Pages, Browser and Games move into this menu too.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Today they are rows in the three-line menu with Settings and Session files. Here they sit in the full-screen menu, and Session files leaves for the top bar.",
+   "notice": "The menu becomes the one place for everything that is not the chat itself.",
+   "resolved": "Browser now sits at top right beside Session files. Only Projects, Pages and Games moved into the menu."
+  },
+  {
+   "id": "U-9",
+   "surface": "Full-screen menu",
+   "path": "The bottom of the menu",
+   "words": true,
+   "headline": "Settings is its own button at the bottom and opens today's full-screen Settings page.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "On a phone, Settings already opens as a full-screen page. The only change is reaching it from a button at the foot of the new menu.",
+   "notice": "Settings stays where your thumb rests, like the phone apps you named."
+  },
+  {
+   "id": "U-10",
+   "surface": "Phone layout",
+   "path": "Under the message box, and session rows everywhere",
+   "words": true,
+   "headline": "The pills, shortcut chips and model-only rows you approved stay the same in this alternative.",
+   "yes": "Holds",
+   "no": "Fails",
+   "changed": "Only the top bar and the menus differ between the two options.",
+   "notice": "Comparing the two means comparing the top and the menu, nothing else."
+  },
+  {
+   "id": "PU-2",
+   "page": "What it covers",
+   "intro": "Who gets it, and what happens to things the Resume page does today.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-1",
+   "surface": "Phone layout",
+   "path": "Who sees the alternative",
+   "words": true,
+   "headline": "Should the alternative also apply to a narrow computer window, or only to phones?",
+   "today": "The layout you approved applies whenever the screen is narrow, phone or computer window alike.",
+   "checked": "Read in the branch's top-bar code on 2026-11-27: the narrow layout follows screen width, not device.",
+   "problem": "A full-screen menu on a computer window would hide the chat entirely while open, which a computer user may not expect.",
+   "proposal": "Draw it for phones first, and decide the narrow computer window once you have seen it.",
+   "options": [
     {
-      "id": "PU-1",
-      "page": "How I understand the alternative",
-      "intro": "Mark each line Holds or Fails. A note on any of them is welcome.",
-      "stage": "understanding"
+     "id": "phones",
+     "label": "Phones only",
+     "recommended": true,
+     "summary": "A narrow computer window keeps the approved layout.",
+     "pros": [
+      "A computer window keeps a small menu that does not cover the chat."
+     ],
+     "cons": [
+      "Phone and narrow computer window would look different from each other."
+     ]
     },
     {
-      "id": "U-1",
-      "surface": "Phone layout",
-      "path": "What I think you want",
-      "words": true,
-      "headline": "This is a second option to compare against the layout you already approved. Neither is chosen yet.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "I build it as a switch in the practice app, beside the approved layout, so you can click through both. The real app does not change.",
-      "notice": "You end up with two clickable versions side by side and pick one, or mix them."
-    },
-    {
-      "id": "U-2",
-      "surface": "Phone top bar",
-      "path": "Top left of the screen",
-      "words": true,
-      "headline": "The three-line menu and the session name become one button on the left.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "There is no separate three-line button and no session dropdown. Tapping the name opens the new full-screen menu.",
-      "notice": "One tap target on the left instead of two. The name stops being centred and starts right after the menu icon."
-    },
-    {
-      "id": "U-3",
-      "surface": "Phone top bar",
-      "path": "Under the session name",
-      "words": true,
-      "headline": "The status dots move to the left, lined up with the start of the menu icon and name.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Today's approved design centres the dots under a centred name. Here they start at the left edge of the combined button.",
-      "notice": "The dots read as part of the menu button rather than floating in the middle.",
-      "resolved": "Built that way: the lights stay under the name, right of the menu icon, starting at the name's left edge instead of centred."
-    },
-    {
-      "id": "U-4",
-      "surface": "Phone top bar",
-      "path": "Top right of the screen",
-      "words": true,
-      "headline": "Session files gets its own button again, beside the terminal switch, with no number on it.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Today on a phone, Session files is a row in the three-line menu showing a count, like \"Session files (3)\". Here it is a button at top right, icon only.",
-      "notice": "Files for this chat are one tap away instead of two. You no longer see how many there are until you open it."
-    },
-    {
-      "id": "U-5",
-      "surface": "Full-screen menu",
-      "path": "Tap the name at top left",
-      "words": true,
-      "headline": "The menu fills the screen: New session at the top, then Active sessions, then Previous sessions.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "This replaces both today's three-line menu and the session dropdown. It works like the ChatGPT, Claude and Gemini phone apps: one list of every chat, open ones first.",
-      "notice": "Everything about chats is in one place, and past chats are visible without asking for them."
-    },
-    {
-      "id": "U-6",
-      "surface": "Full-screen menu",
-      "path": "The Previous sessions section",
-      "words": true,
-      "headline": "On a phone there is no separate Resume button. Tapping a past chat reopens it.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Today you press Resume to open a separate page of past chats, then pick one. Here past chats are already listed in the menu.",
-      "notice": "Reopening a past chat takes one tap from the menu instead of two plus a page.",
-      "resolved": "Your worry about when a past chat counts as reopened, and keeping the X to end a chat, is now its own question on the design page."
-    },
-    {
-      "id": "U-7",
-      "surface": "Full-screen menu",
-      "path": "The New session button at the top",
-      "words": true,
-      "headline": "New session still opens the full form, with every option it has today.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Folder, model, permissions and the rest stay. Only where the form appears changes, to fit the full-screen menu.",
-      "notice": "Nothing you can set when starting a chat goes away."
-    },
-    {
-      "id": "U-8",
-      "surface": "Full-screen menu",
-      "path": "Below the sessions",
-      "words": true,
-      "headline": "Projects, Pages, Browser and Games move into this menu too.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Today they are rows in the three-line menu with Settings and Session files. Here they sit in the full-screen menu, and Session files leaves for the top bar.",
-      "notice": "The menu becomes the one place for everything that is not the chat itself.",
-      "resolved": "Browser now sits at top right beside Session files. Only Projects, Pages and Games moved into the menu."
-    },
-    {
-      "id": "U-9",
-      "surface": "Full-screen menu",
-      "path": "The bottom of the menu",
-      "words": true,
-      "headline": "Settings is its own button at the bottom and opens today's full-screen Settings page.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "On a phone, Settings already opens as a full-screen page. The only change is reaching it from a button at the foot of the new menu.",
-      "notice": "Settings stays where your thumb rests, like the phone apps you named."
-    },
-    {
-      "id": "U-10",
-      "surface": "Phone layout",
-      "path": "Under the message box, and session rows everywhere",
-      "words": true,
-      "headline": "The pills, shortcut chips and model-only rows you approved stay the same in this alternative.",
-      "yes": "Holds",
-      "no": "Fails",
-      "changed": "Only the top bar and the menus differ between the two options.",
-      "notice": "Comparing the two means comparing the top and the menu, nothing else."
-    },
-    {
-      "id": "PU-2",
-      "page": "What it covers",
-      "intro": "Who gets it, and what happens to things the Resume page does today.",
-      "stage": "understanding"
-    },
-    {
-      "id": "Q-1",
-      "surface": "Phone layout",
-      "path": "Who sees the alternative",
-      "words": true,
-      "headline": "Should the alternative also apply to a narrow computer window, or only to phones?",
-      "today": "The layout you approved applies whenever the screen is narrow, phone or computer window alike.",
-      "checked": "Read in the branch's top-bar code on 2026-11-27: the narrow layout follows screen width, not device.",
-      "problem": "A full-screen menu on a computer window would hide the chat entirely while open, which a computer user may not expect.",
-      "proposal": "Draw it for phones first, and decide the narrow computer window once you have seen it.",
-      "options": [
-        {
-          "id": "phones",
-          "label": "Phones only",
-          "recommended": true,
-          "summary": "A narrow computer window keeps the approved layout.",
-          "pros": [
-            "A computer window keeps a small menu that does not cover the chat."
-          ],
-          "cons": [
-            "Phone and narrow computer window would look different from each other."
-          ]
-        },
-        {
-          "id": "both",
-          "label": "Phones and windows",
-          "summary": "Any narrow screen gets the full-screen menu.",
-          "pros": [
-            "One narrow layout everywhere."
-          ],
-          "cons": [
-            "The menu covers the whole window on a computer, too."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-2",
-      "surface": "Full-screen menu",
-      "path": "The Previous sessions section",
-      "words": true,
-      "headline": "With Resume gone on phones, how do you find an old chat that is far down the list?",
-      "today": "The Resume page has a search box and can be narrowed to one project folder. It lists every past chat.",
-      "checked": "Read in the app's Resume page code on master on 2026-11-27.",
-      "problem": "A plain list in a menu has neither. Finding a chat from last month would mean a lot of scrolling.",
-      "proposal": "Put a search box at the top of the menu, as the ChatGPT and Claude phone apps do.",
-      "options": [
-        {
-          "id": "search",
-          "label": "Search in menu",
-          "recommended": true,
-          "summary": "A search box at the top of the menu filters every chat, open and past.",
-          "pros": [
-            "Any chat is a few letters away.",
-            "Matches the phone apps you named."
-          ],
-          "cons": [
-            "One more thing at the top of the menu."
-          ]
-        },
-        {
-          "id": "see-all",
-          "label": "See all link",
-          "summary": "The menu lists recent chats; a See all row at the end opens today's Resume page with its search.",
-          "pros": [
-            "Keeps search and project filtering exactly as today."
-          ],
-          "cons": [
-            "The Resume page lives on, just reached differently."
-          ]
-        },
-        {
-          "id": "list-only",
-          "label": "List only",
-          "summary": "Just the list, scrolled.",
-          "pros": [
-            "Simplest menu."
-          ],
-          "cons": [
-            "No way to search past chats on a phone."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-3",
-      "surface": "Full-screen menu",
-      "path": "How you picture it",
-      "words": true,
-      "headline": "Anything about how you picture these screens before I draw them? Skip if not.",
-      "answer": "words",
-      "prompt": "e.g. groups by date, big New session button, icons along the bottom…",
-      "today": "You have described the order: New session, Active sessions, Previous sessions, other places, Settings at the bottom.",
-      "checked": "From your message of 2026-11-27.",
-      "problem": "I will draw two to four versions of the menu and the top bar next; a picture in your head saves a round.",
-      "proposal": "Write anything you already see. Leave it blank and I draw from your message alone.",
-      "resolved": "Kept as a later idea, letting each person pick their own layout. Nothing is built for it in this round."
-    },
-    {
-      "id": "PD-1",
-      "page": "The menu, drawn",
-      "intro": "Reworked from your notes. Say if the top bar and menu are right now, and answer the two new questions.",
-      "stage": "design"
-    },
-    {
-      "id": "D-1",
-      "surface": "Phone top bar",
-      "path": "Top of every chat",
-      "words": true,
-      "headline": "Is the top bar right now?",
-      "reopened": "You asked for this chat's light under the name in a ring, much tighter spacing, and no dot on the menu icon.",
-      "picture": "images/phone-menu/bar-alternative-2.png",
-      "caption": "The reworked top bar, in the practice app.",
-      "today": "The first drawing had a dot before the name, the lights hanging well below it, and a warning dot on the menu icon.",
-      "checked": "Rebuilt and photographed in the practice app on 2026-11-28.",
-      "problem": "The name and lights read as two loose pieces, and the dot before the name repeated what the lights show.",
-      "proposal": "No dot before the name. This chat's light sits in the row under it, in its strip order, inside a thin ring. The lights start under the name's first letter, right below it, and the pair is centred on the menu icon.",
-      "reuse": {
-        "from": [
-          "the approved bar's lights",
-          "the ring idea from the selected pill in the wide session switcher"
-        ],
-        "new": [
-          "this chat's ringed light"
-        ],
-        "note": "The menu icon's warning dot moved to the Settings tile in the menu."
-      },
-      "yes": "Right",
-      "no": "Not yet"
-    },
-    {
-      "id": "D-2",
-      "surface": "Full-screen menu",
-      "path": "Tap the name at top left",
-      "words": true,
-      "headline": "Is the redrawn menu right?",
-      "reopened": "You picked tiles, and asked for the guide's look: no lines, clearer buttons, a header like other screens, Settings and pinned pages as tiles.",
-      "picture": "images/phone-menu/menu-2.png",
-      "caption": "The redrawn menu, in the practice app.",
-      "today": "The first drawing had a search box at the very top, a line above the places, borderless icons, and Settings as a wide button at the bottom.",
-      "checked": "Read the design guide's Spacing, Buttons, Full screens and Lists sections, and photographed phone Settings and Pages for reference, on 2026-11-28.",
-      "problem": "It did not look like the app's other phone screens, and the places did not read as buttons.",
-      "proposal": "A Chats title at left and a close button at right, like phone Settings. Then search and New session. At the foot, one row of boxed tiles: Settings, Projects, Pages, Games, then each pinned page. It slides sideways under a soft fade when it does not fit. No lines anywhere; space separates the parts.",
-      "reuse": {
-        "from": [
-          "phone Settings' header",
-          "the app's search box",
-          "the app's sideways edge fade",
-          "pinned pages' own icons"
-        ],
-        "new": [
-          "the row of boxed tiles"
-        ],
-        "note": "Session rows stay plain rows, as the guide asks for switchers."
-      },
-      "yes": "Right",
-      "no": "Not yet"
-    },
-    {
-      "id": "D-3",
-      "surface": "Full-screen menu",
-      "path": "Tap a chat under Previous sessions",
-      "words": true,
-      "headline": "When you tap a past chat in the menu, what should happen?",
-      "today": "Picking a chat on the Resume page restarts it straight away; it joins your open sessions at once, and some chats first ask which model to use.",
-      "checked": "Read in the app's Resume page and session code on master on 2026-11-28. The Resume page already has a read-only preview of a past chat.",
-      "problem": "In a menu you scroll through, a tap that restarts the chat would turn every quick look into an open session you then have to close with its X.",
-      "proposal": "A tap opens the chat to read. It only becomes an active session, and only asks for a model, when you send a message.",
-      "options": [
-        {
-          "id": "read-first",
-          "label": "Read, then send",
-          "recommended": true,
-          "summary": "The chat opens to read; sending a message restarts it.",
-          "pros": [
-            "Looking back never leaves an extra open chat.",
-            "Matches the phone apps you named."
-          ],
-          "cons": [
-            "New work: the read-only view needs a message box."
-          ]
-        },
-        {
-          "id": "reopen-now",
-          "label": "Reopen at once",
-          "summary": "A tap restarts the chat, as Resume does today.",
-          "pros": [
-            "Works the way it does now; little new work."
-          ],
-          "cons": [
-            "Every look adds an open session you must end with its X."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "D-4",
-      "surface": "Full-screen menu",
-      "path": "Tap a tile at the foot of the menu",
-      "words": true,
-      "headline": "When you tap a tile, should the menu fade into that screen, or stay and change in place?",
-      "today": "In the practice app, a tap fades the menu's title to the tile's name, opens that screen underneath, and fades the menu away over it in about a fifth of a second.",
-      "checked": "Built in the practice app on 2026-11-28; a fade cannot be shown in a still picture.",
-      "problem": "Your note asked for the title and the right page to fade in when one is picked. It could mean either of two things, and they work very differently.",
-      "proposal": "Keep the fade into the screen: every screen still opens and closes the way it does today.",
-      "options": [
-        {
-          "id": "fade-out",
-          "label": "Fade into the screen",
-          "recommended": true,
-          "summary": "The title changes, then the menu fades away and leaves you on that screen.",
-          "pros": [
-            "Screens open and close as today.",
-            "Already built to try."
-          ],
-          "cons": [
-            "The menu closes each time; coming back means opening it again."
-          ]
-        },
-        {
-          "id": "in-place",
-          "label": "Change in place",
-          "summary": "The menu stays open; the tiles act like tabs, and the area above them fades to that screen.",
-          "pros": [
-            "Jumping between places never leaves the menu."
-          ],
-          "cons": [
-            "Every screen must fit inside the menu: a lot of new work.",
-            "Two ways to reach each screen."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "D-5",
-      "surface": "Full-screen menu",
-      "path": "A warning, like a failing backup",
-      "words": true,
-      "headline": "With no dot on the menu icon, where should a warning show while the menu is closed?",
-      "today": "Today a failing backup or a waiting game challenge puts a dot on the menu icon. In this version, as you asked, it sits only on the Settings or Games tile inside the menu.",
-      "checked": "Read in the menu icon's code on the branch, 2026-11-28.",
-      "problem": "Someone who never opens the menu would not learn that their backup is failing.",
-      "proposal": "Keep it on the tile only, as you asked, and decide again once you have used it.",
-      "options": [
-        {
-          "id": "tile-only",
-          "label": "Tile only",
-          "recommended": true,
-          "summary": "The dot shows only on its tile in the menu.",
-          "pros": [
-            "The top bar stays clean."
-          ],
-          "cons": [
-            "A warning waits until the menu is opened."
-          ]
-        },
-        {
-          "id": "ring-tint",
-          "label": "Also on the bar",
-          "summary": "A small dot at the end of the lights row too, while something needs you.",
-          "pros": [
-            "A warning is seen without opening anything."
-          ],
-          "cons": [
-            "The bar carries a second kind of dot."
-          ]
-        }
-      ]
+     "id": "both",
+     "label": "Phones and windows",
+     "summary": "Any narrow screen gets the full-screen menu.",
+     "pros": [
+      "One narrow layout everywhere."
+     ],
+     "cons": [
+      "The menu covers the whole window on a computer, too."
+     ]
     }
-  ],
-  "notes_handled": {}
+   ]
+  },
+  {
+   "id": "Q-2",
+   "surface": "Full-screen menu",
+   "path": "The Previous sessions section",
+   "words": true,
+   "headline": "With Resume gone on phones, how do you find an old chat that is far down the list?",
+   "today": "The Resume page has a search box and can be narrowed to one project folder. It lists every past chat.",
+   "checked": "Read in the app's Resume page code on master on 2026-11-27.",
+   "problem": "A plain list in a menu has neither. Finding a chat from last month would mean a lot of scrolling.",
+   "proposal": "Put a search box at the top of the menu, as the ChatGPT and Claude phone apps do.",
+   "options": [
+    {
+     "id": "search",
+     "label": "Search in menu",
+     "recommended": true,
+     "summary": "A search box at the top of the menu filters every chat, open and past.",
+     "pros": [
+      "Any chat is a few letters away.",
+      "Matches the phone apps you named."
+     ],
+     "cons": [
+      "One more thing at the top of the menu."
+     ]
+    },
+    {
+     "id": "see-all",
+     "label": "See all link",
+     "summary": "The menu lists recent chats; a See all row at the end opens today's Resume page with its search.",
+     "pros": [
+      "Keeps search and project filtering exactly as today."
+     ],
+     "cons": [
+      "The Resume page lives on, just reached differently."
+     ]
+    },
+    {
+     "id": "list-only",
+     "label": "List only",
+     "summary": "Just the list, scrolled.",
+     "pros": [
+      "Simplest menu."
+     ],
+     "cons": [
+      "No way to search past chats on a phone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "surface": "Full-screen menu",
+   "path": "How you picture it",
+   "words": true,
+   "headline": "Anything about how you picture these screens before I draw them? Skip if not.",
+   "answer": "words",
+   "prompt": "e.g. groups by date, big New session button, icons along the bottom…",
+   "today": "You have described the order: New session, Active sessions, Previous sessions, other places, Settings at the bottom.",
+   "checked": "From your message of 2026-11-27.",
+   "problem": "I will draw two to four versions of the menu and the top bar next; a picture in your head saves a round.",
+   "proposal": "Write anything you already see. Leave it blank and I draw from your message alone.",
+   "resolved": "Kept as a later idea, letting each person pick their own layout. Nothing is built for it in this round."
+  },
+  {
+   "id": "PD-1",
+   "page": "The menu, drawn",
+   "intro": "Reworked again from your notes. Say if the top bar and menu are right now.",
+   "stage": "design"
+  },
+  {
+   "id": "D-1",
+   "surface": "Phone top bar",
+   "path": "Top of every chat",
+   "words": true,
+   "headline": "Is the top bar right now?",
+   "reopened": "You asked for the lights a touch right and higher, and much less space between the menu icon and the name, so they read as one button.",
+   "picture": "images/phone-menu/bar-alternative-3.png",
+   "caption": "The reworked top bar, in the practice app.",
+   "today": "The last version had the lights a little low and slightly left of the name, and a wide gap between the menu icon and the name.",
+   "checked": "Rebuilt and photographed in the practice app on 2026-12-03.",
+   "problem": "The menu icon and the name looked like two separate buttons.",
+   "proposal": "The name now sits about half as far from the menu icon. The lights moved a hair right and up, just under the name. Tapping anywhere on the pair still opens the menu.",
+   "reuse": {
+    "from": [
+     "the approved bar's lights",
+     "the ring idea from the selected pill in the wide session switcher"
+    ],
+    "new": [
+     "this chat's ringed light"
+    ],
+    "note": "The menu icon's warning dot moved to the Settings tile in the menu."
+   },
+   "yes": "Right",
+   "no": "Not yet"
+  },
+  {
+   "id": "D-2",
+   "surface": "Full-screen menu",
+   "path": "Tap the name at top left",
+   "words": true,
+   "headline": "Is the redrawn menu right?",
+   "reopened": "You asked again for no horizontal lines, and for Settings at the right-hand end of the tile row.",
+   "picture": "images/phone-menu/menu-3.png",
+   "caption": "The redrawn menu, in the practice app.",
+   "today": "The last version still had a thin line above the tile row, and Settings was the first tile.",
+   "checked": "Found the line in the session list's code and photographed the menu in the practice app on 2026-12-03.",
+   "problem": "A line above the tiles broke the guide's no-lines rule, and Settings sat where you did not want it.",
+   "proposal": "The line is gone; space alone separates the tiles. Settings is the last tile, at the right. When it has a warning dot and the row is too long to fit, the row opens scrolled to the end so the dot is in view.",
+   "reuse": {
+    "from": [
+     "phone Settings' header",
+     "the app's search box",
+     "the app's sideways edge fade",
+     "pinned pages' own icons"
+    ],
+    "new": [
+     "the row of boxed tiles"
+    ],
+    "note": "Session rows stay plain rows, as the guide asks for switchers."
+   },
+   "yes": "Right",
+   "no": "Not yet"
+  },
+  {
+   "id": "D-3",
+   "surface": "Full-screen menu",
+   "path": "Tap a chat under Previous sessions",
+   "words": true,
+   "headline": "When you tap a past chat in the menu, what should happen?",
+   "today": "Picking a chat on the Resume page restarts it straight away; it joins your open sessions at once, and some chats first ask which model to use.",
+   "checked": "Read in the app's Resume page and session code on master on 2026-11-28. The Resume page already has a read-only preview of a past chat.",
+   "problem": "In a menu you scroll through, a tap that restarts the chat would turn every quick look into an open session you then have to close with its X.",
+   "proposal": "A tap opens the chat to read. It only becomes an active session, and only asks for a model, when you send a message.",
+   "options": [
+    {
+     "id": "read-first",
+     "label": "Read, then send",
+     "recommended": true,
+     "summary": "The chat opens to read; sending a message restarts it.",
+     "pros": [
+      "Looking back never leaves an extra open chat.",
+      "Matches the phone apps you named."
+     ],
+     "cons": [
+      "New work: the read-only view needs a message box."
+     ]
+    },
+    {
+     "id": "reopen-now",
+     "label": "Reopen at once",
+     "summary": "A tap restarts the chat, as Resume does today.",
+     "pros": [
+      "Works the way it does now; little new work."
+     ],
+     "cons": [
+      "Every look adds an open session you must end with its X."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-4",
+   "surface": "Full-screen menu",
+   "path": "Tap a tile at the foot of the menu",
+   "words": true,
+   "headline": "When you tap a tile, should the menu fade into that screen, or stay and change in place?",
+   "today": "In the practice app, a tap fades the menu's title to the tile's name, opens that screen underneath, and fades the menu away over it in about a fifth of a second.",
+   "checked": "Built in the practice app on 2026-11-28; a fade cannot be shown in a still picture.",
+   "problem": "Your note asked for the title and the right page to fade in when one is picked. It could mean either of two things, and they work very differently.",
+   "proposal": "Keep the fade into the screen: every screen still opens and closes the way it does today.",
+   "options": [
+    {
+     "id": "fade-out",
+     "label": "Fade into the screen",
+     "recommended": true,
+     "summary": "The title changes, then the menu fades away and leaves you on that screen.",
+     "pros": [
+      "Screens open and close as today.",
+      "Already built to try."
+     ],
+     "cons": [
+      "The menu closes each time; coming back means opening it again."
+     ]
+    },
+    {
+     "id": "in-place",
+     "label": "Change in place",
+     "summary": "The menu stays open; the tiles act like tabs, and the area above them fades to that screen.",
+     "pros": [
+      "Jumping between places never leaves the menu."
+     ],
+     "cons": [
+      "Every screen must fit inside the menu: a lot of new work.",
+      "Two ways to reach each screen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-5",
+   "surface": "Full-screen menu",
+   "path": "A warning, like a failing backup",
+   "words": true,
+   "headline": "With no dot on the menu icon, where should a warning show while the menu is closed?",
+   "today": "Today a failing backup or a waiting game challenge puts a dot on the menu icon. In this version, as you asked, it sits only on the Settings or Games tile inside the menu.",
+   "checked": "Read in the menu icon's code on the branch, 2026-11-28.",
+   "problem": "Someone who never opens the menu would not learn that their backup is failing.",
+   "proposal": "Keep it on the tile only, as you asked, and decide again once you have used it.",
+   "options": [
+    {
+     "id": "tile-only",
+     "label": "Tile only",
+     "recommended": true,
+     "summary": "The dot shows only on its tile in the menu.",
+     "pros": [
+      "The top bar stays clean."
+     ],
+     "cons": [
+      "A warning waits until the menu is opened."
+     ]
+    },
+    {
+     "id": "ring-tint",
+     "label": "Also on the bar",
+     "summary": "A small dot at the end of the lights row too, while something needs you.",
+     "pros": [
+      "A warning is seen without opening anything."
+     ],
+     "cons": [
+      "The bar carries a second kind of dot."
+     ]
+    }
+   ]
+  }
+ ],
+ "notes_handled": {}
 }
