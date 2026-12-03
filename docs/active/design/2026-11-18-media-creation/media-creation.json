@@ -1039,63 +1039,41 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "How big should the Reading tab on the outline be?",
+   "headline": "Is this the Reading pill you pictured?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "The small tab was too small and cramped. The reply's text starts only a little below its top edge, so a bigger tab either crowds the first line or the reply has to make room for it.",
-   "proposal": "Make the tab bigger and roomier, and while a reply is read, add a little space at its top so the tab never touches the text.",
+   "problem": "The flag-shaped tab wasn't what you pictured. You wanted the original pill, smaller, outlined in yellow so it joins the reply's outline, and sitting lower.",
+   "proposal": "Bring the pill back, smaller and outlined in the reply's yellow. Its top edge sits on the reply's outline, so the lines run together and nothing sticks out above. While a reply is read, it makes a little room at its top so the pill never sits on the text.",
    "checked": "Built into the real chat in the practice copy of the app on 2026-12-03, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
    "options": [
     {
-     "id": "tab-room",
-     "label": "Bigger tab, reply makes room",
+     "id": "pill",
+     "label": "Small pill on the outline",
      "recommended": true,
-     "picture": "pictures/design8-media-read-aloud-tab-room.png",
-     "summary": "Look at the middle reply: the tab is bigger and roomier, and the reply's text sits a little lower while it is read, so the tab has its own space.",
+     "picture": "pictures/design9-media-read-aloud-pill.png",
+     "summary": "Look at the middle reply: a small rounded Reading pill with pause and stop, outlined in yellow, sits on the reply's top outline near the right.",
      "pros": [
-      "Biggest, easiest buttons to hit.",
-      "Words and buttons have room around them.",
-      "The tab never touches the text."
+      "The pill shape you started with, just smaller.",
+      "Its yellow edge runs into the reply's outline.",
+      "Nothing sticks out above the reply, and the gap between replies is unchanged."
      ],
      "cons": [
-      "The reply's text moves down a little when reading starts, and back when it stops."
+      "The reply's text moves down a little when reading starts, and back when it stops.",
+      "Pause and stop are small round buttons: harder to tap on a phone."
      ],
      "reuse": {
       "from": [
        "The outline from your pick",
+       "The pill from the first outline design",
        "The app's small tooltips"
       ],
       "new": [
-       "the Reading tab",
        "extra space at the top of a reply while it reads"
-      ]
-     }
-    },
-    {
-     "id": "tab",
-     "label": "Roomier tab, nothing moves",
-     "picture": "pictures/design8-media-read-aloud-tab.png",
-     "summary": "Look at the middle reply: the tab is a bit bigger with more room inside, in the same spot. The reply's text doesn't move.",
-     "pros": [
-      "Nothing on screen moves when reading starts.",
-      "Roomier than the last version."
-     ],
-     "cons": [
-      "Still fairly small.",
-      "A long first line runs just under the tab, almost touching it."
-     ],
-     "reuse": {
-      "from": [
-       "The outline from your pick",
-       "The app's small tooltips"
-      ],
-      "new": [
-       "the Reading tab"
       ]
      }
     }
    ],
-   "reopened": "You said the small tab was not quite what you imagined: a bit too small, and the words and buttons too tight inside it.",
-   "reframed": "Two bigger, roomier tabs, photographed in the real chat: one where the reply makes room for it, one where nothing moves."
+   "reopened": "You said you pictured the pill, not the flag-shaped tab: smaller, with a yellow outline that joins the reply's outline, and a bit lower.",
+   "reframed": "This is that pill, photographed in the real chat. The flag-shaped tabs are gone."
   },
   {
    "id": "Q-d-voice",
