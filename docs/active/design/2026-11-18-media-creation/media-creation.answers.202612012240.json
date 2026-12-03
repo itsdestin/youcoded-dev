@@ -1,0 +1,105 @@
+{
+ "deck": "media-creation",
+ "started": "2026-11-19T01:59:12.894Z",
+ "submitted": "2026-12-01T22:40:29Z",
+ "cur": 2,
+ "answers": {
+  "Q-d-voice": {
+   "v": "pick",
+   "pick": "card",
+   "t": 1795053677516,
+   "seconds": 31,
+   "theme": "ivory-schematic"
+  },
+  "Q-d-record": {
+   "v": "pick",
+   "pick": "mic-menu",
+   "t": 1795053677516,
+   "note": "speech to text or attach a recording",
+   "seconds": 31,
+   "theme": "ivory-schematic"
+  },
+  "L-voice-states": {
+   "ok": {
+    "V-menu": true,
+    "V-first": true
+   },
+   "t": 1795053677516,
+   "v": "yes",
+   "seconds": 31,
+   "theme": "ivory-schematic"
+  },
+  "Q-d-read": {
+   "note": "dont like any of these",
+   "t": 1795053677516,
+   "v": "other",
+   "seconds": 31,
+   "theme": "ivory-schematic"
+  },
+  "L-phone": {
+   "ok": {
+    "F-approval": true,
+    "F-picture": true,
+    "F-sound": true,
+    "F-limit": true
+   },
+   "t": 1795053717148,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "ivory-schematic"
+  }
+ },
+ "built": {
+  "at": "2026-11-19T00:30:06Z",
+  "branch": "session/267-media-creation",
+  "commit": "415008cdf1d692f24f86555fdd61c59ba30317f2",
+  "spec_sha256": "1fae67002348e04c9c06e85f5c12a510d28fedfdf5d9f3437b345002611ab830",
+  "spec_dirty": true,
+  "ids": [
+   "U-order",
+   "U-chat-only",
+   "U-approve-card",
+   "U-remember-model",
+   "U-create-edit",
+   "U-files",
+   "U-local-connect",
+   "U-gpt-plan",
+   "U-today",
+   "U-picture-them",
+   "U-ask-first",
+   "U-full-size",
+   "U-picture-menu",
+   "U-label",
+   "U-video-card",
+   "U-video-services",
+   "U-read-menu",
+   "U-voice-builtin",
+   "U-voice-services",
+   "U-sound-card",
+   "U-send-recording",
+   "Q-services",
+   "Q-same-key",
+   "Q-price",
+   "Q-local",
+   "Q-claude-code",
+   "Q-later",
+   "Q-github",
+   "Q-auto-limit",
+   "Q-voice-download",
+   "Q-d-approval",
+   "Q-d-picture",
+   "Q-d-sound",
+   "Q-d-video",
+   "Q-d-limit",
+   "L-states",
+   "Q-d-read",
+   "Q-d-voice",
+   "Q-d-record",
+   "L-voice-states",
+   "L-defaults",
+   "L-failures",
+   "L-phone"
+  ]
+ },
+ "sent_before": "2026-11-19T02:01:57Z"
+}
