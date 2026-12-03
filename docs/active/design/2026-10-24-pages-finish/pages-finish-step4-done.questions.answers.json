@@ -1,0 +1,59 @@
+{
+ "deck": "pages-finish-step4-done-questions",
+ "started": "2026-12-03T02:33:06.526Z",
+ "submitted": "2026-12-03T02:41:00Z",
+ "cur": 1,
+ "answers": {
+  "Q-phones": {
+   "v": "pick",
+   "t": 1796265545808,
+   "pick": "everything",
+   "note": "i think the objective needs to be for the phone/computer to be at full parity. this is eventually going to fully integrate with our youcoded-mesh work (currently underway in a parallel branch/session). automations shouldn't really be owned by any single device, but runnable/editable on any device (and automatic determination of which device to run on if multiple active). its been a few days so we may have discussed this already in some capacity, but i dont exactly remember our plan or how to implement",
+   "seconds": 90,
+   "theme": "midnight"
+  },
+  "Q-chats": {
+   "v": "pick",
+   "pick": "wording",
+   "t": 1796265545808,
+   "seconds": 90,
+   "theme": "midnight"
+  },
+  "Q-claude-resume": {
+   "v": "other",
+   "dk": true,
+   "t": 1796265545808,
+   "note": "i'm very confused",
+   "seconds": 90,
+   "theme": "midnight"
+  },
+  "Q-evaluator": {
+   "v": "pick",
+   "pick": "skip",
+   "t": 1796265545808,
+   "seconds": 90,
+   "theme": "midnight"
+  },
+  "Q-leftovers": {
+   "v": "yes",
+   "t": 1796265659132,
+   "seconds": 38,
+   "theme": "midnight"
+  },
+  "Q-flaky": {
+   "v": "pick",
+   "pick": "after-merge",
+   "t": 1796265659132,
+   "seconds": 38,
+   "theme": "midnight"
+  },
+  "Q-next": {
+   "v": "pick",
+   "pick": "step6",
+   "t": 1796265659132,
+   "note": "kinda confused about step 5. please review my earlier messages and deck responses to see what the purpose of that work is and what we actually intend to build. i think it will need additional design before building.",
+   "seconds": 38,
+   "theme": "midnight"
+  }
+ }
+}
