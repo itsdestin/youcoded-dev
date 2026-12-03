@@ -1,0 +1,151 @@
+{
+ "deck": "pages-sharing",
+ "started": "2026-12-03T10:07:14.923Z",
+ "submitted": "2026-12-03T10:25:25Z",
+ "cur": 2,
+ "answers": {
+  "Q-startover": {
+   "note": "kinda confsued. what is the issue with making claude carry on like the others?",
+   "t": 1796293352035,
+   "v": "other",
+   "seconds": 88,
+   "theme": "devils-garden"
+  },
+  "S-step5-what": {
+   "v": "other",
+   "t": 1796293352035,
+   "note": "i like this in theory, but i'm kinda confused about how it would work in practice. would youcoded need to get approvals from all of the integration partners? how would a 1-off page with its own google cloude project ouath interact with a central \"accounts\" management area? what if a user wants to use 2 different automations with 2 different google accounts? etc.",
+   "seconds": 88,
+   "theme": "devils-garden"
+  },
+  "S-step5-said": {
+   "note": "yeah see this is where i find issues. i really dont imagine us wanting to engage in the paid review to try to get official google gmail approval for youcoded. i think this already came up in our earlier efforts here.",
+   "t": 1796293352035,
+   "v": "other",
+   "seconds": 88,
+   "theme": "devils-garden"
+  },
+  "S-step5-google": {
+   "note": "i think we had decided, regardless, that the paid security review via google was unfeasible. i thought this work had been annotated as such with more context",
+   "t": 1796293352035,
+   "v": "other",
+   "seconds": 88,
+   "theme": "devils-garden"
+  },
+  "Q-step5-where": {
+   "v": "other",
+   "t": 1796293352035,
+   "note": "idk. i think we need more thorough analysis of where ux gaps would be with/without 5. what open questions remain? what kinds of things might users try to do and find difficult?",
+   "seconds": 88,
+   "theme": "devils-garden"
+  },
+  "S-what": {
+   "v": "other",
+   "t": 1796293229438,
+   "note": "i thought we had previously established that i want to be able to do private sharing with link/file. i should be able to send a page to just my friend, and kinda track in the app who i've shared it with. it should be a private marketplace listing of sorts and still utilize the fork/etc mechanics we intend to develop",
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-github": {
+   "v": "yes",
+   "t": 1796293229438,
+   "note": "please review all of my previous messages/commentary on this subject to ensure we aren't missing any of my instructions or relevant context.",
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-notreviewed": {
+   "v": "yes",
+   "t": 1796293229438,
+   "note": "with the intention to add ai/autmated reviews in the future",
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-permissions": {
+   "v": "yes",
+   "t": 1796293229438,
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-instructions": {
+   "note": "how would i change this though? like if i click don't use, but decide i actually do want to use, when am i given the chance to change?",
+   "t": 1796293229438,
+   "v": "yes",
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-programs": {
+   "v": "no",
+   "t": 1796293229438,
+   "note": "that literally undoes the entire page system for most pages. you're definitely missing context from earlier discussions we've had. i think this just needs adequate warnings and such if we haven't done sufficient security reviews of content",
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-private": {
+   "v": "yes",
+   "t": 1796293229438,
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "S-later": {
+   "v": "yes",
+   "t": 1796293229438,
+   "seconds": 45,
+   "theme": "devils-garden"
+  },
+  "Q-data": {
+   "v": "pick",
+   "pick": "choose",
+   "t": 1796293524024,
+   "note": "i think we need better mechanism on publish to ensure the right scripts, templates, instructions, etc are always included, generalized, and made to be re-used and customized/set up by any user. this would partially be the assistant's duty when publishing, helping generalize and create instructions fo r other user's assistants.",
+   "seconds": 72,
+   "theme": "devils-garden"
+  },
+  "Q-automations": {
+   "v": "pick",
+   "seconds": 72,
+   "theme": "devils-garden",
+   "t": 1796293524024,
+   "pick": "suggest"
+  },
+  "Q-edited": {
+   "v": "other",
+   "seconds": 72,
+   "theme": "devils-garden",
+   "t": 1796293524024,
+   "note": "again, feel like i already gave guidance on this in previous messages/sessions/decks.  a user should be made aware of updates, with options to rebase/merge updates in if forked,  clean update if unmodified. "
+  },
+  "Q-picture": {
+   "v": "wrote",
+   "seconds": 72,
+   "theme": "devils-garden",
+   "t": 1796293524024,
+   "text": "review prior guidance"
+  }
+ },
+ "built": {
+  "at": "2026-12-03T03:02:31Z",
+  "branch": "session/90-pages-finish",
+  "commit": "5215e9f186886faad9b4c510f7a335e91af1eed4",
+  "spec_sha256": "72f228537b6695a53d6a95724625721fd5ddfd4ee9207a0c9d3243a432895412",
+  "spec_dirty": true,
+  "ids": [
+   "Q-startover",
+   "S-step5-what",
+   "S-step5-said",
+   "S-step5-google",
+   "Q-step5-where",
+   "S-what",
+   "S-github",
+   "S-notreviewed",
+   "S-permissions",
+   "S-instructions",
+   "S-programs",
+   "S-private",
+   "S-later",
+   "Q-data",
+   "Q-automations",
+   "Q-edited",
+   "Q-picture"
+  ]
+ }
+}
