@@ -1039,41 +1039,62 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "Is this the Reading pill you pictured?",
+   "headline": "Where should the Reading pill sit on the outlined reply?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "The flag-shaped tab wasn't what you pictured. You wanted the original pill, smaller, outlined in yellow so it joins the reply's outline, and sitting lower.",
-   "proposal": "Bring the pill back, smaller and outlined in the reply's yellow. Its top edge sits on the reply's outline, so the lines run together and nothing sticks out above. While a reply is read, it makes a little room at its top so the pill never sits on the text.",
-   "checked": "Built into the real chat in the practice copy of the app on 2026-12-03, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
+   "problem": "The pill hanging from the outline looked out of place: it didn't join the outline well and its spot felt wrong.",
+   "proposal": "Pick between two clearly different spots: across the top outline like a label on a box, or on its own line at the foot of the reply, with no border of its own.",
+   "checked": "Built into the real chat in the practice copy of the app on 2026-12-03, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light. A third spot, the reply's top corner, was dropped: the reply's corner is too rounded for a small pill to follow.",
    "options": [
     {
-     "id": "pill",
-     "label": "Small pill on the outline",
-     "recommended": true,
-     "picture": "pictures/design9-media-read-aloud-pill.png",
-     "summary": "Look at the middle reply: a small rounded Reading pill with pause and stop, outlined in yellow, sits on the reply's top outline near the right.",
+     "id": "edge",
+     "label": "Across the top outline",
+     "picture": "pictures/design10-media-read-aloud-edge.png",
+     "summary": "Look at the middle reply's top edge, near the right: the yellow outline runs into the pill's sides, like a label on a box.",
      "pros": [
-      "The pill shape you started with, just smaller.",
-      "Its yellow edge runs into the reply's outline.",
-      "Nothing sticks out above the reply, and the gap between replies is unchanged."
+      "The outline and the pill read as one shape.",
+      "Nothing in the reply moves."
      ],
      "cons": [
-      "The reply's text moves down a little when reading starts, and back when it stops.",
-      "Pause and stop are small round buttons: harder to tap on a phone."
+      "Half the pill sits above the reply. When two replies sit right on top of each other, it touches the one above."
      ],
      "reuse": {
       "from": [
        "The outline from your pick",
-       "The pill from the first outline design",
        "The app's small tooltips"
       ],
       "new": [
-       "extra space at the top of a reply while it reads"
+       "the Reading pill"
+      ]
+     }
+    },
+    {
+     "id": "foot",
+     "label": "On a line at the foot of the reply",
+     "recommended": true,
+     "picture": "pictures/design10-media-read-aloud-foot.png",
+     "summary": "Look at the middle reply's bottom left: Reading, pause and stop sit on their own line inside the outline, with no border of their own.",
+     "pros": [
+      "Nothing sticks out of the reply, and the outline is the only frame.",
+      "Nothing to line up with the outline, so it can't look out of place.",
+      "The reply's text doesn't move."
+     ],
+     "cons": [
+      "The reply grows a line taller at the bottom while it reads.",
+      "Further from the top, where your eye starts."
+     ],
+     "reuse": {
+      "from": [
+       "The outline from your pick",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the Reading line"
       ]
      }
     }
    ],
-   "reopened": "You said you pictured the pill, not the flag-shaped tab: smaller, with a yellow outline that joins the reply's outline, and a bit lower.",
-   "reframed": "This is that pill, photographed in the real chat. The flag-shaped tabs are gone."
+   "reopened": "You said the pill's position and how it joins the outline need a lot of work, and it looked out of place.",
+   "reframed": "Two different spots for it, photographed in the real chat, instead of another adjustment of the same one."
   },
   {
    "id": "Q-d-voice",
