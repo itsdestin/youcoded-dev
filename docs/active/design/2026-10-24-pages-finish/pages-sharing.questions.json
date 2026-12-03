@@ -1,383 +1,676 @@
 {
-  "title": "Sharing pages",
-  "key": "pages-sharing",
-  "out": "pages-sharing.questions.html",
-  "grows": true,
-  "tag": "feature",
-  "stage": "understanding",
-  "rounds_before": 0,
-  "themes": [
-    "midnight",
-    "light"
-  ],
-  "retired": {},
-  "steps": [
+ "title": "Sharing pages",
+ "key": "pages-sharing",
+ "out": "pages-sharing.questions.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "understanding",
+ "rounds_before": 0,
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "retired": {},
+ "steps": [
+  {
+   "id": "P-left",
+   "page": "Things you asked me to explain",
+   "intro": "Each of your questions from last time, answered inside the topic it belongs to.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-startover",
+   "words": true,
+   "surface": "Automations",
+   "path": "An automation that was in the middle of a job when you quit YouCoded",
+   "headline": "Should a Claude automation carry on after the app was closed, the way the other models do?",
+   "today": "An automation is sorting 40 files and has done 25 when you quit YouCoded. On ChatGPT, OpenRouter or a local model, reopening the app carries on with file 26. On a Claude model, reopening asks: \"Start this run again from the beginning?\"",
+   "checked": "Read from the automation code and its tests on 2026-12-02; the carry-on path was run in tests, the Claude path in tests and one real run.",
+   "problem": "Nothing prevents it. Claude's own program saves every job as a chat. To carry on, the app keeps that saved chat and must then keep it out of your chat list, Resume, search and syncing. That hiding is the whole cost: about a day of work, and one way it can go wrong.",
+   "proposal": "Build it. In November you chose carrying on, and it makes every model behave the same. I recommended against it last time only to ship sooner; that was the wrong trade.",
+   "options": [
     {
-      "id": "P-left",
-      "page": "Two things you were unsure about",
-      "intro": "The Claude start-over question and step 5, explained again from the start.",
-      "stage": "understanding"
+     "id": "build",
+     "label": "Make Claude carry on too",
+     "recommended": true,
+     "summary": "A Claude job continues from where it stopped, like every other model.",
+     "pros": [
+      "Every model behaves the same.",
+      "No repeated work, and no repeated emails, after a restart.",
+      "Matches what you chose in November."
+     ],
+     "cons": [
+      "If I miss a place, an automation job could appear as a stray chat in your list or search. A test will guard each place.",
+      "About a day more work before automations are finished."
+     ]
     },
     {
-      "id": "Q-startover",
-      "words": true,
-      "surface": "Automations",
-      "path": "An automation that was in the middle of a job when you quit YouCoded",
-      "headline": "You quit the app while an automation is working. What should happen to that job when you open the app again?",
-      "today": "An automation is sorting 40 files and has done 25 when you quit YouCoded. On ChatGPT, OpenRouter or a local model, reopening the app carries on with file 26. On a Claude model, reopening shows: \"Start this run again from the beginning?\" Yes starts at file 1. No ends the run.",
-      "checked": "Read from the automation code and its tests on 2026-12-02; the carry-on path was run in tests, the Claude path in tests and one real run.",
-      "problem": "Starting again can repeat a step: re-sorting a file is harmless, sending an email twice is not, so the app asks first. Claude can only carry on if each job is saved where your chats are, and then hidden from your chat list, Resume, search and syncing: about fifteen places.",
-      "proposal": "Keep what is built: Claude runs ask, then start again. Carrying on can be added later if starting again turns out to bother you.",
-      "options": [
-        {
-          "id": "accept",
-          "label": "Ask, then start again",
-          "recommended": true,
-          "summary": "As built. Only Claude-model automations, and only when the app closed mid-run.",
-          "pros": [
-            "Nothing repeats without your say-so.",
-            "No risk of automation jobs showing up among your chats.",
-            "Automations can ship now."
-          ],
-          "cons": [
-            "A long Claude job cut off near its end redoes the work, which uses more of your Claude allowance.",
-            "Claude automations behave differently from the others in this one case."
-          ]
-        },
-        {
-          "id": "build",
-          "label": "Make Claude carry on too",
-          "summary": "I build it so a Claude job continues from where it stopped, like the other models.",
-          "pros": [
-            "Every model behaves the same.",
-            "No repeated work after a restart."
-          ],
-          "cons": [
-            "If I miss one of the fifteen places, automation jobs appear as stray chats in your list, Resume or search.",
-            "More work before automations can ship."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "S-step5-what",
-      "words": true,
-      "surface": "Step 5, \"accounts\"",
-      "path": "What it is",
-      "headline": "Step 5 is \"Sign in with Google\" (and similar), done once for the whole app.",
-      "changed": "Stated, not asked. You would sign in to a service once, in Settings under Connected services. After that a page or an automation could ask to use that account, and you would allow it per page, the way pages ask for permissions now. Nothing of this is built or designed yet.",
-      "notice": "It is what makes \"when an email arrives\" and \"read my email\" real for automations. The Email sorter you saw in the automation designs is an example only: it cannot work until step 5 exists. Pages that use Gmail, Calendar or Drive wait on it too.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-step5-said",
-      "words": true,
-      "surface": "Step 5, \"accounts\"",
-      "path": "What you decided earlier",
-      "headline": "Your earlier answers: one sign-in system for the whole app; YouCoded registers with Google and Microsoft itself.",
-      "changed": "Stated, not asked. On the first two Pages decks you chose: build one account system here rather than one per feature (your note: \"this might've been partly finished in a different branch or something somewhere, but we should evaluate and pull it in\"); YouCoded registers its own app with Google and Microsoft, and for other services a person follows steps the page shows; the scheduler, spending limits and sign-ins are each built once for the whole app.",
-      "notice": "Google's rule: reading Gmail needs a paid review by Google every year before the public can use it. That cost and wait are not started.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-step5-google",
-      "words": true,
-      "surface": "Step 5, \"accounts\"",
-      "path": "The Google work from another session",
-      "headline": "Correction: the earlier Google sign-in work is saved and backed up. It is paused on a question of yours.",
-      "changed": "On the last deck I wrote that this work was \"never backed up or finished\". That was wrong: it is backed up on its own branch. It is unfinished: Google sign-in exists on the computer only, and no real Google document has been read or written with it yet.",
-      "notice": "It is paused because you were unsure about it: the design asks you to go through the browser too often, and you wanted to look at using the rclone tool for Google Drive instead. Step 5 cannot be designed properly until that is settled.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "Q-step5-where",
-      "words": true,
-      "surface": "Step 5, \"accounts\"",
-      "path": "When and where it gets designed",
-      "headline": "Should step 5 stay inside the Pages work, or become its own piece of work?",
-      "today": "Your plan for Pages is \"finish everything, ship once\": automations, accounts, sharing, then one release. You have now said step 5 needs more design before building, and sharing comes first.",
-      "checked": "From your answers on the Pages decks of October and November and the deck you submitted on 2026-12-02.",
-      "problem": "Step 5 depends on things that are slow and not ours to hurry: your open Drive question, registering with Google and Microsoft, and Google's paid review for Gmail. If it stays in \"ship once\", pages, automations and sharing all wait for it.",
-      "proposal": "Move step 5 out into its own piece of work, next to the Google files, Calendar and Gmail items it belongs with. Pages then ships as automations plus sharing.",
-      "options": [
-        {
-          "id": "own-item",
-          "label": "Its own piece of work",
-          "recommended": true,
-          "summary": "Step 5 leaves the Pages work and gets its own design, starting with your Drive question.",
-          "pros": [
-            "Pages, automations and sharing can ship without waiting on Google.",
-            "Sign-in gets designed as one thing with Google files, Calendar and Gmail, which is what you asked for."
-          ],
-          "cons": [
-            "Automations ship without email. \"When an email arrives\" and \"read my email\" stay out of the menus until then.",
-            "The bank page keeps its current special sign-in for longer."
-          ]
-        },
-        {
-          "id": "after-sharing",
-          "label": "Keep it in Pages, after sharing",
-          "summary": "Design step 5 once sharing is built, and ship everything together as planned.",
-          "pros": [
-            "The first release of the new Pages has email automations in it."
-          ],
-          "cons": [
-            "Everything already built waits, possibly for months, on Google's review and your Drive decision.",
-            "Long-unshipped work keeps drifting from the rest of the app; combining it again took a day this week."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "P-understand",
-      "page": "How I understand sharing",
-      "intro": "Each line is from your earlier answers. Mark what holds and what does not.",
-      "stage": "understanding"
-    },
-    {
-      "id": "S-what",
-      "words": true,
-      "surface": "Sharing",
-      "path": "What sharing means",
-      "headline": "Sharing a page means publishing it to the marketplace, where anyone can install it.",
-      "changed": "Stated, not asked. A page you built gets a Publish button. Other people find it in the marketplace, next to themes and skills, and install it. There is no sharing by link or by sending a file in this first version.",
-      "notice": "You could not yet share a page with just one person or keep a shared page unlisted. You said private or unlisted sharing can come back later.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-github",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Where shared pages are kept",
-      "headline": "Shared pages are kept on GitHub, like themes, and publishing needs a GitHub account for now.",
-      "changed": "Stated, not asked. You chose this twice (\"the entire foundation of the marketplace, as it stands now, is github\"; later \"GitHub only\", with other ways to publish as a separate item afterwards). Publishing would reuse what Publish theme and Publish skill already do.",
-      "notice": "Installing needs no account. Publishing does, which is a hurdle for people who have never heard of GitHub; the vision document names that as a place where \"anyone\" fails. Publishing without GitHub is already written down as follow-up work.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-notreviewed",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Whether anyone checks a page before it is listed",
-      "headline": "Every shared page is labelled \"Not reviewed\", with the risks stated plainly.",
-      "changed": "Stated, not asked. Your words: \"for now we can just publish as not reviewed and make the risks clear\". The automatic AI reviewer you described comes later.",
-      "notice": "Anyone can publish anything. The protection is the label, the permission questions on install, and the rules on the next cards.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-permissions",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Installing and updating someone else's page",
-      "headline": "A page from someone else asks for its permissions when installed, and asks again whenever its code changes.",
-      "changed": "Stated, not asked. You chose \"re-ask for other people's pages only\". A page you built yourself keeps its permissions when you change it, as today.",
-      "notice": "After an update to an installed page you see its permission questions again before it can reach anything. This also closes a known gap: today a page keeps its permissions even after its code is rewritten.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-instructions",
-      "words": true,
-      "surface": "Sharing",
-      "path": "The page's notes for the assistant",
-      "headline": "Someone else's notes for the assistant are shown to you once: Allow, or Don't use them.",
-      "changed": "Stated, not asked. A page can carry notes that tell its assistant how to behave. For a page from someone else you see those notes before the assistant follows them, and again if an update changes them. Until allowed, the assistant treats them as untrusted text.",
-      "notice": "The first time you open the chat on an installed page, there is one extra question.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-programs",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Pages that run programs on the computer",
-      "headline": "A shared page cannot run programs on your computer in this first version.",
-      "changed": "Stated, not asked. You chose that a marketplace page may run a program only after a person has reviewed it. No review exists yet, so for now no installed page runs programs, and installing never runs anything.",
-      "notice": "A page of yours that runs a program (like a script that reads a local file) could be published, but that part would not work for the people who install it until reviewing exists.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-private",
-      "words": true,
-      "surface": "Sharing",
-      "path": "What never leaves your computer",
-      "headline": "Your keys, sign-ins, bank connection and permission answers never travel with a shared page.",
-      "changed": "Stated, not asked. Publishing sends the page itself. Saved keys, account connections and what you allowed stay on your computer; the person installing sets up their own.",
-      "notice": "Whether the information you typed into the page travels is a separate question on the next page.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "S-later",
-      "words": true,
-      "surface": "Sharing",
-      "path": "What waits for the follow-up",
-      "headline": "Making your own version of someone's page and pulling in their updates comes in the follow-up, not now.",
-      "changed": "Stated, not asked. You described tracing every variant of a page and having the assistant carry your changes onto an updated original, then suggested it belong to \"the second-phase/follow-up marketplace and publication work\". That follow-up also holds publishing without GitHub, the AI reviewer and programs in shared pages.",
-      "notice": "This first version has publish, install and update. What happens if you edit a page you installed is asked on the next page.",
-      "yes": "Holds",
-      "no": "Fails"
-    },
-    {
-      "id": "P-scope",
-      "page": "What is still undecided",
-      "intro": "Three rules I could not find an answer to, and one open box.",
-      "stage": "understanding"
-    },
-    {
-      "id": "Q-data",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Publishing a page that has information in it",
-      "headline": "When you publish a page, does the information in it go too?",
-      "today": "A page keeps its own information beside it: the recipes in a recipe page, the tasks in a task board, the spending in a money page. Nothing is published anywhere yet.",
-      "checked": "Pages keep their information in a separate file beside the page; read in the code on 2026-12-02.",
-      "problem": "Some information is private (your spending). Some is the point of the page (a starter set of recipes, an example board). Publishing all of it leaks; publishing none can leave a page that opens empty and makes no sense.",
-      "proposal": "Publish no information by default. The publish screen shows what the page holds and lets you choose to include it as starter content.",
-      "options": [
-        {
-          "id": "choose",
-          "label": "Off, and you can include it",
-          "recommended": true,
-          "summary": "Nothing goes unless you tick \"Include what's in this page as starter content\" after seeing it.",
-          "pros": [
-            "Private information never goes by accident.",
-            "A page that needs examples can ship with them."
-          ],
-          "cons": [
-            "One more choice on the publish screen.",
-            "Someone can still tick it without reading what is in there."
-          ]
-        },
-        {
-          "id": "never",
-          "label": "Never",
-          "summary": "A shared page always starts empty.",
-          "pros": [
-            "Nothing private can ever be published this way.",
-            "Simplest to explain."
-          ],
-          "cons": [
-            "Pages that need example content look broken when installed."
-          ]
-        },
-        {
-          "id": "always",
-          "label": "Always",
-          "summary": "The page is published exactly as you see it.",
-          "pros": [
-            "What people install matches what you built."
-          ],
-          "cons": [
-            "The easiest way to publish your own spending, notes or tasks by mistake."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-automations",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Publishing a page that has automations linked to it",
-      "headline": "Do a page's automations go with it when it is shared?",
-      "today": "An automation is its own thing that can be linked to a page, for example \"every morning, check yesterday's spending and write a note on the Money page\". A page's button can start a linked automation. Each automation has its own list of what it may do on your computer.",
-      "checked": "As built in step 4 and approved in your automation decks.",
-      "problem": "A page whose button starts an automation does nothing for someone who installs only the page. But an automation is the most powerful thing in the app: it works unattended, on a schedule, with permissions on the computer. Arriving switched on from a stranger would be dangerous.",
-      "proposal": "Automations travel as suggestions. After installing, each one appears in the same \"Check this automation\" popup the assistant already uses, switched off, with every permission listed for you to allow or change.",
-      "options": [
-        {
-          "id": "suggest",
-          "label": "As suggestions, off until you check them",
-          "recommended": true,
-          "summary": "They come along, but none exists or runs until you have gone through its popup and turned it on.",
-          "pros": [
-            "Shared pages with buttons and schedules work for other people.",
-            "Nothing runs or gains a permission without you seeing it first.",
-            "Reuses a popup you already approved."
-          ],
-          "cons": [
-            "People may press through the popup without reading.",
-            "An automation's instruction is written by a stranger; the assistant follows it within the permissions you allowed."
-          ]
-        },
-        {
-          "id": "no",
-          "label": "No, pages only",
-          "summary": "Automations never travel. The page can describe one for you to make yourself.",
-          "pros": [
-            "The safest: nothing from a stranger ever becomes an automation."
-          ],
-          "cons": [
-            "A shared page's automation buttons do nothing until the person builds the automation by hand, which most will not manage."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-edited",
-      "words": true,
-      "surface": "Sharing",
-      "path": "Changing a page you installed",
-      "headline": "You install someone's page and then change it with the assistant. What happens when they publish an update?",
-      "today": "Any page can be changed by asking its assistant, and every change is kept in its history. Installed pages do not exist yet.",
-      "checked": "The page assistant and page history shipped in step 3.",
-      "problem": "Your changed copy and their update are now two different pages. Carrying your changes onto their update is the follow-up work you described. Until that exists, something simpler has to happen.",
-      "proposal": "A changed page is told an update exists and you choose: keep yours as it is, or take the update and lose your changes (your version stays in the page's history, so it can be put back).",
-      "options": [
-        {
-          "id": "choose",
-          "label": "Tell me, and I choose",
-          "recommended": true,
-          "summary": "\"An update is available. Taking it replaces your changes.\" Keep mine, or Update.",
-          "pros": [
-            "You always know an update exists.",
-            "Nothing of yours is replaced without a press, and Put back can restore it."
-          ],
-          "cons": [
-            "You cannot have both your changes and the update until the follow-up is built."
-          ]
-        },
-        {
-          "id": "detach",
-          "label": "Once changed, it is yours",
-          "summary": "A changed page stops hearing about updates entirely.",
-          "pros": [
-            "Simplest. Your page never changes under you."
-          ],
-          "cons": [
-            "You never learn about fixes, including safety fixes, to the original."
-          ]
-        },
-        {
-          "id": "locked",
-          "label": "Installed pages cannot be changed",
-          "summary": "To change one you first press \"Make my own copy\", which no longer updates.",
-          "pros": [
-            "Always clear which pages update and which are yours."
-          ],
-          "cons": [
-            "Works against \"everyone can customise everything\"; an extra step before the first change."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-picture",
-      "words": true,
-      "surface": "Sharing",
-      "path": "The screens",
-      "headline": "If you already picture how publishing or installing a page should look, say so here. Skip it if not.",
-      "changed": "Drawn designs come next, two to four per screen: the Publish screen, a page's listing in the marketplace, installing, and the update notice. Anything you write here shapes them.",
-      "notice": "Leaving this empty is fine. I will start from how Publish theme and the marketplace's theme and skill listings work today.",
-      "answer": "words",
-      "prompt": "For example: where the Publish button lives, what a page's listing should show…"
+     "id": "accept",
+     "label": "Leave it: ask, then start again",
+     "summary": "As built. Only Claude-model automations, and only when the app closed mid-run.",
+     "pros": [
+      "No more work.",
+      "No chance of automation jobs showing among your chats."
+     ],
+     "cons": [
+      "A long Claude job cut off near its end redoes everything, using more of your Claude allowance.",
+      "Claude automations behave differently from the others in this one case."
+     ]
     }
-  ]
+   ],
+   "reopened": "Asked as \"what should happen to that job\"; you asked what the issue is with making Claude carry on like the others.",
+   "reframed": "There is no real obstacle, only about a day of work and one risk (a job showing up among your chats). The recommendation is now to build it."
+  },
+  {
+   "id": "S-instructions",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The page's notes for the assistant",
+   "headline": "Someone else's notes for the assistant are shown once: Allow, or Don't use. You can change that any time in Page settings.",
+   "changed": "Page settings gains one line, \"Notes for the assistant\", showing Allowed or Not used, with a switch and a link to read the notes. While they are not used, the page's chat shows a small line saying so, with \"Use them\".",
+   "notice": "Pressing Don't use is never final. The first-time question, and the question again when an update changes the notes, stay as you approved.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "You marked it Holds and asked when you get the chance to change your mind after pressing Don't use.",
+   "reframed": "Added where the choice lives afterwards: a line in Page settings, and a reminder in the page's chat while the notes are off."
+  },
+  {
+   "id": "P-understand",
+   "page": "Sharing, corrected from your earlier words",
+   "intro": "Rebuilt from your marketplace answers of November and your notes last time.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-what",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What sharing means",
+   "headline": "Sharing has two forms: public in the marketplace, or private to people you choose.",
+   "changed": "Public: anyone finds and installs it. Private: you send it to a friend; it is not shown in the marketplace or in search. Both are the same kind of listing, so making your own version and getting updates work the same way for both.",
+   "notice": "Private sharing is now in this version, not later. The app keeps a list of what you shared and with whom. How the private link is kept is asked on the last page.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "I wrote that there is no sharing by link or file in this version. You said you want private sharing with a friend, tracked in the app."
+  },
+  {
+   "id": "S-programs",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Pages that run programs on the computer",
+   "headline": "A shared page can run programs on your computer, after a plain warning the first time.",
+   "changed": "Installing or opening a page never runs anything. The first time it wants to run a program you see the approval card pages already use, naming the program, with a warning that nobody has reviewed it. It asks again if the program changes.",
+   "notice": "An unreviewed program can do whatever you can do on that computer, and the warning has to say so plainly. From a paired phone, programs stay refused, as you decided earlier.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "I wrote that shared pages cannot run programs until a person reviews them. You said that undoes the page system and that warnings are the answer."
+  },
+  {
+   "id": "S-updates",
+   "words": true,
+   "surface": "Sharing",
+   "path": "When the original page changes",
+   "headline": "You are always told when a page you installed has an update. Unchanged copies update cleanly; changed copies keep your changes if you want.",
+   "changed": "The same rule you approved for the marketplace in November. A copy you never changed: Update. A copy you changed: Update and keep my changes (the assistant carries them over, shows a preview, can be undone), Replace with the new one, or Keep mine.",
+   "notice": "If the assistant cannot combine the two cleanly it says so and offers Replace or Keep mine. Your old version stays in the page's history either way. An update that asks for a new permission asks first.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-own",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Making your own version",
+   "headline": "Changing someone's page is called \"Create your own\". Your version gets its own name and is a page in its own right.",
+   "changed": "From your November answer: no \"your version\" wording. The page's details show \"Originally forked from: (name)\". You can publish yours, publicly or privately, and the original author is always credited.",
+   "notice": "Seeing all the variants of a page side by side waits for the marketplace work. The link back to the original is recorded from the start, so nothing is lost.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-prepare",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing: the assistant makes the page ready for other people",
+   "headline": "When you press Publish, the assistant first makes the page ready for someone who is not you.",
+   "changed": "From your note. It takes out what is personal, checks that every script, template and instruction the page needs is included, and writes setup steps for the other person's assistant to follow. You see a summary of what it changed and what will be sent before anything leaves.",
+   "notice": "Publishing becomes a short conversation, not one button. Your own page is not altered: the prepared copy is what gets sent. Keys, sign-ins and permission answers never go.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-later",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What waits for the follow-up",
+   "headline": "What still waits for the marketplace work: suggesting changes to the author, the family view of variants, publishing without GitHub, and the AI reviewer.",
+   "changed": "Moved into this version, from your answers: private sharing, programs in shared pages, making your own version of a page, and carrying your changes onto an update.",
+   "notice": "This version of sharing is larger than the one I described before. Whether to build it all in one go is asked on the last page.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "You marked it Holds, but your other answers move private sharing, programs and merged updates into this version, so the list changed."
+  },
+  {
+   "id": "S-github",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Where shared pages are kept",
+   "headline": "Shared pages are kept on GitHub, like themes, and publishing needs a GitHub account for now.",
+   "changed": "Stated, not asked. You chose this twice (\"the entire foundation of the marketplace, as it stands now, is github\"; later \"GitHub only\", with other ways to publish as a separate item afterwards). Publishing would reuse what Publish theme and Publish skill already do.",
+   "notice": "Installing needs no account. Publishing does, which is a hurdle for people who have never heard of GitHub; the vision document names that as a place where \"anyone\" fails. Publishing without GitHub is already written down as follow-up work.",
+   "yes": "Holds",
+   "no": "Fails",
+   "resolved": "Went back through every Pages and marketplace deck, your October dictation and the cards. I had missed your November marketplace answers; this round is rebuilt from them. Publishing without a GitHub account stays with the marketplace work."
+  },
+  {
+   "id": "S-notreviewed",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Whether anyone checks a page before it is listed",
+   "headline": "Every shared page is labelled \"Not reviewed\", with the risks stated plainly.",
+   "changed": "Stated, not asked. Your words: \"for now we can just publish as not reviewed and make the risks clear\". The automatic AI reviewer you described comes later.",
+   "notice": "Anyone can publish anything. The protection is the label, the permission questions on install, and the rules on the next cards.",
+   "yes": "Holds",
+   "no": "Fails",
+   "resolved": "Recorded. \"Not reviewed\" is the first step of the ladder you chose in November: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. The automatic steps arrive with the marketplace work."
+  },
+  {
+   "id": "S-permissions",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Installing and updating someone else's page",
+   "headline": "A page from someone else asks for its permissions when installed, and asks again whenever its code changes.",
+   "changed": "Stated, not asked. You chose \"re-ask for other people's pages only\". A page you built yourself keeps its permissions when you change it, as today.",
+   "notice": "After an update to an installed page you see its permission questions again before it can reach anything. This also closes a known gap: today a page keeps its permissions even after its code is rewritten.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-private",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What never leaves your computer",
+   "headline": "Your keys, sign-ins, bank connection and permission answers never travel with a shared page.",
+   "changed": "Stated, not asked. Publishing sends the page itself. Saved keys, account connections and what you allowed stay on your computer; the person installing sets up their own.",
+   "notice": "Whether the information you typed into the page travels is a separate question on the next page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-scope",
+   "page": "Sharing: what is still undecided",
+   "intro": "Two questions about private sharing, and how much to build now.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-private-how",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private sharing",
+   "headline": "You share a page with just a friend. Where does the private copy live?",
+   "today": "Public marketplace items are kept on GitHub, free. Nothing private can be shared today. You said earlier that hosting marketplace content ourselves needs a clear reason, because of cost and risk.",
+   "checked": "From the marketplace code and your answer on hosting, October 24.",
+   "problem": "A private page has to be kept somewhere your friend's app can fetch it and later see updates. Each place decides who needs an account, whether updates arrive, and who is responsible for what is stored.",
+   "proposal": "Keep it unlisted in your own GitHub account and send a link, with \"Save as a file\" as the fallback for sending it any other way.",
+   "options": [
+    {
+     "id": "github-link",
+     "label": "A link, kept in your GitHub account",
+     "recommended": true,
+     "summary": "Unlisted: only someone with the link can open it. A file can also be saved and sent by hand.",
+     "pros": [
+      "Your friend needs no account: they paste the link and install.",
+      "Updates you publish reach them.",
+      "Free, and YouCoded stores nobody's private pages."
+     ],
+     "cons": [
+      "You need a GitHub account to share, the same as public publishing for now.",
+      "Anyone your friend forwards the link to can open it too.",
+      "The app cannot see whether your friend installed it."
+     ]
+    },
+    {
+     "id": "file",
+     "label": "A file only",
+     "summary": "The app saves the page as one file; you send it however you like.",
+     "pros": [
+      "No account for anyone, works with no internet.",
+      "Nothing is stored anywhere but your two computers."
+     ],
+     "cons": [
+      "Your friend never hears about updates; you send a new file each time.",
+      "Making their own version and merging your updates cannot work without a link back."
+     ]
+    },
+    {
+     "id": "youcoded",
+     "label": "A link, kept by YouCoded",
+     "summary": "YouCoded's own server holds private pages.",
+     "pros": [
+      "No GitHub account needed.",
+      "The app could show who opened and installed it, if they are signed in to YouCoded."
+     ],
+     "cons": [
+      "YouCoded becomes the keeper of people's private pages: storage cost that grows, complaints and removals come to us, and a leak would be ours.",
+      "This is the self-hosting you asked to weigh carefully first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-private-who",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private sharing",
+   "headline": "What should \"who I've shared it with\" show?",
+   "today": "Nothing private can be shared today, so there is no such list.",
+   "checked": "From the app's code, 2026-12-03.",
+   "problem": "You asked to track in the app who you shared a page with. With a link kept on GitHub the app knows who you made a link for, not who opened it. The list can be built around people or around one link.",
+   "proposal": "One link per person. You type a name when you make it; the page's sharing list shows each name and date, with Stop sharing beside each.",
+   "options": [
+    {
+     "id": "per-person",
+     "label": "One link per person",
+     "recommended": true,
+     "summary": "\"Shared with: Sam, Dec 3 · Alex, Dec 9\", each with Stop sharing.",
+     "pros": [
+      "You can see and end sharing person by person.",
+      "A forwarded link can be traced to whoever you gave it to."
+     ],
+     "cons": [
+      "Sharing with ten people means making ten links.",
+      "Stop sharing ends their updates; a copy they already installed stays theirs."
+     ]
+    },
+    {
+     "id": "one-link",
+     "label": "One link per page",
+     "summary": "One private link; you add names to a list yourself as a reminder.",
+     "pros": [
+      "Quickest: copy one link, send to anyone."
+     ],
+     "cons": [
+      "Ending it ends it for everyone.",
+      "The list is only what you remembered to type."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-size",
+   "words": true,
+   "surface": "Sharing",
+   "path": "How much is built now",
+   "headline": "Sharing grew. Build all of it in the Pages work, or in two parts?",
+   "today": "Your plan for Pages is \"finish everything, ship once\". Sharing now includes public and private publishing, installing, programs with warnings, Create your own, and updates that keep your changes. A separate session is redesigning the whole marketplace; nothing of that is built.",
+   "checked": "From your answers on this deck and the marketplace design draft of November 14.",
+   "problem": "Building it all here delays the release of pages and automations. Building it later, inside the marketplace redesign, means pages cannot be shared for a long time. Anything built here before the redesign lands may need its plumbing redone, unseen by you.",
+   "proposal": "Build all of it here, using the names and rules already agreed for the marketplace so the screens do not change later.",
+   "options": [
+    {
+     "id": "all",
+     "label": "All of it, here",
+     "recommended": true,
+     "summary": "Pages ship once, with the full sharing described on the page before.",
+     "pros": [
+      "Sharing is the point of pages; they arrive complete.",
+      "One release, as you planned."
+     ],
+     "cons": [
+      "The release is weeks further off.",
+      "Some of the inner workings get rebuilt when the marketplace redesign lands."
+     ]
+    },
+    {
+     "id": "two",
+     "label": "Two parts",
+     "summary": "First: publish, private links, install, clean updates, Keep mine or Replace. Second, soon after: Update and keep my changes.",
+     "pros": [
+      "Pages and automations reach people sooner."
+     ],
+     "cons": [
+      "For a while, a changed page cannot take an update without losing its changes (the old version stays in history).",
+      "Two releases to check instead of one."
+     ]
+    },
+    {
+     "id": "wait",
+     "label": "Leave sharing to the marketplace redesign",
+     "summary": "Pages ship with automations only.",
+     "pros": [
+      "Soonest release.",
+      "Nothing is built twice."
+     ],
+     "cons": [
+      "Nobody can share a page until the redesign is built, which has not started."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-data",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a page that has information in it",
+   "headline": "When you publish a page, does the information in it go too?",
+   "today": "A page keeps its own information beside it: the recipes in a recipe page, the tasks in a task board, the spending in a money page. Nothing is published anywhere yet.",
+   "checked": "Pages keep their information in a separate file beside the page; read in the code on 2026-12-02.",
+   "problem": "Some information is private (your spending). Some is the point of the page (a starter set of recipes, an example board). Publishing all of it leaks; publishing none can leave a page that opens empty and makes no sense.",
+   "proposal": "Publish no information by default. The publish screen shows what the page holds and lets you choose to include it as starter content.",
+   "options": [
+    {
+     "id": "choose",
+     "label": "Off, and you can include it",
+     "recommended": true,
+     "summary": "Nothing goes unless you tick \"Include what's in this page as starter content\" after seeing it.",
+     "pros": [
+      "Private information never goes by accident.",
+      "A page that needs examples can ship with them."
+     ],
+     "cons": [
+      "One more choice on the publish screen.",
+      "Someone can still tick it without reading what is in there."
+     ]
+    },
+    {
+     "id": "never",
+     "label": "Never",
+     "summary": "A shared page always starts empty.",
+     "pros": [
+      "Nothing private can ever be published this way.",
+      "Simplest to explain."
+     ],
+     "cons": [
+      "Pages that need example content look broken when installed."
+     ]
+    },
+    {
+     "id": "always",
+     "label": "Always",
+     "summary": "The page is published exactly as you see it.",
+     "pros": [
+      "What people install matches what you built."
+     ],
+     "cons": [
+      "The easiest way to publish your own spending, notes or tasks by mistake."
+     ]
+    }
+   ],
+   "resolved": "Recorded: nothing in the page goes unless you tick it. Your note about the assistant making a page ready for other people became its own topic on the sharing page."
+  },
+  {
+   "id": "Q-automations",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a page that has automations linked to it",
+   "headline": "Do a page's automations go with it when it is shared?",
+   "today": "An automation is its own thing that can be linked to a page, for example \"every morning, check yesterday's spending and write a note on the Money page\". A page's button can start a linked automation. Each automation has its own list of what it may do on your computer.",
+   "checked": "As built in step 4 and approved in your automation decks.",
+   "problem": "A page whose button starts an automation does nothing for someone who installs only the page. But an automation is the most powerful thing in the app: it works unattended, on a schedule, with permissions on the computer. Arriving switched on from a stranger would be dangerous.",
+   "proposal": "Automations travel as suggestions. After installing, each one appears in the same \"Check this automation\" popup the assistant already uses, switched off, with every permission listed for you to allow or change.",
+   "options": [
+    {
+     "id": "suggest",
+     "label": "As suggestions, off until you check them",
+     "recommended": true,
+     "summary": "They come along, but none exists or runs until you have gone through its popup and turned it on.",
+     "pros": [
+      "Shared pages with buttons and schedules work for other people.",
+      "Nothing runs or gains a permission without you seeing it first.",
+      "Reuses a popup you already approved."
+     ],
+     "cons": [
+      "People may press through the popup without reading.",
+      "An automation's instruction is written by a stranger; the assistant follows it within the permissions you allowed."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "No, pages only",
+     "summary": "Automations never travel. The page can describe one for you to make yourself.",
+     "pros": [
+      "The safest: nothing from a stranger ever becomes an automation."
+     ],
+     "cons": [
+      "A shared page's automation buttons do nothing until the person builds the automation by hand, which most will not manage."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-edited",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Changing a page you installed",
+   "headline": "You install someone's page and then change it with the assistant. What happens when they publish an update?",
+   "today": "Any page can be changed by asking its assistant, and every change is kept in its history. Installed pages do not exist yet.",
+   "checked": "The page assistant and page history shipped in step 3.",
+   "problem": "Your changed copy and their update are now two different pages. Carrying your changes onto their update is the follow-up work you described. Until that exists, something simpler has to happen.",
+   "proposal": "A changed page is told an update exists and you choose: keep yours as it is, or take the update and lose your changes (your version stays in the page's history, so it can be put back).",
+   "options": [
+    {
+     "id": "choose",
+     "label": "Tell me, and I choose",
+     "recommended": true,
+     "summary": "\"An update is available. Taking it replaces your changes.\" Keep mine, or Update.",
+     "pros": [
+      "You always know an update exists.",
+      "Nothing of yours is replaced without a press, and Put back can restore it."
+     ],
+     "cons": [
+      "You cannot have both your changes and the update until the follow-up is built."
+     ]
+    },
+    {
+     "id": "detach",
+     "label": "Once changed, it is yours",
+     "summary": "A changed page stops hearing about updates entirely.",
+     "pros": [
+      "Simplest. Your page never changes under you."
+     ],
+     "cons": [
+      "You never learn about fixes, including safety fixes, to the original."
+     ]
+    },
+    {
+     "id": "locked",
+     "label": "Installed pages cannot be changed",
+     "summary": "To change one you first press \"Make my own copy\", which no longer updates.",
+     "pros": [
+      "Always clear which pages update and which are yours."
+     ],
+     "cons": [
+      "Works against \"everyone can customise everything\"; an extra step before the first change."
+     ]
+    }
+   ],
+   "resolved": "Dropped my proposal. Your rule is the plan and is stated on the sharing page: an unchanged copy updates cleanly; a changed copy offers Update and keep my changes, Replace, or Keep mine."
+  },
+  {
+   "id": "Q-picture",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The screens",
+   "headline": "If you already picture how publishing or installing a page should look, say so here. Skip it if not.",
+   "changed": "Drawn designs come next, two to four per screen: the Publish screen, a page's listing in the marketplace, installing, and the update notice. Anything you write here shapes them.",
+   "notice": "Leaving this empty is fine. I will start from how Publish theme and the marketplace's theme and skill listings work today.",
+   "answer": "words",
+   "prompt": "For example: where the Publish button lives, what a page's listing should show…",
+   "resolved": "Collected your earlier direction: marketplace-style cards, the plugin-details popup shape, two separate permission boxes, \"Create your own\", \"Originally forked from\", minimal copy, before and after pictures. The drawings start from those."
+  },
+  {
+   "id": "P-step5",
+   "page": "Accounts, explained",
+   "intro": "How it would work, what you have ruled out, and what people could not do without it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-step5-what",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What it is",
+   "headline": "Accounts would be one list in Settings. Every sign-in or key is a line in it, and pages and automations pick from that list.",
+   "changed": "A line has a name you give it (\"Google, work\"), the service, and how it signs in: YouCoded's own sign-in button, your own Google project, or a pasted key. A one-off page that brings its own Google project just adds a line of that last kind. Two automations on two Google accounts use two lines.",
+   "notice": "Each page or automation is allowed specific lines, never \"all Google\". With more than one line for a service it asks which. Removing a line cuts off everything that used it, and the list says what that is.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "You liked it in theory and asked how a one-off page's own Google project fits a central area, and how two automations use two Google accounts.",
+   "reframed": "Described the list itself: one line per sign-in, of three kinds, picked per page or automation. The question about approvals from each service has its own topic below."
+  },
+  {
+   "id": "S-step5-approvals",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "Does YouCoded need approval from every service?",
+   "headline": "YouCoded needs a service's approval only where it offers its own one-press sign-in button. Everything else needs none.",
+   "changed": "Three kinds. Key services (most of them): you paste a key, no approval. Your own Google or Microsoft project: no approval, more setup. YouCoded's own button: we register once with that service; Google's check is free except for reading Gmail or all of Drive.",
+   "notice": "Each YouCoded button is something we must keep registered and working for every user. If a service withdrew it, that button would stop for everyone at once, which is why the own-project kind always stays available.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-step5-said",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What you decided earlier",
+   "headline": "YouCoded will never pay for Google's review to read Gmail. Reading email goes through the person's own Google project.",
+   "changed": "Written down as a rule from your answers in September and now. YouCoded's own Google sign-in, if we register one, covers only what Google checks for free: Calendar, Drive files you pick, and sending email. Reading Gmail uses a Google project the person owns, set up once with the assistant's help.",
+   "notice": "So \"read my email\" and \"when an email arrives\" cost each person a one-time setup of roughly twenty minutes, with a Google warning screen on the way. That is from Google's published rules as I know them; I have not rechecked them today.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "I repeated your October pick as if it included Gmail. You said the paid review is not something YouCoded will do."
+  },
+  {
+   "id": "S-step5-google",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "The Google work from another session",
+   "headline": "The paid review was never chosen, and the plan and work items now say so.",
+   "changed": "In September you picked sending email through YouCoded and reading it through the person's own project; nobody picked the paid review. That was recorded only inside an old deck. I have added it to the Pages plan and to the Google, Calendar and Gmail work items.",
+   "notice": "The Google files work is still paused on your question about using the rclone tool for Drive, because the current design sends you to the browser too often.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "You thought the paid review had already been ruled out and written down with context. It was ruled out, but not written where a session would find it."
+  },
+  {
+   "id": "L-step5-gaps",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What people would try",
+   "context": true,
+   "headline": "What people would try, without accounts and with them",
+   "calls": [
+    {
+     "id": "g-key",
+     "call": "Use a service that gives you a key (weather, Notion, a model provider).",
+     "why": "Without: works today; you paste the key into that page. With: you paste it once and any page can ask to use it."
+    },
+    {
+     "id": "g-three",
+     "call": "Use one service in three pages.",
+     "why": "Without: the key is entered three times, and changed in three places when it expires. With: one line, changed once."
+    },
+    {
+     "id": "g-cal",
+     "call": "Build a page that shows your Google Calendar or a Drive file.",
+     "why": "Without: not possible; pages have no way to sign in to Google. With: a sign-in button, or your own Google project."
+    },
+    {
+     "id": "g-mail",
+     "call": "An automation that reads email or starts when one arrives.",
+     "why": "Without: not possible. With: possible after the one-time own-project setup."
+    },
+    {
+     "id": "g-two",
+     "call": "Work and personal Google accounts side by side.",
+     "why": "Without: not possible. With: two lines; each page or automation picks one."
+    },
+    {
+     "id": "g-see",
+     "call": "See everything that is connected, and cut one off.",
+     "why": "Without: you open each page's settings one by one. With: one list that says which pages and automations use each line."
+    },
+    {
+     "id": "g-install",
+     "call": "Install a shared page that needs a service.",
+     "why": "Without: you follow the page's setup steps and paste a key, for every such page. With: \"Use my existing connection\" when you already have one."
+    },
+    {
+     "id": "g-bank",
+     "call": "The bank page.",
+     "why": "Without: keeps working through its own special sign-in. With: moves onto the shared list; nothing changes for you."
+    }
+   ]
+  },
+  {
+   "id": "L-step5-open",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "Still open",
+   "context": true,
+   "headline": "What is still open before accounts can be designed",
+   "calls": [
+    {
+     "id": "o-drive",
+     "call": "Drive: our own Google sign-in, or the rclone tool.",
+     "why": "Your paused question. It decides whether a YouCoded Google button exists at all."
+    },
+    {
+     "id": "o-register",
+     "call": "Whether YouCoded registers with Google and Microsoft.",
+     "why": "Free for Calendar, picked Drive files and sending email, but the company then owns something every user depends on. You asked in September what that involves and never got a full answer."
+    },
+    {
+     "id": "o-setup",
+     "call": "How good the own-project setup can be made.",
+     "why": "It is the only route to reading Gmail. If the assistant cannot make it painless, email automations stay for determined people only."
+    },
+    {
+     "id": "o-phone",
+     "call": "Phones.",
+     "why": "Sign-ins are kept per device, so a phone would sign in again, or borrow the computer's; undecided."
+    }
+   ]
+  },
+  {
+   "id": "Q-step5-where",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "When and where it gets designed",
+   "headline": "Accounts: design it inside the Pages work, or as its own piece of work?",
+   "today": "The two lists above show what works without accounts and what is still open. Without accounts, pages reach any service that gives a key, plus the bank page. Google, Microsoft and email are out of reach.",
+   "checked": "From the Pages code (keys and the bank sign-in are built; no Google sign-in exists) and your earlier answers.",
+   "problem": "Accounts cannot be designed until the Drive question and the registering question are settled, and both belong with the Google files work. Holding pages, automations and sharing until then delays everything already built.",
+   "proposal": "Make accounts its own piece of work alongside Google files, Calendar and Gmail, and start it with a deck on the open points above.",
+   "options": [
+    {
+     "id": "own-item",
+     "label": "Its own piece of work",
+     "recommended": true,
+     "summary": "Step 5 leaves the Pages work and gets its own design, starting with your Drive question.",
+     "pros": [
+      "Pages, automations and sharing ship without waiting on the Google decisions.",
+      "Accounts get designed as one thing with Google files, Calendar and Gmail."
+     ],
+     "cons": [
+      "Until it ships: no Google or Microsoft in pages, no email automations, and a key is entered once per page.",
+      "The bank page keeps its special sign-in for longer."
+     ]
+    },
+    {
+     "id": "after-sharing",
+     "label": "Keep it in Pages, after sharing",
+     "summary": "Design step 5 once sharing is built, and ship everything together as planned.",
+     "pros": [
+      "The first release of the new Pages has email automations in it."
+     ],
+     "cons": [
+      "Everything already built waits on the Drive and registering decisions.",
+      "Long-unshipped work keeps drifting from the rest of the app; combining it again took a day this week."
+     ]
+    }
+   ],
+   "reopened": "You answered \"idk\" and asked for an analysis of the gaps with and without it, the open questions, and what people would find difficult.",
+   "reframed": "Added two lists above this question: what people would try with and without accounts, and what is still open. The options now name what each choice leaves out."
+  }
+ ]
 }

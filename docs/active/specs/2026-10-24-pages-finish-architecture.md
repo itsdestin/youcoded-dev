@@ -57,10 +57,24 @@ What a builder follows per step: `2026-10-24-pages-finish-step1-technical-design
 - **Accounts:** build the shared "Sign in with…" system here (step 5), evaluating and pulling in
   card #155's unfinished Google work. That work exists only as uncommitted files in
   `worktrees/sessions/155-google-files` (34 files, never committed or pushed as of 2026-10-24).
+  **Corrected 2026-12-03:** that work is committed and pushed on `session/155-google-files`,
+  paused on Destin's own-sign-in-versus-rclone question. **Rule (Destin, deck 2026-12-03,
+  restating his 2026-09-26 everyday-actions pick): YouCoded never pays for Google's review to
+  read Gmail.** A YouCoded-owned Google sign-in covers only what Google checks free (Calendar,
+  picked Drive files, sending mail); reading Gmail goes through the person's own Google project.
 - **Hosting: GitHub stays the store;** no self-hosting now.
 - **Publishing needs a GitHub account for now.** Publishing without GitHub, versions/forks/
   "update my version", the AI reviewer and programs in shared pages move to a **separate
   follow-up item** after this foundation is done.
+  **Superseded 2026-12-03 (sharing deck answers, `pages-sharing.questions.answers.json`):**
+  Destin moved these INTO step 6: private sharing to chosen people (tracked in the app, same
+  listing and fork mechanics), programs in shared pages with plain warnings (his October
+  "reviewed-only" pick is overruled: "that literally undoes the entire page system"), "Create
+  your own", and updates that keep a changed copy's changes (clean update when unchanged). Names
+  and rules follow the marketplace design draft (`session/marketplace-update-faults`,
+  `docs/active/specs/2026-11-13-marketplace-complete-design.md` section 3). Still follow-up:
+  suggest-to-author, the variants view, publishing without GitHub, the AI reviewer. On publish
+  the assistant generalises the page and writes setup steps for the installer's assistant.
 
 ## Step 1 screens — approved (`pages-finish-step1.review.answers.json`, 2026-10-24)
 
@@ -265,7 +279,8 @@ defined inside one; per-job rules; no system notifications yet; a limit per job,
    automation, optionally chat), stored next to the approval, per device.
 8. **Sharing.** Monorepo registry (`wecoded-pages`, like themes); `page.json` gains `version`
    and `forkedFrom {id, version, commit}`; review status keyed by commit + rules version (catalog
-   pattern); marketplace pages re-ask on code change; programs only in reviewed versions;
+   pattern); marketplace pages re-ask on code change; ~~programs only in reviewed versions~~
+   (overruled 2026-12-03: programs run after the existing per-program approval plus a not-reviewed warning);
    "update my version" = git three-way merge with an assistant resolving conflicts, preview, undo.
    Publishing: the person's GitHub sign-in, or a YouCoded bot that opens the PR for people
    without GitHub. Self-hosting rejected for now (infrastructure is cheap; moderation and legal
