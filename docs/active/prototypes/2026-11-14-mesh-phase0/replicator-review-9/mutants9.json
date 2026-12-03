@@ -1,0 +1,21 @@
+[
+ {"id":"M1-stale-retire","file":"replicator/repair.ts","old":"if (usedLocal && !cur.local.equals(usedLocal)) {","new":"if (false) {"},
+ {"id":"M2-own-lower","file":"replicator/replicator.ts","old":"if (ev.effective && lines < ev.effective.lines) return;","new":""},
+ {"id":"M3-own-off","file":"replicator/replicator.ts","old":"this.#ctx.bump('own-record-follows-refill'); await this.saveOwnHead(wire, lines, hash);","new":"return;"},
+ {"id":"M3b-own-equal-repoint","file":"replicator/replicator.ts","old":"if (ev.effective && ev.effective.lines === lines && ev.effective.hash === hash) return;","new":"if (ev.effective && ev.effective.lines === lines) return;"},
+ {"id":"M4-claim-window","file":"replicator/replicator.ts","old":"if (now - w.since >= OWN_LINES_WAIT_MS) claimedOnly.push(hex8(d)); else holders.push(hex8(d));","new":"holders.push(hex8(d));"},
+ {"id":"M5-repeat-ask","file":"replicator/serve.ts","old":"if (old?.pumping) { ctx.bump('serve-repeat-ask-while-sending'); return; }","new":""},
+ {"id":"M6-asker-budget","file":"replicator/serve.ts","old":"return wait > 0 ? wait + 1 : 0;","new":"return 0;"},
+ {"id":"M6b-asker-share","file":"replicator/serve.ts","old":"const share = Math.max(1, ctx.askers.size);\n  const maxHolds","new":"const share = 1;\n  const maxHolds"},
+ {"id":"M7-covered-good","file":"replicator/replicator.ts","old":"const good = Math.min(hd.lines, repairFrom(hd) ?? Infinity, hd.damagedFromLine ?? Infinity, hd.rolledBack?.from ?? Infinity, hd.partial?.from ?? Infinity);","new":"const good = hd.lines;"},
+ {"id":"M8-link-hold-budget","file":"link.ts","old":"if (!this.budget.tryHold()) {","new":"if (false) {"},
+ {"id":"M9-link-fetch-budget","file":"link.ts","old":"{ const w = this.roomForMessage(); if (w) await w; }                                    // (a fetch","new":"{ const w = undefined as Promise<void> | undefined; if (w) await w; }                                    // (a fetch"},
+ {"id":"M10-ask-rate","file":"replicator/replicator.ts","old":"if (!opts.solicit && !(this.#ctx.budget.hasMessageRoom() && this.#ctx.askRate.take())) {","new":"if (false) {"},
+ {"id":"M11-answer-rate","file":"replicator/serve.ts","old":"if (!fromQueue && !takeAnswer(ctx, peer)) {","new":"if (false) {"},
+ {"id":"M12-intro-push-rate","file":"replicator/replicator.ts","old":"while (todo.length > 0 && this.#ctx.introRate.take() && this.#ctx.budget.hasMessageRoom()) {","new":"while (todo.length > 0) {"},
+ {"id":"M13-intro-per-version","file":"replicator/replicator.ts","old":"if (!peer.listed?.has(k) && !peer.introPushedAt.has(k)) {","new":"if (!peer.listed?.has(k)) {"},
+ {"id":"M14-ack-wait","file":"link.ts","old":"if (advanced) { const w = this.roomForMessage(); if (w) await w; } if (advanced)","new":"if (advanced)"},
+ {"id":"M15-pass-spend","file":"link.ts","old":"this.budget.spend();                                                                 // (never refused","new":"// "},
+ {"id":"M16-queue-pick","file":"replicator/serve.ts","old":"if (n < bestN) { best = i; bestN = n; }","new":"if (best < 0) { best = i; bestN = n; }"},
+ {"id":"M17-quarantine-anc","file":"replicator/replicator.ts","old":"for (const c of list ?? []) if (!c.local.equals(x) && c.good >= hx.lines","new":"for (const c of list ?? []) if (!c.local.equals(x) && c.good >= 0"}
+]
