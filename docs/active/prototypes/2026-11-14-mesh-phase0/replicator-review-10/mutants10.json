@@ -1,0 +1,152 @@
+[
+ {
+  "id": "N1-record-after-append",
+  "file": "replicator/receive.ts",
+  "old": "  if (iAmWriter && end > head.lines) await ctx.ownRefilled(wire, b.head.lines, b.head.hash.toString('hex'));\n  try { res = await ctx.store.append(v.local, 0, b.from, lines); } catch (e) { await storeFailed(ctx, peer, wire, e, b.from); return; }\n  if (res === 'ok') {",
+  "new": "  try { res = await ctx.store.append(v.local, 0, b.from, lines); } catch (e) { await storeFailed(ctx, peer, wire, e, b.from); return; }\n  if (res === 'ok') {\n    if (iAmWriter && end > head.lines) await ctx.ownRefilled(wire, b.head.lines, b.head.hash.toString('hex'));"
+ },
+ {
+  "id": "N2-exit-always",
+  "file": "replicator/replicator.ts",
+  "old": "if (this.peersAgreeWithStore(wire, head)) {",
+  "new": "if (true) {"
+ },
+ {
+  "id": "N3-no-veto",
+  "file": "replicator/replicator.ts",
+  "old": "      if (h.lines > head.lines || (h.lines === head.lines && h.hash !== head.hash)) return false;\n",
+  "new": ""
+ },
+ {
+  "id": "N3b-no-veto-equal-count",
+  "file": "replicator/replicator.ts",
+  "old": "(h.lines === head.lines && h.hash !== head.hash)) return false;",
+  "new": "false) return false;"
+ },
+ {
+  "id": "N3c-no-veto-more-lines",
+  "file": "replicator/replicator.ts",
+  "old": "if (h.lines > head.lines || (h.lines === head.lines && h.hash !== head.hash)) return false;",
+  "new": "if ((h.lines === head.lines && h.hash !== head.hash)) return false;"
+ },
+ {
+  "id": "N4-no-agree-needed",
+  "file": "replicator/replicator.ts",
+  "old": "    return agree > 0;\n  }\n  private async ownRefilled",
+  "new": "    return true;\n  }\n  private async ownRefilled"
+ },
+ {
+  "id": "N5-stale-answers",
+  "file": "replicator/replicator.ts",
+  "old": "if (!p || p.headsComplete === null || p.headsComplete < this.#startedAt) continue;\n      const h = p.heads.get(wk); if (!h || h.state !== 'ok') continue;",
+  "new": "if (!p) continue;\n      const h = p.heads.get(wk); if (!h || h.state !== 'ok') continue;"
+ },
+ {
+  "id": "N5b-state-not-checked",
+  "file": "replicator/replicator.ts",
+  "old": "const h = p.heads.get(wk); if (!h || h.state !== 'ok') continue;\n      if (h.lines > head.lines",
+  "new": "const h = p.heads.get(wk); if (!h) continue;\n      if (h.lines > head.lines"
+ },
+ {
+  "id": "N6-repoint-on-status",
+  "file": "replicator/replicator.ts",
+  "old": "if (opts.heal) { this.#ctx.bump('own-record-rederived-from-peers'); await this.saveOwnHead(wire, head.lines, head.hash); } }",
+  "new": "{ this.#ctx.bump('own-record-rederived-from-peers'); await this.saveOwnHead(wire, head.lines, head.hash); } }"
+ },
+ {
+  "id": "N7-answer-no-wait",
+  "file": "replicator/serve.ts",
+  "old": "const wait = ctx.budget.hasMessageRoom() ? answerWait(ctx, peer) : ctx.budget.retryInMs();\n    if (wait > 0) {",
+  "new": "const wait = 0;\n    if (wait > 0) {"
+ },
+ {
+  "id": "N7b-answer-ignores-budget",
+  "file": "replicator/serve.ts",
+  "old": "const wait = ctx.budget.hasMessageRoom() ? answerWait(ctx, peer) : ctx.budget.retryInMs();\n    if (wait > 0) {",
+  "new": "const wait = answerWait(ctx, peer);\n    if (wait > 0) {"
+ },
+ {
+  "id": "N8-delay-unbounded",
+  "file": "replicator/serve.ts",
+  "old": "if (had || (ctx.delayedAnswers.size < ctx.serveLimits.total && mineWaiting < ctx.serveLimits.perPeer)) {",
+  "new": "if (true) {"
+ },
+ {
+  "id": "N8b-delay-no-peer-cap",
+  "file": "replicator/serve.ts",
+  "old": "(ctx.delayedAnswers.size < ctx.serveLimits.total && mineWaiting < ctx.serveLimits.perPeer)",
+  "new": "(ctx.delayedAnswers.size < ctx.serveLimits.total)"
+ },
+ {
+  "id": "N9-no-forget-at-stop",
+  "file": "replicator/replicator.ts",
+  "old": "    this.#ctx.delayedAnswers.clear();",
+  "new": ""
+ },
+ {
+  "id": "N10-start-tokens-12",
+  "file": "replicator/budget.ts",
+  "old": "export const ANSWER_START_TOKENS = 8;",
+  "new": "export const ANSWER_START_TOKENS = 12;"
+ },
+ {
+  "id": "N11-no-part-progress",
+  "file": "replicator/serve.ts",
+  "old": "      progress?.();",
+  "new": ""
+ },
+ {
+  "id": "N12-view-prefix-no-good",
+  "file": "replicator/replicator.ts",
+  "old": "y.hx.lines > e.hx.lines && y.good >= e.hx.lines &&",
+  "new": "y.hx.lines > e.hx.lines &&"
+ },
+ {
+  "id": "N13-queue-pick-last",
+  "file": "replicator/serve.ts",
+  "old": "mayStartNow(ctx, ctx.serveQueue[i].peer.hex, starting.get(ctx) ?? 0)) { best = i; break; }",
+  "new": "mayStartNow(ctx, ctx.serveQueue[i].peer.hex, starting.get(ctx) ?? 0)) { best = i; }"
+ },
+ {
+  "id": "N14-delay-key-per-peer",
+  "file": "replicator/serve.ts",
+  "old": "const dk = `${peer.hex}/${wire.toString('hex')}/${w.intro ? 'i' : 'w'}`;",
+  "new": "const dk = `${peer.hex}/${w.intro ? 'i' : 'w'}`;"
+ },
+ {
+  "id": "N15-delay-kind-merged",
+  "file": "replicator/serve.ts",
+  "old": "const dk = `${peer.hex}/${wire.toString('hex')}/${w.intro ? 'i' : 'w'}`;",
+  "new": "const dk = `${peer.hex}/${wire.toString('hex')}`;"
+ },
+ {
+  "id": "N16-delay-drops-intro",
+  "file": "replicator/serve.ts",
+  "old": "      if (had || (ctx.delayedAnswers.size",
+  "new": "      if (w.intro) { ctx.bump('want-rate-limited'); return; }\n      if (had || (ctx.delayedAnswers.size"
+ },
+ {
+  "id": "N17-delay-timer-sends-without-room",
+  "file": "replicator/serve.ts",
+  "old": "const wt = ctx.budget.hasMessageRoom() ? answerWait(ctx, e.peer) : ctx.budget.retryInMs();",
+  "new": "const wt = 0;"
+ },
+ {
+  "id": "N18-delay-no-tokens-spend",
+  "file": "replicator/serve.ts",
+  "old": "  if (peer.ansTokens >= 1) { peer.ansTokens -= 1; return 0; }",
+  "new": "  if (peer.ansTokens >= 1) { return 0; }"
+ },
+ {
+  "id": "N19-view-damaged-good",
+  "file": "replicator/replicator.ts",
+  "old": "good: Math.min(hx.lines, repairFrom(hx) ?? Infinity,",
+  "new": "good: Math.min(hx.lines, "
+ },
+ {
+  "id": "N20-reconsider-catch-removed",
+  "file": "replicator/replicator.ts",
+  "old": "void this.reconsider(wire).catch((e: unknown) => { if (!this.#stopped) this.#fail({ what: 'look at a chat copy again', cause: e, where: 'mesh.replicator' }); }); }, Math.max(100, inMs));",
+  "new": "void this.reconsider(wire); }, Math.max(100, inMs));"
+ }
+]
