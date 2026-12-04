@@ -14,9 +14,9 @@ platform: Desktop only
 vision: everywhere.platforms.desktop
 ---
 Progress
-Done: Re-measured launch: window shows in ~200 ms blank, sessions listed ~690 ms (old figure 1.3 s is stale). Rarely-used screens already load separately on desktop. Chess and QR code are ~1.7% of the start file.
-Next: Nothing worth splitting; close or reword.
-Blocked: the current launch time is not measured yet, so the 1.3 s figure is old.
+Done: youcoded#807: Linux keychain no longer freezes launch (4.5-50 s). #809: compile cache, desktop usable 887 -> 804 ms. #813: features load on first use and the phone backend opens before its start-up chores; Android (Z Flip7, cool, 10 launches each) usable 1.86 -> 1.53 s. Loading the phone page while the backend starts was tried and dropped (+0.09 s only, delays backend 0.19 s).
+Next: Optional, 0.1-0.25 s each, Android: ipc-handlers import ~245 ms and session-manager ~117 ms at backend start; BackendService.onCreate starts ~200 ms after MainActivity.onCreate in 4/5 runs; ~0.25 s of page script after ready. Measurement scripts were scratch-only; method in plan docs/active/plans/2026-11-27-performance-rebuild.md (Launch row). Heat matters: same build ~5.3 s at 50 C.
+Blocked: Fresh Android builds fail until youcoded#793 (stale Alpine package lock) lands; it needs a phone test.
 
 Chats
 
