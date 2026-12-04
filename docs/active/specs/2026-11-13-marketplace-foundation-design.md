@@ -3,6 +3,7 @@ status: draft
 date: 2026-11-13
 topic: Marketplace foundation — one app-owned home, one install record, one install engine
 related-cards: 244, 51, 245, 75, 77, 248, 52
+entry: docs/active/handoffs/2026-12-04-marketplace-rebuild-START-HERE.md
 sources: docs/active/design/2026-11-13-marketplace-overhaul/marketplace-overhaul.questions.answers.json
 ---
 
@@ -11,7 +12,8 @@ sources: docs/active/design/2026-11-13-marketplace-overhaul/marketplace-overhaul
 Destin, Q-9 (2026-11-13): design "the best, most correct" long-term marketplace, not one-off
 patches; the marketplace is to become a comprehensive one-click install surface for anything a
 personal assistant or coding agent uses (Q-4). Faults this replaces: handoff
-`docs/active/handoffs/2026-11-12-marketplace-update-faults-START-HERE.md` (F1–F6) plus the
+`docs/active/investigations/2026-11-12-marketplace-update-faults.md` (F1–F6, re-checked
+2026-12-04) plus the
 2026-11-13 sweep (uninstall lies, interrupted installs, no locks, drift, delisted plugins).
 
 ## The five rules
@@ -27,11 +29,14 @@ personal assistant or coding agent uses (Q-4). Faults this replaces: handoff
    `youcoded-skills.json`; its `packages` section migrates out.
 3. **An installed thing is identified by its exact content, not a version number.** Record:
    `{id, kind, source, contentId, displayVersion, installedAt, channel, scanStatusAtInstall}` —
-   `contentId` is a git commit, or a file-fingerprint for themes. No absolute path is stored;
+   `contentId` is a file fingerprint for every kind (sha256 over the listing's files in sorted
+   path order; one shared function, agreed with the Pages work 2026-12-04); the git commit,
+   where there is one, is kept beside it as `sourceCommit`. No absolute path is stored;
    the path is derived from the id (so the record can later sync between devices, #248).
    Update available ⇔ the listing answered AND its `contentId` differs. Version numbers are for
    display only. Old installs with no `contentId` get it read from disk (git HEAD, or a content
-   hash) on first reconcile.
+   hash) on first reconcile. The record also carries `origin` and `basedOn` (below and in the
+   complete design).
 4. **One transaction engine for install, update, remove, turn off — plugins and themes alike.**
    Per-id lock → journal entry → fetch into `staging/` → verify (manifest, pin, platform,
    requirements) → swap → export → record → clear journal. Launch recovery reads the journal and
@@ -72,7 +77,7 @@ change keep working), and also accepts `{{plugin_root}}`.
 ## Native engine export
 
 Today the native engine finds marketplace plugins only through Claude Code's
-`installed_plugins.json` (`skill-scanner.ts:116-161`), reads no plugin tool servers and runs no
+`installed_plugins.json` (`skill-scanner.ts`, the Claude Code plugin reader), reads no plugin tool servers and runs no
 plugin hooks. New: skills and commands are read from `installed.json` directly (a first step of
 #77); plugin tool servers are exported to `~/.youcoded/mcp.json`; plugin agents to the
 specialist catalog. **Plugin hooks under the native engine need a hook runner that does not
@@ -98,7 +103,11 @@ next new-version launch.
 migration and every new write path must be exercised only under a throwaway HOME until merge;
 `run-dev.sh` gets a guard that refuses to migrate a home it does not own.
 
-## Build order (one branch per repo)
+## Build order (provisional — superseded by the complete design's section 8)
+
+Destin, 2026-11-14: settle the whole design first, then decide phasing. The list below is the
+technical order for the foundation only. Step 1's "hide the 77 Docker rows" is superseded: they
+fall below the Showcase bar and stay findable by name (complete design, sections 4–5).
 
 1. Marketplace repo: catalog fields, hide the 77 source-less Docker rows, Todoist and Messaging
    listings, featured list (after its deck).
@@ -133,15 +142,16 @@ the three repos) compared this draft with what he has already said. Core confirm
   out of a bundle. Exports now: Claude Code, native engine. Named later export: other agents'
   folders such as Codex / AGENTS.md conventions (Destin 2026-07-09, 2026-08-31; strategy Layer E).
 - **Per-project choices are an export filter, not a second install state.** `installed.json`
-  says what is on the device; which projects load it stays with #75, whose UI he has not signed
-  off. "Turned off" in this design means off everywhere.
+  says what is on the device. Destin, 2026-11-14 (complete deck Q-1): the per-project work
+  (#75, app PR #571, still open) is folded into this workstream, giving one switch model:
+  downloaded → on everywhere → on in this project. People may also download single parts.
 - **The off-switch (shipped 2026-11-05) moves into the engine.** `held/` replaces
   `~/.claude/youcoded-turned-off-plugins/` (migrated). Its approved behaviour is kept: red
   "Turned off" tag, Remove with no extra confirm, settings kept, one-time chat message. Rule:
   an action that RESTRICTS (turn off) may use the last list seen while offline; a claim that
   INFORMS or loosens (Caution, delisted, update available) needs a live answer.
 - **Install reports are an export.** Ratings need an install on record
-  (`worker/src/ratings/routes.ts:24-52`); the engine reports install/remove and the full list at
+  (`worker/src/ratings/routes.ts`, install gate); the engine reports install/remove and the full list at
   sign-in as today.
 - **`requirements` includes a minimum app version** (commits `cde0d2f`, `2242804`, `c4795ab`).
 - **Phone and remote callers.** Every engine operation is callable under the 2026-10-01 phone
@@ -164,8 +174,8 @@ To settle in review round 1 (technical):
   hard-coded in theme-builder: move with the plugins, or leave and record why.
 - Rule 3 supersedes the 2026-08-27 decision that "newer" means the `plugin.json` version.
   Publisher docs (marketplace `README.md:52-54`, `CONTRIBUTING.md:26-35`), the CI version-bump
-  check and `registries.md:32` change with it; `TERMS.md:78` and the publisher's
-  `inventory.js:54` need the same pass.
+  check and `youcoded/docs/registries.md` change with it. (Two further references in the
+  first draft, `TERMS.md:78` and `inventory.js:54`, did not hold up on re-check 2026-12-04.)
 
 Marketplace wishes on record that stay their own cards (structure leaves room, not built here):
 assistant searches the marketplace first (#52), AI review behind the badge (#245), phone-shaped
@@ -175,5 +185,8 @@ several accounts (#155–#159), tip jar and public registry (#52), previews (#51
 ## Open
 
 - Android: where keys are stored (the desktop backend runs headless there).
-- Overlap: app PR #748 rewrites 13 marketplace screen files; `test-suite-rethink` rewrites
-  `marketplace-context.test.tsx`. Step 4 builds on both once landed.
+- Overlap, as of 2026-12-04: app PR #748 (13 marketplace screen files) merged 2026-11-14.
+  Card #134's error work since changed `plugin-installer.ts`, `skill-provider.ts` and
+  `marketplace-context.tsx` (see the investigation's re-check). Branch `test-suite-rethink`
+  is still unmerged and rewrites `marketplace-context.test.tsx`. PR #571 is still open. The
+  Pages work builds page sharing in parallel under an agreed boundary (START-HERE).

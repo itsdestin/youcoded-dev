@@ -7,6 +7,28 @@ related-cards: 244, 51, 245, 75, 77, 52, 225, 248
 
 # Marketplace update faults — investigation handoff
 
+> **This is the fault reference, not the entry point.** Start at
+> `docs/active/handoffs/2026-12-04-marketplace-rebuild-START-HERE.md`. The "Where it stands"
+> section at the end is history: Destin chose a full rebuild on 2026-11-13, and card #244 covers
+> these faults.
+>
+> **Re-checked against master on 2026-12-04** (app `57b96a57f`, marketplace `38e9ab0`).
+> F1–F6 are all still present. What changed since this was written:
+> - A failed install now removes the folder it created, so a retry works (`c665396b6`).
+> - Uninstall: a folder that could not be deleted now reports `delete-failed` with the reason and
+>   the plugin stays listed. A failure to remove Claude Code's registry entries is still
+>   swallowed (`plugin-installer.ts` ~909).
+> - A failed update check now shows a notice instead of every Update badge vanishing
+>   (`81dcd72be`); failed refresh and counts get thin notices.
+> - `upgradePluginFromLocal` now pins THIRD-PARTY `local` plugins to `catalog.sourceCommit`.
+>   YouCoded's own non-built-in plugins still copy the stale cache (F3 stands for them).
+> - A theme update now downloads and checks every file before writing any. It still never
+>   deletes files the new version dropped (F6 stands).
+> - The fallback list has 371 rows (was 369). superpowers is listed as 1.0.5 (was 1.0.4), still
+>   below the installed 6.1.1, so the F1 case stands.
+> - Line numbers have drifted (for example `skill-scanner.ts` 124-169, was 116-161). Re-find by
+>   name before relying on any `file:line` below.
+
 A read-only investigation on 2026-11-12. Nothing was changed in the app, the marketplace
 or on Destin's computer. No card has been filed for the new faults yet, and no fix was
 chosen. Everything here was read from code and from files on Destin's laptop (z13); none

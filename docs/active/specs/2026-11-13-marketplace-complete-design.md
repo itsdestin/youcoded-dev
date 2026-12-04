@@ -4,6 +4,7 @@ date: 2026-11-13
 topic: The complete marketplace — units, kinds, finding things, curation, sentiment, safety
 related-cards: 244, 245, 51, 52, 59, 63, 75, 77, 90, 130, 155, 202, 217, 225, 248
 base: docs/active/specs/2026-11-13-marketplace-foundation-design.md (install record, engine, home)
+entry: docs/active/handoffs/2026-12-04-marketplace-rebuild-START-HERE.md (what is decided, what is open)
 ---
 
 # The complete marketplace — product design (draft)
@@ -19,14 +20,14 @@ safety/security warnings and verifications".
 The foundation design (install record, transaction engine, app-owned home) is the layer under
 this one and is unchanged by it. This document is the layer users see.
 
-## Where it stands today (measured 2026-11-13)
+## Where it stands today (measured 2026-11-13; re-checked 2026-12-04, all still true)
 
-- The live catalog is about 4,156 rows (2026-08-31 count); the bundled fallback list is 369.
+- The live catalog is about 4,156 rows (2026-08-31 count); the bundled fallback list is 371.
   Default order is alphabetical by id. No ranking exists anywhere.
 - Three separate registries with three row shapes: plugins (catalog), themes (8), sign-in
   connections (9). A fourth is planned for Pages.
-- Three overlapping topic schemes, all nearly empty or unused: `category` (16 values, never
-  shown), `tags` (9 of 369 rows), life areas / "Vibe" (10 rows).
+- Three overlapping topic schemes, all nearly empty or unused: `category` (18 values in the fallback list, never
+  shown), `tags` (9 rows), life areas / "Vibe" (10 rows).
 - "Most installed" and "Newest first" sort on fields the rows do not carry.
 - A skill is shown as its own card but installed, updated, removed, rated and turned off per
   plugin. Tool servers in `mcp-manifest.json` are missed by the catalog.
@@ -343,7 +344,7 @@ section 5 carry the ranking for a long time.
 
 | Step | What it means | Label |
 |---|---|---|
-| 0 | Nothing read | Not checked |
+| 0 | Nothing read | Not checked (or "Not reviewed" — Destin picks on the Pages sharing deck) |
 | 1 | Files scanned by rule on this exact version | Checked |
 | 2 | An AI reviewer read this version and compared what it does with what it claims (#245) | Reviewed |
 | 3 | A person at YouCoded reviewed it, or YouCoded made it | Verified by YouCoded |
@@ -358,8 +359,9 @@ an installed older version can be judged as itself.
   reports). "Verified publisher" means the account provably controls the source — a fact, not
   an endorsement.
 - **Reports**: report a listing, a comment or a publisher. Enough independent reports hide a
-  comment, or mark a listing for review, until a person decides. An admin screen (in the
-  existing dashboard) holds the queue: reports, held comments, expired picks, failing versions,
+  comment, or mark a listing for review, until a person decides. An admin screen holds the queue (its home is
+  undecided: the Worker's old web dashboard was removed 2026-11; the owner's Analytics Page in
+  `youcoded-admin` is the surface that exists): reports, held comments, expired picks, failing versions,
   health collapses.
 - **Off-switch**: per listing or per version, as shipped 2026-11-05.
 - Later steps on the same ladder: known-vulnerability checks on bundled dependencies; scanning
