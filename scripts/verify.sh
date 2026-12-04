@@ -202,6 +202,16 @@ for f in "${GONE_OR_DATA[@]:-}"; do
   base=$(basename "$f"); stem=${base%.*}; pats=(-e "$base"); (( ${#stem} >= 8 )) && pats+=(-e "$stem")
   while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF "${pats[@]}" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
 done
+# A source file a test READS AS TEXT (fs.readFileSync of 'src/main/bootstrap.ts', then runs or scans it) is not in the
+# test's import graph, so `vitest related` never picks the test. WHY (2026-11-30): a bootstrap.ts change passed here
+# while keychain-launch.test.ts, which reads bootstrap.ts that way, went red on CI. Matches "<dir>/<file>" (e.g.
+# "main/bootstrap.ts") or a join's "'main', 'bootstrap.ts'" in either quote style, so a bare name like "index.ts" selects nothing extra.
+for f in "${CHANGED[@]:-}"; do
+  [[ "$f" =~ ^desktop/src/.*\.(ts|tsx)$ ]] || continue
+  frag="$(basename "$(dirname "$f")")/$(basename "$f")"
+  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" \
+    -e "\"$(basename "$(dirname "$f")")\", \"$(basename "$f")\"" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
+done
 if [[ ${#DATA_TESTS[@]} -gt 0 ]]; then
   mapfile -t DATA_TESTS < <(printf '%s\n' "${DATA_TESTS[@]}" | sort -u)
   REL+=("${DATA_TESTS[@]}")
@@ -262,6 +272,16 @@ SCANNERS=()
 if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
   mapfile -t SCANNERS < <(cd "$DESKTOP" && grep -rlE "helpers/guard-scope|'\.\.', *'src'" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null | sort || true)
   REL+=("${SCANNERS[@]:-}")
+fi
+
+# Performance traps, on every related run. WHY (perf plan 2026-11-27, Phase 4): a per-event folder walk shipped three
+# times in three different files (youcoded#803, #808 and the record's live source); each lives OUTSIDE the trap's
+# import graph often enough (ipc-handlers.ts, transcript watchers) that `vitest related` would skip the test that
+# catches it. create-runtime.test.ts counts folder listings while chats stream; main-blocking-calls.test.ts is the
+# blocking-call ratchet. Together ~1.5 s.
+PERF_TRAPS=(tests/create-runtime.test.ts tests/main-blocking-calls.test.ts)
+if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
+  for t in "${PERF_TRAPS[@]}"; do [[ -f "$DESKTOP/$t" ]] && REL+=("$t"); done
 fi
 
 # ---------- run the checks, in parallel ----------
@@ -333,21 +353,6 @@ fi
 TSC=tsc
 [[ -x "$DESKTOP/node_modules/.bin/tsgo" ]] && TSC=tsgo
 
-# Line budgets FIRST, synchronously (~2 s), printed before the parallel checks start.
-# WHY: an over-budget file was the most repeated verify failure in docs/wrap-ups.md
-# (four sessions; six overruns in one, 2026-09-27), and it only surfaced when every
-# check had finished, minutes later. Reported now, it is fixed while the rest run.
-# Still counted as a failure at the end; the related-tests run repeats it harmlessly.
-BUDGETS_FAILED=0
-if [[ -f "$DESKTOP/tests/line-budgets.test.ts" ]]; then
-  if ! ( cd "$DESKTOP" && npx vitest run tests/line-budgets.test.ts ) >"$LOGDIR/budgets.log" 2>&1; then
-    BUDGETS_FAILED=1
-    echo "FAIL  line budgets (checked first — the other checks still run)"
-    grep -E 'lines, budget' "$LOGDIR/budgets.log" | grep -vE '^\s*[-+]' | sed 's/^ */      /' | sort -u
-    echo ""
-  fi
-fi
-
 start types "types ($TSC --noEmit)" npx "$TSC" --noEmit -p tsconfig.json
 # The test tree is its own TS project (different module resolution, allowJs for
 # the .mjs orchestrator). Separate check so a failure names which tree broke.
@@ -380,6 +385,13 @@ fi
 
 # ast-grep runs against the checkout being verified, NOT the main one — a
 # worktree's source is the whole point of passing a checkout argument.
+# Silent-failure check (R-1, Destin 2026-11-18): refuses any NEW catch that swallows a failure without a
+# written "// benign: <reason>"; the old ones sit on a list that may only shrink. Same check runs in the
+# vitest suite (tests/no-new-silent-catches.test.ts); this line names it in the summary. Skipped on a
+# checkout that predates the script.
+if [[ -f "$DESKTOP/scripts/silent-catch-check.mjs" ]]; then
+  start silentcatch "silent catches (R-1 frozen list)" node scripts/silent-catch-check.mjs "$DESKTOP/src"
+fi
 start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" "$DESKTOP/src"
 
 # Screens: open every screen in the list once, in the photo-only build, and fail
@@ -423,8 +435,7 @@ fi
 
 FAILED=0
 FAILED_KEYS=()
-if [[ $BUDGETS_FAILED -eq 1 ]]; then FAILED=1; FAILED_KEYS+=("budgets"); fi
-for key in types testtypes tests knip lint design invariants screens journeys; do
+for key in types testtypes tests knip lint design invariants silentcatch screens journeys; do
   [[ -n "${PID[$key]:-}" ]] || continue
   wait "${PID[$key]}"; rc=$?
   [[ -n "$KEEP" ]] && cp "$LOGDIR/$key.log" "$KEEP/$key.log" 2>/dev/null
@@ -453,7 +464,6 @@ done
 
 # The logs live on after the EXIT trap deletes $LOGDIR (a path to a deleted file is worse than none).
 if [[ -n "$KEEP" ]]; then
-  [[ $BUDGETS_FAILED -eq 1 ]] && cp "$LOGDIR/budgets.log" "$KEEP/budgets.log" 2>/dev/null
   echo ""
   echo "full logs (every check): $KEEP"
 fi

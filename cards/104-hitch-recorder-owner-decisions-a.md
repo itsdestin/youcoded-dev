@@ -11,15 +11,17 @@ summary: Decide whether people can turn the built-in slowdown recorder off, and 
 area: Settings
 side: both
 vision: together.workflow.perf, together.contribute.bugs
+work: session/perf-hitch-audit
 ---
 Progress
-Done: The recorder shipped 2026-10-08 (youcoded#616) and runs in every build; it writes a 'packaged' flag (installed vs developer build) from 2026-10-07 (youcoded commit 5a21dea1c).
-Next: Destin decides (a) whether people get a Settings on/off switch (only the YOUCODED_HITCH_LOG=0 environment variable exists today) and (b) whether a redacted summary may go with bug reports (not done).
+Done: The recorder shipped 2026-10-08 (youcoded#616) and runs in every build, with a 'packaged' flag. youcoded#806: it also saves one CPU profile of a short engine stall per 10 minutes (own small file cap). Release go/no-go reading the owner's freeze log is built on youcoded-admin session/perf-hitch-audit (unmerged).
+Next: Destin decides (a) whether people get a Settings on/off switch (only YOUCODED_HITCH_LOG=0 today) and (b) whether a redacted summary may go with bug reports.
 Blocked: Destin's decisions; phones and remote browsers have no recorder by design.
 
 See also #107: Both note the hitch recorder does not exist on phones and remote browsers and was checked on Linux only.
 
 Chats
+- 2026-12-04 session/perf-hitch-audit: Perf rebuild: hitch audit, lane, launch (plan 2026-11-27-performance-rebuild)
 
 From the old roadmap (perf, status decision, seen on n/a, last checked 2026-10-08)
 Hitch recorder, owner decisions: (a) the recorder is always on (`YOUCODED_HITCH_LOG=0` is the only off switch) - decide whether people get a Settings on/off; (b) whether a redacted summary may be attached to bug reports (owner's privacy decision); (c) the same recorder for Android and remote browsers does not exist; (d) it now needs to say whether a build is installed or a developer build (`packaged` on the startup line) so dev-window data is not read as installed-app data. The recorder shipped 2026-10-08 (youcoded#616) and is on in every build; the first real data is whatever Destin's installed app writes from now on. Reader: `scripts/perf-lab/hitch-report.mjs`; file `<userData>/perf/hitches.jsonl`

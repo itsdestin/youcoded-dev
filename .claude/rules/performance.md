@@ -2,7 +2,7 @@
 paths:
   - "**/desktop/src/renderer/**"
   - "**/desktop/src/main/**"
-last_verified: 2026-09-23
+last_verified: 2026-11-29
 verify:
   - path: youcoded/desktop/src/renderer/state/chat-context.ts
     contains: "useSyncExternalStore"
@@ -25,6 +25,8 @@ verify:
   - test: youcoded/desktop/tests/chat-state-paused.test.tsx
   - test: youcoded/desktop/tests/wheel-scroll-stays-native.test.ts
   - test: youcoded/desktop/tests/zoom-controls-guard.test.tsx
+  - test: youcoded/desktop/tests/create-runtime.test.ts
+  - test: youcoded/desktop/tests/compile-cache.test.ts
 ---
 # Performance — every new app element
 
@@ -33,6 +35,17 @@ with more sessions". Evidence: `docs/active/investigations/2026-08-27-perf-defec
 `2026-09-16-smoothness-sweep.md`. Two general guards: **the busy-app test**
 (`desktop/tests/busy-app-render-budget.test.tsx`: eight real tabs, render counts per action) and **the
 main-process blocking-call ratchet** (`desktop/tests/main-blocking-calls.test.ts`).
+
+**The six classes** (plan `docs/active/plans/2026-11-27-performance-rebuild.md`), each with its rules and guard:
+
+| Class | Rules | Guard |
+|---|---|---|
+| C1 Engine blocks | 1, 4, 13 | `main-blocking-calls.test.ts`; the per-event trap in `create-runtime.test.ts` (folder listings while chats stream must be 0); both run on every `verify.sh` |
+| C2 Work out of proportion | 2, 3, 4, 5, 10 | busy-app test; `chatview-skips-uninvolved-sessions` |
+| C3 Continuous motion | 6, 9 | `animation-frame-budget`, `no-unstepped-infinite-animation` |
+| C4 Paint-expensive stacking | 6, 11 | stylesheet guard (no keyframe animates layout) |
+| C5 Heavy page compute | 7, 10 | lane long-frame count |
+| C6 Blind measurement | 14 | desktop lane (`scripts/perf-lab/remote.mjs`); release go/no-go reads the owner's field log |
 
 1. **The main process never blocks.** No `*Sync` fs, `execFileSync`/`spawnSync` or whole-file
    parse on any path a click, IPC call, reply end or timer reaches. `async` with no `await` on
@@ -69,7 +82,7 @@ main-process blocking-call ratchet** (`desktop/tests/main-blocking-calls.test.ts
    `toolCalls`/`toolGroups` Map refs — don't clone them. Polls, broadcasts and watchers
    coalesce and reach only subscribed windows/sessions. **Why:** per-word `seenUuids` copies
    made the end of every reply lurch; per-file watcher messages hit every window.
-   **Guard:** `chat-reducer.test.ts` → "seen-uuid dedup appends in place"; `main-blocking-calls.test.ts` (per-session polls are protected functions).
+   An id check on a per-event path asks only in-memory state (`isNative`, never `isNativeSessionId`, which walks the native sessions folder). **Guard:** `chat-reducer.test.ts` → "seen-uuid dedup appends in place"; `main-blocking-calls.test.ts` (per-session polls are protected functions); the per-event trap in `create-runtime.test.ts`.
 
 5. **Keystroke-frequency state stays in the component that needs it.** Draft text, a search
    query, a caret never live in App or a shared parent; parents get the value on submit or
@@ -105,7 +118,9 @@ main-process blocking-call ratchet** (`desktop/tests/main-blocking-calls.test.ts
 
 12. **Reading position is held, not chased.** A reader who scrolled up is never moved by content arriving or by placeholders swapping for real rows (`captureScrollAnchor`, `releaseStick()`, "Hold the reader's place" in `ChatView`); long conversations draw the recent part first only when no scroll jump results. **Why:** pages jumped up to ~1,256 px as spacers became real heights. **Guard:** `stick-to-bottom.test.ts`, `chatview-prepend-scroll-anchor.test.tsx`, `first-draw-stability` journey.
 
-13. **The first secure-storage (keychain) call on Linux is preceded by an asynchronous wake-up of the wallet services.** `safeStorage.isEncryptionAvailable()` is synchronous: if KDE has to start its wallet first, every window freezes 4-8 s. `providers/keychain-warmup.ts` pings them off-thread with `busctl` first. **Why:** 4-8 s freeze at every launch (hitch log vs `desktop.log` "slow setup stage keychain-available"). **Guard:** `keychain-warmup.test.ts` (order of calls only; a cold-wallet launch is unverified).
+13. **On Linux the first keychain call is made by the helper process, never by the main process.** Electron's wallet calls are synchronous, and a process's first one waits for KDE's wallet to start and answer. `RecoverableSafeStorage` asks the keychain helper first and touches native `safeStorage` only after it answers yes (then 3-4 ms); everything reads secrets through `getSecretStorage()`, never Electron's `safeStorage` directly (the GitHub token too). **Why:** 4.5-7.8 s freeze at login on the laptop (hitch log vs `desktop.log` "slow setup stage keychain-available"); 50 s on the desktop PC with a cold wallet. An earlier `busctl` ping of the wallet services did not help. **Guard:** `recoverable-safe-storage.test.ts` → "the helper takes the first, slow wallet call on Linux".
+
+14. **Launch is measured, and nothing waits before the window that could wait after it.** The engine's compiled code is cached on disk between launches (`bootstrap.ts`, `headless-main.ts`: Node's compile cache in the per-user cache folder); new work at launch goes after the window is created unless the first screen needs it. **Why:** the owner's laptop took 6-11 s to its first drawn screen (field log, 2026-11-27): 1.4-1.7 s loading code, then a keychain freeze the page waited on. **Guard:** the lane's `launch` scenario (every leg records launch timings); `compile-cache.test.ts`.
 
 Not covered by these rules: Windows, macOS and Android were not measured. Spreadsheet/Word previews still parse on the page thread (1.8 s for a 200k-row sheet).
 

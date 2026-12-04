@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Steps 1, 1b, 2 and 3 are built on the unmerged branch session/90-pages-finish and Destin has tried them. Not on master, and not in any release. Step 4 (automations): screens drawn in the workbench against a fake backend (no working code yet). The build plan is settled.
-Next: Destin submits the step-4 decision deck pages-finish-step4-plan-g (started 2026-11-08, not submitted); then the remaining step-4 screens, one design review, then build. Steps 5-6 after that.
-Blocked: step 4 build waits on that deck.
+Done: Steps 1-4 built on session/90-pages-finish (automations included), combined with master 2026-12-02, all desktop checks pass; automations and Delete page open to paired phones. Not merged. Step 6 (sharing) is in design on one deck (pages-sharing), second round open 2026-12-04. Boundary with the marketplace rebuild agreed: docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md on that branch.
+Next: Destin's answers on the sharing deck (Claude carry-on, private sharing, how much to build now, whether accounts leaves this work); then drawn designs for the sharing screens. Step 5 (accounts) is not designed and not being built yet.
+Blocked: nothing; waiting on the open sharing deck.
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 
