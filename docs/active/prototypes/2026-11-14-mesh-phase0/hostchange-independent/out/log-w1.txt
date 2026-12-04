@@ -1,0 +1,14 @@
+    207|   try { body = readBody(e.kind, e.body); } catch (err) { throw new Con…
+       |                                                                ^
+    208|   // WHY: a `claim` says "this device hosts this chat". If any member …
+    209|   if (body?.kind === 'claim' && body.host !== hex(e.device)) throw new…
+ ❯ makeEntry src/main/mesh/control/entries.ts:199:3
+ ❯ mk ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.ts:62:15
+ ❯ doNoise ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.ts:168:75
+ ❯ buildHistory ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.ts:220:21
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts:16:15
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:12:22
+   Duration  8.05s (transform 263ms, setup 25ms, import 297ms, tests 7.58s, environment 0ms)

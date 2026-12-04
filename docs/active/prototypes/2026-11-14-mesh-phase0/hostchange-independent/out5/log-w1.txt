@@ -1,0 +1,14 @@
+- 0
++ 243
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts:55:24
+     53|   console.log('TALLY', JSON.stringify(tally), 'FAILS', fails.length); …
+     54|   if (fails.length) console.log('FAILSUMMARY', JSON.stringify(fails.sl…
+     55|   expect(fails.length).toBe(0);
+       |                        ^
+     56| });
+     57|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:23:57
+   Duration  337.89s (transform 774ms, setup 27ms, import 793ms, tests 336.92s, environment 0ms)

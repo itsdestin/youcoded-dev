@@ -1,0 +1,25 @@
+ RUN  v4.1.12 /home/destin/youcoded-dev/worktrees/sessions/64-mesh-scratch/hostchanges/desktop
+stdout | ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts > histories 506001..508000
+TALLY {"histories":2000,"entries:small":1988,"cov:restored":1020,"entriesTotal":53931,"check:settled":27992,"check:delete":28000,"check:void":28000,"check:noloss":10000,"check:notices":9923,"check:parked":28000,"check:tails":10000,"check:order":16000,"check:hoststable":2000,"check:deletestable":2000,"cov:has-takeover":1537,"cov:deleted":1293,"cov:has-void":1480,"cov:removal":1503,"cov:chip":1093,"cov:tail-version":274,"cov:loser-tail":298,"cov:3+takeovers":800,"cov:has-unbacked":112,"cov:multi-claim":312,"cov:unfinished-tail":17,"cov:knowing":202,"fail:settled:version  h":4,"cov:2+live-versions":46,"fail:notices:continued-elsewher":18,"cov:leftLive":40,"fail:deletestable:host entry 7a9522d":1,"entries:big":12,"fail:deletestable:host entry 42a192f":1,"cov:host-removed":6,"fail:deletestable:host entry dccf91e":1,"fail:deletestable:host entry d15496c":1,"fail:deletestable:host entry bd95dfc":1,"fail:deletestable:host entry 6258195":1,"fail:deletestable:host entry aceabbc":1,"fail:deletestable:host entry 89df732":1,"fail:deletestable:host entry fbc0b72":1,"fail:notices:lost-race names th":2,"fail:deletestable:host entry cb1355a":1,"fail:deletestable:host entry e1429b3":1,"fail:deletestable:host entry ca0c529":1,"fail:deletestable:host entry 9e63e60":1} FAILS 37
+FAILSUMMARY [{"seed":506024,"prop":"settled","msg":"version 45e576bb has 2 winning host entries"},{"seed":506097,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506139,"prop":"deletestable","msg":"host entry 7a9522d4 was covered by a delete with fewer entries, but with more entries its version e2b7c147 is live again"},{"seed":506170,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506220,"prop":"deletestable","msg":"host entry 42a192f4 was covered by a delete with fewer entries, but with more entries its version f901103b is live again"},{"seed":506399,"prop":"deletestable","msg":"host entry dccf91eb was covered by a delete with fewer entries, but with more entries its version 014ed4ae is live again"},{"seed":506428,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506512,"prop":"deletestable","msg":"host entry d15496c7 was covered by a delete with fewer entries, but with more entries its version 1960202a is live again"},{"seed":506621,"prop":"deletestable","msg":"host entry bd95dfce was covered by a delete with fewer entries, but with more entries its version 0deabb1a is live again"},{"seed":506655,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506666,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506824,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506925,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":506948,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":507096,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"}]
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts (1 test | 1 failed) 40660ms
+   × histories 506001..508000 40659ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts > histories 506001..508000
+AssertionError: expected 37 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 37
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts:55:24
+     53|   console.log('TALLY', JSON.stringify(tally), 'FAILS', fails.length); …
+     54|   if (fails.length) console.log('FAILSUMMARY', JSON.stringify(fails.sl…
+     55|   expect(fails.length).toBe(0);
+       |                        ^
+     56| });
+     57|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:30:25
+   Duration  40.84s (transform 80ms, setup 12ms, import 95ms, tests 40.66s, environment 0ms)

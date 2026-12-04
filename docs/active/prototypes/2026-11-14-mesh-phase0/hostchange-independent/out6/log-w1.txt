@@ -1,0 +1,25 @@
+ RUN  v4.1.12 /home/destin/youcoded-dev/worktrees/sessions/64-mesh-scratch/hostchanges/desktop
+stdout | ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts > histories 502001..504000
+TALLY {"histories":2000,"entries:small":1986,"cov:has-void":1497,"cov:deleted":1242,"cov:removal":1517,"entriesTotal":53856,"check:settled":27996,"check:delete":28000,"check:void":28000,"check:noloss":10000,"check:notices":9883,"check:parked":28000,"check:tails":10000,"check:order":16000,"check:hoststable":2000,"check:deletestable":2000,"cov:has-takeover":1532,"cov:loser-tail":269,"cov:chip":1061,"cov:3+takeovers":800,"cov:restored":1078,"cov:multi-claim":330,"cov:knowing":183,"cov:tail-version":291,"cov:2+live-versions":41,"fail:notices:continued-elsewher":28,"cov:has-unbacked":99,"cov:leftLive":34,"cov:unfinished-tail":23,"fail:deletestable:host entry 12eeb19":1,"entries:big":14,"fail:deletestable:host entry 98ffef5":1,"cov:host-removed":3,"fail:deletestable:host entry bec6c11":1,"fail:deletestable:host entry d4254d0":1,"fail:deletestable:host entry eb7188a":1,"fail:settled:version  h":2,"fail:deletestable:host entry f8477a9":1,"fail:notices:lost-race names th":2} FAILS 38
+FAILSUMMARY [{"seed":502035,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502041,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502053,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502059,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502134,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502173,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502189,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502259,"prop":"deletestable","msg":"host entry 12eeb19b was covered by a delete with fewer entries, but with more entries its version c317e29c is live again"},{"seed":502328,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502347,"prop":"deletestable","msg":"host entry 98ffef5f was covered by a delete with fewer entries, but with more entries its version 063d706b is live again"},{"seed":502369,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502375,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502513,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502515,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"},{"seed":502554,"prop":"notices","msg":"continued-elsewhere shown for a takeover that was absorbed (it lost the race)"}]
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts (1 test | 1 failed) 40296ms
+   × histories 502001..504000 40295ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts > histories 502001..504000
+AssertionError: expected 38 to be +0 // Object.is equality
+- Expected
++ Received
+- 0
++ 38
+ ❯ ../../../64-mesh-sync-build/docs/active/prototypes/2026-11-14-mesh-phase0/hostchange-independent/hc.test.ts:55:24
+     53|   console.log('TALLY', JSON.stringify(tally), 'FAILS', fails.length); …
+     54|   if (fails.length) console.log('FAILSUMMARY', JSON.stringify(fails.sl…
+     55|   expect(fails.length).toBe(0);
+       |                        ^
+     56| });
+     57|
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  07:30:25
+   Duration  40.48s (transform 85ms, setup 14ms, import 99ms, tests 40.30s, environment 0ms)
