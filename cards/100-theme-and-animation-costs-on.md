@@ -12,7 +12,7 @@ side: both
 vision: yours.look.reduced, yours.look.themes
 ---
 Progress
-Done: Destin, overnight deck 2026-11-13 C-12: keep particle and glass effects on by default.
+Done: Destin 2026-11-13: keep particle and glass effects on by default. youcoded#810: particles pause while another app has focus (desktop); idle whole app 33% -> 1.4% of a core. youcoded#809: hidden chats stop their scroll-fade animations. Lane cost split (particles -11 pts typing, blur -6) in plan docs/active/plans/2026-11-27-performance-rebuild.md.
 Next: Nothing; real-graphics-card cost still unmeasured.
 Blocked: the high-refresh smoothness check needs Destin's eyes on the real screen.
 
