@@ -1,6 +1,6 @@
 ---
 title: Realistic performance test on the desktop PC, driven from the laptop
-status: active
+status: shipped
 date: 2026-11-28
 plan: docs/active/plans/2026-11-27-performance-rebuild.md (Phase 0, item 3)
 ---
