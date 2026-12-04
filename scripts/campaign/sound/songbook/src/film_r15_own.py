@@ -108,7 +108,19 @@ _list.figure = [ROCK_TWO_ROOTS, ROCK_INTO_NAME]
 # WHY the logo's held chord one beat late (the songbook's ending_chord_at, as the narrated book uses):
 # with no ending bar it would otherwise be struck two beats before the name, ON "everything.", and make
 # that one line heavier than the others; one beat late it sounds with the logo's first pick-up note.
-PIECE.ending_chord_at = 1.0
+PIECE.ending_chord_at = 1.0   # (moot now that the chord is left out below; kept so the switch reads plainly)
+# WHY no pre-logo chord and softer pick-ups (fresh review, round 15): beat 14 has no picture event (the
+# list is done, the name not yet on screen), yet the logo's held chord (low B-flat 1, E-flat 3, A-flat 3)
+# and "you-co-" there measured the loudest moment before the name: 5.7 LU over the list lines (0.4 s
+# loudness -11.1 against -16.0 to -17.2) and its low band 10 dB over their roots. So "everything.", the
+# top of the even climb, sounded smaller than the empty beat after it: the "solid hit, then hollow" he
+# named, moved to the end. Softening that chord barely moved it (three low notes, and the piano's level
+# changes only ~2 dB per 0.1 of touch), and the last line's chord (B-flat 9 sus) still rings there, so
+# it is left out; this also removes the A-flat 3 that rang into the name's E-flat chord (the roughest
+# moment of the first r15 render). The pick-ups at 0.6 of the logo file's touch: measured -14.5 LU, 1.5-2
+# LU over a list line (they are two notes in the window), so "-ded" on the name stays the one accent.
+PIECE.ending_chord = False
+PIECE.logo_pickup_touch = 0.6
 
 # the picture (take3.tsx T3, round 15), for the report
 FILM = Film(

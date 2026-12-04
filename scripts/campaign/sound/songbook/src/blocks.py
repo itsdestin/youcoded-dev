@@ -1077,7 +1077,15 @@ def play_accomp(band, p, dyn, piece, plans):
         late = float(getattr(piece, "ending_chord_at", 0.0) or 0.0)
         beat += late
         quiet = piece.logo in ("quiet", "none")
-        for q, nm in enumerate(["Bb1", "Eb3", "Ab3"]):
+        # WHY ending_chord = False (round 15 "Own everything" review): with the "direct" ending this chord
+        # is struck one beat after the film's last line, on a frame where nothing new appears; it and the
+        # logo's pick-ups measured 6 dB louder than every line of the list (the low band 10 dB over their
+        # roots), so the biggest hit before the name fell on nothing and "everything." sounded smaller
+        # than the empty beat after it. Softening its touch barely helps (the piano's level moves ~2 dB
+        # per 0.1 of touch, and three low notes add up), and the last line's chord (B-flat sus) is still
+        # ringing there anyway, so a piece may leave it out. Every other piece (the default) is unchanged.
+        chord_notes = ["Bb1", "Eb3", "Ab3"] if getattr(piece, "ending_chord", True) else []
+        for q, nm in enumerate(chord_notes):
             band.piano("piano", beat + 0.015 * q, m_(nm), 2.0 - late, (0.34 if q == 0 else 0.28) * dyn.v(beat)
                        * (1.2 if piece.logo == "piano" else (0.85 if quiet else 1.0)), tone=-0.2, pedal=True)
         if (p.accomp in ("bounce", "rocking") or "pizz" in p.layers) and piece.logo not in ("piano", "quiet", "none"):
@@ -1319,12 +1327,17 @@ def play_logo(band, plans, piece):
     touch = 0.85 if quiet else 1.0
     tone = 0.0 if blend else -0.15
     cell = [(ep.beat0 + b - (4.0 - ep.blen), m_(nm), b) for b, nm, _ in T.LOGO_CELL]
+    # WHY logo_pickup_touch (round 15 "Own everything" review): when the pick-ups ("you-co-") sit
+    # before the name is on screen, at the logo file's touch they are firmer than the tune the film
+    # just played, a louder step on an empty frame; a piece may play them at its own tune's touch so
+    # only the landing ("-ded", on the name) is the accent. 1.0 (every other piece) is unchanged.
+    pick_soft = float(getattr(piece, "logo_pickup_touch", None) or 1.0)
     for i, (beat, m, b0) in enumerate(cell):
         is_land = i == 2
         dur = (tail - 1.2) * bpm_end / 60.0 if is_land else 0.5
         # WHY 6 ms early: measured, this piano recording speaks about 6.5 ms after the sample
         # starts (its rounded attack); struck early, the name's note is HEARD on the frame
-        band.piano("lead", beat, m, dur, T.LOGO_VEL[i] * touch, tone=tone, pedal=True, p=-0.1,
+        band.piano("lead", beat, m, dur, T.LOGO_VEL[i] * touch * (1.0 if is_land else pick_soft), tone=tone, pedal=True, p=-0.1,
                    jit=(0.0 if is_land else 2.0), role="lead", canon=("logo", b0),
                    early=LAND_EARLY)
         if blend and not quiet:
