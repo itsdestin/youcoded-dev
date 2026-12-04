@@ -235,13 +235,17 @@ while YouCoded is closed.
   apart": fifteen places read `~/.claude/projects`. Cost: a Claude run cut off by closing the app
   starts over (the run list says so) instead of continuing. The app's own models continue from the
   saved conversation and ask before redoing the half-done step.
+  **Open with Destin (sharing deck, 2026-12-04):** make the Claude lane carry on too, by saving
+  its session in a work folder those fifteen places skip. Recommended; not built.
 - **Page data reaches a run through the page-data program a chat already has** (`run-pages.ts`),
   started with only the linked pages' folders; no new tools.
 - **Commands: a `*` right after a `/` stands for a file under that folder** (`job-rules.ts`
   `filePatternCovers`). The chat matcher cannot express "run this program on any file in that folder",
   the approved example on the Add menu.
-- **Phones:** every new channel is closed to a PAIRED phone or remote browser until Destin decides
-  (`tests/fixtures/phone-open-channels.json` is his list). The Android app itself is unaffected.
+- **Phones:** ~~every new channel is closed to a PAIRED phone or remote browser until Destin
+  decides~~ **Opened 2026-12-02** (after-build deck, Q-phones "everything"): all automation
+  channels and `pages:delete` are open to a paired phone or remote browser; the run still happens
+  on the computer. Phone-width screens were pictured on sample data, not tried on a real phone.
 - **Delete page** moves the folder to the bin where the computer has one. The page's chat LIST goes;
   the conversations themselves stay in Resume (the app has no "delete a chat" yet).
 - **Not stored:** nothing was dropped from the types; `devices` and `notify` are saved and unused.

@@ -6,28 +6,29 @@ related: docs/active/investigations/2026-10-24-pages-finish-audit.md (what exist
 
 # Finishing Pages — the architecture proposal
 
-## Where this stands (2026-11-09) — read this first
+## Where this stands (2026-12-04) — read this first
 
-- **Built and tried by Destin, not on master:** steps 1, 1b, 2 and 3, on branch
-  `session/90-pages-finish` (youcoded, wecoded-marketplace, youcoded-dev). Merge only on his word.
-  Before shipping, merge master in (it has newer commits touching the same files, e.g. youcoded
-  48fbd6a61 "plugin off-switch").
-- **Step 4 (automations): screens only.** Drawn in the workbench against a fake backend
-  (`renderer/dev/workbench/automations-mock.ts`; six `automations.*` channels in `mock-only.ts`).
-  No runner, store, scheduler or bridge exists. The lower settings are the "Advanced settings" fold
-  cards (youcoded 3fb1f7306); a later popup redesign was reverted (bcb6ec0d2).
-- **Step 4 is blocked on one deck:** `pages-finish-step4-plan-g` (what a command may reach).
-  Destin started it 2026-11-08 and did not submit: G-cases "Makes sense"; Q-fence "other" with no
-  note; Q-nofence, Q-reads, Q-other unanswered. Re-serve it with `serve --no-build`; nothing in it is
-  decided yet.
-- **Step 4 after plan-g, in order:** apply the answers to the step 4 design; draw (before/after
-  where something exists) the "type which folder / website / command" step, the "Describe it…" flow,
-  the practice-run report, "Allow from now on" on asks and the delete-page popup; one design-review
-  round; then build (verify first: Claude Code's sandbox under `-p --restricted --tools Bash`, and a
-  fence for the native lane, which has none).
-- **Then:** step 5 (accounts, Plaid rebuilt), step 6 (basic sharing), the docs.
-- **Open question for Destin, unanswered:** file a card for building all system notifications
-  together later (a Notifications menu replacing Sound, for chats and automations)? Not filed.
+- **Built, not on master:** steps 1, 1b, 2, 3 and 4 (automations), on branch
+  `session/90-pages-finish` (youcoded, wecoded-marketplace, youcoded-dev). Master was merged in on
+  2026-12-02 and the full desktop checks passed. Merge only on Destin's word.
+- **Step 4 after its after-build deck (2026-12-02):** automations and Delete page are open to
+  paired phones (his goal is full phone/computer parity; automations stop being owned by one
+  device once the Mesh carries them, card #64). Unverified still: a real run on one of the app's
+  own models, the screens by hand against the real backend, a real restart mid-run, Windows,
+  macOS, a real phone. Open with him: whether a Claude run carries on after a restart (built:
+  asks, then starts over; recommended now: carry on, which he chose in November).
+- **Step 6 (sharing) is in design**, on ONE growing deck:
+  `docs/active/design/2026-10-24-pages-finish/pages-sharing.questions.json` (stage
+  `understanding`, second round open). Its scope grew on 2026-12-03: see step 6 under
+  "Proposed order" and item 8 under the technical notes. Nothing of step 6 is built.
+- **The marketplace rebuild is a separate workstream** (`session/marketplace-update-faults`,
+  design only). Who owns what, and the record shape both use:
+  `docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md`. Read it before any
+  sharing code.
+- **Step 5 (accounts) is NOT designed and not being built yet.** Destin asked for more design
+  (2026-12-02); whether it leaves the Pages work is asked on the sharing deck. Fixed already:
+  YouCoded never pays for Google's review to read Gmail (see the "Accounts" decision below).
+- **Notifications:** filed as card #240.
 
 What a builder follows per step: `2026-10-24-pages-finish-step1-technical-design.md`,
 `2026-10-24-pages-finish-step2-files-technical-design.md`, `2026-11-05-pages-step3-build.md`,
@@ -176,8 +177,9 @@ deck step behind each line: `2026-11-07-pages-step4-automations-technical-design
   the chat redraw a little slower, untraced (it exposed the scroll bug fixed 2026-11-05, which no longer
   depends on it).
 
-- **#202** — sharing phase 2: publishing without GitHub, versions/forks and "update my version",
-  the AI reviewer, programs in shared pages.
+- **#202** — sharing phase 2: publishing without GitHub, Suggest to the author, the variants
+  view, the AI reviewer. (Forks, merged updates and programs in shared pages moved into step 6
+  on 2026-12-03.)
 - **#203** — the Android app's files, ALL of them: picking and reading a file, remembered
   files, saving back, saving a new file, folder and all-files access. Step 2 ships none of it on
   the Android app (Destin, 2026-10-24: "we aren't finishing Android"); its cards say "Not
@@ -277,14 +279,21 @@ defined inside one; per-job rules; no system notifications yet; a limit per job,
    and Claude Code headless (`claude -p`, stream output) for subscription users.
 7. **Spend.** *Step 4's version: same technical design, decision 8.* Enforced in the harness where `costForUsage` is already summed, per owner (page,
    automation, optionally chat), stored next to the approval, per device.
-8. **Sharing.** Monorepo registry (`wecoded-pages`, like themes); `page.json` gains `version`
-   and `forkedFrom {id, version, commit}`; review status keyed by commit + rules version (catalog
-   pattern); marketplace pages re-ask on code change; ~~programs only in reviewed versions~~
-   (overruled 2026-12-03: programs run after the existing per-program approval plus a not-reviewed warning);
-   "update my version" = git three-way merge with an assistant resolving conflicts, preview, undo.
-   Publishing: the person's GitHub sign-in, or a YouCoded bot that opens the PR for people
-   without GitHub. Self-hosting rejected for now (infrastructure is cheap; moderation and legal
-   duties are not; GitHub gives review, history and forks free) — revisit for private/unlisted links.
+8. **Sharing.** *Rewritten 2026-12-04 from the sharing deck and the boundary document; the
+   earlier text (`forkedFrom {id, version, commit}`, programs only in reviewed versions, review
+   keyed by commit) is superseded.* A page listing is its folder (`page.html`, `page.json`,
+   `page.md`, program files) without `data.json`. The record and registry row use the fields in
+   `2026-12-04-pages-sharing-marketplace-boundary.md`: `contentId` = a file fingerprint (one
+   shared module), `basedOn {id, version, contentId}`, `sourceCommit` when there is one.
+   "Update available" = contentId differs. Approvals are keyed to contentId, so an update that
+   adds a connection or program asks again. Unchanged copy: plain update. Changed copy: Update
+   and keep my changes (three-way merge with the assistant resolving, preview, undo), Replace
+   with the new one, Keep mine. Programs run after the existing per-program approval plus a
+   warning that nobody reviewed the page; installing never runs anything. Public publishing: the
+   person's GitHub sign-in. Private sharing: designed here, transport undecided (deck question).
+   Page code stays under `main/pages/` and in its own components mounted by today's marketplace
+   screens. Self-hosting rejected for now (moderation and legal duties; GitHub gives review,
+   history and forks free).
 9. **Security fixes first.** Popups: ask unless the site is approved (`PageHost.tsx:710`,
    `main.ts:747`). Forms: check whether a form can post out (`allow-forms`; CSP `form-action`
    does not inherit `default-src`). Name-server re-binding: pin the checked address
@@ -304,12 +313,18 @@ defined inside one; per-job rules; no system notifications yet; a limit per job,
 3. Chat in a page. **Built 2026-11-05** (`2026-11-05-pages-step3-build.md`): each page's own assistant chat,
    earlier chats, versions with Put back; Destin tried it in a dev window ("step 3 looks good").
 4. Assistants and automations runner + spending limits + background (card #61 joins here).
+   **Built 2026-11-15** (`2026-11-07-pages-step4-automations-technical-design.md`); opened to
+   paired phones 2026-12-02.
 5. Accounts ("Sign in with…") — with or after card #155 — including Plaid rebuilt on it
    (body-placed secrets, app-held per-bank tokens, browser sign-in) so no bank is special code.
-6. Sharing, basic: registry on GitHub, publish with a GitHub account, install, updates
-   (marketplace pages re-ask on code change), "Not reviewed" label with clear risks.
-7. Separate follow-up item: publishing without GitHub, versions/forks and "update my version",
-   the AI reviewer, programs in shared pages.
+   **Not designed; may become its own work item (asked 2026-12-04). No paid Google review, ever.**
+6. Sharing. **In design; scope as decided 2026-12-03** (was "basic"): public publishing through
+   the GitHub registry with a GitHub account, private sharing to chosen people, install, "Create
+   your own", updates (clean when unchanged; Update and keep my changes / Replace / Keep mine when
+   changed), programs after a plain warning, the step-0 safety label, the assistant preparing a
+   page for publishing.
+7. Separate follow-up (card #202, and the marketplace rebuild): publishing without GitHub,
+   Suggest to the author, the variants view, the AI reviewer.
 
 Each step: screens on a review deck first, then a technical design with one review round,
 then build, then Destin tries it in a dev window.
