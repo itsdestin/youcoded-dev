@@ -136,3 +136,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#809 behind | YouCoded opens a little faster, and uses less power while chats sit in the background.
 - youcoded#810 fixes | Theme particles now hold still while another app is in front, so YouCoded uses far less power when it's in the background.
 - youcoded#811 fixes | Notices are easier to read: every warning and error over a chat now sits on the same solid band, and none get lost when several arrive at once.
+- youcoded#813 fixes | YouCoded starts faster, most noticeably on Android phones (about a fifth quicker to a usable screen).
