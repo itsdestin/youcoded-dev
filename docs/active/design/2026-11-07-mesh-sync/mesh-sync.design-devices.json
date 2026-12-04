@@ -1,0 +1,347 @@
+{
+ "title": "Mesh: Devices screens, drawn",
+ "key": "mesh-sync-design-devices",
+ "out": "mesh-sync.design-devices.html",
+ "images": "images-devices/mesh-sync.design-devices",
+ "runs": {
+  "today": "runs-devices/today"
+ },
+ "themes": [
+  "light",
+  "midnight",
+  "halftone-dimension"
+ ],
+ "steps": [
+  {
+   "id": "D-1",
+   "surface": "Settings",
+   "path": "Settings, new row called Devices",
+   "headline": "Devices gets its own row in Settings, under Backup & sync. Is that the right place?",
+   "crop": [
+    {
+     "crop": "settings#devices-row",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings#devices-row-phone",
+     "label": "Phone"
+    }
+   ],
+   "changed": "A new Settings row, Devices, opens the list of your devices.",
+   "notice": "You find your devices next to Backup & sync. It looks like the other Settings rows.",
+   "risk": "Remote access stays where it is until the Mesh replaces it. Reference surfaces: Settings rows, Backup & sync, Remote access."
+  },
+  {
+   "id": "C-1",
+   "surface": "Devices",
+   "path": "Settings, Devices",
+   "headline": "Which layout should the list of your devices use?",
+   "notice": "All three show this device first, then the others with online or offline, plus Remove and Add a device. Reference: the paired phones list in Remote access. Wording is a first draft, to confirm later.",
+   "variants": [
+    {
+     "id": "rows",
+     "label": "Plain rows",
+     "crop": [
+      {
+       "crop": "settings/devices#list-rows@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#list-rows-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One quiet row per device, like Remote access. Shortest. Online, kind and Remove on the row."
+    },
+    {
+     "id": "cards",
+     "label": "One card each",
+     "crop": [
+      {
+       "crop": "settings/devices#list-cards@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#list-cards-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Each device is its own card with an Online tag and small facts such as who added it.",
+     "risk": "Tallest. Five devices need scrolling on a phone."
+    },
+    {
+     "id": "folds",
+     "label": "Tap to open",
+     "crop": [
+      {
+       "crop": "settings/devices#list-folds@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#list-folds-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Rows show only name and status. Tap one to see who added it and its Remove button.",
+     "risk": "Remove is one tap further away."
+    }
+   ]
+  },
+  {
+   "id": "C-2",
+   "surface": "Devices",
+   "path": "Settings, Devices, Add a device (on the device you already use)",
+   "headline": "On the device that shows the code, which layout should Add a device use?",
+   "notice": "The code is 19 letters and digits and stops working after a few minutes, as decided. Wording to confirm later.",
+   "variants": [
+    {
+     "id": "stacked",
+     "label": "Code and QR together",
+     "crop": [
+      {
+       "crop": "settings/devices#add-stacked@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#add-stacked-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The QR code and the typed code are both on screen. Nothing to switch."
+    },
+    {
+     "id": "tabs",
+     "label": "Scan or type tabs",
+     "crop": [
+      {
+       "crop": "settings/devices#add-tabs-phone@panel",
+       "label": "Phone, scan tab"
+      },
+      {
+       "crop": "settings/devices#add-tabs-code-phone@panel",
+       "label": "Phone, type tab"
+      }
+     ],
+     "summary": "Two tabs, one thing at a time. A shorter screen.",
+     "risk": "The other way to join is hidden behind a tap."
+    }
+   ]
+  },
+  {
+   "id": "C-3",
+   "surface": "Devices",
+   "path": "Settings, Devices, Join (on the new device, shown on a phone)",
+   "headline": "On the device that joins, which layout should Join your devices use?",
+   "notice": "The camera is a stand-in picture. A computer with no camera would open on the typing screen.",
+   "variants": [
+    {
+     "id": "link",
+     "label": "Scan, with a link to type",
+     "crop": [
+      {
+       "crop": "settings/devices#join-link-phone@panel",
+       "label": "Scan"
+      },
+      {
+       "crop": "settings/devices#join-link-code-phone@panel",
+       "label": "Type a code"
+      }
+     ],
+     "summary": "Opens on the camera. A button underneath goes to a typing screen with a back arrow."
+    },
+    {
+     "id": "tabs",
+     "label": "Scan or type tabs",
+     "crop": [
+      {
+       "crop": "settings/devices#join-tabs-phone@panel",
+       "label": "Scan tab"
+      },
+      {
+       "crop": "settings/devices#join-tabs-code-phone@panel",
+       "label": "Type tab"
+      }
+     ],
+     "summary": "Same two tabs as Add a device, so both sides match."
+    }
+   ]
+  },
+  {
+   "id": "B-4",
+   "surface": "Devices",
+   "path": "Pairing, after the code is entered",
+   "headline": "Both devices show a matching number. The device already in your set asks Add this device?",
+   "crop": [
+    {
+     "crop": "settings/devices#confirm-existing@panel",
+     "label": "Your existing device"
+    },
+    {
+     "crop": "settings/devices#confirm-new-phone@panel",
+     "label": "New device"
+    }
+   ],
+   "changed": "Both screens show the same number. Only the device already in your set can say yes.",
+   "notice": "You compare the numbers, press Add this device, then unlock. Nothing is shared before that.",
+   "risk": "Wording to confirm later."
+  },
+  {
+   "id": "B-5",
+   "surface": "Devices",
+   "path": "Pairing two devices that both hold chats",
+   "headline": "When both devices already hold chats and projects, this screen shows each side's counts first.",
+   "crop": [
+    {
+     "crop": "settings/devices#counts@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#counts-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "Counts, the devices that will end up together, and Combine everything or Cancel.",
+   "notice": "Pairing never deletes anything. Both devices ask this.",
+   "risk": "Counts and wording are your approved example. The one-at-a-time same-project question comes later with project files."
+  },
+  {
+   "id": "B-6",
+   "surface": "Devices",
+   "path": "Before adding or removing a device",
+   "headline": "Adding or removing needs the device's own unlock. This is the screen for a device with no lock of its own.",
+   "crop": [
+    {
+     "crop": "settings/devices#unlock@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#unlock-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "YouCoded asks inside the app and tells your other devices.",
+   "notice": "On most devices the system's own fingerprint, PIN or password screen appears instead. We cannot draw that one.",
+   "risk": "Wording to confirm later."
+  },
+  {
+   "id": "C-7",
+   "surface": "Devices",
+   "path": "Devices, Remove",
+   "headline": "Which way should removing a device ask for confirmation?",
+   "notice": "Reference: Remove backup in Backup & sync (popup), and Unpair in Remote access (on the row). Both end with the unlock. If you pick on the row, the choice on the next step goes inside the same row.",
+   "variants": [
+    {
+     "id": "dialog",
+     "label": "A popup",
+     "crop": [
+      {
+       "crop": "settings/devices#remove-dialog@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#remove-dialog-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A red Remove button and Cancel. Has room to say what happens."
+    },
+    {
+     "id": "inline",
+     "label": "On the row",
+     "crop": [
+      {
+       "crop": "settings/devices#remove-inline@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#remove-inline-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The row turns into Cancel and Confirm remove. Quick, but little room for words.",
+     "risk": "Hard to fit the list of devices it added."
+    }
+   ]
+  },
+  {
+   "id": "C-8",
+   "surface": "Devices",
+   "path": "Devices, Remove, a device that added others",
+   "headline": "When you remove a device, what should happen to the devices it added?",
+   "notice": "We recommend A. Leaving them (C, how it works today) means a thief's added device would stay.",
+   "variants": [
+    {
+     "id": "ticked",
+     "label": "A: list them, ticked",
+     "crop": [
+      {
+       "crop": "settings/devices#added-ticked@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#added-ticked-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The popup lists them, ticked to remove too. Untick any you want to keep."
+    },
+    {
+     "id": "always",
+     "label": "B: always remove them",
+     "crop": [
+      {
+       "crop": "settings/devices#added-always@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#added-always-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One line says they go too. No choice.",
+     "risk": "You can lose a device you meant to keep."
+    }
+   ]
+  },
+  {
+   "id": "C-9",
+   "surface": "Devices",
+   "path": "A device not seen for 30 days",
+   "headline": "How should the one-time offer to remove a device not seen for 30 days appear?",
+   "notice": "Nothing is removed without a yes.",
+   "variants": [
+    {
+     "id": "popup",
+     "label": "A popup",
+     "crop": [
+      {
+       "crop": "settings/devices#offer-popup@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#offer-popup-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Appears once on the other devices. Hard to miss."
+    },
+    {
+     "id": "row",
+     "label": "On its row",
+     "crop": [
+      {
+       "crop": "settings/devices#offer-row@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/devices#offer-row-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A notice inside the device's row in Devices, with Keep it and Remove.",
+     "risk": "Only seen if you open Devices."
+    }
+   ]
+  }
+ ]
+}
