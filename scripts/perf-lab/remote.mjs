@@ -9,7 +9,7 @@
 // `--build` is the CANDIDATE (the new code), `--against` the BASELINE (what it is compared with). Commit ids are hex ids
 // (7-40 characters): resolve a branch with `git rev-parse` first.
 //
-// WHAT IT DOES (spec: docs/active/specs/2026-11-28-remote-realistic-perf-lane.md): over SSH it makes one throwaway folder
+// WHAT IT DOES (spec: docs/archive/specs/2026-11-28-remote-realistic-perf-lane.md): over SSH it makes one throwaway folder
 // ~/perf-lab-runs/<run-id>/ on the desktop, checks out both commits (from the desktop's own app clone, read-only, else GitHub),
 // builds each, runs lane-run.mjs (alternating baseline/candidate) with sleep blocked, copies ONLY the result files back to
 // scratch/perf-lab/lane-runs/<run-id>/ here, prints the plain-language report and deletes the remote folder. Only the lab's own

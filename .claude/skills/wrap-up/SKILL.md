@@ -102,7 +102,7 @@ poisons the ones that matter. A short session can end here.
 
 ## Step 5 — land them, on the session's branch
 
-When edits are authorized, retrospective changes stay on the same session branches as the work and follow the standing checkpoint-backup authorization below. Wrap-up does not authorize a merge or expand a read-only task:
+When edits are authorized, retrospective changes stay on the same session branches as the work and follow the standing checkpoint-backup authorization below. Wrap-up does not expand a read-only task:
 
 - Sub-repo edits (a pinning test, an ast-grep rule, a WHY comment) → the session's feature
   branch in that repo.
@@ -186,6 +186,6 @@ report); give the subsystem a `docs/MAP.md` row
 and repoint cross-links — but a doc describing work still in review stays in `docs/active/`,
 or it goes invisible to the reviewing session.
 
-**End with the state of each branch and what was actually proven** — did `scripts/verify.sh` pass, has any of it run for real, what is unverified or only saved locally. Do not propose a merge, open a PR, or merge as a routine wrap-up step. If Destin expressly asks whether to merge, present the evidence and wait for his instruction; merging still requires explicit authorization; checkpoint backups follow the standing authorization (`CLAUDE.md` → Git, worktrees, and shipping).
+**Then land this session's work (Destin, 2026-12-04: "wrap up" means nothing of the session is left open).** Every branch this session wrote — app, workspace, admin — goes through a fresh reviewer that did not write it, `scripts/verify.sh` and GitHub's checks, a pull request, the merge, `close-out.sh`, and removal of its worktrees and branches. Exceptions, each reported with its reason: a visible change Destin has not seen and approved (show it), a red check you cannot fix, and other sessions' work (report only). End with what landed, what was proven, and anything that could not land and why.
 
 **You run the commands, not Destin.** Never end a turn handing him something to type.

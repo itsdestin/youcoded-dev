@@ -3,7 +3,7 @@
 //
 // Runs four scenarios (type, menus, switch, idle) against TWO builds of the app, alternating baseline/candidate, each leg a
 // fresh launch of one build on a generated chat history, 16 Claude Code chats (the fake `claude`), and the heavy glass +
-// particle theme. Spec: docs/active/specs/2026-11-28-remote-realistic-perf-lab-lane.md (realistic perf lane).
+// particle theme. Spec: docs/archive/specs/2026-11-28-remote-realistic-perf-lane.md (realistic perf lane).
 //
 //   node lane-run.mjs --out <dir> --display :0 --baseline <checkout> --candidate <checkout>
 //        [--scenarios type,menus,switch,idle] [--repeats 3] [--idle-minutes 10] [--sessions 16] [--streaming 4]

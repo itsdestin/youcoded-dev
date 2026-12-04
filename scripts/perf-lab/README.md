@@ -1737,7 +1737,7 @@ Tests: `node --test scripts/perf-lab/tests/hitch-report.test.mjs` (synthetic dat
 **What it is.** One command on the laptop runs the real packaged app on the desktop PC (RTX 4070 SUPER, real screen) with
 the conditions where the app actually hitches, and compares two builds: a generated history the size of the Z13's (136 project
 folders with 1,820 app session files and 870 MB in the app's own store, plus 400 Claude Code transcripts), 16 Claude Code chats (the fake `claude`), the heavy glass + particle theme, and four
-scenarios. Spec: `docs/active/specs/2026-11-28-remote-realistic-perf-lane.md`. **Status:** every piece is unit-tested offline;
+scenarios. Spec: `docs/archive/specs/2026-11-28-remote-realistic-perf-lane.md`. **Status:** every piece is unit-tested offline;
 it has NOT yet run on the desktop (it was asleep when written), so the first run is also the validity check. The in-page menu
 finders (`lane-page.mjs`) and the key/menu scripts were written from the app source, not watched working.
 
