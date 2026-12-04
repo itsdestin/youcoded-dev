@@ -15,9 +15,9 @@ vision: together.workflow.perf
 work: session/android-ux-test
 ---
 Progress
-Done: Fixed two broken lab checks (youcoded-dev session/speed-batch cd893b547, 071de67cc): terminal/files/projects lab phases aborted because the app hides its HOME from the process list; the document phase stopped on a memory cap that over-counted. Filled in terminal switching, files, file-type ladders (lane F, 47 cases), history, scrollback.
-Next: Windows, Mac, phone and real graphics card still unproven.
-Blocked: nothing recorded.
+Done: Fixed two broken lab checks (session/speed-batch). Built a realistic remote lane (another machine, real-size history, launch/typing/menu scenarios, CPU split by process, engine profiles; validity check passed 2026-11-28) on youcoded-dev session/perf-hitch-audit (unmerged; scripts/perf-lab/lane-run.mjs, remote.mjs).
+Next: Frame delivery still unmeasured on the lane (trace returned nothing; failure is recorded). Windows, Mac and real graphics card still unproven.
+Blocked: the lane tooling waits for Destin's merge decision.
 
 Chats
 - 2026-11-03 session/android-ux-test: Building the phone speed lab (Destin, 2026-11-02: measure frame drops, lag, CPU/GPU on Android when opening the keyboard, managing files, navigating menus)
