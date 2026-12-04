@@ -104,9 +104,14 @@ const Ico: React.FC<{ n: string; s: number; c?: string; w?: number; fill?: strin
  *  WHY (review 2026-11-20: "every chat-to-page cut feels like a different app"): the chat wears the bright
  *  desert, so the page the person made wears it too, as a soft glow at the top behind its cards, and the
  *  cut from chat to page carries the same sky and rock colours across. */
+/** WHY a context (round 15): the 15 s cut keeps ONE look change, to Golden Sunbreak, so the page the person makes
+ *  there must show Golden Sunbreak's wallpaper behind it, not the desert's (mim15-r15.tsx provides
+ *  'footage/r15-golden-sunbreak.jpg', copied from youcoded/desktop/src/renderer/dev/workbench/fixtures/themes/
+ *  golden-sunbreak/assets/wallpaper.jpg). Everything else keeps the desert default. */
+export const PageWallpaper = React.createContext('footage/r2-devils-garden.jpg');
 const PageBg: React.FC = () => (
   <div style={{ position: 'absolute', inset: 0, background: DG.page, overflow: 'hidden' }}>
-    <Img src={staticFile('footage/r2-devils-garden.jpg')} style={{ position: 'absolute', left: -12, top: -12, width: 'calc(100% + 24px)', height: 'calc(100% + 24px)', objectFit: 'cover', objectPosition: '50% 40%', filter: 'blur(3px) saturate(1.15)' }} />
+    <Img src={staticFile(React.useContext(PageWallpaper))} style={{ position: 'absolute', left: -12, top: -12, width: 'calc(100% + 24px)', height: 'calc(100% + 24px)', objectFit: 'cover', objectPosition: '50% 40%', filter: 'blur(3px) saturate(1.15)' }} />
     <div style={{ position: 'absolute', inset: 0, background: `linear-gradient(180deg, rgba(19,7,15,0.40) 0%, rgba(19,7,15,0.72) 30%, rgba(19,7,15,0.87) 65%, rgba(19,7,15,0.93) 100%)` }} />
   </div>
 );

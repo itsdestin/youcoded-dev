@@ -7,6 +7,7 @@ import { Take1B } from './round2/take1b';
 import { FILM_FRAMES as T1B_FRAMES } from './round2/take1b-cues';
 import { Take1C } from './round2/take1c';
 import { Take2 } from './round2/take2';
+import { Mim15R15, MIM15_R15_FRAMES } from './round2/mim15-r15';
 import { Take3, T3_FRAMES } from './round2/take3';
 import { Take4, T4_FRAMES, T4_R13_FRAMES } from './round2/take4';
 import { Take4B, T4B_FRAMES } from './round2/take4b';
@@ -59,6 +60,8 @@ export const Root: React.FC = () => (
     <Composition id="take1b" component={Take1B} fps={FPS} width={1920} height={1080} durationInFrames={T1B_FRAMES} />
     <Composition id="take1c" component={Take1C} fps={FPS} width={1920} height={1080} durationInFrames={75 * FPS} />
     <Composition id="take2" component={Take2} fps={FPS} width={1920} height={1080} durationInFrames={60 * FPS} />
+    {/* round 15: the middle of the Make it mine 15 s cut (5.6-13.1 s), spliced between round 13's opening and end card */}
+    <Composition id="mim15-r15" component={Mim15R15} fps={FPS} width={1920} height={1080} durationInFrames={MIM15_R15_FRAMES} />
     <Composition id="take3" component={Take3} fps={FPS} width={1080} height={1920} durationInFrames={T3_FRAMES} />
     <Composition id="take3-wide" component={Take3} fps={FPS} width={1920} height={1080} durationInFrames={T3_FRAMES} />
     {/* Take 4, "Purple is the new orange": 30 s on the approved round-11 purple score (round2/take4.tsx). */}

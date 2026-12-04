@@ -44,10 +44,11 @@ const ease01 = (t: number, a: number, b: number, e = EASE_IN_OUT) => interpolate
 // ------------------------------------------------------------------ the footage
 // All three takes are 2880 x 1962 at zoom 3.2 (CSS 900 x 613). The page view's content box, measured from
 // the 2026-11-20 re-film (its border sits at x 30 / 2849 and y 126 / 1931): staged things are drawn inside it.
-const FW = 2880, FH = 1962, CSS = 3.2;
-const BOX = { x: 33, y: 129, w: 2813, h: 1799, r: 42 };
+// WHY exported (round 15): the 15 s cut (mim15-r15.tsx) frames the same footage with the same window and camera.
+export const FW = 2880, FH = 1962, CSS = 3.2;
+export const BOX = { x: 33, y: 129, w: 2813, h: 1799, r: 42 };
 const CLIPS = manifest as unknown as Record<string, { file: string; duration: number }>;
-type Seg = { clip: string; from: number; at: number; out: number; rate?: number };
+export type Seg = { clip: string; from: number; at: number; out: number; rate?: number };
 
 /** Shots back to back with hard cuts. A shot whose `rate` is above 1 is a wait sped up (owner: "the shown
  *  build process can be GREATLY sped up"); typing plays at true speed. */
@@ -74,7 +75,7 @@ const Footage: React.FC<{ segs: Seg[] }> = ({ segs }) => {
 };
 
 /** The app window: footage (plus anything staged inside its page view), rounded and softly shadowed, at a camera. */
-const AppWindow: React.FC<{ segs: Seg[]; content?: React.ReactNode; z: number; cx: number; cy: number; fx?: number; fy?: number; opacity?: number }> =
+export const AppWindow: React.FC<{ segs: Seg[]; content?: React.ReactNode; z: number; cx: number; cy: number; fx?: number; fy?: number; opacity?: number }> =
   ({ segs, content, z, cx, cy, fx = 0.5, fy = 0.5, opacity = 1 }) => {
     const k = z * (1640 / FW);   // z = 1 draws the window 1640 film px wide
     return (
@@ -97,8 +98,8 @@ const AppWindow: React.FC<{ segs: Seg[]; content?: React.ReactNode; z: number; c
 // [time, zoom, focus x, focus y, curve]: the window point (fx, fy) sits at the frame centre. Two keys at the
 // same time are a cut. Between keys the camera glides on the brand's in-out curve (or, for a key marked
 // 'out', decelerates into it: used right after a cut so the new picture is already moving as it lands).
-type Key = [number, number, number, number, ('out' | undefined)?];
-const camAt = (keys: Key[], t: number): Key => {
+export type Key = [number, number, number, number, ('out' | undefined)?];
+export const camAt = (keys: Key[], t: number): Key => {
   if (t <= keys[0][0]) return keys[0];
   for (let i = 0; i < keys.length - 1; i++) {
     const a = keys[i], b = keys[i + 1];
@@ -113,14 +114,14 @@ const camAt = (keys: Key[], t: number): Key => {
 // Framings. WHY the chat is the WHOLE window (z 0.965 is 1078 px tall, inside the 1080 frame): header,
 // conversation, message box and status row are all in view and nothing is ever half cut. Life comes from a
 // slow drift between 0.90 and 0.965, not from cropping.
-const CHAT = (t: number, z = 0.95, c?: 'out'): Key => [t, z, 0.5, 0.5, c];
+export const CHAT = (t: number, z = 0.95, c?: 'out'): Key => [t, z, 0.5, 0.5, c];
 // Close on the message box (its left two-thirds and the window's bottom edge; pull-backs start only once
 // the first message is sent, when the placeholder line has gone), where the first words of
 // each conversation are typed. WHY: it is what the person is looking at, and it keeps the empty chat's
 // placeholder line ("Start a conversation…", thin grey over the busy wallpaper) out of the picture.
-const TYPE = (t: number, c?: 'out'): Key => [t, 1.8, 0.32, 0.79, c];   // fx 0.32 keeps the window's own left edge in frame; fy 0.79 keeps the placeholder line out
+export const TYPE = (t: number, c?: 'out'): Key => [t, 1.8, 0.32, 0.79, c];   // fx 0.32 keeps the window's own left edge in frame; fy 0.79 keeps the placeholder line out
 // The page view: the whole page content box well inside the frame.
-const PAGE = (t: number, z = 0.93, c?: 'out'): Key => [t, z, 0.5, 0.5, c];
+export const PAGE = (t: number, z = 0.93, c?: 'out'): Key => [t, z, 0.5, 0.5, c];
 
 // ------------------------------------------------------------------ the timeline, built from the takes' marks
 const L = 'r2-look', HM = 'r2-home', MN = 'r2-money';

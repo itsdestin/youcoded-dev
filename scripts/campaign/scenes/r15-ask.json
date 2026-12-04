@@ -1,0 +1,94 @@
+{
+ "base": "http://127.0.0.1:5473/?mode=workbench&child=1&scenario=site&latency=0&seed=none&replySpeed=1&reply=campaign-r2-money&replyClock=now&title=my%20place&model=anthropic%2Fclaude-sonnet-4-6",
+ "theme": "golden-sunbreak",
+ "width": 2880,
+ "height": 1960,
+ "zoom": 3.2,
+ "fps": 30,
+ "master": true,
+ "screencast": "jpeg",
+ "slow": 4,
+ "boot": 3000,
+ "actions": [
+  {
+   "eval": "(()=>{const D=Date,t=new D();t.setHours(19,40,0,0);const off=t.getTime()-D.now();const N=()=>D.now()+off;globalThis.Date=new Proxy(D,{get(a,p,r){return p==='now'?N:Reflect.get(a,p,r)},construct(a,g,n){return Reflect.construct(a,g.length?g:[N()],n)},apply(a){return new a(N()).toString()}});return 1})()"
+  },
+  {
+   "eval": "window.__workbenchAppearanceSync({theme:'golden-sunbreak'})"
+  },
+  {
+   "eval": "(()=>{let s=document.getElementById('r2-hide');if(!s){s=document.createElement('style');s.id='r2-hide';document.head.appendChild(s)}s.textContent=\"button[aria-label='Open Home'],button[aria-label='Open Finance']{display:none!important}\";return 1})()"
+  },
+  {
+   "hold": 1500,
+   "mark": "open"
+  },
+  {
+   "click": "[placeholder^='Message']",
+   "settle": 200
+  },
+  {
+   "typeSlow": "can you put my smart home and bank stuff in here?",
+   "cps": 22,
+   "mark": "type1"
+  },
+  {
+   "hold": 1300,
+   "mark": "read1"
+  },
+  {
+   "key": "Enter",
+   "mark": "send1"
+  },
+  {
+   "waitForText": "2 files",
+   "timeout": 20000,
+   "mark": "built"
+  },
+  {
+   "eval": "(()=>{document.getElementById('r2-hide').textContent='';return 1})()",
+   "mark": "pinned"
+  },
+  {
+   "hold": 1200
+  },
+  {
+   "eval": "(()=>{const s=document.createElement('style');s.textContent='iframe[srcdoc]{visibility:hidden!important}';document.head.appendChild(s);return 1})()"
+  },
+  {
+   "click": "button[aria-label='Open Home']",
+   "settle": 300,
+   "mark": "page"
+  },
+  {
+   "click": "button[aria-label^='Update '][aria-label$=' now']",
+   "settle": 500
+  },
+  {
+   "moveTo": "js:document.querySelector('iframe[srcdoc]')",
+   "ms": 250
+  },
+  {
+   "hold": 3000,
+   "mark": "pagehold"
+  },
+  {
+   "key": "Escape",
+   "settle": 600
+  },
+  {
+   "click": "button[aria-label='Open Finance']",
+   "settle": 300,
+   "mark": "page2"
+  },
+  {
+   "moveTo": "js:document.querySelector('iframe[srcdoc]')",
+   "ms": 250
+  },
+  {
+   "hold": 3000,
+   "mark": "pagehold2"
+  }
+ ],
+ "_why": "Round 15, Make it mine 15 s cut (key mim15). The owner (films-14): the home and money shots 'look like its advertising an app that does smarthome/finances (doesn't show the build)', and the 15 s cut keeps ONE look change (purple to Golden Sunbreak). So the asking is filmed again in the look the person just chose (Golden Sunbreak, not the desert): one short, casual request, typed slowly enough to read, sent, the app writes its files, and the two things it made (Home, then Finance) opened in the app's own page view. Filmed exactly as r2-home / r2-money were (same build, same fixture reply campaign-r2-money, whose first turn writes the page's files; the header buttons hidden until made; the page view's own content left empty so the staged page is composited into the real frame). Clock 7:40 PM, after the look conversation (9:12 PM is the look's own clock in another chat; message times are per chat)."
+}
