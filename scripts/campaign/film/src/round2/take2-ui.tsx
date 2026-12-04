@@ -216,12 +216,15 @@ export type HomeTimes = { build: number; tabOut: number; tabBack: number; bigger
 
 /** `W`×`H` is the page view's content box in CSS px (about 879 × 562). "My room" is the front tab;
  *  "Everything else" (the rest of the house) slides in beside it. */
-export const HomeUI: React.FC<{ W: number; H: number; T: HomeTimes }> = ({ W, H, T }) => {
+export const HomeUI: React.FC<{ W: number; H: number; T: HomeTimes; pace?: number }> = ({ W, H, T, pace = 0.7 }) => {
   const frame = useCurrentFrame();
   const t = sec(frame);
   // WHY the build starts a few frames BEFORE the cut: the first frame of the page already has its first
   // cards on the way in (review 2026-11-20: an empty panel for 0.3 s read as a loading hitch).
-  const built = (d: number) => sp(frame, T.build - 0.15 + d * 0.7, { damping: 17, stiffness: 200 });
+  // WHY `pace` (seconds per unit of card delay; take2 keeps 0.7, the whole page in under half a second):
+  // the round-15 15 s cut needs the page SEEN being made, card after card, over most of its shot (owner,
+  // films14 MIM15-1: "doesn't show the build"), so it passes a slower pace.
+  const built = (d: number) => sp(frame, T.build - 0.15 + d * pace, { damping: 17, stiffness: 200 });
   // the tab: 0 = My room, 1 = Everything else. A firm spring with a whisker of overshoot.
   const tab = sp(frame, T.tabOut + 0.06, { damping: 20, stiffness: 170 }) - sp(frame, T.tabBack + 0.06, { damping: 20, stiffness: 170 });
   // WHY low damping on "bigger": it is the person's "punchier" made literal: everything overshoots, then settles.

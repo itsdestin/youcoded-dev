@@ -69,7 +69,11 @@ export const Mim15R15: React.FC = () => {
   const t = useCurrentFrame() / FPS;
   const [, z, fx, fy] = camAt(CAM, t);
   const W = BOX.w / CSS, H = BOX.h / CSS;
-  const content = t >= T_HOME && t < T_MONEY ? <HomeUI W={W} H={H} T={HOME_T} />
+  // WHY pace 3.5 (fresh review, round 15): at take2's pace the Home was complete 0.4 s into its 1.9 s shot and
+  // then sat still, a finished dashboard, the exact read the owner rejected ("doesn't show the build"). At 3.5
+  // its cards arrive one after another over about 1.4 s (lights panel, thermostat, each light, scenes, speaker),
+  // and the page sits finished only for the last half second before the Finance.
+  const content = t >= T_HOME && t < T_MONEY ? <HomeUI W={W} H={H} T={HOME_T} pace={3.5} />
     : t >= T_MONEY ? <MoneyUI W={W} H={H} T={MONEY_T} /> : undefined;
   return (
     <AbsoluteFill style={{ overflow: 'hidden' }}>
