@@ -1,0 +1,368 @@
+{
+  "title": "Mesh: watching and typing into a chat on another device, drawn",
+  "key": "mesh-sync-design-watching",
+  "out": "mesh-sync.design-watching.html",
+  "images": "images-watching/mesh-sync.design-watching",
+  "runs": {
+    "today": "runs-watching/today"
+  },
+  "labels": {
+    "today": "Mockup"
+  },
+  "themes": [
+    "light",
+    "dark",
+    "meadow-mist",
+    "halftone-dimension"
+  ],
+  "steps": [
+    {
+      "id": "W-1",
+      "surface": "Chat, status bar",
+      "path": "Open a chat that runs on another device (phone)",
+      "headline": "On your phone: where in the status bar should the chip that names the host sit?",
+      "notice": "The chip only appears once you have more than one device. Nothing else about the chat changes. The words \"On Desktop\" are a draft: wording to confirm later.",
+      "risk": "Same chip look as the bar's other chips; only its place and the arrow differ.",
+      "variants": [
+        {
+          "id": "a-first",
+          "label": "First in the row",
+          "crop": "chat#mesh-chip-a-phone@390x130+0+714",
+          "summary": "The chip leads the row, before the model. It says which device the whole chat runs on.",
+          "risk": "Pushes the other chips one place to the right."
+        },
+        {
+          "id": "b-last",
+          "label": "Last in the row",
+          "crop": "chat#mesh-chip-b-phone@390x130+0+714",
+          "summary": "The chip sits at the end of the row, beside the Customize pencil. Everything else stays where it is today.",
+          "risk": "Easy to miss; on a phone it can drop to the second line."
+        },
+        {
+          "id": "c-arrow",
+          "label": "First, with a small arrow",
+          "crop": "chat#mesh-chip-c-phone@390x130+0+714",
+          "summary": "Same place as the first design, with a small arrow that says tapping it opens something.",
+          "risk": "Slightly wider, so it takes more of the row."
+        }
+      ]
+    },
+    {
+      "id": "W-2",
+      "surface": "Chat, status bar",
+      "path": "Open a chat that runs on another device (computer)",
+      "headline": "On your computer: the same question for the status bar.",
+      "notice": "Same words and the same rule as the phone: only shown with more than one device.",
+      "variants": [
+        {
+          "id": "a-first",
+          "label": "First in the row",
+          "crop": "chat#mesh-chip-a@760x110+0+790",
+          "summary": "The chip leads the row, before the model."
+        },
+        {
+          "id": "b-last",
+          "label": "Last in the row",
+          "crop": "chat#mesh-chip-b@760x110+0+790",
+          "summary": "The chip sits at the end, beside the Customize pencil."
+        },
+        {
+          "id": "c-arrow",
+          "label": "First, with a small arrow",
+          "crop": "chat#mesh-chip-c@760x110+0+790",
+          "summary": "First in the row, with a small arrow that says it opens something."
+        }
+      ]
+    },
+    {
+      "id": "W-3",
+      "surface": "Chat, status bar",
+      "path": "Tap the chip (phone)",
+      "headline": "On your phone: when you tap the chip, where should the question appear?",
+      "notice": "The question is the sentence you approved: \"Host this chat on this device instead of Desktop?\" The buttons and the line about a running reply are drafts: wording to confirm later.",
+      "risk": "All three need one tap to confirm and nothing else. If a reply is running, the switch waits for it to end.",
+      "variants": [
+        {
+          "id": "a-dialog",
+          "label": "Small window in the middle",
+          "crop": "chat#mesh-confirm-a-phone@390x250+0+280",
+          "summary": "A small window with Cancel and Host here. The chat dims behind it.",
+          "risk": "Covers the chat while you decide."
+        },
+        {
+          "id": "b-band",
+          "label": "In the band above the message box",
+          "crop": "chat#mesh-confirm-b-phone@390x250+0+594",
+          "summary": "The question appears in the grey band above the message box, where the chat's other notices already go. Nothing is covered.",
+          "risk": "Easy to miss if you are reading higher up."
+        },
+        {
+          "id": "c-panel",
+          "label": "Small panel on the chip",
+          "crop": "chat#mesh-confirm-c-phone@390x250+0+594",
+          "summary": "A small panel opens right above the chip you tapped.",
+          "risk": "Covers the quick buttons and the box for a moment."
+        }
+      ]
+    },
+    {
+      "id": "W-4",
+      "surface": "Chat, status bar",
+      "path": "Tap the chip (computer)",
+      "headline": "On your computer: the same question.",
+      "variants": [
+        {
+          "id": "a-dialog",
+          "label": "Small window in the middle",
+          "crop": "chat#mesh-confirm-a@760x190+0+355",
+          "summary": "A small window with Cancel and Host here."
+        },
+        {
+          "id": "b-band",
+          "label": "In the band above the message box",
+          "crop": "chat#mesh-confirm-b@760x105+0+765",
+          "summary": "The question in the band above the message box, buttons at the right."
+        },
+        {
+          "id": "c-panel",
+          "label": "Small panel on the chip",
+          "crop": "chat#mesh-confirm-c@760x160+0+740",
+          "summary": "A small panel opens right above the chip."
+        }
+      ]
+    },
+    {
+      "id": "W-5",
+      "surface": "Chat",
+      "path": "A chat that runs on another device",
+      "headline": "Is the chip all that tells you a chat runs on another device?",
+      "crop": [
+        {
+          "crop": "chat#mesh-watching-phone@390x420+0+424",
+          "label": "Phone"
+        },
+        {
+          "crop": "chat#mesh-watching@760x420+0+480",
+          "label": "Computer"
+        }
+      ],
+      "new": true,
+      "changed": "A chat that runs on another device looks and works like any other. Messages arrive as the other device writes them and you type as usual. The chip is the only sign.",
+      "notice": "Nothing else is added: no banner, no label, no different colours. This is how you described it.",
+      "risk": "If you want a stronger sign (a coloured edge, a line at the top), say so and it will be drawn next."
+    },
+    {
+      "id": "W-6",
+      "surface": "Chat, message box",
+      "path": "The other device drops just as you press Send (phone)",
+      "headline": "On your phone: where should \"Not sent. Desktop went offline\" and the Continue here button appear?",
+      "notice": "Your text stays in the box, never thrown away and never sent later. \"Not sent. Desktop went offline\" is the sentence you approved. Continue here makes this phone the host.",
+      "risk": "Continue here moves the chat to this phone, so it asks nothing more.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-notsent-a-phone@390x250+0+594",
+          "summary": "A band above the message box with one button, Continue here. Your text stays in the box.",
+          "risk": "Button sits on its own line on a phone."
+        },
+        {
+          "id": "b-under",
+          "label": "Right under the box",
+          "crop": "chat#mesh-notsent-b-phone@390x250+0+594",
+          "summary": "A line directly under the box, next to your unsent text, with the button at the right.",
+          "risk": "Squeezed in with the status bar below."
+        },
+        {
+          "id": "c-top",
+          "label": "Box at the top of the chat",
+          "crop": "chat#mesh-notsent-c-phone@390x250+0+0",
+          "summary": "A notice box at the top of the chat with the button inside it.",
+          "risk": "Far from the box where your text is waiting."
+        }
+      ]
+    },
+    {
+      "id": "W-7",
+      "surface": "Chat, message box",
+      "path": "The other device drops just as you press Send (computer)",
+      "headline": "On your computer: the same question.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-notsent-a@760x135+0+765",
+          "summary": "A band above the box, Continue here at the right."
+        },
+        {
+          "id": "b-under",
+          "label": "Right under the box",
+          "crop": "chat#mesh-notsent-b@760x135+0+765",
+          "summary": "A line under the box, next to your unsent text."
+        },
+        {
+          "id": "c-top",
+          "label": "Box at the top of the chat",
+          "crop": "chat#mesh-notsent-c@760x110+0+55",
+          "summary": "A notice box at the top of the chat."
+        }
+      ]
+    },
+    {
+      "id": "W-8",
+      "surface": "Chat, notices",
+      "path": "Open a chat whose device is off (phone)",
+      "headline": "On your phone: where should the notice appear when a chat's device is off?",
+      "notice": "It shows when you open or type in the chat, not the moment the device drops. The sentence is the one you approved. The window's title and the button names are drafts: wording to confirm later.",
+      "risk": "All three use the same sentence. If several things apply at once they share one box.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-notice-a-phone@390x250+0+594",
+          "summary": "The same grey band the chat's other notices use. Short words, buttons below.",
+          "risk": "Easy to miss while reading higher up."
+        },
+        {
+          "id": "b-top",
+          "label": "Box at the top of the chat",
+          "crop": "chat#mesh-notice-b-phone@390x250+0+0",
+          "summary": "The app's notice box pinned at the top of the chat, button inside.",
+          "risk": "Takes a few lines of the chat."
+        },
+        {
+          "id": "c-dialog",
+          "label": "Small window when you press Send",
+          "crop": "chat#mesh-notice-c-phone@390x250+0+280",
+          "summary": "Nothing shows until you press Send; then a small window asks. It cannot be missed.",
+          "risk": "Interrupts you, and only after you have written a message."
+        }
+      ]
+    },
+    {
+      "id": "W-9",
+      "surface": "Chat, notices",
+      "path": "Open a chat whose device is off (computer)",
+      "headline": "On your computer: the same question.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-notice-a@760x105+0+765",
+          "summary": "The chat's usual grey band."
+        },
+        {
+          "id": "b-top",
+          "label": "Box at the top of the chat",
+          "crop": "chat#mesh-notice-b@760x110+0+55",
+          "summary": "A notice box pinned at the top."
+        },
+        {
+          "id": "c-dialog",
+          "label": "Small window when you press Send",
+          "crop": "chat#mesh-notice-c@760x190+0+355",
+          "summary": "A small window when you press Send."
+        }
+      ]
+    },
+    {
+      "id": "W-10",
+      "surface": "Chat, notices",
+      "path": "Two more situations (phone)",
+      "headline": "Do these two notices read right? They use the same band.",
+      "crop": [
+        {
+          "crop": "chat#mesh-notice-update-phone@390x250+0+594",
+          "label": "Out-of-date phone"
+        },
+        {
+          "crop": "chat#mesh-notice-moved-phone@390x250+0+594",
+          "label": "Chat moved on"
+        }
+      ],
+      "new": true,
+      "changed": "Two sentences from your list, drawn in the band: one for a device that needs the app updated, one for a chat that carried on somewhere else while this device was off.",
+      "notice": "The out-of-date one is your sentence. The other is yours too, with the device names filled in. The Update and Dismiss buttons are drafts: wording to confirm later.",
+      "risk": "This shows the band only. Whichever place you pick above is where these go."
+    },
+    {
+      "id": "W-11",
+      "surface": "Chat, permission requests",
+      "path": "The assistant asks to run something while you watch from another device (phone)",
+      "headline": "Is it right that the request looks exactly the same on every device that has the chat open?",
+      "crop": "chat#mesh-permission-phone@390x330+0+0",
+      "new": true,
+      "changed": "The usual Yes and No card appears on every device showing the chat. Answer on any one and it disappears from all of them.",
+      "notice": "No extra step, no extra warning. This is the card you already know.",
+      "risk": "A lost phone that still holds your chats could say Yes. That is how you decided it should work."
+    },
+    {
+      "id": "W-12",
+      "surface": "Chat, permission requests",
+      "path": "The host after another device said Yes (computer)",
+      "headline": "On the device that runs the chat: how should it say which device allowed the request?",
+      "notice": "The wording \"Allowed from Phone\" is a draft: wording to confirm later.",
+      "risk": "You asked for the host to say which device approved; this only chooses how.",
+      "variants": [
+        {
+          "id": "a-divider",
+          "label": "A line in the chat",
+          "crop": "chat#mesh-approved-a@560x190+0+60",
+          "summary": "A thin line in the chat, like \"Model switched to\", saying \"Allowed from Phone\". It stays in the chat's history.",
+          "risk": "One more line in the chat."
+        },
+        {
+          "id": "b-band",
+          "label": "A note above the box",
+          "crop": "chat#mesh-approved-b@560x135+0+765",
+          "summary": "A short note above the message box. It is gone once you look away.",
+          "risk": "Not kept in the history."
+        }
+      ]
+    },
+    {
+      "id": "W-13",
+      "surface": "Chat, things a watcher cannot do",
+      "path": "You try something this device cannot do from here (phone)",
+      "headline": "On your phone: how should \"Image paste is not currently supported from a remote client.\" show?",
+      "notice": "The same sentence is used for each thing a watcher lacks: image paste, dragging files in, the assistant's browser, Office documents. Only the first words change.",
+      "risk": "The sentence follows your wording. Which things are on the list is a separate, central list.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-lacks-a-phone@390x250+0+594",
+          "summary": "The chat's usual band with a Dismiss button.",
+          "risk": "Appears only after you try."
+        },
+        {
+          "id": "b-bubble",
+          "label": "Small note over the control",
+          "crop": "chat#mesh-lacks-b-phone@390x250+0+560",
+          "summary": "A small note that appears over the paperclip.",
+          "risk": "Disappears by itself; easy to miss."
+        }
+      ]
+    },
+    {
+      "id": "W-14",
+      "surface": "Chat, things a watcher cannot do",
+      "path": "You try something this device cannot do from here (computer)",
+      "headline": "On your computer: the same question.",
+      "variants": [
+        {
+          "id": "a-band",
+          "label": "In the band above the box",
+          "crop": "chat#mesh-lacks-a@760x135+0+765",
+          "summary": "The chat's usual band with a Dismiss button."
+        },
+        {
+          "id": "b-bubble",
+          "label": "Small note over the control",
+          "crop": "chat#mesh-lacks-b@760x180+0+720",
+          "summary": "A small note over the paperclip."
+        }
+      ]
+    }
+  ]
+}
