@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built, combined with current master, all desktop checks pass. Per Destin's after-build deck (2026-12-02): automations and Delete page open to paired phones (full parity is the goal; automations to stop being owned by one device when the Mesh carries them); Delete page warning now says chats stay in Resume; test leftovers removed.
-Next: Explain the Claude start-over question again (he was confused); step 6 (sharing) design, starting from his recorded answers; step 5 (accounts) needs its own design first.
-Blocked: step 4 build waits on that deck.
+Done: Steps 1-4 built on session/90-pages-finish (automations included), combined with master 2026-12-02, all desktop checks pass; automations and Delete page open to paired phones. Not merged. Step 6 (sharing) is in design on one deck (pages-sharing), second round open 2026-12-04. Boundary with the marketplace rebuild agreed: docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md on that branch.
+Next: Destin's answers on the sharing deck (Claude carry-on, private sharing, how much to build now, whether accounts leaves this work); then drawn designs for the sharing screens. Step 5 (accounts) is not designed and not being built yet.
+Blocked: nothing; waiting on the open sharing deck.
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 
