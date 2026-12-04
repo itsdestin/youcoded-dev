@@ -13,8 +13,8 @@ side: both
 vision: together.workflow.perf, together.contribute.bugs
 ---
 Progress
-Done: The recorder shipped 2026-10-08 (youcoded#616) and runs in every build; it writes a 'packaged' flag (installed vs developer build) from 2026-10-07 (youcoded commit 5a21dea1c).
-Next: Destin decides (a) whether people get a Settings on/off switch (only the YOUCODED_HITCH_LOG=0 environment variable exists today) and (b) whether a redacted summary may go with bug reports (not done).
+Done: The recorder shipped 2026-10-08 (youcoded#616) and runs in every build, with a 'packaged' flag. youcoded#806: it also saves one CPU profile of a short engine stall per 10 minutes (own small file cap). Release go/no-go reading the owner's freeze log is built on youcoded-admin session/perf-hitch-audit (unmerged).
+Next: Destin decides (a) whether people get a Settings on/off switch (only YOUCODED_HITCH_LOG=0 today) and (b) whether a redacted summary may go with bug reports.
 Blocked: Destin's decisions; phones and remote browsers have no recorder by design.
 
 See also #107: Both note the hitch recorder does not exist on phones and remote browsers and was checked on Linux only.
