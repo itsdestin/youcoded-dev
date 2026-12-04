@@ -202,6 +202,16 @@ for f in "${GONE_OR_DATA[@]:-}"; do
   base=$(basename "$f"); stem=${base%.*}; pats=(-e "$base"); (( ${#stem} >= 8 )) && pats+=(-e "$stem")
   while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF "${pats[@]}" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
 done
+# A source file a test READS AS TEXT (fs.readFileSync of 'src/main/bootstrap.ts', then runs or scans it) is not in the
+# test's import graph, so `vitest related` never picks the test. WHY (2026-11-30): a bootstrap.ts change passed here
+# while keychain-launch.test.ts, which reads bootstrap.ts that way, went red on CI. Matches "<dir>/<file>" (e.g.
+# "main/bootstrap.ts") or a join's "'main', 'bootstrap.ts'" in either quote style, so a bare name like "index.ts" selects nothing extra.
+for f in "${CHANGED[@]:-}"; do
+  [[ "$f" =~ ^desktop/src/.*\.(ts|tsx)$ ]] || continue
+  frag="$(basename "$(dirname "$f")")/$(basename "$f")"
+  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" \
+    -e "\"$(basename "$(dirname "$f")")\", \"$(basename "$f")\"" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
+done
 if [[ ${#DATA_TESTS[@]} -gt 0 ]]; then
   mapfile -t DATA_TESTS < <(printf '%s\n' "${DATA_TESTS[@]}" | sort -u)
   REL+=("${DATA_TESTS[@]}")
@@ -262,6 +272,16 @@ SCANNERS=()
 if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
   mapfile -t SCANNERS < <(cd "$DESKTOP" && grep -rlE "helpers/guard-scope|'\.\.', *'src'" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null | sort || true)
   REL+=("${SCANNERS[@]:-}")
+fi
+
+# Performance traps, on every related run. WHY (perf plan 2026-11-27, Phase 4): a per-event folder walk shipped three
+# times in three different files (youcoded#803, #808 and the record's live source); each lives OUTSIDE the trap's
+# import graph often enough (ipc-handlers.ts, transcript watchers) that `vitest related` would skip the test that
+# catches it. create-runtime.test.ts counts folder listings while chats stream; main-blocking-calls.test.ts is the
+# blocking-call ratchet. Together ~1.5 s.
+PERF_TRAPS=(tests/create-runtime.test.ts tests/main-blocking-calls.test.ts)
+if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
+  for t in "${PERF_TRAPS[@]}"; do [[ -f "$DESKTOP/$t" ]] && REL+=("$t"); done
 fi
 
 # ---------- run the checks, in parallel ----------

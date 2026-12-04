@@ -135,9 +135,7 @@ Read `docs/PITFALLS.md` before non-trivial changes. It holds cross-repo invarian
 
 ## Ending a Session
 
-On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. Respect authorization and the no-merge boundary even if a procedure says otherwise.
-
-**Wrap-up is not merge permission.** Destin decides when work is ready. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
+On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. **"Wrap up" from Destin is the instruction to land this session's own work (Destin, 2026-12-04: "you shouldnt leave anything from this session open or hanging"):** fresh review, `verify.sh` and GitHub checks, then merge, close-out and branch cleanup, with nothing of the session left open. A visible change he has not yet seen and approved is still shown, not landed. A session ending without his "wrap up" does not merge. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
 
 ## Keeping Documentation Accurate
 
