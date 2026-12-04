@@ -205,11 +205,12 @@ done
 # A source file a test READS AS TEXT (fs.readFileSync of 'src/main/bootstrap.ts', then runs or scans it) is not in the
 # test's import graph, so `vitest related` never picks the test. WHY (2026-11-30): a bootstrap.ts change passed here
 # while keychain-launch.test.ts, which reads bootstrap.ts that way, went red on CI. Matches "<dir>/<file>" (e.g.
-# "main/bootstrap.ts"), the spelling those tests use, so a bare name like "index.ts" selects nothing extra.
+# "main/bootstrap.ts") or a join's "'main', 'bootstrap.ts'" in either quote style, so a bare name like "index.ts" selects nothing extra.
 for f in "${CHANGED[@]:-}"; do
   [[ "$f" =~ ^desktop/src/.*\.(ts|tsx)$ ]] || continue
   frag="$(basename "$(dirname "$f")")/$(basename "$f")"
-  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
+  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" \
+    -e "\"$(basename "$(dirname "$f")")\", \"$(basename "$f")\"" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
 done
 if [[ ${#DATA_TESTS[@]} -gt 0 ]]; then
   mapfile -t DATA_TESTS < <(printf '%s\n' "${DATA_TESTS[@]}" | sort -u)

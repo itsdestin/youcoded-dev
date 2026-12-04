@@ -15,6 +15,20 @@ Every slowdown found belongs to one of six classes. Each class gets **one mechan
 
 The plan prefers deleting work over adding machinery. The review showed that several first-draft fixes would have rebuilt things the code already does well, so **every fix is now gated on a measurement or a proven cause**, and nothing is built speculatively.
 
+## Where this stands (2026-12-04, end of the first session)
+
+**Landed in the app:** youcoded#803, #804, #806, #807, #808, #809, #810, #813 (rows below). Cards 94, 96, 100, 104, 109 carry progress notes pointing here.
+
+**Built, not merged (waits for Destin):** this workspace branch `session/perf-hitch-audit` (lane tooling `scripts/perf-lab/`, hitch-report, `verify.sh` text-read test selection, `performance.md`, this plan); youcoded-admin `session/perf-hitch-audit` (Phase 4 release step). Fresh review 2026-12-04: no safety findings; perf-lab tests 1550 pass / 0 fail.
+
+**Not started** (each still gated on a measurement, per the Principle): Phase 1 queue-length notify and the blocking-call review; Phase 2 app-root selector store, documents worker (#101), and every "Measured A/B only" item. The particle worker is likely moot: pausing while unfocused (#810) removed the idle cost.
+
+**Next, in order:** (1) the 5 s stall rhythm: read the short-stall profiles #806 now saves in the owner's freeze log; (2) optional Android launch levers (Launch row, "Left"); (3) youcoded#793 (stale Alpine lock, fresh Android builds fail without it) needs a phone test.
+
+**Lane caveats a reader should know:** focus emulation is set once per leg (`lane-run.mjs`), so a scenario that reloads the page would lose it and particles would pause; menu-open "from letting go" numbers drop opens with no pointer release, so a press-opened menu would silently fall out of the median.
+
+**Android measurement:** the phone scripts and APKs lived in a session scratch folder and are gone. Method: 10 cold launches per build, builds interleaved, phone temperature logged per batch and kept at 35-39 C; timing marks came from a throwaway patch adding log lines at MainActivity.onCreate, BackendService.onCreate, YOUCODED_HEADLESS_READY, page start, React mount and first usable frame.
+
 ## Progress (2026-11-29)
 
 | Item | State |
@@ -22,14 +36,14 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | Step 1: folder scan per event | **Merged** (youcoded#803) |
 | hitch-report rhythm, per-launch and headline | Built (workspace branch) |
 | Stall profiler restarts every 10 min, not 25 s (Profiler.start measured at 50-170 ms of main-thread block) | **Merged** (youcoded#804) |
-| Git footer: one run at a time per file | Built, reviewed |
-| Chrome cut-out keeps its array when unchanged (refreshes on window resize) | Built, reviewed |
-| Session menu rows read one shared, kept copy of tags and pin | Built, reviewed |
-| Menu entrance uses transform instead of margin-top; guard: no keyframe animates layout | Built |
+| Git footer: one run at a time per file | **Merged** (youcoded#804) |
+| Chrome cut-out keeps its array when unchanged (refreshes on window resize) | **Merged** (youcoded#804) |
+| Session menu rows read one shared, kept copy of tags and pin | **Merged** (youcoded#804) |
+| Menu entrance uses transform instead of margin-top; guard: no keyframe animates layout | **Merged** (youcoded#804) |
 | Realistic desktop test (Phase 0.3) | **Validity check passed** 2026-11-28 (run-20261129T012304-983a, 3 runs per build): before youcoded#803 vs after, typing with 4 chats streaming: engine stalls 7 -> 1, time frozen 1405 -> 153 ms, IPC replies over 0.1 s 6 -> 0, engine CPU 16.2% -> 6.7%. Fixes on the way: fixture native store at real size, SSH-proof sleep hold, user-service launch, engine CPU metric. Frame delivery still unmeasured (trace returned nothing; failure now recorded). |
 | Keychain launch freeze | **Merged** (youcoded#807). The helper process makes the first wallet call; the main process touches the wallet only after a yes. Measured: 4.5-7.8 s at laptop login, 50 s on a cold desktop wallet. The busctl warm-up did not help and is gone. |
 | Namer folder walk per streamed event | **Merged** (youcoded#808). Engine profile on the lane: `namingIdentity` → `isNativeSessionId` → readdir+lstat of all 1,820 native session files per event. Typing with 4 chats streaming: engine CPU 34.3% -> 30.5%, whole app 85.1% -> 76.8%. |
-| Per-event trap test | Built: `create-runtime.test.ts` drives the record AND the namer for 17 Claude Code chats x 60 events and counts folder listings (must be 0); seen red with the old check. `verify.sh` runs it and the blocking-call ratchet on every related run. |
+| Per-event trap test | **Merged** (youcoded#808): `create-runtime.test.ts` drives the record AND the namer for 17 Claude Code chats x 60 events and counts folder listings (must be 0); seen red with the old check. `verify.sh` runs it and the blocking-call ratchet on every related run. |
 | Theme cost split (lane, typing, same build) | Particles off: -11 points (page -4, graphics -4.5, engine -3). Blur off: -6 (graphics). Reduced effects: -16. **Idle: particles off 33% -> 1.4% of a core** — the whole idle cost. Destin (2026-11-30) chose: pause particles while another app has focus (desktop only; app branch `particle-gate.ts`). |
 | Hidden chats' scroll-fade animations | **Merged** (youcoded#809): 366 scroll-linked animations ran in hidden panes while typing in an empty chat; `[aria-hidden]` panes now stop them. Idle whole app 40.3% -> 36.9%; typing page 34% -> 26.7% (within spread). |
 | Launch | Desktop lane: usable in ~0.9 s (code 0.5 s, window 0.66 s, first paint 0.9-1.0 s). Laptop field log: 6-11 s, mostly the keychain freeze (#807). Compile cache **merged** (youcoded#809, desktop and Android backend): first version 0.1 s SLOWER (Electron never saved it); saved right after startup it is ~0.1 s faster at every step (code 507 -> 416 ms, usable 887 -> 804 ms). Android (Z Flip7, cool phone 35-39 C, 10 cold launches per build interleaved, 2026-12-03): usable 1.86 s before -> 1.53 s after youcoded#813 (heavy libraries load on first use: startup modules 1,233 -> 749, backend module loading ~1.97 s -> ~0.45 s; the phone backend opens before its hooks/settings/MCP chores, which now finish ~0.18 s after ready). Compile cache worth ~0.6 s backend-ready / ~1 s usable on the phone. Heat dominates: the same builds took ~5.3 s at ~50 C. Tried and dropped: loading the page while the backend starts (+0.09 s, but delays backend-ready 0.19 s and the window 0.16 s; needs a 250 ms retry loop). Left: ipc-handlers import ~245 ms, session-manager ~117 ms, BackendService.onCreate ~200 ms after MainActivity.onCreate in 4/5 runs, ~0.25 s page script after ready. |
@@ -37,7 +51,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | Lane tooling review | Fresh reviewer: no safety findings; 11 robustness/measurement findings fixed (cleanup kept while a run may be going or results missing, copy-back retried, CPU read before the trace drains, cut traces give no frame counts, engine found by role, per-leg watchdog, build cap, screen-lock check, utf8, EPIPE, double systemd check). |
 | Session menu open, desktop lane 2026-11-30 (timed from letting go; the old press-based number counted the simulated 60-140 ms hold) | Other menus ~22 ms; session menu ~36 ms on repeat opens, ~165 ms on the FIRST open after launch. First-open extra is graphics-process work (~130 ms vs ~35 ms GPU on later opens; lane `openSlices`); app code is a few ms. An invisible warm-up draw after launch ran but did not help (164 -> 155 ms, noise) and was reverted. Each open also restyles the page twice; the second pass (~10 ms) comes from the list's scroll-fade (scroll-driven animation). |
 | Remaining measured cost, typing with 4 chats streaming | ~65% of a core: page ~27% (mostly the browser's own style/layout/paint; app code ~3%), engine ~26% (~10 points of it the test's own DevTools connection), graphics ~12%. Idle ~37%, almost all particles. |
-| New finding: launch `8a74e48a` stalls on a **5 s** rhythm (65% at one phase, 371/hour), cause unknown | Next: the stall profiler also saves one profile of a short (≥300 ms) stall per 10 minutes, under its own small file cap, to name it |
+| New finding: launch `8a74e48a` stalls on a **5 s** rhythm (65% at one phase, 371/hour), cause unknown | The stall profiler now saves one profile of a short (≥300 ms) stall per 10 minutes (**merged**, youcoded#806). Next: read those profiles to name the cause |
 
 ## The six classes
 
@@ -46,7 +60,7 @@ The plan prefers deleting work over adding machinery. The review showed that sev
 | **C1 Engine blocks** | The per-event and per-timer paths do no synchronous disk or process work. Blocking calls that the lane or trap test show to be hot are converted; every other allowlisted call is reviewed and regrouped with a reason (install, sync and startup paths keep their lock and ordering semantics). | Trap test (call counts, not time), and `SessionRecords.note/summaries/facts` added to `PROTECTED` in `main-blocking-calls.test.ts` |
 | **C2 Work out of proportion to change and audience** | Fix only what is measured. The status and summary pushes are already async, diffed, audience-gated and event-driven, and stay as they are. | Trap test asserts the work does not grow with history size or event count |
 | **C3 Continuous motion on the busy page thread** | Chrome-geometry diffing first (certain). Particles in a worker only if a lane A/B shows it removes the stutter. | Existing `mascot-rig-pauses-when-hidden` and `no-unstepped-infinite-animation`; a motion-loop lint rule if the worker lands |
-| **C4 Paint-expensive stacking** | `dropdown-in` becomes transform plus opacity; the per-row stagger STAYS (Destin tried both live and kept it, 2026-11-30: `design/2026-11-30-session-menu-entrance/`); one cached session-info read for all rows. A shared Popover primitive is optional and goes through the deck gate. | Stylesheet test: no keyframes on layout properties, no per-row stagger in a blurred panel |
+| **C4 Paint-expensive stacking** | `dropdown-in` becomes transform plus opacity; the per-row stagger STAYS (Destin tried both live and kept it, 2026-11-30: `design/2026-11-30-session-menu-entrance/`); one cached session-info read for all rows. A shared Popover primitive is optional and goes through the deck gate. | Stylesheet test: no keyframes on layout properties (the row stagger is allowed: Destin kept it) |
 | **C5 Heavy compute on the page thread** | Sheet and docx parsing in a worker | Lane long-frame budget |
 | **C6 Measurement blind to real use** | Field loop plus realistic lane (Phase 0) | Release gate reads the owner's field log, locally only |
 
