@@ -15,8 +15,8 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built on session/90-pages-finish: runner, both engines, page button, propose from chat, real Delete page; reviewed and tried in a dev copy
-Next: When the app design kit (card 150) exists, rebuild the Pages kit from its approved examples and reusable pieces, so Page guidance is tied to the real app UI (Destin, design-guidance deck, 2026-11-18).
+Done: Step 4 (automations) built, combined with current master, all desktop checks pass. Per Destin's after-build deck (2026-12-02): automations and Delete page open to paired phones (full parity is the goal; automations to stop being owned by one device when the Mesh carries them); Delete page warning now says chats stay in Resume; test leftovers removed.
+Next: Explain the Claude start-over question again (he was confused); step 6 (sharing) design, starting from his recorded answers; step 5 (accounts) needs its own design first.
 Blocked: step 4 build waits on that deck.
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
