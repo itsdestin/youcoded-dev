@@ -194,8 +194,10 @@ def land_after(bars, bpm, ending="sigh", odd=0, rit=None):
     to give the editor, or to put in Brief.logo_at. WHY: the ending slows (it is not on the steady
     grid), so this is not simply bars x 4 beats."""
     from timing import RIT_Q
-    L = 2.0 if ending == "short" else 4.0
-    r = (1.0 if ending == "short" else RIT) if rit is None else rit
+    from score import ENDING_BEATS
+    # WHY the table (round 15): "direct" (no ending bar, the name on the next bar line) is 0 beats
+    L = ENDING_BEATS.get(ending, 4.0)
+    r = (1.0 if ending in ENDING_BEATS else RIT) if rit is None else rit
     return round((4 * bars + odd) * 60.0 / bpm + TempoMap._dur(L, L, bpm, bpm * r, RIT_Q), 3)
 
 
@@ -265,7 +267,8 @@ def _bars_to_land(land, bpm, ending, rit, odd):
     """How many 4-beat body bars fit before the name lands at this tempo, and how far the tempo
     must stretch to land it exactly (the tempo map does that; keep it under about 3 %)."""
     from timing import RIT_Q
-    L = 2.0 if ending == "short" else 4.0
+    from score import ENDING_BEATS
+    L = ENDING_BEATS.get(ending, 4.0)          # WHY the table: see land_after
     end_s = TempoMap._dur(L, L, bpm, bpm * rit, RIT_Q)
     body_beats = (land - end_s) * bpm / 60.0 - odd
     n = max(1, int(round(body_beats / 4.0)))

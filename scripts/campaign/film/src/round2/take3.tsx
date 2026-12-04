@@ -33,7 +33,13 @@ const linear = (x: number) => x;
 // off, "everything." holds for four, and the name keeps a 2 s still hold. The music is new for this cut
 // (songbook src/film_r14_own.py) and its table below replaces round 8's.
 //
-// FOR THE COMPOSER, the hits (seconds, beat number from 0 at 96 BPM), round 14:
+// WHY round 15 (Destin, round 14 "nearly": the music "hits solidly on some animations then hollows out for other
+// words, like "software"" and "doesn't fit the "everything" scratch-out and cut-in"; reviewer: the still ending was
+// about a third of the film): the music is rewritten (songbook src/film_r15_own.py) so every line lands the same way,
+// and the name now arrives on beat 15, two beats after "everything." like every line before it (was beat 17, after
+// four beats of a still poster). Everything else in the table below is unchanged; the film is 11.37 s (was 12.63).
+//
+// FOR THE COMPOSER, the hits (seconds, beat number from 0 at 96 BPM), rounds 14-15:
 //   bar 1 -- the statement (unchanged)
 //   you'll own 0.000 (beat 0) / nothing. 0.625 (1) / and you'll 1.250 (2) / be happy. 1.875 (3)
 //   bar 2 (3 beats) -- the correction
@@ -43,9 +49,8 @@ const linear = (x: number) => x;
 //                                       from beat 6.25; the light page fades up over purple from beat 6.5
 //   bar 3 -- own your data.  4.375 (beat 7) / intelligence.  5.625 (beat 9)
 //   bar 4 -- software.       6.875 (beat 11) / everything.   8.125 (beat 13)
-//   (four beats, 2.5 s: "everything." alone for two, then the finished poster still while the music leads in)
-//   name / logo    10.625  (beat 17)
-//   end of film    12.633  (frame 379)   the finished poster with the name holds 2.0 s
+//   name / logo     9.375  (beat 15)     round 15 (round 14: 10.625, beat 17, after a 2.5 s still poster)
+//   end of film    11.367  (frame 341)   the finished poster with the name holds 2.0 s (round 14: frame 379)
 //
 // ROUND 8-13's table, for the record (one bar per job, one line per beat, 10.0 s):
 //   bar 1 -- the statement
@@ -79,9 +84,13 @@ export const T3 = {
   // WHY the turn starts on beat 6 and takes a whole beat, half of it through purple: see `Turn`.
   dissolve: b(6.5), turn: b(6),
   data: b(7), intelligence: b(9), software: b(11), everything: b(13),
-  end: b(17),
-  total: 379 / FPS,
+  // WHY beat 15 (round 15): the name is the next step of the lines' own two-beat pulse; the music's logo lands here
+  end: b(15),
+  // WHY 341 frames: the name's 2.0 s hold after beat 15 (9.375 + 2.0 = 11.375 s, to the frame before)
+  total: 341 / FPS,
 };
+// Round 14's ending, unused, kept for the record: the name on beat 17 (10.625 s), the film 379 frames (12.633 s).
+export const T3_R14_END = { end: b(17), total: 379 / FPS };
 // Round 8-13's timings, unused, kept so the hit table above can be compared:
 export const T3_R13 = {
   youllOwn: b(0), nothing: b(1), andYoull: b(2), beHappy: b(3),
@@ -463,12 +472,12 @@ const Scene: React.FC<{ from: number; to: number; dissolve?: number; children: R
 /** 1 from the beat on, 0 during the dissolve before it. */
 const onBeat = (frame: number, at: number) => (frame >= Math.round(at * FPS) ? 1 : 0);
 
-export const Take3: React.FC<{ narrator?: boolean; pen?: 'a' | 'b' }> = ({ pen = 'a' }) => (
+export const Take3: React.FC<{ narrator?: boolean }> = () => (
   <AbsoluteFill style={{ background: C.night }}>
-    {/* WHY own-r14-a/b.wav (round 14): the new score for this cut (songbook film_r14_own.py), 0.15 s after the
-        picture (his alignment pick "c"), at -16 LUFS. "a" is the music alone (it marks the stroke on its bar
-        line); "b" adds a far softer pencil pitched to the chord. Made by take3-audio.py; see that file. */}
-    <Audio src={staticFile(`audio/own-r14-${pen}.wav`)} />
+    {/* WHY own-r15.wav (round 15): the score rewritten so every line lands alike and the cross-out is one musical
+        gesture (songbook film_r15_own.py), 0.15 s after the picture (his alignment pick "c"), at -16 LUFS. No pencil
+        sound: he picked round 14's version a. Made by take3-audio.py; see that file. */}
+    <Audio src={staticFile('audio/own-r15.wav')} />
     <Scene from={0} to={T3.data}><Nothing /></Scene>
     <Scene from={T3.data} to={T3.total} dissolve={T3.dissolve}><OwnAll /></Scene>
   </AbsoluteFill>

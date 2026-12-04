@@ -35,6 +35,8 @@ LOGO_LAND = 0.5       # in both logo files the name lands 0.50 s after the file 
 # B-flat chord that keeps ringing, no logo (the name is not on screen there).
 LOGO_LEN = {"blend": 3.0, "piano": 2.5, "quiet": 3.0, "none": 2.5}
 RIT = 0.85            # THE ENDING slows into the logo: its last bar ends at 85 % of the tempo
+# beats in the ending bar, by Piece.ending ("sigh" and anything unnamed: 4); see Piece.ending_len
+ENDING_BEATS = {"short": 2.0, "direct": 0.0}
 BLEND_BARS = 2        # a mood change is prepared over this many bars (Section.span)
 
 
@@ -196,7 +198,12 @@ class Piece:
 
     @property
     def ending_len(self):
-        return 2.0 if self.ending == "short" else 4.0
+        # WHY "direct" (round 15, "Own everything"): a film whose name is simply the next step of the
+        # picture's own pulse (one line every two beats, then the name two beats later) had to wait
+        # two or four beats of ending after its last line, a still poster under music with nothing
+        # to do. "direct" is no ending bar: the name lands on the bar line after the last body bar
+        # and the logo's two pick-up notes sit in that bar's last beat. Every other ending is unchanged.
+        return ENDING_BEATS.get(self.ending, 4.0)
 
 
 # ====================================================================== the plan
@@ -244,6 +251,14 @@ class SecPlan:
         if len(b.chords) == 1 or beat - b.beat < 2:
             return b.chords[0]
         return b.chords[1]
+
+
+def _fits_odd(tune, meter):
+    """True when an odd bar's tune is empty, or written phrases (motif.Phrase) whose every note starts
+    and ends inside the bar's `meter` beats (see the odd-bar check in plan())."""
+    segs = tune if isinstance(tune, (list, tuple)) else ([tune] if tune else [])
+    return all(hasattr(s, "notes") and all(0 <= n.beat and n.beat + n.dur <= meter + 1e-6 for n in s.notes)
+               for s in segs)
 
 
 def _tune_bars(sec, form):
@@ -320,9 +335,15 @@ def plan(piece):
             into = "blend" if (nxt is not None and (nxt.mood != s.mood or (nxt.bpm or 0) != (s.bpm or 0))) else "flow"
         hold = s.hold if s.hold is not None else {"hold": 2.0, "breath": 1.0}.get(into, 0.0)
         meter = int(getattr(s, "meter", 4) or 4)
-        if meter != 4 and (s.bars != 1 or s.tune):
-            # WHY: one odd bar is a timing fix, not a new metre; the tune's phrases are 4-beat bars
-            raise ValueError(f"section '{s.label}': an odd bar (meter={meter}) must be a section of 1 bar with no tune")
+        if meter != 4 and (s.bars != 1 or not _fits_odd(s.tune, meter)):
+            # WHY: one odd bar is a timing fix, not a new metre; the tune's phrases are 4-beat bars.
+            # WHY a tune that fits INSIDE the bar is allowed (round 15, "Own everything"): the odd bar
+            # there is the cross-out and the handwriting, the moment the music most needs to follow;
+            # with no tune allowed it could only be marked by the bass. A phrase given straight to
+            # the odd section (written for its beats, every note ending by its last beat) is laid as
+            # in any bar; the composer checks its held notes against the bar's chord.
+            raise ValueError(f"section '{s.label}': an odd bar (meter={meter}) must be a section of 1 bar whose tune "
+                             f"(if any) is a written phrase ending inside its {meter} beats")
         bars, spill = _tune_bars(s, form)
         for j, b in enumerate(bars):
             b.beat = beat + meter * j
@@ -379,6 +400,8 @@ class TempoMap:
 
     @staticmethod
     def _dur(x, nb, a, c, q=None):
+        if x <= 0 or nb <= 0:
+            return 0.0                  # WHY: the "direct" ending is a bar of no beats (no time, no 0/0)
         if q:
             # WHY numeric: the curved ritardando (d4) has no simple closed form; 400 steps of a
             # smooth curve over one bar are exact to well under a microsecond
