@@ -506,6 +506,16 @@ page.
 **Claiming a listing** (also needed for "Verified publisher", section 6): the author proves
 control of the source once, from the app or the website.
 
+## Boundary with the Pages work (agreed 2026-12-04)
+
+Publishing, installing, "Create your own", update choices and private sharing for the page kind
+are built by the Pages work (card #90), using this design's names and record shape. Who owns
+what, and what is held fixed so pages need no migration, is in
+`docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md` on branch
+`session/90-pages-finish`. Two consequences here: `contentId` for every editable kind is the
+shared file fingerprint defined there (the registry commit is carried as `sourceCommit`), and
+private sharing for other kinds adopts whatever the Pages work designs.
+
 ## Open (technical, for review rounds)
 
 - Classifier and AI reviewer: which model, cost per version, and how a verdict is stored so it
