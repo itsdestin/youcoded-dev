@@ -14,9 +14,9 @@ work: backup/performance-stream-attribution-wip, session/93-batcher-counters
 vision: chat.converse.multi
 ---
 Progress
-Done: Re-measured on a quiet machine (2026-11-12, packaged build, software drawing): chat switch shows in 25-35 ms, no dropped frames, typing right after a switch waits under 1 ms; six-session workload switch p95 59-61 ms. Nothing slow found to fix.
-Next: Hand check on the real screen; terminal-view switch is ~520 ms (software drawing, unproven on a real card).
-Blocked: Destin's decision on the animation look (docs/active/... rule .claude/rules/session-strip-motion.md forbids changing it otherwise). The paused experiments on backup/performance-stream-attribution-wip must not be applied over master.
+Done: 2026-11-12 re-measure found chat switch 25-35 ms. Perf rebuild (plan docs/active/plans/2026-11-27-performance-rebuild.md) landed youcoded#803 (no folder scan per chat event: typing with 4 chats streaming, engine stalls 7->1), #808 (namer folder walk per streamed event), #804 (menus share one session-info read, menu entrance uses transform). Session menu open, desktop lane 2026-11-30: ~36 ms on repeat opens, ~165 ms on the first open after launch, graphics-process work; a warm-up draw did not help and was reverted. The row cascade stays (Destin, 2026-11-30).
+Next: A launch was seen stalling on a 5 s rhythm, cause unknown (plan, last progress row). #806 now saves one short-stall CPU profile per 10 min: read those from Destin's freeze log first. Terminal-view switch (~520 ms, software drawing) still unproven on a real card.
+Blocked: nothing
 
 See also #102: 94's chat-switch pauses (item c) are the same slow session-switch clicks that 102 measures in detail.
 
