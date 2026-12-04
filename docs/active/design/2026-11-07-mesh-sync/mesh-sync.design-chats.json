@@ -1,0 +1,228 @@
+{
+ "title": "Your chats on a second device: how they look (phase 2)",
+ "key": "mesh-sync-design-chats",
+ "out": "mesh-sync.design-chats.html",
+ "images": "images/mesh-sync.design-chats",
+ "runs": {
+  "today": "runs/chats"
+ },
+ "labels": {
+  "today": "Mockup"
+ },
+ "themes": [
+  "light",
+  "dark",
+  "meadow-mist",
+  "halftone-dimension"
+ ],
+ "steps": [
+  {
+   "id": "C-1",
+   "surface": "Chat list",
+   "path": "Resume session, on your phone",
+   "headline": "On your phone: how should the one chat list show which device each chat lives on?",
+   "notice": "The same chats, in the same order as today. Offline devices are greyed. All three show this phone's own chat, two on Desktop (one still arriving), two versions of one chat, and two chats on a Laptop that is off. Wording is a draft, to confirm later.",
+   "risk": "Words here are drafts. The pictures only show where things go.",
+   "variants": [
+    {
+     "id": "a-details-line",
+     "label": "Host in the details line",
+     "crop": "chat/resume#mesh-list-a-phone@panel",
+     "summary": "Device is the first fact in the grey line under the title, with a dot. Words below cover arriving, stored elsewhere, two versions.",
+     "risk": "Long project names get cut."
+    },
+    {
+     "id": "b-title-pill",
+     "label": "Device pill by the title",
+     "crop": "chat/resume#mesh-list-b-phone@panel",
+     "summary": "A pill with a dot names the device beside the title. A slim box in the card covers the other states.",
+     "risk": "Titles get cut; cards are taller."
+    },
+    {
+     "id": "c-grouped",
+     "label": "Grouped under each device",
+     "crop": "chat/resume#mesh-list-c-phone@panel",
+     "summary": "Still one list, with a small heading per device. Short pills mark the other states.",
+     "risk": "No longer in order of last used."
+    }
+   ]
+  },
+  {
+   "id": "C-2",
+   "surface": "Chat list",
+   "path": "Resume session, on your computer",
+   "headline": "On your computer: the same question, with the chat's text open beside the list.",
+   "notice": "Same chats and same drafts as the phone pictures. The right side is empty until you pick a chat; the reading pictures come next.",
+   "risk": "Words here are drafts. The pictures only show where things go.",
+   "variants": [
+    {
+     "id": "a-details-line",
+     "label": "Host in the details line",
+     "crop": "chat/resume#mesh-list-a@440x990+215+156",
+     "summary": "Device is the first fact in the grey line under the title. Words below cover the other states.",
+     "risk": "Project names get cut."
+    },
+    {
+     "id": "b-title-pill",
+     "label": "Device pill by the title",
+     "crop": "chat/resume#mesh-list-b@440x990+215+156",
+     "summary": "A pill with a dot names the device beside the title. A slim box in the card covers the other states.",
+     "risk": "Cards are taller, fewer fit."
+    },
+    {
+     "id": "c-grouped",
+     "label": "Grouped under each device",
+     "crop": "chat/resume#mesh-list-c@440x990+215+156",
+     "summary": "One list with a heading per device, this computer first. Short pills mark the other states.",
+     "risk": "Not in order of last used."
+    }
+   ]
+  },
+  {
+   "id": "C-3",
+   "surface": "Reading a chat",
+   "path": "Resume session, tap a chat on another device (phone)",
+   "headline": "On your phone: where should the note go when you open a chat whose device is off?",
+   "notice": "The chat opens and reads like any other. When its device is on, no note appears at all.",
+   "risk": "The note says the chat may be missing its newest messages. That sentence is from your approved list; the rest is a draft.",
+   "variants": [
+    {
+     "id": "a-top",
+     "label": "Note at the top",
+     "crop": "chat#mesh-read-a-phone",
+     "summary": "A slim box stays pinned at the top of the chat.",
+     "risk": "Takes a line from the top of every screen."
+    },
+    {
+     "id": "b-above-box",
+     "label": "Note above the message box",
+     "crop": "chat#mesh-read-b-phone",
+     "summary": "The same words in the grey band above the message box, where connection notices already go.",
+     "risk": "Easy to miss while reading higher up."
+    }
+   ]
+  },
+  {
+   "id": "C-4",
+   "surface": "Reading a chat",
+   "path": "Resume session, pick a chat on another device (computer)",
+   "headline": "On your computer: where should that note go?",
+   "notice": "Same words and same rule as the phone: nothing shows when the chat's device is on. Typing into the chat is a later step and is not drawn here.",
+   "risk": "With the note at the foot, the chat's usual Resume buttons are replaced by it.",
+   "variants": [
+    {
+     "id": "a-top",
+     "label": "Note under the chat's header card",
+     "crop": "chat/resume/preview#mesh-read-a@panel",
+     "summary": "The note rides under the card at the top of the chat and hides with it when you scroll back.",
+     "risk": "The card gets taller."
+    },
+    {
+     "id": "b-foot",
+     "label": "Note at the foot",
+     "crop": "chat/resume/preview#mesh-read-b@panel",
+     "summary": "The note sits at the foot, where the Resume buttons normally sit.",
+     "risk": "Far from the chat's title and device name."
+    }
+   ]
+  },
+  {
+   "id": "B-5",
+   "surface": "Reading a chat",
+   "path": "Resume session, tap a chat that is not on this phone yet",
+   "headline": "On your phone: what a chat shows when it is stored on an offline device, or still arriving.",
+   "crop": [
+    {
+     "crop": "chat/resume#mesh-stored-phone@340x200+25+955",
+     "label": "Stored elsewhere"
+    },
+    {
+     "crop": "chat/resume#mesh-arriving-phone@340x200+25+535",
+     "label": "Still arriving"
+    }
+   ],
+   "changed": "Tapping such a chat opens a short note inside its own card, instead of the Resume options.",
+   "notice": "You can see why it will not open yet and which device it is waiting on. The first sentence is the one you approved.",
+   "risk": "You cannot do anything about it from here. The note only explains."
+  },
+  {
+   "id": "B-6",
+   "surface": "Reading a chat",
+   "path": "Resume session, pick a chat that is not on this computer yet",
+   "headline": "On your computer: the same two cases, shown in the reading area.",
+   "crop": [
+    {
+     "crop": "chat/resume/preview#mesh-stored@580x990+640+156",
+     "label": "Stored elsewhere"
+    },
+    {
+     "crop": "chat/resume/preview#mesh-arriving@580x990+640+156",
+     "label": "Still arriving"
+    }
+   ],
+   "changed": "The reading area shows the short note in place of the chat, under the chat's own card.",
+   "notice": "The reading area stays empty apart from the note until the chat arrives or its device is on.",
+   "risk": "A big empty area for a short sentence."
+  },
+  {
+   "id": "C-7",
+   "surface": "Settings",
+   "path": "Settings, sync between devices (phone)",
+   "headline": "On your phone: how should the two device settings look? Where this lives in Settings is decided later.",
+   "notice": "Shows only once you have a second device. Every chat stays listed either way. Relay starts on. Explanations are drafts.",
+   "variants": [
+    {
+     "id": "a-tabs",
+     "label": "Two tabs",
+     "crop": "settings/mesh-storage#a-phone@panel",
+     "summary": "Two-part switch with its explanation under it. Relay is a separate row.",
+     "risk": "The explanation changes as you switch."
+    },
+    {
+     "id": "b-switch",
+     "label": "One switch",
+     "crop": "settings/mesh-storage#b-phone@panel",
+     "summary": "One switch: Keep everything on this device. Off means recent chats only.",
+     "risk": "The off choice has no name of its own."
+    },
+    {
+     "id": "c-list",
+     "label": "Two boxed choices",
+     "crop": "settings/mesh-storage#c-phone@panel",
+     "summary": "Each choice is its own box with its own explanation.",
+     "risk": "The tallest of the three."
+    }
+   ]
+  },
+  {
+   "id": "C-8",
+   "surface": "Settings",
+   "path": "Settings, sync between devices (computer)",
+   "headline": "On your computer: the same two settings.",
+   "notice": "Shows only once you have a second device. Every chat stays listed either way. Relay starts on. Explanations are drafts.",
+   "variants": [
+    {
+     "id": "a-tabs",
+     "label": "Two tabs",
+     "crop": "settings/mesh-storage#a@panel",
+     "summary": "Two-part switch with its explanation under it. Relay is a separate row.",
+     "risk": "The explanation changes as you switch."
+    },
+    {
+     "id": "b-switch",
+     "label": "One switch",
+     "crop": "settings/mesh-storage#b@panel",
+     "summary": "One switch: Keep everything on this device. Off means recent chats only.",
+     "risk": "The off choice has no name of its own."
+    },
+    {
+     "id": "c-list",
+     "label": "Two boxed choices",
+     "crop": "settings/mesh-storage#c@panel",
+     "summary": "Each choice is its own box with its own explanation.",
+     "risk": "The tallest of the three."
+    }
+   ]
+  }
+ ]
+}
