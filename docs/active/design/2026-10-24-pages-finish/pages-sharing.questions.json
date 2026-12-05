@@ -171,7 +171,7 @@
    "notice": "Anyone can publish anything. The protection is the label, the permission questions on install, and the rules on the next cards.",
    "yes": "Holds",
    "no": "Fails",
-   "resolved": "Recorded. \"Not reviewed\" is the first step of the ladder you chose in November: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. The automatic steps arrive with the marketplace work."
+   "resolved": "Recorded. This is the first step of the ladder you chose in November: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. The exact word on the label is asked two pages on."
   },
   {
    "id": "S-permissions",
@@ -198,7 +198,7 @@
   {
    "id": "P-scope",
    "page": "Sharing: what is still undecided",
-   "intro": "Two questions about private sharing, and how much to build now.",
+   "intro": "Private sharing, how much to build now, when public sharing opens, and the label.",
    "stage": "understanding"
   },
   {
@@ -342,6 +342,95 @@
      ],
      "cons": [
       "Nobody can share a page until the redesign is built, which has not started."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-public-wait",
+   "words": true,
+   "surface": "Sharing",
+   "path": "When public sharing opens",
+   "headline": "Should public page sharing wait for the safer web address?",
+   "today": "A planned piece of work moves everything people publish onto its own separate web address, so a harmful page cannot reach YouCoded's own site or accounts. It is not built. The marketplace design says public page sharing waits for it.",
+   "checked": "From the marketplace design draft of November 14 and the work item for the separate address.",
+   "problem": "You decided shared pages may carry programs. That makes a harmful public page more dangerous, so the wait matters more. But waiting means nobody can publish a page publicly until that other work is finished.",
+   "proposal": "Build public and private sharing now. Open private sharing at release; switch public sharing on when the separate address is ready.",
+   "options": [
+    {
+     "id": "private-first",
+     "label": "Private first, public when the address is ready",
+     "recommended": true,
+     "summary": "At release you can send pages to chosen people. The public Publish button appears later.",
+     "pros": [
+      "Pages from strangers never arrive before the protection does.",
+      "Sharing with friends is not held up."
+     ],
+     "cons": [
+      "No public page listings at release, for an unknown time.",
+      "The marketplace opens without community pages."
+     ]
+    },
+    {
+     "id": "both-now",
+     "label": "Public and private together",
+     "summary": "Anyone can publish publicly at release, labelled and with the install warnings.",
+     "pros": [
+      "Pages are shareable with everyone from day one."
+     ],
+     "cons": [
+      "Protection rests on the label, warnings and permission questions alone.",
+      "One harmful page early could cost trust in the whole marketplace."
+     ]
+    },
+    {
+     "id": "all-wait",
+     "label": "All sharing waits",
+     "summary": "Neither public nor private sharing opens until the separate address exists.",
+     "pros": [
+      "Simplest promise: nothing shared until it is as safe as planned."
+     ],
+     "cons": [
+      "Pages cannot be shared at all at release.",
+      "Private sharing between friends gains little from the separate address."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-label",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The safety label",
+   "headline": "What should the label on an unchecked shared page say?",
+   "today": "The marketplace already labels things nobody has looked at \"Not checked\". Your safety ladder from November reads: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. For pages you said \"publish as not reviewed\".",
+   "checked": "From the app's code and your November marketplace answers, 2026-12-04.",
+   "problem": "Two labels for the same thing would confuse people. And \"Reviewed\" is already the name of a later step, so \"Not reviewed\" could sit on a page that has passed the automatic check.",
+   "proposal": "Use \"Not checked\", the word the app and your ladder already use.",
+   "options": [
+    {
+     "id": "not-checked",
+     "label": "\"Not checked\"",
+     "recommended": true,
+     "summary": "Pages carry the same label as everything else in the marketplace.",
+     "pros": [
+      "One word means one thing everywhere.",
+      "Nothing already in the app has to be renamed."
+     ],
+     "cons": [
+      "It is not the phrase you used for pages in October."
+     ]
+    },
+    {
+     "id": "not-reviewed",
+     "label": "\"Not reviewed\"",
+     "summary": "Pages say \"Not reviewed\"; the rest of the marketplace is renamed to match.",
+     "pros": [
+      "Your own words."
+     ],
+     "cons": [
+      "Clashes with the later \"Reviewed (by an AI)\" step, which would need a new name.",
+      "Existing marketplace labels change, which people may notice."
      ]
     }
    ]
