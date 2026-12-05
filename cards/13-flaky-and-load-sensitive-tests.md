@@ -13,7 +13,7 @@ area: Workspace
 ---
 Progress
 Done: perf-lab stall-core flaky test fixed (youcoded-dev PR #389, 3684aa924)
-Next: Not decided
+Next: Dev tools leave temp folders behind: after 8 days' uptime /tmp (RAM-backed) held ~20,000 leftover folders (youcoded-shoot, deck-render, ui-probe, cs-read, rep-*, yc-pin, delegation-ledger, perm-store, triggers, harness-eval-plan …) plus 17 GB of Claude Code task output; on 2026-12-05 it filled to 61 GB/100% and broke other work. Each tool should delete its own temp dir when done (or use one shared, swept folder). Destin: "it doesn't seem like we should've gotten to this point"
 Blocked: Nothing
 
 Chats
