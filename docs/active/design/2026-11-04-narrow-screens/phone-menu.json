@@ -232,7 +232,7 @@
   {
    "id": "PD-1",
    "page": "The menu, drawn",
-   "intro": "Reworked again from your notes. The menu changed the most: search and New session now float at the bottom.",
+   "intro": "The top bar is settled. One more look at the menu's floating buttons.",
    "stage": "design"
   },
   {
@@ -268,13 +268,13 @@
    "path": "Tap the name at top left",
    "words": true,
    "headline": "Is the menu right now?",
-   "reopened": "You approved the menu but marked five things: the title, moving search and New session to the bottom, the tiles' outline, a gap, and long tile names.",
-   "picture": "images/phone-menu/menu-5.png",
+   "reopened": "You asked for both floating buttons smaller, search shrunk to New session's size, and chats scrolling behind them, fading only near the line above the tiles.",
+   "picture": "images/phone-menu/menu-6.png",
    "caption": "The redrawn menu, in the practice app.",
-   "today": "The last version said Chats at the top, had search and New session under the title, borderless tiles, and long tile names cut off with dots.",
-   "checked": "Compared with the shared popup header and the guide's Card levels and Spacing sections; photographed in the practice app on 2026-12-04.",
-   "problem": "The header was a close copy of the popup header, not the same one. Its spacing differed slightly. The tiles lacked the card outline other cards have, and long names were cut off.",
-   "proposal": "The title reads YouCoded, in the popups' own header. Search and New session float at the bottom, equal size, 6 pixels apart; chats fade out under them. Tiles wear the usual card outline. Long names drop a size and wrap to two lines; icons stay put. The tile row's line has 8 pixels each side, the guide's small step.",
+   "today": "The last version made both 40 pixels tall, growing New session to match search, and faded the chats out above the buttons.",
+   "checked": "Measured both controls in the practice app's photograph on 2026-12-05.",
+   "problem": "The buttons were too big, and the fade hid the chats sooner than you wanted.",
+   "proposal": "Both are New session's usual 30 pixels tall. Chats scroll behind them, show in the gaps, and fade only near the line above the tiles. The search text stays its phone size: smaller makes iPhones zoom the page when you tap it.",
    "reuse": {
     "from": [
      "phone Settings' header",
@@ -289,8 +289,7 @@
     "note": "Session rows stay plain rows, as the guide asks for switchers."
    },
    "yes": "Right",
-   "no": "Not yet",
-   "reframed": "Answered on the card: the header is now the very same one every popup uses, and gaps follow the guide's spacing steps."
+   "no": "Not yet"
   },
   {
    "id": "D-3",
