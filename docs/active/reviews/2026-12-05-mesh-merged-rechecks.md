@@ -83,3 +83,46 @@ App head after all fixes: `4042732e2`; `verify.sh --full` passed
   (assertions now print what the sweep kept and why); "two hostile roster devices"
   spreads 125 to 160 virtual seconds between runs (bound restored to 220);
   the join kill sweep tolerates up to 8 fewer file operations than calibration.
+
+## "Continue here" engine (`.../takeover-review`), added later the same day
+
+Scope: `mesh/{become-host,transcript-place,new-chat}.ts`, `Replicator.startOver`, the
+set-of-one rule, host summaries. App head after fixes `ab5ba8802`; `verify.sh --full`
+passed (`scratch/verify-20261205-152951-3920244`, 27,458 tests).
+
+- Held: path safety (19 traversal shapes, hostile project paths), kill at every file
+  operation of the transcript write, session-id rewrite fuzz, summaries, feed after a
+  lost feed folder.
+- HIGH: "Start this chat over" skipped the leftover when a peer merely claimed the
+  same head. Fixed: the leftover is always kept and shown or hidden only by local
+  content comparison, after the fresh copy has been quiet for 30 s.
+- MEDIUM: "Continue in a new chat" journaled and froze before copying; a line it
+  could not rewrite left it half-made. Fixed: dry pass first; byte-level rewrite; a
+  top-level id named twice is refused by name.
+- MEDIUM: after A to B to C to B, B resumed its own older file. Fixed: a differing,
+  read-only or torn file is never replaced; the chat is placed beside it under a fresh
+  file name (lines verbatim), journaled first; `hostStatus.beside` carries
+  `nameDiffersFromLines` and `lineSessionId`.
+- MEDIUM: the in-use guard failed open with no app bridge. Fixed: unknown = in use.
+- Found by the full check, not the reviewer: a kill between creating the takeover
+  child version and writing the placement journal let the feed read the old file
+  first at restart (two generations). Fixed: journal first; recovery before the feed.
+- Accepted: a write by an outside program in the microseconds between the last scan
+  and the rename can be lost.
+- UNPROVEN, needs a dev instance: whether the assistant resumes a file whose name
+  differs from the session id inside its lines (the beside case), and whether a
+  "new chat" copy resumes.
+- Not built: the app-side resume call (IPC/renderer); screens.
+
+## Test reliability (later the same day)
+
+- Storage sweep: a slow-but-alive anchor answered just after the fixed 2 s wait, so
+  the sweep skipped the let-go (safe, misleading name). `waitForAnswers` now waits
+  up to three more waits for a device that said it is an anchor.
+- Join kill sweep: background link saves were counted; now excluded, crash points
+  fixed at 25 (joiner) and 19 (companion), tolerance removed.
+- Mesh tests left about 300,000 temp folders in /tmp (filled a 61 GB tmpfs).
+  `tests/setup-mesh-temp-cleanup.ts` removes them per file; `temp-cleanup.test.ts`
+  guards it.
+- "Two hostile roster devices" spread (125 to 160 virtual s) comes from real-time
+  races in the test world; bound 175 from about 60 runs. Not made deterministic.
