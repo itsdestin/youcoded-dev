@@ -1,0 +1,242 @@
+[
+ {
+  "shape": "user (typed prompt)",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "user (tool_result)",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "user isCompactSummary",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "user isMeta",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "user isSidechain",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "assistant text",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "assistant tool_use",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "assistant thinking",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "system compact_boundary",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "system local_command",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "system turn_duration",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "system api_error",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "system informational",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment queued_command prompt (typed while busy)",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment queued_command task-notification",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment hook_success",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment file (@mention content)",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment edited_text_file",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "attachment image",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "queue-operation enqueue",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "queue-operation dequeue",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "summary (old-style title line)",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "custom-title (rename)",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "ai-title",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "agent-name",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "last-prompt",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "permission-mode",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "file-history-snapshot",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "progress",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "pr-link",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "tag",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "JSON object with no type",
+  "runtime": "claude-code",
+  "inConversationChain": false
+ },
+ {
+  "shape": "invalid JSON (torn)",
+  "runtime": "claude-code",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native header (no type)",
+  "runtime": "native",
+  "inConversationChain": false
+ },
+ {
+  "shape": "native user-message",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native assistant-text",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native tool-use",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native tool-result",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native assistant-thinking",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native turn-complete",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native user-interrupt",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native compact-summary",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native context-clear",
+  "runtime": "native",
+  "inConversationChain": true
+ },
+ {
+  "shape": "native model-switch",
+  "runtime": "native",
+  "inConversationChain": false
+ },
+ {
+  "shape": "native skill-invoked",
+  "runtime": "native",
+  "inConversationChain": false
+ },
+ {
+  "shape": "native subagent-usage",
+  "runtime": "native",
+  "inConversationChain": false
+ },
+ {
+  "shape": "native background-task",
+  "runtime": "native",
+  "inConversationChain": false
+ },
+ {
+  "shape": "native replay-complete",
+  "runtime": "native",
+  "inConversationChain": false
+ }
+]
