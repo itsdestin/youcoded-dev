@@ -15,4 +15,4 @@ Blocked: nothing.
 Chats
 
 From the market gap review (2026-12-05)
-Widen to downloaded projects and documents: treat them as untrusted and ask "do you trust this folder?" in the YouCoded engine (G86). Source: market gap review, docs/active/design/2026-12-04-market-gap-review/ on branch session/market-gap-review (deck answers 2026-12-05).
+Widen to downloaded projects and documents: treat them as untrusted and ask "do you trust this folder?" in the YouCoded engine (G86). Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).

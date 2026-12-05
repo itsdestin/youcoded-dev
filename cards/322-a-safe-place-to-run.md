@@ -10,7 +10,7 @@ why: G44 "all items in this vein that would make sense to discuss/build together
 ---
 Progress
 Done: nothing yet.
-Next: plan it. Source: market gap review, docs/active/design/2026-12-04-market-gap-review/ on branch session/market-gap-review (deck answers 2026-12-05).
+Next: plan it. Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).
 Blocked: nothing.
 
 Chats
