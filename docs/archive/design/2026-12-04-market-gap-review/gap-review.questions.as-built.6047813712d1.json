@@ -1,0 +1,3614 @@
+{
+ "title": "Where YouCoded falls short of the market, and what to do about it",
+ "key": "market-gap-review",
+ "out": "gap-review.questions.html",
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "steps": [
+  {
+   "id": "P-0",
+   "page": "How I understand this",
+   "intro": "117 gaps found against the AI-assistant market. These are facts first; the questions start on the next page."
+  },
+  {
+   "id": "F-0a",
+   "words": true,
+   "surface": "Whole product",
+   "path": "The gap review of 2026-12-04",
+   "headline": "What I did and how to read the questions",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-0a-1",
+     "call": "I compared YouCoded with the AI-assistant market and found 117 gaps and ideas.",
+     "why": "Each was checked against the roadmap cards, plans and unfinished work branches on 2026-12-04."
+    },
+    {
+     "id": "F-0a-2",
+     "call": "You are asked about gaps nobody has decided on.",
+     "why": "Meaning: not looked at, only a vision idea, parked, or waiting on you, at High or Medium impact."
+    },
+    {
+     "id": "F-0a-3",
+     "call": "Small items are grouped into one \"tick the ones to card\" question per page.",
+     "why": "Each page ends with what is already covered, so you can see it needs no answer."
+    },
+    {
+     "id": "F-0a-4",
+     "call": "Already-covered gaps with a big High-impact remainder are asked about the remainder only.",
+     "why": "For example the iPhone app, scheduled tasks and the Mesh super-host."
+    }
+   ]
+  },
+  {
+   "id": "F-0b",
+   "words": true,
+   "surface": "Whole product",
+   "path": "The gap review of 2026-12-04",
+   "headline": "Where the 117 gaps stand today",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-0b-1",
+     "call": "Nobody had looked at it: 23",
+     "why": "No card, plan or branch mentions it."
+    },
+    {
+     "id": "F-0b-2",
+     "call": "Only an idea in the vision: 5",
+     "why": "Written in the vision, with no card."
+    },
+    {
+     "id": "F-0b-3",
+     "call": "Known but parked: 32",
+     "why": "A card exists but it is parked."
+    },
+    {
+     "id": "F-0b-4",
+     "call": "Waiting on a decision of yours: 5",
+     "why": "Blocked until you or the company decide."
+    },
+    {
+     "id": "F-0b-5",
+     "call": "Being built now: 12",
+     "why": "Active work on a branch."
+    },
+    {
+     "id": "F-0b-6",
+     "call": "Built but not released: 5",
+     "why": "Code exists but is not in the main app."
+    },
+    {
+     "id": "F-0b-7",
+     "call": "Being designed: 6",
+     "why": "A design exists; no code."
+    },
+    {
+     "id": "F-0b-8",
+     "call": "Planned on a card: 20",
+     "why": "A card is planned, not built."
+    },
+    {
+     "id": "F-0b-9",
+     "call": "Already done: 6",
+     "why": "Already on the main branch, at least partly."
+    },
+    {
+     "id": "F-0b-10",
+     "call": "You decided against: 2",
+     "why": "You chose to keep things as they are."
+    },
+    {
+     "id": "F-0b-11",
+     "call": "Audit claim corrected: 1",
+     "why": "The earlier audit was wrong or out of date."
+    }
+   ]
+  },
+  {
+   "id": "F-0c",
+   "words": true,
+   "surface": "Whole product",
+   "path": "Work already in flight",
+   "headline": "The big efforts that close many gaps on their own",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-0c-1",
+     "call": "The Mesh (account-free sync and the super-host)",
+     "why": "Nearly done, not merged. Closes most of chat sync without GitHub, the phone handoff rewrite, and the always-on host."
+    },
+    {
+     "id": "F-0c-2",
+     "call": "Pages finish and automations",
+     "why": "Built, not merged. Brings Pages versions, scheduled tasks, a view of automations and phone access to them."
+    },
+    {
+     "id": "F-0c-3",
+     "call": "The iPhone app",
+     "why": "Underway on its own branch. Waits on Apple steps only you can do."
+    },
+    {
+     "id": "F-0c-4",
+     "call": "Read-aloud and media creation",
+     "why": "Being designed. Picture creation first, then read-aloud, then video."
+    },
+    {
+     "id": "F-0c-5",
+     "call": "The marketplace rebuild and publishing without GitHub",
+     "why": "In design. Trust levels, permissions labels and one sign-in to publish."
+    },
+    {
+     "id": "F-0c-6",
+     "call": "The plan-before-acting card",
+     "why": "Built on a side branch, shelved into a workflow builder. Would close part of the review and plan-mode gaps."
+    },
+    {
+     "id": "F-0c-7",
+     "call": "Safety and quality work",
+     "why": "Ask-first web visits are on the main branch; a test rebuild and release walk-through robot are on a branch."
+    }
+   ]
+  },
+  {
+   "id": "P-1",
+   "page": "Phones, computers and ways in",
+   "intro": "How people get YouCoded onto a device and reach it from another."
+  },
+  {
+   "id": "G01",
+   "words": true,
+   "surface": "iPhone app",
+   "path": "Not in the app yet; built on a side branch",
+   "headline": "The iPhone app is built but stuck on Apple steps only you can do. Unblock them?",
+   "today": "An iPhone app exists on an unreleased work branch and test builds can be made. It has never run on a real iPhone: Apple does not know about it yet, and the Apple sign-in only works from the main branch. Both steps are yours.",
+   "checked": "Read the roadmap card and the iPhone work branch (29 commits ahead, last 2026-12-04) on 2026-12-04.",
+   "problem": "Until then iPhone owners cannot use YouCoded at all, while Claude, ChatGPT and Gemini all have iPhone apps. There is also no iPad version.",
+   "proposal": "Do the Apple registration so a first test build reaches a real iPhone. Pairing with the Mesh and iPad stay later steps.",
+   "options": [
+    {
+     "id": "G01-o1",
+     "label": "Do the Apple steps now",
+     "pros": [
+      "A real iPhone test shows what is truly missing.",
+      "Closes the biggest audience gap."
+     ],
+     "cons": [
+      "Takes your time with Apple accounts.",
+      "Bugs found on a real phone add work."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G01-o2",
+     "label": "Wait for the Mesh first",
+     "pros": [
+      "iPhone launches with chat sync already working."
+     ],
+     "cons": [
+      "iPhone owners wait longer.",
+      "Apple steps may pile up later."
+     ]
+    },
+    {
+     "id": "G01-o3",
+     "label": "Pause the iPhone app",
+     "pros": [
+      "Frees effort for the desktop and Android."
+     ],
+     "cons": [
+      "Leaves half the phone market out.",
+      "Branch work goes stale."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G03",
+   "words": true,
+   "surface": "Android app",
+   "path": "Settings, updates",
+   "headline": "Android phones never update themselves. What should an Android user get?",
+   "today": "The desktop app updates itself. The Android app does not: people must re-download it by hand. No decision has been made about a Google Play listing, and the roadmap says a security fix ships only with the next big release.",
+   "checked": "Read roadmap cards 1, 31 and 219, and the release notes, on 2026-12-04.",
+   "problem": "A phone running an assistant that can act for you may never get a security fix. Every store app updates itself.",
+   "proposal": "At minimum, add an in-app \"update available\" prompt that links to the new file. A Google Play listing is a separate, bigger decision.",
+   "options": [
+    {
+     "id": "G03-o1",
+     "label": "Add an update prompt",
+     "pros": [
+      "Phone users hear about fixes within a day.",
+      "Works without a store listing."
+     ],
+     "cons": [
+      "Still a manual download.",
+      "Some people ignore prompts."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G03-o2",
+     "label": "List on Google Play",
+     "pros": [
+      "Fully automatic updates and a trusted look."
+     ],
+     "cons": [
+      "Needs the company paperwork first.",
+      "Google will require verified developers from 2027."
+     ]
+    },
+    {
+     "id": "G03-o3",
+     "label": "Leave it as is",
+     "pros": [
+      "Nothing to build now."
+     ],
+     "cons": [
+      "Security fixes may never reach phones.",
+      "Looks unprofessional."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G04",
+   "words": true,
+   "surface": "Desktop downloads",
+   "path": "The download page and installers",
+   "headline": "Desktop only comes as a direct download. Should it also be in app stores?",
+   "today": "Windows and Mac installers are signed now, but they are not yet in a public release. There is an Arch Linux package that is waiting on an account sign-up. There is no Microsoft Store, Mac App Store, winget, Homebrew or Flathub listing.",
+   "checked": "Read cards 28, 183 and 186 and the release guide on 2026-12-04. The \"unsigned\" warning in the audit is out of date.",
+   "problem": "First-install trust is where non-technical people give up. Competitors ship through normal channels.",
+   "proposal": "Ship the signed release first, then add the easy listings (winget, Homebrew). Treat the two big stores as a later project.",
+   "options": [
+    {
+     "id": "G04-o1",
+     "label": "Release signed, then easy listings",
+     "pros": [
+      "Removes the \"unknown publisher\" warning.",
+      "Cheap listings reach many people."
+     ],
+     "cons": [
+      "Needs a public release first.",
+      "Each listing is one more thing to maintain."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G04-o2",
+     "label": "Aim for the big stores",
+     "pros": [
+      "Highest trust for ordinary users."
+     ],
+     "cons": [
+      "Store review rules may clash with an app that runs programs.",
+      "Slow and costly."
+     ]
+    },
+    {
+     "id": "G04-o3",
+     "label": "Keep direct downloads",
+     "pros": [
+      "Nothing new to maintain."
+     ],
+     "cons": [
+      "Newcomers keep meeting warnings.",
+      "Harder to find."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G05",
+   "words": true,
+   "surface": "Phone remote",
+   "path": "Settings, remote access",
+   "headline": "Controlling your computer from your phone needs Tailscale. How should phones reach it?",
+   "today": "To use your computer from your phone you must install and sign in to a separate networking app (Tailscale) on both devices. YouCoded has no way of its own to connect them.",
+   "checked": "Read card 119, the remote-access design notes and the code that refuses to start without Tailscale, on 2026-12-04.",
+   "problem": "The vision treats a separate networking app as a wall. Claude and ChatGPT just let you sign in. The Mesh relay only moves chats and files, not remote control.",
+   "proposal": "Design a \"sign in with a YouCoded account\" route. Keep Tailscale as the choice for people who want no account.",
+   "options": [
+    {
+     "id": "G05-o1",
+     "label": "Add sign-in reach, keep Tailscale",
+     "pros": [
+      "No extra app to install.",
+      "Tailscale users lose nothing."
+     ],
+     "cons": [
+      "Needs a YouCoded-run relay and an account.",
+      "Account becomes a dependency."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G05-o2",
+     "label": "Use your own super-host",
+     "pros": [
+      "No vendor server in the middle."
+     ],
+     "cons": [
+      "Needs a spare always-on device.",
+      "Harder for newcomers."
+     ]
+    },
+    {
+     "id": "G05-o3",
+     "label": "Keep Tailscale only",
+     "pros": [
+      "Nothing to build; no account needed."
+     ],
+     "cons": [
+      "Newcomers hit a wall.",
+      "Phone remote stays niche."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G08",
+   "words": true,
+   "surface": "Chat apps",
+   "path": "Not in the app yet",
+   "headline": "Should you be able to message your assistant from Telegram, WhatsApp or Slack?",
+   "today": "You can only talk to the assistant by opening YouCoded. A parked card would send automation results to Telegram, Discord or email, but one way only. There is no way to chat back and forth.",
+   "checked": "Read cards 86, 206 and 244 on 2026-12-04; no card covers two-way chat apps.",
+   "problem": "Competitors such as OpenClaw reach 20 or more chat apps. A message from where you already live is the easiest way to use an always-on assistant.",
+   "proposal": "Start with one app (Telegram, easiest for bots) once scheduled tasks ship. Add others based on use.",
+   "options": [
+    {
+     "id": "G08-o1",
+     "label": "Card it, start with Telegram",
+     "pros": [
+      "Easy first step; free bot system.",
+      "Pairs well with scheduled tasks."
+     ],
+     "cons": [
+      "Messages pass through a third party.",
+      "Needs the computer or a super-host on."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G08-o2",
+     "label": "Start now",
+     "pros": [
+      "Fast reach into daily life."
+     ],
+     "cons": [
+      "Scheduled tasks are not released yet.",
+      "Safety limits must come first."
+     ]
+    },
+    {
+     "id": "G08-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "Avoids a new safety surface."
+     ],
+     "cons": [
+      "Competitors keep that lead."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G09",
+   "words": true,
+   "surface": "Outside the app",
+   "path": "Not in the app yet",
+   "headline": "Should other programs or shortcuts be able to start a YouCoded task?",
+   "today": "Nothing outside the app can start a YouCoded task. There is no command line, no shortcut hook and no way for another program to ask for work. A hidden engine exists but only serves the phone.",
+   "checked": "Searched cards, docs and unmerged branches on 2026-12-04; only internal test tools turned up.",
+   "problem": "Most people will never need it, but shortcuts, automations and builders who want to run YouCoded from their own tools need it.",
+   "proposal": "Offer a simple \"run this request\" entry point, off by default, after the safety questions on remote use are settled.",
+   "options": [
+    {
+     "id": "G09-o1",
+     "label": "Card it for later",
+     "pros": [
+      "Becomes the base for shortcuts and automations."
+     ],
+     "cons": [
+      "Little benefit to most users.",
+      "Off-by-default means a settings choice."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G09-o2",
+     "label": "Start now",
+     "pros": [
+      "Power users get it quickly."
+     ],
+     "cons": [
+      "Opens another way in that must be secured."
+     ]
+    },
+    {
+     "id": "G09-o3",
+     "label": "Decide against",
+     "pros": [
+      "Less to defend."
+     ],
+     "cons": [
+      "Builders cannot connect their own tools."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G10",
+   "words": true,
+   "surface": "First run",
+   "path": "First-run screen, choosing an AI",
+   "headline": "A new user with no AI subscription must find a key or download a model. Offer a free start?",
+   "today": "Someone without a Claude or ChatGPT plan must make an OpenRouter account and add credit, paste a key, or download a model that depends on their hardware. The vision lists a free good-enough model, but no card builds it.",
+   "checked": "Read the vision notes and cards 86, 45, 47, 176 and 262; code in the first-run screen read 2026-12-04, not tested live.",
+   "problem": "Cost and sign-in are the biggest first-run drop-off. ChatGPT, Gemini and Claude all work free the moment you open them.",
+   "proposal": "Decide how a no-cost start works: a small free hosted model, a one-click local model, or a free sign-in credit. Then design the first run around it.",
+   "options": [
+    {
+     "id": "G10-o1",
+     "label": "One-click local model first",
+     "pros": [
+      "No account, private, fits the vision."
+     ],
+     "cons": [
+      "Slow or weak on old computers.",
+      "Download is large."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G10-o2",
+     "label": "A free hosted model",
+     "pros": [
+      "Works instantly on any device."
+     ],
+     "cons": [
+      "YouCoded pays the bill.",
+      "Needs limits and abuse protection."
+     ]
+    },
+    {
+     "id": "G10-o3",
+     "label": "Leave it as is",
+     "pros": [
+      "No cost to the company."
+     ],
+     "cons": [
+      "Newcomers without a plan stop at the first screen."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Phones, computers and ways in",
+   "path": "Several places",
+   "headline": "Should \"older android phones\" become a roadmap card?",
+   "today": "The app installs only on 64-bit phones with Android 9 or later; older phones, some tablets and Chromebooks cannot.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Low impact: it helps a few people and is not urgent.",
+   "proposal": "Yes makes a card so it is not lost. No leaves it unrecorded."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Phones, computers and ways in",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-1-1",
+     "call": "Phone and browser screens are cut down",
+     "why": "Planned. A phone can now answer the assistant browser's approval card. Live browser view, git and voice on the phone have no build."
+    },
+    {
+     "id": "F-1-2",
+     "call": "Android feature holes",
+     "why": "Planned. The empty Local models page is already fixed. Browser, PDF and Office on the phone are only hidden, not built."
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "Everyday chatting",
+   "intro": "Finding, keeping, reviewing and sharing your conversations."
+  },
+  {
+   "id": "G11",
+   "words": true,
+   "surface": "Chat search",
+   "path": "Resume browser, search box",
+   "headline": "You cannot find a chat by a phrase inside it. Build search of chat text?",
+   "today": "Searching old chats matches only names, folders, notes and tags. A phrase you remember from inside a chat finds nothing unless you ask the assistant to dig. A search index already exists on desktop. On the phone, deep search says it is not available.",
+   "checked": "Read card 3 and the 2026-08 chat-search design on 2026-12-04; nothing built yet.",
+   "problem": "Finding \"that chat where we fixed the printer\" is core to a chat app. ChatGPT, Cursor and others search every message.",
+   "proposal": "Use the existing index so the search box also matches words inside chats on desktop, then bring it to the phone.",
+   "options": [
+    {
+     "id": "G11-o1",
+     "label": "Start it now",
+     "pros": [
+      "The index already exists, so it is a short step.",
+      "Fixes a daily annoyance."
+     ],
+     "cons": [
+      "Needs a phone version later.",
+      "Index can grow large."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G11-o2",
+     "label": "Card it at higher priority",
+     "pros": [
+      "Waits for a better slot."
+     ],
+     "cons": [
+      "It is already planned with no date."
+     ]
+    },
+    {
+     "id": "G11-o3",
+     "label": "Keep it as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "People keep losing old chats."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G12",
+   "words": true,
+   "surface": "Chat",
+   "path": "Inside a conversation",
+   "headline": "A wrong turn in a chat cannot be undone. Add branch or rewind?",
+   "today": "If the conversation goes wrong, you start again or live with it. There is no \"go back to here and try differently\" and no way to split a chat in two. Only work files have version history, not chats.",
+   "checked": "Searched cards, docs and unmerged branches for rewind, branch and fork on 2026-12-04; nothing relevant.",
+   "problem": "People constantly want to go back and try again. Claude Code, Pi and OpenCode all let you.",
+   "proposal": "Let you pick an earlier message and continue from there as a copy, leaving the old chat intact.",
+   "options": [
+    {
+     "id": "G12-o1",
+     "label": "Card it, copy-from-here first",
+     "pros": [
+      "Simple to understand; nothing is lost.",
+      "Builds on existing chat files."
+     ],
+     "cons": [
+      "Chat list gets busier with copies."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G12-o2",
+     "label": "Start now",
+     "pros": [
+      "A visible, loved feature."
+     ],
+     "cons": [
+      "Medium to large effort.",
+      "Sync with the Mesh must be thought through."
+     ]
+    },
+    {
+     "id": "G12-o3",
+     "label": "Decide against",
+     "pros": [
+      "Keeps the chat simple."
+     ],
+     "cons": [
+      "Behind rivals on a basic ability."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G13",
+   "words": true,
+   "surface": "Chat",
+   "path": "Your sent messages",
+   "headline": "Should you be able to edit an earlier message and resend it?",
+   "today": "A typo in a message you already sent stays forever. Only messages still waiting in the queue can be edited.",
+   "checked": "Searched cards and docs for edit and resend on 2026-12-04; only the queued-message editing exists.",
+   "problem": "ChatGPT and Claude let you edit and rerun. Without it, small mistakes mean starting over.",
+   "proposal": "Offer edit-and-resend on your last few messages, and tie it to the branch idea so the old reply is kept.",
+   "options": [
+    {
+     "id": "G13-o1",
+     "label": "Card it with branching",
+     "pros": [
+      "Both fixes share one design."
+     ],
+     "cons": [
+      "Delays until branching is chosen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G13-o2",
+     "label": "Start now alone",
+     "pros": [
+      "Quick relief for typos."
+     ],
+     "cons": [
+      "Without branching the old reply must be thrown away."
+     ]
+    },
+    {
+     "id": "G13-o3",
+     "label": "Decide against",
+     "pros": [
+      "Nothing to build."
+     ],
+     "cons": [
+      "Typos stay forever."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G14",
+   "words": true,
+   "surface": "Chat",
+   "path": "Chat menu",
+   "headline": "Should one chat be saveable as a document you can keep or share?",
+   "today": "Each chat lives on disk as a plain data file, but there is no \"save as document, PDF or markdown\" button. Your data is open but invisible to non-technical users.",
+   "checked": "Searched cards, docs and branches for export and save as on 2026-12-04; nothing.",
+   "problem": "Almost no competitor does this well, so it is a cheap way to lead and to prove \"you own your data\".",
+   "proposal": "Add a Save as document button in the chat menu producing a readable file.",
+   "options": [
+    {
+     "id": "G14-o1",
+     "label": "Start it now",
+     "pros": [
+      "Small job with a visible payoff.",
+      "Backs up the own-your-data claim."
+     ],
+     "cons": [
+      "Formatting tool output nicely takes care."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G14-o2",
+     "label": "Card it",
+     "pros": [
+      "Fits a later data batch with the export bundle."
+     ],
+     "cons": [
+      "Stays invisible meanwhile."
+     ]
+    },
+    {
+     "id": "G14-o3",
+     "label": "Decide against",
+     "pros": [
+      "Nothing to maintain."
+     ],
+     "cons": [
+      "Own-your-data stays a claim."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G15",
+   "words": true,
+   "surface": "Chat history",
+   "path": "Session list",
+   "headline": "You cannot delete a chat; you can only hide it. Add real delete?",
+   "today": "\"Complete\" hides a chat but keeps it in history and on your synced devices. A card that tidies helper chats is blocked waiting for a general delete feature that does not exist.",
+   "checked": "Read card 71 and the helper-chat investigation on 2026-12-04; no card owns delete itself.",
+   "problem": "A chat with private information stays everywhere. This clashes with \"your data is yours\" and delete must also remove synced copies and backups.",
+   "proposal": "Add delete with a short Recently deleted period, removing the chat from every paired device.",
+   "options": [
+    {
+     "id": "G15-o1",
+     "label": "Start it with Recently deleted",
+     "pros": [
+      "Gives a safety net against accidents.",
+      "Honours the privacy promise."
+     ],
+     "cons": [
+      "Must reach every device and backup.",
+      "Medium effort."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G15-o2",
+     "label": "Card it",
+     "pros": [
+      "Waits for Mesh sync to settle."
+     ],
+     "cons": [
+      "Privacy gap lingers."
+     ]
+    },
+    {
+     "id": "G15-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No new risk of lost chats."
+     ],
+     "cons": [
+      "Private chats cannot be removed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G20",
+   "words": true,
+   "surface": "Reviewing work",
+   "path": "Chat, work results",
+   "headline": "A plan card was built, then shelved. Should you be able to review plans and screenshots?",
+   "today": "A \"show me the plan, approve first\" card was fully built on a side branch, then folded into a workflow builder. Nothing is on the main branch. Document comments work only on files. Screenshots or recordings you can comment on do not exist.",
+   "checked": "Read card 74 and the plans branch (140 commits) on 2026-12-04; review decks are developer tools, not a product feature.",
+   "problem": "Antigravity lets non-developers review plans and screenshots like a document. It is the best fit for supervising an assistant.",
+   "proposal": "Bring a simple approve-the-plan card to everyday chats, and add comment-on-a-screenshot later.",
+   "options": [
+    {
+     "id": "G20-o1",
+     "label": "Start the plan card now",
+     "pros": [
+      "Already built; most of the work is done."
+     ],
+     "cons": [
+      "Designed for helper jobs, not simple chats."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G20-o2",
+     "label": "Card it with the workflow builder",
+     "pros": [
+      "One design for plans and workflows."
+     ],
+     "cons": [
+      "Waits longer."
+     ]
+    },
+    {
+     "id": "G20-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Non-developers keep reading raw tool cards."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G21",
+   "words": true,
+   "surface": "Side panel",
+   "path": "Document panel beside the chat",
+   "headline": "Should the assistant be able to open a live document that you both edit?",
+   "today": "The side panel shows files. The assistant cannot open a document there and revise it with you as you talk. An old Office design listed live assistant editing as an option, but no decision was made.",
+   "checked": "Searched cards and the 2026-09 Office design on 2026-12-04; adjacent, not decided.",
+   "problem": "Claude and ChatGPT both have a shared canvas. Office comments partly cover it on desktop.",
+   "proposal": "Decide whether a shared live document is wanted. If so, build it on the Office editor.",
+   "options": [
+    {
+     "id": "G21-o1",
+     "label": "Card it",
+     "pros": [
+      "Gives a clear decision point.",
+      "Builds on Office."
+     ],
+     "cons": [
+      "Not fast."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G21-o2",
+     "label": "Start now",
+     "pros": [
+      "Closes a visible gap."
+     ],
+     "cons": [
+      "Medium effort and many edge cases."
+     ]
+    },
+    {
+     "id": "G21-o3",
+     "label": "Decide against",
+     "pros": [
+      "Office comments are enough."
+     ],
+     "cons": [
+      "Behind rivals on canvas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G25",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Not in the app yet",
+   "headline": "Should families or small teams be able to share a project or chat space?",
+   "today": "Sync is single-person. You cannot share a project, page or chat space with a family member or colleague. Cards for sharing a document and for sharing Pages privately are parked or in design.",
+   "checked": "Read cards 86 and 202 and the Pages sharing design on 2026-12-04.",
+   "problem": "Families, classes and small teams are natural users, and the vision says \"built together\". Large effort and it pulls against pure local-first.",
+   "proposal": "Finish Pages and document sharing first, then decide whether whole shared spaces are worth it.",
+   "options": [
+    {
+     "id": "G25-o1",
+     "label": "Keep parked behind Pages sharing",
+     "pros": [
+      "Builds on what is already coming."
+     ],
+     "cons": [
+      "No shared space for a long time."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G25-o2",
+     "label": "Card it as a roadmap theme",
+     "pros": [
+      "Lets design start early."
+     ],
+     "cons": [
+      "Big and distracting while the basics settle."
+     ]
+    },
+    {
+     "id": "G25-o3",
+     "label": "Decide against",
+     "pros": [
+      "Stays one-person and simple."
+     ],
+     "cons": [
+      "Misses families and classrooms."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G26",
+   "words": true,
+   "surface": "First run",
+   "path": "The welcome tour",
+   "headline": "Should the first run end with you building something of your own?",
+   "today": "The nine-step tour explains the app. Nothing walks you through the central idea that you can change this app. The tour rebuild card fixes pointing and wording only.",
+   "checked": "Read card 214, the first-run card 86(e) and the vision notes on 2026-12-04.",
+   "problem": "The vision says everyone becomes a builder. If the first run never shows it, most people never find out.",
+   "proposal": "End the tour by helping the user make a tiny page or theme with the assistant.",
+   "options": [
+    {
+     "id": "G26-o1",
+     "label": "Card it, alongside the tour rebuild",
+     "pros": [
+      "One first-run redesign instead of two."
+     ],
+     "cons": [
+      "Retention effect is unproven."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G26-o2",
+     "label": "Start now",
+     "pros": [
+      "Shows the big idea immediately."
+     ],
+     "cons": [
+      "Longer first run may annoy some."
+     ]
+    },
+    {
+     "id": "G26-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "First run stays short."
+     ],
+     "cons": [
+      "The central promise stays hidden."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Everyday chatting",
+   "path": "Several places",
+   "pick": "several",
+   "headline": "Which of these small items should become roadmap cards?",
+   "today": "These are Low impact and nobody has carded them: share a chat by link; side-by-side chats; camera on the phone.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Each helps a few people and none is urgent, so they do not each get their own question.",
+   "proposal": "Tick any that should get a card. Leave the rest alone; they stay on the list.",
+   "options": [
+    {
+     "id": "L-2-1",
+     "label": "Share a chat by link",
+     "summary": "You can share skills and themes but not a conversation."
+    },
+    {
+     "id": "L-2-2",
+     "label": "Side-by-side chats",
+     "summary": "Several chats run, but you see one at a time."
+    },
+    {
+     "id": "L-2-3",
+     "label": "Camera on the phone",
+     "summary": "Attaching a photo goes through the file chooser, not the camera."
+    }
+   ]
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "Everyday chatting",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-2-1",
+     "call": "One screen for everything running",
+     "why": "Underway. Automations get their own view on the Pages branch; a screen for all chats and helpers together is not planned."
+    },
+    {
+     "id": "F-2-2",
+     "call": "A private chat that is not saved",
+     "why": "Planned on cards for private chats. What it keeps and leaves out is not decided and sync is not covered."
+    },
+    {
+     "id": "F-2-3",
+     "call": "Cost and usage shown to you",
+     "why": "Planned but parked on 2026-11-19. Usage stats design approved; no spending cap and desktop only."
+    },
+    {
+     "id": "F-2-4",
+     "call": "Pop-up when a task finishes",
+     "why": "Planned on a notifications card. Confirmed: the desktop app sends no system pop-ups today."
+    }
+   ]
+  },
+  {
+   "id": "P-3",
+   "page": "Voice and media",
+   "intro": "Speaking, listening and making pictures."
+  },
+  {
+   "id": "G28",
+   "words": true,
+   "surface": "Voice",
+   "path": "Chat input bar",
+   "headline": "You can dictate but not talk back and forth. Start live voice?",
+   "today": "You can speak your message and it types it. The assistant cannot speak back, so there is no conversation out loud. A roadmap card exists for live voice with a first step sketched on existing parts, but nothing is built.",
+   "checked": "Read card 272 on 2026-12-04; no design or code yet.",
+   "problem": "Live voice is the main consumer feature of the leading assistants, and ChatGPT is retiring its old voice modes in December.",
+   "proposal": "Build a first version using the local voice typing for hearing and the read-aloud voice for speaking, then improve speed.",
+   "options": [
+    {
+     "id": "G28-o1",
+     "label": "Card it after read-aloud",
+     "pros": [
+      "Read-aloud supplies half of the pieces.",
+      "Avoids rushing a big feature."
+     ],
+     "cons": [
+      "Rivals keep the lead for months."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G28-o2",
+     "label": "Start now",
+     "pros": [
+      "Answers the top consumer expectation."
+     ],
+     "cons": [
+      "Large effort; read-aloud is not built yet.",
+      "Needs a fast connection to feel natural."
+     ]
+    },
+    {
+     "id": "G28-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "Focus on the basics."
+     ],
+     "cons": [
+      "Voice-first users look elsewhere."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G30",
+   "words": true,
+   "surface": "Dictation",
+   "path": "Voice typing",
+   "headline": "Dictation has limits on browsers, languages and speed. Which should be fixed?",
+   "today": "Voice typing has no microphone in the phone browser tab, needs a large model download on desktop, works mainly in English, and re-listens to the whole recording many times a second. The browser part waits on a separate encryption card.",
+   "checked": "Read cards 117, 145 and 215 and the voice design on 2026-12-04.",
+   "problem": "Speech is a big speed and accessibility feature. Claude and Claude Code hold-to-dictate just work.",
+   "proposal": "Fix the browser microphone once encryption is in, and add a lighter fallback voice for slow computers. Languages follow the translation decision.",
+   "options": [
+    {
+     "id": "G30-o1",
+     "label": "Card the lighter fallback voice",
+     "pros": [
+      "Helps older computers and downloads."
+     ],
+     "cons": [
+      "Quality may be lower."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G30-o2",
+     "label": "Start now on everything",
+     "pros": [
+      "One sweep fixes all four limits."
+     ],
+     "cons": [
+      "Browser mic is blocked by encryption.",
+      "Language support is large."
+     ]
+    },
+    {
+     "id": "G30-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Dictation stays English and heavy."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G31",
+   "words": true,
+   "surface": "Voice",
+   "path": "Not in the app yet",
+   "headline": "Should a fully offline voice loop, nothing leaving your device, be a goal?",
+   "today": "Dictation already runs on your device on desktop. Nothing speaks back, and the vision lists local conversation but \"nothing leaves your device\" is not stated as a goal.",
+   "checked": "Read card 272 and the vision notes on 2026-12-04.",
+   "problem": "No competitor offers a fully offline open voice assistant. Apple leads on privacy; this could set YouCoded apart.",
+   "proposal": "Adopt it as a named goal for the live voice work, so each piece is chosen to stay on the device.",
+   "options": [
+    {
+     "id": "G31-o1",
+     "label": "Adopt it as a goal on the voice card",
+     "pros": [
+      "Free choice now; costs nothing to state.",
+      "Clear brand promise."
+     ],
+     "cons": [
+      "Local voices may sound less natural."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G31-o2",
+     "label": "Card it as its own project",
+     "pros": [
+      "Makes the goal visible."
+     ],
+     "cons": [
+      "Depends on read-aloud and live voice first."
+     ]
+    },
+    {
+     "id": "G31-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "Keeps options open."
+     ],
+     "cons": [
+      "Cloud voice may be chosen by default."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Voice and media",
+   "path": "Several places",
+   "headline": "Should \"show the assistant your camera or screen live\" become a roadmap card?",
+   "today": "Photos only; the assistant cannot watch.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Low impact: it helps a few people and is not urgent.",
+   "proposal": "Yes makes a card so it is not lost. No leaves it unrecorded."
+  },
+  {
+   "id": "F-3",
+   "words": true,
+   "surface": "Voice and media",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-3-1",
+     "call": "A read-aloud button",
+     "why": "Being designed. A preview exists on the media branch; the real voice and settings are not built."
+    },
+    {
+     "id": "F-3-2",
+     "call": "Making pictures from a chat",
+     "why": "Planned. Picture creation is first in the media card; nothing built yet."
+    }
+   ]
+  },
+  {
+   "id": "P-4",
+   "page": "What the assistant can do",
+   "intro": "The abilities and engines underneath each chat."
+  },
+  {
+   "id": "G33",
+   "words": true,
+   "surface": "YouCoded engine",
+   "path": "How the assistant runs tools",
+   "headline": "The assistant does one thing at a time. Allow it to do several at once?",
+   "today": "In YouCoded's own engine, tool calls run strictly one after another. A job that reads ten files or searches several things is slower than in Claude Code or Codex. The model settings already allow parallel calls.",
+   "checked": "Read the engine code that runs tool calls and searched cards and plans on 2026-12-04; no card.",
+   "problem": "Speed on everyday tasks is what people feel first.",
+   "proposal": "Run safe, read-only calls together and keep edits one at a time.",
+   "options": [
+    {
+     "id": "G33-o1",
+     "label": "Start it now",
+     "pros": [
+      "Visible speed-up on common jobs.",
+      "Small, contained change."
+     ],
+     "cons": [
+      "Needs care so results stay in order."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G33-o2",
+     "label": "Card it",
+     "pros": [
+      "Waits for the next engine batch."
+     ],
+     "cons": [
+      "Slower tasks meanwhile."
+     ]
+    },
+    {
+     "id": "G33-o3",
+     "label": "Decide against",
+     "pros": [
+      "Keeps behaviour simple."
+     ],
+     "cons": [
+      "Always behind rivals on speed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G35",
+   "words": true,
+   "surface": "Memory",
+   "path": "Not in the app yet",
+   "headline": "The assistant forgets you between chats. Build a memory you can see and edit?",
+   "today": "The assistant does not remember you between chats. \"Memory\" today means instruction files and skills. Claude Code's memory is only displayed, not editable. A parked card has a one-tap \"remember this?\" idea and the plan puts memory behind other steps.",
+   "checked": "Read cards 63 and the 2026-09 platform plan on 2026-12-04; nothing designed.",
+   "problem": "ChatGPT, Claude and Gemini all remember. A memory kept as plain files in your own storage would fit \"own your data\".",
+   "proposal": "Design a simple memory page: things it remembers, each viewable, editable and removable, kept as plain files.",
+   "options": [
+    {
+     "id": "G35-o1",
+     "label": "Card it as a design pass",
+     "pros": [
+      "Fits the own-your-data story.",
+      "Lets you see why it said what it said."
+     ],
+     "cons": [
+      "Far from a build today."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G35-o2",
+     "label": "Start now",
+     "pros": [
+      "Closes a gap users expect."
+     ],
+     "cons": [
+      "Needs version history first so bad memories can be reverted."
+     ]
+    },
+    {
+     "id": "G35-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "Focus on the basics."
+     ],
+     "cons": [
+      "Feels forgetful next to rivals."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G36",
+   "words": true,
+   "surface": "Plug-in connectors",
+   "path": "Settings, connectors",
+   "headline": "Plug-ins that need \"Sign in with Google\" cannot work in YouCoded's engine. Fix that?",
+   "today": "Connectors that ask you to sign in (mail, calendar, drive, notes) cannot be used in YouCoded's own engine, and older connection types are not supported. The connector standard also changed in July 2026, which may break plug-ins.",
+   "checked": "Searched cards, plans and branches for sign-in connectors and the July change on 2026-12-04; no record.",
+   "problem": "Most useful connectors need sign-in. Claude Code and ChatGPT support them.",
+   "proposal": "Add the sign-in step to connectors, support older ones, and check which existing plug-ins break.",
+   "options": [
+    {
+     "id": "G36-o1",
+     "label": "Start it now",
+     "pros": [
+      "Unlocks mail, calendar and notes.",
+      "Avoids silent breakage."
+     ],
+     "cons": [
+      "Needs careful safety design for stored sign-ins."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G36-o2",
+     "label": "Card it",
+     "pros": [
+      "Folds into connector work."
+     ],
+     "cons": [
+      "Plug-ins stay broken meanwhile."
+     ]
+    },
+    {
+     "id": "G36-o3",
+     "label": "Decide against",
+     "pros": [
+      "Claude Code runs them already."
+     ],
+     "cons": [
+      "The own engine stays behind."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G38",
+   "words": true,
+   "surface": "Skills",
+   "path": "YouCoded engine",
+   "headline": "Skills' own safety limits are ignored in the own engine. Honour them?",
+   "today": "A skill can say \"only use these tools\", \"never run by itself\" or \"run separately\". YouCoded's own engine ignores those and reads only the name, description and body. It is on the vision list with no card.",
+   "checked": "Read the skill reader code and the vision notes on 2026-12-04.",
+   "problem": "A skill author's own limits do not apply, which is a quiet safety hole.",
+   "proposal": "Make the engine respect those three limits.",
+   "options": [
+    {
+     "id": "G38-o1",
+     "label": "Start it now",
+     "pros": [
+      "Small and fixes a safety hole."
+     ],
+     "cons": [
+      "Some skills may behave differently."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G38-o2",
+     "label": "Card it",
+     "pros": [
+      "Waits with the engine parity work."
+     ],
+     "cons": [
+      "Hole stays open."
+     ]
+    },
+    {
+     "id": "G38-o3",
+     "label": "Decide against",
+     "pros": [
+      "Less work."
+     ],
+     "cons": [
+      "Skills cannot be trusted to hold limits."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G42",
+   "words": true,
+   "surface": "Assistant abilities",
+   "path": "Not in the app yet",
+   "headline": "Should the assistant be able to see and click your whole screen?",
+   "today": "It cannot operate any app that has no plug-in or web version. A card explores desktop control, saying to revisit in 2027. It does not link to the safety box work.",
+   "checked": "Read card 160 and the integrations research on 2026-12-04.",
+   "problem": "Claude, ChatGPT and Gemini offer it, and the vision says YouCoded should replace work, not just assist. It is very large and risky.",
+   "proposal": "Keep it parked until a sandbox or scratch workspace exists, then start a fresh safety and feasibility review.",
+   "options": [
+    {
+     "id": "G42-o1",
+     "label": "Keep it parked until safety box exists",
+     "pros": [
+      "Avoids a risky feature without a net."
+     ],
+     "cons": [
+      "Rivals keep the lead."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G42-o2",
+     "label": "Start a research pass now",
+     "pros": [
+      "Learn what is possible on each system."
+     ],
+     "cons": [
+      "Takes effort away from basics."
+     ]
+    },
+    {
+     "id": "G42-o3",
+     "label": "Decide against",
+     "pros": [
+      "Never take this risk."
+     ],
+     "cons": [
+      "Cannot replace app-only tasks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G44",
+   "words": true,
+   "surface": "Running code",
+   "path": "Chats that run commands",
+   "headline": "\"Analyze this spreadsheet with Python\" runs on your computer with full rights. Add a safe place?",
+   "today": "When the assistant runs code for you, it runs in a normal shell with your full access. There is no separate safe place for non-developers. Two ideas are parked: a sandbox, and a scratch workspace that runs risky work on a copy and shows what changed.",
+   "checked": "Read card 63(i) and the 2026-08 permission investigation on 2026-12-04; no design pass done.",
+   "problem": "Data analysis is a main non-developer use. Cloud code tools and Codex run it in a box.",
+   "proposal": "Decide between the two ideas below together with the same choice in the safety area.",
+   "options": [
+    {
+     "id": "G44-o1",
+     "label": "Scratch workspace",
+     "pros": [
+      "Works on every system the same way.",
+      "You see what changed before it lands."
+     ],
+     "cons": [
+      "Does not stop a program from reading your other files."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G44-o2",
+     "label": "Locked box (sandbox)",
+     "pros": [
+      "Strongest wall; limits damage from tricks."
+     ],
+     "cons": [
+      "Different on each system; large effort."
+     ]
+    },
+    {
+     "id": "G44-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No new work."
+     ],
+     "cons": [
+      "Code keeps your full account rights."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G45",
+   "words": true,
+   "surface": "Engines",
+   "path": "New chat, engine choice",
+   "headline": "A chat cannot switch engines after it starts. Should it be able to?",
+   "today": "If you start a chat in the YouCoded engine and then want Claude Code's plan mode, you must start over. Histories sit in two stores. A card explores continuing one chat across both, but only as research.",
+   "checked": "Read card 164 and the Mesh design on 2026-12-04.",
+   "problem": "T3 Code lets you switch per chat. Without it the engine choice at the start feels like a trap.",
+   "proposal": "Plan how identity, history and settings could move between engines before building.",
+   "options": [
+    {
+     "id": "G45-o1",
+     "label": "Card a design pass",
+     "pros": [
+      "Resolves the history question once."
+     ],
+     "cons": [
+      "Large; not an early win."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G45-o2",
+     "label": "Start now",
+     "pros": [
+      "Removes a trap."
+     ],
+     "cons": [
+      "Two history formats make this hard."
+     ]
+    },
+    {
+     "id": "G45-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No cost."
+     ],
+     "cons": [
+      "Wrong first choice costs the chat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G46",
+   "words": true,
+   "surface": "Engines",
+   "path": "New chat, engine choice",
+   "headline": "Nobody guides you on which engine to pick. Add a default and plain explanation?",
+   "today": "Claude Code has plan mode and hooks but only Claude models. YouCoded's engine has any model but lacks some of those. You must choose without help. A card closes the ability gaps, but none explains the choice.",
+   "checked": "Read cards 59, 77 and 57 and searched first-run notes on 2026-12-04.",
+   "problem": "Single-engine products avoid the choice. Here a wrong pick looks like a broken app.",
+   "proposal": "Pick a sensible default from how you signed in, and add a one-line plain explanation with a switch for those who care.",
+   "options": [
+    {
+     "id": "G46-o1",
+     "label": "Add default and explanation",
+     "pros": [
+      "Most people never face the choice."
+     ],
+     "cons": [
+      "Needs a simple rule that is right most of the time."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G46-o2",
+     "label": "Wait for engine parity",
+     "pros": [
+      "The choice matters less later."
+     ],
+     "cons": [
+      "Parity is far away."
+     ]
+    },
+    {
+     "id": "G46-o3",
+     "label": "Leave it as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "New users may pick wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G50",
+   "words": true,
+   "surface": "Learning",
+   "path": "Not in the app yet",
+   "headline": "Should the assistant write its own skills and notes, with undo?",
+   "today": "All skills and notes are hand-made or requested. Hermes writes skills for itself and can roll them back. Memory cards are parked.",
+   "checked": "Read cards 63 and 52 and searched for self-written skills on 2026-12-04; no trace.",
+   "problem": "Strong for \"built by describing\", but a poisoned note or skill must be easy to remove.",
+   "proposal": "Wait for the memory page and version history to exist, then add self-written notes behind an approval.",
+   "options": [
+    {
+     "id": "G50-o1",
+     "label": "Keep it parked behind memory",
+     "pros": [
+      "Safe order of work."
+     ],
+     "cons": [
+      "Delays an eye-catching feature."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G50-o2",
+     "label": "Card it now",
+     "pros": [
+      "Records the idea."
+     ],
+     "cons": [
+      "Needs two earlier pieces first."
+     ]
+    },
+    {
+     "id": "G50-o3",
+     "label": "Decide against",
+     "pros": [
+      "Avoids a trust risk."
+     ],
+     "cons": [
+      "Rivals keep the lead."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-4-1",
+   "words": true,
+   "surface": "What the assistant can do",
+   "path": "Several places",
+   "pick": "several",
+   "headline": "Which of these small items should become roadmap cards?",
+   "today": "These are Low impact and nobody has carded them: your own rules in the youcoded engine; more slash commands; several helpers writing at once.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Each helps a few people and none is urgent, so they do not each get their own question.",
+   "proposal": "Tick any that should get a card. Leave the rest alone; they stay on the list.",
+   "options": [
+    {
+     "id": "L-4-1-1",
+     "label": "Your own rules in the YouCoded engine",
+     "summary": "No \"always do X before editing\" without Claude Code (parked card)."
+    },
+    {
+     "id": "L-4-1-2",
+     "label": "More slash commands",
+     "summary": "The YouCoded engine has only /compact, /clear and skills."
+    },
+    {
+     "id": "L-4-1-3",
+     "label": "Several helpers writing at once",
+     "summary": "Helpers are limited to four, one writer at a time."
+    }
+   ]
+  },
+  {
+   "id": "L-4-2",
+   "words": true,
+   "surface": "What the assistant can do",
+   "path": "Several places",
+   "pick": "several",
+   "headline": "And which of these small items should become roadmap cards?",
+   "today": "These are Low impact and nobody has carded them: other companies' agents; better web search without a key.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Each helps a few people and none is urgent, so they do not each get their own question.",
+   "proposal": "Tick any that should get a card. Leave the rest alone; they stay on the list.",
+   "options": [
+    {
+     "id": "L-4-2-1",
+     "label": "Other companies' agents",
+     "summary": "Codex and others cannot run as extra engines (parked)."
+    },
+    {
+     "id": "L-4-2-2",
+     "label": "Better web search without a key",
+     "summary": "Without a search key the engine falls back to DuckDuckGo."
+    }
+   ]
+  },
+  {
+   "id": "F-4",
+   "words": true,
+   "surface": "What the assistant can do",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-4-1",
+     "call": "Ask before acting (plan mode)",
+     "why": "Built, not merged. A plan card exists on a side branch but is aimed at helper jobs, not plain chats."
+    },
+    {
+     "id": "F-4-2",
+     "call": "Working screens from plug-ins",
+     "why": "Planned on a card; nothing built."
+    },
+    {
+     "id": "F-4-3",
+     "call": "Assistant browser on every device",
+     "why": "Planned. Eight follow-ups carded; no browser that runs while your computer is off."
+    },
+    {
+     "id": "F-4-4",
+     "call": "Which model should I pick?",
+     "why": "Planned. Speed and cost tags are approved for the model picker; the test lab results are not shown."
+    },
+    {
+     "id": "F-4-5",
+     "call": "Very long chats on small models",
+     "why": "Planned. Too-long refusals now offer a summary; size learning waits for a design round."
+    }
+   ]
+  },
+  {
+   "id": "P-5",
+   "page": "Plug-ins, sharing and connections",
+   "intro": "The marketplace, Pages and links to your everyday services."
+  },
+  {
+   "id": "G52",
+   "words": true,
+   "surface": "Marketplace",
+   "path": "Marketplace, plug-in pages",
+   "headline": "Marketplace trust is thin. Build the proposed trust levels?",
+   "today": "Plug-ins can run any code as you. There is no signing, no verified publisher and no required person review, only an automatic scan. The kill switch list is empty and about half the catalog says \"Not checked\". A rebuild design with four trust levels exists, no code yet.",
+   "checked": "Read the marketplace rebuild design and card 245 on 2026-12-04; design only.",
+   "problem": "One bad plug-in ends trust in a community store. OpenClaw's store had 341 malicious skills in 2,857.",
+   "proposal": "Build the four trust levels and the per-version off switch first. Plug-in signing can follow.",
+   "options": [
+    {
+     "id": "G52-o1",
+     "label": "Start the trust levels now",
+     "pros": [
+      "Shows each plug-in's check level.",
+      "Off switch limits the damage."
+     ],
+     "cons": [
+      "Person review does not scale.",
+      "Needs ongoing upkeep."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G52-o2",
+     "label": "Card it after Pages sharing",
+     "pros": [
+      "Sharing and trust are designed together."
+     ],
+     "cons": [
+      "Risk stays meanwhile."
+     ]
+    },
+    {
+     "id": "G52-o3",
+     "label": "Keep it as design only",
+     "pros": [
+      "No cost."
+     ],
+     "cons": [
+      "A bad plug-in could hurt people."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G54",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a theme, skill or page",
+   "headline": "Publishing and syncing still start from GitHub. Remove that wall everywhere?",
+   "today": "Chat sync via the Mesh needs no account. Publishing themes, skills and Pages still needs a GitHub account for now. A card plans publishing without GitHub, but Pages publishing is still marked follow-up, and chat backup still lists GitHub.",
+   "checked": "Read card 202, the marketplace design and the Pages architecture notes on 2026-12-04.",
+   "problem": "The \"GitHub for normal people\" pitch fails if the first step is making a GitHub account.",
+   "proposal": "Finish publishing under a YouCoded account for themes, skills and Pages, and keep GitHub as the store behind it.",
+   "options": [
+    {
+     "id": "G54-o1",
+     "label": "Start publishing under a YouCoded account",
+     "pros": [
+      "One sign-in for everything."
+     ],
+     "cons": [
+      "YouCoded runs the server side."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G54-o2",
+     "label": "Card it after Pages ships",
+     "pros": [
+      "Less to build at once."
+     ],
+     "cons": [
+      "The wall stays longer."
+     ]
+    },
+    {
+     "id": "G54-o3",
+     "label": "Leave GitHub as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Non-developers cannot share."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G55",
+   "words": true,
+   "surface": "Pages",
+   "path": "Pages, share and versions",
+   "headline": "Page history is built but stays on one computer, and sharing is still a design. Finish both?",
+   "today": "Pages have a Versions list with a Put back button, built on an unreleased branch. Versions stay on the computer that made them. Sharing, forks and published pages are in design with nothing built.",
+   "checked": "Read the Pages finish branch and the sharing design on 2026-12-04.",
+   "problem": "Pages are YouCoded's biggest unique asset. Without sharing they stay private.",
+   "proposal": "Finish private sharing with a Create your own copy, then let versions travel with the Mesh.",
+   "options": [
+    {
+     "id": "G55-o1",
+     "label": "Start sharing right after Pages release",
+     "pros": [
+      "Turns Pages into something to share.",
+      "Uses the finished pieces."
+     ],
+     "cons": [
+      "Public sharing needs the page-safety work first."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G55-o2",
+     "label": "Card it",
+     "pros": [
+      "Waits for the release."
+     ],
+     "cons": [
+      "Delays the main selling point."
+     ]
+    },
+    {
+     "id": "G55-o3",
+     "label": "Keep to private use",
+     "pros": [
+      "Safer."
+     ],
+     "cons": [
+      "Pages stay solo."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G56",
+   "words": true,
+   "surface": "Importing",
+   "path": "Not in the app yet",
+   "headline": "Should you be able to bring over your memory and custom bots from other assistants?",
+   "today": "Nothing moves in from ChatGPT, Gemini or Claude. Gemini imports from rivals, and Hermes imports from OpenClaw and others.",
+   "checked": "Searched cards, docs and the vision on 2026-12-04; nothing.",
+   "problem": "A timely moment, since ChatGPT Custom GPTs retire December 11 and people want to take their setup elsewhere.",
+   "proposal": "Start with a simple \"paste your export\" import of chats and notes.",
+   "options": [
+    {
+     "id": "G56-o1",
+     "label": "Card it, chat export first",
+     "pros": [
+      "Quick to try.",
+      "Helps switchers."
+     ],
+     "cons": [
+      "Export formats change."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G56-o2",
+     "label": "Start now",
+     "pros": [
+      "Catches the Custom GPT moment."
+     ],
+     "cons": [
+      "Little time to do it well."
+     ]
+    },
+    {
+     "id": "G56-o3",
+     "label": "Decide against",
+     "pros": [
+      "Less to maintain."
+     ],
+     "cons": [
+      "Switching feels like losing everything."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G58",
+   "words": true,
+   "surface": "Connectors",
+   "path": "Settings, connectors",
+   "headline": "One-click Gmail, Calendar and Drive are waiting on your Google choice. Which route?",
+   "today": "Mail, calendar and files can only be reached through connectors that need sign-in, which the YouCoded engine lacks. The Google card is paused: you wanted to try rclone for Drive instead of YouCoded's own Google sign-in. Nothing for Notion or Slack.",
+   "checked": "Read cards 155 to 159 and 59 on 2026-12-04.",
+   "problem": "Everyday connectors are the highest-impact way for a non-developer to feel the assistant is useful.",
+   "proposal": "Choose a route so the whole set of cards can move.",
+   "options": [
+    {
+     "id": "G58-o1",
+     "label": "Your own Google sign-in",
+     "pros": [
+      "Smooth for the user."
+     ],
+     "cons": [
+      "Google review costs or limits mail reading."
+     ]
+    },
+    {
+     "id": "G58-o2",
+     "label": "Try rclone for Drive first",
+     "pros": [
+      "No Google review for Drive."
+     ],
+     "cons": [
+      "More setup for the user.",
+      "Does not cover mail."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G58-o3",
+     "label": "Pause the connectors",
+     "pros": [
+      "No cost."
+     ],
+     "cons": [
+      "Assistant stays cut off from daily tools."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F-5",
+   "words": true,
+   "surface": "Plug-ins, sharing and connections",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-5-1",
+     "call": "Plug-in \"what this can do\" labels",
+     "why": "Being designed. Abilities will be shown and re-asked on change; nothing says they are enforced."
+    },
+    {
+     "id": "F-5-2",
+     "call": "Where skills are installed",
+     "why": "Planned on a card for a YouCoded skills home; other tools' folders not covered."
+    }
+   ]
+  },
+  {
+   "id": "P-6",
+   "page": "Several chats at once",
+   "intro": "Keeping parallel chats from stepping on each other."
+  },
+  {
+   "id": "G59",
+   "words": true,
+   "surface": "Working copies",
+   "path": "Not in the app yet",
+   "headline": "Two chats on one folder can overwrite each other. Give each its own working copy?",
+   "today": "If you open two chats on the same folder, they can step on each other's files. The app only reads separate working copies. It never makes them. A card plans easy versions and separate folders per chat, with no work done.",
+   "checked": "Read cards 197, 198 and 63(i) and checked every app branch on 2026-12-04; none creates working copies.",
+   "problem": "Non-developers will open two chats on one folder. Claude Code, Codex and Cursor all offer separate copies.",
+   "proposal": "Offer \"work on a copy\" in plain words, and merge the result back when you approve it.",
+   "options": [
+    {
+     "id": "G59-o1",
+     "label": "Card it with version history",
+     "pros": [
+      "One design for undo and copies."
+     ],
+     "cons": [
+      "Larger project; slow to arrive."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G59-o2",
+     "label": "Start now",
+     "pros": [
+      "Prevents lost work."
+     ],
+     "cons": [
+      "Merging back can confuse newcomers."
+     ]
+    },
+    {
+     "id": "G59-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Overwrites remain possible."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G60",
+   "words": true,
+   "surface": "Claude Code safety",
+   "path": "Hidden guard that checks edits",
+   "headline": "A guard against two chats editing the same file is installed but never blocks. What should we do?",
+   "today": "A guard script is installed for every Claude Code user and can block a file edit. It never does, because nothing in the app writes the registry file it needs. It also only ever covered settings-type files. The documents still describe it as a guard.",
+   "checked": "Read the guard script (its lines 12 and 57 to 59) and searched the app for writers of the registry file on 2026-12-04.",
+   "problem": "It gives a false sense of safety: you think two chats are protected, and they are not.",
+   "proposal": "Either make the app write that registry so it works, or remove it and the text that promises it.",
+   "options": [
+    {
+     "id": "G60-o1",
+     "label": "Make it real",
+     "pros": [
+      "Delivers the promised protection."
+     ],
+     "cons": [
+      "Only covers settings-type files unless widened.",
+      "Needs testing in every chat."
+     ]
+    },
+    {
+     "id": "G60-o2",
+     "label": "Remove it and fix the wording",
+     "pros": [
+      "Honest and quick.",
+      "Frees the way for the real warning below."
+     ],
+     "cons": [
+      "No protection at all in the meantime."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G60-o3",
+     "label": "Replace with a plain warning",
+     "pros": [
+      "Warns about any changed file."
+     ],
+     "cons": [
+      "Bigger than a quick fix."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G62",
+   "words": true,
+   "surface": "Files",
+   "path": "Chat header, folder changes",
+   "headline": "Should the app warn you when another chat or program changes files in your folder?",
+   "today": "There is no warning when another chat or a program edits files in the folder you are working in. Office has a narrow save-over-change protection only.",
+   "checked": "Searched cards, docs and branches on 2026-12-04; nothing covers it.",
+   "problem": "Claude Code users asked for exactly this and nobody ships it. It is a cheap, visible safety feature.",
+   "proposal": "Show a short notice \"this file changed outside this chat\" with a way to reload.",
+   "options": [
+    {
+     "id": "G62-o1",
+     "label": "Start it now",
+     "pros": [
+      "Cheap and visible; market first."
+     ],
+     "cons": [
+      "Needs care to avoid noise."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G62-o2",
+     "label": "Card it",
+     "pros": [
+      "Fits with working-copy work."
+     ],
+     "cons": [
+      "No warning meanwhile."
+     ]
+    },
+    {
+     "id": "G62-o3",
+     "label": "Decide against",
+     "pros": [
+      "No new alerts."
+     ],
+     "cons": [
+      "Silent overwrites continue."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-6",
+   "words": true,
+   "surface": "Several chats at once",
+   "path": "Several places",
+   "headline": "Should \"per-chat sign-ins\" become a roadmap card?",
+   "today": "The assistant browser login is shared by all chats.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Low impact: it helps a few people and is not urgent.",
+   "proposal": "Yes makes a card so it is not lost. No leaves it unrecorded."
+  },
+  {
+   "id": "F-6",
+   "words": true,
+   "surface": "Several chats at once",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-6-1",
+     "call": "Gaps in edit protection",
+     "why": "Planned. A crash-safe saving card is waiting on you; the engine's own edit tool is not mentioned."
+    },
+    {
+     "id": "F-6-2",
+     "call": "Phone-to-desktop handoff",
+     "why": "Built, not merged. The Mesh replaces it; moving a reply mid-turn is dropped."
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "Work that happens by itself",
+   "intro": "Scheduled, triggered and always-on work."
+  },
+  {
+   "id": "G65",
+   "words": true,
+   "surface": "Automations",
+   "path": "Automations",
+   "headline": "Scheduled tasks are built but not released, and limited to Pages. What next?",
+   "today": "Automations (runner, schedules, per-job permissions, spending limits) are built on an unreleased branch and opened to paired phones on 2026-12-02. They only read and edit linked pages. They stop when the app closes. \"Summarize my inbox each morning\" is not possible yet.",
+   "checked": "Read card 61 and the Pages finish branch on 2026-12-04.",
+   "problem": "Scheduled tasks are the largest feature gap against ChatGPT, Gemini and Claude. The inbox case needs mail connectors.",
+   "proposal": "Release automations for pages first, then widen them to connectors once sign-in is solved.",
+   "options": [
+    {
+     "id": "G65-o1",
+     "label": "Release for pages, widen later",
+     "pros": [
+      "Real value soon, with safe limits."
+     ],
+     "cons": [
+      "Narrow at first."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G65-o2",
+     "label": "Hold until connectors are ready",
+     "pros": [
+      "One bigger launch."
+     ],
+     "cons": [
+      "Months more with no scheduled tasks."
+     ]
+    },
+    {
+     "id": "G65-o3",
+     "label": "Release and market as pages-only",
+     "pros": [
+      "Honest and quick."
+     ],
+     "cons": [
+      "May feel small."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G66",
+   "words": true,
+   "surface": "Automations",
+   "path": "Automations",
+   "headline": "Nothing can wake the assistant, such as a new email or a calendar event. Add triggers?",
+   "today": "Automations run on a schedule. A page itself can start one. No outside event can: no email, webhook, calendar or code-site event. The old card text promised \"schedule or trigger\".",
+   "checked": "Read the Pages finish branch and card 61 on 2026-12-04; searched for webhook and trigger.",
+   "problem": "ChatGPT, Hermes and OpenClaw trigger from email and signed webhooks. That turns a chat tool into a helper that works while you are away.",
+   "proposal": "Add a simple \"when a new email arrives\" and \"when a web address is called\" trigger once scheduled automations ship.",
+   "options": [
+    {
+     "id": "G66-o1",
+     "label": "Card it after schedules ship",
+     "pros": [
+      "Safer to learn from schedules first."
+     ],
+     "cons": [
+      "No triggers for months."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G66-o2",
+     "label": "Start now",
+     "pros": [
+      "Big capability jump."
+     ],
+     "cons": [
+      "Email needs the connector work first."
+     ]
+    },
+    {
+     "id": "G66-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No new safety surface."
+     ],
+     "cons": [
+      "Only clock-based help."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G67",
+   "words": true,
+   "surface": "Always-on",
+   "path": "Not in the app yet",
+   "headline": "Nothing runs while your computer is off. Should YouCoded offer a hosted option?",
+   "today": "Closing the laptop pauses everything. A parked card imagines an optional, possibly paid \"YouCoded Cloud\" that runs when none of your devices is on. It needs privacy, consent and spending limits designed.",
+   "checked": "Read cards 64, 253 and 119 and the vision notes on 2026-12-04; nothing designed.",
+   "problem": "Consumers expect it (Cowork, ChatGPT, Gemini), but a vendor cloud pulls against \"own your data\". Users with a spare device get this through the super-host.",
+   "proposal": "Keep the super-host as the answer for now and revisit hosted runs when a paid tier is decided.",
+   "options": [
+    {
+     "id": "G67-o1",
+     "label": "Keep it parked behind the super-host",
+     "pros": [
+      "Honours own-your-data."
+     ],
+     "cons": [
+      "People without a spare device wait."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G67-o2",
+     "label": "Card it as optional paid cloud",
+     "pros": [
+      "Reaches everyone."
+     ],
+     "cons": [
+      "Costs money and weakens the data promise."
+     ]
+    },
+    {
+     "id": "G67-o3",
+     "label": "Decide against",
+     "pros": [
+      "Keeps the vision pure."
+     ],
+     "cons": [
+      "No always-on for most people."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G68",
+   "words": true,
+   "surface": "Mesh",
+   "path": "Settings, sync and devices",
+   "headline": "The super-host holds chats, but who runs scheduled tasks, and on which device?",
+   "today": "The Mesh design has a \"super-host\": your own always-on device that holds and syncs chats. Automations only point at it (\"reaches other devices\"). Nothing decides which device runs a job or stops it running twice.",
+   "checked": "Read the Mesh design and card 64 on 2026-12-04.",
+   "problem": "Nobody offers always-on work without a vendor cloud. This could be YouCoded's clearest lead, but two devices could run a job twice.",
+   "proposal": "Design a \"Runs on\" choice per automation with one owner device and a safe handover.",
+   "options": [
+    {
+     "id": "G68-o1",
+     "label": "Card the design now",
+     "pros": [
+      "Settles duplicate runs before launch."
+     ],
+     "cons": [
+      "Design work while Mesh finishes."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G68-o2",
+     "label": "Wait until Mesh merges",
+     "pros": [
+      "Real code to design against."
+     ],
+     "cons": [
+      "May delay scheduled tasks."
+     ]
+    },
+    {
+     "id": "G68-o3",
+     "label": "Run only on the main computer",
+     "pros": [
+      "Simple."
+     ],
+     "cons": [
+      "Throws away the always-on idea."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G69",
+   "words": true,
+   "surface": "Assistant",
+   "path": "Notifications",
+   "headline": "Should the assistant ever message you first, with your approval?",
+   "today": "The assistant only speaks when spoken to. Cards cover \"tells you when it needs you\" and sending automation results to chat apps, but not reaching out first.",
+   "checked": "Read cards 86, 206, 232 and 242 on 2026-12-04.",
+   "problem": "Claude Duet and ChatGPT dots text you. It needs scheduled tasks, triggers, chat apps and strong limits first.",
+   "proposal": "Card it as a later step after automations and chat apps, with approval on.",
+   "options": [
+    {
+     "id": "G69-o1",
+     "label": "Keep it parked until the pieces exist",
+     "pros": [
+      "Avoids a spam risk."
+     ],
+     "cons": [
+      "Not before late next year."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G69-o2",
+     "label": "Card it now",
+     "pros": [
+      "Records the idea."
+     ],
+     "cons": [
+      "Easy to over-plan."
+     ]
+    },
+    {
+     "id": "G69-o3",
+     "label": "Decide against",
+     "pros": [
+      "Simpler."
+     ],
+     "cons": [
+      "Behind rivals on a favourite feature."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G70",
+   "words": true,
+   "surface": "Home page",
+   "path": "Pages, home and cameras",
+   "headline": "Should home devices and cameras be able to wake the assistant?",
+   "today": "Pages can show live camera video and home devices. Nothing reacts: a motion alert cannot start an action.",
+   "checked": "Read the vision notes and the Home page follow-up card on 2026-12-04.",
+   "problem": "Matches a stated pillar and few rivals do it. It needs triggers to exist first.",
+   "proposal": "Wait for triggers, then add Home Assistant events as the first source.",
+   "options": [
+    {
+     "id": "G70-o1",
+     "label": "Keep it parked until triggers exist",
+     "pros": [
+      "Builds on triggers."
+     ],
+     "cons": [
+      "No smart-home reactions for a while."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G70-o2",
+     "label": "Card it",
+     "pros": [
+      "Keeps the idea visible."
+     ],
+     "cons": [
+      "May never be reached."
+     ]
+    },
+    {
+     "id": "G70-o3",
+     "label": "Decide against",
+     "pros": [
+      "Less scope."
+     ],
+     "cons": [
+      "Misses the home pillar."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "Undo, history and your data",
+   "intro": "Putting changes back and owning your data."
+  },
+  {
+   "id": "G71",
+   "words": true,
+   "surface": "Undo",
+   "path": "Chat, after a file change",
+   "headline": "A bad edit by the assistant cannot be put back. Add undo for ordinary files?",
+   "today": "Unless you use git yourself, a bad edit stays. The YouCoded engine keeps no earlier copy. Office files and Pages have Versions, but normal project files do not. A card for \"version history for normal people\" has no work done.",
+   "checked": "Read card 197 and the Pages and Office history notes on 2026-12-04.",
+   "problem": "\"What if it breaks my document\" is the top fear for non-developers. Cursor has a Restore button.",
+   "proposal": "Take a quiet snapshot before each assistant turn that changes files, and offer Put back.",
+   "options": [
+    {
+     "id": "G71-o1",
+     "label": "Start it now",
+     "pros": [
+      "Biggest trust gain per effort.",
+      "Reuses the Pages approach."
+     ],
+     "cons": [
+      "Disk space grows.",
+      "Shell changes are harder to catch."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G71-o2",
+     "label": "Card it with working copies",
+     "pros": [
+      "One design for copies and undo."
+     ],
+     "cons": [
+      "Waits longer."
+     ]
+    },
+    {
+     "id": "G71-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Fear of lost work remains."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G72",
+   "words": true,
+   "surface": "Undo",
+   "path": "Chat, after each reply",
+   "headline": "Should every reply end with a \"what changed\" summary and a Put it back button?",
+   "today": "Edit cards show a diff, but nothing summarises or reverses a whole turn. Pages do this on the unreleased branch: a history point before each request, listed with Put back.",
+   "checked": "Read the Pages design and card 197 on 2026-12-04; ordinary files have nothing.",
+   "problem": "Competitors miss shell changes, so a receipt that covers them could beat the market.",
+   "proposal": "Extend the Pages pattern to all projects, including changes made by commands.",
+   "options": [
+    {
+     "id": "G72-o1",
+     "label": "Card it with undo",
+     "pros": [
+      "Same snapshot powers both."
+     ],
+     "cons": [
+      "Large; shell edits are tricky."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G72-o2",
+     "label": "Start now",
+     "pros": [
+      "Visible trust feature."
+     ],
+     "cons": [
+      "Depends on snapshots first."
+     ]
+    },
+    {
+     "id": "G72-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Changes stay opaque."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G73",
+   "words": true,
+   "surface": "History",
+   "path": "Settings, backups",
+   "headline": "Full history is saved in a hidden place. Should there be a screen to browse it?",
+   "today": "Pages, projects and chats keep complete history in a hidden store. No screen shows it, and the old backup restore screen was removed. The Mesh explicitly builds nothing for browsing old versions.",
+   "checked": "Read the Mesh design and cards 197 and 241 on 2026-12-04.",
+   "problem": "The data exists, only the view is missing. A cheap trust win.",
+   "proposal": "Add a History screen that lists snapshots of a project and lets you open or restore one.",
+   "options": [
+    {
+     "id": "G73-o1",
+     "label": "Start it now",
+     "pros": [
+      "Data already exists.",
+      "Cheap and visible."
+     ],
+     "cons": [
+      "Needs a plain presentation of technical history."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G73-o2",
+     "label": "Card it with undo",
+     "pros": [
+      "One screen for both."
+     ],
+     "cons": [
+      "Waits for the undo design."
+     ]
+    },
+    {
+     "id": "G73-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "History stays invisible."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G74",
+   "words": true,
+   "surface": "Instructions and skills",
+   "path": "Settings, skills and notes",
+   "headline": "Edits to instruction files, memory and skills cannot be undone. Add history for them?",
+   "today": "Only dated backups exist, with no restore. Editing a rules file or a skill is permanent. Marketplace updates will keep the old copy.",
+   "checked": "Searched cards and plans for rollback on 2026-12-04; only adjacent ideas.",
+   "problem": "It is the base that memory and self-written skills need. Only Hermes offers it.",
+   "proposal": "Keep a short history of each instruction file, skill and memory, with a Put back button.",
+   "options": [
+    {
+     "id": "G74-o1",
+     "label": "Card it ahead of memory",
+     "pros": [
+      "Prerequisite for memory."
+     ],
+     "cons": [
+      "Invisible on its own."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G74-o2",
+     "label": "Start now",
+     "pros": [
+      "Safer editing today."
+     ],
+     "cons": [
+      "Little visible payoff."
+     ]
+    },
+    {
+     "id": "G74-o3",
+     "label": "Decide against",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Memory later has no safety net."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G75",
+   "words": true,
+   "surface": "Chat sync",
+   "path": "Settings, sync and devices",
+   "headline": "Account-free chat sync is nearly done. Settle the one open point before release?",
+   "today": "The Mesh lets a new device join by pairing with no account. The sync is built on an unreleased branch, marked nearly done. GitHub sync keeps working until the new backup exists. The relay may ask for a sign-in to stop abuse, which is not settled.",
+   "checked": "Read the Mesh design and branch status on 2026-12-04.",
+   "problem": "GitHub is a wall for the target audience. If the relay requires an account, the promise \"no account\" becomes only partly true.",
+   "proposal": "Decide whether the relay stays account-free with rate limits, or asks for a free YouCoded sign-in.",
+   "options": [
+    {
+     "id": "G75-o1",
+     "label": "Account-free with limits",
+     "pros": [
+      "Keeps the no-account promise."
+     ],
+     "cons": [
+      "Harder to stop abuse."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G75-o2",
+     "label": "Free YouCoded sign-in",
+     "pros": [
+      "Easy abuse control; gives a paid tier something to attach to."
+     ],
+     "cons": [
+      "Breaks \"no account needed\"."
+     ]
+    },
+    {
+     "id": "G75-o3",
+     "label": "Make it optional by use",
+     "pros": [
+      "Free for low use, sign-in for heavy use."
+     ],
+     "cons": [
+      "More rules to explain."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G78",
+   "words": true,
+   "surface": "Your data",
+   "path": "Settings, your data",
+   "headline": "Should one button gather all your data into a bundle you can take with you?",
+   "today": "Your files are open but scattered across several folders and a hidden store. There is no \"take everything\" or \"leave\" path. The backup design restores into YouCoded; it is not an export.",
+   "checked": "Searched cards and the vision on 2026-12-04; nearest is the backup design.",
+   "problem": "Proof of the own-your-data claim. Most chat apps only offer partial export.",
+   "proposal": "Add one Export all my data button that writes a readable folder.",
+   "options": [
+    {
+     "id": "G78-o1",
+     "label": "Card it",
+     "pros": [
+      "Visible proof of the promise."
+     ],
+     "cons": [
+      "Large mixed content to pack."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G78-o2",
+     "label": "Start now",
+     "pros": [
+      "Strong trust message."
+     ],
+     "cons": [
+      "Backups design should land first."
+     ]
+    },
+    {
+     "id": "G78-o3",
+     "label": "Decide against",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Own-your-data stays a claim."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F-8",
+   "words": true,
+   "surface": "Undo, history and your data",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-8-1",
+     "call": "Sync conflicts and huge chats",
+     "why": "Underway. Sync is being rebuilt; the \"(from device, date)\" copies stay and huge chats get no visible message."
+    },
+    {
+     "id": "F-8-2",
+     "call": "Quiet retention and backups",
+     "why": "Being designed in the Mesh plan; a settings screen for Claude Code retention is not covered."
+    },
+    {
+     "id": "F-8-3",
+     "call": "Run your own storage and sync",
+     "why": "Underway. Self-hosting means a super-host; self-run storage for Pages and other data is not covered."
+    }
+   ]
+  },
+  {
+   "id": "P-9",
+   "page": "Safety and privacy",
+   "intro": "What stops the assistant, or a trick, from doing harm."
+  },
+  {
+   "id": "G80",
+   "words": true,
+   "surface": "Safety",
+   "path": "Settings, safety",
+   "headline": "Full auto gives the assistant your whole account. Sandbox or scratch workspace?",
+   "today": "On desktop there is no locked box. A mistake or a trick in a web page can read or change anything you can. The investigation argued against doing it in one branch, and the plan still owes you a decision between a sandbox and a scratch workspace.",
+   "checked": "Read card 63(i), the 2026-08 permission investigation and the platform plan on 2026-12-04; nothing built.",
+   "problem": "The largest safety gap. Codex, Cowork and Cursor run in boxes. Android already has a per-app wall.",
+   "proposal": "Choose the direction so the design can start.",
+   "options": [
+    {
+     "id": "G80-o1",
+     "label": "Scratch workspace first",
+     "pros": [
+      "Same on every system.",
+      "Shows what changed before it lands."
+     ],
+     "cons": [
+      "Cannot stop reading of other files."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G80-o2",
+     "label": "Locked box on commands",
+     "pros": [
+      "Strong wall around commands."
+     ],
+     "cons": [
+      "Different on each system; large effort."
+     ]
+    },
+    {
+     "id": "G80-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Full auto stays as risky as today."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G81",
+   "words": true,
+   "surface": "Safety",
+   "path": "Settings, safety",
+   "headline": "Ask-first covers web visits, but commands can still send files out. Close that?",
+   "today": "In Ask first mode the web tool asks before each new site. Commands like curl or Python have no network limit, and Auto-edit and Full auto behave as before. A hidden instruction could upload files.",
+   "checked": "Read the Ask-first commit (2026-10-31), card 87 and the decision deck on 2026-12-04.",
+   "problem": "Codex has network off by default. A cheap policy win is \"network off unless you allow it\".",
+   "proposal": "Add an optional \"network off unless allowed for this task\" rule for commands.",
+   "options": [
+    {
+     "id": "G81-o1",
+     "label": "Card it",
+     "pros": [
+      "Records the idea."
+     ],
+     "cons": [
+      "Needs the \"send data vs download\" call first."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G81-o2",
+     "label": "Start now",
+     "pros": [
+      "Closes the upload path."
+     ],
+     "cons": [
+      "Many legitimate commands need the network."
+     ]
+    },
+    {
+     "id": "G81-o3",
+     "label": "Keep it as is",
+     "pros": [
+      "No new prompts."
+     ],
+     "cons": [
+      "Hidden uploads stay possible."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G82",
+   "words": true,
+   "surface": "Safety",
+   "path": "Commands the assistant runs",
+   "headline": "Commands inherit all your secret keys. Pass only a safe list?",
+   "today": "Anything the assistant runs can read keys you exported on your computer. The audit rated it low because the app's own keys are encrypted. There is no card.",
+   "checked": "Read the audit note and the command code on 2026-12-04; unchanged.",
+   "problem": "Hermes and OpenClaw isolate credentials. This is an easy fix.",
+   "proposal": "Pass commands only a short safe list of settings.",
+   "options": [
+    {
+     "id": "G82-o1",
+     "label": "Start it now",
+     "pros": [
+      "Small, closes a leak."
+     ],
+     "cons": [
+      "Some tools may need a setting added."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G82-o2",
+     "label": "Card it",
+     "pros": [
+      "Fits the safety pass."
+     ],
+     "cons": [
+      "Leak stays open."
+     ]
+    },
+    {
+     "id": "G82-o3",
+     "label": "Keep it parked",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Keys remain readable."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G83",
+   "words": true,
+   "surface": "Safety",
+   "path": "Full auto stop list",
+   "headline": "\"Always ask\" rules for dangerous commands can be dodged. Strengthen them?",
+   "today": "The stops that ask before secrets or deleting are a word list that variables or disguised commands can slip past. A first-time warning exists.",
+   "checked": "Read the audit, the decision deck and the review notes on 2026-12-04.",
+   "problem": "A determined trick can bypass it. Codex uses hard walls. The real fix is the sandbox.",
+   "proposal": "Tighten the obvious holes now and leave the real fix to the sandbox decision.",
+   "options": [
+    {
+     "id": "G83-o1",
+     "label": "Card the obvious holes",
+     "pros": [
+      "Cheap improvement."
+     ],
+     "cons": [
+      "Still not a real wall."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G83-o2",
+     "label": "Wait for the sandbox decision",
+     "pros": [
+      "One big fix."
+     ],
+     "cons": [
+      "Gaps stay open."
+     ]
+    },
+    {
+     "id": "G83-o3",
+     "label": "Keep it as is",
+     "pros": [
+      "Already rated low."
+     ],
+     "cons": [
+      "False comfort in Full auto."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G85",
+   "words": true,
+   "surface": "Phone remote",
+   "path": "Settings, remote access",
+   "headline": "A paired phone can switch a chat to Full auto. Require approval on the computer?",
+   "today": "A phone paired to your computer can set a chat to Full auto, running commands without prompts. A parked card on which setup changes a phone may make leaves permission mode out. Passwords are 8 characters at least and phones expire after 90 days.",
+   "checked": "Read the remote settings code and card 276 on 2026-12-04.",
+   "problem": "A leaked or shared remote password equals commands on your computer with no prompts.",
+   "proposal": "Block phones from switching to Full auto unless approved on the computer.",
+   "options": [
+    {
+     "id": "G85-o1",
+     "label": "Start it now",
+     "pros": [
+      "Small fix; closes the worst case."
+     ],
+     "cons": [
+      "Phones lose a convenience."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G85-o2",
+     "label": "Card it with card 276",
+     "pros": [
+      "One decision on what phones may change."
+     ],
+     "cons": [
+      "Risk stays meanwhile."
+     ]
+    },
+    {
+     "id": "G85-o3",
+     "label": "Keep as is",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Leaked password means full control."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G86",
+   "words": true,
+   "surface": "Safety",
+   "path": "Opening a folder",
+   "headline": "Downloaded projects and documents can steer the assistant. Ask \"do you trust this folder\"?",
+   "today": "Claude Code asks about trusting a folder; YouCoded's own engine does not. Project instructions are read unfiltered and document comments are not marked untrusted. A card covers skills only.",
+   "checked": "Read card 277 and searched for folder trust on 2026-12-04.",
+   "problem": "Repository files were the root cause of most competitor incidents.",
+   "proposal": "Add a one-time folder trust prompt and treat files from outside as untrusted.",
+   "options": [
+    {
+     "id": "G86-o1",
+     "label": "Start it now",
+     "pros": [
+      "Prevents a known attack."
+     ],
+     "cons": [
+      "Another prompt."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G86-o2",
+     "label": "Card it with 277",
+     "pros": [
+      "One safety pass."
+     ],
+     "cons": [
+      "Remains open meanwhile."
+     ]
+    },
+    {
+     "id": "G86-o3",
+     "label": "Keep parked",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Downloaded projects can steer it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G87",
+   "words": true,
+   "surface": "Safety",
+   "path": "Full auto",
+   "headline": "Full auto relies on the model not being fooled. Add a second check on risky actions?",
+   "today": "Defence against hidden instructions is one sentence of rules plus markers. No second check exists on risky actions.",
+   "checked": "Searched cards, docs and the vision on 2026-12-04; only unrelated hits.",
+   "problem": "Claude Code auto mode and Codex both use a second model to check actions.",
+   "proposal": "Add a cheap reviewer step that sees risky actions before they run.",
+   "options": [
+    {
+     "id": "G87-o1",
+     "label": "Card it",
+     "pros": [
+      "Fits non-developers."
+     ],
+     "cons": [
+      "Adds cost and delay per action."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G87-o2",
+     "label": "Start now",
+     "pros": [
+      "Closes a gap."
+     ],
+     "cons": [
+      "Sandbox may be better."
+     ]
+    },
+    {
+     "id": "G87-o3",
+     "label": "Decide against",
+     "pros": [
+      "No added cost."
+     ],
+     "cons": [
+      "Relies on one model."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G92",
+   "words": true,
+   "surface": "Privacy",
+   "path": "Settings, privacy",
+   "headline": "Telemetry is on by default. Should the first run ask you instead?",
+   "today": "One daily version ping, opt-out. Privacy policy is rewritten; the toggle exists. Nobody proposed asking at first run or default off.",
+   "checked": "Read the analytics code and cards on 2026-12-04; default is on.",
+   "problem": "Competitor telemetry scandals show it is a trust issue.",
+   "proposal": "Ask on first run, default off.",
+   "options": [
+    {
+     "id": "G92-o1",
+     "label": "Ask on first run",
+     "pros": [
+      "Visible trust."
+     ],
+     "cons": [
+      "Fewer users counted."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G92-o2",
+     "label": "Default off",
+     "pros": [
+      "Strongest signal."
+     ],
+     "cons": [
+      "Hard to know how many use the app."
+     ]
+    },
+    {
+     "id": "G92-o3",
+     "label": "Leave on",
+     "pros": [
+      "Counts stay."
+     ],
+     "cons": [
+      "Trust risk."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G94",
+   "words": true,
+   "surface": "Age",
+   "path": "First run, terms",
+   "headline": "There is nothing for under-age users beyond a 13+ clause. Add protections?",
+   "today": "Anyone can use Full auto and the marketplace. Only the terms say 13 or older.",
+   "checked": "Searched cards and terms on 2026-12-04; only the clause.",
+   "problem": "Students are in the target audience and there is legal exposure. ChatGPT has age checks and parental controls.",
+   "proposal": "Get a legal view, then add simple protections.",
+   "options": [
+    {
+     "id": "G94-o1",
+     "label": "Card a legal check",
+     "pros": [
+      "Cheap first step."
+     ],
+     "cons": [
+      "Delays action."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G94-o2",
+     "label": "Start now",
+     "pros": [
+      "Removes exposure."
+     ],
+     "cons": [
+      "Needs legal input."
+     ]
+    },
+    {
+     "id": "G94-o3",
+     "label": "Keep as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Exposure remains."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G95",
+   "words": true,
+   "surface": "Security",
+   "path": "Security work",
+   "headline": "No outside has reviewed the security. Hire a review or offer a bug bounty?",
+   "today": "Internal reviews are heavy, but none by outsiders. 203 remote channels were not all reviewed.",
+   "checked": "Read the security runbook and review notes on 2026-12-04.",
+   "problem": "Larger vendors run bounties. SECURITY.md promises a 30-day fix at hobby scale.",
+   "proposal": "Start with an outside review of the remote-exposed commands.",
+   "options": [
+    {
+     "id": "G95-o1",
+     "label": "Card an outside review",
+     "pros": [
+      "Fresh eyes."
+     ],
+     "cons": [
+      "Costs money."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G95-o2",
+     "label": "Start a bounty",
+     "pros": [
+      "Ongoing coverage."
+     ],
+     "cons": [
+      "Needs triage time."
+     ]
+    },
+    {
+     "id": "G95-o3",
+     "label": "Keep internal",
+     "pros": [
+      "No cost."
+     ],
+     "cons": [
+      "Blind spots."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-9",
+   "words": true,
+   "surface": "Safety and privacy",
+   "path": "Several places",
+   "pick": "several",
+   "headline": "Which of these small items should become roadmap cards?",
+   "today": "These are Low impact and nobody has carded them: safer login storage on linux; controls for families or schools.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Each helps a few people and none is urgent, so they do not each get their own question.",
+   "proposal": "Tick any that should get a card. Leave the rest alone; they stay on the list.",
+   "options": [
+    {
+     "id": "L-9-1",
+     "label": "Safer login storage on Linux",
+     "summary": "The GitHub login can fall back to a plain file when no keychain helper exists."
+    },
+    {
+     "id": "L-9-2",
+     "label": "Controls for families or schools",
+     "summary": "No admin or policy controls."
+    }
+   ]
+  },
+  {
+   "id": "F-9",
+   "words": true,
+   "surface": "Safety and privacy",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-9-1",
+     "call": "Reading files outside the project",
+     "why": "Decided against changing: you chose to keep it as today."
+    },
+    {
+     "id": "F-9-2",
+     "call": "Claude Code starts in auto mode",
+     "why": "Decided: you chose to keep auto as the start. The badge now shows the true mode."
+    },
+    {
+     "id": "F-9-3",
+     "call": "Weak page-security policy",
+     "why": "Planned. You said yes on 2026-10-31; design review not started."
+    },
+    {
+     "id": "F-9-4",
+     "call": "Pages that run programs with your access",
+     "why": "Being designed with Pages sharing. Trust rules for shared programs are not decided."
+    }
+   ]
+  },
+  {
+   "id": "P-10",
+   "page": "Reliability and speed",
+   "intro": "Whether the app is solid, quick and tested."
+  },
+  {
+   "id": "G96",
+   "words": true,
+   "surface": "Quality",
+   "path": "Whole app",
+   "headline": "Fixes outnumber new features two to one. Should someone own a release-quality target?",
+   "today": "Since September about 800 fixes against 440 features were made. Reliability work is happening (freeze hunt, hidden failures, a test rebuild), but nobody owns the ratio and no release-quality target is set.",
+   "checked": "Read the vision, cards 93, 292, 13 and 109 and the test-rethink branch on 2026-12-04.",
+   "problem": "The vision says trust is the price of admission. Without a target, releases ship when ready, not when solid.",
+   "proposal": "Set a simple release bar: for example, no release with open freezes or lost-work bugs.",
+   "options": [
+    {
+     "id": "G96-o1",
+     "label": "Set a simple release bar",
+     "pros": [
+      "Clear rule for what ships."
+     ],
+     "cons": [
+      "May slow releases."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G96-o2",
+     "label": "Track the ratio only",
+     "pros": [
+      "Light touch."
+     ],
+     "cons": [
+      "No guardrail."
+     ]
+    },
+    {
+     "id": "G96-o3",
+     "label": "Leave as is",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Quality drifts."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G97",
+   "words": true,
+   "surface": "Claude Code engine",
+   "path": "Claude Code chats",
+   "headline": "Claude Code chats work by reading a terminal screen. Move to a stable connection?",
+   "today": "YouCoded reads Claude Code's terminal screen and transcript files. Each release can break parts of it. Daily checks flag breaks but do not prevent them. Card 12 plans structured facts for startup, model and permission, without removing the old way.",
+   "checked": "Read card 12, the three daily drift checks and the dependency notes on 2026-12-04.",
+   "problem": "A silent break lands on all Claude Code users at once. T3 Code uses a structured protocol instead.",
+   "proposal": "Continue card 12, with the goal of moving the whole connection to a structured one.",
+   "options": [
+    {
+     "id": "G97-o1",
+     "label": "Keep going with card 12",
+     "pros": [
+      "Reduces guesswork step by step."
+     ],
+     "cons": [
+      "Terminal reading stays for now."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G97-o2",
+     "label": "Move to the structured connection",
+     "pros": [
+      "Stable long term."
+     ],
+     "cons": [
+      "Large rewrite."
+     ]
+    },
+    {
+     "id": "G97-o3",
+     "label": "Keep as is",
+     "pros": [
+      "Checks catch breaks."
+     ],
+     "cons": [
+      "Breaks still land first on users."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G98",
+   "words": true,
+   "surface": "Android",
+   "path": "Android app",
+   "headline": "Android carries a whole engine inside. Should a lighter version be weighed?",
+   "today": "The Android app bundles a full Node engine. It was rebuilt and sped up (launch 1.86 s to 1.53 s), and security patches are tracked. Battery use and background behaviour on real phones are unmeasured. A thin app that talks to your computer was never weighed.",
+   "checked": "Read cards 1, 219, 109 and 96 on 2026-12-04.",
+   "problem": "Size, battery and security fall on the phone. The Android review is still open.",
+   "proposal": "Measure battery on real phones first, then compare with a thin app.",
+   "options": [
+    {
+     "id": "G98-o1",
+     "label": "Measure real phones first",
+     "pros": [
+      "Facts before choice."
+     ],
+     "cons": [
+      "Takes time."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G98-o2",
+     "label": "Weigh the thin app now",
+     "pros": [
+      "Might shrink the app."
+     ],
+     "cons": [
+      "Loses standalone use."
+     ]
+    },
+    {
+     "id": "G98-o3",
+     "label": "Keep as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Unknown battery cost."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-10",
+   "words": true,
+   "surface": "Reliability and speed",
+   "path": "Several places",
+   "headline": "Should \"fix contradicting documents\" become a roadmap card?",
+   "today": "Some docs still say Android has none of this.",
+   "checked": "Searched the roadmap cards, plans and unfinished branches on 2026-12-04.",
+   "problem": "Low impact: it helps a few people and is not urgent.",
+   "proposal": "Yes makes a card so it is not lost. No leaves it unrecorded."
+  },
+  {
+   "id": "F-10",
+   "words": true,
+   "surface": "Reliability and speed",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-10-1",
+     "call": "Speed and size of the core",
+     "why": "Planned. A big clean-up phase is on hold; weak-device launch measured on one phone."
+    },
+    {
+     "id": "F-10-2",
+     "call": "Real end-to-end testing",
+     "why": "Built, not merged. A robot that walks through a packaged app is on the test branch."
+    },
+    {
+     "id": "F-10-3",
+     "call": "Updates interrupting work",
+     "why": "Already done in part: install on quit; mismatch warnings between phone and desktop are unverified."
+    },
+    {
+     "id": "F-10-4",
+     "call": "Prompt-cache savings",
+     "why": "Planned. Several fixes shipped; OpenRouter still misses more often."
+    },
+    {
+     "id": "F-10-5",
+     "call": "Local models",
+     "why": "Planned. Several speed and size cards; phone local models are not planned."
+    },
+    {
+     "id": "F-10-6",
+     "call": "Tabs after a crash",
+     "why": "Already on the main branch: sessions reopen one by one after a crash."
+    }
+   ]
+  },
+  {
+   "id": "P-11",
+   "page": "Accessibility and languages",
+   "intro": "Who can use the app comfortably."
+  },
+  {
+   "id": "G106",
+   "words": true,
+   "surface": "Languages",
+   "path": "Whole app",
+   "headline": "The whole app is English only. Should translation be planned?",
+   "today": "The interface, voice model and tour are English. There is no translation system at all.",
+   "checked": "Searched cards, docs, vision and code on 2026-12-04; nothing.",
+   "problem": "Impact is high for \"everyone\", and every new screen makes a later retrofit more costly. No competitor documents this, so it is a chance to lead.",
+   "proposal": "Add the translation foundation now, and translate one language as a trial.",
+   "options": [
+    {
+     "id": "G106-o1",
+     "label": "Add the foundation now",
+     "pros": [
+      "Costs least today."
+     ],
+     "cons": [
+      "Slows new screens slightly."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G106-o2",
+     "label": "Card it",
+     "pros": [
+      "Plan before acting."
+     ],
+     "cons": [
+      "Retrofit cost grows."
+     ]
+    },
+    {
+     "id": "G106-o3",
+     "label": "Decide against",
+     "pros": [
+      "English focus."
+     ],
+     "cons": [
+      "Excludes most of the world."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F-11",
+   "words": true,
+   "surface": "Accessibility and languages",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-11-1",
+     "call": "Partial accessibility",
+     "why": "Planned. Keyboard paths and contrast are carded; screen reader and high-contrast testing are not."
+    },
+    {
+     "id": "F-11-2",
+     "call": "Contrast check in theme builder",
+     "why": "Underway. App-side colours fixed; no check inside the theme builder or marketplace."
+    },
+    {
+     "id": "F-11-3",
+     "call": "Keyboard shortcuts cheat sheet",
+     "why": "Already on the main branch in Settings."
+    }
+   ]
+  },
+  {
+   "id": "P-12",
+   "page": "The company and what it depends on",
+   "intro": "Legal, money, people and outside services."
+  },
+  {
+   "id": "G110",
+   "words": true,
+   "surface": "Claude Code engine",
+   "path": "Company, terms",
+   "headline": "The Claude option rests on Anthropic's terms. Ask them in writing?",
+   "today": "Claude Code is allowed inside a product only as unmodified, each user signs in themselves. The company must have accepted the terms, which waits on card 31. No written confirmation was asked and there is no product-name rule.",
+   "checked": "Read cards 1 and 31 and the Android redistribution notes on 2026-12-04.",
+   "problem": "OpenCode and Pi lost Claude login after policy changes. One change would remove the option.",
+   "proposal": "Finish the company paperwork, then ask Anthropic to confirm YouCoded's setup in writing.",
+   "options": [
+    {
+     "id": "G110-o1",
+     "label": "Finish paperwork then ask",
+     "pros": [
+      "Certainty."
+     ],
+     "cons": [
+      "Answer may be no."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G110-o2",
+     "label": "Ask now",
+     "pros": [
+      "Early warning."
+     ],
+     "cons": [
+      "Company not set up yet."
+     ]
+    },
+    {
+     "id": "G110-o3",
+     "label": "Do not ask",
+     "pros": [
+      "No risk of a no."
+     ],
+     "cons": [
+      "Exposed to a sudden change."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G112",
+   "words": true,
+   "surface": "Project",
+   "path": "Whole project",
+   "headline": "About 75% of commits come from one identity. Should there be a succession plan?",
+   "today": "Roughly 75% of commits come from one identity, and 98% from two. Review depth is unknown. The vision says \"built together\", and a card on commit credit and an open-source post are parked.",
+   "checked": "Read the vision, card 185 and the open-source plan on 2026-12-04.",
+   "problem": "A single point of failure for a product people are asked to trust. OpenCode and Hermes have foundations or companies.",
+   "proposal": "Write a short plan: who can take over, what is documented, and when an outside maintainer joins.",
+   "options": [
+    {
+     "id": "G112-o1",
+     "label": "Write a short plan",
+     "pros": [
+      "Cheap peace of mind."
+     ],
+     "cons": [
+      "Needs honest choices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G112-o2",
+     "label": "Invite a co-maintainer",
+     "pros": [
+      "Real second pair of hands."
+     ],
+     "cons": [
+      "Takes time to find."
+     ]
+    },
+    {
+     "id": "G112-o3",
+     "label": "Leave as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "One-person risk remains."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G113",
+   "words": true,
+   "surface": "Android",
+   "path": "Release",
+   "headline": "Android release paperwork is unfinished, yet the announcement says it is available. Who owns it?",
+   "today": "The Android app bundles GPL and LGPL programs and a patched system library. Tools exist, but legal clearance, a real source archive and the final check are not done. The announcement still says the app is available at youcoded.ai.",
+   "checked": "Read the Android redistribution notes and the release triage on 2026-12-04.",
+   "problem": "Could force a takedown. No card owns it.",
+   "proposal": "Create one card owning legal clearance, the source archive and the announcement wording.",
+   "options": [
+    {
+     "id": "G113-o1",
+     "label": "Create the card now",
+     "pros": [
+      "Gives it an owner."
+     ],
+     "cons": [
+      "Needs legal time."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G113-o2",
+     "label": "Change the announcement only",
+     "pros": [
+      "Quick."
+     ],
+     "cons": [
+      "Underlying gap stays."
+     ]
+    },
+    {
+     "id": "G113-o3",
+     "label": "Leave as is",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "Takedown risk."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "G115",
+   "words": true,
+   "surface": "Business",
+   "path": "Company",
+   "headline": "There is no revenue plan. Should one be started?",
+   "today": "YouCoded is free with free services whose costs rise with users. A paid tier is only mentioned as later. Wrapper businesses like Conductor and Vibe Kanban ended or sold within a year.",
+   "checked": "Read the Mesh deck, the LLC guide and the vision on 2026-12-04.",
+   "problem": "Costs rise with users. Any paid tier must avoid new lock-in.",
+   "proposal": "Write a one-page cost and revenue plan with no lock-in.",
+   "options": [
+    {
+     "id": "G115-o1",
+     "label": "Write a one-page plan",
+     "pros": [
+      "Know your runway."
+     ],
+     "cons": [
+      "Hard to estimate."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "G115-o2",
+     "label": "Start a paid tier",
+     "pros": [
+      "Money coming in."
+     ],
+     "cons": [
+      "Risks the vision."
+     ]
+    },
+    {
+     "id": "G115-o3",
+     "label": "Keep parked",
+     "pros": [
+      "Focus on product."
+     ],
+     "cons": [
+      "Costs may surprise."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "F-12",
+   "words": true,
+   "surface": "The company and what it depends on",
+   "path": "Already covered",
+   "headline": "Already covered, so no question",
+   "context": true,
+   "calls": [
+    {
+     "id": "F-12-1",
+     "call": "ChatGPT sign-in route",
+     "why": "Already partly covered. A kill switch and a daily watch exist; no fallback plan if the route closes."
+    },
+    {
+     "id": "F-12-2",
+     "call": "YouCoded servers and GitHub as single points",
+     "why": "Underway. The Mesh removes some; GitHub for updates and marketplace remains."
+    },
+    {
+     "id": "F-12-3",
+     "call": "Vendor churn and policy drift",
+     "why": "Underway. Automatic watches exist; a human policy review routine is missing."
+    },
+    {
+     "id": "F-12-4",
+     "call": "Licences of bundled programs",
+     "why": "Already partly covered. Office notices exist; whether the add-on ships them is unchecked."
+    }
+   ]
+  }
+ ]
+}

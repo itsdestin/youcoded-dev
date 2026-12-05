@@ -1606,3 +1606,9 @@ recurred — the repetition is the data.
 - Session-menu first-open warm-up tried and reverted (no gain); early phone page load tried and dropped (+0.09 s, slows backend 0.19 s) → recorded in the plan so neither is retried blind.
 - The realistic lane had no MAP entry → applied: `remote.mjs` + `lane-run.mjs` added to the perf-lab row; its spec marked active.
 - deleted/merged: four stale "Built" plan rows replaced by merged references; the warm-up commit reverted; no docs removed (looked at the 2026-11-27 investigation: still the evidence the plan cites).
+
+## 2026-12-05 — AI-assistant market study, YouCoded audit and gap review deck (session/market-gap-review; workspace only)
+- Four deck questions rested on stale card text, not the code or releases: signed installers had shipped since Oct (card 28 said "deferred"), Mesh §2.9 already replaces Tailscale remote access (card #119 did not say so), the Claude Code link already runs through mods (cc-dependencies.md), and phone Full auto adds no risk beyond the remote password → applied: note on #119; preference recorded in `~/system/me/preferences.md` (verify "today" claims at the source; leave in-flight work to its session). [~15 re-verification calls, and Destin's trust]
+- Destin's deck answers turned into cards #307-#330 plus notes on #3 (priority P2), #145, #197, #214, #272, #277 → card.
+- First summary called YouCoded a "wrapper" from docs; re-audited from code with fresh agents → dropped: my slip, the existing "counts and negatives require evidence" rule covers it.
+- deleted/merged: the answered deck moved to `docs/archive/design/2026-12-04-market-gap-review/`; a stale as-built copy deleted. No guidance removed (looked: nothing this session read was obsolete).
