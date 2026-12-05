@@ -1,0 +1,48 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-05T21:39:01.251Z",
+ "cur": 0,
+ "answers": {
+  "D-2": {
+   "v": "yes",
+   "t": 1796506894561,
+   "note": "we will probably make some additional changes later, but this is a good \"finished\" first draft\n",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "D-1": {
+   "v": "yes",
+   "t": 1796506894561,
+   "seconds": 31,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-05T21:06:15Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "ed7811ca96c3b42adce69f5f8f68296fae33ad7e",
+  "spec_sha256": "aab85e0662ac71bdaaf0b50ee552a8a115505d1d8b656782c910781e950bfa51",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5"
+  ]
+ },
+ "sent_before": "2026-12-05T21:41:50Z"
+}
