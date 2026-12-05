@@ -5,6 +5,7 @@ topic: Chats on every device (YouCoded Mesh) — the design, for a builder with 
 related-cards: 64, 98, 119, 121, 125, 127, 241, 242, 243, 248, 253, 258
 code-read-at: youcoded e73b41347, wecoded-marketplace 830ff8e (sections 3 and 7.1 re-checked at youcoded 4c6ac0055, wecoded-marketplace 60766a5 on 2026-11-14, Phase 0 S3)
 phase0-amended: 2026-11-14 — engineering sections 3 to 13 carry the Phase 0 findings, each tagged "(Phase 0: <report> <item>)"; reports are in docs/active/investigations/2026-11-14-mesh-phase0/; Destin's questions from them are in round-15-choices.md; section 2 is untouched
+built-amended: 2026-12-05 — engineering sections carry dated "Update 2026-12-05" notes where the owner's later deck answers (decks 15 to 17) or the built, reviewed code changed an earlier statement; old text is struck through or left beside its note; section 2 carries only marked, dated owner-answered correction notes and no rewritten text; the feature remains switched off
 ---
 
 # Chats on every device (YouCoded Mesh)
@@ -21,6 +22,12 @@ changed yet.
 - **Sections 4 to 12 are engineering.** A builder may change them when a test or the code
   says so, provided nothing in section 2 changes. Record why.
 - **Section 13 is what is still open.** Do not build an open item on a guess; ask.
+- **Dated notes (2026-12-05).** Where a later owner answer or the built, reviewed code changed
+  an engineering statement, the old text stays (struck through when plainly wrong) and an
+  "Update 2026-12-05" note names who or what changed it and the file to read. Section 2 has
+  only marked "owner-answered" notes under the sentences they concern; no sentence there was
+  rewritten. Of the two "(unconfirmed reading)" lines: the 2.4 one was confirmed in round 14
+  (U-16); the 2.3 one is answered by deck 15 C-1 "pictures-travel" (section 13).
 
 Reading path: sections 1, 2, 4, 10 for the whole picture. To build a part: its subsection of
 5, its contract in 6, its rows in 7, 9 and 10. Section 3 is reference.
@@ -140,12 +147,14 @@ is reviewed.
   in a later one. Read together: a picture sent in a chat travels, because it is stored
   inside the chat's lines; only the device's separate scratch copy of pasted images is
   left behind.
+  > **Owner-answered note, 2026-12-05 (deck 15 C-1, "pictures-travel").** Destin picked that a picture sent in a chat travels with it and only the scratch copy stays, so the "(Unconfirmed reading.)" mark above is answered; the mark and the sentence are left unchanged here.
 
 ### 2.4 Pairing, devices and security
 
 - Everything that syncs is locked so only the user's devices can read it. (Unconfirmed
   reading.) A keeper can still see how many devices and chats there are, their sizes and
   when they are active; the product must not claim otherwise.
+  > **Owner-confirmed note, 2026-12-05.** Confirmed by Destin 2026-11-14 (round 14 U-16), as section 13 records; the "(Unconfirmed reading.)" mark above is left unchanged.
 - A device joins only by pairing with a device already in the set. No account is needed.
 - Pairing: scan a QR code, or type a short code when there is no camera. The code expires
   after a few minutes. The device already in the set shows the new device's name and asks
@@ -190,6 +199,7 @@ is reviewed.
   - At 1 GB it lets go of whole chats, least recently used first, and the host says:
     "Relay full. 3 older chats are kept only on Desktop until Phone and Desktop are on
     together."
+    > **Owner-answered correction, 2026-12-05 (deck 15 R-3; `owner-decisions-inventory.md`, Phase 2).** Destin answered that most relay warnings should not be shown to users; the only notice is on a chat he tries to resume that is not available yet and needs a device to catch up. The "Relay full..." sentence above is withdrawn as screen wording; the sentence is left unchanged here.
   - Lines the relay has let go of exist only on the device that wrote them until another
     device collects them. If that device is lost first, they are gone.
   - With no time limit it keeps one wordless note per chat (latest line number and which
@@ -608,6 +618,7 @@ template for a new relay object, which takes migration tag `v4` (Phase 0: S3).
    shown to the user. Everything set aside (damaged copies, `not-a-prefix` copies, tails,
    old segments, void lines) follows ONE retention rule: never deleted while it holds a
    reply end the live chain lacks (Phase 0: data-loss INV-9, K-2).
+   > **Update 2026-12-05 (built; `docs/active/plans/2026-11-25-mesh-replicator-plan.md` section 8 "Design statements made stale by version-per-takeover" and Reviews 6 to 10).** The built store has no "tails" and no "segments": every takeover or fork makes a new version with its own id, and the other ending is the parent version, so "tails, old segments" above are superseded. A store copy that no announcement explains is shown on the holding device only, as an ordinary second version of its chat (a derived, local-only "unlisted" view; screens later); nothing about it is announced, signed or sent to other devices.
 4. **A split in the record is not a split in the chat.** Two devices may both write "I am
    the host". That is two versions only if their lines differ. If one copy is a longer or
    equal copy of the other, it is one chat.
@@ -667,6 +678,7 @@ desktop returns.**
      a simulator only; the product choices they touch are on the round-15 deck.
      If the phone's user chose "Continue from here as a new version", it is a deliberate
      fork and no archive prompt shows.
+   > **Update 2026-12-05 (built; `docs/active/plans/2026-11-25-mesh-replicator-plan.md` section 8).** Steps 3 and 4 above are superseded where they say `released` states "what it had beyond the takeover point" and that a tail is set aside: a takeover makes a new version, and the lines the old host wrote beyond the takeover point simply stay in the parent version. Nothing is deleted.
 5. If the desktop can reach nothing, it carries on as host. That too can end in a second
    version.
 
@@ -855,6 +867,8 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
     optionally with three or more devices a removal needs a second device's confirmation.
     Positions (b) and (c) can both lose a legitimately removed device; (a) lets a thief of the
     oldest device win. This is visible, so it goes to Destin (round-15 P-10). Not decided here.
+  - **Update 2026-12-05: decided and rebuilt (owner deck 15 P-10, deck 17 and the session lead's summary of 2026-12-01 to 2026-12-05; `owner-decisions-inventory.md` section 5).** Destin called P-10 "confusing as fuck ... overcomplicated" (deck 15). Device removals are now first-come: of two devices removing each other, the earlier-admitted device's removal stands. The "both removed" position (c) above is gone, in the relay and in the app. Reason it mattered: the white-hat review of 2026-12-04 (S1, `docs/active/reviews/2026-12-04-mesh-device-relay-security-review-whitehat.md`) showed a removed device could remove its own remover by citing only old ancestry, and with two devices the relay room was erased for good. These sources do not record how "earlier-admitted" is measured in the built code; read `desktop/src/main/mesh/crypto/roster.ts`. A consequence worth knowing: a thief who holds the earliest-admitted device wins a mutual pair (position (a)'s weakness).
+  - **Update 2026-12-05: devices a removed device admitted are still PENDING with Destin** (deck 16 D-2; options: A list them ticked for removal, recommended; B always remove; C leave). The built default as of the 2026-12-04 standards review (F-1, `docs/active/reviews/2026-12-04-mesh-device-relay-security-review-standards.md`) is "stay" (`DEFAULT_ADOPTED_RULE`). Section 13 O30.
   - A void entry loses only its own effect; entries that had seen it remain valid.
   - A device refuses a removed device as soon as it holds the removal.
   - Two generations made at once: the remaining device with the lowest id makes one more.
@@ -1002,6 +1016,7 @@ byte-identical on all three. One connection per path per device.
   global limits, fuzzed); the listener rejects any `Origin` header and plain HTTP, binds only
   to private-range interfaces, and discovery has an off setting (Phase 0: threat model W-1 to
   W-5, W-8; these are the starting list for the dedicated review).
+  - **Update 2026-12-05 (built; `docs/active/reviews/2026-12-04-mesh-samewifi-security-review.md`; `desktop/src/main/mesh/direct/PROTOCOL.md` in the app repo).** The direct path is built. Its handshake is a signed key exchange written for this app, not a Noise library (the reviewer recommended keeping it and fixing the gate). Only the newest generation's secret opens the direct door (a removed device keeps the OLDEST secret, which was the review's F1). Security-reviewed 2026-12-04; proven with the relay off, in-process only (no real network). Windows, macOS and Android remain UNPROVEN.
 - **Presence.** A device is "on" for another when a heartbeat arrived recently on any path.
   Offline means 30 seconds with no heartbeat and a failed reconnect on every path (tuned
   by V3). The 30-second rule needs a numbered beat about every 10 seconds from a device only
@@ -1057,6 +1072,17 @@ byte-identical on all three. One connection per path per device.
   be taken over on a device without that model: the chip and takeover need a "model not
   available here" case (Phase 0: S3 4.5, 4.6).
 
+> **Update 2026-12-05 (built; `docs/active/plans/2026-11-25-mesh-replicator-plan.md`: section 8 and Reviews 1 to 10; reviewed SAFE in `docs/active/reviews/2026-12-04-mesh-replicator-final-review.md`).** The built store and replicator differ from the text in this subsection as follows. Where this note and a sentence below disagree, this note holds.
+> - No segments and no tails: `segment` is always 0, there is no `moved` answer, no `segment` in the ask. Every takeover makes a NEW version with its own id, derived from the parent, the fork line, the chain value there and a token (`deriveForkId`); root ids come from set, chat, writer and a nonce (`deriveRootId`). So the "main id = chat id", "tail" id and fork-id rules below are superseded. A child version holds a full copy of lines 0 to N and does not read from its parent. There is no re-key (the id is sealed into every file) and no per-line provenance (each version has one writer).
+> - Lines with a hole before them are never parked for a peer: an out-of-order peer frame is dropped and asked for again; a park never fills an acknowledged position; a retired id is never refilled. "Set aside and recopied" means a fresh copy under a new id; set-aside copies are kept.
+> - A frame is at most 1 MiB; the store has no per-line cap, so "64 MB per line, 16 MB per frame" is withdrawn.
+> - Named states instead of silent faults: `unknown, comparing, in-sync, pulling, serving, refilling, diverged, retired-recopy, stuck(reason)`; for example `stuck(own-newer-lines-missing; ...)`, `stuck(too-many-set-aside-copies ...)`, `stuck(no-peer-can-serve)`.
+> - Self-fork: a writer restored from an old backup that learns from peers that it signed two histories keeps the history the peers hold under the old id and moves its newer lines to a new version (a fork), announced by the writer; a peer holding a contradicted copy shows `diverged(...)` until that announcement arrives. Nothing is deleted anywhere.
+> - Own-record rules: a writer keeps a record of the highest head it signed and refuses to write below it (with a second copy outside the store), and a claim by another device that it holds the writer's missing lines buys only one 5-minute window.
+> - Serving is fair: waiting requests queue (4,096 in all, 512 per device, 2 minutes) and the first free slot goes to the waiting device holding the fewest sessions. Send rates are derived from the relay's real limits (a connection is closed over 300 messages in 10 s; holds are refused past 100 in 10 s; the code plans to use half; `relay-limits.ts`).
+> - Catch-up for a device that was away runs at about one small chat per second. Batched frames are NOT built (coordinator's decision after review 8; a later, separately reviewed step).
+> - A store copy that no announcement explains is listed on the holding device only (`unlistedView()`), as an ordinary second version of its chat. Nothing is announced, signed, minted or pushed. Owner deck 17 R-4 and R-5 rejected a "recovered copy" label, a "checked / not checked" mark and a "Keep on all my devices" button, and the code removed them. Owner deck 17 R-1 ("Continue in a new chat" for a writer missing its own newer lines), R-3 ("Start this chat over on this device" for a stuck copy) were answered yes, and R-2 (two devices that cannot agree: keep both, no question). These are screens, not yet drawn or built; the plan's exit for them is not built.
+> - Hostile-paired-device fairness and throughput hardening is deferred to card #305 and is not a release blocker.
 **Identity.**
 
 - `chat id = provider + ":" + the runtime's session id`. `--resume` keeps the id and file.
@@ -1068,9 +1094,9 @@ byte-identical on all three. One connection per path per device.
   null parent), found by following `parent` links through every known entry, valid or not
   (an unknown parent id is itself a root; a takeover with several parents has the union of
   their roots). Every root `r` also names its cluster for ever as the alias `SHA-256(chat id
-  ‖ "v" ‖ r)`, which `decide` returns as `aliases`. Finished replies found in a tail are
+  ‖ "v" ‖ r)`, which `decide` returns as `aliases`. ~~Finished replies found in a tail are
   `SHA-256(chat id ‖ takeover id ‖ "tail")`; a deliberate fork is `SHA-256(chat id ‖ fork
-  entry id)`. An id whose defining entry is itself void or deleted disappears; that is the
+  entry id)`.~~ **Superseded 2026-12-05: see the note at the head of 5.3 (`deriveForkId`).** An id whose defining entry is itself void or deleted disappears; that is the
   only way an id a device has shown can stop resolving. (The first draft's `SHA-256(chat id
   ‖ winning host entry ‖ losing host entry)` is withdrawn.)
 - A version stores its own lines from the split point and reads earlier ones from its
@@ -1258,6 +1284,8 @@ entries its author had seen, so the log's meaning never depends on arrival order
 any duplication; no clock is read (an entry's time is display only). It sorts entries by id
 first; the permutation test is the guard. Output per chat: versions, the main version,
 aliases, tails, `pending`, parked entries.
+
+> **Update 2026-12-05 (built; `desktop/src/main/mesh/control/`; `docs/active/reviews/2026-12-04-mesh-hostchange-independent-test.md`; the session lead's summary).** The built `decide` differs from the simulator rules below in these ways. (1) It takes the roster's answer (who is a member, who is removed) as an input instead of replaying removals itself, so rule 2's replay order is superseded, and the "both removed" outcome is gone (first-come, 5.1). (2) It never re-adds a removed id. (3) It names a version by a stable per-branch id, not "lowest root" (rule 8 and the ids in 5.3 are superseded); the independent test had found the chat's identity could jump between versions (its F2) and that three concurrent takeovers showed as two versions (F1). (4) A delete always names an explicit version (rule 13), so a delete can no longer land on a version the deleter never saw; whether that second version stays live follows deck 15 C-10 "leave-labelled". (5) The control log is not carried inside the replicator: it travels as its own `ctl.*` frames (a live `ctl.sum` fingerprint, a `have` reply, then the missing entries) and heals itself that way (`docs/active/reviews/2026-12-05-mesh-superhost-path-review.md`, frame table). The test (56,000 histories, its own generator and oracle) found F1 to F4; these sources do not record whether F3 (two wrong notices) and F4 (a chain of about 3,000 takeovers crashes `decide`) were fixed.
 
 > RESOLVED IN SIMULATION ONLY (Phase 0: T12b, 2026-11-14). The rules below replace the
 > first draft's bullets, which failed as written (4,114 of 20,000 runs lost a finished reply,
@@ -1540,6 +1568,7 @@ Phase 0 additions (data-loss D-5, INV-6; threat model C-3):
   flag on channel entries, `peerAllowed`, says whether a paired device may call it. (A
   literal third door would touch about 25 handler sites; each must handle `peer` or fail
   closed; Phase 0: S3.)
+- **Update 2026-12-05 (built, `desktop/src/main/mesh/watch/`; owner deck 15 P-6, P-7, P-8).** Watching is a session router plus proxy with a closed allow-list of peer calls (a call not on the list is refused). There is NO per-chat typing switch (P-7 "no-switch"); "always allow" may be answered from any device as designed (P-6); risky approvals are one tap with no extra step (P-8). The three clauses below that say otherwise are struck.
 - **The peer door is an allow-list and FAILS CLOSED** (Phase 0: threat model S-2, Critical).
   The first draft said "every session-scoped channel is `peerAllowed` or has a refusal",
   which is fail-open for any channel added later, and today's `serveRemoteChannel` is default
@@ -1574,15 +1603,15 @@ Phase 0 additions (data-loss D-5, INV-6; threat model C-3):
   host-local property that never travels with a chat and cannot be set, cycled or read-and-
   acted-on by a peer; a chat continued on another device starts in that device's own default
   mode and the notice says so. A peer's `permission:respond` accepts only "allow once" and
-  "deny"; "always allow" and project-wide grants need the host's own window (S-4; visible,
-  round-15 P-6). The prompt on the watcher shows the exact command or path in full, which
+  "deny"; ~~"always allow" and project-wide grants need the host's own window (S-4; visible,
+  round-15 P-6).~~ **Reversed 2026-12-05 (deck 15 P-6 "as-designed"): "always allow" is answered from any device.** The prompt on the watcher shows the exact command or path in full, which
   device the chat runs on, and the host's own window shows "Approved from Phone"; request
   ids are at least 128 random bits and a peer may answer only for chats it has open (S-9).
-  When the host is in bypass mode or has Bash allow-all, a peer's `send-text` is refused
+  ~~When the host is in bypass mode or has Bash allow-all, a peer's `send-text` is refused
   unless the host switched "Let my other devices type into this chat" on (S-6; visible,
-  round-15 P-7). Remote approval of commands touching paths outside the project, downloads
+  round-15 P-7).~~ **Dropped 2026-12-05 (deck 15 P-7 "no-switch"): there is no such switch.** ~~Remote approval of commands touching paths outside the project, downloads
   piped to a shell, credential files or the `.claude` folder needs an extra tap (S-12;
-  visible, round-15 P-8). The host appends a local note per peer-initiated action naming the
+  visible, round-15 P-8).~~ **Dropped 2026-12-05 (deck 15 P-8 "one-tap"): one tap, no extra step.** The host appends a local note per peer-initiated action naming the
   device (S-13) and rate-limits each peer (S-14). Peer file reads are limited to the chat's
   project root with symlinks and `..` resolved first (S-10). Each decided limit in 2.1 is
   enforced on the HOST by a refusal on the channel entry and a test calls the channel
@@ -1609,12 +1638,12 @@ Phase 0 additions (data-loss D-5, INV-6; threat model C-3):
   paste and drag silently do nothing today, and on a computer nothing is enforced.
   **Attach (the paperclip) from a computer that is only watching:** a phone uploads the file
   to the host (`pickAndUploadFiles`, `file:upload`); a computer's picker returns paths on
-  its own disk that the host cannot open. Upload like the phone, or list it as a limit: not
-  in 2.1, OPEN, goes to Destin (round-15 C-4). A drag into the message box may already do
+  its own disk that the host cannot open. ~~Upload like the phone, or list it as a limit: not
+  in 2.1, OPEN, goes to Destin (round-15 C-4).~~ **Answered 2026-12-05 (deck 15 C-4 "upload-like-phone"): upload like the phone.** A drag into the message box may already do
   nothing on desktop (Electron 44 removed `File.path`; UNVERIFIED at runtime): a possible
   existing bug, reported separately. **Per-chat capabilities also carry the session-scoped
-  channel marker** and the other per-chat items T9 found; a chat-level "Let other devices
-  type here" switch (P-7) is a per-chat capability.
+  channel marker** and the other per-chat items T9 found; ~~a chat-level "Let other devices
+  type here" switch (P-7) is a per-chat capability.~~ **Dropped 2026-12-05 (deck 15 P-7).**
 - **Permission prompts** have unique ids. The host accepts the first answer for an id and
   tells later answerers it is settled.
 - **A message typed on a watcher** is a signed call carrying a call id, the host entry it
@@ -1670,6 +1699,7 @@ Operations are in 6.4.
      released chat are accepted; a device asking for the missing stretch gets `gap`.
    - Never held: a project's first full download, or any group larger than the limit (a
      chat over 1 GB). The host says so with the "Relay full" wording.
+   - **Update 2026-12-05.** (a) "The host says so with the Relay full wording" is withdrawn as user wording (deck 15 R-3, 2.5 note); the release, announce and mark behaviour above is unchanged. (b) The cap in the relay code is 900 MiB per set, not 1 GB: an engineering margin under the free plan's per-set limit (see "Limits with no account" below); the owner has been told. (c) Roster (device-list) frames are always held by the relay regardless of the holding switch. (d) The relay closes a connection over 300 messages in 10 s and refuses holds past 100 in 10 s; the app mirrors both (`relay-limits.ts`). (e) Public-relay protections (global ceilings, proof of work, set-creation limits) were NOT built as of `docs/active/reviews/2026-12-04-mesh-device-relay-security-review-standards.md`; the relay is allow-list only, and in a real run the app had no relay address yet.
    - A signed "drop this group" from a roster device empties it at once ONLY for a chat whose
      `deleted` entry the relay holds or a project the roster says is removed; otherwise it
      is treated as a release (announced and marked). After the relay erases or restores a room,
@@ -1937,6 +1967,8 @@ clash is settled.
   relay alone can release at 1 GB overnight while the phone is off (INV-4); the label says
   what exists where (round-15 C-14; Phase 0: data-loss D-3, K-12).
 
+> **Update 2026-12-05 (built, under review fixes; `docs/active/reviews/2026-12-05-mesh-storage-policy-review.md`).** The policy is built: a chat is let go only after a proof against an anchor (a keep-everything device or the keeper), and it refuses to let go on a clock that jumped or disagrees with peers. The independent review's verdict was NOT SAFE as built, with two reproduced loss paths: F1, the anchor's answer vouched for chain values, not bytes (so a rotted anchor copy let the phone drop its good one; the fix is the byte-range proof this subsection already describes); F2, answers from an earlier sweep were accepted in a later one (fix: tie each answer to the round it sent). Also F3 (a takeover racing the let-go), F4 ("Continue here" accepted on a chat already let go) and F5 (no warning when removing the only device that holds let-go chats; "N chats exist only on this device" not built). These sources do not record that the fixes landed.
+
 ### 5.9 Lifecycle
 
 All of this runs only when the switch (7.2) is on, wired in both `main.ts` and
@@ -2013,6 +2045,7 @@ All of this runs only when the switch (7.2) is on, wired in both `main.ts` and
   its browser view); the existing remote server in Tailscale mode as its browser view.
 - It is an ordinary roster device on "keep everything". Outside access and locking its
   browser view are O1. Whether a Raspberry Pi is enough is T8.
+- **Update 2026-12-05 (super-host path built; `docs/active/reviews/2026-12-05-mesh-superhost-path-review.md`).** (a) A device offers a durable frame to the keeper over the relay's live lane and keeps it until the keeper returns a signed acknowledgement; holding automation follows the relay's presence list (the relay's `hold` is used only while the keeper is unreachable and the fallback is on). The keeper marker is a signed roster entry kind. (b) The independent review's verdict was NOT SAFE as it stands: F1, the group name inside an offer is unsigned, so the relay could make a keeper "acknowledge" frames it discarded; F2, one targeted frame to an ordinary device can jam the sender's outbox while holding is off. The lead reports these reviewed and fixed; the review file records the findings, not the fixes. (c) "It prints a code" above is under a PROPOSED change, pending owner confirmation: the headless box types a code shown on a device with a screen. (d) The key source on a headless Linux super-host (OS keyring, TPM or a passphrase) is an OPEN owner decision (section 13 O28). (e) Outside access (O1): working recommendation is the app's own relay with nothing for the user to set up, hole-punching later as an invisible speed-up, NOT yet confirmed by the owner (`docs/active/investigations/2026-12-04-mesh-o1-outside-access-comparison.md`).
 
 ### 5.11 Versions
 
@@ -2047,6 +2080,8 @@ Engineering proposals, precise enough to write tests from. Field names may be re
 | S9 | Storage policy ↔ store | `mayEvict(version) → bool` (false when hosted here, when any line lacks an ANCHOR acknowledgement re-proved at eviction time (5.8), when no anchor is reachable, or when used in the last 30 days; Phase 0: data-loss INV-1); `ensureBody(version) → ok \| unavailable(holders[])`. |
 | S10 | Notices | `notice(facts) → rows[]`, pure. `facts`: trigger (opened, typed, chip tap, launch); host device and whether online or removed; whether the last durable line is a reply end; lines behind (`0`, a number, or `unknown`; a number may come from the host, a register, or the highest line the live lane mentioned); files behind (`no`, `yes`, `unknown`); project present; secrets and skipped folders; sign-in present; features missing; version ok; body available and who holds it; versions found; continued elsewhere while this device was off; talk-only. **Lines behind is `unknown`** when neither the host nor a register newer than the host's last known activity has been read. Each row of the table in 2.7 has one rule naming the facts that turn it on; rows come out in the table's order. The rules are written out in the test file, and every combination of facts is snapshot-tested. |
 | S11 | Mesh ↔ interim backup lane | The lane reads the store through S2. It writes only in the one-time restore, which is offered only on a device not paired with any other, and only adds: where the store already has a chat, the prefix rule decides, and nothing is overwritten. |
+
+> **Update 2026-12-05 (built).** S2: `setAsideTail` and `tail` no longer exist; the store also has `registerVersion`, `forkVersion`, `deriveForkId`, `parkedList`, `rejectedList`, `releaseParked`, `scrubStep`, `verify`, `keptBytes`, and `read` throws a typed `corrupt` (plan section 8). S3: `sendDurable` resolves when the carrier stored the frame, not when the target did; `sendLive` was added over the relay's `pass` operation. S5: `decide` returns no `segment` and no `tails`, and takes the roster's answer as input (5.4 note). S9: see the 5.8 note.
 
 ### 6.2 Control and roster entries
 
@@ -2127,6 +2162,8 @@ Line frames also carry the host's head signature `(version, segment, lines, hash
 `ChatHead { version, segment, lines, hash, conversationHash }`. Tails are stored apart from the version, keyed
 by the takeover entry's id, and never appear in a head.
 
+> **Update 2026-12-05 (built).** The `segment` field of `*want`, the `moved` answer and `*ack { group, throughSeq }` are superseded: an ack is a signed statement listed only while the holder's own heads agree and carries a solicit round; a `want` may carry a `cover` point; announcements are writer-signed and first-wins. "Tails are stored apart from the version" above is withdrawn (no tails). New frame families: `ctl.*` (control log with sum and have, 5.4 note) and `yc.offer` offers and acknowledgements on the live lane (5.10 note).
+
 ### 6.4 Relay operations
 
 ```
@@ -2180,10 +2217,12 @@ The old system keeps working, untouched, until Phase 7.
 | `main/main.ts`, `headless/headless-boot.ts` | Mesh start-up, quit rule, launch and wake checks, in both. Wiring lives in NEW files with a one-line hook, or the line-budget tests for `main.ts`, `headless-boot.ts`, `remote-shim.ts` and `backend-contract.ts` fail (Phase 0: S3 section 5) | Lease wiring (`main.ts:1017`, `headless-boot.ts:195`; moved from 1014 and 186, Phase 0: S3) |
 | `main/headless/` | Desktop super-host boot (Phase 8) | — |
 | Android (`app/`) | Battery-exemption setting; multicast lock; an `unlock` host call with `androidx.biometric` (not a dependency today); a "was the Keystore really used" answer so the mesh refuses a plaintext fallback (`PairedDeviceStore.kt:50-52`). QR scanning exists (`QrScannerOverlay.kt`). Small native unlock helpers per desktop OS (macOS password-capable add-on or helper; Windows Hello add-on; Linux `pkexec`) (Phase 0: T11; T5 17) | `PairedDeviceStore.kt` for app use |
-| Chat list, Resume and "Check sync" | One-time "restore after reinstall?" screen; "N chats exist only on this device"; set-aside copies and aside folder listed with sizes and a button to free them; chat-level "Let other devices type here" switch; settings menus and (i) popups that adequately explain the risks of the sync system (Destin 2026-11-14, round 14 U-11, a requirement on every one of these screens and its deck) | — |
+| Chat list, Resume and "Check sync" | One-time "restore after reinstall?" screen; "N chats exist only on this device"; set-aside copies and aside folder listed with sizes and a button to free them; ~~chat-level "Let other devices type here" switch~~ (dropped 2026-12-05, deck 15 P-7); settings menus and (i) popups that adequately explain the risks of the sync system (Destin 2026-11-14, round 14 U-11, a requirement on every one of these screens and its deck) | — |
 | Worker | New Durable Object and route, allow-listed; template: the Connect 4 / Chess rooms and their sign-in tickets; binding mirrored into `[env.test]`, migration tag `v4`; a stateless pre-check that verifies the signed challenge before any object is instantiated; a tiny registry object for the global ceiling (Phase 0: S3 4.4; T7; threat model Y-7) | Lease operations in `SyncGroupRoom`, once no shipped version uses them |
 | Everything that reads chat files directly | **29 source files read or write chat files directly** (23 touch Claude Code's folder, 6 more only the native folder) and 13 more reach them through those; found by `rg -l "ccProjectSlug\|'\.claude', 'projects'\|PROJECTS_DIR\|projectsDir\|claudeConfigDir\|claudeProjects\b\|CLAUDE_PROJECTS"` (28 files) plus the native-folder pattern (31, union 46) and judgement (Phase 0: T20 verdict PASS; S3's own pattern gave 29 files at both commits). The earlier "about 26" was close to the 28 of the first pattern alone. **12 must read through the chat store** (`transcript-page.ts`, `transcript-page-source.ts`, `transcript-cwd.ts`, `transcript-utils.ts`, `session-browser.ts`, `ipc/session.ts`, `ipc/model.ts`, and the five `chatsearch-index` files); **10 are host-only and stay** (`transcript-watcher.ts`, `subagent-watcher.ts`, `claude-queue-evidence.ts`, `slug-repair.ts`, `symlink-sweep.ts`, `import-project.ts`, `session-store.ts`, `native-home.ts`, `native-session-host.ts`, `accepted-history-store.ts`); **3 are deleted anyway** (`service.ts` mirror and record syncing, `handoff-transcript.ts`, `transcript-mirror.ts`). **The four that needed a design answer** (T20 ASK 1-4; decided here as engineering, the builder confirms): (1) `ipc-handlers.ts` is split by part: launch and watcher parts stay host-only, the transcript-page closure (about 1687-1731) goes through the store, the handoff glue (1410-1463) is deleted; (2) `conversations/reconciler.ts` (scans `~/.claude/projects`, creates a record per file) is REPLACED: "a chat exists" comes from the S1 adapter on whichever device sees the file, because records are no longer synced; (3) and (4) the native sidecars `<id>.shells.json` and `<id>.delegations.json` become extras (5.3), OPEN with the builder (O19). The chat-search index and the Resume list also need something to replace the conversation record as their list of chats (the roster plus the per-chat summary); the `youcoded-chatsearch` plugin reads only the app's own index, so it needs no change as long as the app keeps writing that index on every device. `transcript:read-meta` and `model:read-last` look dead (no caller; the second reads a whole file up to 300 MB): if confirmed they are removed instead of re-sourced. Slug repair, the launch sweep and project moves rewrite working files on the host (5.3). | — |
 | Docs | — | Rewrite the changed parts of `youcoded/docs/conversations.md`, `sync-spaces.md`, `native-runtime.md` |
+
+> **Update 2026-12-05 (Android secret store; `docs/active/reviews/2026-12-04-mesh-off-regression-review.md`).** That review found that with the Mesh off a desktop changes nothing a user sees, but an Android phone changed for every user (saved API keys moved to a new vault with no plain-file fallback; findings A1, B1, A2). Per the session lead, the phone secret store now keeps existing behaviour for existing features and reports `basic_text` when the Keystore is unusable, so only the Mesh refuses. The review recommended exactly this; the fix itself is not verified here (no Android run).
 
 ### 7.2 The switch
 
@@ -2328,6 +2367,8 @@ become exit lines of Phases 2 to 4 (Phase 0: threat model section 8). Same-wifi 
 is its own review. Supply-chain compromise of the app update is OUT OF SCOPE and
 the product's security page says so.
 
+**Update 2026-12-05: security reviews done so far.** Device layer and relay, twice (`docs/active/reviews/2026-12-04-mesh-device-relay-security-review-standards.md` and `...-whitehat.md`): the cryptography is sound; findings were removal not covering devices the removed device admitted (still pending, O30), an idle-erased relay room re-creatable by a removed first device (R-6, untested), a removed device removing its remover (fixed by first-come, 5.1), a relay moving durable frames between groups, and frames refused for good after a long catch-up. The wording "end-to-end encrypted" stays barred until the audit closes its findings. Same-wifi path: reviewed 2026-12-04 (5.2 note). Replicator: final review SAFE. Storage policy and super-host path: reviewed 2026-12-05, NOT SAFE as built until fixed (5.8, 5.10 notes). Hostile-paired-device fairness hardening: card #305, deferred, not a release blocker.
+
 **Wording and screens.** Every settings menu and (i) popup of the sync system must adequately
 explain its risks (Destin 2026-11-14, round 14 U-11: a requirement on every screen deck).
 What "end-to-end encrypted" may honestly claim, once the MUSTs for L-1, L-2, L-6, C-1, P-1,
@@ -2340,7 +2381,7 @@ computer" (threat model section 6; the wording is round-15 P-4).
 
 **Limits to state honestly.** A stolen device keeps what it had. A thief holding the
 longest-standing device, unlocked, can remove the others (the rule for two devices removing
-each other is OPEN, 5.1). The browser view is protected by Tailscale only. A keeper sees the
+each other is ~~OPEN, 5.1~~ decided 2026-12-05: first-come, see the 5.1 update). The browser view is protected by Tailscale only. A keeper sees the
 full list in T5 C13: which room each connection belongs to, IP addresses and connection times,
 public keys and device ids, roster entry sizes and timing, per frame its group name, sender,
 recipient, generation, session, counter, size and time, acknowledgement positions (which tell
@@ -2438,6 +2479,8 @@ INV-16 the adapter runs continuously on every runtime file it sees (5.3). INV-17
 sources and days-actually-run for every removal timer (5.2). INV-18 fsync before
 acknowledging; refuse on a full disk (5.3).
 
+> **Update 2026-12-05.** The INV-5 tail wording and INV-10 "old segments replicated" refer to tails and segments the built store does not have (plan section 8). The guarantee they protect holds another way: lines stay in the parent version, a retired id is never refilled, set-aside copies are kept, and nothing is deleted on a guess.
+
 Loss tests, run in the T1 rig: LT-1 two "recent" devices evict, the anchor is wiped; assert a
 copy survives or eviction never happened (and the variant with an uninstalled device) (Phase 2).
 LT-2 a signed `drop` of a live chat; relay erase then re-register; assert writers resend
@@ -2494,18 +2537,22 @@ BEFORE the one release.** The labels stay (Phase 7 is still "the release", Phase
 Tailscale, tunnels and opening the router, in plain words, is owed to Destin BEFORE Phase 8
 starts (O1). Everything below that a phase says "needs O1" waits for it.
 
+> **Update 2026-12-05: the O1 comparison is written** (`docs/active/investigations/2026-12-04-mesh-o1-outside-access-comparison.md`); its recommendation is not yet confirmed by Destin (section 13 O1).
+>
+> **Status as of 2026-12-05: the feature remains switched off.** A dated "status" clause is added to each phase row below.
+
 | Phase | Builds | Destin reviews | Done when |
 |---|---|---|---|
 | 0 | T1 to T21 as investigations, the five named in section 9 first | A plain report and any decision they force | Each pass line met, or the design amended with his agreement where he can see the change. **Done 2026-11-14 for the tests listed in 9.1; his choices are in `round-15-choices.md`; the decide rules and the segments question are PENDING** |
-| 1. Devices (needs O4 settled; the choices P-1 to P-5, P-10 to P-13 answered) | Keys, roster, generations, pairing (QR and code, relay meeting point, joining two sets), adding and removing with unlock, link layer over the relay, relay (authenticate, pass-through, presence, mailboxes, limits, allow-list, no sign-in allowance) | Devices screen, pairing, removing, the 30-day offer | Three rig devices and a real phone pair; T15 passes; threat model written and its Phase 1 MUSTs (section 8) pass as tests; the ES-module packaging proved in the real main process and the Android backend |
-| 2. Chats copy | Chat store, adapters, chains, reply ends, control log (`claim`, `summary`, `renamed`, `flag`, `segment`), replicator, relay holding and releases, the 30-day and 1 GB rules, registers, storage setting, the chat list, relay on/off | Chat list on a second device (reading only), storage and relay settings | A chat written on A is readable on B in under 2 s, and after B was off a day; inventories match; T2, T14, T16 pass |
-| 3. Watching | Session router and proxy, peer context, per-chat capabilities, host chip, permission from any device, signed calls (host entries are `claim` only in this phase), start on another device, version fallback | Watching and typing into a chat hosted elsewhere | A watcher drives a full reply on a remote host, desktop and phone; parity tests green; T17 passes |
-| 4. Project files | Mesh carrier, clash rule, sequencer, tip register, per-device download, 2 s wait, combining projects at pairing | Project list with "sync on this device"; the same-project question | T4 passes AGAINST `GitTransport` itself (Phase 0 passed only a prototype, with the four changes in 5.7); a project edited on two hosts converges; inbound-file checks and LT-9 pass |
-| 5. Host changes | `takeover`, `released`, `relation`, `version`, `bound`, `talk-only`, `deleted`, `restored`; full `decide`; combining chats at pairing; reservations; seam S7; divider and notes to the assistant; notices; delete; awake per reply; quit rule; launch and wake checks; the hold across sleep | Every notice row, the divider, quitting, deleting | Every row in 2.7 reproduced in the rig, with walk-throughs B to D and a kill between every step of a takeover; T12, T13 (with the T12b decide rules of 5.4) and T16, T19 pass; **plus: the T12b fuzzer is re-run against the real `decide` implementation with at least the same run counts (100,000 old generator, 200,000 wide, 40,000 wide with re-add, the 4,374-case grid) and a new independent generator written by someone who did not write the rules also runs clean**; LT-3, LT-4, LT-8, LT-14 pass; real sleep on the user's Linux desktop (Windows and macOS UNPROVEN) |
-| 6. Same wifi | Discovery, direct path, local meeting point, peer arbiter | Nothing new on screen | Its security review passes; Phases 2 to 5 pass with the relay off; T15 passes |
-| 7. Switch-over | Interim GitHub lane, last sync, one-time restore, one-time message, backup prompt, removal of in-app remote access, rollback, the security audit (standards-based AND basic white-hat penetration testing by fresh reviewers; section 8) | The one-time message and prompts; every settings menu and (i) popup explaining the risks (U-11) | Rehearsed on copies of Destin's four devices, updated one at a time: the inventory tool shows every chat once on every device; rollback rehearsed. Then, on his say and with him, a trial on his real devices, because copies cannot show Android backgrounding, real sleep or Windows key storage. Then the release |
-| 8. Super-host | Desktop headless boot, start at login, pairing without a screen, relay fallback, outside access (needs O1) | Super-host setup | A super-host keeps two sleeping devices current with the relay off. **Runs BEFORE Phase 7 (Destin, 2026-11-14).** Needs the O1 comparison answered first; only Linux (the user's desktop, a Raspberry Pi in T8) can be tested, so a Windows or macOS super-host is UNPROVEN |
-| 9. Backup rebuild | Its own design first (cards 241, 98, 121, 253; O10; O2 if payment touches it): one backup, slimming, restore, locking, GitHub fresh start; deletes the interim lane | New Backup screen | Separate acceptance |
+| 1. Devices (needs O4 settled; the choices P-1 to P-5, P-10 to P-13 answered) | Keys, roster, generations, pairing (QR and code, relay meeting point, joining two sets), adding and removing with unlock, link layer over the relay, relay (authenticate, pass-through, presence, mailboxes, limits, allow-list, no sign-in allowance) | Devices screen, pairing, removing, the 30-day offer | Three rig devices and a real phone pair; T15 passes; threat model written and its Phase 1 MUSTs (section 8) pass as tests; the ES-module packaging proved in the real main process and the Android backend **Status as of 2026-12-05: engine built, security-reviewed twice (standards-based and white-hat, 2026-12-04), screens in a design deck with the owner.** |
+| 2. Chats copy | Chat store, adapters, chains, reply ends, control log (`claim`, `summary`, `renamed`, `flag`, `segment`), replicator, relay holding and releases, the 30-day and 1 GB rules, registers, storage setting, the chat list, relay on/off | Chat list on a second device (reading only), storage and relay settings | A chat written on A is readable on B in under 2 s, and after B was off a day; inventories match; T2, T14, T16 pass **Status as of 2026-12-05: engine built; replicator reviewed SAFE (2026-12-04); a chat written on A readable on B measured at about 0.3 to 0.45 s in a two-process rig; storage policy built and under review fixes (2026-12-05 review: not safe as built until fixed); screens in a design deck. The `segment` control entry is not built (no segments) and the relay cap is 900 MiB in code.** |
+| 3. Watching | Session router and proxy, peer context, per-chat capabilities, host chip, permission from any device, signed calls (host entries are `claim` only in this phase), start on another device, version fallback | Watching and typing into a chat hosted elsewhere | A watcher drives a full reply on a remote host, desktop and phone; parity tests green; T17 passes **Status as of 2026-12-05: engine built both sides; screens drawn, deck not yet shown to the owner.** |
+| 4. Project files | Mesh carrier, clash rule, sequencer, tip register, per-device download, 2 s wait, combining projects at pairing | Project list with "sync on this device"; the same-project question | T4 passes AGAINST `GitTransport` itself (Phase 0 passed only a prototype, with the four changes in 5.7); a project edited on two hosts converges; inbound-file checks and LT-9 pass **Status as of 2026-12-05: carrier built and wired behind a flag.** |
+| 5. Host changes | `takeover`, `released`, `relation`, `version`, `bound`, `talk-only`, `deleted`, `restored`; full `decide`; combining chats at pairing; reservations; seam S7; divider and notes to the assistant; notices; delete; awake per reply; quit rule; launch and wake checks; the hold across sleep | Every notice row, the divider, quitting, deleting | Every row in 2.7 reproduced in the rig, with walk-throughs B to D and a kill between every step of a takeover; T12, T13 (with the T12b decide rules of 5.4) and T16, T19 pass; **plus: the T12b fuzzer is re-run against the real `decide` implementation with at least the same run counts (100,000 old generator, 200,000 wide, 40,000 wide with re-add, the 4,374-case grid) and a new independent generator written by someone who did not write the rules also runs clean**; LT-3, LT-4, LT-8, LT-14 pass; real sleep on the user's Linux desktop (Windows and macOS UNPROVEN) **Status as of 2026-12-05: rules built, independently tested (56,000 histories; two defects found, fixed per the lead), wired at engine level.** |
+| 6. Same wifi | Discovery, direct path, local meeting point, peer arbiter | Nothing new on screen | Its security review passes; Phases 2 to 5 pass with the relay off; T15 passes **Status as of 2026-12-05: direct path built, security-reviewed, proven with the relay off in-process.** |
+| 7. Switch-over | Interim GitHub lane, last sync, one-time restore, one-time message, backup prompt, removal of in-app remote access, rollback, the security audit (standards-based AND basic white-hat penetration testing by fresh reviewers; section 8) | The one-time message and prompts; every settings menu and (i) popup explaining the risks (U-11) | Rehearsed on copies of Destin's four devices, updated one at a time: the inventory tool shows every chat once on every device; rollback rehearsed. Then, on his say and with him, a trial on his real devices, because copies cannot show Android backgrounding, real sleep or Windows key storage. Then the release **Status as of 2026-12-05: not started.** |
+| 8. Super-host | Desktop headless boot, start at login, pairing without a screen, relay fallback, outside access (needs O1) | Super-host setup | A super-host keeps two sleeping devices current with the relay off. **Runs BEFORE Phase 7 (Destin, 2026-11-14).** Needs the O1 comparison answered first; only Linux (the user's desktop, a Raspberry Pi in T8) can be tested, so a Windows or macOS super-host is UNPROVEN **Status as of 2026-12-05: groundwork built; away-from-home path reviewed and fixed (review file records findings only); key source and headless pairing are open owner decisions (O28, O29).** |
+| 9. Backup rebuild | Its own design first (cards 241, 98, 121, 253; O10; O2 if payment touches it): one backup, slimming, restore, locking, GitHub fresh start; deletes the interim lane | New Backup screen | Separate acceptance **Status as of 2026-12-05: groundwork starting.** |
 
 Project files (4) come before host changes (5) because several notice rows need project
 notes and fetching. Same wifi (6) comes before the switch-over (7) because "no keeper at
@@ -2617,6 +2664,7 @@ user chooses to send a bug report.
     Protection: the Phase 5 exit condition (real-implementation re-run at the same counts
     plus an independent generator), and the rules kept in full, including ones that look
     redundant.
+    **Update 2026-12-05:** the independent generator now exists and ran (56,000 histories, written by a tester who did not write the rules): it found two real defects in `decide` (5.4 note). The re-run of the simulator's counts against the real implementation is not recorded in these sources.
 
 ---
 
@@ -2624,25 +2672,27 @@ user chooses to send a bug report.
 
 | # | Item | State |
 |---|---|---|
-| O1 | Reaching a super-host from outside the home (Tailscale, tunnels, router), and locking its browser view | A plain comparison is owed to Destin **before Phase 8, which now runs BEFORE the one release** (his answer 2026-11-14, round 14 Q-3). Not yet written. (Phase 0) |
+| O1 | Reaching a super-host from outside the home (Tailscale, tunnels, router), and locking its browser view | A plain comparison is owed to Destin **before Phase 8, which now runs BEFORE the one release** (his answer 2026-11-14, round 14 Q-3). Not yet written. (Phase 0) **Update 2026-12-05:** the comparison is written (`docs/active/investigations/2026-12-04-mesh-o1-outside-access-comparison.md`). Working recommendation, NOT yet confirmed by Destin: the app's own relay with nothing for the user to set up; hole-punching later as an invisible speed-up; no Tailscale or tunnel support built in (the browser view stays through Tailscale as decided). |
 | O2 | Payment | Destin: decide later for users paying. Separately, the relay must move to the $5-a-month Cloudflare plan before it is public (T7); that is round-15 R-1 |
-| O4 | Adding or removing a device on a desktop with no OS unlock | **Narrowed by T11 (research only; no system run except Linux checks): the app's unlock works out of the box on none of the four systems.** Three plain choices ("ask in the app and warn the others", "make a YouCoded password", "refuse"), recommendation: the first, with the real OS unlock wherever there is one. Asked 2026-11-14 (Q-2); he answered "kinda confused about what the point even is of the password thing on some devices with option a?" so it is NOT decided and is re-asked plainly in round-15 P-5 |
+| O4 | Adding or removing a device on a desktop with no OS unlock | ~~**Narrowed by T11 (research only; no system run except Linux checks): the app's unlock works out of the box on none of the four systems.** Three plain choices ("ask in the app and warn the others", "make a YouCoded password", "refuse"), recommendation: the first, with the real OS unlock wherever there is one. Asked 2026-11-14 (Q-2); he answered "kinda confused about what the point even is of the password thing on some devices with option a?" so it is NOT decided and is re-asked plainly in round-15 P-5~~ **ANSWERED (deck 15 P-5, "ask-and-warn"):** ask inside YouCoded and warn the other devices; the real OS unlock wherever there is one. |
 | O10 | Backup choices that work on every device | For the backup rebuild's design |
 | O14 | ~~If T4 fails: files move only while one chosen device is on.~~ ~~If T3 or T10 fails: no way to continue a Claude Code chat on another computer~~ | **NOT NEEDED (Phase 0).** T4 passes with four changes (5.7), so one fixed sequencer is not needed; T3 and T10 passed on Linux (resume by id from any folder works). Reopens only if the real transport repeats T4 and fails, or Windows- or Android-written chats cannot resume (UNPROVEN) |
-| O15 | The relay's 1 GB, free, no-sign-in terms | **Reported by T7 (Phase 0), still OPEN for Destin:** free only for about 5 heavy users; 100 MiB starting allowance versus a sign-in; "Relay full" shows at about 900 MB on the free plan; round-15 R-1 to R-3 |
+| O15 | The relay's 1 GB, free, no-sign-in terms | **Reported by T7 (Phase 0), still OPEN for Destin:** free only for about 5 heavy users; 100 MiB starting allowance versus a sign-in; "Relay full" shows at about 900 MB on the free plan; round-15 R-1 to R-3 **Update 2026-12-05:** deck 15 R-1: not paying yet, likely before launch; R-2: a one-device user must use no relay and cost nothing until a second device exists; R-3: no relay-full warnings (only a notice on a chat he cannot resume). The code cap is 900 MiB per set (engineering margin; owner informed). Payment timing itself stays with Destin. |
 | O16 | A chat that ran in a folder that is not a synced project: what "Continue here" says and offers elsewhere | **ANSWERED 2026-11-14 (round 14 Q-1): "talk-only-plus-offer"**: talk-only on devices without the folder, and the device that holds the folder offers to make it a synced project |
 | O17 | Whether to build a scheduled new key generation (for example every 90 days) to bound what a leaked secret exposes | OPEN, engineering with a visible effect only if a device is offline across a generation (T5 C12; R-4) |
-| O18 | Linux with no secret store: refuse to turn the mesh on, or turn it on and warn | OPEN, goes to Destin (round-15 P-3); proposed: refuse |
+| O18 | Linux with no secret store: refuse to turn the mesh on, or turn it on and warn | ~~OPEN, goes to Destin (round-15 P-3); proposed: refuse~~ **ANSWERED (deck 15 P-3, "refuse"):** refuse to turn the mesh on and explain. |
 | O19 | Native sidecars `<id>.shells.json` and `<id>.delegations.json`: do they follow a chat to a new host (proposed: yes, and recorded shells read as ended) | OPEN, builder confirms in a Phase 5 test (T20 ASK 4); goes to Destin only if it changes what he sees after Continue here |
 | O20 | Segments: do they exist at all (T2 says no, T21 and the data-loss review say yes) | RESOLVED 2026-11-14: no segments; a rewrite becomes a new version (5.3) |
-| O21 | The replacement `decide` rules, version-id aliases, `format` maximum, `restored` undoing all deletes | RESOLVED IN SIMULATION ONLY (Phase 0: T12b, 5.4): 0 lost replies in 340,000 runs and 4,374 grid cases; F9 explained (two mechanisms, rules 9 and 10d). Still OPEN: what a user can do with a `pending` chat (T12 F10; goes to Destin, round-15 C-*); real-implementation re-run (Phase 5 exit) |
-| O22 | Two devices removing each other: three positions (T5 G6, T12 F8, threat model R-3) | OPEN, goes to Destin (round-15 P-10) |
+| O21 | The replacement `decide` rules, version-id aliases, `format` maximum, `restored` undoing all deletes | RESOLVED IN SIMULATION ONLY (Phase 0: T12b, 5.4): 0 lost replies in 340,000 runs and 4,374 grid cases; F9 explained (two mechanisms, rules 9 and 10d). Still OPEN: what a user can do with a `pending` chat (T12 F10; goes to Destin, round-15 C-*); real-implementation re-run (Phase 5 exit) **Update 2026-12-05:** the rules are built and independently tested (5.4 note). What a user can do with a `pending` chat stays open (deck 15 C-9 "check-then-allow", answered with "kinda confused"; status unclear in the inventory). |
+| O22 | Two devices removing each other: three positions (T5 G6, T12 F8, threat model R-3) | ~~OPEN, goes to Destin (round-15 P-10)~~ **ANSWERED (deck 15 P-10 "confusing... overcomplicated"; deck 17 decision, 2026-12-01 to 12-05):** first-come; the earlier-admitted device's removal stands; the "both removed" rule is gone, in the relay and the app (5.1). |
 | O23 | What T12 compares for "identical delete dates everywhere" when the rule uses first-seen time (data-loss K-4) | OPEN, engineering, before Phase 5 |
 | O24 | Whether a peer may send a leading `!` or a slash command through `send-text`, and whether `send-text` can reach bash mode at all | OPEN; S-1 requires a test; UNVERIFIED (threat model section 9) |
 | O25 | Padding live-lane frames to fixed sizes and a fixed cadence (threat model L-4): cost and battery | OPEN, a Phase 3 measurement |
-| O27 | Deleting a chat that has a second version the deleter never saw (T12 F12): the second version stays live as a row of its own, unless Destin decides otherwise | OPEN, goes to Destin (round-15 deck) |
+| O27 | Deleting a chat that has a second version the deleter never saw (T12 F12): the second version stays live as a row of its own, unless Destin decides otherwise | ~~OPEN, goes to Destin (round-15 deck)~~ **ANSWERED (deck 15 C-10, "leave-labelled"):** the second version stays live, labelled; a delete always names an explicit version (5.4 note). |
 | O26 | Case-insensitive file systems, Windows Hello, Touch ID, real sleep, Android Keystore and the phone's background behaviour | UNPROVEN: no Windows, Mac or (for now) phone; Destin's testing devices are Linux only (round 14 Q-7) |
-
+| O28 | The super-host's key source on headless Linux (OS keyring, TPM or a passphrase at start) | OPEN, owner decision (5.10 requires one of the three and refuses `basic_text`) |
+| O29 | Pairing a headless super-host: the box types a code shown on a device with a screen (5.10 as first written says the box prints a code) | PROPOSED, pending owner confirmation |
+| O30 | What happens to devices a removed device admitted: A list them ticked for removal (recommended), B always remove, C leave | OPEN, pending with Destin (deck 16 D-2); the built default as of 2026-12-04 is "stay" (5.1 update) |
 **Answered on 2026-11-14 (round 14, `mesh-sync.questions-14.answers.json`):** O16 (Q-1); the
 order of Phase 8 (Q-3, "wait"); the sign-in for test devices (Q-4, "token": a separate
 long-lived Claude sign-in, made by him once with `claude setup-token`); a locked-down test
@@ -2656,10 +2706,12 @@ Tailscale.
 Confirmed by Destin 2026-11-14 (round 14): what a keeper can see (U-16; the unconfirmed
 reading in 2.4), Drive and iCloud daily backups keep carrying chats (U-18), the reading of
 section 8's audits as against published standards, now with hands-on attack testing (U-17).
-**Still not confirmed:** the reading in 2.3 that a picture sent in a chat travels and only the
+~~**Still not confirmed:** the reading in 2.3 that a picture sent in a chat travels and only the
 scratch copy stays (U-15: he answered "kinda confused about the risks/benefits here?"; re-asked
-plainly in round-15 C-1). Section 2's text itself is unchanged and still carries the "(unconfirmed
+plainly in round-15 C-1).~~ **Answered 2026-12-05 by deck 15 C-1 "pictures-travel".** Section 2's text itself is unchanged and still carries the "(unconfirmed
 reading)" marks.
+
+**Update 2026-12-05: answered since this section was written** (`owner-decisions-inventory.md`; decks 15 to 17): O4 (P-5), O18 (P-3), O22 (P-10, then first-come), O27 (C-10), the 2.3 picture reading (U-15, "still not confirmed" above, is answered by deck 15 C-1 "pictures-travel"), the paperclip on a watching computer (C-4, upload like the phone), "always allow" from any device (P-6), no typing switch (P-7), one-tap approvals (P-8), no relay-full warnings (R-3). Deck 17 (2026-12-01 to 12-05): R-1 "Continue in a new chat" yes; R-2 two devices that cannot agree keep both with no question; R-3 "Start this chat over on this device" yes; R-4 and R-5 rejected (no "recovered copy" concept, no checked / not-checked label, no "Keep on all my devices" button). Still open: O1 (recommendation unconfirmed), O2, O10, O17, O19, O23 to O26, O28 to O30, and the privacy wording (confirm on the real screen).
 
 ---
 
