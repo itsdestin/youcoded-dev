@@ -1,0 +1,88 @@
+{
+ "deck": "mesh-sync-design-devices",
+ "started": "2026-12-06T00:06:12.458Z",
+ "submitted": "2026-12-06T00:12:24Z",
+ "cur": 9,
+ "answers": {
+  "D-1": {
+   "note": "wouldnt the new system be replacing remote access? im still seeing both cards",
+   "t": 1796515622331,
+   "v": "yes",
+   "seconds": 50,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-1": {
+   "v": "pick",
+   "pick": "rows",
+   "t": 1796515659923,
+   "seconds": 38,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-2": {
+   "v": "pick",
+   "pick": "stacked",
+   "t": 1796515702286,
+   "seconds": 42,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-3": {
+   "v": "pick",
+   "pick": "link",
+   "t": 1796515712585,
+   "seconds": 10,
+   "theme": "light",
+   "zoom": 1
+  },
+  "B-4": {
+   "v": "yes",
+   "t": 1796515720749,
+   "seconds": 8,
+   "theme": "light",
+   "zoom": 1
+  },
+  "B-5": {
+   "v": "yes",
+   "t": 1796515775792,
+   "note": "i think we can improve the text descriptions to be a bit clearer about what actually happens upon combining (while remaining concise pls)",
+   "seconds": 55,
+   "theme": "light",
+   "zoom": 1
+  },
+  "B-6": {
+   "v": "yes",
+   "t": 1796515797980,
+   "seconds": 22,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-7": {
+   "note": "i think we can simplify/clarify the copy a bit. it seems a bit airy",
+   "t": 1796515835921,
+   "v": "pick",
+   "pick": "dialog",
+   "seconds": 38,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-8": {
+   "v": "pick",
+   "t": 1796515926419,
+   "pick": "ticked",
+   "note": "i think we should default to not ticking them. and clarify the reason a user might also want to remove these other devices (if your laptop was lost or stolen, you may want to review these devices added by laptop to ensure they're yours.\" or something like that",
+   "seconds": 90,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-9": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1796515942857,
+   "seconds": 16,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
