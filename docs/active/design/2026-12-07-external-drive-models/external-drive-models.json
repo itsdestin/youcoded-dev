@@ -4,8 +4,11 @@
   "out": "external-drive-models.html",
   "grows": true,
   "tag": "feature",
-  "stage": "understanding",
-  "themes": ["midnight", "light"],
+  "stage": "design",
+  "themes": [
+    "midnight",
+    "light"
+  ],
   "retired": {},
   "steps": [
     {
@@ -312,7 +315,8 @@
             "More to test, more ways a model can fail to load; this work takes noticeably longer."
           ]
         }
-      ]
+      ],
+      "resolved": "You asked whether this is underway elsewhere. It is not: I filed it as its own later item, and this work only keeps drafter files out of the model list."
     },
     {
       "id": "Q-6",
@@ -403,6 +407,275 @@
       "checked": "Seen on the Local models screen (shoot, 7 Dec 2026).",
       "problem": "Layout is decided on drawings, but anything you already have in mind saves a round.",
       "proposal": "Anything you write here shapes the designs I draw next."
+    },
+    {
+      "id": "P-4",
+      "page": "How it looks",
+      "intro": "Pick one drawing for each screen. They use the app's own rows and buttons.",
+      "stage": "design"
+    },
+    {
+      "id": "D-1",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Where should you see and add the folders your models live in?",
+      "today": "The one models folder is named in small print inside the engine card's Advanced section. You cannot change it or add another.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You chose to add several folders, like the SanDisk one, and to pick which one downloads go to. That needs a place to list them.",
+      "proposal": "A small Model folders card above Models, with each folder, how many models it holds, and an Add folder button.",
+      "options": [
+        {
+          "id": "card",
+          "label": "Its own card",
+          "picture": "pics/card.png",
+          "summary": "A Model folders card sits above the Models card.",
+          "pros": [
+            "Easy to find; every folder and the download folder visible at once."
+          ],
+          "cons": [
+            "One more card on an already long screen."
+          ],
+          "recommended": true,
+          "reuse": {
+            "from": [
+              "Model rows (Settings, Delete)",
+              "Outlined buttons",
+              "Pill"
+            ],
+            "new": [
+              "Model folders card",
+              "Download here and Remove on a folder"
+            ]
+          }
+        },
+        {
+          "id": "advanced",
+          "label": "Inside Advanced",
+          "picture": "pics/advanced.png",
+          "summary": "The folders replace the small print in the engine card's Advanced section.",
+          "pros": [
+            "Out of the way for people with one folder."
+          ],
+          "cons": [
+            "Hidden behind a fold; someone looking for their drive may not think to open Advanced."
+          ],
+          "reuse": {
+            "from": [
+              "Advanced fold",
+              "Setting rows"
+            ],
+            "new": [
+              "Folder rows inside it"
+            ]
+          }
+        },
+        {
+          "id": "groups",
+          "label": "Grouped list",
+          "picture": "pics/groups.png",
+          "summary": "No separate list: installed models are grouped under each folder's name, with Add folder at the foot.",
+          "pros": [
+            "You see which models are on which drive without looking anywhere else."
+          ],
+          "cons": [
+            "The folder buttons sit among the models, and the list gets longer."
+          ],
+          "reuse": {
+            "from": [
+              "Installed list",
+              "Section labels"
+            ],
+            "new": [
+              "Folder headings with buttons"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-2",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Installed, with the drive unplugged",
+      "headline": "How should a drive's models look while it is unplugged?",
+      "today": "Models on an unplugged drive vanish from the list with no explanation.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You chose to keep them listed, greyed out, so you know they still exist.",
+      "proposal": "Keep each one in its place, dimmed, with a small note saying the drive is not connected.",
+      "options": [
+        {
+          "id": "per-row",
+          "label": "Dimmed rows",
+          "picture": "pics/per-row.png",
+          "summary": "Each model stays where it was, dimmed, with no buttons and a note on why.",
+          "pros": [
+            "Nothing moves when you unplug; you see exactly which models are away."
+          ],
+          "cons": [
+            "Nine dimmed rows take as much room as nine working ones."
+          ],
+          "recommended": true,
+          "reuse": {
+            "from": [
+              "Model row card",
+              "Pill with a dot"
+            ],
+            "new": [
+              "Dimmed state"
+            ]
+          }
+        },
+        {
+          "id": "folded",
+          "label": "One folded row",
+          "picture": "pics/folded.png",
+          "summary": "The drive's models fold into one row saying the drive is not connected, which opens to show them.",
+          "pros": [
+            "Short list; one clear line for the whole drive."
+          ],
+          "cons": [
+            "The models move into a fold and back each time you unplug and plug in."
+          ],
+          "reuse": {
+            "from": [
+              "Fold row (opens inside itself)"
+            ],
+            "new": [
+              "Drive-away row"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-3",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "A model on the drive → Delete",
+      "headline": "Where should Delete ask before removing a model from a drive?",
+      "today": "Delete asks inside the model's row: a red notice with the size, then Keep or Delete model.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You chose that Delete names the drive and lists the files, since they live outside the app's own folder.",
+      "proposal": "Keep today's ask inside the row and add the drive's name and the file list to it.",
+      "options": [
+        {
+          "id": "in-row",
+          "label": "In the row",
+          "picture": "pics/in-row.png",
+          "summary": "Today's ask, in the row, now naming the drive and each file.",
+          "pros": [
+            "Works like every other Delete in this list."
+          ],
+          "cons": [
+            "A long file list makes the row tall."
+          ],
+          "recommended": true,
+          "reuse": {
+            "from": [
+              "Delete confirm in the row",
+              "Red notice",
+              "Keep and Delete buttons"
+            ],
+            "new": [
+              "Drive name and file list"
+            ]
+          }
+        },
+        {
+          "id": "popup",
+          "label": "A popup",
+          "picture": "pics/popup.png",
+          "summary": "A popup over the list asks, with the files listed.",
+          "pros": [
+            "Harder to press by accident; room for a long list."
+          ],
+          "cons": [
+            "The only Delete on this screen that opens a popup."
+          ],
+          "reuse": {
+            "from": [
+              "Popup",
+              "Keep and Delete buttons"
+            ],
+            "new": [
+              "Delete-from-drive popup"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "Defaults and smaller behaviours",
+      "calls": [
+        {
+          "id": "r1",
+          "call": "Downloads keep going to this computer until you choose another folder.",
+          "why": "Nothing changes for anyone who never adds a folder.",
+          "more": {
+            "today": "Every download goes to the app's own folder.",
+            "problem": "A new folder could quietly become the download target.",
+            "change": "The download folder only moves when you press Download here on a folder."
+          }
+        },
+        {
+          "id": "r2",
+          "call": "On the phone the folder list is shown, without its buttons.",
+          "why": "You chose that the phone only views.",
+          "more": {
+            "today": "The phone shows the computer's model list.",
+            "problem": "Adding a folder from the phone would name a folder on the computer you cannot see.",
+            "change": "Folders, sizes and the not-connected note show; Add folder, Remove and Download here do not."
+          }
+        },
+        {
+          "id": "r3",
+          "call": "Removing a folder only stops the app listing it; no file is touched.",
+          "why": "Remove and Delete must never be confused.",
+          "more": {
+            "today": "There is one folder and no Remove.",
+            "problem": "Remove sitting beside Delete could read as deleting the drive's models.",
+            "change": "Remove takes the folder off the list. Its files stay on the drive, and adding it back lists them again."
+          }
+        },
+        {
+          "id": "r4",
+          "call": "Speed-up (drafter) and vision helper files in an added folder are never listed as models.",
+          "why": "They are helpers, not models you can chat with.",
+          "more": {
+            "today": "The download list already hides them.",
+            "problem": "Your SanDisk folders hold mtp- files that would otherwise show as small fake models.",
+            "change": "The same check runs on every added folder."
+          }
+        },
+        {
+          "id": "r5",
+          "call": "This computer comes first, then added folders in the order you added them.",
+          "why": "A fixed order means nothing jumps around.",
+          "more": {
+            "today": "There is one folder.",
+            "problem": "An order by name or size would move a drive's models when it is plugged in.",
+            "change": "The list keeps the order you built it in."
+          }
+        },
+        {
+          "id": "r6",
+          "call": "A folder with no models in it shows as 0 models and changes nothing else.",
+          "why": "Adding an empty folder, or a wrong one, should be harmless.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "A wrong folder could look like an error.",
+            "change": "It reads 0 models, and you can remove it."
+          }
+        }
+      ]
     }
   ]
 }
