@@ -159,8 +159,16 @@ is reviewed.
 - Pairing: scan a QR code, or type a short code when there is no camera. The code expires
   after a few minutes. The device already in the set shows the new device's name and asks
   "Add this device?" before anything is shared.
-- Any device may add or remove another, after passing its own unlock (fingerprint, PIN or
-  password). Other devices show "Laptop was added by Phone".
+- Any device may add or remove another, with one confirm in the app on that device.
+  Other devices show "Laptop was added by Phone" (and "removed by").
+  **Destin, 2026-12-06 (relayed by session youcoded-dev-9b): there is NO device unlock.**
+  The fingerprint / PIN / password step is dropped, replacing deck 12 Q-9, deck 13 Q-5 and
+  deck 15 P-5. Why: too complicated; someone at an already-unlocked device can read the
+  local chats anyway; and the system prompts made pairing worse (an administrator-password
+  window on Linux and Mac, password-only Windows users unable to pair). What stays: the
+  matching number and one tap to add; one confirm to remove, join or combine; a browser or
+  another paired device still cannot add or remove. Every later mention of "unlock" for
+  adding and removing in this document (5.x, 8, O4, T11, phase 1) is superseded by this.
 - When both devices already hold chats and projects, pairing first shows what each holds
   ("This device: 212 chats, 4 projects. Desktop: 630 chats, 9 projects") and offers:
   combine everything, or cancel. Pairing never deletes anything.

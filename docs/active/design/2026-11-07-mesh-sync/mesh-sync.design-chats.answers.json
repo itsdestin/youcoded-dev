@@ -1,0 +1,13 @@
+{
+ "deck": "mesh-sync-design-chats",
+ "started": "2026-12-06T00:12:27.957Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "C-1": {
+   "v": "no",
+   "t": 1796516159647,
+   "note": "i don't love the \"arriving from desktop\" or \"two versions\" notices. unclear what the arriving one means or when it appears, and the two versions isnt what i'd imagined. a chat with multiple versions should be a single row/card that has a button or some other mechanism to view forks and such, with the most recently used one being the default if i just click and resume from the card."
+  }
+ }
+}
