@@ -10,8 +10,8 @@ why: 2026-12-04: Destin: "youcoded doesn't really know how to handle ... cross-s
 work: session/cc-workflows-messaging
 ---
 Progress
-Done: Branch session/cc-workflows-messaging (youcoded): the 'Held message from another session' pop-up is now a card in chat with Deny / Deliver (was invisible; the session silently waited); a message Claude sends to another session reads 'Sent a message to the session X' (was 'a note to a helper'); ListAgents reads 'Looked up your other sessions'. Reproduced live with a throwaway Claude Code 2.1.336 session; real capture in tests/fixtures/popup-corpus/held-peer-message.json. Shapes in youcoded/docs/cc-dependencies.md 'Cross-session messages and Workflow cards'.
-Next: Design deck (Destin chose design-first): (1) show INCOMING messages in chat — today every one is hidden (Claude Code marks them isMeta with origin.kind 'peer', or queues them as a queued_command attachment), so Claude seems to reply to nothing; (2) name sessions by their YouCoded titles, not Claude Code's 'youcoded-dev-eb' (map the sender's verified pid / cc-socks/<pid>.sock to the app's own session); (3) the sender's card shows delivery: held by the other session / delivered after approval / declined / expired (Claude Code writes system 'informational' lines for each); (4) a setting for Claude Code's crossSessionInbound (accept / ask / refuse) instead of the hidden /config path; (5) the [Cross-session idle notice] from notify_when_idle; (6) subagent hand-backs that arrive as peer messages (origin.kind peer, handback true).
+Done: Destin's answers 2026-12-05: keep incoming messages HIDDEN for now (bigger redesign is its own card); show YouCoded session titles, not 'youcoded-dev-eb'; held messages ask by default, plus a YouCoded setting for crossSessionInbound; the sender's card shows delivery (held / delivered / declined / expired — Claude Code sends '[Cross-session delivery notice]' lines, seen live 2026-12-05).
+Next: Build: session titles, the delivery state on the sender's card, the crossSessionInbound setting. Incoming messages in chat moved to the multi-sender card.
 Blocked: nothing.
 
 Chats
