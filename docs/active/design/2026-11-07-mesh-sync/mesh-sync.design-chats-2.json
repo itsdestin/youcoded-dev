@@ -1,0 +1,390 @@
+{
+ "title": "Mesh: Chats, drawn again",
+ "key": "mesh-sync-design-chats-2",
+ "out": "mesh-sync.design-chats-2.html",
+ "images": "images-chats-2/mesh-sync.design-chats-2",
+ "runs": {
+  "today": "runs-chats-2/today"
+ },
+ "labels": {
+  "today": "Mockup"
+ },
+ "themes": [
+  "light",
+  "dark"
+ ],
+ "stage": "design",
+ "steps": [
+  {
+   "id": "U-1",
+   "words": true,
+   "surface": "Chats",
+   "path": "Your notes on the last chats deck",
+   "headline": "Here is what I understood from your notes on the last deck. Is each point right?",
+   "changed": "1. A chat is one row, even with several versions.\n2. The model leaves the row. The row shows a monitor icon and the device name, styled like the project chip.\n3. The model shows only in the opened card, before you resume.\n4. Several versions: one row with a small control to see the forks. Clicking the row opens the one used last.\n5. No \"arriving\" or \"two versions\" notices on the list.\n6. A chat on a device that is off: the note stays above the message box, with the monitor icon, the device name and (offline).\n7. A chat not here yet: one calm, real-looking bar with real MB numbers.\n8. Settings: the two boxed choices. \"On this device\" is hidden with one device. The connection part is explained: what it is, how it works, benefits and risks, other ways.",
+   "notice": "The next pages draw each point. If a point is wrong, say so in the note and the drawings change.",
+   "yes": "Yes, all right",
+   "no": "No, something is off"
+  },
+  {
+   "id": "L-1",
+   "surface": "Resume session list",
+   "path": "Resume session, on your phone",
+   "headline": "On your phone: each chat is one row. The model is gone; a monitor icon and the device name take its place.",
+   "crop": [
+    {
+     "crop": "chat/resume#m2-row-phone@374x567+8+291",
+     "label": "The list"
+    },
+    {
+     "crop": "chat/resume#m2-open-phone@374x600+8+206",
+     "label": "Opened, device on"
+    },
+    {
+     "crop": "chat/resume#m2-open-offline-phone@374x600+8+206",
+     "label": "Opened, device off"
+    }
+   ],
+   "changed": "The device (monitor icon and name) replaces the model on each row. A device that is off reads \"Phone (offline)\". Tapping a row opens the card you know: the model is shown there, with Resume.",
+   "notice": "Rows lose the model and gain the device. Nothing else on the card moves. Project chip and device chip look like a pair. Reference surfaces: today's Resume cards, the project chip, the Model box in the opened card.",
+   "risk": "On a narrow phone a long project name is cut short first, so the device name stays whole."
+  },
+  {
+   "id": "L-2",
+   "surface": "Resume session list",
+   "path": "Resume session, on your computer",
+   "headline": "On your computer: the same row. The chat you pick is read on the right, with the model in the box below it.",
+   "crop": "chat/resume#m2-open@panel",
+   "changed": "Same rows as the phone. The card above the chat on the right repeats the row, so it also names the device. The model is in the Model box at the foot, where it is today.",
+   "notice": "The list stays as quick to scan as today. The model is one click away, not on every row.",
+   "risk": "If you scan by model today, you would now open a card to see it."
+  },
+  {
+   "id": "V-1",
+   "surface": "Resume session list",
+   "path": "Resume session, a chat with three versions",
+   "headline": "A chat with three versions stays one row. How should the row say it has versions you can look at?",
+   "notice": "All three open the version most recently used when you click Resume. The next page shows how you pick another one.",
+   "variants": [
+    {
+     "id": "chip",
+     "label": "Small chip on the row",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-row@410x440+226+248",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-row-phone@374x567+8+291",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A small chip under the title: the stacked-cards mark and \"3 versions\".",
+     "risk": "Adds a line to that one row."
+    },
+    {
+     "id": "stack",
+     "label": "Mark by the corner icons",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-vrow-stack@410x440+226+248",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-vrow-stack-phone@374x545+8+303",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A small stacked-cards mark with a number, beside the tag and done icons. The row keeps its height.",
+     "risk": "Quieter, so easier to miss."
+    },
+    {
+     "id": "line",
+     "label": "Only in the opened card",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-vrow-line@410x440+226+248",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-vrow-line-phone@374x545+8+303",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The row looks like any other. The opened card lists the versions.",
+     "risk": "Nothing on the list says there are versions."
+    }
+   ]
+  },
+  {
+   "id": "V-2",
+   "surface": "Resume session list",
+   "path": "Resume session, open the chat with three versions",
+   "headline": "Once you open a chat with versions, how do you see them and pick another? Each shows its device and when it was last used.",
+   "notice": "The most recent one is marked and is what Resume opens. The Model box stays below, as it is today.",
+   "variants": [
+    {
+     "id": "list",
+     "label": "List in the card",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-vview-list@580x680+640+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-vview-list-phone@374x600+8+133",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The versions are rows above the Model box. Tap one, then Resume.",
+     "risk": "Makes the opened card taller."
+    },
+    {
+     "id": "window",
+     "label": "Small window",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-vview-window@580x680+640+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-vview-window-phone@374x600+8+184",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One line and a See versions button. A small window lists them, each with its own Open button.",
+     "risk": "One more tap to see them."
+    },
+    {
+     "id": "dropdown",
+     "label": "Version box",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-vview-dropdown@580x680+640+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-vview-dropdown-phone@374x600+8+124",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A Version box shaped like the Model box. The list opens under it.",
+     "risk": "Shows one version until opened."
+    }
+   ]
+  },
+  {
+   "id": "O-1",
+   "surface": "Reading a chat",
+   "path": "Open a chat whose device is off",
+   "headline": "When you open a chat whose device is off, the note sits above the message box, as you picked. Is this right on both?",
+   "crop": [
+    {
+     "crop": "chat/resume/preview#m2-offline@620x680+600+112",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat#m2-read-phone@390x330+0+514",
+     "label": "Phone"
+    }
+   ],
+   "changed": "Phone: the note in the band above the message box. Computer: the card above the chat shows the monitor icon, the device name and (offline), and the same note sits where Resume normally is. Both carry Continue here.",
+   "notice": "Nothing shows when the device is on. The sentence is from your approved list. Continue here is the button from the watching deck: where it sits follows what you answer there.",
+   "risk": "I read your computer note as the chip with (offline) beside it. If you meant no sentence at all on the computer, say so."
+  },
+  {
+   "id": "D-1",
+   "surface": "Resume session list",
+   "path": "Open a chat that is not on this device yet",
+   "headline": "A chat still downloading to this device: one thin bar, real numbers, one short line.",
+   "notice": "Replaces the busy box from the last deck. Words are drafts.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "In the opened card",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-down-a@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-down-a-phone@374x600+8+260",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The opened card shows the bar and one line in place of Resume.",
+     "risk": "You have to open the card to see it."
+    },
+    {
+     "id": "b",
+     "label": "On the row",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-down-b@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-down-b-phone@374x595+8+278",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The row itself carries the bar and numbers.",
+     "risk": "The list gets a little busier."
+    },
+    {
+     "id": "c",
+     "label": "In the button",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-down-c@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-down-c-phone@374x600+8+261",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The Resume button becomes the bar, with the numbers inside it.",
+     "risk": "A button that is not a button."
+    }
+   ]
+  },
+  {
+   "id": "D-2",
+   "surface": "Resume session list",
+   "path": "Open a chat that is not on this device yet",
+   "headline": "A chat kept only on a device that is off: one short line, and what you can do.",
+   "notice": "What you can do is turn that device on. Nothing else is offered here.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "In the opened card",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-stored-a@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-stored-a-phone@374x600+8+263",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The opened card shows one line in place of Resume.",
+     "risk": "You have to open the card to see it."
+    },
+    {
+     "id": "b",
+     "label": "On the row",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-stored-b@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-stored-b-phone@374x600+8+273",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The row itself carries the one line.",
+     "risk": "The list gets a little busier."
+    },
+    {
+     "id": "c",
+     "label": "In the button",
+     "crop": [
+      {
+       "crop": "chat/resume#m2-stored-c@880x600+225+112",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m2-stored-c-phone@374x600+8+250",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The Resume button is greyed and says when it will open.",
+     "risk": "A button that is not a button."
+    }
+   ]
+  },
+  {
+   "id": "S-1",
+   "surface": "Settings",
+   "path": "Settings, Sync between devices",
+   "headline": "Your two boxed choices. With only one device, \"On this device\" is hidden. Is that how it should look?",
+   "crop": [
+    {
+     "crop": "settings/mesh-sync#two@panel",
+     "label": "Two devices"
+    },
+    {
+     "crop": "settings/mesh-sync#one@panel",
+     "label": "One device"
+    },
+    {
+     "crop": "settings/mesh-sync#two-phone@panel",
+     "label": "Phone, two devices"
+    }
+   ],
+   "changed": "With two or more devices: two boxed choices, Keep everything and Keep recent chats. With one device the box is gone.",
+   "notice": "A new user never sees a choice that does nothing. The design says one-device users use no connection service either; the one-device picture still shows its switch so you can say if that should go too.",
+   "risk": "Whether the connection switch also hides with one device is not settled."
+  },
+  {
+   "id": "S-2",
+   "surface": "Settings",
+   "path": "Settings, Sync between devices, the connection part",
+   "headline": "The connection part no longer says \"relay\". How should we explain what it is, how it works, risks and other ways?",
+   "notice": "All three say the same four things: what it is, what it can see, what it costs you, other ways. Wording is a draft.",
+   "variants": [
+    {
+     "id": "fold",
+     "label": "Fold-out under the switch",
+     "crop": [
+      {
+       "crop": "settings/mesh-sync#fold@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/mesh-sync#fold-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One line, then How this works opens the answers inside the same box.",
+     "risk": "The window gets tall."
+    },
+    {
+     "id": "page",
+     "label": "Its own small page",
+     "crop": [
+      {
+       "crop": "settings/mesh-sync#page@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/mesh-sync#page-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "How this works opens a short page with a Back button.",
+     "risk": "Leaves the settings you were in."
+    },
+    {
+     "id": "info",
+     "label": "Info button",
+     "crop": [
+      {
+       "crop": "settings/mesh-sync#info@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "settings/mesh-sync#info-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "A small i beside the heading opens the answers above the switch.",
+     "risk": "Easy to overlook."
+    }
+   ]
+  }
+ ]
+}
