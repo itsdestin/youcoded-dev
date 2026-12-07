@@ -1,0 +1,252 @@
+{
+ "title": "Your devices: the built screens, keep or change",
+ "key": "mesh-sync-review-devices",
+ "out": "mesh-sync.review-devices.html",
+ "images": "images-devices/mesh-sync.review-devices",
+ "runs": {
+  "today": "runs-review/today"
+ },
+ "labels": {
+  "today": "Built"
+ },
+ "themes": [
+  "light",
+  "midnight"
+ ],
+ "steps": [
+  {
+   "id": "R-1",
+   "surface": "Settings",
+   "path": "Settings, the Devices row under Backup & sync",
+   "headline": "Settings now has a Devices row under Backup & sync, on computer and phone.",
+   "crop": [
+    {
+     "crop": "settings#devices-row@320x260+0+390",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings#devices-row-phone@390x260+0+350",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "A new row, Devices, opens the list of your devices. It says how many devices you have.",
+   "notice": "Remote access still shows beside it for now. When the new system takes over, Remote access is removed.",
+   "risk": "The Devices row is hidden for everyone until the feature is switched on, so nobody sees it yet."
+  },
+  {
+   "id": "R-2",
+   "surface": "Devices",
+   "path": "Settings, Devices",
+   "headline": "The device list shows this device first, then your others, with Add a device and Join another set of devices.",
+   "crop": [
+    {
+     "crop": "settings/devices#list-several@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#list-several-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "One plain row per device: online or last on, Always on for the ones that stay on, and Remove.",
+   "notice": "Phones and tablets both read Android device, because the app cannot tell them apart.",
+   "risk": "Someone with a tablet may wonder why it says Android device."
+  },
+  {
+   "id": "R-3",
+   "surface": "Devices",
+   "path": "Settings, Devices, Add a device",
+   "headline": "Add a device shows both codes at once, and what you see when time runs out.",
+   "crop": [
+    {
+     "crop": "settings/devices#add@panel",
+     "label": "Computer, code showing"
+    },
+    {
+     "crop": "settings/devices#add-expired-phone@panel",
+     "label": "Phone, code ran out"
+    }
+   ],
+   "new": true,
+   "changed": "Both ways to join sit on one screen. When time is up, one button makes a new code.",
+   "notice": "Nothing to switch. The code stops working after a few minutes.",
+   "risk": "A slow typist will need a new code."
+  },
+  {
+   "id": "R-4",
+   "surface": "Devices",
+   "path": "Settings, Devices, Join another set of devices",
+   "headline": "Joining opens the camera first, with a link to type the code instead.",
+   "crop": [
+    {
+     "crop": "settings/devices#join-scan@panel",
+     "label": "Computer, camera"
+    },
+    {
+     "crop": "settings/devices#join-type-phone@panel",
+     "label": "Phone, typing"
+    }
+   ],
+   "new": true,
+   "changed": "The new device points its camera at the code, or types it.",
+   "notice": "No camera? You go straight to typing.",
+   "risk": "Scanning is untested on a real camera. If it fails, you type the code."
+  },
+  {
+   "id": "R-5",
+   "surface": "Devices",
+   "path": "Add a device, after the code is accepted",
+   "headline": "Both devices show a matching number to check.",
+   "crop": [
+    {
+     "crop": "settings/devices#ask@panel",
+     "label": "Device in use"
+    },
+    {
+     "crop": "settings/devices#join-number-phone@panel",
+     "label": "New device, phone"
+    }
+   ],
+   "new": true,
+   "changed": "The same number shows on both. You say yes on the device you already use.",
+   "notice": "The new device says the other device, not a name, until pairing finishes."
+  },
+  {
+   "id": "R-6",
+   "surface": "Devices",
+   "path": "Joining two sets that both have chats",
+   "headline": "When both sides hold chats, a Combine screen says what happens to them.",
+   "crop": [
+    {
+     "crop": "settings/devices#ask-counts@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#join-counts-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "Clearer, as you asked: Both sides already hold chats and projects. Combining puts them together. Nothing is deleted.",
+   "notice": "Then: A chat on both shows once. A chat that differs keeps both versions.",
+   "risk": "Keeping both versions can leave two copies of a chat to tidy."
+  },
+  {
+   "id": "R-7",
+   "surface": "Devices",
+   "path": "Adding, removing or combining devices",
+   "headline": "Confirm it is you only appears here when this device has no lock of its own.",
+   "crop": [
+    {
+     "crop": "settings/devices#unlock-add@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#unlock-add-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "Devices with a fingerprint, face, PIN or password now show their own prompt. This screen is only for a device with no lock.",
+   "notice": "It says: This device has no fingerprint, PIN or password lock, so YouCoded asks here.",
+   "risk": "The device's own prompt has not been tried on a real phone, Windows or Mac yet."
+  },
+  {
+   "id": "R-8",
+   "surface": "Devices",
+   "path": "Settings, Devices, Remove",
+   "headline": "Remove a device asks one short question and says what happens to its chats.",
+   "crop": [
+    {
+     "crop": "settings/devices#remove@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices#remove-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "Tighter wording: Laptop stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.",
+   "notice": "Two short lines instead of a paragraph.",
+   "risk": "Chats a removed device had not yet sent can be lost."
+  },
+  {
+   "id": "R-9",
+   "surface": "Devices",
+   "path": "Remove a device that added other devices",
+   "headline": "Also added these devices lists them with empty boxes, and a line about lost or stolen devices.",
+   "crop": [
+    {
+     "crop": "settings/devices#remove-added@panel",
+     "label": "Computer, none ticked"
+    },
+    {
+     "crop": "settings/devices#remove-added-ticked-phone@panel",
+     "label": "Phone, one ticked"
+    }
+   ],
+   "new": true,
+   "changed": "Boxes start empty, as you asked. The line reads: If Phone was lost or stolen, check these are yours. Tick any to remove them too.",
+   "notice": "The button changes from Remove Phone to Remove 2 devices as you tick."
+  },
+  {
+   "id": "R-10",
+   "surface": "Devices",
+   "path": "A pop-up while Settings is open",
+   "headline": "A device not on for over a month gets a pop-up asking if you want to remove it.",
+   "crop": [
+    {
+     "crop": "settings/devices-stale@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/devices-stale#phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "new": true,
+   "changed": "The title is now Not on for 34 days. The name moved into the sentence below, because the longer title was cut off on a phone.",
+   "notice": "It shows only while Settings is open, never at launch. Closing with X means ask me later. Only Keep it is final. A device that is on is never offered.",
+   "risk": "If you never open Settings, you are never asked."
+  },
+  {
+   "id": "R-11",
+   "surface": "Devices",
+   "path": "Steps in between that you did not draw",
+   "headline": "The in-between and failure screens: connecting, a device you just added, and a failed code.",
+   "crop": [
+    {
+     "crop": "settings/devices#join-connecting@panel",
+     "label": "Connecting"
+    },
+    {
+     "crop": "settings/devices#host-added@panel",
+     "label": "Was added"
+    },
+    {
+     "crop": "settings/devices#join-closed@panel",
+     "label": "Code closed"
+    }
+   ],
+   "new": true,
+   "changed": "Each failure says only what is known, such as The other device closed that code. Make a new one there.",
+   "notice": "Same look as the screens before. Wrong code, closed code and other failures each have their own sentence.",
+   "risk": "These are the least tried screens. Do they look right?"
+  },
+  {
+   "id": "R-12",
+   "surface": "Devices",
+   "path": "Every screen above, all the wording",
+   "headline": "Here is all the wording on the Devices screens, by screen. Type what you want changed.",
+   "words": true,
+   "answer": "words",
+   "prompt": "Type the screen and the new wording, or leave blank to keep it all",
+   "today": "SETTINGS ROW: Devices. Not paired with other devices yet. / This device only. / This device and 3 others.\n\nDEVICE LIST: This device. Your other devices. Online. Offline. Last on 2 days ago. Always on. Not finished joining. Added by Laptop. Add a device. Join another set of devices. Remove. Empty list: This device is not paired with any other yet. Pair it with a device you already use. Button: Join your devices.\n\nADD A DEVICE: On the new device, open YouCoded, go to Settings, then Devices, then Join. Scan this code. Or type this code on the new device. This code stops working in 4 minutes. This code stopped working. Get a new code. Making a code.\n\nJOIN: On a device you already use, open Settings, then Devices, then Add a device. Point this camera at the code. Type a code instead. Type the code. The code is on your other device, under Add a device. Code. Join. Opening the camera.\n\nMATCHING NUMBER: Add this device? Laptop wants to join your devices. Check that it shows this number. Add this device. Cancel. You will be asked to confirm it is you next. Joining side: Check that the other device shows this number. Waiting for the other device to say yes. Connecting to the other device. Finishing. Waiting for Laptop to agree.\n\nCOMBINE: Combine your devices? Both sides already hold chats and projects. Combining puts them together. Nothing is deleted. This device. Other devices. A chat on both shows once. A chat that differs keeps both versions. Projects with the same name combine. A file that differs keeps both copies. Together: Desktop, Laptop and this device. Combine everything.\n\nCONFIRM IT IS YOU: Confirm it is you. Confirm it is you to add Laptop. / to add this device. / to remove Tablet. / to remove 2 devices. / to join your devices to another set. / to combine your devices. This device has no fingerprint, PIN or password lock, so YouCoded asks here. Confirm.\n\nREMOVE: Remove Tablet? Tablet stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.\n\nALSO ADDED: Tablet also added these devices. If Tablet was lost or stolen, check these are yours. Tick any to remove them too. Remove Tablet. Remove 2 devices. Removing. The removal is saved here and will reach your other devices when this device is back online. Tablet was removed. Phone was not removed.\n\nNOT ON FOR 30 DAYS: Not on for 34 days. Tablet has not been on for 34 days. Remove it from your devices? Nothing is removed unless you say yes. Remove Tablet. Keep it.\n\nOTHER: Try again. Back. Done. This device joined your devices. Laptop was added.\n\nFAILURES: Devices is not switched on. This device is not part of a set of devices yet. This device is offline right now, so it cannot make a code. This device is joining another set, so it cannot add a device at the same time. This device is showing a code. Close it before joining another device. This device was removed from its devices, so it cannot join another set. That is not a full code. It is 19 letters and digits. The other device did not accept that code. Check it and try again. The other device closed that code. Make a new one there. The other device is busy with another pairing. Try again in a moment. The other device did not add this device. You cancelled. Nothing was added. The other device ended the pairing before it finished. This device could not connect to start pairing. Together these would be more devices than one set can hold. Remove some first. One of those devices is already in your set. These devices are already together. This set is busy adding a device. Try again in a moment. Those devices are moving to another set. Try again later. The other device could not combine these two sets. Confirm it is you first. It was not confirmed, so nothing was changed. YouCoded could not ask this device to confirm it is you, so nothing was changed. This device is already asking you to confirm. Finish that first. The question changed while you were looking. Check the new one. That device is no longer in your list. Those devices are not the ones that were shown. Nothing was removed. Open Remove again. That device is on now, so it was not removed. That device is no longer past 30 days, so nothing was removed.",
+   "problem": "This is a first draft of every sentence, and you have not yet read them all on the real screens.",
+   "proposal": "You type the screen name and the sentence you want instead. Anything left alone stays as written. Don't know means leave it all for now."
+  }
+ ]
+}
