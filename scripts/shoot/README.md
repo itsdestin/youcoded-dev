@@ -178,6 +178,8 @@ guide is `scripts/ui-review/tester-kit.md`.
   marker it writes (`desktop/.dev-instances/<offset>.json`, naming its own live pid). The
   installed app never runs run-dev.sh, so it can never be attached to. `back` and `save` are
   refused there (a real app cannot be reset).
+  With several dev windows from one checkout, set `YC_DEV_OFFSET=<offset>` (the number you gave `run-dev.sh --offset`) so
+  `explore` and `shoot --dev` attach to YOUR window instead of whichever marker sorts first.
 
 # journeys — the core paths, replayed on every renderer change
 

@@ -1,0 +1,67 @@
+{
+ "deck": "external-drive-models",
+ "started": "2026-12-07T20:49:38.790Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "A-2": {
+   "ok": {
+    "s1": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1796676578804
+  }
+ },
+ "built": {
+  "at": "2026-12-07T20:49:38Z",
+  "branch": "session/333-external-drive-models",
+  "commit": "d20bc3adb7e7303f0329e25b4399f8d3ba08a56c",
+  "spec_sha256": "ea1c9e89a8f6e5339b742c6b03ef35390e95f70a6a9fc58acae35e579f7cd85e",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "S-7",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7",
+   "A-8"
+  ]
+ },
+ "carried": {
+  "A-2": [
+   "s1",
+   "s3",
+   "s4",
+   "s5"
+  ]
+ }
+}

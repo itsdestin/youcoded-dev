@@ -1,7 +1,7 @@
 ---
 id: 333
 title: Local models: use models kept on an external drive or another folder
-stage: planning
+stage: merged
 tags: local-models, settings/local-models, desktop, feature
 related: 300, 226, 177
 vision: chat.converse.local, yours.model.localsettings
