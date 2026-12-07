@@ -1,0 +1,69 @@
+{
+ "deck": "mesh-sync-design-chats-3",
+ "started": "2026-12-07T21:55:07.881Z",
+ "submitted": "2026-12-07T21:59:47Z",
+ "cur": 7,
+ "answers": {
+  "U-1": {
+   "v": "yes",
+   "t": 1796680513361,
+   "seconds": 5,
+   "theme": "light",
+   "zoom": 1
+  },
+  "V-1": {
+   "v": "other",
+   "t": 1796680589923,
+   "note": "need to come back to versions/forking. this is not yet final",
+   "seconds": 77,
+   "theme": "light",
+   "zoom": 1
+  },
+  "O-1": {
+   "v": "other",
+   "t": 1796680647590,
+   "note": "this should just be a normal \"resume session\" button, then offer a popup that explains \"phone is offline\" with consequences/differences from resuming here and the continue here or cancel options",
+   "seconds": 58,
+   "theme": "light",
+   "zoom": 1
+  },
+  "O-2": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1796680662213,
+   "seconds": 15,
+   "theme": "light",
+   "zoom": 1
+  },
+  "D-1": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1796680722477,
+   "seconds": 60,
+   "theme": "light",
+   "zoom": 1
+  },
+  "D-2": {
+   "v": "no",
+   "t": 1796680748949,
+   "seconds": 26,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-1": {
+   "v": "other",
+   "t": 1796680780513,
+   "note": "i'm confused how this relates to/interacts with the other pairing menus and such you showed me? how do i access all of these?",
+   "seconds": 32,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1796680786503,
+   "seconds": 6,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
