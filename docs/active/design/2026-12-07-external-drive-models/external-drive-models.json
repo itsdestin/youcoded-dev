@@ -1096,9 +1096,9 @@
         {
           "id": "s2",
           "call": "Models on an unplugged drive",
-          "why": "As drawn: dimmed, with a not connected label, no buttons.",
-          "picture": "pics/built-unplugged-row.png",
-          "before": "pics/per-row.png",
+          "why": "The not connected label now sits at the right, where Settings and Delete are on a normal row.",
+          "picture": "pics/built-unplugged-row-2c.png",
+          "before": "pics/built-unplugged-row.png",
           "visual": true,
           "from": "W-2/s2"
         },
@@ -1127,7 +1127,8 @@
           "visual": true,
           "new": true
         }
-      ]
+      ],
+      "reopened": "You asked to move the not connected label to the right side of the card."
     },
     {
       "id": "P-12",
@@ -1318,9 +1319,14 @@
         },
         {
           "id": "w3",
-          "call": "The search inside a folder stops at 5 levels",
-          "why": "A full drive could otherwise freeze the app; a note shows when it was cut short.",
-          "built": "adjusted"
+          "call": "The drive search re-reads only folders that changed",
+          "why": "Unchanged folders are reused, system and code folders are skipped, and Settings shows the last list at once while it refreshes behind.",
+          "built": "adjusted",
+          "more": {
+            "today": "Each search re-read every folder on the drive.",
+            "problem": "A big or slow drive makes every search slow.",
+            "change": "On your SanDisk a repeat search now opens 1 folder instead of 9 and takes about a quarter of a millisecond. A watch for drive changes was skipped: it breaks easily on removable drives."
+          }
         },
         {
           "id": "w4",
@@ -1328,7 +1334,8 @@
           "why": "Showing it early saves a Download press that would fail.",
           "built": "adjusted"
         }
-      ]
+      ],
+      "resolved": "Done: the drive search now re-reads only folders that changed, skips system and code folders, and Settings shows the last list at once. On your SanDisk a repeat search opens 1 folder instead of 9."
     },
     {
       "id": "A-7",

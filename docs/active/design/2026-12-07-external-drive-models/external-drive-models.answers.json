@@ -1,75 +1,24 @@
 {
  "deck": "external-drive-models",
- "started": "2026-12-07T10:17:30.760Z",
- "submitted": "2026-12-07T10:18:23Z",
- "cur": 4,
+ "started": "2026-12-07T20:49:38.790Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "W-1": {
+  "A-2": {
    "ok": {
-    "ask": true,
-    "folders": true,
-    "target": true,
-    "unplug": true,
-    "delete": true,
-    "where": true
+    "s1": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
    },
-   "t": 1796638663587,
-   "v": "yes",
-   "seconds": 13,
-   "theme": "devils-garden"
-  },
-  "W-2": {
-   "v": "skip",
-   "seconds": 4,
-   "theme": "devils-garden",
-   "t": 1796638667119
-  },
-  "W-3": {
-   "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true
-   },
-   "t": 1796638682787,
-   "v": "yes",
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "W-4": {
-   "ok": {
-    "c1": true,
-    "c2": true,
-    "c3": true,
-    "c4": true
-   },
-   "t": 1796638694705,
-   "v": "yes",
-   "seconds": 12,
-   "theme": "devils-garden"
-  },
-  "W-5": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 3,
-   "theme": "devils-garden",
-   "t": 1796638699997
-  },
-  "W-6": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 3,
-   "theme": "devils-garden",
-   "t": 1796638699997
+   "t": 1796676578804
   }
  },
  "built": {
-  "at": "2026-12-07T10:10:00Z",
+  "at": "2026-12-07T20:49:38Z",
   "branch": "session/333-external-drive-models",
-  "commit": "2f16711ffcad60623b276561ccd34f74bfa1b0a9",
-  "spec_sha256": "365a5ffcf8395ae7df4d0dcc89a5d60e55c766bd244158d7a708015044975ed6",
+  "commit": "d20bc3adb7e7303f0329e25b4399f8d3ba08a56c",
+  "spec_sha256": "ea1c9e89a8f6e5339b742c6b03ef35390e95f70a6a9fc58acae35e579f7cd85e",
   "spec_dirty": true,
   "ids": [
    "S-1",
@@ -96,7 +45,23 @@
    "W-3",
    "W-4",
    "W-5",
-   "W-6"
+   "W-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7",
+   "A-8"
+  ]
+ },
+ "carried": {
+  "A-2": [
+   "s1",
+   "s3",
+   "s4",
+   "s5"
   ]
  }
 }
