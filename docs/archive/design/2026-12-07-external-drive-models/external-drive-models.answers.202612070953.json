@@ -1,0 +1,89 @@
+{
+ "deck": "external-drive-models",
+ "started": "2026-12-07T09:50:13.796Z",
+ "submitted": "2026-12-07T09:53:01Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "v": "pick",
+   "pick": "card",
+   "t": 1796637180180,
+   "marks": [
+    {
+     "pic": "option groups",
+     "x": 0.3,
+     "y": 75.8,
+     "w": 22,
+     "h": 13.9,
+     "text": "full width. "
+    },
+    {
+     "pic": "option groups",
+     "x": 68,
+     "y": 49.4,
+     "w": 17.1,
+     "h": 6,
+     "text": "remove download here button"
+    }
+   ],
+   "seconds": 42,
+   "theme": "devils-garden"
+  },
+  "D-2": {
+   "v": "pick",
+   "pick": "per-row",
+   "t": 1796637180180,
+   "seconds": 42,
+   "theme": "devils-garden"
+  },
+  "D-3": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1796637180180,
+   "seconds": 42,
+   "theme": "devils-garden"
+  },
+  "D-4": {
+   "ok": {
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "r4": true,
+    "r5": true,
+    "r6": true
+   },
+   "t": 1796637180180,
+   "v": "yes",
+   "seconds": 42,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-07T09:32:27Z",
+  "branch": "session/333-external-drive-models",
+  "commit": "8cb741b0628fb0a7e802676086d27c25888c0a47",
+  "spec_sha256": "0818f529d35ce4d789824458868df0aaeee9f33b1f65c33e529b1550ee6a0cce",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "S-7",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4"
+  ]
+ }
+}
