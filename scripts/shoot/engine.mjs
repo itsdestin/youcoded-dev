@@ -379,6 +379,9 @@ export function findDevWindow(checkout) {
   for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')) : []) {
     let m; try { m = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
     if (!m.pid || !alive(m.pid) || !m.devtoolsPort || !m.vitePort) continue;
+    // WHY: several sessions can run dev windows from one checkout (offsets 170/180/190...); YC_DEV_OFFSET picks the one
+    // that is yours instead of whichever marker sorts first.
+    if (process.env.YC_DEV_OFFSET && String(m.offset) !== process.env.YC_DEV_OFFSET) continue;
     let cmd = null; try { cmd = readFileSync(`/proc/${m.pid}/cmdline`, 'utf8'); } catch { /* no /proc (Windows): the live pid is the check */ }
     if (cmd !== null && !cmd.includes('run-dev.sh')) continue;
     return m;
