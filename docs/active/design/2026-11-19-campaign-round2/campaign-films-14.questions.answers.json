@@ -1,0 +1,43 @@
+{
+ "deck": "films14",
+ "started": "2026-12-03T02:23:20.498Z",
+ "submitted": "2026-12-07T21:39:34Z",
+ "cur": 2,
+ "answers": {
+  "MIM15-1": {
+   "v": "pick",
+   "pick": "no",
+   "t": 1796264699990,
+   "note": "the pause/wait at 4-7s is unnecessarily long, and the finance/home sections missed the point of our earlier revisions. they're supposed to emphasize the customizability of the app, whereas this looks like its advertising an app that does smarthome/finances (doesn't show the build)",
+   "seconds": 99,
+   "theme": "devils-garden"
+  },
+  "OWN-1": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1796679570973,
+   "seconds": 56,
+   "theme": "devils-garden"
+  },
+  "OWN-2": {
+   "note": "i still don't like that the music hits solidly on some animations then hollows out for other words, like \"software\". and the music doesn't fit hte \"everything\" scratch-out and cut-in. ",
+   "t": 1796679570973,
+   "v": "pick",
+   "pick": "nearly",
+   "seconds": 56,
+   "theme": "devils-garden"
+  },
+  "PURPLE-1": {
+   "v": "skip",
+   "seconds": 65,
+   "theme": "devils-garden",
+   "t": 1796679572902
+  },
+  "PURPLE-2": {
+   "v": "skip",
+   "seconds": 65,
+   "theme": "devils-garden",
+   "t": 1796679572902
+  }
+ }
+}
