@@ -14,6 +14,7 @@ import { Take4B, T4B_FRAMES } from './round2/take4b';
 import { Take4V1, T4V1_FRAMES } from './round2/take4v1';
 import { Take4V2, T4V2_FRAMES } from './round2/take4v2';
 import { Take4V3, T4V3_FRAMES } from './round2/take4v3';
+import { Take4X, T4X_FRAMES } from './round2/take4x';
 import { Hero30, Hero60, ShortFounder, ShortHouse, ShortRent, ShortYours } from './films';
 
 // Poster sizes: name → pixels. Social 4:5 and 9:16 are the brand guide's two; the rest are the
@@ -80,6 +81,10 @@ export const Root: React.FC = () => (
     <Composition id="take4v2-wide" component={Take4V2} fps={FPS} width={1920} height={1080} durationInFrames={T4V2_FRAMES} />
     <Composition id="take4v3" component={Take4V3} fps={FPS} width={1080} height={1920} durationInFrames={T4V3_FRAMES} />
     <Composition id="take4v3-wide" component={Take4V3} fps={FPS} width={1920} height={1080} durationInFrames={T4V3_FRAMES} />
+    {/* Round 16, take 4 rebuilt (round2/take4x.tsx, music film_r16_purple.py): paint chips, the purple one opens into
+        the real app, and each rival colour drops in under the app's own model picker. */}
+    <Composition id="take4x" component={Take4X} fps={FPS} width={1080} height={1920} durationInFrames={T4X_FRAMES} />
+    <Composition id="take4x-wide" component={Take4X} fps={FPS} width={1920} height={1080} durationInFrames={T4X_FRAMES} />
     {IDEAS.flatMap((idea) => Object.entries(POSTER_SIZES).map(([name, [w, h]]) => (
       <Still key={`${idea}-${name}`} id={`poster-${idea}-${name}`} component={Poster} width={w} height={h} defaultProps={{ idea }} />
     )))}

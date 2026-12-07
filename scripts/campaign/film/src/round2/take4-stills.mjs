@@ -17,7 +17,10 @@ import { ensureBuild, openBrowser } from '../../../../shoot/engine.mjs';
 const FILM = resolve(import.meta.dirname, '..', '..');
 const WORKTREE = resolve(FILM, '..', '..', '..');
 const OUT = process.argv.includes('--out') ? resolve(process.argv[process.argv.indexOf('--out') + 1]) : join(FILM, 'public', 'stills', 'take4');
-const CUES = JSON.parse(readFileSync(join(import.meta.dirname, 'take4-cues.json'), 'utf8')).cues;
+// WHY --cues (round 16, take4x): the rebuilt film needs the app in its OWN purple with many different models, plus
+// a few real community themes, so it photographs from its own table; without the flag nothing changes.
+const CUES_FILE = process.argv.includes('--cues') ? resolve(process.argv[process.argv.indexOf('--cues') + 1]) : join(import.meta.dirname, 'take4-cues.json');
+const CUES = JSON.parse(readFileSync(CUES_FILE, 'utf8')).cues;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 // ---------- colour arithmetic for the packs ----------
@@ -58,7 +61,8 @@ const pack = (slug, name, c) => {
   };
 };
 const cap = (s) => s[0].toUpperCase() + s.slice(1);
-const PACKS = [...new Map(CUES.filter((c) => c.look !== 'youcoded').map((c) => [c.look, pack(c.look, cap(c.look), c.hex)])).values()];
+// WHY skip cues with `theme`: those name a real theme the practice app already has (e.g. golden-sunbreak), no pack needed
+const PACKS = [...new Map(CUES.filter((c) => c.look !== 'youcoded' && !c.theme).map((c) => [c.look, pack(c.look, cap(c.look), c.hex)])).values()];
 
 // As take1b-themes.mjs: wraps the practice app's theme namespace as the page loads, so list() also names these
 // packs and readFile() returns them. The theme engine never knows the difference.
@@ -110,7 +114,7 @@ const report = [];
 try {
   for (const [i, cue] of CUES.entries()) {
     if (only && !only.has(i)) continue;
-    const theme = cue.look === 'youcoded' ? 'youcoded' : `t4-${cue.look}`;
+    const theme = cue.theme ?? (cue.look === 'youcoded' ? 'youcoded' : `t4-${cue.look}`);
     const tab = await browser.newTab();
     await tab.send('Emulation.setDeviceMetricsOverride', { width: PHONE.w, height: PHONE.h, deviceScaleFactor: PHONE.dpr, mobile: false });
     await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: INJECT(PACKS) });
@@ -123,7 +127,7 @@ try {
     // WHY read the page back: a pack the validator refused falls back to the default look silently, and a model id
     // the chip could not shorten would show something else. The film's notes record what the picture really shows.
     const seen = await tab.evaluate(`({ theme: document.documentElement.dataset.theme || '', text: document.body.innerText.slice(-400) })`).catch(() => ({}));
-    const name = `${String(i).padStart(2, '0')}-${cue.look}.png`;
+    const name = cue.still ?? `${String(i).padStart(2, '0')}-${cue.look}.png`;
     writeFileSync(join(OUT, name), await tab.png());
     report.push({ i, name, theme: seen.theme, tail: (seen.text || '').replace(/\s+/g, ' ').slice(-160), errors: tab.takeErrors() });
     console.log('wrote', name, seen.theme ? `(data-theme=${seen.theme})` : '', '|', (seen.text || '').replace(/\s+/g, ' ').slice(-90));

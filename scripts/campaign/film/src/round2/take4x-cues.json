@@ -1,0 +1,22 @@
+{
+ "_why": "Round 16, take 4 rebuilt ('purple is the new orange', take4x.tsx). ONE table read by the film and by the camera (take4-stills.mjs --cues), so the word on screen, the name on the tag under the app and the model in the app's own picker can never disagree. 'at' is MUSIC time on the 120 bpm grid of src/film_r16_purple.py (bar = 2 s); the picture leads by leadS. 'look' youcoded = the app's own built-in purple theme; 'theme' names a real community theme the practice app already carries. 'ai' is the name the viewer knows (Claude, ChatGPT, Gemini), shown big on the tag; 'model' is what the app's own picker is set to.",
+ "leadS": 0.133,
+ "end": 17.6,
+ "cues": [
+  { "at": 3.0,  "role": "open",  "look": "youcoded", "model": "Qwen3.5-9B-UD-Q4_K_XL.gguf", "still": "x-open.png" },
+  { "at": 4.0,  "role": "three", "word": "orange", "ai": "Claude",   "hex": "#D97745", "look": "youcoded", "model": "anthropic/claude-sonnet-4-6", "still": "x-claude.png" },
+  { "at": 5.5,  "role": "three", "word": "green",  "ai": "ChatGPT",  "hex": "#2E9A6E", "look": "youcoded", "model": "openai/gpt-5.1", "still": "x-gpt.png" },
+  { "at": 7.0,  "role": "three", "word": "blue",   "ai": "Gemini",   "hex": "#3D74E0", "look": "youcoded", "model": "google/gemini-3-pro", "still": "x-gemini.png" },
+  { "at": 8.5,  "role": "spin",  "word": "DeepSeek", "ai": "DeepSeek", "hex": "#4D6BFE", "look": "youcoded", "model": "deepseek/DeepSeek-V3.2", "still": "x-deepseek.png" },
+  { "at": 8.75, "role": "spin",  "word": "Qwen",     "ai": "Qwen",     "hex": "#7B5CE6", "look": "youcoded", "model": "qwen/qwen3-max", "still": "x-qwen.png" },
+  { "at": 9.0,  "role": "spin",  "word": "Llama",    "ai": "Llama",    "hex": "#1F8FD8", "look": "youcoded", "model": "meta-llama/llama-4-maverick", "still": "x-llama.png" },
+  { "at": 9.25, "role": "spin",  "word": "Mistral",  "ai": "Mistral",  "hex": "#F07A2A", "look": "youcoded", "model": "mistralai/mistral-large", "still": "x-mistral.png" },
+  { "at": 9.5,  "role": "spin",  "word": "Grok",     "ai": "Grok",     "hex": "#4A4458", "look": "youcoded", "model": "x-ai/grok-4", "still": "x-grok.png" },
+  { "at": 9.75, "role": "spin",  "word": "Kimi",     "ai": "Kimi",     "hex": "#2FB3A4", "look": "youcoded", "model": "moonshotai/kimi-k2", "still": "x-kimi.png" },
+  { "at": 10.0, "role": "all",   "word": "everything", "look": "youcoded", "model": "z-ai/GLM-4.6", "still": "x-glm.png" },
+  { "at": 12.0, "role": "look",  "look": "cotton-candy-sky", "theme": "cotton-candy-sky", "model": "z-ai/GLM-4.6", "still": "x-look-cotton.png" },
+  { "at": 12.5, "role": "look",  "look": "meadow-mist",      "theme": "meadow-mist",      "model": "z-ai/GLM-4.6", "still": "x-look-meadow.png" },
+  { "at": 13.0, "role": "look",  "look": "midnight",         "theme": "midnight",         "model": "z-ai/GLM-4.6", "still": "x-look-midnight.png" },
+  { "at": 13.5, "role": "look",  "look": "golden-sunbreak",  "theme": "golden-sunbreak",  "model": "z-ai/GLM-4.6", "still": "x-look-golden.png" }
+ ]
+}
