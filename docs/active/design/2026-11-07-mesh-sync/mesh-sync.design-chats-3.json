@@ -1,0 +1,253 @@
+{
+ "title": "Mesh: Chats, drawn a third time from the app's own parts",
+ "key": "mesh-sync-design-chats-3",
+ "out": "mesh-sync.design-chats-3.html",
+ "images": "images-chats-3/mesh-sync.design-chats-3",
+ "runs": {
+  "today": "runs-chats-3/today"
+ },
+ "labels": {
+  "today": "Mockup"
+ },
+ "themes": [
+  "light",
+  "dark"
+ ],
+ "stage": "design",
+ "steps": [
+  {
+   "id": "U-1",
+   "words": true,
+   "surface": "Chats",
+   "path": "Your notes on the last chats deck",
+   "headline": "Here is what I understood from your notes. Does each point hold?",
+   "changed": "1. One row per chat. No model on it. A monitor and the device name sit beside the project; an off device reads \"Phone (offline)\".\n2. A chat with several versions: nothing extra on its row.\n3. Opened card: a Version box, shaped like the Model box, above it. The most recent is the default.\n4. Settings: \"On this device\" goes below \"Connecting your devices\".\n5. The connection explainer is its own (i) page, with the back arrow in the title and no Back button, like Backup & sync.\n6. Opening a chat whose device is off: less empty space, thought through again, and the computer card redrawn.\n7. A chat still arriving: our standard bar and spinner, with MB / MB beside the bar. The empty part of the bar must show.\n8. A chat held only by a device that is off: nothing extra on the row, one short line in the opened card, same place as point 6.\n9. Every piece is an existing app part. No made-up look-alikes.",
+   "notice": "The next pages draw each point. If a point is wrong, say so in the note and the drawings change.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "V-1",
+   "surface": "Resume session list",
+   "path": "Resume session, a chat with three versions",
+   "headline": "A chat with several versions: one plain row, and a Version box in the opened card. Is this right?",
+   "crop": [
+    {
+     "crop": "chat/resume#m3-vopen@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat/resume#m3-vopen-phone@panel",
+     "label": "Phone"
+    },
+    {
+     "crop": "chat/resume#m3-vopen-menu-phone@panel",
+     "label": "Phone, box open"
+    }
+   ],
+   "changed": "The row has no chip and no count. Open it and the Version box sits above Model. It shows the most recent version; tap it to pick another.",
+   "notice": "Built from the app's own Select (the box behind Model, Backup type and Sound). The rows are today's Resume cards with the device beside the project.",
+   "risk": "Nothing on the list says a chat has versions. You find out when you open it."
+  },
+  {
+   "id": "O-1",
+   "surface": "Resume session, computer",
+   "path": "Open a chat whose device is off (computer)",
+   "headline": "On your computer: the chat is readable but its device is off. What should the card at the foot say?",
+   "notice": "While the device is off you can read the chat, or continue it here. Nothing else can happen, and the foot card is where you start either. All three keep today's card (Model, two switches, one button). Built from the Resume session popup's own card and the shared notice box.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "One line above the button",
+     "crop": "chat/resume/preview#m3-off-a@580x310+640+480",
+     "summary": "A slim line says \"Phone is offline.\" Above it the usual card. The button reads Continue here.",
+     "risk": "One extra line in the card, but nothing replaces the button."
+    },
+    {
+     "id": "b",
+     "label": "Notice in the button's place",
+     "crop": "chat/resume/preview#m3-off-b@580x310+640+480",
+     "summary": "The button becomes a slim notice with Continue here inside it, at the right.",
+     "risk": "The button looks smaller than Resume session usually does."
+    },
+    {
+     "id": "c",
+     "label": "Only the button changes",
+     "crop": "chat/resume/preview#m3-off-c@580x310+640+480",
+     "summary": "No new line. The card above the chat already says Phone (offline); the button reads Continue here.",
+     "risk": "You are not told why Resume became Continue here."
+    }
+   ]
+  },
+  {
+   "id": "O-2",
+   "surface": "Chat, message box",
+   "path": "Open a chat whose device is off (phone)",
+   "headline": "On your phone: you open the chat and its device is off. Where does the notice go?",
+   "notice": "You can read it and continue it here; a typed message stays in the box and is never sent late. All three sit at the spot you picked, above the message box, and take far less height than round two. Built from the app's thin status strip (as \"isn't downloaded yet · Resume download\") and the shared notice box.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "Thin strip, button at the right",
+     "crop": "chat#m3-off-a-phone@390x330+0+514",
+     "summary": "One thin line above the box: a dot, \"Laptop is offline.\" and Continue here at the right.",
+     "risk": "Quiet. A typed message can still be written, but it will not send."
+    },
+    {
+     "id": "b",
+     "label": "Notice box above the box",
+     "crop": "chat#m3-off-b-phone@390x330+0+514",
+     "summary": "The app's tinted notice box, slim, with Continue here inside it.",
+     "risk": "A little louder than the strip."
+    },
+    {
+     "id": "c",
+     "label": "Notice takes the box's place",
+     "crop": "chat#m3-off-c-phone@390x330+0+514",
+     "summary": "The message box is gone. The notice and Continue here stand where it was.",
+     "risk": "You cannot start writing a message while waiting."
+    }
+   ]
+  },
+  {
+   "id": "D-1",
+   "surface": "Resume session list",
+   "path": "Open a chat that is still arriving on this device",
+   "headline": "A chat still downloading to this device. Which bar?",
+   "notice": "All three use the app's own bar and spinner, in the foot card where Resume normally is. Nothing on the row. The empty part of the bar is outlined so you can see where 100% is. The shared bar had no visible empty part on a phone card or inside the thin strip, so its edge gets an outline; that is a small change to the shared bar.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "One line",
+     "crop": [
+      {
+       "crop": "chat/resume#m3-down-a@580x310+640+480",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m3-down-a-phone@374x480+8+460",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Spinner, bar and \"12.4 / 30.1 MB\" on one line.",
+     "risk": "The bar is shorter on a phone."
+    },
+    {
+     "id": "b",
+     "label": "Model bar layout",
+     "crop": [
+      {
+       "crop": "chat/resume#m3-down-b@580x310+640+480",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m3-down-b-phone@374x480+8+460",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Spinner, \"Downloading\" and the numbers on a line, a full-width bar under it. Same as the model loading bar.",
+     "risk": "A little taller than a."
+    },
+    {
+     "id": "c",
+     "label": "Status strip",
+     "crop": [
+      {
+       "crop": "chat/resume#m3-down-c@580x310+640+480",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m3-down-c-phone@374x480+8+460",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The app's thin status strip: \"Downloading\", the bar and 41%, with the MB beneath.",
+     "risk": "Two lines, and the MB are not on the bar's line."
+    }
+   ]
+  },
+  {
+   "id": "D-2",
+   "surface": "Resume session list",
+   "path": "Open a chat that is only on a device that is off",
+   "headline": "A chat whose contents are only on a device that is off. What does its card say?",
+   "notice": "Why your laptop can list a phone chat but not open it: the short list of chats (names, dates, sizes) travels first and is tiny. The chat itself is big and comes after, or was let go from this device under \"Keep recent chats\". If the only device holding it is off, it cannot be fetched until that device is on. The row only says \"Phone (offline)\". The empty middle uses the app's own empty state. Same place and part as the page before.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "Line, button greyed",
+     "crop": [
+      {
+       "crop": "chat/resume#m3-stored-a@580x310+640+480",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m3-stored-a-phone@374x480+8+470",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One slim line above a greyed Resume session: \"Laptop is offline. Turn it on to open.\"",
+     "risk": "A greyed button next to a line that explains it."
+    },
+    {
+     "id": "b",
+     "label": "Notice in the button's place",
+     "crop": [
+      {
+       "crop": "chat/resume#m3-stored-b@580x310+640+480",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/resume#m3-stored-b-phone@374x480+8+470",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The same line in the slim notice, standing where the button was. Nothing to press.",
+     "risk": "A card with no button at all."
+    }
+   ]
+  },
+  {
+   "id": "S-1",
+   "surface": "Settings",
+   "path": "Settings, Sync between devices",
+   "headline": "Your two settings, with \"On this device\" below \"Connecting your devices\". Is this right?",
+   "crop": [
+    {
+     "crop": "settings/mesh-sync#two@panel",
+     "label": "Two devices"
+    },
+    {
+     "crop": "settings/mesh-sync#one@panel",
+     "label": "One device"
+    },
+    {
+     "crop": "settings/mesh-sync#two-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "Connecting your devices comes first, then On this device. With one device the second one is gone. The (i) opens the explanation.",
+   "notice": "Built from the settings popup, its labelled cards and rows, and the shared (i) button. Same as Backup & sync.",
+   "risk": "With one device the connection switch still shows; the design says a one-device user uses no connection, so it may go too."
+  },
+  {
+   "id": "S-2",
+   "surface": "Settings",
+   "path": "Settings, Sync between devices, the (i) page",
+   "headline": "The (i) page: its own page, back arrow in the title, same as Backup & sync. Right?",
+   "crop": [
+    {
+     "crop": "settings/mesh-sync#info@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "settings/mesh-sync#info-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "The (i) opens a page titled \"About Sync between devices\". Overview, what it can see, what it costs, other ways. The arrow beside the title goes back. No Back button.",
+   "notice": "Exactly Backup & sync's explainer: the popup's (i) button, its labelled cards and its back arrow. The words are a draft.",
+   "risk": "The popup grows tall while the page is open, as Backup & sync's does."
+  }
+ ]
+}
