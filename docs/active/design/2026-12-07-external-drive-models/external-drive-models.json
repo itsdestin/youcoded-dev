@@ -1126,6 +1126,22 @@
           "picture": "pics/built-download-notice.png",
           "visual": true,
           "new": true
+        },
+        {
+          "id": "s6",
+          "call": "When a model cannot load",
+          "why": "New: one card with the reason and Switch model, instead of the loading bar restarting over and over.",
+          "picture": "pics/built-load-error-c.png",
+          "visual": true,
+          "new": true
+        },
+        {
+          "id": "s7",
+          "call": "The memory warning when you start a chat",
+          "why": "Fixed: the words wrap inside the label and the arrow no longer covers them. This was broken before this work too.",
+          "picture": "pics/built-mem-pill-c.png",
+          "visual": true,
+          "new": true
         }
       ],
       "reopened": "You asked to move the not connected label to the right side of the card."
@@ -1384,6 +1400,55 @@
           "id": "f8",
           "call": "The delete popup could list different files than were deleted.",
           "why": "Fixed: nothing is deleted unless the files still match."
+        }
+      ]
+    },
+    {
+      "id": "A-9",
+      "words": true,
+      "surface": "Local models",
+      "path": "A chat using a local model",
+      "headline": "Found while you tested",
+      "calls": [
+        {
+          "id": "t1",
+          "call": "A model that cannot load is no longer retried over and over.",
+          "why": "Your Qwen4 35B needs a newer engine; the app now says so once, with the engine's own words under Details.",
+          "more": {
+            "today": "The app retried about four times and the loading bar restarted each time.",
+            "problem": "It looked broken and never said why.",
+            "change": "Problems that cannot fix themselves (model too new, missing or damaged file, drive unplugged) stop at once with a plain reason."
+          }
+        },
+        {
+          "id": "t2",
+          "call": "A brief hiccup is still retried twice.",
+          "why": "For example the engine still starting up.",
+          "more": {
+            "today": "Every failure was retried up to six times.",
+            "problem": "Most failures do not go away by waiting.",
+            "change": "Only an engine that is starting or busy gets two quick extra tries; running out of memory is reported, not retried."
+          }
+        },
+        {
+          "id": "t3",
+          "call": "The loading bar never jumps back or starts over.",
+          "why": "One load, one bar.",
+          "more": {
+            "today": "Each retry reset the bar to empty.",
+            "problem": "It flickered.",
+            "change": "The bar only moves forward and stops when the load fails for good."
+          }
+        },
+        {
+          "id": "t4",
+          "call": "The Qwen3.8 27B memory warning was right at that moment.",
+          "why": "It needs about 35 GB; about 31.5 GB was free while another program ran a speed test. Nothing was counted twice. The wording will be offered in the wording pass.",
+          "more": {
+            "today": "The warning reads like the model is too big for this computer.",
+            "problem": "It only means memory is busy right now.",
+            "change": "Numbers checked and pinned by a test; wording changes come on the real screens, last."
+          }
         }
       ]
     },
