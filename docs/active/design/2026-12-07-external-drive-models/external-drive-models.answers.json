@@ -1,68 +1,48 @@
 {
  "deck": "external-drive-models",
- "started": "2026-12-07T09:50:13.796Z",
- "submitted": "2026-12-07T09:53:01Z",
+ "started": "2026-12-07T10:05:19.492Z",
+ "submitted": "2026-12-07T10:08:36Z",
  "cur": 0,
  "answers": {
   "D-1": {
    "v": "pick",
-   "pick": "card",
-   "t": 1796637180180,
+   "t": 1796638115111,
+   "pick": "select",
    "marks": [
     {
-     "pic": "option groups",
-     "x": 0.3,
-     "y": 75.8,
-     "w": 22,
-     "h": 13.9,
-     "text": "full width. "
+     "pic": "option select",
+     "x": 3.4,
+     "y": 52.3,
+     "w": 21.2,
+     "h": 4.3,
+     "text": "default download location"
     },
     {
-     "pic": "option groups",
-     "x": 68,
-     "y": 49.4,
-     "w": 17.1,
-     "h": 6,
-     "text": "remove download here button"
+     "pic": "option select",
+     "x": 66.7,
+     "y": 51.7,
+     "w": 30.7,
+     "h": 6.7,
+     "text": "full dith bulow header, pre-filled with added folders"
+    },
+    {
+     "pic": "option select",
+     "x": 44.9,
+     "y": 57.6,
+     "w": 10.2,
+     "h": 8.7,
+     "text": "add model folder, move above derfault header under added model folders list"
     }
    ],
-   "seconds": 42,
-   "theme": "devils-garden"
-  },
-  "D-2": {
-   "v": "pick",
-   "pick": "per-row",
-   "t": 1796637180180,
-   "seconds": 42,
-   "theme": "devils-garden"
-  },
-  "D-3": {
-   "v": "pick",
-   "pick": "popup",
-   "t": 1796637180180,
-   "seconds": 42,
-   "theme": "devils-garden"
-  },
-  "D-4": {
-   "ok": {
-    "r1": true,
-    "r2": true,
-    "r3": true,
-    "r4": true,
-    "r5": true,
-    "r6": true
-   },
-   "t": 1796637180180,
-   "v": "yes",
-   "seconds": 42,
+   "seconds": 49,
    "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-07T09:32:27Z",
+  "at": "2026-12-07T09:55:04Z",
   "branch": "session/333-external-drive-models",
-  "commit": "8cb741b0628fb0a7e802676086d27c25888c0a47",
-  "spec_sha256": "0818f529d35ce4d789824458868df0aaeee9f33b1f65c33e529b1550ee6a0cce",
+  "commit": "a6763d9e897ea23cd82e7930d8656359ea64e266",
+  "spec_sha256": "df427e0b922055acfc84d65513c8f0cac17f8d90032a4169b52068bfe4f2a57f",
   "spec_dirty": true,
   "ids": [
    "S-1",
