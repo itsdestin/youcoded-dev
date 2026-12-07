@@ -1,0 +1,117 @@
+{
+ "deck": "mesh-sync-design-watching",
+ "started": "2026-12-07T21:47:35.330Z",
+ "submitted": "2026-12-07T21:54:45Z",
+ "cur": 13,
+ "answers": {
+  "W-1": {
+   "v": "other",
+   "seconds": 69,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1796680127778,
+   "note": "this should be directly to the right of the model chip"
+  },
+  "W-2": {
+   "v": "other",
+   "seconds": 15,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1796680138991,
+   "note": "same as befor, right of model chip"
+  },
+  "W-3": {
+   "v": "other",
+   "t": 1796680205929,
+   "note": "what? this is confusing. what is this ux flow supposed to actually look like end to end? tapping shouldn't just auto switch and offer a confirmation, it should be a menu of my devices that lets me change and view what is hosted where probably.",
+   "seconds": 67,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-4": {
+   "v": "other",
+   "t": 1796680208963,
+   "seconds": 3,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-5": {
+   "v": "yes",
+   "t": 1796680220655,
+   "seconds": 12,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-6": {
+   "v": "pick",
+   "pick": "a-band",
+   "t": 1796680246817,
+   "note": "we can make this better match the styling of existing elements/versions of this warning",
+   "seconds": 26,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-7": {
+   "v": "pick",
+   "pick": "a-band",
+   "t": 1796680278235,
+   "seconds": 13,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-8": {
+   "v": "pick",
+   "pick": "a-band",
+   "t": 1796680289063,
+   "seconds": 30,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-9": {
+   "v": "pick",
+   "pick": "a-band",
+   "t": 1796680303828,
+   "seconds": 15,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-10": {
+   "v": "yes",
+   "t": 1796680358612,
+   "seconds": 52,
+   "theme": "light",
+   "zoom": 1,
+   "note": "i dont think \"unfinished reply here was discarded\" needs to be a warning. we should just automatically replace-in-place with the newer version of the chat and let the user continue from the phone like nothing happened"
+  },
+  "W-11": {
+   "v": "yes",
+   "seconds": 20,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1796680375438
+  },
+  "W-12": {
+   "v": "no",
+   "t": 1796680441560,
+   "note": "this should not be a separate notice. if anything, it should just be a line added inside of an active/complete permission card when expanded. this is not information a user typically cares about and its wasted screen space that could be reserve for more relevant info",
+   "seconds": 66,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-13": {
+   "v": "other",
+   "t": 1796680482255,
+   "note": "why would this not be supported? i've said a million times in a million different ways that i want full parity. this shouldn't be difficult. i'm getting very frustrated/",
+   "seconds": 41,
+   "theme": "light",
+   "zoom": 1
+  },
+  "W-14": {
+   "v": "other",
+   "t": 1796680485009,
+   "seconds": 3,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
