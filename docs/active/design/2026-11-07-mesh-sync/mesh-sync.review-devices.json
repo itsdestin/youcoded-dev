@@ -110,8 +110,8 @@
     }
    ],
    "new": true,
-   "changed": "The same number shows on both. You say yes on the device you already use.",
-   "notice": "The new device says the other device, not a name, until pairing finishes."
+   "changed": "The same number shows on both. You say yes with one tap on Add this device. No fingerprint, PIN or password step, as you decided.",
+   "notice": "The old line You will be asked to confirm it is you next is gone. The new device says the other device, not a name, until pairing finishes."
   },
   {
    "id": "R-6",
@@ -129,29 +129,9 @@
     }
    ],
    "new": true,
-   "changed": "Clearer, as you asked: Both sides already hold chats and projects. Combining puts them together. Nothing is deleted.",
+   "changed": "Clearer, as you asked: Both sides already hold chats and projects. Combining puts them together. Nothing is deleted. Joining or combining is one confirm, no lock step.",
    "notice": "Then: A chat on both shows once. A chat that differs keeps both versions.",
    "risk": "Keeping both versions can leave two copies of a chat to tidy."
-  },
-  {
-   "id": "R-7",
-   "surface": "Devices",
-   "path": "Adding, removing or combining devices",
-   "headline": "Confirm it is you only appears here when this device has no lock of its own.",
-   "crop": [
-    {
-     "crop": "settings/devices#unlock-add@panel",
-     "label": "Computer"
-    },
-    {
-     "crop": "settings/devices#unlock-add-phone@panel",
-     "label": "Phone"
-    }
-   ],
-   "new": true,
-   "changed": "Devices with a fingerprint, face, PIN or password now show their own prompt. This screen is only for a device with no lock.",
-   "notice": "It says: This device has no fingerprint, PIN or password lock, so YouCoded asks here.",
-   "risk": "The device's own prompt has not been tried on a real phone, Windows or Mac yet."
   },
   {
    "id": "R-8",
@@ -169,8 +149,8 @@
     }
    ],
    "new": true,
-   "changed": "Tighter wording: Laptop stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.",
-   "notice": "Two short lines instead of a paragraph.",
+   "changed": "Remove, then one confirm. No lock step, as you decided. Wording: Laptop stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again.",
+   "notice": "Two short lines, one button, one Cancel.",
    "risk": "Chats a removed device had not yet sent can be lost."
   },
   {
@@ -189,7 +169,7 @@
     }
    ],
    "new": true,
-   "changed": "Boxes start empty, as you asked. The line reads: If Phone was lost or stolen, check these are yours. Tick any to remove them too.",
+   "changed": "Boxes start empty. The line reads: If Phone was lost or stolen, check these are yours. Tick any to remove them too. Then one confirm.",
    "notice": "The button changes from Remove Phone to Remove 2 devices as you tick."
   },
   {
@@ -208,9 +188,48 @@
     }
    ],
    "new": true,
-   "changed": "The title is now Not on for 34 days. The name moved into the sentence below, because the longer title was cut off on a phone.",
+   "changed": "Title is Not on for 34 days. The name sits in the sentence below, because the longer title was cut off on a phone.",
    "notice": "It shows only while Settings is open, never at launch. Closing with X means ask me later. Only Keep it is final. A device that is on is never offered.",
    "risk": "If you never open Settings, you are never asked."
+  },
+  {
+   "id": "R-13",
+   "surface": "Notices",
+   "path": "Any of your other devices, a moment after a change",
+   "headline": "Your other devices get a notice when one is added or removed. It stays until you tap Dismiss.",
+   "crop": [
+    {
+     "crop": "dev/toast#device-together@500x90+470+728",
+     "label": "Computer, two added"
+    },
+    {
+     "crop": "dev/toast#device-removed-phone@390x130+0+575",
+     "label": "Phone, one removed"
+    }
+   ],
+   "new": true,
+   "changed": "Laptop was added by Phone. Tablet was removed by Phone. Several at once read: Laptop and Home server were added by Phone.",
+   "notice": "Never shown on the device that did it. A device that was off sees it when next on.",
+   "risk": "After time away, two or three notices can stack."
+  },
+  {
+   "id": "R-14",
+   "surface": "Notices",
+   "path": "On a device that was removed",
+   "headline": "A removed device says so, then shows Not paired yet, and can join again.",
+   "crop": [
+    {
+     "crop": "dev/toast#device-removed-here@640x90+400+728",
+     "label": "Computer, notice"
+    },
+    {
+     "crop": "settings/devices#list-unpaired-phone@panel",
+     "label": "Phone, then this"
+    }
+   ],
+   "new": true,
+   "changed": "It reads: This device was removed from your devices by Phone. With no known name it stops at devices. It keeps its chats.",
+   "notice": "Join brings it back as a new device, after the usual Add this device and matching number."
   },
   {
    "id": "R-11",
@@ -232,7 +251,7 @@
     }
    ],
    "new": true,
-   "changed": "Each failure says only what is known, such as The other device closed that code. Make a new one there.",
+   "changed": "Each failure says only what is known. A removed device that tries to join again reads: The other devices removed this device earlier, so they cannot add it back this way.",
    "notice": "Same look as the screens before. Wrong code, closed code and other failures each have their own sentence.",
    "risk": "These are the least tried screens. Do they look right?"
   },
@@ -244,7 +263,7 @@
    "words": true,
    "answer": "words",
    "prompt": "Type the screen and the new wording, or leave blank to keep it all",
-   "today": "SETTINGS ROW: Devices. Not paired with other devices yet. / This device only. / This device and 3 others.\n\nDEVICE LIST: This device. Your other devices. Online. Offline. Last on 2 days ago. Always on. Not finished joining. Added by Laptop. Add a device. Join another set of devices. Remove. Empty list: This device is not paired with any other yet. Pair it with a device you already use. Button: Join your devices.\n\nADD A DEVICE: On the new device, open YouCoded, go to Settings, then Devices, then Join. Scan this code. Or type this code on the new device. This code stops working in 4 minutes. This code stopped working. Get a new code. Making a code.\n\nJOIN: On a device you already use, open Settings, then Devices, then Add a device. Point this camera at the code. Type a code instead. Type the code. The code is on your other device, under Add a device. Code. Join. Opening the camera.\n\nMATCHING NUMBER: Add this device? Laptop wants to join your devices. Check that it shows this number. Add this device. Cancel. You will be asked to confirm it is you next. Joining side: Check that the other device shows this number. Waiting for the other device to say yes. Connecting to the other device. Finishing. Waiting for Laptop to agree.\n\nCOMBINE: Combine your devices? Both sides already hold chats and projects. Combining puts them together. Nothing is deleted. This device. Other devices. A chat on both shows once. A chat that differs keeps both versions. Projects with the same name combine. A file that differs keeps both copies. Together: Desktop, Laptop and this device. Combine everything.\n\nCONFIRM IT IS YOU: Confirm it is you. Confirm it is you to add Laptop. / to add this device. / to remove Tablet. / to remove 2 devices. / to join your devices to another set. / to combine your devices. This device has no fingerprint, PIN or password lock, so YouCoded asks here. Confirm.\n\nREMOVE: Remove Tablet? Tablet stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.\n\nALSO ADDED: Tablet also added these devices. If Tablet was lost or stolen, check these are yours. Tick any to remove them too. Remove Tablet. Remove 2 devices. Removing. The removal is saved here and will reach your other devices when this device is back online. Tablet was removed. Phone was not removed.\n\nNOT ON FOR 30 DAYS: Not on for 34 days. Tablet has not been on for 34 days. Remove it from your devices? Nothing is removed unless you say yes. Remove Tablet. Keep it.\n\nOTHER: Try again. Back. Done. This device joined your devices. Laptop was added.\n\nFAILURES: Devices is not switched on. This device is not part of a set of devices yet. This device is offline right now, so it cannot make a code. This device is joining another set, so it cannot add a device at the same time. This device is showing a code. Close it before joining another device. This device was removed from its devices, so it cannot join another set. That is not a full code. It is 19 letters and digits. The other device did not accept that code. Check it and try again. The other device closed that code. Make a new one there. The other device is busy with another pairing. Try again in a moment. The other device did not add this device. You cancelled. Nothing was added. The other device ended the pairing before it finished. This device could not connect to start pairing. Together these would be more devices than one set can hold. Remove some first. One of those devices is already in your set. These devices are already together. This set is busy adding a device. Try again in a moment. Those devices are moving to another set. Try again later. The other device could not combine these two sets. Confirm it is you first. It was not confirmed, so nothing was changed. YouCoded could not ask this device to confirm it is you, so nothing was changed. This device is already asking you to confirm. Finish that first. The question changed while you were looking. Check the new one. That device is no longer in your list. Those devices are not the ones that were shown. Nothing was removed. Open Remove again. That device is on now, so it was not removed. That device is no longer past 30 days, so nothing was removed.",
+   "today": "SETTINGS ROW: Devices. Not paired with other devices yet. / This device only. / This device and 3 others.\n\nDEVICE LIST: This device. Your other devices. Online. Offline. Last on 2 days ago. Always on. Not finished joining. Added by Laptop. Add a device. Join another set of devices. Remove. Empty list: This device is not paired with any other yet. Pair it with a device you already use. Button: Join your devices.\n\nADD A DEVICE: On the new device, open YouCoded, go to Settings, then Devices, then Join. Scan this code. Or type this code on the new device. This code stops working in 4 minutes. This code stopped working. Get a new code. Making a code.\n\nJOIN: On a device you already use, open Settings, then Devices, then Add a device. Point this camera at the code. Type a code instead. Type the code. The code is on your other device, under Add a device. Code. Join. Opening the camera.\n\nMATCHING NUMBER: Add this device? Laptop wants to join your devices. Check that it shows this number. Add this device. Cancel. Joining side: Check that the other device shows this number. Waiting for the other device to say yes. Connecting to the other device. Finishing. Waiting for Laptop to agree.\n\nCOMBINE: Combine your devices? Both sides already hold chats and projects. Combining puts them together. Nothing is deleted. This device. Other devices. A chat on both shows once. A chat that differs keeps both versions. Projects with the same name combine. A file that differs keeps both copies. Together: Desktop, Laptop and this device. Combine everything.\n\nREMOVE: Remove Tablet? Tablet stops getting new chats. Chats it hosts move to your other devices. It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.\n\nALSO ADDED: Tablet also added these devices. If Tablet was lost or stolen, check these are yours. Tick any to remove them too. Remove Tablet. Remove 2 devices. Removing. The removal is saved here and will reach your other devices when this device is back online. Phone and Laptop were removed. Tablet was not removed.\n\nNOT ON FOR 30 DAYS (shows as Not on for N days): Not on for 34 days. Tablet has not been on for 34 days. Remove it from your devices? Nothing is removed unless you say yes. Remove Tablet. Keep it.\n\nNOTICES: Laptop was added by Phone. Tablet was removed by Phone. Laptop and Home server were added by Phone. This device was removed from your devices by Phone. (Without a known name: This device was removed from your devices.) Dismiss.\n\nOTHER: Try again. Back. Done. This device joined your devices. Laptop was added.\n\nFAILURES: Devices is not switched on. This device is not part of a set of devices yet. This device is offline right now, so it cannot make a code. This device is joining another set, so it cannot add a device at the same time. This device is showing a code. Close it before joining another device. The other devices removed this device earlier, so they cannot add it back this way. That is not a full code. It is 19 letters and digits. The other device did not accept that code. Check it and try again. The other device closed that code. Make a new one there. The other device is busy with another pairing. Try again in a moment. The other device did not add this device. You cancelled. Nothing was added. The other device ended the pairing before it finished. This device could not connect to start pairing. Together these would be more devices than one set can hold. Remove some first. One of those devices is already in your set. These devices are already together. This set is busy adding a device. Try again in a moment. Those devices are moving to another set. Try again later. The other device could not combine these two sets. The question changed while you were looking. Check the new one. That device is no longer in your list. Those devices are not the ones that were shown. Nothing was removed. Open Remove again. That device is on now, so it was not removed. That device is no longer past 30 days, so nothing was removed.",
    "problem": "This is a first draft of every sentence, and you have not yet read them all on the real screens.",
    "proposal": "You type the screen name and the sentence you want instead. Anything left alone stays as written. Don't know means leave it all for now."
   }
