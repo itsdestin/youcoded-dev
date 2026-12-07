@@ -1,24 +1,42 @@
 {
  "deck": "external-drive-models",
- "started": "2026-12-07T20:49:38.790Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-07T21:38:28.296Z",
+ "submitted": "2026-12-07T21:39:06Z",
+ "cur": 4,
  "answers": {
   "A-2": {
    "ok": {
     "s1": true,
     "s3": true,
     "s4": true,
-    "s5": true
+    "s5": true,
+    "s2": true,
+    "s6": true,
+    "s7": true
    },
-   "t": 1796676578804
+   "t": 1796679535408,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "devils-garden"
+  },
+  "A-9": {
+   "ok": {
+    "t1": true,
+    "t2": true,
+    "t3": true,
+    "t4": true
+   },
+   "t": 1796679544978,
+   "v": "yes",
+   "seconds": 2,
+   "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-07T20:49:38Z",
+  "at": "2026-12-07T21:34:48Z",
   "branch": "session/333-external-drive-models",
-  "commit": "d20bc3adb7e7303f0329e25b4399f8d3ba08a56c",
-  "spec_sha256": "ea1c9e89a8f6e5339b742c6b03ef35390e95f70a6a9fc58acae35e579f7cd85e",
+  "commit": "117f0d3a62ce30a22fdadc801e9f8907b822fa00",
+  "spec_sha256": "c0d04d8b84603744448eb774240f07317f21fddfff73acc573d4f64dda430f85",
   "spec_dirty": true,
   "ids": [
    "S-1",
@@ -53,6 +71,7 @@
    "A-5",
    "A-6",
    "A-7",
+   "A-9",
    "A-8"
   ]
  },
