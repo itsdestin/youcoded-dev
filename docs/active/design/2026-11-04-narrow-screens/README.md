@@ -1,7 +1,7 @@
 ---
 title: Phones and narrow windows — status (START HERE)
 status: active
-updated: 2026-11-14
+updated: 2026-12-07
 branches: youcoded-dev and youcoded, both `session/narrow-screen-proposals` (pushed; last rebased onto master 2026-11-11 — now far behind, see "Before building")
 card: "#235"
 ---
@@ -11,9 +11,23 @@ card: "#235"
 Destin asked (2026-11-04) for proposals to make the app usable on narrow screens, phone browsers
 and the Android app: how sessions, the top bar's buttons and the pills are shown.
 
-**State on 2026-11-14: the design is FINAL (nine rounds, last one approved). It exists only as
-workbench switches. The real app is unchanged, nothing is merged, and the real build has not
-started.** Destin has not yet said whether to start the build. Do not merge without his word.
+**State on 2026-12-07: BUILT on the app branch (not merged).** Destin chose the full-screen phone
+menu (`phone-menu.json`, approved round 6 as "a good finished first draft") over the November
+`lights` bar, and approved the before-build walkthrough (`phone-build.walkthrough.json` + answers):
+
+- The phone layout (`hooks/use-phone-layout.ts`: the Android app at any size, or any screen under
+  640px — a narrow computer window too, his W-2 note) is ☰ + name as one button → full-screen menu,
+  Browser and Session files at top right, the compact pill row. Every workbench switch and rejected
+  option is deleted. **The "Decided" table below is the NOVEMBER design and is superseded for the top
+  bar and the list** (pills, chips, model-only rows and the 340px window minimum still hold).
+- Past chats open to READ first (`components/PastChatReader.tsx`, `state/past-chat-reader.ts`);
+  sending a message restarts the chat and sends it through the new chat's own box.
+- Open from his answers, for the next design round: session-row look in the menu, touch sizes,
+  rename/tags/close on a phone, completed chats and Resume's filters (his W-2 note), using the
+  independent review `docs/active/reviews/2026-12-06-phone-menu-design-review.md`.
+- Checks he switched on: code review and the UX tester (both after the build).
+
+**Older state (2026-11-14), kept for the record:** the design was final at nine rounds, workbench-only.
 
 **How to read this folder.** This page is the only current summary. The decks and their
 `*.answers.json` are the record of what Destin said; later rounds overrule earlier ones (table
