@@ -292,6 +292,87 @@
       "no": "Not yet"
     },
     {
+      "id": "D-5",
+      "surface": "Full-screen menu",
+      "path": "A warning, like a failing backup",
+      "words": true,
+      "headline": "With no dot on the menu icon, where should a warning show while the menu is closed?",
+      "today": "Today a failing backup or a waiting game challenge puts a dot on the menu icon. In this version, as you asked, it sits only on the Settings or Games tile inside the menu.",
+      "checked": "Read in the menu icon's code on the branch, 2026-11-28.",
+      "problem": "Someone who never opens the menu would not learn that their backup is failing.",
+      "proposal": "Keep it on the tile only, as you asked, and decide again once you have used it.",
+      "options": [
+        {
+          "id": "tile-only",
+          "label": "Tile only",
+          "recommended": true,
+          "summary": "The dot shows only on its tile in the menu.",
+          "pros": [
+            "The top bar stays clean."
+          ],
+          "cons": [
+            "A warning waits until the menu is opened."
+          ]
+        },
+        {
+          "id": "ring-tint",
+          "label": "Also on the bar",
+          "summary": "A small dot at the end of the lights row too, while something needs you.",
+          "pros": [
+            "A warning is seen without opening anything."
+          ],
+          "cons": [
+            "The bar carries a second kind of dot."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PD-2",
+      "page": "After testing on your phone",
+      "intro": "What I fixed straight away, then the new pictures to pick from.",
+      "stage": "design"
+    },
+    {
+      "id": "N-1",
+      "surface": "Phone layout",
+      "path": "Things you asked for during the test",
+      "words": true,
+      "headline": "Fixed since your phone test: do these hold?",
+      "calls": [
+        {
+          "id": "form",
+          "call": "With New session pressed, search and the New session button hide; the form sits above the tiles.",
+          "why": "They acted on the list the form replaced.",
+          "decided": "when i have pressed new session and the new session menu is open, the button and search should not be visible",
+          "visual": true,
+          "picture": "images/phone-menu/new-form.png"
+        },
+        {
+          "id": "back",
+          "call": "Back steps back one screen: Settings, a page or a past chat returns to the menu; the form returns to the list.",
+          "why": "Back used to drop you on the chat every time.",
+          "decided": "back gestures dont go back properly, all return to chat."
+        },
+        {
+          "id": "bar",
+          "call": "The chat name is still and larger, top-aligned with the menu icon, dots under its first letter, the menu icon level with the right-hand buttons.",
+          "why": "The name was still the desktop's animated tab and slid as chats switched.",
+          "decided": "the session name in the top still slides around, which is weird.",
+          "visual": true,
+          "picture": "images/phone-menu/bar-top-aligned.png"
+        },
+        {
+          "id": "megaphone",
+          "call": "The announcement shows a megaphone instead of a star.",
+          "why": "A star reads as a favourite.",
+          "decided": "can we replace the announcement star icon with a megaphone style icon",
+          "visual": true,
+          "picture": "images/phone-menu/megaphone.png"
+        }
+      ]
+    },
+    {
       "id": "D-3",
       "surface": "Full-screen menu",
       "path": "Tap a chat under Previous sessions",
@@ -386,87 +467,6 @@
           "cons": [
             "Still scrolls sideways; cuts off some."
           ]
-        }
-      ]
-    },
-    {
-      "id": "D-5",
-      "surface": "Full-screen menu",
-      "path": "A warning, like a failing backup",
-      "words": true,
-      "headline": "With no dot on the menu icon, where should a warning show while the menu is closed?",
-      "today": "Today a failing backup or a waiting game challenge puts a dot on the menu icon. In this version, as you asked, it sits only on the Settings or Games tile inside the menu.",
-      "checked": "Read in the menu icon's code on the branch, 2026-11-28.",
-      "problem": "Someone who never opens the menu would not learn that their backup is failing.",
-      "proposal": "Keep it on the tile only, as you asked, and decide again once you have used it.",
-      "options": [
-        {
-          "id": "tile-only",
-          "label": "Tile only",
-          "recommended": true,
-          "summary": "The dot shows only on its tile in the menu.",
-          "pros": [
-            "The top bar stays clean."
-          ],
-          "cons": [
-            "A warning waits until the menu is opened."
-          ]
-        },
-        {
-          "id": "ring-tint",
-          "label": "Also on the bar",
-          "summary": "A small dot at the end of the lights row too, while something needs you.",
-          "pros": [
-            "A warning is seen without opening anything."
-          ],
-          "cons": [
-            "The bar carries a second kind of dot."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "PD-2",
-      "page": "After testing on your phone",
-      "intro": "What I fixed straight away, then the new pictures to pick from.",
-      "stage": "design"
-    },
-    {
-      "id": "N-1",
-      "surface": "Phone layout",
-      "path": "Things you asked for during the test",
-      "words": true,
-      "headline": "Fixed since your phone test: do these hold?",
-      "calls": [
-        {
-          "id": "form",
-          "call": "With New session pressed, search and the New session button hide; the form sits above the tiles.",
-          "why": "They acted on the list the form replaced.",
-          "decided": "when i have pressed new session and the new session menu is open, the button and search should not be visible",
-          "visual": true,
-          "picture": "images/phone-menu/new-form.png"
-        },
-        {
-          "id": "back",
-          "call": "Back steps back one screen: Settings, a page or a past chat returns to the menu; the form returns to the list.",
-          "why": "Back used to drop you on the chat every time.",
-          "decided": "back gestures dont go back properly, all return to chat."
-        },
-        {
-          "id": "bar",
-          "call": "The chat name is still and larger, top-aligned with the menu icon, dots under its first letter, the menu icon level with the right-hand buttons.",
-          "why": "The name was still the desktop's animated tab and slid as chats switched.",
-          "decided": "the session name in the top still slides around, which is weird.",
-          "visual": true,
-          "picture": "images/phone-menu/bar-top-aligned.png"
-        },
-        {
-          "id": "megaphone",
-          "call": "The announcement shows a megaphone instead of a star.",
-          "why": "A star reads as a favourite.",
-          "decided": "can we replace the announcement star icon with a megaphone style icon",
-          "visual": true,
-          "picture": "images/phone-menu/megaphone.png"
         }
       ]
     },
