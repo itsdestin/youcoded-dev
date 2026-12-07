@@ -1,19 +1,20 @@
 {
  "deck": "phone-menu-alternative",
  "started": "2026-12-05T21:39:01.251Z",
+ "submitted": "2026-12-06T00:32:19Z",
  "cur": 0,
  "answers": {
   "D-2": {
    "v": "yes",
-   "t": 1796506894561,
+   "t": 1796517137746,
    "note": "we will probably make some additional changes later, but this is a good \"finished\" first draft\n",
-   "seconds": 31,
+   "seconds": 32,
    "theme": "devils-garden"
   },
   "D-1": {
    "v": "yes",
-   "t": 1796506894561,
-   "seconds": 31,
+   "t": 1796517137746,
+   "seconds": 32,
    "theme": "devils-garden"
   }
  },
