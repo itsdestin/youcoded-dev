@@ -1,0 +1,107 @@
+{
+ "deck": "phone-build-walkthrough",
+ "started": "2026-12-07T05:46:21.953Z",
+ "submitted": "2026-12-07T06:00:54Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "build": true,
+    "bar": true,
+    "right": true,
+    "menu": true,
+    "float": true,
+    "tiles": true,
+    "dot": true,
+    "fade": true,
+    "search": true,
+    "read": true,
+    "window": true,
+    "pills": true,
+    "model": true
+   },
+   "t": 1796622524149,
+   "v": "yes",
+   "seconds": 142,
+   "theme": "devils-garden"
+  },
+  "W-2": {
+   "ok": {
+    "s-bar": true,
+    "s-pills": true,
+    "s-wide": true
+   },
+   "t": 1796622954696,
+   "changes": {
+    "s-menu": "we may still need to slightly refine/optimize how the session rows appear to capture the best aspects of the desktop active/resume session cards, make buttons/options touch-accessible, polish ux for changing session details/closing sessions, etc. also what about the hidden complete session rows and the \"show complete\" options, along with the other filters and such from the existing resume menu? we haven't quite fully though this through. also want an independent design review from and external/independent reviewer with no planning context to check for ways to simplify or improve our implementation, improve internal app consistency, optimize performance, or otherwise imrpove our user experience",
+    "s-win": "honestly maybe this should just use the phone/mobile design.",
+    "s-list": "maybe also just use phone/mobile design"
+   },
+   "v": "other",
+   "seconds": 431,
+   "theme": "devils-garden"
+  },
+  "W-3": {
+   "ok": {
+    "r2": true,
+    "r3": true,
+    "r4": true
+   },
+   "t": 1796623045759,
+   "changes": {
+    "r1": "idk if it would be exactly the same read-only view as what resume has. i think, visually, it should look more like a real full live/active chat window."
+   },
+   "v": "other",
+   "seconds": 91,
+   "theme": "devils-garden"
+  },
+  "W-4": {
+   "ok": {
+    "who": true,
+    "tablet": true,
+    "cleanup": true,
+    "min": true,
+    "resume": true,
+    "keyboard": true
+   },
+   "t": 1796623178630,
+   "v": "yes",
+   "seconds": 67,
+   "theme": "devils-garden"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "dev-app",
+   "t": 1796623178630,
+   "seconds": 67,
+   "theme": "devils-garden"
+  },
+  "W-5": {
+   "results": {
+    "review": "run",
+    "ux": "run"
+   },
+   "v": "other",
+   "t": 1796623252942,
+   "seconds": 37,
+   "theme": "devils-garden"
+  },
+  "W-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 37,
+   "theme": "devils-garden",
+   "t": 1796623252942
+  }
+ },
+ "built": {
+  "at": "2026-12-06T00:41:20Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "26a2072897d5b597de21c225e03738057a9cef29",
+  "spec_sha256": "77b320fcf79cfece12de6f60ca439f2bceb0a78a191f34864716ee04bfb83320",
+  "spec_dirty": false
+ },
+ "pageNotes": {
+  "p3": "may need to do some testing to ensure the resume boundary feels polished with no flickers or anything on claude startup"
+ }
+}
