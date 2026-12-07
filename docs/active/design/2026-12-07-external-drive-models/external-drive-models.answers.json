@@ -1,48 +1,75 @@
 {
  "deck": "external-drive-models",
- "started": "2026-12-07T10:05:19.492Z",
- "submitted": "2026-12-07T10:08:36Z",
- "cur": 0,
+ "started": "2026-12-07T10:17:30.760Z",
+ "submitted": "2026-12-07T10:18:23Z",
+ "cur": 4,
  "answers": {
-  "D-1": {
-   "v": "pick",
-   "t": 1796638115111,
-   "pick": "select",
-   "marks": [
-    {
-     "pic": "option select",
-     "x": 3.4,
-     "y": 52.3,
-     "w": 21.2,
-     "h": 4.3,
-     "text": "default download location"
-    },
-    {
-     "pic": "option select",
-     "x": 66.7,
-     "y": 51.7,
-     "w": 30.7,
-     "h": 6.7,
-     "text": "full dith bulow header, pre-filled with added folders"
-    },
-    {
-     "pic": "option select",
-     "x": 44.9,
-     "y": 57.6,
-     "w": 10.2,
-     "h": 8.7,
-     "text": "add model folder, move above derfault header under added model folders list"
-    }
-   ],
-   "seconds": 49,
+  "W-1": {
+   "ok": {
+    "ask": true,
+    "folders": true,
+    "target": true,
+    "unplug": true,
+    "delete": true,
+    "where": true
+   },
+   "t": 1796638663587,
+   "v": "yes",
+   "seconds": 13,
    "theme": "devils-garden"
+  },
+  "W-2": {
+   "v": "skip",
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796638667119
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true
+   },
+   "t": 1796638682787,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "W-4": {
+   "ok": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true
+   },
+   "t": 1796638694705,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "devils-garden"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 3,
+   "theme": "devils-garden",
+   "t": 1796638699997
+  },
+  "W-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 3,
+   "theme": "devils-garden",
+   "t": 1796638699997
   }
  },
  "built": {
-  "at": "2026-12-07T09:55:04Z",
+  "at": "2026-12-07T10:10:00Z",
   "branch": "session/333-external-drive-models",
-  "commit": "a6763d9e897ea23cd82e7930d8656359ea64e266",
-  "spec_sha256": "df427e0b922055acfc84d65513c8f0cac17f8d90032a4169b52068bfe4f2a57f",
+  "commit": "2f16711ffcad60623b276561ccd34f74bfa1b0a9",
+  "spec_sha256": "365a5ffcf8395ae7df4d0dcc89a5d60e55c766bd244158d7a708015044975ed6",
   "spec_dirty": true,
   "ids": [
    "S-1",
@@ -63,7 +90,13 @@
    "D-1",
    "D-2",
    "D-3",
-   "D-4"
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6"
   ]
  }
 }
