@@ -420,79 +420,59 @@
       "visual": true,
       "surface": "Local models",
       "path": "Settings → Assistant settings → Local models",
-      "headline": "Where should you see and add the folders your models live in?",
-      "today": "The one models folder is named in small print inside the engine card's Advanced section. You cannot change it or add another.",
+      "headline": "Without a Download here button, how do you choose where downloads go?",
+      "today": "The card you picked had a Download here button on every folder except the one downloads already go to.",
       "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
-      "problem": "You chose to add several folders, like the SanDisk one, and to pick which one downloads go to. That needs a place to list them.",
-      "proposal": "A small Model folders card above Models, with each folder, how many models it holds, and an Add folder button.",
+      "problem": "You asked to remove that button, so the card needs another way to choose the download folder.",
+      "proposal": "A round tick beside each folder: the ticked folder is where new downloads go.",
       "options": [
         {
-          "id": "card",
-          "label": "Its own card",
-          "picture": "pics/card.png",
-          "summary": "A Model folders card sits above the Models card.",
-          "pros": [
-            "Easy to find; every folder and the download folder visible at once."
-          ],
-          "cons": [
-            "One more card on an already long screen."
-          ],
+          "id": "radio",
+          "label": "A tick on each folder",
+          "picture": "pics/card-radio.png",
           "recommended": true,
+          "summary": "Each folder has a round tick at its left; the ticked one gets the Downloads go here label.",
+          "pros": [
+            "One press, right on the folder you mean."
+          ],
+          "cons": [
+            "A row of ticks may not say what it is for until you read the label."
+          ],
           "reuse": {
             "from": [
-              "Model rows (Settings, Delete)",
-              "Outlined buttons",
-              "Pill"
+              "Round tick (radio)",
+              "Pill",
+              "Outlined buttons"
             ],
             "new": [
-              "Model folders card",
-              "Download here and Remove on a folder"
+              "Tick on a folder row"
             ]
           }
         },
         {
-          "id": "advanced",
-          "label": "Inside Advanced",
-          "picture": "pics/advanced.png",
-          "summary": "The folders replace the small print in the engine card's Advanced section.",
+          "id": "select",
+          "label": "One choice at the foot",
+          "picture": "pics/card-select.png",
+          "summary": "A line under the folders reads New downloads go to, with a drop-down of your folders.",
           "pros": [
-            "Out of the way for people with one folder."
+            "Says in words exactly what it changes."
           ],
           "cons": [
-            "Hidden behind a fold; someone looking for their drive may not think to open Advanced."
+            "One more line, and the choice sits apart from the folders."
           ],
           "reuse": {
             "from": [
-              "Advanced fold",
-              "Setting rows"
+              "Drop-down (select)",
+              "Pill",
+              "Outlined buttons"
             ],
             "new": [
-              "Folder rows inside it"
-            ]
-          }
-        },
-        {
-          "id": "groups",
-          "label": "Grouped list",
-          "picture": "pics/groups.png",
-          "summary": "No separate list: installed models are grouped under each folder's name, with Add folder at the foot.",
-          "pros": [
-            "You see which models are on which drive without looking anywhere else."
-          ],
-          "cons": [
-            "The folder buttons sit among the models, and the list gets longer."
-          ],
-          "reuse": {
-            "from": [
-              "Installed list",
-              "Section labels"
-            ],
-            "new": [
-              "Folder headings with buttons"
+              "Download-folder line"
             ]
           }
         }
-      ]
+      ],
+      "reopened": "You picked its own card, and on the drawings asked for a full-width Add folder and no Download here button."
     },
     {
       "id": "D-2",
