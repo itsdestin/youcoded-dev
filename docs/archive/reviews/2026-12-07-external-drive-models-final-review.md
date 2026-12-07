@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 card: 333
 ---
 # Final review: external-drive-models (session/333 + merged 334), read-only, fresh reviewer

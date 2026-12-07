@@ -1,10 +1,10 @@
 ---
-status: active
+status: shipped
 card: 333
 ---
 # External-drive models: build design
 
-Task facts only. Approved design: `docs/active/design/2026-12-07-external-drive-models/`. Engine facts: `youcoded/docs/engine-dependencies.md` -> "External model folders (card 333)".
+Task facts only. Approved design: `docs/archive/design/2026-12-07-external-drive-models/`. Engine facts: `youcoded/docs/engine-dependencies.md` -> "External model folders (card 333)".
 
 ## 1. Config shape (`config.json` -> `engine`, per-machine, never synced)
 ```

@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 card: 333
 ---
 # Review 1 of the external-drive build design (fresh reviewer, read-only)
