@@ -4,7 +4,7 @@
   "out": "cc-workflows-messaging.html",
   "grows": true,
   "tag": "feature",
-  "stage": "understanding",
+  "stage": "design",
   "steps": [
     {
       "id": "P-1",
@@ -161,7 +161,8 @@
             "Claude keeps appearing to reply to nothing."
           ]
         }
-      ]
+      ],
+      "resolved": "Kept hidden as you chose. Filed card #332 for the later redesign of chats with messages from other sessions and other people; #302 no longer shows incoming messages."
     },
     {
       "id": "Q-2",
@@ -277,85 +278,6 @@
       ]
     },
     {
-      "id": "Q-5",
-      "words": true,
-      "surface": "Chat",
-      "path": "A running Claude Code workflow",
-      "headline": "Which of these should a running workflow let you do from its card?",
-      "today": "You can only watch it spin; stopping it means typing /workflows in the terminal.",
-      "checked": "Seen running a free practice workflow in Claude Code 2.1.336, 2026-12-04.",
-      "problem": "A workflow can run many helpers at once and use a lot of your plan's usage.",
-      "proposal": "Pick everything the card should offer.",
-      "pick": "several",
-      "options": [
-        {
-          "id": "progress",
-          "label": "See each step",
-          "recommended": true,
-          "pros": [
-            "Which step, which helpers, which finished."
-          ],
-          "cons": [
-            "A taller card while it runs."
-          ]
-        },
-        {
-          "id": "helper",
-          "label": "Open a helper",
-          "pros": [
-            "Read what one helper is doing, like a subagent card."
-          ],
-          "cons": [
-            "More to tap through."
-          ]
-        },
-        {
-          "id": "stop",
-          "label": "Stop it",
-          "pros": [
-            "Stop runaway usage from chat or phone."
-          ],
-          "cons": [
-            "Easy to tap by mistake (it would ask to confirm)."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "Q-6",
-      "words": true,
-      "surface": "Chat",
-      "path": "A Claude Code session not in Bypass mode",
-      "headline": "Should \"Run a dynamic workflow?\" get its own card listing the steps and helpers before you approve it?",
-      "today": "In a session that asks permission, Claude Code first shows the steps and each helper, then Yes / View raw script / No.",
-      "checked": "Seen in a practice run, 2026-12-04; you usually run Bypass, so you rarely see it.",
-      "problem": "In chat it would arrive as an ordinary permission card holding the raw script, which is hard to judge.",
-      "proposal": "A card that lists the steps and helpers in plain words, with Run, Show script and Don't run.",
-      "options": [
-        {
-          "id": "yes",
-          "label": "Build it",
-          "recommended": true,
-          "pros": [
-            "You know what you are approving."
-          ],
-          "cons": [
-            "Rarely seen in Bypass."
-          ]
-        },
-        {
-          "id": "no",
-          "label": "Leave it",
-          "pros": [
-            "Less to build."
-          ],
-          "cons": [
-            "Approving a script you can't read."
-          ]
-        }
-      ]
-    },
-    {
       "id": "Q-7",
       "words": true,
       "surface": "Chat",
@@ -402,6 +324,169 @@
       "proposal": "Optional. Leave it empty and I draw the options.",
       "answer": "words",
       "prompt": "How you picture it (optional)"
+    },
+    {
+      "id": "P-4",
+      "page": "How a running workflow looks",
+      "intro": "Pick between drawings. They are rough versions in the real app with made-up data.",
+      "stage": "design"
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Chat",
+      "path": "The card for a running Claude Code workflow",
+      "headline": "Which card should a running workflow show in chat?",
+      "reopened": "You wanted to see it before choosing what the card offers; here are three drawn versions.",
+      "today": "A running workflow is one line, \"Running a workflow\". Opened, it only says its result will appear when it finishes: no steps, no helpers, no way to stop it.",
+      "checked": "Seen in the app with a real workflow from Claude Code 2.1.336, 2026-12-04.",
+      "problem": "A workflow can run many helpers at once for minutes, and you can't tell how far along it is or which helper is stuck.",
+      "proposal": "Pick a version; each has a Stop button. All are rough drawings in the real app with made-up data.",
+      "options": [
+        {
+          "id": "steps",
+          "label": "Steps list",
+          "recommended": true,
+          "picture": "pictures/wf-card-steps.png",
+          "caption": "Every step, each helper a row with its latest action",
+          "pros": [
+            "Everything at a glance, like the old Plans card.",
+            "Same look as the status-bar popup in the next question."
+          ],
+          "cons": [
+            "Tall card while it runs; a big workflow is a long list."
+          ]
+        },
+        {
+          "id": "compact",
+          "label": "Progress line",
+          "picture": "pictures/wf-card-compact.png",
+          "caption": "One progress line; the steps fold away",
+          "pros": [
+            "Short; only the helper working right now shows."
+          ],
+          "cons": [
+            "One more tap to see which helpers are done."
+          ]
+        },
+        {
+          "id": "cards",
+          "label": "Helper folds",
+          "picture": "pictures/wf-card-helpers.png",
+          "caption": "Each helper opens like a subagent card, with its own Stop",
+          "pros": [
+            "Read what any one helper did; stop just that helper."
+          ],
+          "cons": [
+            "Busiest look; most to tap through."
+          ]
+        }
+      ],
+      "reuse": {
+        "from": [
+          "The Working / Done pills of the Subagents popup",
+          "The fold rows inside a subagent card",
+          "The old Plans card's numbered steps"
+        ],
+        "new": [
+          "The step heading with its helper rows",
+          "Stop the workflow"
+        ],
+        "note": "Built from parts the app already uses for helpers."
+      }
+    },
+    {
+      "id": "Q-9",
+      "words": true,
+      "surface": "Status bar",
+      "path": "The chips along the bottom of the window",
+      "headline": "Where should a running workflow show in the status bar?",
+      "today": "It shows nowhere in the status bar; only Claude's own subagents count in the Subagents chip.",
+      "checked": "Read in the code and seen in the practice app, 2026-12-06.",
+      "problem": "A workflow can outlast the chat scrolling away from its card, and nothing tells you it is still running.",
+      "proposal": "Pick a place. Pictures show the popup each chip opens; the third keeps it in the chat card only.",
+      "options": [
+        {
+          "id": "inside",
+          "label": "Inside Subagents",
+          "picture": "pictures/wf-bar-inside.png",
+          "caption": "The Subagents chip counts the workflow; its popup gains a workflow section",
+          "pros": [
+            "One chip for everything working for you.",
+            "No new chip."
+          ],
+          "cons": [
+            "The count mixes Claude's helpers and the workflow."
+          ]
+        },
+        {
+          "id": "own",
+          "label": "Its own chip",
+          "recommended": true,
+          "picture": "pictures/wf-bar-own.png",
+          "caption": "A \"Workflow · step 1 of 2\" chip beside Subagents, opening this popup",
+          "pros": [
+            "Progress readable without opening anything."
+          ],
+          "cons": [
+            "One more chip; a busy bar gets crowded."
+          ]
+        },
+        {
+          "id": "none",
+          "label": "Chat only",
+          "picture": "pictures/wf-bar-none.png",
+          "caption": "Nothing new in the status bar",
+          "pros": [
+            "Status bar unchanged."
+          ],
+          "cons": [
+            "Scroll away and you lose track of it."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Chat",
+      "path": "The card that asks before a workflow runs",
+      "headline": "Which approval card, and how does this relate to the workflow builder you planned?",
+      "reopened": "You chose to build the approval card, and asked where the earlier workflow builder stands and whether this overlaps.",
+      "reframed": "Today now tells the builder's story; the problem names where the two overlap; the options are the two approval cards, drawn.",
+      "today": "Your workflow builder is unbuilt: on Oct 24 you folded Plans into it (a Workflows screen where you lay out rows of helpers and press Run). That four-phase plan still waits on your answer.",
+      "checked": "Read the Oct 24 proposal and card #74, 2026-12-06.",
+      "problem": "Claude Code's workflows already have that same shape: steps that run in order, helpers within a step at once. So the running card here IS the builder's run view, built first.",
+      "proposal": "Build these cards so the builder reuses them; the builder's editor stays separate. Today the approval card is a bare Yes / No (picture). Pick its replacement.",
+      "picture": "pictures/wf-approve-today.png",
+      "caption": "Today: a bare Yes / No with no hint of what will run",
+      "options": [
+        {
+          "id": "full",
+          "label": "Full list",
+          "recommended": true,
+          "picture": "pictures/wf-approve-full.png",
+          "caption": "Every step and helper, before you say yes",
+          "pros": [
+            "You see exactly what you approve."
+          ],
+          "cons": [
+            "A big workflow makes a tall card."
+          ]
+        },
+        {
+          "id": "short",
+          "label": "Short, with See the steps",
+          "picture": "pictures/wf-approve-short.png",
+          "caption": "One line; the steps open on request",
+          "pros": [
+            "Small card."
+          ],
+          "cons": [
+            "Easy to approve without looking."
+          ]
+        }
+      ]
     }
   ]
 }
