@@ -1,7 +1,7 @@
 ---
 id: 334
 title: Model downloads: helper drafter files offered as small, fast versions of big models
-stage: planning
+stage: merged
 tags: local-models, local-models-screen, desktop, bug
 vision: chat.converse.local
 branch: 334-model-downloads-helper-drafter-files
