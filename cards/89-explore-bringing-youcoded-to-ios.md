@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: Built on session/89-iphone-app: a native iPhone shell (Swift) around the desktop's own engine and page, like Android. A cloud Mac builds it and starts it in an iPhone simulator (setup screens, taps, typing all pass). On this computer, under iPhone-like conditions, a full conversation works. iPhone-only handling: no program installs at setup, Claude Code reads 'Needs a computer', no shell tool, in-app file search, marketplace installs without git, no update notice.
-Next: Put it on a real iPhone through TestFlight (workflow ios-testflight.yml is ready): needs the app created in App Store Connect and the Apple signing credentials allowed for it. Then a phone test. Later: teach the counting service 'ios'; let Mesh accept the iPhone's Keychain; resolve three small overlaps when the automations branch lands.
+Done: 2026-12-07 on a real iPhone (TestFlight builds 7-12): app recovers by itself after a pause; log visible in Files; network commands (netscan/ping/nslookup/ifconfig/nc); node; zip/unzip; python via Pyodide in the page; saved paths follow a moved data folder; press-and-hold menus; only content selectable; Package tier row removed on both phones; master merged in
+Next: Build 13 upload; confirm Python inside the simulator; Destin's phone feedback; Office on iPhone is a possible later step
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
