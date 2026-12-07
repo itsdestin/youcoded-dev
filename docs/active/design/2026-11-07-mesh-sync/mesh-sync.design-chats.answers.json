@@ -1,13 +1,72 @@
 {
  "deck": "mesh-sync-design-chats",
  "started": "2026-12-06T00:12:27.957Z",
- "submitted": null,
- "cur": 0,
+ "submitted": "2026-12-07T06:17:11Z",
+ "cur": 7,
  "answers": {
   "C-1": {
    "v": "no",
-   "t": 1796516159647,
-   "note": "i don't love the \"arriving from desktop\" or \"two versions\" notices. unclear what the arriving one means or when it appears, and the two versions isnt what i'd imagined. a chat with multiple versions should be a single row/card that has a button or some other mechanism to view forks and such, with the most recently used one being the default if i just click and resume from the card."
+   "t": 1796623751700,
+   "note": "i don't love the \"arriving from desktop\" or \"two versions\" notices. unclear what the arriving one means or when it appears, and the two versions isnt what i'd imagined. a chat with multiple versions should be a single row/card that has a button or some other mechanism to view forks and such, with the most recently used one being the default if i just click and resume from the card. dont these cards also have an expanded view before actually resuming? i think we can honestly hide the model from the main row and instead show the device name next to a monitor icon styled kinda like the folder. model would just show in the expanded view",
+   "seconds": 416,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-2": {
+   "v": "no",
+   "t": 1796623763528,
+   "seconds": 12,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-3": {
+   "v": "pick",
+   "pick": "b-above-box",
+   "t": 1796623780006,
+   "seconds": 16,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-4": {
+   "note": "dame monitor icon + device name from earlier, with (offline) next to it.",
+   "t": 1796623829602,
+   "v": "other",
+   "seconds": 50,
+   "theme": "light",
+   "zoom": 1
+  },
+  "B-5": {
+   "v": "other",
+   "t": 1796623890651,
+   "note": "definitely better ways to display this. loading bar doesnt even look like loading bar, and this whole thing is far too busy now. also want real mb/mb numbers",
+   "seconds": 61,
+   "theme": "light",
+   "zoom": 1
+  },
+  "B-6": {
+   "v": "other",
+   "t": 1796624099334,
+   "seconds": 209,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-7": {
+   "v": "pick",
+   "pick": "c-list",
+   "t": 1796624189495,
+   "note": "i think the \"realay\" section would probably be somewhat unclear/confusing to most users. i think we need a way to inlcude some additional detail on what it is, how it works, benefits/risks, alternatives (superhost + tailscale), etc",
+   "seconds": 90,
+   "theme": "light",
+   "zoom": 1
+  },
+  "C-8": {
+   "v": "pick",
+   "pick": "c-list",
+   "t": 1796624230270,
+   "note": "also i think the \"on this device\" setting should probably be hidden when the user only has a single device. if we didn't establish that already",
+   "seconds": 41,
+   "theme": "light",
+   "zoom": 1
   }
  }
 }
