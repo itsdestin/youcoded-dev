@@ -241,7 +241,6 @@
       "path": "Top of every chat",
       "words": true,
       "headline": "Is the smaller name and lights right?",
-      "reopened": "You asked to shrink the name and lights a little, then widen the gap after the menu icon very slightly.",
       "picture": "images/phone-menu/bar-alternative-5.png",
       "caption": "The reworked top bar, in the practice app.",
       "today": "The last version had the name and lights at full size, starting right after the menu icon.",
@@ -260,7 +259,7 @@
       },
       "yes": "Right",
       "no": "Not yet",
-      "reframed": "Read as a request: both changes are made, and the picture shows the smaller name and lights with the slightly wider gap."
+      "resolved": "Replaced on 2026-12-07: you asked for a larger name, top-aligned with the menu icon, dots under its first letter. That is the third row on the new page."
     },
     {
       "id": "D-2",
@@ -268,7 +267,6 @@
       "path": "Tap the name at top left",
       "words": true,
       "headline": "Is the menu right now?",
-      "reopened": "You asked for both floating buttons smaller, search shrunk to New session's size, and chats scrolling behind them, fading only near the line above the tiles.",
       "picture": "images/phone-menu/menu-6.png",
       "caption": "The redrawn menu, in the practice app.",
       "today": "The last version made both 40 pixels tall, growing New session to match search, and faded the chats out above the buttons.",
@@ -289,7 +287,8 @@
         "note": "Session rows stay plain rows, as the guide asks for switchers."
       },
       "yes": "Right",
-      "no": "Not yet"
+      "no": "Not yet",
+      "resolved": "Built as approved and tested on your phone; the changes you asked for after that are on the new page (cards, places row, search box)."
     },
     {
       "id": "D-5",
