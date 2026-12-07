@@ -1,0 +1,104 @@
+{
+ "deck": "mesh-sync-review-devices",
+ "started": "2026-12-07T21:40:47.206Z",
+ "submitted": "2026-12-07T21:46:52Z",
+ "cur": 12,
+ "answers": {
+  "R-1": {
+   "v": "yes",
+   "t": 1796679652278,
+   "seconds": 5,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-2": {
+   "v": "yes",
+   "t": 1796679783600,
+   "note": "change \"your other devices\" to \"paired devices\" and make the \"join another set of devices\" button look like an actual button using youcoded brand guidance",
+   "seconds": 131,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-3": {
+   "note": "it should just reset automatically without a \"get a new code\" button/screen",
+   "t": 1796679818238,
+   "v": "other",
+   "seconds": 35,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-4": {
+   "v": "yes",
+   "t": 1796679821740,
+   "seconds": 4,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-5": {
+   "v": "yes",
+   "t": 1796679824484,
+   "seconds": 3,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-6": {
+   "v": "yes",
+   "t": 1796679882865,
+   "seconds": 57,
+   "theme": "light",
+   "zoom": 1,
+   "note": "pretty much everything below the device groups is just confusing and wasting space tbh. "
+  },
+  "R-8": {
+   "v": "yes",
+   "seconds": 19,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1796679899815
+  },
+  "R-9": {
+   "v": "yes",
+   "t": 1796679912602,
+   "seconds": 13,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-10": {
+   "v": "yes",
+   "t": 1796679915445,
+   "seconds": 3,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-13": {
+   "v": "yes",
+   "t": 1796679925893,
+   "seconds": 10,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-14": {
+   "v": "yes",
+   "t": 1796679956778,
+   "seconds": 31,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-11": {
+   "v": "yes",
+   "t": 1796679968166,
+   "seconds": 11,
+   "theme": "light",
+   "zoom": 1
+  },
+  "R-12": {
+   "t": 1796680011881,
+   "note": "this is genuinely a dogshit review surface.  how am i supposed to interact with this?",
+   "v": "other",
+   "dk": true,
+   "seconds": 44,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
