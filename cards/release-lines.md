@@ -137,4 +137,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#810 fixes | Theme particles now hold still while another app is in front, so YouCoded uses far less power when it's in the background.
 - youcoded#811 fixes | Notices are easier to read: every warning and error over a chat now sits on the same solid band, and none get lost when several arrive at once.
 - youcoded#813 fixes | YouCoded starts faster, most noticeably on Android phones (about a fifth quicker to a usable screen).
-- youcoded#815 new | Drafter helper files no longer show up as fake versions of a model, and the memory warning when starting a chat no longer spills out of its label.
+- youcoded#815 new | Use local models stored on an external drive or any folder, choose where downloads go, and see drive models greyed out while it is unplugged.
+- youcoded#815 new | A local model that can't load now says why once, instead of retrying with a restarting loading bar.
+- youcoded#815 new | Drafter helper files no longer show up as fake versions of a model, and the chat memory warning no longer spills out of its label.
