@@ -1,0 +1,86 @@
+{
+ "deck": "mesh-sync-design-chats-2",
+ "started": "2026-12-07T10:59:54.870Z",
+ "submitted": "2026-12-07T21:23:36Z",
+ "cur": 9,
+ "answers": {
+  "U-1": {
+   "v": "yes",
+   "t": 1796641204326,
+   "seconds": 9,
+   "theme": "light",
+   "zoom": 1
+  },
+  "L-1": {
+   "v": "yes",
+   "t": 1796678015229,
+   "seconds": 38,
+   "theme": "light",
+   "zoom": 1
+  },
+  "L-2": {
+   "note": "i still dont like the \"3 versions\" menu/chip styling",
+   "t": 1796678087875,
+   "v": "yes",
+   "seconds": 73,
+   "theme": "light",
+   "zoom": 1
+  },
+  "V-1": {
+   "v": "pick",
+   "pick": "line",
+   "t": 1796678114906,
+   "seconds": 27,
+   "theme": "light",
+   "zoom": 1
+  },
+  "V-2": {
+   "v": "pick",
+   "pick": "dropdown",
+   "t": 1796678150540,
+   "seconds": 36,
+   "theme": "light",
+   "zoom": 1
+  },
+  "O-1": {
+   "v": "other",
+   "t": 1796678252373,
+   "note": "there is a lot of empty extra space in the phone one. we can meke this better. i also dont think the computer resume browser version is quite right. need to think through optimal ux more",
+   "seconds": 102,
+   "theme": "light",
+   "zoom": 1
+  },
+  "D-1": {
+   "note": "show me more alternatives.give me a standard youcoded loading bar with our spinner and the mb/mb in line with the bar. i hate that there is no obvious 100% bar in a/b, its loading against a bar background with no indication of where \"complete\" is",
+   "t": 1796678365251,
+   "v": "other",
+   "seconds": 113,
+   "theme": "light",
+   "zoom": 1
+  },
+  "D-2": {
+   "note": "this copy is all fucking atrocious. the ux here would be extremely confusing and unintuitive for most people. you're amking resume cards way too busy and difficult to glance through,and i'm confused as to in what instance my laptop would know a phone session exists, and have all the session details, while not being able to resume it?",
+   "t": 1796678476331,
+   "v": "other",
+   "seconds": 111,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-1": {
+   "v": "yes",
+   "t": 1796678540268,
+   "note": "i think \"on this device\" should be below \"connecting your devices\"",
+   "seconds": 64,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-2": {
+   "v": "other",
+   "t": 1796678615426,
+   "note": "we have clear precedents for how to do this, and i'm getting very frustrated by you blatantly ignoring my previous messages, deck responses, and youcoded''s design principles. this should be its own page, with no \"back\" button. we have more than a dozen examples of similar interactions on our settings pages",
+   "seconds": 75,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
