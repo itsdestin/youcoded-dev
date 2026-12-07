@@ -30,3 +30,26 @@ verify.sh youcoded --full: types PASS, tests/ types PASS, FULL suite FAIL (1 rea
 - Android: no Kotlin handler tested; reasoning from the shared backend only.
 - A hung/kernel-stuck mount, a drive pulled mid-scan or mid-download, two windows at once: read from code only, not run. Nothing run against /run/media/destin/SanDisk SSD. No dev instance started. Finding 2 and 3 are from reading; not reproduced.
 - Real-engine loading of an external model and the retry/loading-bar behaviour end to end.
+
+## Re-check (app commit 43eaf258c, workspace 2726e415b and later)
+
+Verdict: **No fixes needed for merge**; one minor new edge case below.
+
+verify.sh youcoded --full, every line: types PASS, tests/ types PASS, tests (full suite) PASS, knip PASS, oxlint PASS, design lint PASS, ast-grep PASS, silent catches PASS, screens open PASS, journeys PASS. Machine load 19 to 20 (quiet, unlike the first run).
+
+Claims checked against the code:
+1. Test waits: FIXED. model-folders.test.ts now sets the folder time with utimes; engine-manager.test.ts carries "settle" and the guard (test-waits) passes in the full run.
+2. Signature stamping: FIXED. spawnConfig defaults to forSpawn=false and stamps nothing. A real spawn calls `config(true)` (engine-supervisor.ts:663), and preparePreset calls `onPresetWritten` right after the actual `write()` (:878), with the same external list it wrote (minus an omitted id). That list is built by the same `externalPresetModels()` that `ensureServable` compares against, so the first send after a real start sees an equal signature (no rewrite), and a plugged-in-later drive still differs and is written. writeModelPresets also stamps. Only config()/spawn call sites exist (:530, :663, :1056), so nothing else needed the sections. The new test ("a poll between the refresh and the send") uses writeModelPresets as the stand-in for the spawn write; no test drives the real supervisor `onPresetWritten` (nothing in tests references it). I verified that path by reading, not by running.
+3. Polls: FIXED. A poll reads config.json twice (spawnConfig(false) + the shared folder list reused for up to 1.5 s by externalEngineModels); the pinned test counts exactly 2. Side effect only: a folder removal can show in the poll's listing up to 1.5 s late.
+4. Leftover mount point: FIXED for the reported case; test uses the mountContainer seam. See new finding N1.
+5. Docs: FIXED. docs/MAP.md row lists model-folders.ts, load-failure.ts, ModelFoldersCard, both tests and the probe; the engine rule has the two new bullets (matches the code, including "sig set only where the file is written"); shoot README documents YC_DEV_OFFSET.
+6. Stale count: FIXED. refreshModels() clears the cached list; new test covers delete and finished download.
+7. Helper names: FIXED. `eagle\d+`; Eagle-7B stays listed, tested. (`eagle3` helpers are still hidden.)
+8. Shoot docs: FIXED (see 5).
+9. Journey: the check now re-selects up to 4 times and still fails if the menu never opens in the whole budget; passes in this run. Not reproducible here either, so I can only say it is plausible and harmless.
+
+New findings
+- N1 MINOR - model-manager.ts download guard / model-folders.ts isLeftoverMountPoint: an empty plain folder created directly under /mnt, /media, /Volumes or /run/media/<user> that is on the same disk as its parent (not a real mount) now refuses the first download with "isn't connected", and the card also calls it Not connected. Before this change that download worked and the folder then turned "connected" once it held a file. Rare (a user-made empty folder in those places, set as the download location). The wording "isn't connected" is a guess about cause there.
+- N2 MINOR - if the engine refused one external model's section at spawn and the supervisor retried without it, the stamped signature lacks that id, so the first send afterwards rewrites models.ini with the refused section again (then stamps and stops). The engine reloads that file; same class of risk as any settings change today, so low; noted only.
+
+Not checked again: Windows/macOS, Android, hung mounts, real engine loads (as before).
