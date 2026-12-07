@@ -1,0 +1,54 @@
+{
+ "deck": "mesh-sync-design-watching-2",
+ "started": "2026-12-07T23:28:47.859Z",
+ "submitted": "2026-12-07T23:32:33Z",
+ "cur": 5,
+ "answers": {
+  "T-1": {
+   "v": "yes",
+   "t": 1796686139380,
+   "seconds": 11,
+   "theme": "light",
+   "zoom": 1
+  },
+  "T-2": {
+   "v": "yes",
+   "t": 1796686148507,
+   "seconds": 9,
+   "theme": "light",
+   "zoom": 1
+  },
+  "T-3": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1796686189867,
+   "seconds": 41,
+   "theme": "light",
+   "zoom": 1
+  },
+  "T-3b": {
+   "note": "the highlight on the device rows looks janky/inconsistrent with other munus. look at corner margins",
+   "t": 1796686265365,
+   "v": "yes",
+   "seconds": 75,
+   "theme": "light",
+   "zoom": 1
+  },
+  "T-4": {
+   "v": "other",
+   "t": 1796686305632,
+   "note": "there should be a confirmation popup that explains consequences of moving, if any (active commands, files, etc that may be lost, that kind of thing)",
+   "seconds": 40,
+   "theme": "light",
+   "zoom": 1
+  },
+  "T-5": {
+   "note": "same as before",
+   "t": 1796686352545,
+   "v": "other",
+   "seconds": 47,
+   "theme": "light",
+   "zoom": 1
+  }
+ }
+}
