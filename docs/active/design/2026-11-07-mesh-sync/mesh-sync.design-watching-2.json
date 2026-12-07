@@ -1,0 +1,104 @@
+{
+  "title": "Mesh: tapping the device chip, drawn end to end",
+  "key": "mesh-sync-design-watching-2",
+  "out": "mesh-sync.design-watching-2.html",
+  "images": "images-watching-2/mesh-sync.design-watching-2",
+  "runs": { "today": "runs-watching-2/today" },
+  "labels": { "today": "Mockup" },
+  "themes": ["light", "dark"],
+  "stage": "design",
+  "steps": [
+    {
+      "id": "T-1",
+      "words": true,
+      "surface": "Chat, status bar",
+      "path": "Your note on tapping the chip",
+      "headline": "Here is what I understood from your note. Does each point hold?",
+      "changed": "1. The chip sits right next to the model chip, with a monitor and the device's name. An off device reads \"Phone (offline)\".\n2. Tapping it does not switch anything. It opens a small menu of your devices, above the chip, like the model menu.\n3. Each device is a plain row. The one the chat runs on is the highlighted row, like the chosen model.\n4. The last row, after the thin line, is \"Manage devices…\". It opens Settings, Devices.\n5. You can bring a chat to the device in your hand: tap that row. Sending a chat to a different device from here is not possible, so those rows only show where things are.\n6. A device that is off is greyed and cannot be tapped.\n7. After you pick, the chip names the new device. Nothing else has to be said.",
+      "notice": "Point 5 is the one thing I could not draw the way you may expect. A device can only pull a chat to itself, never push it to another. The next pages draw what that honestly looks like.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "T-2",
+      "surface": "Chat, status bar",
+      "path": "A chat that runs on another device",
+      "headline": "The chip sits right of the model chip. Right?",
+      "crop": [
+        { "crop": "chat#mesh-dchip@400x110+0+790", "label": "Computer" },
+        { "crop": "chat#mesh-dchip-phone@390x150+0+694", "label": "Phone" }
+      ],
+      "changed": "A monitor and the device's name, in the same chip look as the model chip, directly to its right.",
+      "notice": "Built like the model chip beside it (same border, size and hover). The monitor is the one on the chat list rows. It only shows once you have more than one device.",
+      "risk": "On a narrow phone with a long model name the chip can drop to the next line."
+    },
+    {
+      "id": "T-3",
+      "surface": "Chat, status bar",
+      "path": "Tap the device chip",
+      "headline": "Tapping the chip opens a menu of your devices. How much should it show?",
+      "notice": "The menu is the app's small shared menu, opening above the chip like the model menu: plain rows, the current one highlighted, a thin tapered line, then \"Manage devices…\". Only your own device can be tapped. Tapping it brings the chat here. The device it runs on is highlighted but cannot be tapped again, and the off device is greyed.",
+      "variants": [
+        {
+          "id": "a",
+          "label": "Devices only",
+          "crop": [
+            { "crop": "chat#mesh-dmenu-a@600x200+0+700", "label": "Computer" },
+            { "crop": "chat#mesh-dmenu-a-phone@390x250+0+594", "label": "Phone" }
+          ],
+          "summary": "Just the three devices and Manage devices…, the same size as the model menu.",
+          "risk": "It shows where the chat runs, but not what else is on each device."
+        },
+        {
+          "id": "b",
+          "label": "A quiet count on each row",
+          "crop": [
+            { "crop": "chat#mesh-dmenu-b@600x200+0+700", "label": "Computer" },
+            { "crop": "chat#mesh-dmenu-b-phone@390x250+0+594", "label": "Phone" }
+          ],
+          "summary": "Each device shows how many chats run on it, in quiet grey at the right.",
+          "risk": "A number you cannot tap. It may make you expect that tapping it shows those chats."
+        },
+        {
+          "id": "c",
+          "label": "Devices, plus See all chats",
+          "crop": [
+            { "crop": "chat#mesh-dmenu-c@600x200+0+700", "label": "Computer" },
+            { "crop": "chat#mesh-dmenu-c-phone@390x250+0+594", "label": "Phone" }
+          ],
+          "summary": "Same rows. Under the line, See all chats… opens Resume session, which already names the device on every chat.",
+          "risk": "One more row, and a trip to another screen to see what is where."
+        }
+      ]
+    },
+    {
+      "id": "T-4",
+      "surface": "Chat, status bar",
+      "path": "After you pick your own device",
+      "headline": "You tapped your own device. The chat now runs here. Does anything need saying?",
+      "notice": "The chip now names this device and its row is the highlighted one. If a reply is still running on the other device, the move waits for it to finish.",
+      "variants": [
+        {
+          "id": "a",
+          "label": "Only the chip changes",
+          "crop": [
+            { "crop": "chat#mesh-dpicked-a@400x110+0+790", "label": "Computer" },
+            { "crop": "chat#mesh-dpicked-a-phone@390x150+0+694", "label": "Phone" }
+          ],
+          "summary": "The chip says this device. Nothing else appears.",
+          "risk": "A quiet change. You may not notice it happened."
+        },
+        {
+          "id": "b",
+          "label": "Chip, plus one thin line",
+          "crop": [
+            { "crop": "chat#mesh-dpicked-b@400x160+0+750", "label": "Computer" },
+            { "crop": "chat#mesh-dpicked-b-phone@390x190+0+654", "label": "Phone" }
+          ],
+          "summary": "The app's thin strip above the message box says \"This chat now runs on this phone\".",
+          "risk": "A line that takes space above the box for a moment."
+        }
+      ]
+    }
+  ]
+}
