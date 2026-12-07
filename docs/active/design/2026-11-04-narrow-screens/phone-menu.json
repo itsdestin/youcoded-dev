@@ -369,7 +369,8 @@
           "visual": true,
           "picture": "images/phone-menu/megaphone.png"
         }
-      ]
+      ],
+      "resolved": "Done: the new-session form now sits on its own card, headed 'New session' with a close button."
     },
     {
       "id": "D-3",
@@ -377,7 +378,6 @@
       "path": "Tap a chat under Previous sessions",
       "words": true,
       "headline": "Does a past chat now open as a real chat, and continue without a jump?",
-      "reopened": "You picked reading a past chat first. On your phone the reading page felt separate and not like a real chat.",
       "visual": true,
       "picture": "images/phone-menu/past-tab-open.png",
       "caption": "A past chat opened from the menu, in the practice app.",
@@ -412,7 +412,8 @@
             "One small difference from a live chat."
           ]
         }
-      ]
+      ],
+      "resolved": "Done: the status bar shows the chat's last model, never a red 'Model unknown'; no thinking dots until the chat is really running; the top shows the past chat's name. The bar alignment you marked is a new question."
     },
     {
       "id": "D-4",
@@ -420,7 +421,6 @@
       "path": "The buttons at the foot of the menu",
       "words": true,
       "headline": "Which row of places buttons, and how should a place open?",
-      "reopened": "You picked fading the menu into the place. On your phone the buttons and the fade between pages felt odd.",
       "visual": true,
       "picture": "images/phone-menu/places-a.png",
       "caption": "The three looks, in the practice app.",
@@ -467,7 +467,8 @@
             "Still scrolls sideways; cuts off some."
           ]
         }
-      ]
+      ],
+      "resolved": "Done: your tile buttons are back exactly as you designed them. Tapping one now slides the menu fully off to the left with no fade and no title change; Back slides it in again."
     },
     {
       "id": "N-2",
@@ -506,60 +507,6 @@
           ],
           "cons": [
             "A few themes look a little different from the site."
-          ]
-        }
-      ]
-    },
-    {
-      "id": "N-3",
-      "surface": "Full-screen menu",
-      "path": "The chat cards in the menu",
-      "words": true,
-      "headline": "Which card should open and previous chats use?",
-      "visual": true,
-      "picture": "images/phone-menu/cards-a.png",
-      "caption": "The three cards, in the practice app.",
-      "today": "Open chats and previous chats now share one outlined card, like the Resume window's, with text a size bigger. Completed chats are hidden, with Resume's Show complete switch and All filters beside Previous sessions.",
-      "checked": "Built and pictured in the practice app on 2026-12-07; rename, tags, pin, complete and close each work by touch.",
-      "problem": "The old rows did not look like the app's session cards, had small buttons and no way to rename, tag or complete a chat on a phone.",
-      "proposal": "Calm cards with one ⋯ button for the chat's settings and an ✕ to close.",
-      "options": [
-        {
-          "id": "a",
-          "label": "Card with ⋯",
-          "recommended": true,
-          "picture": "images/phone-menu/cards-a.png",
-          "summary": "Rename, tags, pin and complete sit behind ⋯; close is one tap. Long names wrap to two lines a size smaller.",
-          "pros": [
-            "Calm and readable.",
-            "Big buttons."
-          ],
-          "cons": [
-            "Settings are one tap further away."
-          ]
-        },
-        {
-          "id": "b",
-          "label": "Resume card",
-          "picture": "images/phone-menu/cards-b.png",
-          "summary": "Pencil, tag or pin, complete and ✕ all visible on every card, like the Resume window.",
-          "pros": [
-            "Everything one tap away."
-          ],
-          "cons": [
-            "Four small buttons per card, busier."
-          ]
-        },
-        {
-          "id": "c",
-          "label": "One card per section",
-          "picture": "images/phone-menu/cards-c.png",
-          "summary": "Plain rows inside one card for open chats and one for previous chats, each with ⋯.",
-          "pros": [
-            "More chats fit on screen."
-          ],
-          "cons": [
-            "Rows are less separated."
           ]
         }
       ]
@@ -612,7 +559,176 @@
             "Hard to read over cards."
           ]
         }
+      ],
+      "resolved": "Done: the search box now has the frosted-glass look of the app's popups, so cards scrolling behind it blur instead of showing through."
+    },
+    {
+      "id": "PD-3",
+      "page": "After your answers",
+      "intro": "What I changed from your answers, then two pictures to pick from.",
+      "stage": "design"
+    },
+    {
+      "id": "R2-1",
+      "surface": "Phone layout",
+      "path": "Changes from your answers",
+      "words": true,
+      "headline": "Done from your answers: do these hold?",
+      "calls": [
+        {
+          "id": "tiles",
+          "call": "The place buttons are back exactly as you designed them. A tap slides the menu fully off to the left to show the place; Back slides it in again.",
+          "why": "You said the buttons were right and the motion after a tap was the problem. A slide is how phone chat apps leave their side menu.",
+          "decided": "i wanted them to stay as i designed them already. the problem is the animation/experience after clicking each of them",
+          "visual": true,
+          "picture": "images/phone-menu/r2-tiles-search.png"
+        },
+        {
+          "id": "logo",
+          "call": "The logo takes its colours from each theme's accent, and is a size larger.",
+          "why": "You picked one rule for all themes and said it looked small next to other menus' titles.",
+          "decided": "youcoded in the top looks disproportionately smalle compared to other menus",
+          "visual": true,
+          "picture": "images/phone-menu/r2-logo.png"
+        },
+        {
+          "id": "frost",
+          "call": "The search box is frosted glass: cards behind it blur.",
+          "why": "The see-through box let card text show through.",
+          "decided": "its supposed to have the glassmorphism effect we use everywhere else applied",
+          "visual": true,
+          "picture": "images/phone-menu/r2-tiles-search.png"
+        },
+        {
+          "id": "form",
+          "call": "The new-session form sits on its own card with a 'New session' heading and a close button.",
+          "why": "So it reads as one menu.",
+          "decided": "i think this whole new session menu needs to be on its own card or something so it reads as asingle menu",
+          "visual": true,
+          "picture": "images/phone-menu/r2-form-card.png"
+        },
+        {
+          "id": "model",
+          "call": "A past chat's status bar shows the model it last ran on, and keeps it after you send, instead of a red 'Model unknown'. Tapping it does nothing until the chat runs.",
+          "why": "The model is known from the chat's record, as Resume pre-fills it.",
+          "decided": "\"model unknown\" should probably never show, and should be pre-filled with hte known last model",
+          "visual": true,
+          "picture": "images/phone-menu/r2-past-status.png"
+        },
+        {
+          "id": "dots",
+          "call": "Sending in a past chat puts your message up at once, but the thinking dots wait until the chat is really running.",
+          "why": "Nothing is thinking until the chat has restarted.",
+          "decided": "also the thinkign spinner definitely doesn't make sense to show if the session isnt active"
+        },
+        {
+          "id": "name",
+          "call": "A past chat's name shows at the top as soon as it opens, before you send. Your phone copy predates this; the next phone build has it.",
+          "why": "The top names the chat on screen.",
+          "decided": "the name at the top should also change, even if the session hasnt been resumed",
+          "visual": true,
+          "picture": "images/phone-menu/r2-past-top.png"
+        }
       ]
+    },
+    {
+      "id": "R2-2",
+      "surface": "Phone layout",
+      "path": "The ☰ and the chat's name at the top",
+      "words": true,
+      "headline": "How should the ☰ line up with the chat's name?",
+      "visual": true,
+      "picture": "images/phone-menu/r2-bar-top.png",
+      "caption": "Today's top bar, in the practice app.",
+      "today": "The ☰'s top line sits level with the tops of the name's letters and the top of the files button; the status dots start under the name's first letter.",
+      "checked": "Measured in the practice app pictures on 2026-12-07: the name's letters now start within a pixel of the ☰'s top line.",
+      "problem": "The ☰ is thinner and smaller than the name, so even with tops level it can look higher than the words.",
+      "proposal": "Keep the tops level, as you asked earlier, now exact to the pixel.",
+      "options": [
+        {
+          "id": "top",
+          "label": "Tops level",
+          "recommended": true,
+          "picture": "images/phone-menu/r2-bar-top.png",
+          "summary": "The ☰'s top line, the name's letter tops and the files button's top in one line.",
+          "pros": [
+            "What you described earlier.",
+            "Lines up with the buttons at the right."
+          ],
+          "cons": [
+            "The ☰ can still look a little high next to small letters."
+          ]
+        },
+        {
+          "id": "center",
+          "label": "☰ centred beside name and dots",
+          "picture": "images/phone-menu/r2-bar-center.png",
+          "summary": "The ☰ drops 3px and the name rises 3px, so the ☰ sits in the middle of the name and its dots.",
+          "pros": [
+            "Reads as one block, the usual phone look."
+          ],
+          "cons": [
+            "The ☰ no longer lines up with the files button's top."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N-3",
+      "surface": "Full-screen menu",
+      "path": "The chat cards in the menu",
+      "words": true,
+      "headline": "Which card, now at two lines, for open and previous chats?",
+      "visual": true,
+      "picture": "images/phone-menu/r2-details.png",
+      "caption": "What ⋯ (look a) and the tag button (look b) open: Session details, the same popup as the status bar's tags chip.",
+      "today": "Each card is now two lines: the name (cut with … when long), then folder, model and status or time. Tags and the note are hidden from the card and live in Session details. Pictures are scrolled to where open chats end and previous chats begin.",
+      "checked": "Pictured in the practice app on 2026-12-07, Meadow Mist, scrolled to Previous sessions.",
+      "problem": "With tags on their own line, cards were three or four lines tall and fewer chats fit on a phone screen.",
+      "proposal": "The Resume-style card, as you leaned: rename, tags, complete and close in view on every card.",
+      "options": [
+        {
+          "id": "a",
+          "label": "Card with ⋯",
+          "picture": "images/phone-menu/r2-cards-a.png",
+          "summary": "One ⋯ opens Session details (rename, tags, note, pin, complete); ✕ closes an open chat.",
+          "pros": [
+            "Calmest cards, longest names before the cut."
+          ],
+          "cons": [
+            "Rename and complete are one tap further away."
+          ]
+        },
+        {
+          "id": "b",
+          "label": "Resume card",
+          "picture": "images/phone-menu/r2-cards-b.png",
+          "summary": "Pencil, tag (or pin), complete and ✕ in view on open chats; previous chats show pencil, tag and complete.",
+          "pros": [
+            "Every action is one tap.",
+            "Matches the Resume window, which you know."
+          ],
+          "cons": [
+            "Four small buttons per card make the list busier.",
+            "Long names cut off sooner, the buttons take room."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "c",
+          "label": "One card per section",
+          "picture": "images/phone-menu/r2-cards-c.png",
+          "summary": "Plain two-line rows inside one card per section, each with ⋯.",
+          "pros": [
+            "Most chats on screen."
+          ],
+          "cons": [
+            "Rows are less separated from each other."
+          ]
+        }
+      ],
+      "reopened": "You leaned toward the Resume-style buttons, asked for two lines per card with tags hidden, and said the pictures showed no previous chats or what the dots open.",
+      "reframed": "Every card is now two lines. Each picture shows open and previous chats together, and the popup the dots open is pictured."
     }
   ],
   "notes_handled": {}
