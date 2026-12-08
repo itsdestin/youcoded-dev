@@ -93,12 +93,30 @@ describe('the message hold', () => {
     await vi.advanceTimersByTimeAsync(20_001); expect(c.sendHeld(CHAT)).toBeNull();
     await c.serve(A, ask({ id: 'req00012', role: 'hold' })); expect(c.sendHeld(CHAT)).not.toBeNull();   // a later move gets its hold
   });
-  it('FINDING-LOW: a RENEWAL of a hold on a third device that finds a reply running drops the hold and the asker ignores that answer, so the move goes on without the hold', async () => {
+  it('a renewal of a hold on a third device that finds a reply running drops that hold (the device\'s own rule)', async () => {
     const w = new World(); w.host = C; w.runs.add(C); const c = w.add(C); w.add(A);
     await c.serve(A, ask({ id: 'req00021', role: 'hold' })); expect(c.sendHeld(CHAT)).not.toBeNull();
     w.replying.add(C);                                         // a reply begins by itself (a helper or an automation), not from a held message
     await c.serve(A, ask({ id: 'req00021', role: 'hold' }));
     expect(c.sendHeld(CHAT)).toBeNull();
+  });
+  it('asker side: when a renewal is refused because a reply began, the asker cancels the take; if the target has not committed the move ends as "reply-running" and the target never commits', async () => {
+    const w = new World(); w.host = C; w.runs.add(C); w.add(C); const a = w.add(A); let letPre!: () => void;
+    w.add(B, { precheck: () => new Promise((res) => { letPre = () => res(null); }) });
+    const p = a.move(B, CHAT); void p.catch(() => undefined);
+    await vi.advanceTimersByTimeAsync(2000); w.replying.add(C);
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(await p).toMatchObject({ ok: false, reason: 'reply-running' });
+    letPre(); await vi.advanceTimersByTimeAsync(50);
+    expect(w.takeOvers).toEqual([]); expect(w.host).toBe(C);
+  });
+  it('FINDING-LOW: when that refusal comes while the target is already committing, the cancel is not acknowledged, the asker stops renewing and simply carries on: the move completes over the running reply', async () => {
+    const w = new World(); w.host = C; w.runs.add(C); w.add(C); const a = w.add(A); let finish!: () => void;
+    w.add(B, { takeOver: () => new Promise((res) => { finish = () => { w.host = B; res({ ok: true }); }; }) });
+    const p = a.move(B, CHAT); void p.catch(() => undefined);
+    await vi.advanceTimersByTimeAsync(2000); w.replying.add(C);
+    await vi.advanceTimersByTimeAsync(10_000); finish(); await vi.advanceTimersByTimeAsync(5000);
+    expect(await p).toMatchObject({ ok: true }); expect(w.replying.has(C)).toBe(true);
   });
   it('a target that has not reached its commit when the asker gives up is told not to: it never commits, and the asker says "no answer"', async () => {
     const w = new World(); w.runs.add(A); const a = w.add(A);

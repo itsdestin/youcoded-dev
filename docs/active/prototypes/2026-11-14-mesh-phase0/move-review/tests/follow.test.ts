@@ -101,13 +101,37 @@ describe('the device being left (hand-over) and on-demand start', () => {
     h.close(); expect(c.pending()).toBe(0);                       // only closing the mesh stops it
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  it('FINDING-LOW: a retry for a hand-over that failed does not look at the log again: if the chat came BACK to this device meanwhile, the retry ends the session of a chat that is this device\'s again', async () => {
-    const { a, st } = app(); const dir = mk(); const c = clock(); let fails = 1; const real = a.endSession; a.endSession = async (ch) => { if (fails-- > 0) throw new Error('once'); return real(ch); };
-    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true, setTimeout: c.setTimeout });
+  it('a retry for a hand-over that failed re-reads the log: if the chat came BACK to this device meanwhile the session is kept, the note and the hand-over memory go and the hold is let go', async () => {
+    const { a, st } = app(); const dir = mk(); const c = clock(); const l = lines(); let fails = 1; let here = false; const real = a.endSession; a.endSession = async (ch) => { if (fails-- > 0) throw new Error('once'); return real(ch); };
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: l.hold, release: l.release, openWatch: async () => true, setTimeout: c.setTimeout, hostIsHere: async () => here });
     await h.learned('claude-code:h8c', 'bb'.repeat(16), { record: true });
-    await h.forgetHanded('claude-code:h8c');                      // the person took the chat back to this device
+    expect(st.session).toBe(true); here = true; await h.forgetHanded('claude-code:h8c');   // the person took the chat back to this device (a real take-back clears the memory)
     await c.fire();
-    expect(st.session).toBe(false);
+    expect(st.session).toBe(true); expect(st.ended).toBe(0); expect(h.handedTo('claude-code:h8c')).toBeNull(); expect(l.calls.at(-1)).toBe('release');
+    expect(fs.readdirSync(dir)).toEqual([]);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('a retry whose log read FAILS neither ends the session nor lets the hold go; it looks again', async () => {
+    const { a, st } = app(); const dir = mk(); const c = clock(); const l = lines(); let reads = 0; a.endSession = async () => { throw new Error('first'); };
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: l.hold, release: l.release, openWatch: async () => true, setTimeout: c.setTimeout, hostIsHere: async () => { if (reads++ === 0) return false; throw new Error('unreadable'); } });
+    await h.learned('claude-code:h8d', 'bb'.repeat(16));
+    await c.fire(); await c.fire();
+    expect(st.session).toBe(true); expect(l.calls).not.toContain('release'); expect(c.pending()).toBe(1);
+    h.close(); fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('the move\'s own hand-over is not fooled by a lagging log: this device\'s copy still names it, but the handed-away memory says otherwise, so the session IS ended and the hold let go afterwards', async () => {
+    const { a, st } = app(); const dir = mk(); const l = lines();
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: l.hold, release: l.release, openWatch: async () => true, hostIsHere: async () => true /* stale local log */ });
+    await h.learned('claude-code:h8e', 'bb'.repeat(16), { record: true });
+    expect(st.session).toBe(false); expect(st.ended).toBe(1); expect(h.handedTo('claude-code:h8e')).toBe('bb'.repeat(16)); expect(l.calls.at(-1)).toBe('release');
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('after a restart the memory files are read before the notes: a note left by a kill is finished (session ended) even though the log copy still names this device', async () => {
+    const { a, st } = app(); const dir = mk(); const broken = app(); broken.a.endSession = async () => { throw new Error('killed'); }; const c = clock();
+    await new HandOver({ dir, app: () => broken.a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true, setTimeout: c.setTimeout }).learned('claude-code:h8f', 'bb'.repeat(16), { record: true });
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true, hostIsHere: async () => true });
+    await h.resume();
+    expect(st.session).toBe(false); expect(h.handedTo('claude-code:h8f')).toBe('bb'.repeat(16));
     fs.rmSync(dir, { recursive: true, force: true });
   });
   it('after a hand-over this device remembers the move (in memory and in a file) until its own log shows the new host: no session comes back meanwhile', async () => {
@@ -129,12 +153,18 @@ describe('the device being left (hand-over) and on-demand start', () => {
     expect(fs.readdirSync(dir)).toEqual([]);
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  it('a start whose facts never arrive gives up at its time limit: it is reported failed and a later start for that chat goes ahead', async () => {
+  it('a start whose facts never arrive: each caller is told failed at its own limit, and a later open JOINS that start instead of beginning another', async () => {
+    const { a, st } = app(); st.session = false; let facts = 0; let starts = 0; a.startSession = async () => { starts++; st.session = true; return true; };
+    const d = { app: () => a, factsOf: () => { facts++; return new Promise<never>(() => undefined); }, sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 40 };
+    expect(await ensureRunning(d, 'claude-code:h10')).toBe(false);
+    expect(await ensureRunning(d, 'claude-code:h10')).toBe(false);
+    expect(facts).toBe(1); expect(starts).toBe(0);
+  });
+  it('FINDING-LOW: because a later open joins the hung start, a start that never settles keeps that chat from starting on demand until the app restarts (every open is told "gone" after its limit)', async () => {
     const { a, st } = app(); st.session = false;
-    const hung = ensureRunning({ app: () => a, factsOf: () => new Promise(() => undefined), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 40 }, 'claude-code:h10');
-    expect(await hung).toBe(false);
-    const later = await ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 40 }, 'claude-code:h10');
-    expect(later).toBe(true); expect(st.session).toBe(true);
+    await ensureRunning({ app: () => a, factsOf: () => new Promise<never>(() => undefined), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 30 }, 'claude-code:h10b');
+    const later = await ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 30 }, 'claude-code:h10b');
+    expect(later).toBe(false); expect(st.session).toBe(false);
   });
   it('a slow but legitimate start (past the limit) is reported failed, but the session it brings up is KEPT while the chat is still this device\'s, and ended when it is not', async () => {
     for (const mineAtEnd of [true, false]) {
@@ -145,13 +175,27 @@ describe('the device being left (hand-over) and on-demand start', () => {
       expect(st.session).toBe(mineAtEnd);
     }
   });
-  it('FINDING: a second open while the slow start is still under way (past the limit) starts the session AGAIN: two starts of one chat run side by side', async () => {
+  it('a second open while the slow start is still under way (past the limit) JOINS it: one start only, and the session is there when it finishes', async () => {
     const { a, st } = app(); st.session = false; let starts = 0;
     a.startSession = async () => { starts++; await new Promise((r) => setTimeout(r, 150)); st.session = true; return true; };
     const d = { app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 30 };
-    await ensureRunning(d, 'claude-code:h12'); void ensureRunning(d, 'claude-code:h12');
-    await new Promise((r) => setTimeout(r, 300));
-    expect(starts).toBe(2);
+    expect(await ensureRunning(d, 'claude-code:h12')).toBe(false);
+    const second = ensureRunning(d, 'claude-code:h12'); expect(await second).toBe(false);
+    await new Promise((r) => setTimeout(r, 250));
+    expect(starts).toBe(1); expect(st.session).toBe(true);
+    expect(await ensureRunning(d, 'claude-code:h12')).toBe(true);
+  });
+  it('the hand-over waits for a running start only up to the limit; after it, a session the late start brings up is ended because the chat is no longer this device\'s', async () => {
+    const { a, st } = app(); st.session = false; const dir = mk(); let mine = true; let release!: () => void;
+    a.startSession = async () => { await new Promise<void>((r) => { release = r; }); st.session = true; return true; };
+    const started = ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => mine, limitMs: 20 }, 'claude-code:h13');
+    await new Promise((r) => setTimeout(r, 30)); expect(await started).toBe(false);
+    mine = false;
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true });
+    const learned = h.learned('claude-code:h13', 'bb'.repeat(16));
+    release(); await learned; await new Promise((r) => setTimeout(r, 30));
+    expect(st.session).toBe(false);
+    fs.rmSync(dir, { recursive: true, force: true });
   });
 });
 
