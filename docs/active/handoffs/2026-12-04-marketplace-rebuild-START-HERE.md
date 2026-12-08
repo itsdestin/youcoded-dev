@@ -45,7 +45,7 @@ Design, in words. Two decks answered, one deck waiting. Nothing drawn, nothing b
 |---|---|---|
 | `marketplace-overhaul` | Answered 2026-11-13 | Update rules, Updates tab, Docker rows, Todoist, Windows-only label, badge wording, Library warnings, app-owned folder, featured + comments |
 | `marketplace-complete` | Answered 2026-11-14 | Units, single parts, one catalog, Create your own, siblings, publishing without GitHub, counting, safety ladder, order |
-| `marketplace-apps-and-suggestions` | **Not answered.** Serve it again before asking. | Categories (two lists?), the Open Source Everything category source, full open-source apps (five items), Suggest to the author (three items) |
+| `marketplace-apps-and-suggestions` | **Not answered.** Serve it again before asking. | Categories (two lists?), the Open Source Everything category source, full open-source apps (five items), Suggest to the author (three items), names of the two middle safety labels (added 2026-12-08) |
 
 A fourth deck (`marketplace-vision-check`) was withdrawn unanswered and is in
 `docs/archive/design/2026-11-13-marketplace-overhaul/`. It decides nothing.
@@ -73,6 +73,11 @@ A fourth deck (`marketplace-vision-check`) was withdrawn unanswered and is in
   cold-start rules because "we don't really have enough users".
 - Counting: signed-in people only. The privacy promise is unchanged.
 - An update that adds an ability asks first. The four-step safety ladder.
+- 2026-12-08, on the Pages sharing deck (recorded in the boundary document): the step-0 safety
+  label is "Not reviewed" everywhere, replacing "Not checked". Public page sharing is not
+  staged behind the walled-off address (#217): "we should build this entire thing in its final
+  state". Private sharing records nothing about recipients. Sharing is built whole in the Pages
+  work; accounts is its own card (#340).
 - After the foundation: finding and top spots, then trust, then Pages and new kinds
   (provisional, per the standing instruction).
 
@@ -87,9 +92,8 @@ an open question now.
    authors who never joined.
 2. The address of the Open Source Everything site, for its category list. Not found in the
    workspace or his notes.
-3. Two items the Pages session is putting to him on its own sharing deck: the step-0 label
-   ("Not checked" or "Not reviewed"), and whether public page sharing waits for the walled-off
-   address (#217).
+3. The names of the two middle safety labels (waiting deck, Q-L1), now that step 0 is "Not
+   reviewed".
 
 ## Open, technical (mine)
 

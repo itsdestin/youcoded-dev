@@ -240,8 +240,11 @@ One rule for every kind:
 connections are its abilities and appear under "What this can do". Approvals already keyed to a
 code fingerprint become approvals keyed to the listing version, so an update that adds a
 connection asks again (section 6). Data (`data.json`) is never part of a listing and never
-replaced by an update. Shared Pages run behind the separate walled address (#217) before the
-kind opens to the public. Built-in Pages (Office, Automations) are `origin: builtin`.
+replaced by an update. Shared Pages run behind the separate walled address (#217). Asked on
+2026-12-08 whether public sharing waits for it, Destin wrote "we should build this entire thing
+in its final state. dont want to wait around or redo things layter": nothing is staged, and
+what public sharing needs to be safe is built with it. Whether #217 is built inside the Pages
+work is being confirmed by the Pages session. Built-in Pages (Office, Automations) are `origin: builtin`.
 
 ## 4. Finding things
 
@@ -308,7 +311,7 @@ rail to switch on; "New", "Recently updated", "Top in each category" and picks c
   (from `worksWith`), Updated recently. They refill themselves.
 - **Hand-picked**: "Destin's picks" and themed sets. Each pick carries a date and an expiry; an
   expired or broken pick drops out and shows in the admin queue instead of failing silently. A
-  pick must be Showcased-eligible (no "Not checked" items in the hero).
+  pick must be Showcased-eligible (no "Not reviewed" items in the hero).
 
 **Collections**: anyone signed in can make a named list and share it by link; a Setup is a
 collection plus settings that installs as one step (#63 i). Popular collections can be picked
@@ -344,10 +347,15 @@ section 5 carry the ranking for a long time.
 
 | Step | What it means | Label |
 |---|---|---|
-| 0 | Nothing read | Not checked (or "Not reviewed" — Destin picks on the Pages sharing deck) |
+| 0 | Nothing read | **Not reviewed** (Destin, 2026-12-08, Pages sharing deck; replaces today's "Not checked" everywhere) |
 | 1 | Files scanned by rule on this exact version | Checked |
 | 2 | An AI reviewer read this version and compared what it does with what it claims (#245) | Reviewed |
 | 3 | A person at YouCoded reviewed it, or YouCoded made it | Verified by YouCoded |
+
+The labels for steps 1 and 2 are **open**: with "Not reviewed" at step 0, "Reviewed" at step 2
+would make one word mean two things. Proposal on the waiting deck (Q-L1): "Scanned", then
+"Checked by AI". Until he answers, read "Checked" and "Reviewed" elsewhere in this document as
+placeholders for steps 1 and 2.
 
 Caution overrides any step. The Worker keeps the verdict for every version it has scanned, so
 an installed older version can be judged as itself.
@@ -395,8 +403,8 @@ then Pages and new kinds.
    comment delete/report, publisher pages, the label ladder; then the AI reviewer.
 5. **Signals and curation** — new counts (per the privacy decision), health, ranking,
    generated rails, pick expiry, Showcase bar.
-6. **Kinds** — connected accounts and key entry; Pages as listings (after the Pages branch and
-   #217 land); editable-kind updates; publish from the app; specialists, prompts, setups,
+6. **Kinds** — connected accounts and key entry; Pages as listings (after the Pages branch
+   lands; #217 is built with public sharing, not waited for — Destin, 2026-12-08); editable-kind updates; publish from the app; specialists, prompts, setups,
    collections; then Create your own, History, variants and Report a problem (section 3) for
    every kind. Suggest to the author follows its own design. The **app** part type (full
    open-source apps through adapters) is placed once it is designed.
