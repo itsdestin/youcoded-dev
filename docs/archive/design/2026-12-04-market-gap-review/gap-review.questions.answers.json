@@ -1,0 +1,630 @@
+{
+ "deck": "market-gap-review",
+ "started": "2026-12-05T20:58:39.470Z",
+ "submitted": "2026-12-05T21:37:47Z",
+ "cur": 12,
+ "answers": {
+  "F-0a": {
+   "v": "skip",
+   "seconds": 20,
+   "theme": "devils-garden",
+   "t": 1796504380348
+  },
+  "F-0b": {
+   "v": "skip",
+   "seconds": 20,
+   "theme": "devils-garden",
+   "t": 1796504380348
+  },
+  "F-0c": {
+   "v": "skip",
+   "seconds": 20,
+   "theme": "devils-garden",
+   "t": 1796504380348
+  },
+  "G01": {
+   "note": "this session is still actively underway, so we wont do/change anything relating to the iphone work here.",
+   "t": 1796504738232,
+   "v": "other",
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G03": {
+   "v": "pick",
+   "pick": "G03-o1",
+   "t": 1796504738232,
+   "note": "do we not include the update notive in the status bar version pill, as we do for desktop? if not, we should put the update notice here",
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G04": {
+   "note": "i think you are deeply misguided here. we have definitely long since released signed versions of the app. where did you find the suggestion that we havent? i want to work toward both small stores/listing and bigger ones. we may have already made some listing",
+   "t": 1796504738232,
+   "v": "pick",
+   "pick": "G04-o1",
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G05": {
+   "v": "other",
+   "t": 1796504738232,
+   "note": "what? i thought the mesh system was entirely replacing remote access, is it not? confused",
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G08": {
+   "v": "pick",
+   "pick": "G08-o1",
+   "t": 1796504738232,
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G09": {
+   "v": "pick",
+   "pick": "G09-o1",
+   "t": 1796504738232,
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "G10": {
+   "note": "unsure. we should create a card to explore this more and possibly piggyback off existing free usage providers like openrouter or opencode.",
+   "t": 1796504738232,
+   "v": "other",
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "L-1": {
+   "v": "no",
+   "t": 1796504738232,
+   "seconds": 40,
+   "theme": "devils-garden"
+  },
+  "F-1": {
+   "v": "skip",
+   "seconds": 40,
+   "theme": "devils-garden",
+   "t": 1796504738232
+  },
+  "G11": {
+   "v": "pick",
+   "pick": "G11-o2",
+   "t": 1796505404717,
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G12": {
+   "v": "pick",
+   "pick": "G12-o1",
+   "t": 1796505404717,
+   "note": "i think the mesh work/session is possibly already building out better forking of conversations, but i dont think anyone has thought through rewind.",
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G13": {
+   "v": "pick",
+   "pick": "G13-o1",
+   "t": 1796505404717,
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G14": {
+   "v": "pick",
+   "pick": "G14-o2",
+   "t": 1796505404717,
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G15": {
+   "v": "pick",
+   "pick": "G15-o2",
+   "t": 1796505404717,
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G20": {
+   "note": "i'm still confused about what happened to this work. i thought we had already done most of this work?",
+   "t": 1796505404717,
+   "v": "other",
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G21": {
+   "v": "other",
+   "t": 1796505404717,
+   "note": "confused as yo what you're talking about and how it actually differs from what already exists.",
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G25": {
+   "v": "pick",
+   "pick": "G25-o1",
+   "t": 1796505404717,
+   "note": "but it should still be a card",
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "G26": {
+   "v": "pick",
+   "pick": "G26-o1",
+   "t": 1796505404717,
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "L-2": {
+   "note": "idk what b is or how it would differ from how the app currently works.",
+   "t": 1796505404717,
+   "v": "picks",
+   "picks": [
+    "L-2-1"
+   ],
+   "seconds": 61,
+   "theme": "devils-garden"
+  },
+  "F-2": {
+   "v": "skip",
+   "seconds": 61,
+   "theme": "devils-garden",
+   "t": 1796505404717
+  },
+  "G28": {
+   "v": "pick",
+   "pick": "G28-o1",
+   "t": 1796505454801,
+   "seconds": 10,
+   "theme": "devils-garden"
+  },
+  "G30": {
+   "v": "pick",
+   "pick": "G30-o1",
+   "t": 1796505454801,
+   "seconds": 10,
+   "theme": "devils-garden"
+  },
+  "G31": {
+   "v": "pick",
+   "pick": "G31-o2",
+   "t": 1796505454801,
+   "seconds": 10,
+   "theme": "devils-garden"
+  },
+  "L-3": {
+   "v": "yes",
+   "t": 1796505454801,
+   "seconds": 10,
+   "theme": "devils-garden"
+  },
+  "F-3": {
+   "v": "skip",
+   "seconds": 10,
+   "theme": "devils-garden",
+   "t": 1796505454801
+  },
+  "G33": {
+   "note": "are you sure about this? i thought we already fixed this or at least had an open branch with this work already in progress?",
+   "t": 1796505828824,
+   "v": "other",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G35": {
+   "v": "pick",
+   "pick": "G35-o1",
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G36": {
+   "note": "confused.",
+   "t": 1796505828824,
+   "v": "other",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G38": {
+   "v": "other",
+   "t": 1796505828824,
+   "note": "this doesnt make any sense to me? since when are permissions tied to specific skills? the model still has the full array of permissions provided by the harness mode.",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G42": {
+   "v": "pick",
+   "pick": "G42-o1",
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G44": {
+   "note": "idk. all items in this vein that would make sense to discuss/build together should be grouped into a single card for future additional design/exploration",
+   "t": 1796505828824,
+   "v": "other",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G45": {
+   "v": "other",
+   "t": 1796505828824,
+   "note": "unsure how \"keep it parked\" differs from \"card it\". those sound like the same thing to me",
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G46": {
+   "v": "pick",
+   "pick": "G46-o3",
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "G50": {
+   "v": "pick",
+   "pick": "G50-o1",
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "L-4-1": {
+   "v": "picks",
+   "picks": [
+    "L-4-1-1",
+    "L-4-1-2",
+    "L-4-1-3"
+   ],
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "L-4-2": {
+   "v": "picks",
+   "picks": [
+    "L-4-2-1",
+    "L-4-2-2"
+   ],
+   "t": 1796505828824,
+   "seconds": 31,
+   "theme": "devils-garden"
+  },
+  "F-4": {
+   "v": "skip",
+   "seconds": 31,
+   "theme": "devils-garden",
+   "t": 1796505828824
+  },
+  "G52": {
+   "note": "there are already multiple sessions working on the marketplace. leave this to them.",
+   "t": 1796505914846,
+   "v": "pick",
+   "pick": "G52-o3",
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G54": {
+   "note": "leave this to the marketplace sessions",
+   "t": 1796505914846,
+   "v": "other",
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G55": {
+   "v": "other",
+   "t": 1796505914846,
+   "note": "leave this to the active in-progress sessions",
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G56": {
+   "v": "pick",
+   "pick": "G56-o1",
+   "t": 1796505914846,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G58": {
+   "v": "other",
+   "t": 1796505914846,
+   "note": "confused",
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "F-5": {
+   "v": "skip",
+   "seconds": 14,
+   "theme": "devils-garden",
+   "t": 1796505914846
+  },
+  "G59": {
+   "v": "pick",
+   "pick": "G59-o1",
+   "t": 1796506008581,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "G60": {
+   "v": "pick",
+   "pick": "G60-o2",
+   "t": 1796506008581,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "G62": {
+   "v": "other",
+   "t": 1796506008581,
+   "note": "idk. confused",
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "L-6": {
+   "v": "no",
+   "t": 1796506008581,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "F-6": {
+   "v": "skip",
+   "seconds": 19,
+   "theme": "devils-garden",
+   "t": 1796506008581
+  },
+  "G65": {
+   "note": "this is still actively underway work. you shouldn't be getting involved in shit we're actively designing/building in different sessions.",
+   "t": 1796506127603,
+   "v": "other",
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G66": {
+   "v": "pick",
+   "pick": "G66-o1",
+   "t": 1796506127603,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G67": {
+   "v": "pick",
+   "pick": "G67-o1",
+   "t": 1796506127603,
+   "note": "a and b sound like the same thing to me",
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G68": {
+   "v": "other",
+   "t": 1796506127603,
+   "note": "leave this to the relevant session",
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G69": {
+   "v": "pick",
+   "pick": "G69-o1",
+   "t": 1796506127603,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G70": {
+   "v": "pick",
+   "pick": "G70-o1",
+   "t": 1796506127603,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "G71": {
+   "v": "pick",
+   "pick": "G71-o2",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G72": {
+   "v": "pick",
+   "pick": "G72-o1",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G73": {
+   "v": "pick",
+   "pick": "G73-o2",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G74": {
+   "v": "pick",
+   "pick": "G74-o1",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G75": {
+   "v": "other",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "G78": {
+   "v": "pick",
+   "pick": "G78-o1",
+   "t": 1796506222570,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "F-8": {
+   "v": "skip",
+   "seconds": 14,
+   "theme": "devils-garden",
+   "t": 1796506222570
+  },
+  "G80": {
+   "v": "other",
+   "t": 1796506490574,
+   "note": "idlk. this would need a much deeper discussion of pros/cons and design options",
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G81": {
+   "v": "other",
+   "t": 1796506490574,
+   "note": "what are you talking about bruh",
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G82": {
+   "v": "pick",
+   "pick": "G82-o2",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G83": {
+   "note": "i'm confused. i thought we had investigated and dealt with most of these issues already",
+   "t": 1796506490574,
+   "v": "pick",
+   "pick": "G83-o1",
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G85": {
+   "v": "pick",
+   "pick": "G85-o3",
+   "t": 1796506490574,
+   "note": "this is genuinely fucking stupid and irrelevant. i feel like you have a very poor/surface level understanding of how this app works. there is no real plausible security risk from the phone that isnt already present on just the computer",
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G86": {
+   "v": "pick",
+   "pick": "G86-o2",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G87": {
+   "v": "pick",
+   "pick": "G87-o1",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G92": {
+   "v": "pick",
+   "pick": "G92-o3",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G94": {
+   "v": "pick",
+   "pick": "G94-o3",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "G95": {
+   "v": "pick",
+   "pick": "G95-o3",
+   "t": 1796506490574,
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "L-9": {
+   "note": "no",
+   "t": 1796506490574,
+   "v": "other",
+   "seconds": 22,
+   "theme": "devils-garden"
+  },
+  "F-9": {
+   "v": "skip",
+   "seconds": 22,
+   "theme": "devils-garden",
+   "t": 1796506490574
+  },
+  "G96": {
+   "v": "pick",
+   "pick": "G96-o3",
+   "t": 1796506594921,
+   "seconds": 21,
+   "theme": "devils-garden"
+  },
+  "G97": {
+   "v": "other",
+   "t": 1796506594921,
+   "note": "i thought we had already fixed most of this and shifted to a claude mods based system?",
+   "seconds": 21,
+   "theme": "devils-garden"
+  },
+  "G98": {
+   "v": "pick",
+   "pick": "G98-o3",
+   "t": 1796506594921,
+   "seconds": 21,
+   "theme": "devils-garden"
+  },
+  "L-10": {
+   "v": "yes",
+   "t": 1796506594921,
+   "seconds": 21,
+   "theme": "devils-garden"
+  },
+  "F-10": {
+   "v": "skip",
+   "seconds": 21,
+   "theme": "devils-garden",
+   "t": 1796506594921
+  },
+  "G106": {
+   "v": "pick",
+   "pick": "G106-o2",
+   "t": 1796506604975,
+   "seconds": 5,
+   "theme": "devils-garden"
+  },
+  "F-11": {
+   "v": "skip",
+   "seconds": 5,
+   "theme": "devils-garden",
+   "t": 1796506604975
+  },
+  "G110": {
+   "v": "pick",
+   "pick": "G110-o3",
+   "t": 1796506666802,
+   "seconds": 12,
+   "theme": "devils-garden"
+  },
+  "G112": {
+   "v": "pick",
+   "pick": "G112-o3",
+   "t": 1796506666802,
+   "seconds": 12,
+   "theme": "devils-garden"
+  },
+  "G113": {
+   "v": "pick",
+   "pick": "G113-o1",
+   "t": 1796506666802,
+   "seconds": 12,
+   "theme": "devils-garden"
+  },
+  "G115": {
+   "v": "pick",
+   "pick": "G115-o3",
+   "t": 1796506666802,
+   "seconds": 12,
+   "theme": "devils-garden"
+  },
+  "F-12": {
+   "v": "skip",
+   "seconds": 12,
+   "theme": "devils-garden",
+   "t": 1796506666802
+  }
+ },
+ "built": {
+  "at": "2026-12-04T13:59:33Z",
+  "branch": "session/market-gap-review",
+  "commit": "9ad4d2f2abcb86b26bf171e9cc80d60a9777207e",
+  "spec_sha256": "6047813712d1a869c354cd502dd6ebe38e48b6240d24278b4ee0e5feeab94c2b",
+  "spec_dirty": true
+ }
+}

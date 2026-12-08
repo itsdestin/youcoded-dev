@@ -101,6 +101,8 @@ export function startupTable({ spawnedAt, mainMarks, rendererMarks, timeOrigin, 
   const firstContentfulPaint = paintAt('first-contentful-paint');
 
   return {
+    // End of the engine's code loading (main.ts's require phase): the first thing a launch waits for.
+    importsDone: rel(main('main:imports-done')),
     whenReady: rel(main('main:when-ready')),
     chores,
     createWindow: cwStart !== undefined && cwDone !== undefined ? Math.round(cwDone - cwStart) : null,

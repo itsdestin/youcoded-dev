@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built on session/90-pages-finish: runner, both engines, page button, propose from chat, real Delete page; reviewed and tried in a dev copy
-Next: When the app design kit (card 150) exists, rebuild the Pages kit from its approved examples and reusable pieces, so Page guidance is tied to the real app UI (Destin, design-guidance deck, 2026-11-18).
-Blocked: step 4 build waits on that deck.
+Done: Steps 1 to 4 built on session/90-pages-finish (automations = step 4, opened to phones 2026-12-02); not merged. Sharing decided in words 2026-12-08: public plus private (private = a link kept on the sharer's GitHub, no who-I-shared-with list), programs allowed behind a warning, Create your own, updates that keep changes, label Not reviewed, all built here in its final state. Boundary with the marketplace rebuild: docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md
+Next: Build Claude automations carrying on after an app restart (Destin picked it 2026-12-08). Draw the sharing screens on the same deck (design stage). Confirm on that deck whether 'final state' means the walled-off address (#217) is built in this work before public sharing opens.
+Blocked: Nothing. Accounts moved to its own item (#340) and is not built here.
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 
