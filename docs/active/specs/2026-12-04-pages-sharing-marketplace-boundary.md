@@ -88,3 +88,12 @@ Pages session before touching the Pages area.
    to be safe is built with it. Whether that pulls #217 into the Pages work is being confirmed
    on the next deck round.
 3. Sharing is built whole in the Pages work, not in two parts. Accounts is its own item (#340).
+
+## Marketplace session's reply, 2026-12-08
+
+- Adopted all three decisions (its commit `e1a30967c` on `session/marketplace-update-faults`).
+- The two middle ladder labels are open with Destin on its deck. Pages hard-codes no label other
+  than "Not reviewed".
+- Its view on #217: Pages builds it with public sharing, as a general "run untrusted web content
+  at a separate address" piece (full open-source apps shown in a panel will need the same wall),
+  not a page-only one. Destin's to confirm on the sharing deck.
