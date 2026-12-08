@@ -339,6 +339,12 @@ button.cmpwell{cursor:zoom-in} button.cmpwell:focus-visible{outline:2px solid va
   /* the list of changes first on a phone: stacked pictures pushed it below the fold */
   .dcmp .cmplist{order:2} .dcmp .cmppics{order:3}
 }
+/* WHY the list sits beside the pictures on a wide window (independent first-time test, 2026-12-08): under them it
+   showed one row above the buttons, and tapping a line scrolled it out of sight of the pictures it points into. */
+@media (min-width:1200px){
+  .dcmp{display:grid;grid-template-columns:320px minmax(0,1fr);align-items:start}
+  .dcmp>*{grid-column:1/-1} .dcmp>.cmplist{grid-column:1;order:2} .dcmp>.cmppics{grid-column:2;order:3}
+}
 :root,:root[data-theme="light"]{--scrim:rgba(73,73,73,.5)} :root[data-theme="dark"]{--scrim:rgba(7,7,7,.5)}
 :root[data-theme="midnight"]{--scrim:rgba(5,7,9,.5)} :root[data-theme="creme"]{--scrim:rgba(74,71,66,.5)}
 '''
