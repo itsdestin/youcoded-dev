@@ -235,8 +235,14 @@ while YouCoded is closed.
   apart": fifteen places read `~/.claude/projects`. Cost: a Claude run cut off by closing the app
   starts over (the run list says so) instead of continuing. The app's own models continue from the
   saved conversation and ask before redoing the half-done step.
-  **Open with Destin (sharing deck, 2026-12-04):** make the Claude lane carry on too, by saving
-  its session in a work folder those fifteen places skip. Recommended; not built.
+  **Changed 2026-12-08 (Destin, sharing deck: "make Claude carry on"; app commit 992f20cb4):**
+  the Claude lane now saves its session (`--session-id`, in a work folder under
+  `.youcoded/automations/work`), resumes with `--resume` after a restart, asks before redoing the
+  cut-off step, and falls back to "Started over" when it cannot resume. Every reader that lists
+  `~/.claude/projects` skips automation folders through `isAutomationSlug` (guard test
+  `automation-projects-guard.test.ts`). Deleting an automation or trimming a run removes its
+  session. NOT yet measured against a real `claude` run: that the session is saved where
+  expected and that `--resume` works under `--restricted`.
 - **Page data reaches a run through the page-data program a chat already has** (`run-pages.ts`),
   started with only the linked pages' folders; no new tools.
 - **Commands: a `*` right after a `/` stands for a file under that folder** (`job-rules.ts`
