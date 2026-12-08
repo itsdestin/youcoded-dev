@@ -712,7 +712,20 @@ export function compareRun(run, { beforeLabel, afterLabel } = {}) {
     r.changes = steadyWords.changes; r.unstable = (r.unstable ?? 0) + steadyWords.dropped;
     // WHY (2026-11-07 audit: office/presentation, document and spreadsheet settle into one of two layouts, 10-18 px
     // apart, between pictures of the SAME code): on an Office screen a shift with nothing else is that settling
-    if (name.startsWith('office/') && r.shift && !r.changes.length) { r.shift = 0; r.unstable = (r.unstable ?? 0) + 1; }
+    // WHY proven, not assumed (independent audit, 2026-12-08: presentation, document-comments and spreadsheet-comments
+    // read "unchanged" while their pictures differed by 160-380 thousand pixels, and nothing had checked): the shift is
+    // dismissed only when a side's OWN second picture shows it settling differently. With no second pictures yet the
+    // screen stays "changed", which is what makes the repeat pass take them; with both sides steady it is a real move.
+    if (name.startsWith('office/') && r.shift && !r.changes.length) {
+      const settles = (first, map, label) => {
+        if (!map.has(key)) return false;
+        const s2 = side(map, label);
+        if (s2.png.width !== first.png.width || s2.png.height !== first.png.height) return true;
+        const rr = compareScreen(first, s2, scale, {}, { ignoreCaret: 'line', els: [...(first.elements ?? []), ...(s2.elements ?? [])] });
+        return !!(rr.shift || rr.changes.length);
+      };
+      if (settles(b, B2, 'before-2') || settles(a, A2, 'after-2')) { r.shift = 0; r.unstable = (r.unstable ?? 0) + 1; }
+    }
     // WHY the repeat pair gets a vote (v1.3.4 run, 2026-11-26): some screens show a state that moves on by itself (a
     // "Reconnecting…" line that becomes "Can't reach your computer", an install that finishes). On a busy machine one
     // side was caught earlier than the other and the pair read as a change; each side's own two pictures can agree

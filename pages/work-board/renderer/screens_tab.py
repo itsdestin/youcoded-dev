@@ -402,14 +402,17 @@ function sRender(){const list=SG.filter(pass);VIS=list.slice().sort((a,b)=>PLACE
   // WHY the second sentence (2026-11-07 review: "nothing tells the owner that 152 screens could not be compared"):
   // looking for changes, the count also says how many screens the release has no picture of
   const nb=CM&&(S.f.has('since')||S.f.has('new'))?SG.reduce((k,g)=>k+g.states.filter(st=>stSince(st)==='nobefore').length,0):0;
+  // WHY the changed view states the job and counts tiles (independent first-time test, 2026-12-08; Destin: "idk what
+  // im looking for in the before/after pictures"): the header said "2 changes" while the tiles said "4 changes" and
+  // "8 changes" (a smaller unit, now "differences"), and nothing said what the reader is meant to do with a picture.
   // WHY said per filter: "13 of 191 screens" under New read as 13 new screens; most are older screens with new situations
   const H=hunt(),nNew=list.filter(g=>g.newn===g.states.length).length;
-  const lead=nv?(NVIS.length?`${NVIS.length===1?'1 thing is':NVIS.length+' things are'} new since ${CM.release}: it could not show ${NVIS.length===1?'it':'them'} at all.${NVIS.length>1?' Each tile is one of them.':''}`:`Nothing is new since ${CM.release}: it can show every screen marked new.`)
+  const lead=nv?(NVIS.length?`${NVIS.length===1?'1 thing is':NVIS.length+' things are'} new since ${CM.release}: it could not show ${NVIS.length===1?'it':'them'} at all.${NVIS.length>1?' Each tile is one of them.':''}`:`Nothing is new since ${CM.release}.`)
     :H==='new'?`${n} screens can show something ${CM.release} could not${nNew?` (${nNew} of them are whole new screens)`:': each is an older screen with new situations, listed on its tile'}.`
-    :cv?`${CVIS.length===1?'1 change':CVIS.length+' changes'} since ${CM.release}${(w=>w&&CVIS.length>1?`: ${w} show${w===1?'s':''} up in several places, the rest are on one screen each`:'')(CVIS.filter(ci=>CL[ci].type==='wide').length)}.${NQUIET?` Left out: ${NQUIET} situations whose only difference is too small to see or is sample data (a clock, a spinner).`:''}`
+    :cv?`${CVIS.length===1?'1 thing looks':CVIS.length+' things look'} different since ${CM.release}. Nothing here needs approving: open each one and check it is a change you wanted. If it is not, press "Ask the assistant about it"${(w=>w&&CVIS.length>1?`: ${w} show${w===1?'s':''} up in several places, the rest are on one screen each`:'')(CVIS.filter(ci=>CL[ci].type==='wide').length)}.${NQUIET?` Left out: ${NQUIET} situations whose only difference is too small to see or is sample data (a clock, a spinner).`:''}`
     :H==='changed'?`${n} screens look different from ${CM.release}.`
     :(n===SG.length?'All '+n+' screens':n+' of '+SG.length+' screens')+', grouped by where they are in the app.';
-  $('#scount').textContent=lead+(nb?` ${nb} situations could not be compared: ${CM.release} cannot open them for a picture.`:'');
+  $('#scount').textContent=lead+(nb?` ${nb} more could not be compared, because ${CM.release} cannot show them.`:'');
   $$('.sbar [data-f]').forEach(b=>b.setAttribute('aria-pressed',S.f.has(b.dataset.f)?'true':'false'));
   const ec=$('#effchip');ec.hidden=!S.only;if(S.only)ec.innerHTML=`${esc(S.only.label)} <button aria-label="Show every screen again" data-tip="${T('scr.only.x')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg></button>`;
   if(S.only)ec.querySelector('button').onclick=()=>{S.only=null;sRender()};
@@ -520,7 +523,7 @@ function cTile(e,ci){const st=e.st,full=!st.crop&&!st.ph,G=entryRows(e);
   // a wide change is named by what it is; the others by where they are, with what changed underneath
   const name=e.type==='wide'?first:e.type==='lay'?(st.ph?e.g.place+(e.g.place==='Buddy'?'':' on a phone'):gName(e.g)):e.where?first:sitName(e);
   const sub=e.type==='wide'||(e.type==='unseen'&&e.where)?(detail||'For example on '+sitName(e)):first+(detail?': '+detail:'');
-  const badge=e.type==='wide'?[e.where.length+' places','How many pictures show this same change.']:e.type==='lay'?[e.where.length+' situations','How many situations differ only in where things sit.']:e.where?['behind '+e.where.length+' pictures','How many pictures have this change in a part they do not show.']:G.length>1?[G.length+' changes','How many separate changes are on this picture.']:null;
+  const badge=e.type==='wide'?[e.where.length+' places','How many pictures show this same change.']:e.type==='lay'?[e.where.length+' situations','How many situations differ only in where things sit.']:e.where?['behind '+e.where.length+' pictures','How many pictures have this change in a part they do not show.']:G.length>1?[G.length+' differences','How many separate differences are on this picture.']:null;
   const tip=e.type==='wide'?'One change that shows up in many pictures. Click to see it, and every place it appears.':e.type==='lay'?'Only where things sit changed here, the same way in each of these situations. Click to see it.':'Click to compare this with '+CM.release+'.';
   return `<figure class="tile ctile" data-ci="${ci}" tabindex="0" data-tip="${esc(tip)}"><div class="timg${full?' full':''}"><img src="${st.img}" alt="" decoding="async" loading="lazy"><span class="tov">${badge?`<span class="badge" data-tip="${esc(badge[1])}">${badge[0]}</span>`:''}${st.ph&&!e.where?`<span class="badge" data-tip="${esc('Photographed at phone size.')}">Phone</span>`:''}${e.alt&&e.alt.length?`<span class="badge" data-tip="${esc('This theme shows a change the picture here does not. Open it to switch theme.')}">Also differs in ${esc(e.alt.map(themeName).join(', '))}</span>`:''}</span></div>
   <figcaption class="tcap"><span class="tn">${esc(name)}</span><span class="tp">${esc(sub)}</span></figcaption></figure>`}
@@ -706,7 +709,7 @@ function cmpHTML(g,st){const ch=st.ch||{};
   const hid=e&&e.type!=='wide'?(t0.changes||[]).filter(c=>SAID[c.cat]&&!e.keep(c)).length:0;
   const also=e?[e.type==='wide'?`This one change appears in ${e.where.length} places; pick one above to see it there.`:e.type==='lay'?`${e.where.length} situations differ only in where things sit; pick one above.`:e.where?`These words changed in a part ${e.where.length} pictures do not show; pick one above.`:'',hid?`Left out here: ${hid===1?'1 line that belongs':hid+' lines that belong'} to changes seen in several places (top of the page).`:'',th.length===1&&same.length?`Only in ${esc(themeName(DTH))}; ${same.map(x=>esc(themeName(x))).join(', ')} looks the same.`:''].filter(Boolean).join(' '):[th.length===1&&same.length?`Only in ${esc(themeName(DTH))}; ${same.map(x=>esc(themeName(x))).join(', ')} looks the same.`:'',
     nS?sit(nS,['looks the same.','look the same.']):'',nN?(nN===1?'1 situation is new.':nN+' situations are new.'):'',nB?(nB===1?`1 has no ${esc(CM.release)} picture.`:`${nB} have no ${esc(CM.release)} picture.`):''].filter(Boolean).join(' ');
-  const note=`Red = ${esc(CM.release)}, green = now. Tap a line to find it.${also?' '+also:''}`;
+  const note=`Left is ${esc(CM.release)} (red boxes), right is now (green boxes). Tap a line below to circle it in both pictures.${also?' '+also:''}`;
   const steady=t.unstable?`<p class="t-xs muted">Moving parts (animations, clocks) were left out.</p>`:'';
   const listHTML=`<section class="cmplist"><div class="sechead"><div class="gtext"><h3 class="gh">What changed<span class="cnt" data-tip="${T('cmp.count')}">${list.length}</span></h3><p class="gdesc">${note}</p></div></div>${rows}${steady}</section>`;
   return `<div class="dcmp">${tabs}${strip}${body}${listHTML}</div>`}

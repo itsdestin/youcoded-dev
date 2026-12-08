@@ -1,0 +1,41 @@
+{
+ "deck": "test-rethink-designs",
+ "started": "2026-12-04T01:13:47.702Z",
+ "submitted": "2026-12-04T01:21:23Z",
+ "cur": 2,
+ "answers": {
+  "D-1": {
+   "note": "this kinda seems beyond the scope of what i asked you to do, but we can add a card to eventually re-style the marketplace as a built in page that can be optionally pinned and accessed from the pages tab",
+   "t": 1796346900102,
+   "v": "other",
+   "seconds": 72,
+   "theme": "youcoded",
+   "zoom": 1
+  },
+  "D-2": {
+   "v": "pick",
+   "pick": "today",
+   "t": 1796347229951,
+   "note": "also seems beyond the scope of what you were asked to do?",
+   "seconds": 330,
+   "theme": "youcoded",
+   "zoom": 1
+  },
+  "D-3": {
+   "v": "pick",
+   "pick": "silent",
+   "t": 1796347281614,
+   "note": "the installing spinner should replace the full menu (i shouldn't see project folder/model/skip perms toggle while installing)",
+   "seconds": 52,
+   "theme": "youcoded",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-03T10:43:07Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "4b45141ba72b4a8912434976976921799f2179ea",
+  "spec_sha256": "28d3d4b7dccc2f05d3e1485b20e1c5906536a498fe43724b2f39ef694e4c3bf0",
+  "spec_dirty": true
+ }
+}
