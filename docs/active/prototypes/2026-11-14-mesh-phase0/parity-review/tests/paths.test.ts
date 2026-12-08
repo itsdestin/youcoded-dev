@@ -117,15 +117,30 @@ describe('C/D: what a paired device can make the assistant read via TEXT (not at
       expect(x.appCalls.map((c) => c.payload.action?.payload?.sendId)).toEqual(['m-3']);
     } finally { s2.restore(); }
   });
-  it('FINDING: the same @-mention in a Claude Code message sent as plain text (the "session:claude-control" send-text a watching device uses for an ordinary message) is NOT checked and reaches the running device', async () => {
+  it('the same @-mention in a Claude Code message sent as plain text (the "session:claude-control" send-text) is refused and never reaches the running device; ordinary text with "@" goes through', async () => {
     const { world, sandboxTmp: sbx, K, settle: st } = await import('./kit');
     const s2 = sbx();
     try {
       const x = await world(s2.project);
       const secret = w(path.join(s2.root, 'secret.txt'), 'S');
-      x.raw(K.call, x.callBody('c1', 'session:claude-control', { kind: 'send-text', text: `look @${secret}`, sendId: 'c-1' }));
-      await st(); await st();
-      expect(x.appCalls.map((c) => c.channel)).toEqual(['session:claude-control']);
+      const res = (id: string) => x.results.filter((r) => r.callId === id).map((r) => (r.ok ? 'ok' : r.refusal));
+      const send = (id: string, text: string) => x.raw(K.call, x.callBody(id, 'session:claude-control', { kind: 'send-text', text, sendId: id }));
+      send('c1', `look @${secret}`);
+      send('c2', 'mail me@example.com or ask @alice, see @Override and @Autowired; also @nonexistent-file.txt');
+      send('c3', 'plain words');
+      await st(); await st(); await st();
+      expect([res('c1'), res('c2'), res('c3')]).toEqual([['mention-refused'], ['ok'], ['ok']]);
+      expect(x.appCalls.map((c) => c.payload.request.text)).toHaveLength(2);
+    } finally { s2.restore(); }
+  });
+  it('FINDING-LOW: pasting more than 64 "@" words (for example 70 lines of "@Override") as plain text is refused as a mention, although the same text typed in the chat\'s own window is not checked at all', async () => {
+    const { world, sandboxTmp: sbx, K, settle: st } = await import('./kit');
+    const s2 = sbx();
+    try {
+      const x = await world(s2.project);
+      x.raw(K.call, x.callBody('big', 'session:claude-control', { kind: 'send-text', text: Array.from({ length: 70 }, () => ' @Override').join('\n'), sendId: 'big' }));
+      await st(); await st(); await st();
+      expect(x.results.filter((r) => r.callId === 'big').map((r) => (r.ok ? 'ok' : r.refusal))).toEqual(['mention-refused']);
     } finally { s2.restore(); }
   });
 });

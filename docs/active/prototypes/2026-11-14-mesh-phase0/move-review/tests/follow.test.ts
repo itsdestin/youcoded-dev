@@ -79,27 +79,79 @@ describe('the device being left (hand-over) and on-demand start', () => {
     const p = withOnDemandStart(base as never, { chatOf: () => CHAT, hosted: () => null, ensure: async () => { ensured++; return true; } });
     await p.open('ab'); await p.call({} as never, 'ab', 'native:send', {}); expect(ensured).toBe(0);
   });
-  it('FINDING: if ending the session FAILS, the hold is let go anyway and the old session keeps taking messages while the log names another device (the note only helps at the next start)', async () => {
-    const { a, st } = app(); const dir = mk(); const l = lines(); a.endSession = async () => { throw new Error('teardown failed'); };
-    const h = new HandOver({ dir, app: () => a, initiated: () => false, hold: l.hold, release: l.release, openWatch: async () => true });
-    await expect(h.learned('claude-code:h8', 'bb'.repeat(16))).rejects.toThrow();
-    expect(st.session).toBe(true); expect(l.calls).toEqual(['hold bb', 'release']);
+  // a hand-made timer so retries run when the test says
+  const clock = () => { const q: Array<() => void> = []; return { setTimeout: (fn: () => void) => { q.push(fn); return { cancel: () => { const k = q.indexOf(fn); if (k >= 0) q.splice(k, 1); } }; }, pending: () => q.length, fire: async () => { const fn = q.shift(); fn?.(); await new Promise((r) => setTimeout(r, 5)); } }; };
+  it('a session that will not end keeps the hold (messages stay refused) and is tried again; when it ends the hold is let go and the note goes', async () => {
+    const { a, st } = app(); const dir = mk(); const l = lines(); const c = clock(); let fails = 2;
+    const real = a.endSession; a.endSession = async (ch) => { if (fails-- > 0) throw new Error('teardown failed'); return real(ch); };
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: l.hold, release: l.release, openWatch: async () => true, setTimeout: c.setTimeout });
+    await h.learned('claude-code:h8', 'bb'.repeat(16));          // does not throw: the retry is scheduled
+    expect(st.session).toBe(true); expect(l.calls).toEqual(['hold bb']); expect(c.pending()).toBe(1);
+    await c.fire(); expect(st.session).toBe(true); expect(l.calls).not.toContain('release');
+    await c.fire(); expect(st.session).toBe(false); expect(l.calls.at(-1)).toBe('release'); expect(fs.readdirSync(dir).filter((n) => !n.startsWith('handed-'))).toEqual([]);
+    expect(c.pending()).toBe(0);
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  it('FINDING: after a hand-over nothing on this device remembers the move: while this device\'s copy of the log still names it (the other device\'s entry has not arrived), the next on-demand start brings the session back', async () => {
-    const { a, st } = app(); const dir = mk();
+  it('FINDING-LOW: a session that can never end is retried for as long as the app runs and the hold is never let go: the person keeps hearing "moving, try again in a moment" and cannot move the chat again', async () => {
+    const { a, st } = app(); const dir = mk(); const l = lines(); const c = clock(); a.endSession = async () => { throw new Error('never'); };
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: l.hold, release: l.release, openWatch: async () => true, setTimeout: c.setTimeout });
+    await h.learned('claude-code:h8b', 'bb'.repeat(16));
+    for (let i = 0; i < 25; i++) await c.fire();
+    expect(st.session).toBe(true); expect(l.calls).not.toContain('release'); expect(c.pending()).toBe(1);
+    h.close(); expect(c.pending()).toBe(0);                       // only closing the mesh stops it
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('FINDING-LOW: a retry for a hand-over that failed does not look at the log again: if the chat came BACK to this device meanwhile, the retry ends the session of a chat that is this device\'s again', async () => {
+    const { a, st } = app(); const dir = mk(); const c = clock(); let fails = 1; const real = a.endSession; a.endSession = async (ch) => { if (fails-- > 0) throw new Error('once'); return real(ch); };
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true, setTimeout: c.setTimeout });
+    await h.learned('claude-code:h8c', 'bb'.repeat(16), { record: true });
+    await h.forgetHanded('claude-code:h8c');                      // the person took the chat back to this device
+    await c.fire();
+    expect(st.session).toBe(false);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('after a hand-over this device remembers the move (in memory and in a file) until its own log shows the new host: no session comes back meanwhile', async () => {
+    const { a, st } = app(); const dir = mk(); const CH2 = 'claude-code:h9';
     const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true });
-    await h.learned('claude-code:h9', 'bb'.repeat(16)); expect(st.session).toBe(false);
-    const ok = await ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true /* stale local log */ }, 'claude-code:h9');
-    expect(ok).toBe(true); expect(st.session).toBe(true);
+    await h.learned(CH2, 'bb'.repeat(16), { record: true }); expect(st.session).toBe(false); expect(h.handedTo(CH2)).toBe('bb'.repeat(16));
+    const deps = { app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => !h.handedTo(CH2) /* the local log copy still names this device */ };
+    expect(await ensureRunning(deps, CH2)).toBe(false); expect(st.session).toBe(false);
+    const h2 = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true });
+    await h2.resume(); expect(h2.handedTo(CH2)).toBe('bb'.repeat(16));          // survives a restart
+    await h2.forgetHanded(CH2); expect(h2.handedTo(CH2)).toBeNull(); expect(fs.readdirSync(dir).filter((n) => n.startsWith('handed-'))).toEqual([]);
+    const h3 = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true }); await h3.resume(); expect(h3.handedTo(CH2)).toBeNull();
+    expect(await ensureRunning({ ...deps, stillMine: async () => !h2.handedTo(CH2) }, CH2)).toBe(true);   // taken back / log updated: starts again
     fs.rmSync(dir, { recursive: true, force: true });
   });
-  it('FINDING: a start whose facts never arrive is never given up: the single-flight entry stays, so every later open or send of that chat waits on it and the hand-over of that chat waits too (no time limit anywhere)', async () => {
+  it('a damaged hand-over memory file is dropped and the log decides', async () => {
+    const { a } = app(); const dir = mk(); fs.writeFileSync(path.join(dir, 'handed-' + 'a'.repeat(40) + '.json'), '{nope');
+    const h = new HandOver({ dir, app: () => a, initiated: () => true, hold: () => undefined, release: () => undefined, openWatch: async () => true }); await h.resume();
+    expect(fs.readdirSync(dir)).toEqual([]);
+    fs.rmSync(dir, { recursive: true, force: true });
+  });
+  it('a start whose facts never arrive gives up at its time limit: it is reported failed and a later start for that chat goes ahead', async () => {
     const { a, st } = app(); st.session = false;
-    const hung = ensureRunning({ app: () => a, factsOf: () => new Promise(() => undefined), sessionIdOf: () => 'x', stillMine: async () => true }, 'claude-code:h10');
-    const later = ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true }, 'claude-code:h10');
-    const outcome = await Promise.race([later, new Promise((r) => setTimeout(() => r('still waiting'), 300))]);
-    expect(outcome).toBe('still waiting'); expect(hung).toBe(later); expect(st.session).toBe(false);
+    const hung = ensureRunning({ app: () => a, factsOf: () => new Promise(() => undefined), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 40 }, 'claude-code:h10');
+    expect(await hung).toBe(false);
+    const later = await ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 40 }, 'claude-code:h10');
+    expect(later).toBe(true); expect(st.session).toBe(true);
+  });
+  it('a slow but legitimate start (past the limit) is reported failed, but the session it brings up is KEPT while the chat is still this device\'s, and ended when it is not', async () => {
+    for (const mineAtEnd of [true, false]) {
+      const { a, st } = app(); st.session = false; let mine = true; const ch = `claude-code:h11${mineAtEnd}`;
+      a.startSession = async () => { await new Promise((r) => setTimeout(r, 120)); st.session = true; mine = mineAtEnd; return true; };
+      const r = await ensureRunning({ app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => mine, limitMs: 30 }, ch);
+      expect(r).toBe(false); await new Promise((res) => setTimeout(res, 250));
+      expect(st.session).toBe(mineAtEnd);
+    }
+  });
+  it('FINDING: a second open while the slow start is still under way (past the limit) starts the session AGAIN: two starts of one chat run side by side', async () => {
+    const { a, st } = app(); st.session = false; let starts = 0;
+    a.startSession = async () => { starts++; await new Promise((r) => setTimeout(r, 150)); st.session = true; return true; };
+    const d = { app: () => a, factsOf: async () => ({ cwd: '/p', runtime: 'claude', model: null, provider: null }), sessionIdOf: () => 'x', stillMine: async () => true, limitMs: 30 };
+    await ensureRunning(d, 'claude-code:h12'); void ensureRunning(d, 'claude-code:h12');
+    await new Promise((r) => setTimeout(r, 300));
+    expect(starts).toBe(2);
   });
 });
 

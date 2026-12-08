@@ -77,14 +77,27 @@ describe('a reply that starts while a move is being prepared', () => {
 });
 
 describe('the message hold', () => {
-  it('each asker\'s hold is its own: one asker\'s release leaves the hold another asker is relying on', async () => {
+  it('the running device grants ONE move hold at a time: a second asker is refused busy and gets no hold; a renewal by the first asker is let through; one asker\'s release never drops another\'s', async () => {
     const w = new World(); w.host = C; w.runs.add(C); const c = w.add(C); w.add(A); w.add(D);
     await c.serve(A, ask({ id: 'req00001', role: 'hold' }));
-    await c.serve(D, ask({ id: 'req00002', role: 'hold' }));
+    await c.serve(A, ask({ id: 'req00001', role: 'hold' }));                   // the first asker's own renewal
+    await c.serve(D, ask({ id: 'req00002', role: 'hold' }));                   // a second move: refused, takes no hold
+    await c.serve(D, ask({ id: 'req00003', role: 'release', ref: 'req00002' })); // ...and its release cannot drop the first's hold
     expect(c.sendHeld(CHAT)).not.toBeNull();
-    await c.serve(A, ask({ id: 'req00003', role: 'release', ref: 'req00001' }));
-    expect(c.sendHeld(CHAT)).not.toBeNull();           // D's move is still going
-    await c.serve(D, ask({ id: 'req00004', role: 'release', ref: 'req00002' }));
+    await c.serve(A, ask({ id: 'req00004', role: 'release', ref: 'req00001' }));
+    expect(c.sendHeld(CHAT)).toBeNull();                                        // nothing was left behind by the refused one
+  });
+  it('a hold whose asker vanished (crash) lets go by itself after 20 s, so the chat can be typed into and moved again', async () => {
+    const w = new World(); w.host = C; w.runs.add(C); const c = w.add(C); w.add(A);
+    await c.serve(A, ask({ id: 'req00011', role: 'hold' })); expect(c.sendHeld(CHAT)).not.toBeNull();
+    await vi.advanceTimersByTimeAsync(20_001); expect(c.sendHeld(CHAT)).toBeNull();
+    await c.serve(A, ask({ id: 'req00012', role: 'hold' })); expect(c.sendHeld(CHAT)).not.toBeNull();   // a later move gets its hold
+  });
+  it('FINDING-LOW: a RENEWAL of a hold on a third device that finds a reply running drops the hold and the asker ignores that answer, so the move goes on without the hold', async () => {
+    const w = new World(); w.host = C; w.runs.add(C); const c = w.add(C); w.add(A);
+    await c.serve(A, ask({ id: 'req00021', role: 'hold' })); expect(c.sendHeld(CHAT)).not.toBeNull();
+    w.replying.add(C);                                         // a reply begins by itself (a helper or an automation), not from a held message
+    await c.serve(A, ask({ id: 'req00021', role: 'hold' }));
     expect(c.sendHeld(CHAT)).toBeNull();
   });
   it('a target that has not reached its commit when the asker gives up is told not to: it never commits, and the asker says "no answer"', async () => {
@@ -111,16 +124,15 @@ describe('the message hold', () => {
   it('the hold ends by itself after 20 s', async () => {
     const w = new World(); const a = w.add(A); a.holdSends(CHAT); await vi.advanceTimersByTimeAsync(20_001); expect(a.sendHeld(CHAT)).toBeNull();
   });
-  it('FINDING: between about 20 s and the cancel being answered the hold has lapsed (it is renewed only once the asker is in its waiting loop), so a message can reach the old session while a slow target may still commit', async () => {
+  it('the hold is renewed every few seconds for the whole ask, so a slow target and the cancel never leave a gap', async () => {
     const w = new World(); w.runs.add(A); const a = w.add(A);
     w.add(B, { takeOver: () => new Promise(() => undefined) }, { tries: 3, waitMs: 6000 });
-    // drop the cancel answer for a while so the asker sits in the 3 s cancel waits
-    w.drop.push((kind, to) => kind === 'move.answer' && to === A);
+    w.drop.push((kind, to) => kind === 'move.answer' && to === A);   // the cancel is never answered either
     const p = a.move(B, CHAT); void p.catch(() => undefined);
-    await vi.advanceTimersByTimeAsync(21_000);
-    expect(a.sendHeld(CHAT)).toBeNull();
+    for (const t of [10_000, 21_000, 30_000]) { await vi.advanceTimersByTimeAsync(t - (t === 10_000 ? 0 : t === 21_000 ? 10_000 : 21_000)); expect(a.sendHeld(CHAT), `at ${t} ms`).not.toBeNull(); }
+    await vi.advanceTimersByTimeAsync(60_000); expect(a.sendHeld(CHAT)).toBeNull();   // let go once the asker gives up
   });
-  it('FINDING: ending the old session is the asker\'s job and a failure to end it is only logged; the move is still reported as done', async () => {
+  it('a failure of the asker\'s own hand-over call is logged and does not undo the move (the hand-over retries by itself)', async () => {
     const w = new World(); w.runs.add(A); const log: string[] = [];
     const m = new ChatMover({ self: A, port: { runsHere: () => true, replyRunning: () => false, messageWaiting: () => false, providerOf: () => null, hostNow: async () => w.host, alwaysAllow: async () => false, takeOver: async () => ({ ok: true }), precheck: async () => null, notes: async () => [] },
       isMember: () => true, hostOf: async () => A, onMoved: async () => { throw new Error('could not end'); }, log: (e) => { log.push(e); }, waitMs: 100, tries: 1,
@@ -147,10 +159,19 @@ describe('duplicate / replayed / late requests', () => {
     await b.serve(A, ask({ id: 'req00003', role: 'take', from: A }));
     expect(w.takeOvers).toEqual([]);
   });
-  it('FINDING-LOW: a replayed request that named NO running device ("-") passes the "has it moved on" check, so within two minutes it takes the chat back from the device it moved to', async () => {
+  it('a replayed request that named NO running device ("-") is refused once the chat has a host; it is taken only while nobody runs the chat', async () => {
     const w = new World(); const b2 = w.add(B); w.host = C;
     await b2.serve(A, ask({ id: 'req00004', role: 'take', from: '-' }));
-    expect(w.takeOvers).toEqual([B]); expect(w.host).toBe(B);
+    expect(w.takeOvers).toEqual([]);
+    (w as unknown as { host: string | null }).host = null;
+    await b2.serve(A, ask({ id: 'req00005', role: 'take', from: '-' }));
+    expect(w.takeOvers).toEqual([B]);
+  });
+  it('a target whose own take-over lost (the log, read again, does not name it) answers "stale", not "moved", and does not start the chat', async () => {
+    const w = new World(); let reads = 0; let started = 0;
+    const b = w.add(B, { hostNow: async () => (++reads === 1 ? A : C), startHere: async () => { started++; } });
+    const a = w.add(A); w.runs.add(A);
+    expect(await run(a.move(B, CHAT))).toMatchObject({ ok: false, reason: 'stale' }); expect(started).toBe(0); void b;
   });
   it('a removed device\'s frames are dropped - ask, hold and release alike', async () => {
     const w = new World(); const b = w.add(B); w.members.delete(A);
@@ -175,10 +196,18 @@ describe('duplicate / replayed / late requests', () => {
     expect([r1.ok, r2.ok].filter(Boolean)).toHaveLength(1);
     expect(w.takeOvers).toHaveLength(1); expect(w.host === B ? r1.ok : r2.ok).toBe(true);
   });
-  it('FINDING: the same two moves while the second target\'s copy of the control log has not yet received the first take-over: BOTH are told "moved" (the running device grants both holds; only the log picks a winner)', async () => {
+  it('the same two moves while the second target\'s copy of the log has not yet received the first take-over: the running device still grants only one hold, the other is told busy', async () => {
     const w = new World(); w.runs.add(A); const a = w.add(A); const d = w.add(D); w.add(B); w.add(C, { hostNow: async () => A });
-    const [r1, r2] = await run(Promise.all([a.move(B, CHAT), d.move(C, CHAT)])) as Array<{ ok: boolean }>;
-    expect(r1.ok && r2.ok).toBe(true);
-    expect(w.takeOvers.sort()).toEqual([B, C]);       // both targets ran a take-over for one chat
+    const [r1, r2] = await run(Promise.all([a.move(B, CHAT), d.move(C, CHAT)])) as Array<{ ok: boolean; reason?: string }>;
+    expect([r1.ok, r2.ok].filter(Boolean)).toHaveLength(1);
+    expect([r1, r2].find((r) => !r.ok)).toMatchObject({ reason: 'busy' }); expect(w.takeOvers).toHaveLength(1);
+  });
+  it('FINDING-LOW: two "Continue here" moves of an OFF device\'s chat from two devices at once have no running device to serialise them: both take over and, each seeing only its own entry, both are told done', async () => {
+    const w = new World(); w.host = A;              // A is off: no mover for it
+    let rb = 0; let rc = 0;   // each target sees only ITS OWN entry after writing it (the other's has not arrived)
+    w.add(B, { hostNow: async () => (rb++ === 0 ? A : B) }); w.add(C, { hostNow: async () => (rc++ === 0 ? A : C) });
+    const x = w.add(D);
+    const [r1, r2] = await run(Promise.all([x.ask(B, CHAT), x.ask(C, CHAT)])) as Array<{ ok: boolean }>;
+    expect(r1.ok && r2.ok).toBe(true); expect(w.takeOvers.sort()).toEqual([B, C]);
   });
 });
