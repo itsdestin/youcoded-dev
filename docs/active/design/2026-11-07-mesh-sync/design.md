@@ -1607,7 +1607,18 @@ Phase 0 additions (data-loss D-5, INV-6; threat model C-3):
   (always the host's own default), `resumeSessionId` only as a chat version id that exists in
   the host's store, any unknown field refused, path traversal refused. It carries a
   host-issued one-time nonce.
-- **No permission-mode cycling and no bash from a peer** (S-5): the permission mode is a
+- **OVERRIDDEN 2026-12-07 (Destin, watching deck W-13: "full parity"):** anything a person can
+  do in a chat on the device it runs on works the same way from another paired device. Built
+  on that rule: send, Stop, attachments, question cards, model, permission modes, /clear,
+  /compact, /fast, /effort, rename and tags, and moving a chat. The S-5 limits in the next
+  bullet no longer hold, except these, kept because they protect the device and are not a
+  chat action: raw terminal typing (`session:input`) is never forwarded; the admin-password
+  prompt is answered only on the device it runs on; a peer's attachments and @-mentions are
+  limited to the chat's project and the upload area, with secret files refused. Every peer
+  call still goes through a closed schema (`main/mesh/watch/policy.ts` `PEER_CHANNELS`) and
+  the device it runs on supplies its own session id. Full table and what is still missing:
+  `docs/active/reviews/2026-12-07-mesh-parity-audit.md`.
+- ~~**No permission-mode cycling and no bash from a peer** (S-5)~~ (superseded above): the permission mode is a
   host-local property that never travels with a chat and cannot be set, cycled or read-and-
   acted-on by a peer; a chat continued on another device starts in that device's own default
   mode and the notice says so. A peer's `permission:respond` accepts only "allow once" and
