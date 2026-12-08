@@ -9,7 +9,7 @@ created: 2026-11-05
 ---
 Progress
 Done: nothing yet. Destin said yes to this on 2026-10-31 (security decisions deck, question Q-14), so it is the next security project after the current release.
-Next: its own design review, then a plan. Open question for Destin (2026-12-04, to be asked on the Pages sharing deck): whether PUBLIC sharing of pages waits for this; the marketplace design says it does, and programs in shared pages make it matter more.
+Next: Destin 2026-12-08, asked whether public page sharing waits for this: 'we should build this entire thing in its final state. dont want to wait around or redo things layter'. Being confirmed on the Pages sharing deck whether that pulls this work into #90.
 Blocked: nothing.
 
 Chats
