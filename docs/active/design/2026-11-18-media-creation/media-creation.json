@@ -1039,24 +1039,71 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "While a reply is read out loud, how does it show it, and where are pause and stop?",
+   "headline": "Where should the Reading chip sit on the reply?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "On wallpaper themes like Devil's Garden, the chip showed the wallpaper sharp through it while the reply around it is frosted, so it looked pasted on. It also sat high enough to crowd the message above.",
-   "proposal": "Keep the chip across the top outline, set lower so the outline runs through its upper third and it clears the message above. Make it either part of the reply's own frosted surface, or filled with the outline's yellow.",
-   "checked": "Built into the real chat in the practice copy of the app on 2026-12-08, photographed with the app's screenshot tool in Devil's Garden, Midnight, Light and Halftone Dimension.",
+   "problem": "Sitting across the reply's top edge near the right, the chip still looks wrong on the message.",
+   "proposal": "Same chip, three different spots: inside the reply's top corner, across its bottom edge, or across its top edge at the start. If none is right, say what bothers you in the comment box.",
+   "checked": "Built into the real chat in the practice copy of the app on 2026-12-08, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
    "options": [
     {
-     "id": "chip-reply",
-     "label": "Outline, and a Reading chip in the reply's colour",
+     "id": "inside",
+     "label": "Inside the reply's top corner",
      "recommended": true,
-     "picture": "pictures/design12-media-read-aloud-chip.png",
-     "summary": "The reply being read is outlined in yellow; a chip with Reading, pause and stop sits across its top outline, near the right.",
+     "picture": "pictures/design13-media-read-aloud-inside.png",
+     "summary": "Look at the middle reply's top right: the chip sits inside the reply, clear of the outline, with a thin yellow edge.",
      "pros": [
-      "You can see which reply is playing at a glance.",
-      "The chip is the reply's own surface, so it looks part of it."
+      "Never touches the outline or any other message.",
+      "Nothing to line up, so it can't look stuck on."
      ],
      "cons": [
-      "When two replies sit right on top of each other, the chip touches the one above."
+      "The reply's text moves down a little when reading starts, and back when it stops."
+     ],
+     "reuse": {
+      "from": [
+       "The reply's own surface",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the outline while reading",
+       "the Reading chip"
+      ]
+     }
+    },
+    {
+     "id": "bottom",
+     "label": "Across the bottom edge",
+     "picture": "pictures/design13-media-read-aloud-bottom.png",
+     "summary": "Look at the middle reply's bottom left: the chip sits across its bottom outline, mostly inside.",
+     "pros": [
+      "Nothing in the reply moves.",
+      "Out of the way of the reply's first words."
+     ],
+     "cons": [
+      "Pokes a little into the gap below; can touch a reply right underneath.",
+      "Further from where your eye starts reading."
+     ],
+     "reuse": {
+      "from": [
+       "The reply's own surface",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the outline while reading",
+       "the Reading chip"
+      ]
+     }
+    },
+    {
+     "id": "left",
+     "label": "Across the top edge, at the start",
+     "picture": "pictures/design13-media-read-aloud-left.png",
+     "summary": "Look at the middle reply's top left: the chip sits across its top outline, at the start of the reply.",
+     "pros": [
+      "Nothing in the reply moves.",
+      "Right where your eye starts reading."
+     ],
+     "cons": [
+      "Pokes a little above the reply; can touch a reply right on top of it."
      ],
      "reuse": {
       "from": [
@@ -1070,7 +1117,8 @@
      }
     }
    ],
-   "resolved": "Kept the chip in the reply's own colour, then tightened it: moved left off the reply's rounded corner so the outline runs straight into both sides, and evened the space inside it."
+   "reopened": "You said you still don't like how the Reading chip sits on the reply.",
+   "reframed": "Three different spots for the same chip, photographed in the real chat, instead of another tweak to the last one."
   },
   {
    "id": "Q-d-voice",
