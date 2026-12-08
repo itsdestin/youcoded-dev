@@ -11,7 +11,7 @@ why: Destin, sharing deck 2026-12-08: accounts get their own work item, designed
 ---
 Progress
 Done: nothing yet.
-Next: plan it.
+Next: Not designed. Needs its own understanding deck; facts already gathered are on the sharing deck's Accounts page (docs/active/design/2026-10-24-pages-finish/pages-sharing.questions.json on session/90-pages-finish).
 Blocked: nothing.
 
 Chats
