@@ -759,8 +759,8 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
   super-host on `basic_text` (threat model B-1). Each device's agreement key is rotated at
   every generation change (signed roster entry; T5 G20).
 - **Set secret and key hierarchy** (Phase 0: T5 C1, C3, C4). One cipher suite, no
-  negotiation: Ed25519, X25519, HKDF-SHA256, HMAC-SHA256, SHA-256/512 and ChaCha20-Poly1305
-  (96-bit nonce) from Node `crypto`; a version byte `v` in every header, an unknown `v`
+  negotiation: Ed25519, X25519, HKDF-SHA256, HMAC-SHA256, SHA-256/512 and AES-256-GCM
+  (96-bit nonce, 128-bit tag) from Node `crypto`; a version byte `v` in every header, an unknown `v`
   refused, never downgraded. The set secret `S_G` is 32 random bytes made by the first
   device, never used directly, and a new generation's secret is fresh random bytes, never
   derived from the old one. `K = HKDF-SHA256(ikm = S_G, salt = setId, info =
@@ -798,8 +798,8 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
     copies what the relay holds and later steals one unlocked device, they can read the last
     weeks of what passed through it (Phase 0: T5 C12, G10; threat model R-4).
   - The sealed secret for each device is sent with HPKE base mode (RFC 9180, X25519 /
-    HKDF-SHA256 / ChaCha20-Poly1305), built from Node primitives and proved against the
-    RFC's Appendix A.2 vector; `info = "youcoded-mesh/v1/keygen\0" ‖ setId ‖ u32(G)`, `aad` =
+    HKDF-SHA256 / AES-256-GCM), built from Node primitives; its key exchange is checked against the
+    RFC's Appendix A.2 vector and its full output against an independent implementation; `info = "youcoded-mesh/v1/keygen\0" ‖ setId ‖ u32(G)`, `aad` =
     sender id ‖ recipient id; because base mode does not authenticate the sender, a sealed
     secret always travels inside a signed frame (Phase 0: T5 C6).
 - **Signing.** EVERY frame is signed by its sender, with no exceptions: durable lines,
@@ -810,7 +810,7 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
   **sign-then-encrypt with the signature bound to the outside header**: `header =
   {v, set, to, group, gen, from, session, counter, kind}`, `aad = canonical(header)`, `sig =
   Ed25519("youcoded-mesh/v1/frame-sig\0" ‖ u32(len aad) ‖ aad ‖ canonical(body))`,
-  `ciphertext = ChaCha20-Poly1305(key = K(frame, gen, from, session), nonce, aad,
+  `ciphertext = AES-256-GCM(key = K(frame, gen, from, session), nonce, aad,
   canonical{b: body, s: sig})`, wire = `canonical{h: header, c: ciphertext}`. The header
   fields a receiver needs to pick the key and nonce (`from`, `gen`, `session`, `counter`) are
   therefore OUTSIDE and readable by a keeper (the old layout put them inside the seal and
@@ -919,7 +919,7 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
   choices (section 13, O4; round-15 P-5). Windows, macOS and the Android prompts are UNPROVEN: only Linux
   is available for testing.
 - **Library.** An audited one; no home-made cipher (Phase 0: T5). Node's `crypto` supplies
-  Ed25519, X25519, HKDF-SHA256, HMAC and ChaCha20-Poly1305. The typed code uses CPace
+  Ed25519, X25519, HKDF-SHA256, HMAC and AES-256-GCM. The typed code uses CPace
   (`CPACE-X25519-SHA512`, draft-irtf-cfrg-cpace-21), about 90 lines of our own glue over
   `@noble/curves` (audited by Trail of Bits, Cure53 and Kudelski per its README; our glue is
   not), pinned to an exact version, proved against the draft's published test vectors
@@ -2751,3 +2751,5 @@ again" (2.4), joining two sets (2.4), "changes combine by themselves" for files 
 contradictions in 9.3. Findings from the reports not carried into a section because they are
 reports of fact: the T2 and T21 scans (counts), the T7 cost tables, and the T4 performance
 table (kept in the reports).
+
+Cipher change (2026-12-08): the symmetric cipher is AES-256-GCM, not ChaCha20-Poly1305, because Electron's crypto library has no ChaCha20-Poly1305. Nonces are counters per derived key (frames: per generation, sender and fresh random session; direct and pairing: per direction), or a fresh key per seal (HPKE); frame version 2 and the direct and HPKE labels were bumped so an old-cipher peer is refused, not misread.
