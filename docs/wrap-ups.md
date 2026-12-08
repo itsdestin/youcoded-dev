@@ -1612,3 +1612,13 @@ recurred — the repetition is the data.
 - Destin's deck answers turned into cards #307-#330 plus notes on #3 (priority P2), #145, #197, #214, #272, #277 → card.
 - First summary called YouCoded a "wrapper" from docs; re-audited from code with fresh agents → dropped: my slip, the existing "counts and negatives require evidence" rule covers it.
 - deleted/merged: the answered deck moved to `docs/archive/design/2026-12-04-market-gap-review/`; a stale as-built copy deleted. No guidance removed (looked: nothing this session read was obsolete).
+
+## 2026-12-07 — cards #333 external-drive models and #334 drafter files, design to merge (youcoded#815, youcoded-dev#408 #409)
+- Option pictures had to be real screenshots, so the design choices were drawn in place on the real Local models screen behind a workbench-only `?edm=` switch and shot with explore + crop-shot (worked well; removed after the build) → no change: the deck rule already executes.
+- Destin found the worst bug by hand in a test copy: a model the engine can't read was retried ~4 times with a restarting loading bar; the engine's reason lived only in engine.log → applied: one load-failure classifier, no SDK retries for the local engine, bar never goes backwards (pinned by tests, youcoded#815).
+- A fresh independent final review found a real bug three earlier reviews missed (a poll stamped "models.ini written" without writing it, so a drive plugged in mid-run listed models that failed to send) plus a test-waits violation → applied in the same PR; no ladder change: the independent review step is what caught it.
+- `cards.mjs notice` kept only the last of repeated `--line` flags and a second call replaced the first group (3 extra calls, nearly lost two release lines); `walkthrough-check` on a growing deck needs the same file passed twice → card #19 progress.
+- Android Gradle blocked by an Alpine busybox pin mismatch (r31 vs r32), unrelated to this work → card #29 blocked note (needs a pin refresh and a phone).
+- Two before/after dev windows from the #334 comparison (offsets 170/180) ran ~15 hours unnoticed until worktree cleanup found their processes → dropped: my slip; the prune check is what surfaced it.
+- Destin's words filed: "a different session is already fixing the engine" (no card); memory-warning wording "good enough for now" → #333 progress note.
+- deleted/merged: the `?edm=` workbench switch and its mockup file; #334's stale rule line corrected rather than duplicated.
