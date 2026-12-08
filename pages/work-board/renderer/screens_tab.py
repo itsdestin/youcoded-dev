@@ -477,29 +477,47 @@ function buildChanges(){if(CL)return CL;
   const sits=[];SG.forEach(g=>g.states.forEach((st,i)=>{Object.values(st.ch||{}).forEach(t=>sortOut(t.changes||[]));if(stSince(st)!=='changed')return;const th=thOf(st);if(!th)return;sits.push({g,i,st,th,raw:st.ch[th].changes||[]})}));
   // WHY: a difference in the background of one picture is left out when another picture shows the same one in
   // view (Destin, 2026-11-05: "highlighting something in the blurred background that i cant even see")
-  const seen=new Set();sits.forEach(x=>x.raw.forEach(c=>{if(c.cat&&c.cat!=='hidden')seen.add(sigOf(c))}));
-  sits.forEach(x=>{x.raw.forEach(c=>{if(c.cat==='hidden'&&seen.has(sigOf(c)))c.cat=null});x.ch=x.raw.filter(c=>c.cat)});
+  // WHY by words, not by role (2026-12-08: "Add model folder" out of sight was listed apart from the same button in view):
+  // a line out of sight carries no role, so it never matched the button it is.
+  const wordsOf=c=>[c.kind,c.name||'',c.oldText||'',c.newText||''].join('|');
+  const seen=new Set();sits.forEach(x=>x.raw.forEach(c=>{if(c.cat&&c.cat!=='hidden')seen.add(wordsOf(c))}));
+  sits.forEach(x=>{x.raw.forEach(c=>{if(c.cat==='hidden'&&seen.has(wordsOf(c))){c.cat=null;x.shown=1}});x.ch=x.raw.filter(c=>c.cat)});
   const occ={},hidSig=new Set();sits.forEach((x,k)=>new Set(x.ch.filter(c=>SAID[c.cat]||c.cat==='hidden').map(c=>{const sg=sigOf(c);if(c.cat==='hidden')hidSig.add(sg);return sg})).forEach(sg=>(occ[sg]=occ[sg]||new Set()).add(k)));
   const wideSigs=Object.keys(occ).filter(sg=>occ[sg].size>=WIDE).sort((a,b)=>occ[b].size-occ[a].size);
   // WHY clusters: one edit shows as several lines (old words gone, new words there); lines found on nearly the
   // same set of pictures (4 in 5 shared) are one change
   const clusters=[];
-  wideSigs.forEach(sg=>{const A=occ[sg];const c=clusters.find(c=>{let n=0;A.forEach(k=>{if(c.at.has(k))n++});return n/(A.size+c.at.size-n)>=0.8});
+  // WHY also "mostly inside" (Destin, 2026-12-08: "the same single 'model folders' change is displayed 5 different ways"):
+  // one new section showed as five lines, each on a slightly different set of pictures (one cut off here, scrolled away
+  // there), so the 4-in-5 rule split it into several entries. A line whose pictures nearly all lie inside another
+  // line's pictures, of similar count, is the same change.
+  wideSigs.forEach(sg=>{const A=occ[sg];const c=clusters.find(c=>{let n=0;A.forEach(k=>{if(c.at.has(k))n++});const lo=Math.min(A.size,c.at.size),hi=Math.max(A.size,c.at.size);return n/(A.size+c.at.size-n)>=0.8||(n/lo>=0.8&&lo*3>=hi)});
     if(c){c.sigs.add(sg);A.forEach(k=>c.at.add(k))}else clusters.push({sigs:new Set([sg]),at:new Set(A)})});
   WIDESIG=new Set(wideSigs);
   const plainest=L=>L.slice().sort((a,b)=>(a.st.ph?1:0)-(b.st.ph?1:0)||a.ch.length-b.ch.length)[0];
   // a cluster of words no picture shows is the same kind of entry, listed last
-  const mk=c=>{const where=[...c.at].map(k=>sits[k]),hid=[...c.sigs].every(sg=>hidSig.has(sg));return {...plainest(where),type:hid?'unseen':'wide',where,keep:x=>x.cat&&c.sigs.has(sigOf(x))}};
+  const mk=c=>{const where=[...c.at].map(k=>sits[k]),hid=[...c.sigs].every(sg=>hidSig.has(sg));// WHY the picture with most of the change in view (2026-12-08: the tile showed the new section cut off at the bottom edge)
+    const inView=x=>new Set(x.ch.filter(r=>r.cat!=='hidden'&&r.box&&c.sigs.has(sigOf(r))).map(sigOf)).size,top=Math.max(...where.map(inView));
+    return {...plainest(where.filter(x=>inView(x)===top)),type:hid?'unseen':'wide',where,keep:x=>x.cat&&c.sigs.has(sigOf(x))}};
   const all=clusters.map(mk),wide=all.filter(e=>e.type==='wide'),unW=all.filter(e=>e.type==='unseen');
   const one=[],lay={},un={};NQUIET=0;
-  sits.forEach(x=>{const rest=x.ch.filter(keepOne);
+  // WHY a picture already in a wide change keeps no tile for its side effects (same report, 2026-12-08): the new section
+  // pushed everything below it down, so each of its eight screens also got a "things sit differently" tile, and a
+  // heading that became the new section's name read as a rewording. On a picture that is part of a wide change, what
+  // only moved or looks different, what is out of sight, and a "rewording" into words that change added, belong to it.
+  // "Words that change added" = words found, in any form (new, reworded into, scrolled, out of sight), on WIDE or more of its pictures.
+  const inWide=new Map();clusters.forEach(c=>{const n={};c.at.forEach(k=>new Set(sits[k].raw.map(r=>r.newText||r.name).filter(Boolean)).forEach(w=>n[w]=(n[w]||0)+1));const added=new Set(Object.keys(n).filter(w=>n[w]>=WIDE));c.at.forEach(k=>inWide.set(k,added))});
+  sits.forEach((x,k)=>{const add=inWide.get(k);// WHY "gone" too, where things scrolled: a button the new section pushed below the picture read as removed.
+    const pushed=add&&x.raw.some(r=>r.kind==='scrolled');
+    const mine=add?c=>keepOne(c)&&SAID[c.cat]&&!((c.kind==='text'||c.kind==='added')&&add.has(c.newText))&&!(pushed&&c.cat==='gone'):keepOne;const rest=x.ch.filter(mine);
+    if(add){if(rest.length)one.push({...x,type:'one',keep:mine});return}
     if(rest.some(c=>SAID[c.cat]))one.push({...x,type:'one',keep:keepOne});
     // WHY phones group by area, computers by screen: the phone layout was reworked everywhere at once, so one
     // phone picture per screen would be dozens of tiles all saying "things sit differently"
     else if(rest.some(c=>c.cat==='look')){const k=x.st.ph?'p|'+x.g.place:'d|'+x.g.id;(lay[k]=lay[k]||[]).push(x)}
     else if(rest.length){const k=[...new Set(rest.map(sigOf))].sort().join('\n');(un[k]=un[k]||[]).push(x)}
     // nothing left to say or point at: counted in the page's first line, not listed
-    else if(!x.ch.some(c=>SAID[c.cat]||c.cat==='hidden'))NQUIET++});
+    else if(!x.shown&&!x.ch.some(c=>SAID[c.cat]||c.cat==='hidden'))NQUIET++});
   const fullest=L=>L.slice().sort((a,b)=>b.ch.filter(c=>c.cat==='look').length-a.ch.filter(c=>c.cat==='look').length)[0];
   Object.values(lay).forEach(L=>one.push(L.length>1?{...fullest(L),type:'lay',where:L,keep:keepOne}:{...L[0],type:'one',keep:keepOne}));
   const unseen=unW.concat(Object.values(un).map(L=>L.length>1?{...plainest(L),type:'unseen',where:L,keep:keepOne}:{...L[0],type:'unseen',keep:keepOne}));
