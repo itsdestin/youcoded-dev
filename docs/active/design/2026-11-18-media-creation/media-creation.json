@@ -1039,48 +1039,49 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "Where should the Reading pill sit on the outlined reply?",
+   "headline": "Which Reading chip blends better into the reply?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "The pill hanging from the outline looked out of place: it didn't join the outline well and its spot felt wrong.",
-   "proposal": "Pick between two clearly different spots: across the top outline like a label on a box, or on its own line at the foot of the reply, with no border of its own.",
-   "checked": "Built into the real chat in the practice copy of the app on 2026-12-03, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light. A third spot, the reply's top corner, was dropped: the reply's corner is too rounded for a small pill to follow.",
+   "problem": "On wallpaper themes like Devil's Garden, the chip showed the wallpaper sharp through it while the reply around it is frosted, so it looked pasted on. It also sat high enough to crowd the message above.",
+   "proposal": "Keep the chip across the top outline, set lower so the outline runs through its upper third and it clears the message above. Make it either part of the reply's own frosted surface, or filled with the outline's yellow.",
+   "checked": "Built into the real chat in the practice copy of the app on 2026-12-08, photographed with the app's screenshot tool in Devil's Garden, Midnight, Light and Halftone Dimension.",
    "options": [
     {
-     "id": "edge",
-     "label": "Across the top outline",
-     "picture": "pictures/design10-media-read-aloud-edge.png",
-     "summary": "Look at the middle reply's top edge, near the right: the yellow outline runs into the pill's sides, like a label on a box.",
+     "id": "chip-reply",
+     "label": "Chip in the reply's own colour",
+     "recommended": true,
+     "picture": "pictures/design11-media-read-aloud-chip-reply.png",
+     "summary": "Look at the middle reply's top edge, near the right: the chip is the same frosted surface as the reply, with the yellow outline running round it.",
      "pros": [
-      "The outline and the pill read as one shape.",
-      "Nothing in the reply moves."
+      "Looks like a bump in the reply itself, same frost and colour.",
+      "The yellow outline carries on round the chip."
      ],
      "cons": [
-      "Half the pill sits above the reply. When two replies sit right on top of each other, it touches the one above."
+      "Quieter: it stands out less than the yellow one.",
+      "Two replies right on top of each other sit closer than the chip pokes up, so there it still touches the one above."
      ],
      "reuse": {
       "from": [
        "The outline from your pick",
+       "The reply's own surface",
        "The app's small tooltips"
       ],
       "new": [
-       "the Reading pill"
+       "the Reading chip"
       ]
      }
     },
     {
-     "id": "foot",
-     "label": "On a line at the foot of the reply",
-     "recommended": true,
-     "picture": "pictures/design10-media-read-aloud-foot.png",
-     "summary": "Look at the middle reply's bottom left: Reading, pause and stop sit on their own line inside the outline, with no border of their own.",
+     "id": "chip-yellow",
+     "label": "Chip filled with the outline's yellow",
+     "picture": "pictures/design11-media-read-aloud-chip-yellow.png",
+     "summary": "Look at the middle reply's top edge, near the right: the chip is solid yellow, like a knot tied in the outline.",
      "pros": [
-      "Nothing sticks out of the reply, and the outline is the only frame.",
-      "Nothing to line up with the outline, so it can't look out of place.",
-      "The reply's text doesn't move."
+      "Reads as part of the outline: one colour, one shape.",
+      "Easy to spot while scrolling."
      ],
      "cons": [
-      "The reply grows a line taller at the bottom while it reads.",
-      "Further from the top, where your eye starts."
+      "Louder than anything else on the reply.",
+      "Two replies right on top of each other sit closer than the chip pokes up, so there it still touches the one above."
      ],
      "reuse": {
       "from": [
@@ -1088,13 +1089,13 @@
        "The app's small tooltips"
       ],
       "new": [
-       "the Reading line"
+       "the Reading chip"
       ]
      }
     }
    ],
-   "reopened": "You said the pill's position and how it joins the outline need a lot of work, and it looked out of place.",
-   "reframed": "Two different spots for it, photographed in the real chat, instead of another adjustment of the same one."
+   "reopened": "You chose the chip across the top outline, but said its styling has to blend much better into the reply and its outline.",
+   "reframed": "Both chips now take on the reply's own surface or the outline's colour, sit lower, and clear the message above. Photographed in the real chat."
   },
   {
    "id": "Q-d-voice",
