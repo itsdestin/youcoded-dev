@@ -89,6 +89,31 @@ Pages session before touching the Pages area.
    on the next deck round.
 3. Sharing is built whole in the Pages work, not in two parts. Accounts is its own item (#340).
 
+## Decided by Destin, 2026-12-08 evening (sharing deck, design round)
+
+1. **#217 is built in the Pages work, now** (he picked "Build it here, now"). It is built as a
+   general "run untrusted web content at a separate address" piece, not a page-only one.
+2. **The marketplace is the primary way to share; private is the second way.** His words: "we're
+   building all of this far too narrowly for private sharing of pages. the whole point is for
+   pages to be shareable EITHER privately OR (and primarily) in the marketplace." Screens and
+   wording are written for both, public first.
+3. **A page published to the marketplace has a public link instead of a private one.** No
+   private-link control is shown for it.
+4. **A saved file carries a version count**, so a file saved again after changes can be told
+   from the earlier one.
+5. **"Make a page" becomes "Add a page"**, opening a menu: create one, browse pages on the
+   marketplace, add a private page from a link or file.
+6. **A page listing may be bundled with a plugin, connection or skill.** How the listing shows
+   that is to be designed; items in the permission boxes are to be clickable (view it, or ask
+   the assistant about it), like the skill details today. This touches the listing detail the
+   rebuild owns: Pages draws the page part and brings the bundle question to the marketplace
+   session.
+7. Picks: publishing in a stepped popup; sharing controls as one fold-out row (to be
+   simplified); listing in two columns (to be tightened, "so much dead space"); program warning
+   with the tick inside the warning box; update notice as a banner on the open page.
+8. He asked for an independent review of where the design is overcomplicated before building.
+   Running; results go on the next deck round.
+
 ## Marketplace session's reply, 2026-12-08
 
 - Adopted all three decisions (its commit `e1a30967c` on `session/marketplace-update-faults`).
