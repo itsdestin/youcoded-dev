@@ -4,7 +4,7 @@
   "out": "cc-workflows-messaging.html",
   "grows": true,
   "tag": "feature",
-  "stage": "design",
+  "stage": "before",
   "steps": [
     {
       "id": "P-1",
@@ -337,7 +337,6 @@
       "surface": "Chat",
       "path": "The card for a running Claude Code workflow",
       "headline": "Which card should a running workflow show in chat?",
-      "reopened": "You wanted to see it before choosing what the card offers; here are three drawn versions.",
       "today": "A running workflow is one line, \"Running a workflow\". Opened, it only says its result will appear when it finishes: no steps, no helpers, no way to stop it.",
       "checked": "Seen in the app with a real workflow from Claude Code 2.1.336, 2026-12-04.",
       "problem": "A workflow can run many helpers at once for minutes, and you can't tell how far along it is or which helper is stuck.",
@@ -452,8 +451,6 @@
       "surface": "Chat",
       "path": "The card that asks before a workflow runs",
       "headline": "Which approval card, and how does this relate to the workflow builder you planned?",
-      "reopened": "You chose to build the approval card, and asked where the earlier workflow builder stands and whether this overlaps.",
-      "reframed": "Today now tells the builder's story; the problem names where the two overlap; the options are the two approval cards, drawn.",
       "today": "Your workflow builder is unbuilt: on Oct 24 you folded Plans into it (a Workflows screen where you lay out rows of helpers and press Run). That four-phase plan still waits on your answer.",
       "checked": "Read the Oct 24 proposal and card #74, 2026-12-06.",
       "problem": "Claude Code's workflows already have that same shape: steps that run in order, helpers within a step at once. So the running card here IS the builder's run view, built first.",
@@ -485,6 +482,529 @@
           "cons": [
             "Easy to approve without looking."
           ]
+        }
+      ]
+    },
+    {
+      "id": "P-5",
+      "page": "What you asked for, and what you'll get",
+      "intro": "One row per thing you asked for. Tick it, or use the pencil to change it.",
+      "stage": "before"
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "What you asked for, and what you'll get",
+      "calls": [
+        {
+          "id": "A-1",
+          "call": "A held message shows as a card in chat, with Deny and Deliver.",
+          "why": "Built; now names the sender by your title.",
+          "decided": "youcoded doesn't really know how to handle either of claudes 'workflows' or cross-session messaging at all",
+          "more": {
+            "today": "The pop-up appeared only in terminal view; chat looked idle.",
+            "problem": "The session sat waiting and you could not tell why.",
+            "change": "A card in chat and on your phone."
+          },
+          "visual": true,
+          "picture": "pictures/held-titled.png"
+        },
+        {
+          "id": "A-2",
+          "call": "Messages to other sessions and looking them up are named for what they are.",
+          "why": "Built.",
+          "decided": "youcoded doesn't really know how to handle either of claudes 'workflows' or cross-session messaging at all",
+          "more": {
+            "today": "\"Sent a note to a helper\" and the bare word \"ListAgents\".",
+            "problem": "Read as if Claude was talking to its own helpers.",
+            "change": "\"Sent a message to …\", \"Looked up your other sessions\"."
+          },
+          "visual": true,
+          "picture": "pictures/session-message-and-workflow.png"
+        },
+        {
+          "id": "A-3",
+          "call": "A finished workflow's card shows its result first.",
+          "why": "Built; the script is folded away.",
+          "decided": "youcoded doesn't really know how to handle either of claudes 'workflows' or cross-session messaging at all",
+          "more": {
+            "today": "The card showed the raw script and never the result.",
+            "problem": "You could not read what the workflow found.",
+            "change": "Result as a plain list, then a closed Script section."
+          },
+          "visual": true,
+          "picture": "pictures/session-message-and-workflow.png"
+        },
+        {
+          "id": "A-4",
+          "call": "A running workflow shows every step, each helper as a row, and a Stop button.",
+          "why": "The Steps list you picked.",
+          "decided": "picked: Steps list",
+          "more": {
+            "today": "One line saying a workflow is running.",
+            "problem": "No progress, no helpers, no way to stop it from chat.",
+            "change": "Steps with Working / Done / Waiting, each helper's latest action and time."
+          },
+          "visual": true,
+          "picture": "pictures/wf-card-steps.png"
+        },
+        {
+          "id": "A-5",
+          "call": "A running workflow gets its own chip beside Subagents.",
+          "why": "Opens the same steps list in a popup.",
+          "decided": "picked: Its own chip; and \"need to think through how active worflows are displayed, and how this overlaps/interacts with existing subagents/specialists chips\"",
+          "more": {
+            "today": "Shown in no chip.",
+            "problem": "Scroll away and nothing says it is still running.",
+            "change": "\"Workflow · step 1 of 2\"; the Subagents chip keeps counting only Claude's own helpers."
+          },
+          "visual": true,
+          "picture": "pictures/wf-bar-own.png"
+        },
+        {
+          "id": "A-6",
+          "call": "Before a workflow runs, its card lists every step and helper above Yes / No.",
+          "why": "The Full list you picked.",
+          "decided": "picked: Full list",
+          "more": {
+            "today": "A bare Yes / No.",
+            "problem": "You approve a script you cannot read.",
+            "change": "Steps and helpers in plain words; the script stays folded."
+          },
+          "visual": true,
+          "picture": "pictures/wf-approve-full.png"
+        },
+        {
+          "id": "A-7",
+          "call": "Sessions are named by your titles, not codes like \"youcoded-dev-eb\".",
+          "why": "Sessions not open in YouCoded keep their code.",
+          "decided": "picked: Your titles",
+          "more": {
+            "today": "Claude Code's folder-plus-letters codes.",
+            "problem": "The code tells you nothing.",
+            "change": "Your session's title wherever a session is named."
+          },
+          "visual": true,
+          "picture": "pictures/msg-titles-delivery.png"
+        },
+        {
+          "id": "A-8",
+          "call": "The sender's card says what became of the message.",
+          "why": "Waiting for your OK there, delivered, declined, or expired.",
+          "decided": "picked: Show delivery",
+          "more": {
+            "today": "Always \"Sent\".",
+            "problem": "A held or declined message looked delivered.",
+            "change": "The card's line updates as Claude Code reports back."
+          },
+          "visual": true,
+          "picture": "pictures/msg-titles-delivery.png"
+        },
+        {
+          "id": "A-9",
+          "call": "A setting for messages from your other sessions.",
+          "why": "In Settings, Permissions; default unchanged.",
+          "decided": "picked: Ask, with a setting",
+          "more": {
+            "today": "Only in Claude Code's terminal settings.",
+            "problem": "Changing it needed the terminal.",
+            "change": "Four choices, matching Claude Code's own."
+          },
+          "visual": true,
+          "picture": "pictures/setting-session-messages.png"
+        },
+        {
+          "id": "A-10",
+          "call": "Messages from other sessions stay out of the chat for now.",
+          "why": "The bigger redesign is card #332.",
+          "decided": "keep hidden for now, but add a card to evenetually upgrade the ui/ux for cross-session messages and chats with multiple messengers/users",
+          "more": {
+            "today": "Hidden.",
+            "problem": "Nothing changes now, by your choice.",
+            "change": "Card #332 filed for chats with more than one sender."
+          }
+        },
+        {
+          "id": "A-11",
+          "call": "The workflow cards are built so your workflow builder can reuse them.",
+          "why": "Nothing extra to see now.",
+          "decided": "picked: One shared card",
+          "more": {
+            "today": "The builder plan is unanswered.",
+            "problem": "Two looks for one idea.",
+            "change": "The steps list and approval card are made to be reused by the builder's run view."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-6",
+      "page": "Every screen that changes",
+      "intro": "All the pictures in one place. Rough drawings in the real app; open one large, drag on it to comment.",
+      "stage": "before"
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "Every screen that changes",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "S-1",
+          "call": "Held message card",
+          "why": "Your title for the sender.",
+          "visual": true,
+          "picture": "pictures/held-titled.png",
+          "more": {
+            "today": "Pop-up only in terminal view.",
+            "change": "A card in chat."
+          }
+        },
+        {
+          "id": "S-2",
+          "call": "Messages sent to other sessions",
+          "why": "Your titles, and what became of each.",
+          "visual": true,
+          "picture": "pictures/msg-titles-delivery.png",
+          "more": {
+            "today": "\"Sent a note to a helper\".",
+            "change": "Named session and delivery state."
+          }
+        },
+        {
+          "id": "S-3",
+          "call": "A running workflow's card",
+          "why": "Steps, helpers, Stop.",
+          "visual": true,
+          "picture": "pictures/wf-card-steps.png",
+          "more": {
+            "today": "One closed line.",
+            "change": "The steps list."
+          }
+        },
+        {
+          "id": "S-4",
+          "call": "The Workflow chip's popup",
+          "why": "Same list as the chat card.",
+          "visual": true,
+          "picture": "pictures/wf-bar-own.png",
+          "more": {
+            "today": "No chip.",
+            "change": "A Workflow chip beside Subagents."
+          }
+        },
+        {
+          "id": "S-5",
+          "call": "Approving a workflow",
+          "why": "Steps above Yes / No.",
+          "visual": true,
+          "picture": "pictures/wf-approve-full.png",
+          "more": {
+            "today": "Bare Yes / No.",
+            "change": "The full list."
+          }
+        },
+        {
+          "id": "S-6",
+          "call": "A finished workflow",
+          "why": "Result first, script folded.",
+          "visual": true,
+          "picture": "pictures/session-message-and-workflow.png",
+          "more": {
+            "today": "Raw script.",
+            "change": "Result as a list."
+          }
+        },
+        {
+          "id": "S-7",
+          "call": "Settings, Permissions",
+          "why": "The new setting.",
+          "visual": true,
+          "picture": "pictures/setting-session-messages.png",
+          "more": {
+            "today": "Not there.",
+            "change": "One new row."
+          }
+        },
+        {
+          "id": "S-8",
+          "call": "On a phone",
+          "why": "The workflow card and chip.",
+          "visual": true,
+          "picture": "pictures/wf-phone.png",
+          "more": {
+            "today": "As on the computer, with nothing to see.",
+            "change": "Full-width card; the chip moves to the status bar's second row."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-7",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen, in order.",
+      "stage": "before"
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "What happens behind the scenes",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "B-1",
+          "call": "The app reads Claude Code's own live record of each workflow as it is written: which steps exist, which helpers started, finished, failed or were stopped.",
+          "why": "Nothing extra runs and nothing is sent anywhere.",
+          "more": {
+            "change": "The app reads Claude Code's own live record of each workflow as it is written: which steps exist, which helpers started, finished, failed or were stopped."
+          }
+        },
+        {
+          "id": "B-2",
+          "call": "Before it runs, the steps and helper names come from the workflow's script, the same way Claude Code's own approval dialog lists them.",
+          "why": "Helpers a script makes in a loop only appear once they start.",
+          "more": {
+            "change": "Before it runs, the steps and helper names come from the workflow's script, the same way Claude Code's own approval dialog lists them."
+          }
+        },
+        {
+          "id": "B-3",
+          "call": "Your titles come from matching Claude Code's small file for each running session (its code name and conversation) to your open sessions.",
+          "why": "Read only; never changed.",
+          "more": {
+            "change": "Your titles come from matching Claude Code's small file for each running session (its code name and conversation) to your open sessions."
+          }
+        },
+        {
+          "id": "B-4",
+          "call": "Claude Code's delivery notices, already written into the sending conversation, update the sender's card.",
+          "why": "They stay hidden as messages; only the card changes.",
+          "more": {
+            "change": "Claude Code's delivery notices, already written into the sending conversation, update the sender's card."
+          }
+        },
+        {
+          "id": "B-5",
+          "call": "Stop presses Claude Code's own keys for its workflow screen: open the list, stop the workflow, close it, checking the screen before each key.",
+          "why": "The same careful way the app already answers Claude Code's menus.",
+          "more": {
+            "change": "Stop presses Claude Code's own keys for its workflow screen: open the list, stop the workflow, close it, checking the screen before each key."
+          }
+        },
+        {
+          "id": "B-6",
+          "call": "The setting writes one line to Claude Code's settings file on this computer, the same line Claude Code's own settings screen writes.",
+          "why": "Your phone changes it on the computer.",
+          "more": {
+            "change": "The setting writes one line to Claude Code's settings file on this computer, the same line Claude Code's own settings screen writes."
+          }
+        },
+        {
+          "id": "B-7",
+          "call": "The rough drawings in this deck are removed; the chosen designs are rebuilt on real data.",
+          "why": "They never reach the real app.",
+          "more": {
+            "change": "The rough drawings in this deck are removed; the chosen designs are rebuilt on real data."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-8",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking.",
+      "stage": "before"
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "C-1",
+          "call": "On a phone the workflow card is full width and the Workflow chip moves to the status bar's second row.",
+          "why": "As the phone picture shows.",
+          "more": {
+            "change": "On a phone the workflow card is full width and the Workflow chip moves to the status bar's second row.",
+            "problem": "As the phone picture shows."
+          },
+          "visual": true,
+          "picture": "pictures/wf-phone.png"
+        },
+        {
+          "id": "C-2",
+          "call": "Stop asks once: \"Stop the workflow? Helpers still working end now; finished results are kept.\"",
+          "why": "A workflow can be expensive to restart.",
+          "more": {
+            "change": "Stop asks once: \"Stop the workflow? Helpers still working end now; finished results are kept.\"",
+            "problem": "A workflow can be expensive to restart."
+          }
+        },
+        {
+          "id": "C-3",
+          "call": "If Stop cannot work (Claude Code busy with another dialog), the card says so and offers terminal view.",
+          "why": "Never a button that silently does nothing.",
+          "more": {
+            "change": "If Stop cannot work (Claude Code busy with another dialog), the card says so and offers terminal view.",
+            "problem": "Never a button that silently does nothing."
+          }
+        },
+        {
+          "id": "C-4",
+          "call": "Each helper row shows its latest action, refreshed about once a second.",
+          "why": "Fast enough to follow, cheap to keep up.",
+          "more": {
+            "change": "Each helper row shows its latest action, refreshed about once a second.",
+            "problem": "Fast enough to follow, cheap to keep up."
+          }
+        },
+        {
+          "id": "C-5",
+          "call": "A finished workflow's chip reads \"Workflow done\" until the chat ends, like the Subagents chip's finished state.",
+          "why": "One behaviour across chips.",
+          "more": {
+            "change": "A finished workflow's chip reads \"Workflow done\" until the chat ends, like the Subagents chip's finished state.",
+            "problem": "One behaviour across chips."
+          }
+        },
+        {
+          "id": "C-6",
+          "call": "Two workflows at once: the chip reads \"2 workflows\" and its popup lists both.",
+          "why": "Rare, but must not hide one.",
+          "more": {
+            "change": "Two workflows at once: the chip reads \"2 workflows\" and its popup lists both.",
+            "problem": "Rare, but must not hide one."
+          }
+        },
+        {
+          "id": "C-7",
+          "call": "The approval card opens with the steps showing; Yes / No stay where they are today.",
+          "why": "You read before you approve.",
+          "more": {
+            "change": "The approval card opens with the steps showing; Yes / No stay where they are today.",
+            "problem": "You read before you approve."
+          }
+        },
+        {
+          "id": "C-8",
+          "call": "Delivery words: waiting for your OK in that session · delivered · declined in that session · expired, not delivered.",
+          "why": "Each matches a notice Claude Code really sends.",
+          "more": {
+            "change": "Delivery words: waiting for your OK in that session · delivered · declined in that session · expired, not delivered.",
+            "problem": "Each matches a notice Claude Code really sends."
+          }
+        },
+        {
+          "id": "C-9",
+          "call": "The new setting keeps Claude Code's default, \"Ask when their settings differ\", and applies to every session on this computer.",
+          "why": "Changing nothing unless you choose.",
+          "more": {
+            "change": "The new setting keeps Claude Code's default, \"Ask when their settings differ\", and applies to every session on this computer.",
+            "problem": "Changing nothing unless you choose."
+          }
+        },
+        {
+          "id": "C-10",
+          "call": "A workflow's helpers are not counted in the Subagents chip.",
+          "why": "Each chip counts one kind of thing.",
+          "more": {
+            "change": "A workflow's helpers are not counted in the Subagents chip.",
+            "problem": "Each chip counts one kind of thing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-9",
+      "page": "Checks",
+      "intro": "The checks I will run after building. Switch any off, or comment to add something it should look for.",
+      "stage": "before"
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "Checks I will run",
+      "calls": [
+        {
+          "id": "K-1",
+          "call": "Code review by a fresh reviewer",
+          "why": "It catches what the writer misses; this touches chat, settings and the status bar.",
+          "result": "run",
+          "more": {
+            "does": "Reads every change for mistakes and missed cases, then each finding is fixed or shown to you.",
+            "why": "It catches what the writer misses; this touches chat, settings and the status bar."
+          },
+          "check": "code-review"
+        },
+        {
+          "id": "K-2",
+          "call": "Row tracing",
+          "why": "Nothing you asked for gets lost between plan and build.",
+          "result": "run",
+          "more": {
+            "does": "Checks every row on these pages has something built behind it.",
+            "why": "Nothing you asked for gets lost between plan and build."
+          }
+        },
+        {
+          "id": "K-3",
+          "call": "The fresh grader",
+          "why": "An outside read of whether it matches what you approved.",
+          "result": "run",
+          "more": {
+            "does": "A reviewer with no context compares the built screens to these pages.",
+            "why": "An outside read of whether it matches what you approved."
+          }
+        },
+        {
+          "id": "K-4",
+          "call": "The done gate",
+          "why": "The finish line you set.",
+          "result": "run",
+          "more": {
+            "does": "Refuses to call it finished until you have gone through the after-build pages and changed nothing.",
+            "why": "The finish line you set."
+          }
+        },
+        {
+          "id": "K-5",
+          "call": "All automatic checks and new tests",
+          "why": "The basics; also guards these from breaking later.",
+          "result": "run",
+          "more": {
+            "does": "Every desktop check plus new tests for the workflow record, titles, delivery states and the setting.",
+            "why": "The basics; also guards these from breaking later."
+          }
+        },
+        {
+          "id": "K-6",
+          "call": "A real Claude Code run, free",
+          "why": "Proves it works against Claude Code itself, at no cost and without your account.",
+          "result": "run",
+          "more": {
+            "does": "A throwaway Claude Code with made-up answers: run a workflow, approve it, watch it, stop it from the card; hold, deliver and decline messages.",
+            "why": "Proves it works against Claude Code itself, at no cost and without your account."
+          }
+        },
+        {
+          "id": "K-7",
+          "call": "Fresh-eyes UX tester",
+          "why": "Off unless you want it; these screens follow existing helper cards closely.",
+          "result": "skip",
+          "more": {
+            "does": "Someone with no context tries the screens and reports confusion.",
+            "why": "Off unless you want it; these screens follow existing helper cards closely."
+          }
         }
       ]
     }
