@@ -1039,7 +1039,7 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "Which Reading chip blends better into the reply?",
+   "headline": "While a reply is read out loud, how does it show it, and where are pause and stop?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
    "problem": "On wallpaper themes like Devil's Garden, the chip showed the wallpaper sharp through it while the reply around it is frosted, so it looked pasted on. It also sat high enough to crowd the message above.",
    "proposal": "Keep the chip across the top outline, set lower so the outline runs through its upper third and it clears the message above. Make it either part of the reply's own frosted surface, or filled with the outline's yellow.",
@@ -1047,55 +1047,30 @@
    "options": [
     {
      "id": "chip-reply",
-     "label": "Chip in the reply's own colour",
+     "label": "Outline, and a Reading chip in the reply's colour",
      "recommended": true,
-     "picture": "pictures/design11-media-read-aloud-chip-reply.png",
-     "summary": "Look at the middle reply's top edge, near the right: the chip is the same frosted surface as the reply, with the yellow outline running round it.",
+     "picture": "pictures/design12-media-read-aloud-chip.png",
+     "summary": "The reply being read is outlined in yellow; a chip with Reading, pause and stop sits across its top outline, near the right.",
      "pros": [
-      "Looks like a bump in the reply itself, same frost and colour.",
-      "The yellow outline carries on round the chip."
+      "You can see which reply is playing at a glance.",
+      "The chip is the reply's own surface, so it looks part of it."
      ],
      "cons": [
-      "Quieter: it stands out less than the yellow one.",
-      "Two replies right on top of each other sit closer than the chip pokes up, so there it still touches the one above."
+      "When two replies sit right on top of each other, the chip touches the one above."
      ],
      "reuse": {
       "from": [
-       "The outline from your pick",
        "The reply's own surface",
        "The app's small tooltips"
       ],
       "new": [
-       "the Reading chip"
-      ]
-     }
-    },
-    {
-     "id": "chip-yellow",
-     "label": "Chip filled with the outline's yellow",
-     "picture": "pictures/design11-media-read-aloud-chip-yellow.png",
-     "summary": "Look at the middle reply's top edge, near the right: the chip is solid yellow, like a knot tied in the outline.",
-     "pros": [
-      "Reads as part of the outline: one colour, one shape.",
-      "Easy to spot while scrolling."
-     ],
-     "cons": [
-      "Louder than anything else on the reply.",
-      "Two replies right on top of each other sit closer than the chip pokes up, so there it still touches the one above."
-     ],
-     "reuse": {
-      "from": [
-       "The outline from your pick",
-       "The app's small tooltips"
-      ],
-      "new": [
+       "the outline while reading",
        "the Reading chip"
       ]
      }
     }
    ],
-   "reopened": "You chose the chip across the top outline, but said its styling has to blend much better into the reply and its outline.",
-   "reframed": "Both chips now take on the reply's own surface or the outline's colour, sit lower, and clear the message above. Photographed in the real chat."
+   "resolved": "Kept the chip in the reply's own colour, then tightened it: moved left off the reply's rounded corner so the outline runs straight into both sides, and evened the space inside it."
   },
   {
    "id": "Q-d-voice",
