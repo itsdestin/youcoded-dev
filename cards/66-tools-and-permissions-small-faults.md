@@ -41,3 +41,10 @@ From the 2026-10-16 document sweep
 - Bare Grep/Glob should not start from a huge non-git home folder; default to the project root (the 180-second deadline already shipped, #562). Sources: docs/active/specs/2026-08-17-search-scope-and-timeout-design.md, docs/active/plans/2026-08-17-search-scope-timeout-chunk-a.md
 - An `rm` command analyzer, and retiring the stale `PermissionOverrides` categories. Source: docs/active/investigations/2026-08-09-native-skip-permissions.md
 - Decide whether the native permission clocks (root ask: no timeout; helper ask: 5 minutes) should match the 2-hour Claude Code policy. Source: docs/archive/specs/2026-07-30-permission-ask-timeout-design.md
+
+From the 2026-12-07 harness review
+- (c) shipped: the normalisation pass (curly quotes, Unicode dashes, non-breaking and trailing spaces) landed in d8d04af8c. Still open for small models: (g) and (h) below.
+- (g) Several edits to one file in one step: today each change is a separate Edit call, each re-checked. Pi takes an array of edits matched against the original file; OpenCode offers apply_patch for GPT models.
+- (h) Catch back-and-forth stuck loops: the repeated-call check trips only when the SAME call repeats back to back, so "Read → same failing Edit → Read → same failing Edit" runs until the step limit. Wanted: trip when one failing call repeats within a short window (harness-session.ts, runOneTool's doom-loop check).
+- (i) WebFetch reads every page as UTF-8, so Latin-1 or Shift-JIS pages come back garbled (net-guard.ts readBodyCapped; the code already notes this); wanted: honour the page's declared character set.
+- (j) Web page fetches still run one at a time: reads and searches in one step now run together, but WebFetch was left out because in Ask first two fetches of one new website would show two cards. Wanted: run them together once that case asks once.
