@@ -14,8 +14,8 @@ vision: chat.steer.permissions, chat.converse.native
 work: session/66-passwordless-admin, session/66-search-root, session/66-image-cache-sweep
 ---
 Progress
-Done: Image-cache 90-day sweep merged (PR #772, c7485cd9e). Search-root branch dropped by Destin and deleted
-Next: Remaining card items as listed
+Done: Harness review 2026-12-07 merged (app PR #816, dc756d92e): empty-old_string Edit refused, UTF-8 Bash/Grep output, cut Reads no longer remembered as served, capacity refusals no longer spend the helper budget, Glob skips venv/__pycache__; lookups in one step now run together. (c) normalisation already shipped in d8d04af8c
+Next: Remaining items: (a), (b), (d), (e), (f) leftovers, and the 2026-12-07 additions (g)-(j)
 Blocked: Nothing
 
 Chats
