@@ -591,6 +591,197 @@
      "visual": true,
      "picture": "images/phone-menu/r3-cards.png"
     }
+   ],
+   "resolved": "\"Idle\" stays as ticked. The worded Details button is gone: each card now has an icon in the same square button as ✕, and which icon is the new question below."
+  },
+  {
+   "id": "PD-4",
+   "page": "Lining up the top bar",
+   "intro": "A wider range for the ☰, the dot gap on its own, and an icon for each card's details.",
+   "stage": "design"
+  },
+  {
+   "id": "R2-2",
+   "surface": "Phone layout",
+   "path": "The ☰ and the chat's name at the top",
+   "words": true,
+   "headline": "How should the ☰ line up with the chat's name and dots?",
+   "visual": true,
+   "picture": "images/phone-menu/r4-bar-top.png",
+   "caption": "Today's top bar (tops level), in the practice app.",
+   "today": "The ☰ sits at the left of the bar, then the chat's name with its status dots under it; the files and terminal buttons sit at the right.",
+   "checked": "Each option measured in the practice app pictures on 2026-12-08: the lined-up edges or middles land within one screen pixel.",
+   "problem": "The ☰, the name, the dots and the right-hand buttons each have their own top, middle and bottom, so no single line suits all of them.",
+   "proposal": "Pick the line that reads best to you; all five are built and pictured with the same dot gap.",
+   "reopened": "Tops level and centred both missed; the dots then sat too close. You asked for a wider range of alignments, and the dot gap is now its own question.",
+   "options": [
+    {
+     "id": "top",
+     "label": "Tops level",
+     "picture": "images/phone-menu/r4-bar-top.png",
+     "summary": "The ☰'s top line, the tops of the name's letters and the files button's top in one line.",
+     "pros": [
+      "What you described first."
+     ],
+     "cons": [
+      "The ☰ can look high next to small letters."
+     ]
+    },
+    {
+     "id": "name",
+     "label": "☰ centred on the name",
+     "picture": "images/phone-menu/r4-bar-name.png",
+     "summary": "The ☰'s middle line sits level with the middle of the name; the dots hang below.",
+     "pros": [
+      "The ☰ and the name read as one line, like most phone apps."
+     ],
+     "cons": [
+      "The dots sit below the ☰."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "block",
+     "label": "☰ centred on name and dots",
+     "picture": "images/phone-menu/r4-bar-block.png",
+     "summary": "The ☰ sits in the middle of the name and dots taken together.",
+     "pros": [
+      "Name and dots read as one block beside the ☰."
+     ],
+     "cons": [
+      "The ☰ sits lower than the name's line."
+     ]
+    },
+    {
+     "id": "dots",
+     "label": "☰ bottom level with the dots",
+     "picture": "images/phone-menu/r4-bar-dots.png",
+     "summary": "The ☰'s bottom line sits level with the dots; the name rises above.",
+     "pros": [
+      "The name sits highest in the bar."
+     ],
+     "cons": [
+      "The name is close to the top edge."
+     ]
+    },
+    {
+     "id": "buttons",
+     "label": "All centred on the right buttons",
+     "picture": "images/phone-menu/r4-bar-buttons.png",
+     "summary": "The ☰ and the name-and-dots block are both centred on the files and terminal buttons.",
+     "pros": [
+      "Everything on the bar shares one middle line."
+     ],
+     "cons": [
+      "The whole name sits a little lower."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R4-1",
+   "surface": "Phone layout",
+   "path": "The status dots under the chat's name",
+   "words": true,
+   "visual": true,
+   "headline": "How far below the name should the dots sit?",
+   "picture": "images/phone-menu/r4-dots-mid.png",
+   "caption": "The middle gap, in the practice app.",
+   "today": "The dots sit under the chat's name, starting under its first letter.",
+   "checked": "Measured in the practice app on 2026-12-08: about 5, 6 and 9 screen pixels between the bottom of the letters and the dots.",
+   "problem": "An earlier spacing was too far from the name and the last one too close.",
+   "proposal": "The middle gap, between the two you turned down.",
+   "options": [
+    {
+     "id": "tight",
+     "label": "Close",
+     "picture": "images/phone-menu/r4-dots-tight.png",
+     "summary": "About 5 pixels under the letters.",
+     "pros": [
+      "Name and dots read as one unit."
+     ],
+     "cons": [
+      "Nearest to the spacing you called too close."
+     ]
+    },
+    {
+     "id": "mid",
+     "label": "Middle",
+     "recommended": true,
+     "picture": "images/phone-menu/r4-dots-mid.png",
+     "summary": "About 6 pixels under the letters.",
+     "pros": [
+      "Between the two you turned down."
+     ],
+     "cons": [
+      "A small step from either."
+     ]
+    },
+    {
+     "id": "loose",
+     "label": "Roomy",
+     "picture": "images/phone-menu/r4-dots-loose.png",
+     "summary": "About 9 pixels under the letters.",
+     "pros": [
+      "Dots clearly apart from the letters."
+     ],
+     "cons": [
+      "Nearest to the spacing you called too far."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "R4-2",
+   "surface": "Full-screen menu",
+   "path": "The icon that opens a chat's Session details",
+   "words": true,
+   "visual": true,
+   "headline": "Which icon should open a chat's details?",
+   "picture": "images/phone-menu/r4-icon-tag.png",
+   "caption": "Cards with the tag icon, in the practice app.",
+   "today": "Each card has an icon at the top right that opens Session details (rename, tags, note, pin to top, mark complete), and ✕ beside it on open chats.",
+   "checked": "All three pictured in the practice app on 2026-12-08, Meadow Mist.",
+   "problem": "The ⋯ did not say what it opened, and the worded button did not fit the app's look.",
+   "proposal": "The tag: Resume's own icon for this same popup, so both lists use one mark.",
+   "options": [
+    {
+     "id": "tag",
+     "label": "Tag",
+     "recommended": true,
+     "picture": "images/phone-menu/r4-icon-tag.png",
+     "summary": "The tag icon Resume's cards already use to open this popup.",
+     "pros": [
+      "Same mark as Resume, so people learn it once."
+     ],
+     "cons": [
+      "Says tags more than rename or complete."
+     ]
+    },
+    {
+     "id": "info",
+     "label": "Info circle",
+     "picture": "images/phone-menu/r4-icon-info.png",
+     "summary": "The ⓘ icon.",
+     "pros": [
+      "Widely read as details."
+     ],
+     "cons": [
+      "In this app ⓘ opens a help explainer elsewhere."
+     ]
+    },
+    {
+     "id": "sliders",
+     "label": "Sliders",
+     "picture": "images/phone-menu/r4-icon-sliders.png",
+     "summary": "Three slider lines, a settings mark.",
+     "pros": [
+      "Reads as change settings for this chat."
+     ],
+     "cons": [
+      "New to the app; used nowhere else."
+     ]
+    }
    ]
   },
   {
@@ -655,49 +846,6 @@
      "picture": "images/phone-menu/r2-past-top.png"
     }
    ]
-  },
-  {
-   "id": "R2-2",
-   "surface": "Phone layout",
-   "path": "The ☰ and the chat's name at the top",
-   "words": true,
-   "headline": "How should the ☰ line up with the chat's name?",
-   "visual": true,
-   "picture": "images/phone-menu/r3-bar-top.png",
-   "caption": "The top bar with the dots tucked back under the name, in the practice app.",
-   "today": "The dots now sit right under the name again, as you settled earlier; a later pass had dropped the nudge that kept them there. The ☰ still lines up as before.",
-   "checked": "Pictured in the practice app on 2026-12-08, Meadow Mist, both alignments.",
-   "problem": "The ☰ is thinner and smaller than the name, so even with tops level it can look higher than the words.",
-   "proposal": "Keep the tops level, as you asked earlier, now exact to the pixel.",
-   "options": [
-    {
-     "id": "top",
-     "label": "Tops level",
-     "recommended": true,
-     "picture": "images/phone-menu/r3-bar-top.png",
-     "summary": "The ☰'s top line, the name's letter tops and the files button's top in one line.",
-     "pros": [
-      "What you described earlier.",
-      "Lines up with the buttons at the right."
-     ],
-     "cons": [
-      "The ☰ can still look a little high next to small letters."
-     ]
-    },
-    {
-     "id": "center",
-     "label": "☰ centred beside name and dots",
-     "picture": "images/phone-menu/r3-bar-center.png",
-     "summary": "The ☰ drops 3px and the name rises 3px, so the ☰ sits in the middle of the name and its dots.",
-     "pros": [
-      "Reads as one block, the usual phone look."
-     ],
-     "cons": [
-      "The ☰ no longer lines up with the files button's top."
-     ]
-    }
-   ],
-   "reopened": "Both alignments left the status dots too far below the name; you had settled on dots tucked close under it."
   },
   {
    "id": "N-3",
