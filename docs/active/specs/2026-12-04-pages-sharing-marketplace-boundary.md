@@ -56,8 +56,10 @@ layout, and bringing Create your own / History / updates to every other kind.
 - A private listing never enters the catalog, search, ranking, votes or counts, and always
   carries the step-0 label.
 - A private listing later published publicly keeps its `basedOn` chain.
-- "Who I've shared it with" kept on the sharer's device avoids both the hosting cost/risk
-  question (Destin, 2026-10-24) and `PRIVACY.md`'s nothing-reported-without-sign-in promise.
+- Carrier: a link kept on the sharer's own GitHub (Destin, 2026-12-08), with "save as a file"
+  as the fallback.
+- No "who I've shared it with" list (Destin, 2026-12-08: "just drop the list"). Nothing about
+  recipients is recorded anywhere.
 
 ## Where the code goes, so the rebuild moves a mount point and untangles nothing
 
@@ -74,10 +76,15 @@ No dependency either way. Pages merging first is fine; the rebuild adapts to wha
 apps deck puts installed apps in the same place as Pages, the marketplace session comes to the
 Pages session before touching the Pages area.
 
-## Open, for Destin (to be asked on the sharing deck)
+## Decided by Destin, 2026-12-08 (sharing deck)
 
-1. The step-0 label: "Not checked" (the app's word today, and the ladder's) or "Not reviewed"
-   (his 2026-10-24 words). "Reviewed" is the ladder's AI-review step, so one word should mean
-   one thing.
-2. Whether PUBLIC sharing of pages waits for the walled-off address (#217). The marketplace
-   design says it does; programs in shared pages make that matter more.
+1. **The step-0 label is "Not reviewed"**, everywhere, not only on pages. The marketplace's
+   "Not checked" is renamed to match, and the ladder's later "Reviewed (by an AI)" step needs a
+   different name so one word means one thing. Naming that later step is the marketplace
+   rebuild's call.
+2. **Public sharing and #217:** asked whether public sharing waits for the walled-off address,
+   he wrote "we should build this entire thing in its final state. dont want to wait around or
+   redo things layter". Read as: nothing is staged or gated, and whatever public sharing needs
+   to be safe is built with it. Whether that pulls #217 into the Pages work is being confirmed
+   on the next deck round.
+3. Sharing is built whole in the Pages work, not in two parts. Accounts is its own item (#340).
