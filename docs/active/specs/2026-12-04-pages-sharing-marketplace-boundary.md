@@ -122,3 +122,29 @@ Pages session before touching the Pages area.
 - Its view on #217: Pages builds it with public sharing, as a general "run untrusted web content
   at a separate address" piece (full open-source apps shown in a panel will need the same wall),
   not a page-only one. Destin's to confirm on the sharing deck.
+
+## Marketplace session's reply, 2026-12-08 evening
+
+- All four points adopted. Bundles are already decided by Destin in words (marketplace-complete
+  deck, 2026-11-14): "page" is a part type; a listing with one part is named by it (a Page), with
+  several it is a Plugin. Rating, comments, reports and the safety verdict belong to the whole
+  listing. A person may take only the parts they want. A part shown outside its listing says
+  "Part of X".
+- Every listing uses the same sections in this order: preview · What it does · What's inside ·
+  What this can do · Needs · Works with · What changed · What we checked.
+- Rows under What's inside and What this can do can be opened to view or to ask the assistant
+  (his words on the sharing deck; now a rule for every kind).
+- The layout of the listing detail is the marketplace session's to draw later. Pages draws the
+  page-only listing and "the page's row and what opening it shows" inside a Plugin, never a
+  whole-listing layout choice, and does not ask whether bundles exist or whether a page can be
+  taken alone (both yes). Pages sends it his picks.
+
+## Independent review, 2026-12-08 (asked for by Destin; findings go to him on the deck)
+
+Main points: Share asks one thing, "Who can get this?", with two answers (everyone / only people
+I send it to); a file is a way of carrying a private page, not a third place. Publishing
+publicly retires the private link. The app numbers saved files itself, bumping only when the
+fingerprint changed (keeps "versions are never compared" true). One Update button when the copy
+is unchanged. Install is the one big button. The program warning is read on the listing and at
+first open, not also at install. "Not reviewed" once per screen. The update banner gets Later;
+on a phone it opens a sheet. A public page needs "Remove from marketplace". None decided yet.
