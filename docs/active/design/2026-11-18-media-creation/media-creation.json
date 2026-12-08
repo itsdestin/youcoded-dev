@@ -1039,21 +1039,65 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "Where should the Reading chip sit on the reply?",
+   "headline": "How deep should the outline cut across the Reading chip?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "Sitting across the reply's top edge near the right, the chip still looks wrong on the message.",
-   "proposal": "Same chip, three different spots: inside the reply's top corner, across its bottom edge, or across its top edge at the start. If none is right, say what bothers you in the comment box.",
+   "problem": "The chip is in the right spot, across the top outline at the right, but how it sits on that line still looks off.",
+   "proposal": "Same chip, same spot. Only how deep the outline runs across it changes: through its middle, through its upper third, or along its top edge. Anything else that looks off, say so in the comment box.",
    "checked": "Built into the real chat in the practice copy of the app on 2026-12-08, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
    "options": [
     {
-     "id": "inside",
-     "label": "Inside the reply's top corner",
-     "recommended": true,
-     "picture": "pictures/design13-media-read-aloud-inside.png",
-     "summary": "Look at the middle reply's top right: the chip sits inside the reply, clear of the outline, with a thin yellow edge.",
+     "id": "center",
+     "label": "Outline through its middle",
+     "picture": "pictures/design14-media-read-aloud-center.png",
+     "summary": "Look at the middle reply's top right: half the chip sits above the reply, half inside, and the outline runs through its middle.",
      "pros": [
-      "Never touches the outline or any other message.",
-      "Nothing to line up, so it can't look stuck on."
+      "Most like a label tied onto the outline.",
+      "Nothing in the reply moves."
+     ],
+     "cons": [
+      "Sticks up highest: in Light it touches the message above."
+     ],
+     "reuse": {
+      "from": [
+       "The reply's own surface",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the outline while reading",
+       "the Reading chip"
+      ]
+     }
+    },
+    {
+     "id": "third",
+     "label": "Outline through its upper third (as you last saw it)",
+     "picture": "pictures/design14-media-read-aloud-third.png",
+     "summary": "Look at the middle reply's top right: the chip sits mostly inside, and the outline runs through its upper third.",
+     "pros": [
+      "Clears the message above.",
+      "Nothing in the reply moves."
+     ],
+     "cons": [
+      "Can still touch a reply right on top of it."
+     ],
+     "reuse": {
+      "from": [
+       "The reply's own surface",
+       "The app's small tooltips"
+      ],
+      "new": [
+       "the outline while reading",
+       "the Reading chip"
+      ]
+     }
+    },
+    {
+     "id": "below",
+     "label": "Resting just under the outline",
+     "picture": "pictures/design14-media-read-aloud-below.png",
+     "summary": "Look at the middle reply's top right: the chip's top edge sits on the outline and the rest hangs inside the reply.",
+     "pros": [
+      "Nothing sticks out above the reply, so it never touches another message."
      ],
      "cons": [
       "The reply's text moves down a little when reading starts, and back when it stops."
@@ -1068,57 +1112,10 @@
        "the Reading chip"
       ]
      }
-    },
-    {
-     "id": "bottom",
-     "label": "Across the bottom edge",
-     "picture": "pictures/design13-media-read-aloud-bottom.png",
-     "summary": "Look at the middle reply's bottom left: the chip sits across its bottom outline, mostly inside.",
-     "pros": [
-      "Nothing in the reply moves.",
-      "Out of the way of the reply's first words."
-     ],
-     "cons": [
-      "Pokes a little into the gap below; can touch a reply right underneath.",
-      "Further from where your eye starts reading."
-     ],
-     "reuse": {
-      "from": [
-       "The reply's own surface",
-       "The app's small tooltips"
-      ],
-      "new": [
-       "the outline while reading",
-       "the Reading chip"
-      ]
-     }
-    },
-    {
-     "id": "left",
-     "label": "Across the top edge, at the start",
-     "picture": "pictures/design13-media-read-aloud-left.png",
-     "summary": "Look at the middle reply's top left: the chip sits across its top outline, at the start of the reply.",
-     "pros": [
-      "Nothing in the reply moves.",
-      "Right where your eye starts reading."
-     ],
-     "cons": [
-      "Pokes a little above the reply; can touch a reply right on top of it."
-     ],
-     "reuse": {
-      "from": [
-       "The reply's own surface",
-       "The app's small tooltips"
-      ],
-      "new": [
-       "the outline while reading",
-       "the Reading chip"
-      ]
-     }
     }
    ],
-   "reopened": "You said you still don't like how the Reading chip sits on the reply.",
-   "reframed": "Three different spots for the same chip, photographed in the real chat, instead of another tweak to the last one."
+   "reopened": "You said the chip stays across the top outline at the right, and only how it sits there needs refining.",
+   "reframed": "The same chip in the same spot at three depths on the outline, photographed in the real chat. The other spots are gone."
   },
   {
    "id": "Q-d-voice",
