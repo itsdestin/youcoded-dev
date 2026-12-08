@@ -75,6 +75,15 @@ also carry settings are Setups (#63 i; `HarnessManifest`).
   and tool servers per project. Its switches and this design's part on/off become one thing:
   downloaded → on everywhere → on in this project. PR #571 is rebased onto the foundation's
   install record and finished inside this workstream, not shipped beside it.
+- **Items inside a listing can be opened** (Destin, 2026-12-08, Pages sharing deck: "like
+  skills pages, i should be able to click some of these subcomponents and view them myself or
+  ask the assistant about them"). Every row under "What's inside" and "What this can do" opens
+  to show the thing itself (the skill's text, the page, the connection's address, the program)
+  and offers "Ask the assistant about this". A page bundled with a skill or connection is the
+  several-parts case above ("we need to think through how that ux looks/feels"): the listing is
+  a Plugin, the page is one row under "What's inside", and it can be taken alone. How the
+  listing detail is laid out is not drawn yet and belongs to this work; the Pages session draws
+  only the page part and passes his picks here.
 - **A single skill can be its own listing** (deck S-1) — a listing with one part.
 - **Collections hold parts as well as listings, from any mix of listings** (deck S-1: "skills
   only, for example"). Everyone gets a default collection, **Favorites**, and can make more.
@@ -243,8 +252,13 @@ connection asks again (section 6). Data (`data.json`) is never part of a listing
 replaced by an update. Shared Pages run behind the separate walled address (#217). Asked on
 2026-12-08 whether public sharing waits for it, Destin wrote "we should build this entire thing
 in its final state. dont want to wait around or redo things layter": nothing is staged, and
-what public sharing needs to be safe is built with it. Whether #217 is built inside the Pages
-work is being confirmed by the Pages session. Built-in Pages (Office, Automations) are `origin: builtin`.
+what public sharing needs to be safe is built with it. He then confirmed (2026-12-08 evening) that #217
+is built in the Pages work, now, as a general "run untrusted web content at a separate address"
+piece that full open-source apps shown in a panel reuse. Also decided that evening: the
+marketplace is the primary way to share a page and private sharing the second ("EITHER privately
+OR (and primarily) in the marketplace"); a publicly published page has a public link and no
+private-link control; "Make a page" becomes "Add a page", whose middle choice opens this
+marketplace filtered to pages. Built-in Pages (Office, Automations) are `origin: builtin`.
 
 ## 4. Finding things
 

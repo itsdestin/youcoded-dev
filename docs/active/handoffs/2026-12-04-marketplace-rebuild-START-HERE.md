@@ -78,6 +78,11 @@ A fourth deck (`marketplace-vision-check`) was withdrawn unanswered and is in
   staged behind the walled-off address (#217): "we should build this entire thing in its final
   state". Private sharing records nothing about recipients. Sharing is built whole in the Pages
   work; accounts is its own card (#340).
+- 2026-12-08 evening, same deck: #217 is built in the Pages work now, as a general piece apps
+  reuse. The marketplace is the primary way to share a page. Rows inside a listing (parts,
+  abilities) can be opened to view the thing or ask the assistant about it. A page bundled with
+  a skill or connection is this design's several-parts listing; the listing-detail layout is
+  still undrawn and is this work's. "Add a page" opens the marketplace filtered to pages.
 - After the foundation: finding and top spots, then trust, then Pages and new kinds
   (provisional, per the standing instruction).
 
