@@ -667,6 +667,14 @@ export function compareRun(run, { beforeLabel, afterLabel } = {}) {
     const rel = (side, p) => (p ? join(side, name, `${theme}.png`) : undefined);
     const entry = { name, theme };
     if (failA.get(key)) { screens.push({ ...entry, status: 'failed', reason: `after: ${failA.get(key)}` }); continue; }
+    // WHY first, before any comparing (run 3, 2026-12-08: 303 of 362 "changed" pictures were screens the list marks
+    // new): the release's practice page still opens for a state it has never heard of and shows its plain page, so
+    // a new notice was compared with an empty page and read as a change, or failed on a button the release lacks.
+    // A screen the list marks new is NEW whatever the release side managed to photograph.
+    if (newA.get(key) === 'after' && A.has(key)) {
+      const label = beforeLabel ?? meta.before?.label ?? 'the before side', what = wnA.get(key);
+      screens.push({ ...entry, status: 'new', reason: `new since ${label}`, ...(what ? { whatsNew: what } : {}), after: rel('after', true) }); continue;
+    }
     // WHY two kinds of release failure (2026-11-08 review): a release that has no way to open a screen (its code
     // predates the screen's photo switch, or the part is not in it) can never be pictured — that is "no release
     // picture", with the real reason. A time-out or a crash is a failed picture, to take again.
@@ -735,7 +743,10 @@ export function compareRun(run, { beforeLabel, afterLabel } = {}) {
       const b2 = side(B2, 'before-2'), a2 = side(A2, 'after-2');
       if (b2.png.width === a2.png.width && b2.png.height === a2.png.height) {
         const r2 = compareScreen(b2, a2, scale, {}, { ignoreCaret: name.startsWith('office/') ? 'line' : name.startsWith('chat/terminal') ? 'block' : false, els: [...(b2.elements ?? []), ...(a2.elements ?? [])] });
-        if (!r2.changes.length && !r2.shift) { r.unstable = (r.unstable ?? 0) + r.changes.length + (r.shift ? 1 : 0); r.changes = []; r.shift = 0; r.mask = null; }
+        // WHY the words below the fold vote too (run 3, 2026-12-08: the new "Model folders" section, below the fold of
+        // local model settings, was wiped as a passing moment because this second look only compared what is in view).
+        const hid2 = hiddenChanges(b2, a2, panB.get(key), panA.get(key), vp.w, vp.h);
+        if (!r2.changes.length && !r2.shift && !hid2.length) { r.unstable = (r.unstable ?? 0) + r.changes.length + (r.shift ? 1 : 0); r.changes = []; r.shift = 0; r.mask = null; }
       }
     }
     const row = { ...entry, status: r.changes.length || r.shift ? 'changed' : 'unchanged', before: rel('before', true), after: rel('after', true), scale, ...(r.shift ? { shift: { y: r.shift, ...(r.shiftFromY ? { fromY: r.shiftFromY } : {}) } } : {}), changes: r.changes, ...(r.unstable ? { unstable: r.unstable } : {}), ...(inside.outside ? { outside: inside.outside } : {}), ...(edge.edge ? { edge: edge.edge } : {}) };
