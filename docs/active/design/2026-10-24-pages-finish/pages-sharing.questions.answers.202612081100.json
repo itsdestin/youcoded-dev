@@ -1,0 +1,172 @@
+{
+ "deck": "pages-sharing",
+ "started": "2026-12-08T10:54:32.859Z",
+ "submitted": "2026-12-08T11:00:00Z",
+ "cur": 2,
+ "answers": {
+  "Q-startover": {
+   "v": "pick",
+   "pick": "build",
+   "t": 1796727295174,
+   "seconds": 11,
+   "theme": "devils-garden"
+  },
+  "S-instructions": {
+   "v": "yes",
+   "t": 1796727295174,
+   "seconds": 11,
+   "theme": "devils-garden"
+  },
+  "S-what": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "S-programs": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "S-updates": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "S-own": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "S-prepare": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "S-later": {
+   "v": "yes",
+   "t": 1796727334079,
+   "seconds": 4,
+   "theme": "devils-garden"
+  },
+  "Q-private-how": {
+   "v": "pick",
+   "pick": "github-link",
+   "t": 1796727599543,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "Q-private-who": {
+   "v": "other",
+   "t": 1796727599543,
+   "note": "just drop the list",
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "Q-size": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1796727599543,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "Q-public-wait": {
+   "note": "we should build this entire thing in its final state. dont want to wait around or redo things layter",
+   "t": 1796727599543,
+   "v": "other",
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "Q-label": {
+   "v": "pick",
+   "pick": "not-reviewed",
+   "t": 1796727599543,
+   "seconds": 19,
+   "theme": "devils-garden"
+  },
+  "S-step5-what": {
+   "v": "yes",
+   "t": 1796727590650,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "S-step5-approvals": {
+   "v": "yes",
+   "t": 1796727590650,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "S-step5-said": {
+   "v": "yes",
+   "t": 1796727590650,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "S-step5-google": {
+   "v": "yes",
+   "t": 1796727590650,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "Q-step5-where": {
+   "v": "pick",
+   "pick": "own-item",
+   "t": 1796727590650,
+   "seconds": 14,
+   "theme": "devils-garden"
+  },
+  "L-step5-gaps": {
+   "v": "skip",
+   "seconds": 14,
+   "theme": "devils-garden",
+   "t": 1796727590650
+  },
+  "L-step5-open": {
+   "v": "skip",
+   "seconds": 14,
+   "theme": "devils-garden",
+   "t": 1796727590650
+  }
+ },
+ "built": {
+  "at": "2026-12-08T10:53:44Z",
+  "branch": "session/90-pages-finish",
+  "commit": "3e0b6e9160a950fbbef4e533fd97ebfb442474d6",
+  "spec_sha256": "f856dfc85afde01504ddafb4c73735c22f3e35d8b2019e34b6a3702acfaf1aaa",
+  "spec_dirty": false,
+  "ids": [
+   "Q-startover",
+   "S-instructions",
+   "S-what",
+   "S-programs",
+   "S-updates",
+   "S-own",
+   "S-prepare",
+   "S-later",
+   "S-github",
+   "S-notreviewed",
+   "S-permissions",
+   "S-private",
+   "Q-private-how",
+   "Q-private-who",
+   "Q-size",
+   "Q-public-wait",
+   "Q-label",
+   "Q-data",
+   "Q-automations",
+   "Q-edited",
+   "Q-picture",
+   "S-step5-what",
+   "S-step5-approvals",
+   "S-step5-said",
+   "S-step5-google",
+   "L-step5-gaps",
+   "L-step5-open",
+   "Q-step5-where"
+  ]
+ }
+}
