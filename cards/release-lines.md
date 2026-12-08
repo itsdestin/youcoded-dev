@@ -140,3 +140,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#815 new | Use local models stored on an external drive or any folder, choose where downloads go, and see drive models greyed out while it is unplugged.
 - youcoded#815 new | A local model that can't load now says why once, instead of retrying with a restarting loading bar.
 - youcoded#815 new | Drafter helper files no longer show up as fake versions of a model, and the chat memory warning no longer spills out of its label.
+- youcoded#816 fixes | The assistant on YouCoded's own engine finishes multi-search steps faster: reads and searches it asks for together now run at the same time.
+- youcoded#816 fixes | Fixed: an edit request with nothing to match could scramble a whole file; it is now refused.
+- youcoded#816 fixes | Fixed: long command output in other languages or with emoji no longer shows stray � characters.
