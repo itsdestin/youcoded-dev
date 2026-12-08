@@ -1,143 +1,114 @@
 {
  "deck": "pages-sharing",
- "started": "2026-12-08T10:54:32.859Z",
- "submitted": "2026-12-08T11:00:00Z",
- "cur": 2,
+ "started": "2026-12-08T22:21:38.045Z",
+ "submitted": "2026-12-08T22:32:08Z",
+ "cur": 3,
  "answers": {
-  "Q-startover": {
-   "v": "pick",
-   "pick": "build",
-   "t": 1796727295174,
-   "seconds": 11,
-   "theme": "devils-garden"
-  },
-  "S-instructions": {
-   "v": "yes",
-   "t": 1796727295174,
-   "seconds": 11,
-   "theme": "devils-garden"
-  },
-  "S-what": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "S-programs": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "S-updates": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "S-own": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "S-prepare": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "S-later": {
-   "v": "yes",
-   "t": 1796727334079,
-   "seconds": 4,
-   "theme": "devils-garden"
-  },
-  "Q-private-how": {
-   "v": "pick",
-   "pick": "github-link",
-   "t": 1796727599543,
-   "seconds": 19,
-   "theme": "devils-garden"
-  },
-  "Q-private-who": {
-   "v": "other",
-   "t": 1796727599543,
-   "note": "just drop the list",
-   "seconds": 19,
-   "theme": "devils-garden"
-  },
-  "Q-size": {
-   "v": "pick",
-   "pick": "all",
-   "t": 1796727599543,
-   "seconds": 19,
-   "theme": "devils-garden"
-  },
   "Q-public-wait": {
-   "note": "we should build this entire thing in its final state. dont want to wait around or redo things layter",
-   "t": 1796727599543,
-   "v": "other",
-   "seconds": 19,
-   "theme": "devils-garden"
-  },
-  "Q-label": {
    "v": "pick",
-   "pick": "not-reviewed",
-   "t": 1796727599543,
-   "seconds": 19,
+   "pick": "build-it",
+   "t": 1796768556686,
+   "note": "still slightly confused by what we're doing. please work with an independent reviewer to see where we're overcomplicating and if there are any ways to improve our design before building",
+   "seconds": 59,
    "theme": "devils-garden"
   },
-  "S-step5-what": {
-   "v": "yes",
-   "t": 1796727590650,
-   "seconds": 14,
-   "theme": "devils-garden"
-  },
-  "S-step5-approvals": {
-   "v": "yes",
-   "t": 1796727590650,
-   "seconds": 14,
-   "theme": "devils-garden"
-  },
-  "S-step5-said": {
-   "v": "yes",
-   "t": 1796727590650,
-   "seconds": 14,
-   "theme": "devils-garden"
-  },
-  "S-step5-google": {
-   "v": "yes",
-   "t": 1796727590650,
-   "seconds": 14,
-   "theme": "devils-garden"
-  },
-  "Q-step5-where": {
+  "Q-d-publish": {
    "v": "pick",
-   "pick": "own-item",
-   "t": 1796727590650,
-   "seconds": 14,
+   "pick": "popup",
+   "t": 1796768725672,
+   "seconds": 85,
    "theme": "devils-garden"
   },
-  "L-step5-gaps": {
-   "v": "skip",
-   "seconds": 14,
-   "theme": "devils-garden",
-   "t": 1796727590650
+  "Q-d-settings": {
+   "v": "pick",
+   "pick": "fold",
+   "t": 1796768725672,
+   "note": "i think we can clean up/simplify this ux a bit. also, there will be no need for private link sharing if a page has been uploaded/shared to the broader marketplace. at that point, private link can be replaced with a public link. also \"save as file\" variants should still have a way to count versions if i change the page and re-download later. ",
+   "seconds": 85,
+   "theme": "devils-garden"
   },
-  "L-step5-open": {
-   "v": "skip",
-   "seconds": 14,
-   "theme": "devils-garden",
-   "t": 1796727590650
+  "Q-d-listing": {
+   "v": "pick",
+   "pick": "columns",
+   "t": 1796769102144,
+   "note": "we can clean this up significantly. also, a page can be bundled with a plugin/mcp/etc in theory in the marketplace, so we need to think through how that ux looks/feels.",
+   "marks": [
+    {
+     "pic": "option columns",
+     "x": 22.9,
+     "y": 37,
+     "w": 38.8,
+     "h": 8.8,
+     "text": "so mcuh dead space"
+    },
+    {
+     "pic": "option columns",
+     "x": 40.8,
+     "y": 26.3,
+     "w": 36.9,
+     "h": 10.1,
+     "text": "dead spcaeeee"
+    },
+    {
+     "pic": "option columns",
+     "x": 56.2,
+     "y": 62.8,
+     "w": 21.7,
+     "h": 18.6,
+     "text": "better ux here. like skills pages, i should be able to click some of these subcomponenets and view them myself or ask the assistant about them"
+    }
+   ],
+   "seconds": 125,
+   "theme": "devils-garden"
+  },
+  "Q-d-install": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1796769102144,
+   "note": "i think \"create a page\" should become \"add a page\" with a new menu/popup that lets you choose to 1) create a page, 2) browse pages on the marketplace, 3) add a private page via a link/file download. ",
+   "seconds": 125,
+   "theme": "devils-garden"
+  },
+  "Q-d-firstrun": {
+   "marks": [
+    {
+     "pic": "option tick",
+     "x": 46.3,
+     "y": 62.2,
+     "w": 15.1,
+     "h": 3.8,
+     "text": "i feel like we're building all of this far too narrowly for private sharing of pages. the whole point is for pages to be shareable EITHER privately OR (and primarily) in the marketplace. we should be building/writing as such."
+    },
+    {
+     "pic": "option tick",
+     "x": 39.8,
+     "y": 52.2,
+     "w": 37.9,
+     "h": 16.8,
+     "text": "put the tickbox inside the yellow warning card."
+    }
+   ],
+   "v": "pick",
+   "t": 1796769102144,
+   "note": "",
+   "pick": "tick",
+   "seconds": 125,
+   "theme": "devils-garden"
+  },
+  "Q-d-update": {
+   "v": "pick",
+   "pick": "banner",
+   "t": 1796769127192,
+   "seconds": 25,
+   "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-08T10:53:44Z",
+  "at": "2026-12-08T12:07:53Z",
   "branch": "session/90-pages-finish",
-  "commit": "3e0b6e9160a950fbbef4e533fd97ebfb442474d6",
-  "spec_sha256": "f856dfc85afde01504ddafb4c73735c22f3e35d8b2019e34b6a3702acfaf1aaa",
-  "spec_dirty": false,
+  "commit": "3bced82806815915c93ec352c3ab2a1483881e89",
+  "spec_sha256": "7792c2d5205dbfc8f058768e6e3e790f440da0d073c4dca3d41a971d37b4e5b4",
+  "spec_dirty": true,
   "ids": [
    "Q-startover",
    "S-instructions",
@@ -154,7 +125,6 @@
    "Q-private-how",
    "Q-private-who",
    "Q-size",
-   "Q-public-wait",
    "Q-label",
    "Q-data",
    "Q-automations",
@@ -166,7 +136,14 @@
    "S-step5-google",
    "L-step5-gaps",
    "L-step5-open",
-   "Q-step5-where"
+   "Q-step5-where",
+   "Q-public-wait",
+   "Q-d-publish",
+   "Q-d-settings",
+   "Q-d-listing",
+   "Q-d-install",
+   "Q-d-firstrun",
+   "Q-d-update"
   ]
  }
 }
