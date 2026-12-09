@@ -1,0 +1,362 @@
+{
+ "title": "Install on Start, second try: what was built",
+ "key": "install-on-start-walkthrough-after2",
+ "out": "install-on-start.walkthrough.after2.html",
+ "build": "after",
+ "themes": [
+  "youcoded"
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "page": "What you asked for, and what you got",
+   "intro": "One row per thing you asked for last round, in your own words."
+  },
+  {
+   "id": "W-1",
+   "path": "Press Start session on a computer without Claude Code",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "progress",
+     "call": "A card with the spinner, a bar, a percent and a real count of MB downloaded.",
+     "why": "The count comes from watching the installer's download; the total is the size Claude publishes. The 84 of 212 MB here is a sample.",
+     "decided": "look for existing examples of loading/downloading bars with our spinner and a live percent or mb download level. so it visibly progresses instead of looking stalled",
+     "picture": "pictures/ios2-installing.png"
+    },
+    {
+     "id": "failed",
+     "call": "A failed install brings the form back with a small red notice inside it and Try again.",
+     "why": "Your pick: the notice in the form. Try again installs, then starts the session.",
+     "decided": "this is terrible. need to re-try. reference existing screens/settings/chats/errors/etc.",
+     "picture": "pictures/ios2-failed.png"
+    },
+    {
+     "id": "phone",
+     "call": "On a phone the card and the form fill the width under the buddy and heading.",
+     "why": "Same edges as the start form, so nothing sits off to one side.",
+     "decided": "alignment is bad. and we should better optimize this for hte phone screen.",
+     "picture": "pictures/ios2-installing-phone.png"
+    },
+    {
+     "id": "words",
+     "call": "Every line says \"First launch only\".",
+     "why": "The \"can take a few minutes\" line is gone.",
+     "decided": "\"first launch only\" instead of time"
+    },
+    {
+     "id": "tab",
+     "call": "With a chat already open, a \"New session\" tab opens at once and the download shows above its message box.",
+     "why": "It looks like a normal empty chat. The pop-up notices in the old chat are gone.",
+     "decided": "it should still just show as a \"new session\" with the download and such shown in that window instead of hte chat ... this should look more like a normal chat window instead of the blocked off view. i like the downloading notice above the message box",
+     "picture": "pictures/ios2-tab.png"
+    }
+   ],
+   "surface": "Start a session",
+   "words": true
+  },
+  {
+   "id": "p2",
+   "page": "Every screen that changed",
+   "intro": "All the pictures in one place. Click one to open it large; drag on it to comment on a part."
+  },
+  {
+   "id": "W-2",
+   "path": "The welcome screen and a new tab, while installing and after a failure",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "installing",
+     "call": "Installing",
+     "why": "The card, where the form was.",
+     "picture": "pictures/ios2-installing.png"
+    },
+    {
+     "id": "unknown",
+     "call": "Installing, size not known",
+     "why": "When the app cannot read the total size: MB so far and a moving bar, no percent.",
+     "picture": "pictures/ios2-unknown.png"
+    },
+    {
+     "id": "failed",
+     "call": "Install failed",
+     "why": "The form is back with the notice under the Model row.",
+     "picture": "pictures/ios2-failed.png"
+    },
+    {
+     "id": "installing-phone",
+     "call": "Installing, on a phone",
+     "why": "The card at phone width, under the buddy and heading.",
+     "picture": "pictures/ios2-installing-phone.png"
+    },
+    {
+     "id": "failed-phone",
+     "call": "Install failed, on a phone",
+     "why": "The form and its notice at phone width.",
+     "picture": "pictures/ios2-failed-phone.png"
+    },
+    {
+     "id": "tab",
+     "call": "New tab, installing",
+     "why": "A normal empty chat with the download line above the message box.",
+     "picture": "pictures/ios2-tab.png"
+    },
+    {
+     "id": "tab-phone",
+     "call": "New tab, installing, on a phone",
+     "why": "The same tab at phone width.",
+     "picture": "pictures/ios2-tab-phone.png"
+    },
+    {
+     "id": "tab-failed",
+     "call": "New tab, install failed",
+     "why": "Close tab or Try again.",
+     "picture": "pictures/ios2-tab-failed.png"
+    },
+    {
+     "id": "tab-failed-phone",
+     "call": "New tab, install failed, on a phone",
+     "why": "The same notice at phone width.",
+     "picture": "pictures/ios2-tab-failed-phone.png"
+    }
+   ],
+   "surface": "Start a session",
+   "words": true,
+   "gallery": true
+  },
+  {
+   "id": "p3",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen."
+  },
+  {
+   "id": "W-3",
+   "path": "Pressing Start session",
+   "headline": "What happens that you cannot see",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "While the installer runs, the app watches its download grow and looks up the full size from Claude's own download site.",
+     "why": "That lookup is the only new thing sent over the internet, to the same site the installer already uses. Nothing about you is sent."
+    },
+    {
+     "id": "s2",
+     "call": "If the size cannot be read, the app tries again every ten seconds, a few times.",
+     "why": "A brief internet drop no longer hides the percent for the whole download."
+    },
+    {
+     "id": "s3",
+     "call": "An old leftover download from an earlier attempt is ignored.",
+     "why": "Otherwise the bar could show a number before anything had downloaded."
+    },
+    {
+     "id": "s4",
+     "call": "Settings, a phone and the start form all share one install.",
+     "why": "Two places asking at once never run two installers."
+    },
+    {
+     "id": "s5",
+     "call": "A phone connected to your computer sees the same count.",
+     "why": "The install still runs on the computer."
+    }
+   ],
+   "surface": "Start a session",
+   "words": true,
+   "numbered": true
+  },
+  {
+   "id": "p4",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking."
+  },
+  {
+   "id": "W-4",
+   "path": "The new tab that waits for the install",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "draft",
+     "call": "In the waiting tab you can type your first message, but Send stays off until the session is ready.",
+     "why": "Your text is kept and is there when the session starts. Sending early and delivering later had more to go wrong if the install failed."
+    },
+    {
+     "id": "keys",
+     "call": "In the waiting tab the \"/\" command menu, Escape, Shift+Tab and the terminal view do nothing.",
+     "why": "There is no session yet for them to act on. Before this, picking a command wiped what you had typed."
+    },
+    {
+     "id": "close",
+     "call": "Closing the waiting tab means no session starts later.",
+     "why": "The install itself still finishes in the background, so the next start is instant."
+    },
+    {
+     "id": "again",
+     "call": "Close the waiting tab, press Start again while it is still installing: nothing visible happens.",
+     "why": "A second install is not started. A short notice such as \"Claude Code is still installing\" could go here; I added no wording you have not seen. Tell me if you want it."
+    },
+    {
+     "id": "second",
+     "call": "A second Start press during an install shows the tab that is already waiting.",
+     "why": "Never two waiting tabs."
+    },
+    {
+     "id": "chips",
+     "call": "The waiting tab has no model or permission chips until the session is real.",
+     "why": "There is nothing to change yet."
+    },
+    {
+     "id": "details",
+     "call": "The red notices show only the installer's own reason.",
+     "why": "No cause is made up. A long technical reason folds under Details in the tab's notice."
+    }
+   ],
+   "surface": "Start a session",
+   "words": true
+  },
+  {
+   "id": "p5",
+   "page": "Checks",
+   "intro": "What each check showed."
+  },
+  {
+   "id": "W-5",
+   "path": "Pressing Start session",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "All nine states open and were photographed.",
+     "why": "On a practice copy of the app with a pretend installer. I looked at each one.",
+     "result": "pass",
+     "picture": "pictures/ios2-tab-failed.png"
+    },
+    {
+     "id": "c2",
+     "call": "A fresh reviewer read the finished change.",
+     "why": "Someone who saw none of this conversation. Found six things, listed below; all fixed.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "c3",
+     "call": "The full app check.",
+     "why": "All parts passed after the fixes: types, the whole test suite, unused code, lint, code rules, every screen opens, saved click paths.",
+     "result": "pass"
+    },
+    {
+     "id": "c4",
+     "call": "The installer facts were read from Claude's own install scripts, Mac, Linux and Windows.",
+     "why": "Download folder, file names and published sizes all match what the app watches for.",
+     "result": "pass"
+    },
+    {
+     "id": "c5",
+     "call": "The new-user walk-through on real Windows, Mac and Linux installs.",
+     "why": "Passed, 20 steps each, on the build before this redesign. It does not reach this install: after a key sign-in the default model is the app's own.",
+     "result": "unclear"
+    },
+    {
+     "id": "c6",
+     "call": "A real install on a computer without Claude Code.",
+     "why": "Not run. Every picture uses a pretend installer, so a real download and its numbers have not been watched end to end.",
+     "result": "unclear"
+    }
+   ],
+   "surface": "Start a session",
+   "words": true
+  },
+  {
+   "id": "W-7",
+   "path": "Pressing Start session",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "The card, the notice in the form and the new tab are as you picked.",
+     "why": "Nothing differs from the pictures you chose.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "The waiting tab's failed notice shows Details only when the reason is long.",
+     "why": "A short reason reads fine on its own line.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "Install progress is shared by every place that can start an install.",
+     "why": "Added after review so two installs never run together.",
+     "built": "adjusted"
+    }
+   ],
+   "surface": "Start a session",
+   "words": true,
+   "list": "changed-while-building"
+  },
+  {
+   "id": "W-8",
+   "path": "Pressing Start session",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "Closing the waiting tab just as the install finished still started a session.",
+     "why": "Fixed: the session is thrown away if its tab is gone."
+    },
+    {
+     "id": "f2",
+     "call": "A leftover download could show as progress before anything downloaded.",
+     "why": "Fixed: only files written during this install count."
+    },
+    {
+     "id": "f3",
+     "call": "The \"/\" menu in the waiting tab wiped the typed draft.",
+     "why": "Fixed, along with two shortcuts that acted on a session that did not exist yet."
+    },
+    {
+     "id": "f4",
+     "call": "A second tab could flash up as the session started; rarely, the new chat could preload another chat's history.",
+     "why": "Fixed both."
+    },
+    {
+     "id": "f5",
+     "call": "One failed size lookup hid the percent for the whole download.",
+     "why": "Fixed: it tries again."
+    },
+    {
+     "id": "f6",
+     "call": "Settings or a phone could start a second install alongside.",
+     "why": "Fixed: one shared install."
+    },
+    {
+     "id": "f7",
+     "call": "If the compressed download fails its safety check, the installer downloads the plain file and the bar sits at full until it ends.",
+     "why": "Not fixed. Rare, and only the bar is wrong."
+    },
+    {
+     "id": "f8",
+     "call": "The Android app on its own (not connected to a computer) was not traced.",
+     "why": "Not fixed, not confirmed, same as last round."
+    }
+   ],
+   "surface": "Start a session",
+   "words": true,
+   "list": "found-in-review"
+  },
+  {
+   "id": "W-6",
+   "path": "Pressing Start session",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "v1",
+     "call": "On a computer without Claude Code, pick a Claude Code model and press Start session.",
+     "why": "Only a real machine shows whether the numbers move and the session starts cleanly after.",
+     "result": "todo"
+    }
+   ],
+   "surface": "Start a session",
+   "words": true
+  }
+ ]
+}

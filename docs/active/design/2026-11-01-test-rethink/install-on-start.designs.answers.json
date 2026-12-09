@@ -1,0 +1,39 @@
+{
+ "deck": "install-on-start-designs",
+ "started": "2026-12-09T08:00:51.121Z",
+ "submitted": "2026-12-09T08:02:44Z",
+ "cur": 2,
+ "answers": {
+  "I-1": {
+   "v": "pick",
+   "pick": "card",
+   "t": 1796803284907,
+   "seconds": 34,
+   "theme": "youcoded",
+   "zoom": 1
+  },
+  "F-1": {
+   "v": "pick",
+   "pick": "inform",
+   "t": 1796803307667,
+   "seconds": 23,
+   "theme": "youcoded",
+   "zoom": 1
+  },
+  "T-1": {
+   "note": "this should look more like a normal chat window instead of the blocked off view. i like the downloading notice above the message box.  error is fine",
+   "t": 1796803362478,
+   "v": "other",
+   "seconds": 55,
+   "theme": "youcoded",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-09T07:55:15Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "b674aec5099169e8e4898f2344f1e0d3660899d2",
+  "spec_sha256": "2c9668b5acb08b3b2063a852d5283d66d95c8bdbfcf80a2ba2c515a1d2d8407f",
+  "spec_dirty": true
+ }
+}
