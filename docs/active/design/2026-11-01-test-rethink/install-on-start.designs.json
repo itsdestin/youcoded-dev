@@ -1,0 +1,280 @@
+{
+ "title": "Install on Start, second try: pick a design for each state",
+ "key": "install-on-start-designs",
+ "out": "install-on-start.designs.html",
+ "images": "images/install-on-start.designs",
+ "runs": {
+  "today": "runs/ios"
+ },
+ "themes": [
+  "youcoded"
+ ],
+ "crops": {
+  "ia-d": [
+   "design",
+   "ios-ia",
+   "900x640+630+300"
+  ],
+  "ia-p": [
+   "design",
+   "ios-ia-phone",
+   "585x640+0+0"
+  ],
+  "ib-d": [
+   "design",
+   "ios-ib",
+   "900x640+630+300"
+  ],
+  "ib-p": [
+   "design",
+   "ios-ib-phone",
+   "585x640+0+0"
+  ],
+  "ic-d": [
+   "design",
+   "ios-ic",
+   "900x640+630+300"
+  ],
+  "ic-p": [
+   "design",
+   "ios-ic-phone",
+   "585x640+0+0"
+  ],
+  "fa-d": [
+   "design",
+   "ios-fa",
+   "900x640+630+300"
+  ],
+  "fa-p": [
+   "design",
+   "ios-fa-phone",
+   "585x640+0+0"
+  ],
+  "fb-d": [
+   "design",
+   "ios-fb",
+   "900x640+630+300"
+  ],
+  "fb-p": [
+   "design",
+   "ios-fb-phone",
+   "585x640+0+0"
+  ],
+  "fc-d": [
+   "design",
+   "ios-fc",
+   "900x640+630+300"
+  ],
+  "fc-p": [
+   "design",
+   "ios-fc-phone",
+   "585x640+0+0"
+  ],
+  "ta-d": [
+   "design",
+   "ios-ta",
+   "2160x1050+0+300"
+  ],
+  "ta-p": [
+   "design",
+   "ios-ta-phone",
+   "585x1050+0+216"
+  ],
+  "tb-d": [
+   "design",
+   "ios-tb",
+   "2160x1050+0+300"
+  ],
+  "tb-p": [
+   "design",
+   "ios-tb-phone",
+   "585x1050+0+216"
+  ],
+  "tf-d": [
+   "design",
+   "ios-tf",
+   "2160x1050+0+300"
+  ],
+  "tf-p": [
+   "design",
+   "ios-tf-phone",
+   "585x1050+0+216"
+  ]
+ },
+ "steps": [
+  {
+   "id": "I-1",
+   "surface": "Start a session",
+   "path": "Press Start session on a computer without Claude Code",
+   "headline": "While Claude Code installs, what should take the place of the start form?",
+   "notice": "Every design shows the app's spinner, a bar that fills, and a real count of what has downloaded. All say \"First launch only\". The small \"Dev window\" label is only in my test copy.",
+   "risk": "The count comes from watching the installer's download. If the app cannot see it, the bar moves without a number. The figures here are samples.",
+   "variants": [
+    {
+     "id": "strip",
+     "label": "Strip with bar",
+     "crop": [
+      {
+       "crop": "ia-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "ia-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The heading and buddy stay. A slim line where the form was: spinner, name, bar, percent, and the count underneath. Same arrangement as the model-download line.",
+     "risk": "The smallest of the three. The bar is short and the spinner tiny, so it may still read as quiet."
+    },
+    {
+     "id": "card",
+     "label": "Card",
+     "crop": [
+      {
+       "crop": "ib-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "ib-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The heading and buddy stay. A card the size and place of the form: spinner and name, a full-width bar, the count, then one quiet line. Same arrangement as the app-update window. This is the one I would pick.",
+     "risk": "Takes the most room, though less than the form it replaces."
+    },
+    {
+     "id": "mascot",
+     "label": "Buddy waits",
+     "crop": [
+      {
+       "crop": "ic-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "ic-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Heading and form both go. The buddy pulses in the middle with the bar under it, like the screen a session shows while it starts.",
+     "risk": "The \"Start your first session\" heading vanishes, so a new user loses the reminder of what they are waiting for."
+    }
+   ]
+  },
+  {
+   "id": "F-1",
+   "surface": "Start a session",
+   "path": "The install fails (no internet, for example)",
+   "headline": "When the install fails, how should the app say so?",
+   "notice": "Each uses the installer's own reason. \"Try again\" runs the install again, then starts the session.",
+   "risk": "The reason shown is a sample. Real reasons can be longer and more technical; the longer text sits under Details in the two designs that have it.",
+   "variants": [
+    {
+     "id": "above",
+     "label": "Notice above form",
+     "crop": [
+      {
+       "crop": "fa-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "fa-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The form comes back, with the app's standard red notice above it: title, reason, Details, Try again.",
+     "risk": "Two boxes stacked. Start session and Try again both show and do the same thing."
+    },
+    {
+     "id": "stopped",
+     "label": "Stopped card",
+     "crop": [
+      {
+       "crop": "fb-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "fb-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One card replaces the form, laid out like first-time setup's \"Setup stopped\": reason, a big Try again, \"Choose a different model\" to get the form back, and Show details. This is the one I would pick.",
+     "risk": "Changing the folder or model takes one extra press."
+    },
+    {
+     "id": "inform",
+     "label": "Notice in form",
+     "crop": [
+      {
+       "crop": "fc-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "fc-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The form comes back with a compact red notice inside it, under the Model row, since the model is what needs Claude Code.",
+     "risk": "The smallest. No Details, so a long technical reason would make the form tall."
+    }
+   ]
+  },
+  {
+   "id": "T-1",
+   "surface": "A second session",
+   "path": "A chat is already open; you start another that needs Claude Code",
+   "headline": "When a chat is already open, where should the new session wait while Claude Code installs?",
+   "notice": "In both, a \"New session\" tab appears at once and is selected, so the session feels created. The third picture is how either looks if the install fails: Close tab or Try again.",
+   "risk": "These are the largest to build: today a tab cannot exist before its session does. The chips and status bar at the bottom of these pictures belong to my sample chat; a real new session shows an empty one.",
+   "variants": [
+    {
+     "id": "tab-mascot",
+     "label": "Buddy waits in tab",
+     "crop": [
+      {
+       "crop": "ta-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "ta-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The new tab shows the buddy and the bar in the middle, like a session starting. The message box is off until it is ready. This is the one I would pick.",
+     "risk": "Nothing to do in the tab but wait."
+    },
+    {
+     "id": "tab-strip",
+     "label": "Bar above message box",
+     "crop": [
+      {
+       "crop": "tb-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "tb-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The new tab is an empty chat with the progress line just above the message box. You can type your first message while it installs; it sends when ready.",
+     "risk": "More to build and more to go wrong: a typed message has to be held safely, and what happens to it if the install fails needs deciding."
+    },
+    {
+     "id": "tab-failed",
+     "label": "(If it fails)",
+     "crop": [
+      {
+       "crop": "tf-d",
+       "label": "Computer"
+      },
+      {
+       "crop": "tf-p",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Not a choice: this is the failed state both designs share. Pick one of the first two.",
+     "risk": "Shown for reference only."
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,70 @@
+[
+  {
+    "name": "welcome#installing-claude-code-phone",
+    "theme": "youcoded",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-11-01-test-rethink/runs/install-on-start/welcome#installing-claude-code-phone/youcoded.png",
+    "ms": 4333,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "welcome#install-claude-code-failed",
+    "theme": "youcoded",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-11-01-test-rethink/runs/install-on-start/welcome#install-claude-code-failed/youcoded.png",
+    "ms": 5258,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "parts": []
+  },
+  {
+    "name": "welcome",
+    "theme": "youcoded",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-11-01-test-rethink/runs/install-on-start/welcome/youcoded.png",
+    "ms": 9514,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "parts": []
+  },
+  {
+    "name": "welcome#installing-claude-code",
+    "theme": "youcoded",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-11-01-test-rethink/runs/install-on-start/welcome#installing-claude-code/youcoded.png",
+    "ms": 11420,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 1440,
+      "h": 900
+    },
+    "parts": []
+  }
+]
