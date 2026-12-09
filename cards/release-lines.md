@@ -143,3 +143,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#816 fixes | The assistant on YouCoded's own engine finishes multi-search steps faster: reads and searches it asks for together now run at the same time.
 - youcoded#816 fixes | Fixed: an edit request with nothing to match could scramble a whole file; it is now refused.
 - youcoded#816 fixes | Fixed: long command output in other languages or with emoji no longer shows stray � characters.
+- youcoded#817 fixes | The terminal status line no longer shows a dead 'No Sync Status' line.
