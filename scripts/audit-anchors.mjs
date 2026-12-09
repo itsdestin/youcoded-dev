@@ -399,6 +399,93 @@ export function countBodyWords(text) {
   return (body.match(/\S+/g) || []).length;
 }
 
+// ---------- word-budget ratchet (hygiene audit 2026-12-09) ----------
+//
+// WHY: the per-rule budget above is only a WARNING, and CLAUDE.md had no budget at all, so every rule
+// file and CLAUDE.md drifted upward one reasonable sentence at a time (CLAUDE.md ~3,800 words against a
+// 1,800 target). A ratchet fixes that without forcing a big trim today: scripts/word-budget-baseline.json
+// freezes each file at its size on the day it was written; a file may shrink, never grow past its
+// baseline, and a file with no baseline (a new rule) may not start over its limit. Lower the baseline
+// with `node scripts/audit-anchors.mjs --write-word-baseline` after trimming.
+export const WORD_BASELINE_FILE = 'scripts/word-budget-baseline.json';
+export const CLAUDE_MD_WORDS = 1800;
+export const wordLimitFor = (file) => (file === 'CLAUDE.md' ? CLAUDE_MD_WORDS : BUDGETS.ruleBodyWords);
+
+/** Words per guidance file: CLAUDE.md and every .claude/rules/*.md (body words, frontmatter excluded). */
+export function measureGuidanceWords(root) {
+  const out = {};
+  const claude = path.join(root, 'CLAUDE.md');
+  if (fs.existsSync(claude)) out['CLAUDE.md'] = countBodyWords(fs.readFileSync(claude, 'utf8'));
+  const rulesDir = path.join(root, '.claude', 'rules');
+  if (fs.existsSync(rulesDir)) {
+    for (const f of fs.readdirSync(rulesDir).filter(f => f.endsWith('.md')).sort()) {
+      out[`.claude/rules/${f}`] = countBodyWords(fs.readFileSync(path.join(rulesDir, f), 'utf8'));
+    }
+  }
+  return out;
+}
+
+/** current/baseline: { file: words }. Returns { failures: [{file, words, cap, why}], shrunk: [{file, words, baseline}] }. */
+export function wordBudgetRatchet(current, baseline, limitFor = wordLimitFor) {
+  const failures = [];
+  const shrunk = [];
+  for (const [file, words] of Object.entries(current)) {
+    if (Object.hasOwn(baseline, file)) {
+      if (words > baseline[file]) failures.push({ file, words, cap: baseline[file], why: 'grew past its frozen size' });
+      else if (words < baseline[file]) shrunk.push({ file, words, baseline: baseline[file] });
+    } else if (words > limitFor(file)) {
+      failures.push({ file, words, cap: limitFor(file), why: 'new file over its word limit (no baseline)' });
+    }
+  }
+  return { failures, shrunk };
+}
+
+// ---------- stale active plans (hygiene audit 2026-12-09) ----------
+
+export function compareVersions(a, b) {
+  const pa = String(a).split('.').map(n => parseInt(n, 10) || 0);
+  const pb = String(b).split('.').map(n => parseInt(n, 10) || 0);
+  for (let i = 0; i < 3; i++) if ((pa[i] ?? 0) !== (pb[i] ?? 0)) return (pa[i] ?? 0) - (pb[i] ?? 0);
+  return 0;
+}
+
+/**
+ * A plan still marked `status: active` whose target release is older than the app's current version.
+ * `target_release: X.Y.Z` in the frontmatter is the explicit form (reported as a failure); otherwise the
+ * release a plan names in prose ("Release N = v1.3.0", "targets 1.4", "ships in v1.3.1") is a guess
+ * (reported as a warning). The NEWEST version a plan names counts, so a two-release plan is stale only
+ * once its last release has shipped.
+ */
+export function staleActivePlan(text, currentVersion) {
+  const fm = text.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+  if (!fm || !/^status:\s*active\s*$/m.test(fm[1])) return null;
+  const explicit = fm[1].match(/^target_release:\s*"?v?(\d+\.\d+(?:\.\d+)?)"?\s*$/m)?.[1];
+  if (explicit) {
+    return compareVersions(explicit, currentVersion) < 0 ? { target: explicit, explicit: true } : null;
+  }
+  const body = text.slice(fm[0].length);
+  const found = [];
+  for (const re of [/Release N(?:\+\d)?\s*=\s*\**v?(\d+\.\d+\.\d+)/g, /\btarget(?:s|ing|ed)?\s+(?:release\s+)?v?(\d+\.\d+(?:\.\d+)?)/gi, /\bships?\s+in\s+v?(\d+\.\d+\.\d+)/gi]) {
+    for (const m of body.matchAll(re)) found.push(m[1]);
+  }
+  if (!found.length) return null;
+  const newest = found.sort(compareVersions).at(-1);
+  return compareVersions(newest, currentVersion) < 0 ? { target: newest, explicit: false } : null;
+}
+
+export function stalePlans(root) {
+  const pkg = path.join(subRepoRoot(root), 'youcoded', 'desktop', 'package.json');
+  const plansDir = path.join(root, 'docs', 'active', 'plans');
+  if (!fs.existsSync(pkg) || !fs.existsSync(plansDir)) return { version: null, plans: [] };
+  const version = JSON.parse(fs.readFileSync(pkg, 'utf8')).version;
+  const plans = [];
+  for (const f of fs.readdirSync(plansDir).filter(f => f.endsWith('.md')).sort()) {
+    const r = staleActivePlan(fs.readFileSync(path.join(plansDir, f), 'utf8'), version);
+    if (r) plans.push({ file: `docs/active/plans/${f}`, ...r });
+  }
+  return { version, plans };
+}
+
 // ---------- checks (filesystem / git I/O) ----------
 
 // One anchor → {ok, reason}. `test:` anchors are existence-checked here; the
@@ -963,6 +1050,22 @@ function main() {
     });
   }
 
+  // 5b. word-budget ratchet: guidance files may shrink, never grow past scripts/word-budget-baseline.json
+  const wordsNow = measureGuidanceWords(root);
+  const baselineFile = path.join(root, WORD_BASELINE_FILE);
+  if (args.includes('--write-word-baseline')) {
+    fs.writeFileSync(baselineFile, JSON.stringify(wordsNow, null, 2) + '\n');
+    console.log(`wrote ${WORD_BASELINE_FILE} (${Object.keys(wordsNow).length} files)`);
+    process.exit(0);
+  }
+  const wordBaseline = fs.existsSync(baselineFile) ? JSON.parse(fs.readFileSync(baselineFile, 'utf8')) : null;
+  result.wordRatchet = wordBaseline
+    ? wordBudgetRatchet(wordsNow, wordBaseline)
+    : { failures: [], shrunk: [], noBaseline: true }; // a workspace without the baseline file (a test fixture, an old checkout) is not ratcheted
+
+  // 5c. active plans whose target release has already shipped
+  result.stalePlans = stalePlans(root);
+
   // 6. diff scope vs the last report with verified_shas
   result.currentShas = currentShas(root);
   if (!noDiff) {
@@ -991,7 +1094,9 @@ function main() {
     && !result.scriptPaths.missing.length
     && !result.ruleGlobs.failed.length && !result.budgets.violations.length
     && !result.yamlUnsafe.length && !result.worktreeGlobs.blind.length
-    && !(result.strayRules || []).length && !(result.shadowedDocs || []).length;
+    && !(result.strayRules || []).length && !(result.shadowedDocs || []).length
+    && !result.wordRatchet.failures.length
+    && !result.stalePlans.plans.some(p => p.explicit);
 
   if (asJson) {
     console.log(JSON.stringify(result, null, 2));
@@ -1051,6 +1156,15 @@ function printHuman(r, root = process.cwd()) {
   dump('live docs that also exist under docs/archive/ — same document twice; the docs/active/ copy is the stale one (delete it, or un-archive if it is genuinely back in flight)',
        (r.shadowedDocs || []).map(d => `docs/active/${d}`));
   dump('budget violations', r.budgets.violations);
+  dump('guidance files over their frozen word count (a file may shrink, never grow — trim it, or move the text to a depth doc)',
+       (r.wordRatchet?.failures || []).map(x => `${x.file}: ${x.words} words, cap ${x.cap} — ${x.why}`));
+  if (r.wordRatchet?.shrunk?.length) {
+    console.log(`note: ${r.wordRatchet.shrunk.length} guidance file(s) are now below their frozen size — lock the gain with --write-word-baseline`);
+  }
+  dump('active plans whose target_release has already shipped (archive the plan, or move its target)',
+       (r.stalePlans?.plans || []).filter(p => p.explicit).map(p => `${p.file}: targets ${p.target}, app is ${r.stalePlans.version}`));
+  warn('active plans that seem to name a release older than the current app version (archive them if done)',
+       (r.stalePlans?.plans || []).filter(p => !p.explicit).map(p => `${p.file}: names ${p.target}, app is ${r.stalePlans.version}`));
   if (r.diffScope) {
     console.log(r.diffScope.baseReport
       ? `diff scope vs ${r.diffScope.baseReport}: ${r.diffScope.changedCount} changed files → `

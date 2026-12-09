@@ -162,6 +162,90 @@ function privateDirectory(root, id = runId()) {
   return directory;
 }
 
+// WHY retention: every run leaves a private folder (and often a multi-GB candidate checkout) and
+// nothing used to delete them — 1,415 folders / 122 GB filled Destin's disk and crashed his
+// desktop on 2026-12-09. Recent runs stay recoverable; older ones go on their own.
+// WHY candidateGraceMs: several sessions start close together; an assistant may still be working
+// inside the previous run's candidate, so it is never removed within an hour of being made or last used.
+export const RETENTION = { keepNewest: 10, keepDays: 3, candidateGraceMs: 60 * 60 * 1000 };
+// WHY a floor: a candidate checkout is about the size of the workspace's tracked files (~3.5 GB
+// in Dec 2026). Sync must never be the thing that fills the disk, so below this it is skipped.
+export const CANDIDATE_MIN_FREE_BYTES = 20 * 1024 ** 3;
+const RUN_ID_PATTERN = /^(\d+)-\d+-[0-9a-f]+$/;
+
+function freeBytes(target) {
+  const stats = fs.statfsSync(target);
+  return Number(stats.bavail) * Number(stats.bsize);
+}
+
+// WHY the index: every checkout, add, apply or restore through git-safe.mjs rewrites repo/.git/index,
+// so its time is when someone last worked in the candidate, not just when it was made.
+function candidateLastUsed(candidatePath, madeAt) {
+  try { return Math.max(madeAt, fs.statSync(path.join(candidatePath, 'repo', '.git', 'index')).mtimeMs); } catch { return madeAt; }
+}
+
+function removeCandidateCheckout(candidatePath, reason) {
+  const repository = path.join(candidatePath, 'repo');
+  if (!fs.existsSync(repository)) return false;
+  fs.rmSync(repository, { recursive: true, force: true });
+  // WHY a note: the wrapper and SAFETY.md still name repo/; say where it went and what remains.
+  writePrivate(path.join(candidatePath, 'REMOVED.txt'), `The candidate checkout (repo/) was removed: ${reason}\nThe merge result is kept in result.patch, the inputs in inputs/, and per-layer outcomes in candidate.json. A later sync rebuilds a fresh candidate if the conflict still exists.\n`);
+  return true;
+}
+
+// Runs under the sync lock, so no other sync is mid-run; `currentId` is this run's own folder.
+export function pruneRecoveryEvidence(root, currentId, hooksPath, { keepNewest = RETENTION.keepNewest, keepDays = RETENTION.keepDays, candidateGraceMs = RETENTION.candidateGraceMs, now = Date.now() } = {}) {
+  const result = { removedFolders: 0, removedCandidates: 0, removedRefs: 0, errors: [] };
+  const base = path.join(gitCommonDirectory(root), 'youcoded-sync');
+  const cutoff = now - keepDays * 24 * 60 * 60 * 1000;
+  let names = [];
+  try { names = fs.readdirSync(base); } catch { return result; }
+  // WHY only run-id-shaped names: anything else in this folder was put there by a person; leave it.
+  const runs = names.map(name => ({ name, match: RUN_ID_PATTERN.exec(name) }))
+    .filter(run => run.match && run.name !== currentId)
+    .map(run => ({ name: run.name, time: Number(run.match[1]) }))
+    .sort((a, b) => b.time - a.time);
+  const removed = new Set();
+  runs.forEach((run, position) => {
+    const folder = path.join(base, run.name);
+    try {
+      if (position >= keepNewest && run.time < cutoff) {
+        fs.rmSync(folder, { recursive: true, force: true });
+        removed.add(run.name);
+        result.removedFolders++;
+      } else if (candidateLastUsed(path.join(folder, 'candidate'), run.time) < now - candidateGraceMs && removeCandidateCheckout(path.join(folder, 'candidate'), 'a newer sync has run since.')) {
+        // WHY: only the newest run's checkout is worth its gigabytes; older ones keep their small evidence.
+        result.removedCandidates++;
+      }
+    } catch (error) {
+      result.errors.push(`${run.name}: ${error.message}`);
+    }
+  });
+  try {
+    // WHY refs too: a recovery ref keeps old commits alive in the main repository. Drop it with its
+    // folder, and drop refs whose folder is already gone once they are past the age cutoff.
+    const refs = git(root, 'for-each-ref', '--format=%(refname)', 'refs/youcoded-sync/').split('\n').filter(Boolean);
+    const doomed = refs.filter(ref => {
+      const id = ref.slice('refs/youcoded-sync/'.length);
+      if (id === currentId) return false;
+      if (removed.has(id)) return true;
+      const match = RUN_ID_PATTERN.exec(id);
+      return Boolean(match) && Number(match[1]) < cutoff && !fs.existsSync(path.join(base, id));
+    });
+    if (doomed.length) {
+      // WHY hooksPath: deleting refs fires reference-transaction; user hooks must not run (same as creation).
+      execFileSync('git', ['-c', `core.hooksPath=${hooksPath}`, '-C', root, 'update-ref', '--stdin'], {
+        input: doomed.map(ref => `delete ${ref}\n`).join(''),
+        env: { ...process.env, GIT_TERMINAL_PROMPT: '0' }, stdio: ['pipe', 'pipe', 'pipe'],
+      });
+      result.removedRefs = doomed.length;
+    }
+  } catch (error) {
+    result.errors.push(`refs: ${String(error.stderr || error.message).trim()}`);
+  }
+  return result;
+}
+
 function persistDiff(root, directory, name, args) {
   const target = path.join(directory, name);
   const descriptor = fs.openSync(target, 'wx', 0o600);
@@ -812,7 +896,7 @@ function applyCandidateLayer(repository, hooksPath, layer) {
   };
 }
 
-function prepareCandidate({ root, directory, report, fetchedOid, originalHead, incomingNames, beforeCandidate }) {
+function prepareCandidate({ root, directory, report, fetchedOid, originalHead, incomingNames, beforeCandidate, minFreeBytes = CANDIDATE_MIN_FREE_BYTES, freeBytesOf = freeBytes }) {
   const candidatePath = path.join(directory, 'candidate');
   fs.mkdirSync(candidatePath, { mode: 0o700 });
   fs.chmodSync(candidatePath, 0o700);
@@ -837,6 +921,8 @@ function prepareCandidate({ root, directory, report, fetchedOid, originalHead, i
     localHead: originalHead,
     fetchedOid,
     standalone: true,
+    // WHY: the candidate reads history from the shared repository's object store (no copy, no remote).
+    borrowsObjectsFrom: path.join(gitCommonDirectory(root), 'objects'),
     originalLayerBoundariesPreservedInInputs: true,
     candidateIndexReproducesOriginalStaging: false,
     layers: [],
@@ -871,16 +957,31 @@ function prepareCandidate({ root, directory, report, fetchedOid, originalHead, i
       writeManifest();
       return candidatePath;
     }
+    const available = freeBytesOf(candidatePath);
+    if (available < minFreeBytes) {
+      const gb = bytes => (bytes / 1024 ** 3).toFixed(1);
+      const message = `Only ${gb(available)} GB of disk is free, under the ${gb(minFreeBytes)} GB floor; the candidate checkout (about the size of the workspace) was not built. The patches in inputs/ are complete; free space and sync again to get a candidate.`;
+      manifest.status = 'skipped-low-disk';
+      manifest.complete = true;
+      manifest.blockers.push(message);
+      report.blockers.push(message);
+      writeManifest();
+      return candidatePath;
+    }
     const repository = path.join(candidatePath, 'repo');
     const hooksPath = path.join(candidatePath, 'disabled-hooks');
     fs.mkdirSync(repository, { mode: 0o700 });
     fs.mkdirSync(hooksPath, { mode: 0o700 });
     let result = spawnSync('git', ['init', '--quiet', repository], { env: candidateEnvironment(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
     if (result.error || result.status !== 0) throw result.error ?? new Error(String(result.stderr).trim());
-    // WHY: fetching by local path imports objects without recording the real publication remote as candidate origin.
+    // WHY borrow objects instead of fetching: fetching copied the workspace's whole history (2.9 GB
+    // in Dec 2026) into every candidate. An alternates entry reads the shared object store without
+    // copying it and still records no remote. The three commits stay alive there: fetched via
+    // origin/master, original HEAD via this run's recovery ref, which is pruned with this folder.
+    writePrivate(path.join(repository, '.git', 'objects', 'info', 'alternates'), `${path.join(gitCommonDirectory(root), 'objects')}\n`);
     for (const oid of [...new Set([report.shared.mergeBase, originalHead, fetchedOid])]) {
-      result = runCandidateGit(repository, hooksPath, ['fetch', '--quiet', '--no-tags', root, oid]);
-      if (result.error || result.status !== 0) throw result.error ?? new Error(String(result.stderr).trim());
+      result = runCandidateGit(repository, hooksPath, ['cat-file', '-e', `${oid}^{commit}`]);
+      if (result.error || result.status !== 0) throw result.error ?? new Error(`Candidate cannot read commit ${oid}: ${String(result.stderr).trim()}`);
     }
     result = runCandidateGit(repository, hooksPath, ['checkout', '--quiet', '--detach', fetchedOid]);
     if (result.error || result.status !== 0) throw result.error ?? new Error(String(result.stderr).trim());
@@ -894,6 +995,11 @@ function prepareCandidate({ root, directory, report, fetchedOid, originalHead, i
     manifest.status = stopped ? 'partial' : 'clean';
     manifest.complete = true;
     if (stopped) manifest.blockers.push('At least one layer conflicted; later layers were retained but not attempted.');
+    // WHY: the checkout is removed when a newer sync runs; this small patch keeps its merged result
+    // (conflict markers included) as evidence after the gigabytes are gone.
+    result = runCandidateGit(repository, hooksPath, ['diff', '--binary', '--full-index', '--no-ext-diff', '--no-textconv', 'HEAD'], { buffer: true });
+    if (result.error || result.status !== 0) throw result.error ?? new Error(String(result.stderr).trim());
+    writePrivate(path.join(candidatePath, 'result.patch'), result.stdout);
     // Persist restrictive attributes only after applying captured layers so they cannot alter candidate construction semantics.
     writeCandidateSafety(candidatePath, repository, hooksPath);
     writeManifest();
@@ -905,6 +1011,9 @@ function prepareCandidate({ root, directory, report, fetchedOid, originalHead, i
     manifest.blockers.push(String(error.message || error));
     writeManifest();
     writePrivate(path.join(candidatePath, 'RECOVERY.txt'), `${checklist.map((item, index) => `${index + 1}. ${item}`).join('\n')}\nCandidate preparation failed: ${String(error.message || error)}\n`);
+    // WHY now, not at the next sync: a half-built checkout is useless and can be gigabytes — and a
+    // full disk is one way to get here. The inputs and manifest above remain as evidence.
+    try { removeCandidateCheckout(candidatePath, `candidate preparation failed: ${String(error.message || error)}`); } catch {}
     throw error;
   }
 }
@@ -950,6 +1059,10 @@ export function syncWorkspace(options) {
     const hooks = path.join(directory, 'disabled-hooks');
     fs.mkdirSync(hooks, { mode: 0o700 });
     fs.chmodSync(hooks, 0o700);
+    // WHY first, under the lock: free the space old runs hold before this run needs any.
+    // Housekeeping never fails a sync; problems are reported, not thrown.
+    let maintenance;
+    try { maintenance = pruneRecoveryEvidence(root, id, hooks, options.retention); } catch (error) { maintenance = { errors: [String(error.message || error)] }; }
     const originalHead = git(root, 'rev-parse', 'HEAD');
     let actualBranch = null;
     try { actualBranch = git(root, 'symbolic-ref', '--short', 'HEAD'); } catch {}
@@ -980,6 +1093,7 @@ export function syncWorkspace(options) {
       blockers: fetchError ? ['Remote freshness could not be established; no action was taken.'] : [],
       freshness: fetchedOid ? { status: 'fetched', remoteOid: fetchedOid, fetchedOid } : { status: 'unknown', remoteOid: null, fetchedOid: null, cachedOid, staleEvidence: cachedOid !== null, detail: fetchError },
       shared: inspectRepository(root, evidenceOid, directory, 'shared'),
+      maintenance,
     };
     commitPaths(root, report.shared.incoming);
     commitPaths(root, report.shared.local);
@@ -1009,7 +1123,8 @@ export function syncWorkspace(options) {
           report.evidence.snapshot = saved.path;
           report.evidence.recoveryRef = saved.recoveryRef;
           // WHY: ambiguous layers are materialized only after recoverable evidence exists, and only in a private standalone repository.
-          prepareCandidate({ root, directory, report, fetchedOid, originalHead, incomingNames: check.names, beforeCandidate: options.beforeCandidate });
+          prepareCandidate({ root, directory, report, fetchedOid, originalHead, incomingNames: check.names, beforeCandidate: options.beforeCandidate,
+            ...(options.candidateMinFreeBytes !== undefined ? { minFreeBytes: options.candidateMinFreeBytes } : {}) });
         } catch (error) {
           const reason = `${report.evidence.snapshot ? 'Candidate preparation' : 'Snapshot preparation'} failed: ${error.message}`;
           report.blockers.push(reason);

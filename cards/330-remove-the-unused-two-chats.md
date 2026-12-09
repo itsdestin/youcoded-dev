@@ -1,7 +1,7 @@
 ---
 id: 330
 title: Remove the unused two-chats-editing guard (write-guard.sh) and correct what it claims
-stage: explore
+stage: merged
 tags: dev-workspace, hooks, housekeeping
 branch: 330-remove-the-unused-two-chats
 created: 2026-12-05
