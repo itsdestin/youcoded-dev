@@ -596,8 +596,8 @@
   },
   {
    "id": "PD-4",
-   "page": "Lining up the top bar",
-   "intro": "A wider range for the ☰, the dot gap on its own, and an icon for each card's details.",
+   "page": "The ☰ and name as one piece",
+   "intro": "The ☰ drawn to match the name, with the dots at the close gap you picked, then six icons for each card's details.",
    "stage": "design"
   },
   {
@@ -605,75 +605,63 @@
    "surface": "Phone layout",
    "path": "The ☰ and the chat's name at the top",
    "words": true,
-   "headline": "How should the ☰ line up with the chat's name and dots?",
+   "headline": "Which ☰ makes the name read as one piece with it?",
    "visual": true,
-   "picture": "images/phone-menu/r4-bar-top.png",
-   "caption": "Today's top bar (tops level), in the practice app.",
-   "today": "The ☰ sits at the left of the bar, then the chat's name with its status dots under it; the files and terminal buttons sit at the right.",
-   "checked": "Each option measured in the practice app pictures on 2026-12-08: the lined-up edges or middles land within one screen pixel.",
-   "problem": "The ☰, the name, the dots and the right-hand buttons each have their own top, middle and bottom, so no single line suits all of them.",
-   "proposal": "Pick the line that reads best to you; all five are built and pictured with the same dot gap.",
-   "reopened": "Tops level and centred both missed; the dots then sat too close. You asked for a wider range of alignments, and the dot gap is now its own question.",
+   "picture": "images/phone-menu/r5-bar-letters.png",
+   "caption": "The ☰ drawn as tall as the name's tall letters, in the practice app.",
+   "today": "The ☰ and the name now share one line, the ☰ centred on the letters and 7 pixels from them (it was about 11); the dots sit under the name, at the close gap you picked.",
+   "checked": "Measured in the practice app pictures on 2026-12-09: each ☰ is centred on the name's letters, or sits on their line for the small one, within half a screen pixel.",
+   "problem": "The ☰ was a separate grey icon, a different size, colour and thickness from the name next to it, so the two did not read as one button.",
+   "proposal": "Draw the ☰ in the name's colour, as tall as its tall letters and about as thick as its strokes.",
+   "reopened": "Five alignments missed: you want the name to read as part of the ☰, the ☰ closer to it and balanced with it, and the dots below.",
    "options": [
     {
-     "id": "top",
-     "label": "Tops level",
-     "picture": "images/phone-menu/r4-bar-top.png",
-     "summary": "The ☰'s top line, the tops of the name's letters and the files button's top in one line.",
+     "id": "letters",
+     "label": "As tall as the letters",
+     "picture": "images/phone-menu/r5-bar-letters.png",
+     "summary": "The ☰ matches the name's tall letters in height, colour and thickness.",
      "pros": [
-      "What you described first."
+      "Reads like the first character of the name."
      ],
      "cons": [
-      "The ☰ can look high next to small letters."
-     ]
-    },
-    {
-     "id": "name",
-     "label": "☰ centred on the name",
-     "picture": "images/phone-menu/r4-bar-name.png",
-     "summary": "The ☰'s middle line sits level with the middle of the name; the dots hang below.",
-     "pros": [
-      "The ☰ and the name read as one line, like most phone apps."
-     ],
-     "cons": [
-      "The dots sit below the ☰."
+      "A little lighter than today's ☰."
      ],
      "recommended": true
     },
     {
-     "id": "block",
-     "label": "☰ centred on name and dots",
-     "picture": "images/phone-menu/r4-bar-block.png",
-     "summary": "The ☰ sits in the middle of the name and dots taken together.",
+     "id": "heavy",
+     "label": "As tall, thicker bars",
+     "picture": "images/phone-menu/r5-bar-heavy.png",
+     "summary": "The same, with bars as thick as today's.",
      "pros": [
-      "Name and dots read as one block beside the ☰."
+      "Easier to spot as a button."
      ],
      "cons": [
-      "The ☰ sits lower than the name's line."
+      "Bolder than the letters beside it."
      ]
     },
     {
-     "id": "dots",
-     "label": "☰ bottom level with the dots",
-     "picture": "images/phone-menu/r4-bar-dots.png",
-     "summary": "The ☰'s bottom line sits level with the dots; the name rises above.",
+     "id": "smalls",
+     "label": "As tall as small letters",
+     "picture": "images/phone-menu/r5-bar-smalls.png",
+     "summary": "A smaller ☰ that sits on the line like one more letter.",
      "pros": [
-      "The name sits highest in the bar."
+      "The tightest match to the name."
      ],
      "cons": [
-      "The name is close to the top edge."
+      "Small to spot, though the whole name opens the menu too."
      ]
     },
     {
-     "id": "buttons",
-     "label": "All centred on the right buttons",
-     "picture": "images/phone-menu/r4-bar-buttons.png",
-     "summary": "The ☰ and the name-and-dots block are both centred on the files and terminal buttons.",
+     "id": "today",
+     "label": "Today's ☰, closer",
+     "picture": "images/phone-menu/r5-bar-today.png",
+     "summary": "Today's grey ☰, only centred on the name and moved closer.",
      "pros": [
-      "Everything on the bar shares one middle line."
+      "Least change."
      ],
      "cons": [
-      "The whole name sits a little lower."
+      "Still a different colour and weight from the name."
      ]
     }
    ]
@@ -738,51 +726,88 @@
    "words": true,
    "visual": true,
    "headline": "Which icon should open a chat's details?",
-   "picture": "images/phone-menu/r4-icon-tag.png",
-   "caption": "Cards with the tag icon, in the practice app.",
-   "today": "Each card has an icon at the top right that opens Session details (rename, tags, note, pin to top, mark complete), and ✕ beside it on open chats.",
-   "checked": "All three pictured in the practice app on 2026-12-08, Meadow Mist.",
-   "problem": "The ⋯ did not say what it opened, and the worded button did not fit the app's look.",
-   "proposal": "The tag: Resume's own icon for this same popup, so both lists use one mark.",
+   "picture": "images/phone-menu/r5-icon-tag.png",
+   "caption": "The top of the menu with the tag icon, in the practice app.",
+   "today": "Each card has an icon at the top right that opens Session details (rename, tags, note, pin to top, mark complete), with ✕ beside it on open chats.",
+   "checked": "All six pictured in the practice app on 2026-12-09, Meadow Mist.",
+   "problem": "A plain tag says tags, but the popup also renames, pins, notes and completes.",
+   "proposal": "Keep the tag, your favourite, which Resume's cards already use for this popup; the others add to it.",
    "options": [
     {
      "id": "tag",
      "label": "Tag",
-     "recommended": true,
-     "picture": "images/phone-menu/r4-icon-tag.png",
-     "summary": "The tag icon Resume's cards already use to open this popup.",
+     "picture": "images/phone-menu/r5-icon-tag.png",
+     "summary": "The tag Resume's cards already use to open this popup.",
      "pros": [
-      "Same mark as Resume, so people learn it once."
+      "Same mark as Resume, learned once."
      ],
      "cons": [
-      "Says tags more than rename or complete."
+      "Says tags more than the rest."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "tagpen",
+     "label": "Tag and pencil",
+     "picture": "images/phone-menu/r5-icon-tagpen.png",
+     "summary": "The tag with a small pencil at its corner.",
+     "pros": [
+      "Says change this chat's details."
+     ],
+     "cons": [
+      "Busier; the pencil alone means rename elsewhere."
      ]
     },
     {
-     "id": "info",
-     "label": "Info circle",
-     "picture": "images/phone-menu/r4-icon-info.png",
-     "summary": "The ⓘ icon.",
+     "id": "tags",
+     "label": "Two tags",
+     "picture": "images/phone-menu/r5-icon-tags.png",
+     "summary": "A tag with another behind it.",
      "pros": [
-      "Widely read as details."
+      "Reads as this chat's labels."
      ],
      "cons": [
-      "In this app ⓘ opens a help explainer elsewhere."
+      "Says tags even more strongly."
+     ]
+    },
+    {
+     "id": "tagnote",
+     "label": "Tag and note",
+     "picture": "images/phone-menu/r5-icon-tagnote.png",
+     "summary": "A small tag over a note page.",
+     "pros": [
+      "Shows the two things the popup holds most."
+     ],
+     "cons": [
+      "Busiest of the six at this size."
+     ]
+    },
+    {
+     "id": "card",
+     "label": "Details card",
+     "picture": "images/phone-menu/r5-icon-card.png",
+     "summary": "A small card with a name line and a detail line.",
+     "pros": [
+      "Reads as this chat's details."
+     ],
+     "cons": [
+      "New to the app; looks like a message."
      ]
     },
     {
      "id": "sliders",
      "label": "Sliders",
-     "picture": "images/phone-menu/r4-icon-sliders.png",
+     "picture": "images/phone-menu/r5-icon-sliders.png",
      "summary": "Three slider lines, a settings mark.",
      "pros": [
-      "Reads as change settings for this chat."
+      "Reads as change this chat's settings."
      ],
      "cons": [
-      "New to the app; used nowhere else."
+      "New to the app; nothing to do with tags."
      ]
     }
-   ]
+   ],
+   "reopened": "The tag was your favourite of three, the ⓘ a strong no; you asked for more, and more creative, options."
   },
   {
    "id": "R2-1",
