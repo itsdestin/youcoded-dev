@@ -1455,26 +1455,26 @@
     },
     {
      "id": "settings",
-     "call": "Sharing in Page settings is one row that opens.",
-     "why": "Closed it says Not shared, Shared with a link, or Public in the marketplace.",
+     "call": "Sharing in Page settings is one large row.",
+     "why": "It reads Not shared, Shared with a link, or Public in the marketplace, and opens the Sharing page.",
      "decided": "i think we can clean up/simplify this ux a bit",
      "picture": "images/pages-sharing/r2/B-settings-r2-link-meadow-mist.png",
      "before": "images/pages-sharing/6-settings-settings-b-meadow-mist.png",
      "more": {
       "today": "Page settings has nothing about sharing.",
-      "change": "Closed it says Not shared, Shared with a link, or Public in the marketplace."
+      "change": "It reads Not shared, Shared with a link, or Public in the marketplace, and opens the Sharing page."
      }
     },
     {
      "id": "deadspace",
-     "call": "The listing's top card has no empty band, and follows the marketplace's own details popup.",
-     "why": "Labels under the name; \"Runs a program\" and the buttons share the card's last line.",
+     "call": "The listing has no full-width top card. The name, labels and buttons sit in a narrow card beside the preview.",
+     "why": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right.",
      "decided": "dead space. you ignored my previous comments on this.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
      "more": {
       "today": "A skill's details popup has a tall top card with its buttons on a row of their own.",
-      "change": "Labels under the name; \"Runs a program\" and the buttons share the card's last line."
+      "change": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right."
      }
     },
     {
@@ -1578,12 +1578,12 @@
     },
     {
      "id": "guide",
-     "call": "Every sharing screen is built from the app's own parts and checked beside an existing screen that does the same job.",
-     "why": "Settings rows, the one-box popup, the notice box, the marketplace details popup. No new shapes.",
+     "call": "Sharing in Page settings is one large row, like the Add a page rows, that opens a Sharing page of the same rows.",
+     "why": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot.",
      "decided": "you're still ignoring our design guide and existing references",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Settings rows, the one-box popup, the notice box, the marketplace details popup. No new shapes."
+      "change": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot."
      },
      "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png"
     },
@@ -1621,7 +1621,7 @@
      "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
     }
    ],
-   "reopened": "One row changed and four were added from your comments on the screens page."
+   "reopened": "You marked the listing's top card as a poor use of space, and asked for sharing in Page settings to follow the Add a page menu."
   },
   {
    "id": "P-b-screens",
@@ -1678,45 +1678,55 @@
      }
     },
     {
+     "id": "s-set-row",
+     "call": "Page settings, a page shared with a link",
+     "why": "The Sharing row reads \"Shared with a link\" with the link under it.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-meadow-mist.png",
+     "more": {
+      "today": "Page settings has nothing about sharing.",
+      "change": "One large row under a Sharing label."
+     }
+    },
+    {
      "id": "s-set",
-     "call": "Page settings, Sharing row opened",
-     "why": "Ordinary setting rows, like the rest of Settings: a title, a short line, one button at the right.",
+     "call": "Page settings, the Sharing page",
+     "why": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red.",
      "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
      "before": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
      "more": {
       "today": "Page settings has nothing about sharing.",
-      "change": "Ordinary setting rows, like the rest of Settings: a title, a short line, one button at the right."
+      "change": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red."
      }
     },
     {
      "id": "s-set-pub",
-     "call": "Page settings, a public page",
-     "why": "The same rows for a public page: Copy link, View, Publish, Remove.",
+     "call": "Page settings, the Sharing page for a public page",
+     "why": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red.",
      "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The same rows for a public page: Copy link, View, Publish, Remove."
+      "change": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red."
      }
     },
     {
      "id": "s-set-none",
-     "call": "Page settings, a page not shared",
-     "why": "One row with a Share button. Nothing folds.",
+     "call": "Page settings, the Sharing row",
+     "why": "One large row. Here: Not shared. Pressing it opens the Share popup.",
      "picture": "images/pages-sharing/r2/B-settings-r2-none-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "One row with a Share button."
+      "change": "One large row. Here: Not shared. Pressing it opens the Share popup."
      }
     },
     {
      "id": "s-listing",
      "call": "A page's listing",
-     "why": "Built on the marketplace's own details popup: labels under the name, buttons on the card's last line at the right.",
+     "why": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
      "more": {
       "today": "The marketplace's details popup for a skill.",
-      "change": "Built on the marketplace's own details popup: labels under the name, buttons on the card's last line at the right."
+      "change": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs."
      }
     },
     {
@@ -1732,11 +1742,11 @@
     {
      "id": "s-bundle",
      "call": "A page inside a bundle",
-     "why": "The same spacing as the page-only listing, drawn with the marketplace's own rows.",
+     "why": "The same right-hand name card; the page is an opened row under What's inside.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The same spacing as the page-only listing, drawn with the marketplace's own rows."
+      "change": "The same right-hand name card; the page is an opened row under What's inside."
      }
     },
     {
@@ -1863,8 +1873,8 @@
     }
    ],
    "gallery": true,
-   "reopened": "You marked seven screens as ignoring the design guide and the app's existing screens.",
-   "reframed": "Every marked screen is redrawn from the app's own rows, buttons and popups, each checked beside a named existing screen. The margins in the bundle now match the page-only listing."
+   "reopened": "You wrote \"change row\" on the Page settings picture and marked the Share popup's rows as the style to reuse.",
+   "reframed": "I read \"change row\" as: make it one large row like Add a page. If you meant something else, write it on that row."
   },
   {
    "id": "P-b-behind",
