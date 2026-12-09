@@ -166,7 +166,7 @@ function privateDirectory(root, id = runId()) {
 // nothing used to delete them — 1,415 folders / 122 GB filled Destin's disk and crashed his
 // desktop on 2026-12-09. Recent runs stay recoverable; older ones go on their own.
 // WHY candidateGraceMs: several sessions start close together; an assistant may still be working
-// inside the previous run's candidate, so it is never removed within an hour of being made.
+// inside the previous run's candidate, so it is never removed within an hour of being made or last used.
 export const RETENTION = { keepNewest: 10, keepDays: 3, candidateGraceMs: 60 * 60 * 1000 };
 // WHY a floor: a candidate checkout is about the size of the workspace's tracked files (~3.5 GB
 // in Dec 2026). Sync must never be the thing that fills the disk, so below this it is skipped.
@@ -176,6 +176,12 @@ const RUN_ID_PATTERN = /^(\d+)-\d+-[0-9a-f]+$/;
 function freeBytes(target) {
   const stats = fs.statfsSync(target);
   return Number(stats.bavail) * Number(stats.bsize);
+}
+
+// WHY the index: every checkout, add, apply or restore through git-safe.mjs rewrites repo/.git/index,
+// so its time is when someone last worked in the candidate, not just when it was made.
+function candidateLastUsed(candidatePath, madeAt) {
+  try { return Math.max(madeAt, fs.statSync(path.join(candidatePath, 'repo', '.git', 'index')).mtimeMs); } catch { return madeAt; }
 }
 
 function removeCandidateCheckout(candidatePath, reason) {
@@ -207,7 +213,7 @@ export function pruneRecoveryEvidence(root, currentId, hooksPath, { keepNewest =
         fs.rmSync(folder, { recursive: true, force: true });
         removed.add(run.name);
         result.removedFolders++;
-      } else if (run.time < now - candidateGraceMs && removeCandidateCheckout(path.join(folder, 'candidate'), 'a newer sync has run since.')) {
+      } else if (candidateLastUsed(path.join(folder, 'candidate'), run.time) < now - candidateGraceMs && removeCandidateCheckout(path.join(folder, 'candidate'), 'a newer sync has run since.')) {
         // WHY: only the newest run's checkout is worth its gigabytes; older ones keep their small evidence.
         result.removedCandidates++;
       }
@@ -1005,6 +1011,9 @@ function prepareCandidate({ root, directory, report, fetchedOid, originalHead, i
     manifest.blockers.push(String(error.message || error));
     writeManifest();
     writePrivate(path.join(candidatePath, 'RECOVERY.txt'), `${checklist.map((item, index) => `${index + 1}. ${item}`).join('\n')}\nCandidate preparation failed: ${String(error.message || error)}\n`);
+    // WHY now, not at the next sync: a half-built checkout is useless and can be gigabytes — and a
+    // full disk is one way to get here. The inputs and manifest above remain as evidence.
+    try { removeCandidateCheckout(candidatePath, `candidate preparation failed: ${String(error.message || error)}`); } catch {}
     throw error;
   }
 }

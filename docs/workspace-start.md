@@ -106,7 +106,7 @@ the checkout; there is no mutable “latest” link. **Retention is automatic** 
 disk: 1,415 runs, 122 GB, 2026-12-09): each run, under the lock and before its own work, deletes run
 folders that are both outside the newest 10 and older than 3 days, together with their
 `refs/youcoded-sync/<run-id>` (and such refs past 3 days whose folder is already gone), and removes
-every older run's `candidate/repo/` checkout once it is an hour old, keeping that candidate's `candidate.json`, `inputs/`
+every older run's `candidate/repo/` checkout once it has gone an hour unused (made, or last worked in through `git-safe.mjs`); a candidate that fails part-way removes its own checkout at once, keeping that candidate's `candidate.json`, `inputs/`
 and `result.patch` (its merged result, conflicts included). Folders not named like a run id are
 never touched; the outcome is `report.maintenance`. The candidate checkout borrows the shared object
 store through `objects/info/alternates` instead of copying history, so it costs about the size of

@@ -1499,15 +1499,34 @@ test('a newer sync removes the older candidate checkout but keeps its small evid
   assert.equal(f.git(f.root, 'rev-parse', first.report.evidence.recoveryRef), first.report.action.beforeHead);
 });
 
-test('a failed candidate checkout is also removed by the next sync', t => {
+test('a failed candidate removes its half-built checkout at once and keeps its evidence', t => {
   const f = conflictingWorkspace(t);
   const first = syncWorkspace({ root: f.root, beforeCandidate({ candidatePath }) {
-    fs.mkdirSync(path.join(candidatePath, 'repo'));
+    fs.mkdirSync(path.join(candidatePath, 'repo', '.git'), { recursive: true });
+    fs.writeFileSync(path.join(candidatePath, 'repo', 'big-partial-file'), 'x');
     throw new Error('injected candidate failure');
   } });
+  const candidate = first.report.evidence.candidate;
   assert.equal(candidateManifest(first).status, 'failed');
-  syncWorkspace({ root: f.root, retention: { candidateGraceMs: 0 } });
-  assert.equal(fs.existsSync(path.join(first.report.evidence.candidate, 'repo')), false);
+  assert.equal(fs.existsSync(path.join(candidate, 'repo')), false);
+  for (const kept of ['candidate.json', 'RECOVERY.txt', 'REMOVED.txt', 'inputs']) assert.ok(fs.existsSync(path.join(candidate, kept)), kept);
+  assert.match(fs.readFileSync(path.join(candidate, 'REMOVED.txt'), 'utf8'), /injected candidate failure/);
+});
+
+test('a candidate someone is still working in survives pruning past its grace period', t => {
+  const f = makeWorkspace(t);
+  const now = Date.now();
+  const busy = plantRun(f, now - 5 * 60 * 60 * 1000);
+  const idle = plantRun(f, now - 4 * 60 * 60 * 1000);
+  // Work through git-safe.mjs rewrites the index; here, ten minutes ago.
+  const index = path.join(syncBase(f), busy, 'candidate', 'repo', '.git', 'index');
+  fs.writeFileSync(index, '');
+  fs.utimesSync(index, new Date(now - 10 * 60 * 1000), new Date(now - 10 * 60 * 1000));
+  const current = plantRun(f, now, { ref: false });
+  const result = pruneRecoveryEvidence(f.root, current, path.join(f.root, '.git', 'no-hooks'), { now });
+  assert.ok(fs.existsSync(path.join(syncBase(f), busy, 'candidate', 'repo')), 'recently used checkout stays');
+  assert.equal(fs.existsSync(path.join(syncBase(f), idle, 'candidate', 'repo')), false, 'idle checkout goes');
+  assert.equal(result.removedCandidates, 1);
 });
 
 test('prune keeps the newest runs and recent runs, deletes the rest with their refs', t => {
