@@ -1,7 +1,7 @@
 {
  "deck": "pages-sharing",
- "started": "2026-12-09T09:46:35.051Z",
- "submitted": "2026-12-09T10:06:22Z",
+ "started": "2026-12-09T10:43:52.228Z",
+ "submitted": "2026-12-09T10:47:33Z",
  "cur": 4,
  "answers": {
   "W-b-asked": {
@@ -14,7 +14,6 @@
     "public-link": true,
     "filever": true,
     "settings": true,
-    "deadspace": true,
     "openrows": true,
     "bundle": true,
     "add": true,
@@ -23,112 +22,68 @@
     "popup": true,
     "banner": true,
     "merge": true,
-    "remove": true
+    "remove": true,
+    "nodash": true,
+    "entries": true,
+    "nosheet": true
    },
-   "t": 1796809858344,
-   "v": "yes",
-   "seconds": 263,
+   "t": 1796813149721,
+   "marks": [
+    {
+     "pic": "row deadspace",
+     "x": 22.1,
+     "y": 17.9,
+     "w": 55.8,
+     "h": 23.2,
+     "text": "still feels like a very poor use of space. look how much empty space exists on this card"
+    }
+   ],
+   "v": "other",
+   "changes": {
+    "guide": "i think we can base this more on hte other sharing/add page menus"
+   },
+   "seconds": 117,
    "theme": "devils-garden"
   },
   "W-b-screens": {
    "ok": {
-    "s-who": true,
     "s-done-pub": true,
-    "s-done-priv": true,
-    "s-set-pub": true,
     "s-listing-open": true,
     "s-confirm": true,
     "s-warn": true,
-    "s-upd": true,
     "s-dot": true,
     "s-phone-listing": true,
-    "s-phone-add": true
+    "s-phone-add": true,
+    "s-share": true,
+    "s-done-priv": true,
+    "s-set-pub": true,
+    "s-set-none": true,
+    "s-listing": true,
+    "s-bundle": true,
+    "s-add": true,
+    "s-import": true,
+    "s-upd": true,
+    "s-upd-ch": true,
+    "s-upd-review": true,
+    "s-phone-share": true,
+    "s-phone-upd": true
    },
+   "t": 1796813244480,
    "marks": [
     {
-     "pic": "row s-share",
-     "x": 35.8,
-     "y": 53,
-     "w": 27.8,
-     "h": 6,
-     "text": "this would be very confusing to most users."
-    },
-    {
-     "pic": "row s-set",
-     "x": 29.9,
-     "y": 53.3,
-     "w": 40.4,
-     "h": 20.2,
-     "text": "this is terrible. button styling and overall layout is terrible. look at all the dead space. inconsisstent with existsing/similar menus elsewhere"
-    },
-    {
-     "pic": "row s-listing",
-     "x": 59.8,
-     "y": 19.4,
-     "w": 17.8,
-     "h": 15,
-     "text": "you're still ignoring our design guide and existing references. these should be at the bottom if right-aligned."
-    },
-    {
-     "pic": "row s-bundle",
-     "x": 59.1,
-     "y": 32.4,
-     "w": 3.4,
-     "h": 27,
-     "text": "why'd these margins get janky"
-    },
-    {
-     "pic": "row s-bundle",
-     "x": 20.8,
-     "y": 53.9,
-     "w": 8.1,
-     "h": 7.5,
-     "text": "same here, weird margins"
-    },
-    {
-     "pic": "row s-add",
-     "x": 35.5,
-     "y": 40.1,
-     "w": 28.9,
-     "h": 26.9,
-     "text": "this might be a better reference for the sharing ui when selecting to share privately or to the marketaplce."
-    },
-    {
-     "pic": "row s-upd-ch",
-     "x": 18.2,
-     "y": 5.4,
-     "w": 80.6,
-     "h": 8.8,
-     "text": "this alignement is fucked. look at all that dead space."
+     "pic": "row s-who",
+     "x": 33.8,
+     "y": 47.3,
+     "w": 35,
+     "h": 12.3,
+     "text": "yeah reuse something like this on that earlier share menu"
     }
    ],
    "v": "other",
-   "t": 1796810586230,
    "changes": {
-    "s-import": "definitely more polished way to do this. i dont like the new outer dashed box, thats an unapproved unique design element",
-    "s-phone-share": "switch this and desktop to styling of add page menu",
-    "s-phone-upd": "i dont like this unique styl8ng"
+    "s-set": "change row"
    },
-   "seconds": 728,
-   "theme": "devils-garden"
-  },
-  "W-b-behind": {
-   "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true,
-    "b7": true,
-    "b8": true,
-    "b9": true,
-    "b10": true,
-    "b11": true
-   },
-   "t": 1796810645336,
-   "v": "yes",
-   "seconds": 59,
+   "seconds": 95,
    "theme": "devils-garden"
   },
   "W-b-choices": {
@@ -136,7 +91,6 @@
     "c-default-who": true,
     "c-auto": true,
     "c-phone-listing": true,
-    "c-phone-update": true,
     "c-later": true,
     "c-nogithub": true,
     "c-fail-publish": true,
@@ -145,29 +99,21 @@
     "c-same": true,
     "c-remove-words": true,
     "c-size": true,
-    "c-own": true
+    "c-own": true,
+    "c-default-tick": true,
+    "c-phone-update": true
    },
-   "t": 1796810779211,
-   "changes": {
-    "c-default-tick": "i still think the phrasing for htis question is far too vague. should more clearly/tangibly help a user understand what they're including or skipping "
-   },
-   "v": "other",
-   "seconds": 134,
-   "theme": "devils-garden"
-  },
-  "W-b-checks": {
+   "t": 1796813252384,
    "v": "yes",
-   "accepted": true,
-   "seconds": 2,
-   "theme": "devils-garden",
-   "t": 1796810781469
+   "seconds": 8,
+   "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-09T09:45:44Z",
+  "at": "2026-12-09T10:33:37Z",
   "branch": "session/90-pages-finish",
-  "commit": "3e8cdb77dead65f9e4d4bb1184d52c5a46ae6ddd",
-  "spec_sha256": "485b5cd30068b905200ceb04f43e3ed37a12cf00f73337cb4df86cd2bcaa033b",
+  "commit": "631dfc82dbdef2daf3c4349b75d77f9eb364887e",
+  "spec_sha256": "79a05cc3e2f4aa17e58215511959879c6073267c087ab925696e70c10bded0e1",
   "spec_dirty": false,
   "ids": [
    "Q-startover",
@@ -224,6 +170,50 @@
    "W-b-behind",
    "W-b-choices",
    "W-b-checks"
+  ]
+ },
+ "carried": {
+  "W-b-asked": [
+   "whole",
+   "market-first",
+   "two",
+   "nolist",
+   "label",
+   "public-link",
+   "filever",
+   "settings",
+   "openrows",
+   "bundle",
+   "add",
+   "import",
+   "tick",
+   "popup",
+   "banner",
+   "merge",
+   "remove"
+  ],
+  "W-b-screens": [
+   "s-done-pub",
+   "s-listing-open",
+   "s-confirm",
+   "s-warn",
+   "s-dot",
+   "s-phone-listing",
+   "s-phone-add"
+  ],
+  "W-b-choices": [
+   "c-default-who",
+   "c-auto",
+   "c-phone-listing",
+   "c-later",
+   "c-nogithub",
+   "c-fail-publish",
+   "c-fail-link",
+   "c-fail-old",
+   "c-same",
+   "c-remove-words",
+   "c-size",
+   "c-own"
   ]
  }
 }
