@@ -1,29 +1,42 @@
 {
  "deck": "phone-menu-alternative",
- "started": "2026-12-09T07:14:37.684Z",
- "submitted": "2026-12-09T07:16:03Z",
- "cur": 0,
+ "started": "2026-12-09T07:33:19.282Z",
+ "submitted": "2026-12-09T07:36:53Z",
+ "cur": 4,
  "answers": {
   "R2-2": {
    "v": "pick",
    "pick": "smalls",
-   "t": 1796800562094,
-   "seconds": 17,
+   "t": 1796801617575,
+   "seconds": 9,
+   "theme": "devils-garden"
+  },
+  "R5-1": {
+   "ok": {
+    "bar": true,
+    "spacing": true
+   },
+   "t": 1796801811952,
+   "changes": {
+    "rename": "nevermind. go back. no rename button here. forgot this is touch surface. just the details button."
+   },
+   "v": "other",
+   "seconds": 49,
    "theme": "devils-garden"
   },
   "R4-2": {
-   "note": "more like b. and fix the spacing between the x and this icon. and reintroduce the hover-over-name rename feature used elsewhere with the existing icons and such\n",
-   "t": 1796800562094,
-   "v": "other",
-   "seconds": 17,
+   "v": "pick",
+   "pick": "tagpen",
+   "t": 1796801811952,
+   "seconds": 49,
    "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-09T07:13:16Z",
+  "at": "2026-12-09T07:29:42Z",
   "branch": "session/narrow-screen-proposals",
-  "commit": "4ed140a6001e3f094e94f32819b1ea28e61b9016",
-  "spec_sha256": "511551d909e04d405b7df2b3d991f49cfa137d9619cb2e45a6c1487552d3a94a",
+  "commit": "8e87e60f4095c2ee536abadb027a0c7f933ee61e",
+  "spec_sha256": "458c1f4512e7a06c851d3a2bad88528031c5d609dfc1329dd4f04781c4f73a74",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -50,6 +63,7 @@
    "R3-1",
    "R2-2",
    "R4-1",
+   "R5-1",
    "R4-2",
    "R2-1",
    "N-3"

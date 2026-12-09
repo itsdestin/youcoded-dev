@@ -765,7 +765,8 @@
      "visual": true,
      "picture": "images/phone-menu/r6-rename-hover.png"
     }
-   ]
+   ],
+   "resolved": "Done: rename on the name is removed again; tapping anywhere on a card opens the chat, and rename stays in Session details. The small ☰ and the closer ✕ stay as ticked."
   },
   {
    "id": "R4-2",
