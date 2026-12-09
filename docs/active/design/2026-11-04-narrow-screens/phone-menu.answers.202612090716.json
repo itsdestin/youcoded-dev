@@ -1,0 +1,58 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-09T07:14:37.684Z",
+ "submitted": "2026-12-09T07:16:03Z",
+ "cur": 0,
+ "answers": {
+  "R2-2": {
+   "v": "pick",
+   "pick": "smalls",
+   "t": 1796800562094,
+   "seconds": 17,
+   "theme": "devils-garden"
+  },
+  "R4-2": {
+   "note": "more like b. and fix the spacing between the x and this icon. and reintroduce the hover-over-name rename feature used elsewhere with the existing icons and such\n",
+   "t": 1796800562094,
+   "v": "other",
+   "seconds": 17,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-09T07:13:16Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "4ed140a6001e3f094e94f32819b1ea28e61b9016",
+  "spec_sha256": "511551d909e04d405b7df2b3d991f49cfa137d9619cb2e45a6c1487552d3a94a",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-5",
+   "N-1",
+   "D-3",
+   "D-4",
+   "N-2",
+   "N-4",
+   "R3-1",
+   "R2-2",
+   "R4-1",
+   "R4-2",
+   "R2-1",
+   "N-3"
+  ]
+ }
+}
