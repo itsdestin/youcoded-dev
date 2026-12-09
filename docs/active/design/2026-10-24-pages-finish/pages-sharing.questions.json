@@ -1467,14 +1467,14 @@
     },
     {
      "id": "deadspace",
-     "call": "The listing's top card has no empty space: name, labels and buttons share one line.",
-     "why": "You marked this twice. I had tightened the columns below and left the top card alone; that was the miss.",
+     "call": "The listing's top card has no empty band, and follows the marketplace's own details popup.",
+     "why": "Labels under the name; \"Runs a program\" and the buttons share the card's last line.",
      "decided": "dead space. you ignored my previous comments on this.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
      "more": {
       "today": "A skill's details popup has a tall top card with its buttons on a row of their own.",
-      "change": "You marked this twice. I had tightened the columns below and left the top card alone; that was the miss."
+      "change": "Labels under the name; \"Runs a program\" and the buttons share the card's last line."
      }
     },
     {
@@ -1575,8 +1575,53 @@
       "today": "Pages cannot be shared at all today.",
       "change": "Copies people already added stay theirs."
      }
+    },
+    {
+     "id": "guide",
+     "call": "Every sharing screen is built from the app's own parts and checked beside an existing screen that does the same job.",
+     "why": "Settings rows, the one-box popup, the notice box, the marketplace details popup. No new shapes.",
+     "decided": "you're still ignoring our design guide and existing references",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Settings rows, the one-box popup, the notice box, the marketplace details popup. No new shapes."
+     },
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png"
+    },
+    {
+     "id": "nodash",
+     "call": "Import a shared page has no dashed drop box.",
+     "why": "It is the same popup as Rename session.",
+     "decided": "i dont like the new outer dashed box, thats an unapproved unique design element",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "It is the same popup as Rename session."
+     },
+     "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png"
+    },
+    {
+     "id": "entries",
+     "call": "The include question names what is in the page.",
+     "why": "\"Your entries: your 14 bills and 3 accounts. Off: the page arrives empty.\"",
+     "decided": "should more clearly/tangibly help a user understand what they're including or skipping",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "\"Your entries: your 14 bills and 3 accounts. Off: the page arrives empty.\""
+     },
+     "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png"
+    },
+    {
+     "id": "nosheet",
+     "call": "No slide-up sheet on phones.",
+     "why": "The update choices open in a normal popup on every size.",
+     "decided": "i dont like this unique styl8ng",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The update choices open in a normal popup on every size."
+     },
+     "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
     }
-   ]
+   ],
+   "reopened": "One row changed and four were added from your comments on the screens page."
   },
   {
    "id": "P-b-screens",
@@ -1594,22 +1639,22 @@
     {
      "id": "s-share",
      "call": "Share popup, step 1",
-     "why": "What the assistant did to the copy, and one tick for what you typed into the page.",
+     "why": "What the assistant did, then one switch, \"Your entries\", naming what is in the page. Modelled on Submit a ticket.",
      "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png",
      "before": "images/pages-sharing/before/marketplace-theme-share-meadow-mist.png",
      "more": {
       "today": "Themes have a Publish popup; pages have none.",
-      "change": "What the assistant did to the copy, and one tick for what you typed into the page."
+      "change": "What the assistant did, then one switch, \"Your entries\", naming what is in the page. Modelled on Submit a ticket."
      }
     },
     {
      "id": "s-who",
      "call": "Share popup, step 2",
-     "why": "The one question.",
+     "why": "Two large rows like the Add a page popup. Pressing one goes on; the arrow by the title goes back.",
      "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The one question."
+      "change": "Two large rows like the Add a page popup. Pressing one goes on; the arrow by the title goes back."
      }
     },
     {
@@ -1625,43 +1670,53 @@
     {
      "id": "s-done-priv",
      "call": "Share popup, finished, private",
-     "why": "The link, Copy, Save as a file.",
+     "why": "The link and Save as a file as ordinary rows, each with one button.",
      "picture": "images/pages-sharing/r2/A-publish-r2-done-private-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The link, Copy, Save as a file."
+      "change": "The link and Save as a file as ordinary rows, each with one button."
      }
     },
     {
      "id": "s-set",
      "call": "Page settings, Sharing row opened",
-     "why": "Shared with a link.",
+     "why": "Ordinary setting rows, like the rest of Settings: a title, a short line, one button at the right.",
      "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
      "before": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
      "more": {
       "today": "Page settings has nothing about sharing.",
-      "change": "Shared with a link."
+      "change": "Ordinary setting rows, like the rest of Settings: a title, a short line, one button at the right."
      }
     },
     {
      "id": "s-set-pub",
      "call": "Page settings, a public page",
-     "why": "Public link, View in marketplace, Publish changes, Remove from marketplace.",
+     "why": "The same rows for a public page: Copy link, View, Publish, Remove.",
      "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Public link, View in marketplace, Publish changes, Remove from marketplace."
+      "change": "The same rows for a public page: Copy link, View, Publish, Remove."
+     }
+    },
+    {
+     "id": "s-set-none",
+     "call": "Page settings, a page not shared",
+     "why": "One row with a Share button. Nothing folds.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-none-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One row with a Share button."
      }
     },
     {
      "id": "s-listing",
      "call": "A page's listing",
-     "why": "Compact top card; preview and description at the left; what it can do, needs and changes at the right.",
+     "why": "Built on the marketplace's own details popup: labels under the name, buttons on the card's last line at the right.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
      "more": {
       "today": "The marketplace's details popup for a skill.",
-      "change": "Compact top card; preview and description at the left; what it can do, needs and changes at the right."
+      "change": "Built on the marketplace's own details popup: labels under the name, buttons on the card's last line at the right."
      }
     },
     {
@@ -1677,11 +1732,11 @@
     {
      "id": "s-bundle",
      "call": "A page inside a bundle",
-     "why": "The page's row under What's inside, opened.",
+     "why": "The same spacing as the page-only listing, drawn with the marketplace's own rows.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The page's row under What's inside, opened."
+      "change": "The same spacing as the page-only listing, drawn with the marketplace's own rows."
      }
     },
     {
@@ -1698,11 +1753,11 @@
     {
      "id": "s-import",
      "call": "Import a shared page",
-     "why": "A link or a file.",
+     "why": "The same one-box popup as Rename session: the link box, Continue, Open a file. No dashed box.",
      "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "A link or a file."
+      "change": "The same one-box popup as Rename session: the link box, Continue, Open a file. No dashed box."
      }
     },
     {
@@ -1729,21 +1784,31 @@
     {
      "id": "s-upd",
      "call": "Update banner, unchanged copy",
-     "why": "Update and Later.",
+     "why": "One slim notice: the sentence and two buttons on one line.",
      "picture": "images/pages-sharing/r2/F-update-r2-plain-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Update and Later."
+      "change": "One slim notice: the sentence and two buttons on one line."
      }
     },
     {
      "id": "s-upd-ch",
      "call": "Update banner, changed copy",
-     "why": "The three choices and Later.",
+     "why": "The same notice, with Later and Review update.",
      "picture": "images/pages-sharing/r2/F-update-r2-changed-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The three choices and Later."
+      "change": "The same notice, with Later and Review update."
+     }
+    },
+    {
+     "id": "s-upd-review",
+     "call": "Review update",
+     "why": "A normal small popup with the three choices, the same on computer and phone.",
+     "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist.png",
+     "more": {
+      "today": "Pages have no updates today.",
+      "change": "Review update on the notice opens this popup."
      }
     },
     {
@@ -1759,11 +1824,11 @@
     {
      "id": "s-phone-share",
      "call": "Phone: Share popup",
-     "why": "Full width.",
+     "why": "The same two rows.",
      "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist-phone.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Full width."
+      "change": "The same two rows."
      }
     },
     {
@@ -1789,15 +1854,17 @@
     {
      "id": "s-phone-upd",
      "call": "Phone: update",
-     "why": "A one-line banner that opens a sheet with the choices.",
-     "picture": "images/pages-sharing/r2/F-update-r2-sheet-meadow-mist-phone.png",
+     "why": "The same notice; on a phone its two buttons wrap under the sentence. The slide-up sheet is gone.",
+     "picture": "images/pages-sharing/r2/F-update-r2-banner-meadow-mist-phone.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "A one-line banner that opens a sheet with the choices."
+      "change": "The same notice; on a phone its two buttons wrap under the sentence. The slide-up sheet is gone."
      }
     }
    ],
-   "gallery": true
+   "gallery": true,
+   "reopened": "You marked seven screens as ignoring the design guide and the app's existing screens.",
+   "reframed": "Every marked screen is redrawn from the app's own rows, buttons and popups, each checked beside a named existing screen. The margins in the bundle now match the page-only listing."
   },
   {
    "id": "P-b-behind",
@@ -1929,11 +1996,11 @@
    "calls": [
     {
      "id": "c-default-tick",
-     "call": "\"Include what I typed into the page\" starts unticked.",
-     "why": "Sharing your own information should take a deliberate press.",
+     "call": "\"Your entries\" starts switched off.",
+     "why": "The switch says what is in this page, such as \"Your 14 bills and 3 accounts. Off: the page arrives empty.\"",
      "more": {
       "today": "There is no sharing today.",
-      "change": "A new tick on step 1 of the Share popup, off unless you turn it on."
+      "change": "A switch on step 1 of the Share popup that counts and names the page's real contents."
      }
     },
     {
@@ -1966,12 +2033,12 @@
     },
     {
      "id": "c-phone-update",
-     "call": "On a phone the update banner is one line and opens a sheet.",
-     "why": "Three buttons do not fit across a phone.",
+     "call": "On a phone the update notice's buttons wrap under its sentence.",
+     "why": "The sentence and two buttons do not fit on one line at phone width.",
      "picture": "images/pages-sharing/r2/F-update-r2-banner-meadow-mist-phone.png",
      "more": {
-      "today": "Pages cannot be shared at all today.",
-      "change": "A sheet that slides up from the bottom is new to the app."
+      "today": "Pages have no updates today.",
+      "change": "The slide-up sheet is gone; the phone uses the same notice and the same popup as the computer."
      }
     },
     {
@@ -2055,7 +2122,8 @@
       "change": "Your copy no longer gets the original's updates unless you ask for them."
      }
     }
-   ]
+   ],
+   "reopened": "You said the wording of the include question was far too vague."
   },
   {
    "id": "P-b-checks",
