@@ -1,0 +1,1237 @@
+{
+ "title": "Chats on every device: the screens now built",
+ "key": "mesh-sync-built-screens",
+ "out": "mesh-sync.built-screens.html",
+ "images": "images-built/mesh-sync.built-screens",
+ "runs": {
+  "today": "../../../../scratch/mesh-built-shots"
+ },
+ "labels": {
+  "today": "Built"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "A-1",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Devices has its own row in Settings (computer)",
+   "crop": "settings#devices-row",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Settings."
+  },
+  {
+   "id": "A-1p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Devices has its own row in Settings (phone)",
+   "crop": "settings#devices-row-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Settings."
+  },
+  {
+   "id": "A-2",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The list of your devices (computer)",
+   "crop": "settings/devices#list",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices after adding other devices."
+  },
+  {
+   "id": "A-2p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The list of your devices (phone)",
+   "crop": "settings/devices#list-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices after adding other devices."
+  },
+  {
+   "id": "A-3",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The list with only this device (computer)",
+   "crop": "settings/devices#list-one",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices before any other device is added."
+  },
+  {
+   "id": "A-3p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The list with only this device (phone)",
+   "crop": "settings/devices#list-one-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices before any other device is added."
+  },
+  {
+   "id": "A-4",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The list with four other devices (computer)",
+   "crop": "settings/devices#list-several",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices after adding several devices."
+  },
+  {
+   "id": "A-4p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The list with four other devices (phone)",
+   "crop": "settings/devices#list-several-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices after adding several devices."
+  },
+  {
+   "id": "A-5",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Devices on a device that is not paired yet (computer)",
+   "crop": "settings/devices#list-unpaired",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices on a device with nothing paired."
+  },
+  {
+   "id": "A-5p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Devices on a device that is not paired yet (phone)",
+   "crop": "settings/devices#list-unpaired-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Devices on a device with nothing paired."
+  },
+  {
+   "id": "A-6",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The app asks about a device that has been off for weeks (computer)",
+   "crop": "settings/devices-stale",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A paired device has not been on for a long time."
+  },
+  {
+   "id": "A-6p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The app asks about a device that has been off for weeks (phone)",
+   "crop": "settings/devices-stale#phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A paired device has not been on for a long time."
+  },
+  {
+   "id": "A-7",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Adding a device: a code to scan or type (computer)",
+   "crop": "settings/devices#add",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Add a device."
+  },
+  {
+   "id": "A-7p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Adding a device: a code to scan or type (phone)",
+   "crop": "settings/devices#add-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Add a device."
+  },
+  {
+   "id": "A-8",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The new device has been added (computer)",
+   "crop": "settings/devices#host-added",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The other device finishes joining."
+  },
+  {
+   "id": "A-8p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The new device has been added (phone)",
+   "crop": "settings/devices#host-added-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The other device finishes joining."
+  },
+  {
+   "id": "A-9",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Another device asks to join, with a number to check (computer)",
+   "crop": "settings/devices#ask",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A new device is trying to join your devices."
+  },
+  {
+   "id": "A-9p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Another device asks to join, with a number to check (phone)",
+   "crop": "settings/devices#ask-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A new device is trying to join your devices."
+  },
+  {
+   "id": "A-10",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Combining two sets of devices that both hold chats (computer)",
+   "crop": "settings/devices#ask-counts",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device joining already has its own chats and projects."
+  },
+  {
+   "id": "A-10p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Combining two sets of devices that both hold chats (phone)",
+   "crop": "settings/devices#ask-counts-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device joining already has its own chats and projects."
+  },
+  {
+   "id": "A-11",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: point the camera at the code (computer)",
+   "crop": "settings/devices#join-scan",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Join another set of devices."
+  },
+  {
+   "id": "A-11p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: point the camera at the code (phone)",
+   "crop": "settings/devices#join-scan-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Join another set of devices."
+  },
+  {
+   "id": "A-12",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: type the code instead (computer)",
+   "crop": "settings/devices#join-type",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Type a code instead."
+  },
+  {
+   "id": "A-12p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: type the code instead (phone)",
+   "crop": "settings/devices#join-type-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Type a code instead."
+  },
+  {
+   "id": "A-13",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: check the number and wait (computer)",
+   "crop": "settings/devices#join-number",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You have entered the code on the new device."
+  },
+  {
+   "id": "A-13p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: check the number and wait (phone)",
+   "crop": "settings/devices#join-number-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You have entered the code on the new device."
+  },
+  {
+   "id": "A-14",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining when both sides already hold chats (computer)",
+   "crop": "settings/devices#join-counts",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you are joining has chats and projects too."
+  },
+  {
+   "id": "A-14p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining when both sides already hold chats (phone)",
+   "crop": "settings/devices#join-counts-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you are joining has chats and projects too."
+  },
+  {
+   "id": "A-15",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: connecting to the other device (computer)",
+   "crop": "settings/devices#join-connecting",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You have just entered the code."
+  },
+  {
+   "id": "A-15p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: connecting to the other device (phone)",
+   "crop": "settings/devices#join-connecting-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You have just entered the code."
+  },
+  {
+   "id": "A-16",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: the other device closed the code (computer)",
+   "crop": "settings/devices#join-closed",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The code was closed before you used it."
+  },
+  {
+   "id": "A-16p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: the other device closed the code (phone)",
+   "crop": "settings/devices#join-closed-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The code was closed before you used it."
+  },
+  {
+   "id": "A-17",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining stops with a general error (computer)",
+   "crop": "settings/devices#join-error",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "Joining fails and the app cannot say why."
+  },
+  {
+   "id": "A-17p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining stops with a general error (phone)",
+   "crop": "settings/devices#join-error-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "Joining fails and the app cannot say why."
+  },
+  {
+   "id": "A-18",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Joining: the code is not accepted (computer)",
+   "crop": "settings/devices#join-wrong",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You entered a code the other device did not accept."
+  },
+  {
+   "id": "A-18p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Joining: the code is not accepted (phone)",
+   "crop": "settings/devices#join-wrong-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You entered a code the other device did not accept."
+  },
+  {
+   "id": "A-19",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Removing a device (computer)",
+   "crop": "settings/devices#remove",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Remove next to a device."
+  },
+  {
+   "id": "A-19p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Removing a device (phone)",
+   "crop": "settings/devices#remove-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Remove next to a device."
+  },
+  {
+   "id": "A-20",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "Removing a device that added other devices (computer)",
+   "crop": "settings/devices#remove-added",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You remove a device that had added others."
+  },
+  {
+   "id": "A-20p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "Removing a device that added other devices (phone)",
+   "crop": "settings/devices#remove-added-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You remove a device that had added others."
+  },
+  {
+   "id": "A-21",
+   "surface": "Settings, Devices, computer",
+   "path": "Settings, then Devices",
+   "headline": "The same, with one of the added devices ticked to go too (computer)",
+   "crop": "settings/devices#remove-added-ticked",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tick a device in the remove box."
+  },
+  {
+   "id": "A-21p",
+   "surface": "Settings, Devices, phone",
+   "path": "Settings, then Devices",
+   "headline": "The same, with one of the added devices ticked to go too (phone)",
+   "crop": "settings/devices#remove-added-ticked-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tick a device in the remove box."
+  },
+  {
+   "id": "B-1",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "Picking a device for a chat that runs here (computer)",
+   "crop": "chat#mesh-menu-here",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap the device name under the message box."
+  },
+  {
+   "id": "B-1p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "Picking a device for a chat that runs here (phone)",
+   "crop": "chat#mesh-menu-here-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap the device name under the message box."
+  },
+  {
+   "id": "B-2",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "Picking a device for a chat that runs on another device (computer)",
+   "crop": "chat#mesh-menu-other",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap the device name on a chat running elsewhere."
+  },
+  {
+   "id": "B-2p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "Picking a device for a chat that runs on another device (phone)",
+   "crop": "chat#mesh-menu-other-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap the device name on a chat running elsewhere."
+  },
+  {
+   "id": "B-3",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "Moving a chat to another device (computer)",
+   "crop": "chat/mesh-move-confirm#plain",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick a device from the menu."
+  },
+  {
+   "id": "B-3p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "Moving a chat to another device (phone)",
+   "crop": "chat/mesh-move-confirm#plain-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick a device from the menu."
+  },
+  {
+   "id": "B-4",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "Bringing a chat back to this device (computer)",
+   "crop": "chat/mesh-move-confirm#here",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick this device for a chat running elsewhere."
+  },
+  {
+   "id": "B-4p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "Bringing a chat back to this device (phone)",
+   "crop": "chat/mesh-move-confirm#here-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick this device for a chat running elsewhere."
+  },
+  {
+   "id": "B-5",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that your always-allow choices will be asked again (computer)",
+   "crop": "chat/mesh-move-confirm#allow",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat where you had allowed things."
+  },
+  {
+   "id": "B-5p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that your always-allow choices will be asked again (phone)",
+   "crop": "chat/mesh-move-confirm#allow-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat where you had allowed things."
+  },
+  {
+   "id": "B-6",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move is under way (computer)",
+   "crop": "chat/mesh-move-confirm#busy",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You confirmed the move."
+  },
+  {
+   "id": "B-6p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move is under way (phone)",
+   "crop": "chat/mesh-move-confirm#busy-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You confirmed the move."
+  },
+  {
+   "id": "B-7",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that background work will stop (computer)",
+   "crop": "chat/mesh-move-confirm#commands",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat that has commands and a helper still running."
+  },
+  {
+   "id": "B-7p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that background work will stop (phone)",
+   "crop": "chat/mesh-move-confirm#commands-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat that has commands and a helper still running."
+  },
+  {
+   "id": "B-8",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device you picked did not answer (computer)",
+   "crop": "chat/mesh-move-confirm#failed",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You confirmed a move and nothing came back."
+  },
+  {
+   "id": "B-8p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device you picked did not answer (phone)",
+   "crop": "chat/mesh-move-confirm#failed-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You confirmed a move and nothing came back."
+  },
+  {
+   "id": "B-9",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device cannot take the chat because it lacks the model (computer)",
+   "crop": "chat/mesh-move-confirm#model",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat to a device without that model."
+  },
+  {
+   "id": "B-9p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device cannot take the chat because it lacks the model (phone)",
+   "crop": "chat/mesh-move-confirm#model-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat to a device without that model."
+  },
+  {
+   "id": "B-10",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that the project's files are not shared (computer)",
+   "crop": "chat/mesh-move-confirm#project",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat whose project is not shared with that device."
+  },
+  {
+   "id": "B-10p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move warns that the project's files are not shared (phone)",
+   "crop": "chat/mesh-move-confirm#project-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat whose project is not shared with that device."
+  },
+  {
+   "id": "B-11",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device cannot take the chat because it lacks the project (computer)",
+   "crop": "chat/mesh-move-confirm#refuses",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat to a device without that project."
+  },
+  {
+   "id": "B-11p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The device cannot take the chat because it lacks the project (phone)",
+   "crop": "chat/mesh-move-confirm#refuses-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You move a chat to a device without that project."
+  },
+  {
+   "id": "B-12",
+   "surface": "Chat, device menu, computer",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move waits while a reply is still being written (computer)",
+   "crop": "chat/mesh-move-confirm#reply",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You try to move a chat in the middle of a reply."
+  },
+  {
+   "id": "B-12p",
+   "surface": "Chat, device menu, phone",
+   "path": "The device name in the bar under the message box",
+   "headline": "The move waits while a reply is still being written (phone)",
+   "crop": "chat/mesh-move-confirm#reply-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You try to move a chat in the middle of a reply."
+  },
+  {
+   "id": "C-1",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "Watching a chat that runs on another device (computer)",
+   "crop": "chat#mesh-watch-live",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat that another device is running."
+  },
+  {
+   "id": "C-1p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "Watching a chat that runs on another device (phone)",
+   "crop": "chat#mesh-watch-live-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat that another device is running."
+  },
+  {
+   "id": "C-2",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "A chat that runs on this device (computer)",
+   "crop": "chat#mesh-watch-local",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat that runs here."
+  },
+  {
+   "id": "C-2p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "A chat that runs on this device (phone)",
+   "crop": "chat#mesh-watch-local-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat that runs here."
+  },
+  {
+   "id": "C-3",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "Connecting to the device the chat runs on (computer)",
+   "crop": "chat#mesh-watch-connecting",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat from another device.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-3p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "Connecting to the device the chat runs on (phone)",
+   "crop": "chat#mesh-watch-connecting-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat from another device.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-4",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "The chat is being brought back to this device (computer)",
+   "crop": "chat#mesh-watch-busy",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You chose to continue a chat here.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-4p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "The chat is being brought back to this device (phone)",
+   "crop": "chat#mesh-watch-busy-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You chose to continue a chat here.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-5",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "The other device has closed the chat (computer)",
+   "crop": "chat#mesh-watch-closed",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you were watching closes it.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-5p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "The other device has closed the chat (phone)",
+   "crop": "chat#mesh-watch-closed-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you were watching closes it.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-6",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "Every device with this chat is off (computer)",
+   "crop": "chat#mesh-watch-failed",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat and none of its devices is on.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-6p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "Every device with this chat is off (phone)",
+   "crop": "chat#mesh-watch-failed-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat and none of its devices is on.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-7",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "The device the chat runs on went offline (computer)",
+   "crop": "chat#mesh-watch-offline",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you were watching turns off.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-7p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "The device the chat runs on went offline (phone)",
+   "crop": "chat#mesh-watch-offline-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "The device you were watching turns off.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-8",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "Your message did not go through because the device went offline (computer)",
+   "crop": "chat#mesh-watch-notsent",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You send a message just as the device turns off.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-8p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "Your message did not go through because the device went offline (phone)",
+   "crop": "chat#mesh-watch-notsent-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You send a message just as the device turns off.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-9",
+   "surface": "Chat, running on another device, computer",
+   "path": "A chat that runs on another device",
+   "headline": "The chat needs a newer YouCoded (computer)",
+   "crop": "chat#mesh-watch-update",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat made with a newer version.",
+   "highlight": {
+    "box": [
+     1,
+     86.5,
+     98,
+     5
+    ]
+   }
+  },
+  {
+   "id": "C-9p",
+   "surface": "Chat, running on another device, phone",
+   "path": "A chat that runs on another device",
+   "headline": "The chat needs a newer YouCoded (phone)",
+   "crop": "chat#mesh-watch-update-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open a chat made with a newer version.",
+   "highlight": {
+    "box": [
+     3,
+     82.5,
+     94,
+     5
+    ]
+   }
+  },
+  {
+   "id": "D-1",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Chats from all your devices in one list (computer)",
+   "crop": "chat/resume#mesh-list",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Resume."
+  },
+  {
+   "id": "D-1p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Chats from all your devices in one list (phone)",
+   "crop": "chat/resume#mesh-list-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You open Resume."
+  },
+  {
+   "id": "D-2",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Opening a chat from a device that is off (computer)",
+   "crop": "chat/resume/mesh-away",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick a chat from a device that is off."
+  },
+  {
+   "id": "D-2p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Opening a chat from a device that is off (phone)",
+   "crop": "chat/resume/mesh-away#phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You pick a chat from a device that is off."
+  },
+  {
+   "id": "D-3",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Continuing a chat from a device that is off (computer)",
+   "crop": "chat/resume/mesh-offline",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You choose Resume on a chat from a device that is off."
+  },
+  {
+   "id": "D-3p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Continuing a chat from a device that is off (phone)",
+   "crop": "chat/resume/mesh-offline#phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You choose Resume on a chat from a device that is off."
+  },
+  {
+   "id": "D-4",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Reading a chat from another device before you resume (computer)",
+   "crop": "chat/resume/preview#mesh-open-on",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat from a device that is on."
+  },
+  {
+   "id": "D-4p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Reading a chat from another device before you resume (phone)",
+   "crop": "chat/resume#mesh-open-on-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat from a device that is on."
+  },
+  {
+   "id": "D-5",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Reading a chat from this device (computer)",
+   "crop": "chat/resume/preview#mesh-open-own",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat from this device."
+  },
+  {
+   "id": "D-5p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Reading a chat from this device (phone)",
+   "crop": "chat/resume#mesh-open-own-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat from this device."
+  },
+  {
+   "id": "D-6",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "A chat from another device is still arriving (computer)",
+   "crop": "chat/resume/preview#mesh-open-arriving",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that has not finished arriving."
+  },
+  {
+   "id": "D-6p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "A chat from another device is still arriving (phone)",
+   "crop": "chat/resume#mesh-open-arriving-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that has not finished arriving."
+  },
+  {
+   "id": "D-7",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "A chat that is not on this device yet (computer)",
+   "crop": "chat/resume/preview#mesh-open-away",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that has not arrived."
+  },
+  {
+   "id": "D-7p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "A chat that is not on this device yet (phone)",
+   "crop": "chat/resume#mesh-open-away-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that has not arrived."
+  },
+  {
+   "id": "D-8",
+   "surface": "Find a chat, Resume, computer",
+   "path": "The Resume list",
+   "headline": "Reading a chat from a device that is off (computer)",
+   "crop": "chat/resume/preview#mesh-open-off",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that already arrived."
+  },
+  {
+   "id": "D-8p",
+   "surface": "Find a chat, Resume, phone",
+   "path": "The Resume list",
+   "headline": "Reading a chat from a device that is off (phone)",
+   "crop": "chat/resume#mesh-open-off-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "You tap Preview on a chat that already arrived."
+  },
+  {
+   "id": "E-1",
+   "surface": "Notices, computer",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device added a device (computer)",
+   "crop": "dev/toast#device-added",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own adds another device.",
+   "highlight": {
+    "box": [
+     39,
+     81,
+     22,
+     6
+    ]
+   }
+  },
+  {
+   "id": "E-1p",
+   "surface": "Notices, phone",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device added a device (phone)",
+   "crop": "dev/toast#device-added-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own adds another device.",
+   "highlight": {
+    "box": [
+     13,
+     76,
+     75,
+     5
+    ]
+   }
+  },
+  {
+   "id": "E-2",
+   "surface": "Notices, computer",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device added two devices (computer)",
+   "crop": "dev/toast#device-together",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own adds two devices at once.",
+   "highlight": {
+    "box": [
+     36,
+     82,
+     28,
+     6
+    ]
+   }
+  },
+  {
+   "id": "E-2p",
+   "surface": "Notices, phone",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device added two devices (phone)",
+   "crop": "dev/toast#device-together-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own adds two devices at once.",
+   "highlight": {
+    "box": [
+     1,
+     72,
+     94,
+     10
+    ]
+   }
+  },
+  {
+   "id": "E-3",
+   "surface": "Notices, computer",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device removed a device (computer)",
+   "crop": "dev/toast#device-removed",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own removes another device.",
+   "highlight": {
+    "box": [
+     39,
+     81,
+     22,
+     6
+    ]
+   }
+  },
+  {
+   "id": "E-3p",
+   "surface": "Notices, phone",
+   "path": "A notice at the bottom of the chat",
+   "headline": "A notice that another device removed a device (phone)",
+   "crop": "dev/toast#device-removed-phone",
+   "new": true,
+   "changed": "New screen, built.",
+   "notice": "A device you own removes another device.",
+   "highlight": {
+    "box": [
+     13,
+     76,
+     75,
+     5
+    ]
+   }
+  }
+ ]
+}
