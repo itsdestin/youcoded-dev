@@ -927,3 +927,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-01 #297 Stuck 'waiting on something' notice; every notice in its right place (youcoded#811, youcoded-dev#404)
 - [x] 2026-12-07 #333 Local models: use models kept on an external drive or another folder (youcoded#815, youcoded-dev#408)
 - [x] 2026-12-07 #334 Model downloads: helper drafter files offered as small, fast versions of big models (youcoded#815 (merged into #333's branch))
+- [x] 2026-12-09 #330 Remove the unused two-chats-editing guard (write-guard.sh) and correct what it claims (itsdestin/youcoded#817)
