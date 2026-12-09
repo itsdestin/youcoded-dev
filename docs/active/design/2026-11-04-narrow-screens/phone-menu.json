@@ -720,94 +720,130 @@
    ]
   },
   {
+   "id": "PD-5",
+   "page": "The details icon, again",
+   "intro": "What I changed from your answers, then five tag-and-pencil icons.",
+   "stage": "design"
+  },
+  {
+   "id": "R5-1",
+   "surface": "Phone layout",
+   "path": "Changes from your latest answers",
+   "words": true,
+   "headline": "Done from your latest answers: do these hold?",
+   "calls": [
+    {
+     "id": "bar",
+     "call": "The ☰ is now the small one you picked, in the name's colour, standing on the name's line; the other looks are removed.",
+     "why": "Your pick of four.",
+     "visual": true,
+     "picture": "images/phone-menu/r6-bar.png"
+    },
+    {
+     "id": "spacing",
+     "call": "The details icon and ✕ sit closer: about 7 pixels apart instead of 13.",
+     "why": "You asked to fix the spacing between them.",
+     "decided": "fix the spacing between the x and this icon",
+     "visual": true,
+     "picture": "images/phone-menu/r6-icon-tagpen.png"
+    },
+    {
+     "id": "rename",
+     "call": "A chat's name is a rename button again, as in Resume and the files panel: hover shows a dotted underline and a pencil; tapping the name opens Rename, tapping anywhere else on the card opens the chat.",
+     "why": "You asked for the hover-over-name rename used elsewhere.",
+     "decided": "reintroduce the hover-over-name rename feature used elsewhere with the existing icons and such",
+     "more": {
+      "today": "On a phone there is no hover, so the pencil always shows beside the name.",
+      "change": "Tapping right on the name now renames instead of opening the chat; the rest of the card still opens it.",
+      "pros": [
+       "Rename is one tap, as on Resume."
+      ],
+      "cons": [
+       "A tap meant to open the chat could land on the name."
+      ]
+     },
+     "visual": true,
+     "picture": "images/phone-menu/r6-rename-hover.png"
+    }
+   ]
+  },
+  {
    "id": "R4-2",
    "surface": "Full-screen menu",
    "path": "The icon that opens a chat's Session details",
    "words": true,
    "visual": true,
-   "headline": "Which icon should open a chat's details?",
-   "picture": "images/phone-menu/r5-icon-tag.png",
-   "caption": "The top of the menu with the tag icon, in the practice app.",
-   "today": "Each card has an icon at the top right that opens Session details (rename, tags, note, pin to top, mark complete), with ✕ beside it on open chats.",
-   "checked": "All six pictured in the practice app on 2026-12-09, Meadow Mist.",
+   "headline": "Which tag-and-pencil icon should open a chat's details?",
+   "picture": "images/phone-menu/r6-icon-tagpen.png",
+   "caption": "Cards with the tag-and-pencil icon, in the practice app.",
+   "today": "Each card has an icon at the top right that opens Session details (rename, tags, note, pin to top, mark complete), with ✕ beside it on open chats, now closer.",
+   "checked": "All five pictured in the practice app on 2026-12-09, Meadow Mist.",
    "problem": "A plain tag says tags, but the popup also renames, pins, notes and completes.",
-   "proposal": "Keep the tag, your favourite, which Resume's cards already use for this popup; the others add to it.",
+   "proposal": "The tag and pencil you liked, as drawn last time.",
    "options": [
     {
-     "id": "tag",
-     "label": "Tag",
-     "picture": "images/phone-menu/r5-icon-tag.png",
-     "summary": "The tag Resume's cards already use to open this popup.",
+     "id": "tagpen",
+     "label": "Tag, pencil beside",
+     "picture": "images/phone-menu/r6-icon-tagpen.png",
+     "summary": "A smaller tag, the pencil below and right of it.",
      "pros": [
-      "Same mark as Resume, learned once."
+      "The one you liked."
      ],
      "cons": [
-      "Says tags more than the rest."
+      "Two small marks in one small icon."
      ],
      "recommended": true
     },
     {
-     "id": "tagpen",
-     "label": "Tag and pencil",
-     "picture": "images/phone-menu/r5-icon-tagpen.png",
-     "summary": "The tag with a small pencil at its corner.",
+     "id": "pentag",
+     "label": "Pencil, tag hung on it",
+     "picture": "images/phone-menu/r6-icon-pentag.png",
+     "summary": "A long pencil with a small tag at its top.",
      "pros": [
-      "Says change this chat's details."
+      "The pencil reads first: change."
      ],
      "cons": [
-      "Busier; the pencil alone means rename elsewhere."
+      "The tag is very small."
      ]
     },
     {
-     "id": "tags",
-     "label": "Two tags",
-     "picture": "images/phone-menu/r5-icon-tags.png",
-     "summary": "A tag with another behind it.",
+     "id": "tagpenin",
+     "label": "Pencil inside the tag",
+     "picture": "images/phone-menu/r6-icon-tagpenin.png",
+     "summary": "The full tag with a small pencil drawn inside it.",
      "pros": [
-      "Reads as this chat's labels."
+      "Tag shape stays whole and clear."
      ],
      "cons": [
-      "Says tags even more strongly."
+      "The pencil is tiny at this size."
      ]
     },
     {
-     "id": "tagnote",
-     "label": "Tag and note",
-     "picture": "images/phone-menu/r5-icon-tagnote.png",
-     "summary": "A small tag over a note page.",
+     "id": "tagpenover",
+     "label": "Pencil over the tag",
+     "picture": "images/phone-menu/r6-icon-tagpenover.png",
+     "summary": "The tag with the pencil laid over its lower corner.",
      "pros": [
-      "Shows the two things the popup holds most."
+      "One compact mark."
      ],
      "cons": [
-      "Busiest of the six at this size."
+      "The two shapes overlap a little."
      ]
     },
     {
-     "id": "card",
-     "label": "Details card",
-     "picture": "images/phone-menu/r5-icon-card.png",
-     "summary": "A small card with a name line and a detail line.",
+     "id": "tag",
+     "label": "Plain tag",
+     "picture": "images/phone-menu/r6-icon-tag.png",
+     "summary": "Resume's own icon for this popup.",
      "pros": [
-      "Reads as this chat's details."
+      "Same mark as Resume."
      ],
      "cons": [
-      "New to the app; looks like a message."
-     ]
-    },
-    {
-     "id": "sliders",
-     "label": "Sliders",
-     "picture": "images/phone-menu/r5-icon-sliders.png",
-     "summary": "Three slider lines, a settings mark.",
-     "pros": [
-      "Reads as change this chat's settings."
-     ],
-     "cons": [
-      "New to the app; nothing to do with tags."
+      "Says tags more than the rest."
      ]
     }
    ],
-   "reopened": "The tag was your favourite of three, the ⓘ a strong no; you asked for more, and more creative, options."
+   "reopened": "You liked the tag with a pencil best of six; you asked for more like it, tighter spacing to ✕, and rename back on the name."
   },
   {
    "id": "R2-1",

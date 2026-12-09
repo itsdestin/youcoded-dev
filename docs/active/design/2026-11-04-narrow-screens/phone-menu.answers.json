@@ -1,36 +1,29 @@
 {
  "deck": "phone-menu-alternative",
- "started": "2026-12-09T07:01:45.473Z",
- "submitted": "2026-12-09T07:05:14Z",
+ "started": "2026-12-09T07:14:37.684Z",
+ "submitted": "2026-12-09T07:16:03Z",
  "cur": 0,
  "answers": {
   "R2-2": {
-   "v": "other",
-   "t": 1796799912812,
-   "note": "these still aren't quite what i want. i want the text to better look like its part of/similar to the 3-line menu, then the dots below. slightly reduce gap between 3-line and text, then make text and 3-liine look more aligned/balanced",
-   "seconds": 41,
-   "theme": "devils-garden"
-  },
-  "R4-1": {
    "v": "pick",
-   "pick": "tight",
-   "t": 1796799912812,
-   "seconds": 41,
+   "pick": "smalls",
+   "t": 1796800562094,
+   "seconds": 17,
    "theme": "devils-garden"
   },
   "R4-2": {
-   "note": "get more creative with it. tag is the best, i strongly dislike the i circle. more options",
-   "t": 1796799912812,
+   "note": "more like b. and fix the spacing between the x and this icon. and reintroduce the hover-over-name rename feature used elsewhere with the existing icons and such\n",
+   "t": 1796800562094,
    "v": "other",
-   "seconds": 41,
+   "seconds": 17,
    "theme": "devils-garden"
   }
  },
  "built": {
-  "at": "2026-12-08T22:28:28Z",
+  "at": "2026-12-09T07:13:16Z",
   "branch": "session/narrow-screen-proposals",
-  "commit": "25a3dcabb58a0df2248c752d75f184336b26cb36",
-  "spec_sha256": "e60996d3b27b9003843575eefad9934ea433f455022e5c51f7ff650688864794",
+  "commit": "4ed140a6001e3f094e94f32819b1ea28e61b9016",
+  "spec_sha256": "511551d909e04d405b7df2b3d991f49cfa137d9619cb2e45a6c1487552d3a94a",
   "spec_dirty": false,
   "ids": [
    "U-1",
