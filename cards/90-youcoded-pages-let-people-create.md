@@ -16,7 +16,7 @@ vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
 Done: Steps 1 to 4 built on session/90-pages-finish (automations = step 4, opened to phones 2026-12-02); not merged. Sharing decided in words 2026-12-08: public plus private (private = a link kept on the sharer's GitHub, no who-I-shared-with list), programs allowed behind a warning, Create your own, updates that keep changes, label Not reviewed, all built here in its final state. Boundary with the marketplace rebuild: docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md
-Next: Sharing design round answered 2026-12-08: independent review of where it is overcomplicated (his request), then a revised design round (Add a page menu, simpler sharing controls, tighter listing, bundles), then the before-build walkthrough. #217 is now part of this work. Claude automations carry-on is built; untried with a real Claude run.
+Next: Sharing design round 2 is with Destin (plain account, independent review findings, redrawn screens; two layout picks open). Then the before-build walkthrough. #217 is part of this work. Claude automations carry-on is built; untried with a real Claude run.
 Blocked: Nothing. Accounts moved to its own item (#340) and is not built here.
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
