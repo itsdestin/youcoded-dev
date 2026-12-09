@@ -10,7 +10,7 @@ elif [[ -d "$TARGET/desktop" ]]; then TDIR="$(cd "$TARGET" && pwd)"
 else TDIR="$WS/youcoded"; fi
 OUT="$HERE/public/footage"; mkdir -p "$OUT"   # Remotion serves public/ — the clips and marks live there directly
 # Posters and one still per mark go to out/review/ (gitignored) — copy the ones a check-in needs into that
-# film's docs folder. (They went straight into docs/active/prototypes/promo-2026-09 for the first film.)
+# film's docs folder. (They went straight into docs/archive/prototypes/promo-2026-09 for the first film.)
 REVIEW="$HERE/out/review"; mkdir -p "$REVIEW/footage"
 
 # This used to boot its own workbench on a fixed port (:5473, offset 300) and
