@@ -21,7 +21,7 @@ Both branches are pushed (backed up) and passed a secrets scan before every push
 3. A **fixer** made the smallest fix in its own copy of the code, plus a test that fails without the fix and passes with it.
 4. A fresh **reviewer** who had not seen the fix approved or rejected it. A rejected fix got one more try.
 5. I added each approved fix to the branch and ran its tests again.
-6. **Two whole-branch reviews** then read all the fixes together, looking for fixes that break each other. They found 8 such problems (for example, two Word-comment fixes that disagreed about which paragraph holds the comment's id). All 8 were fixed and reviewed the same way.
+6. **Four whole-branch reviews** then read the fixes together, looking for fixes that break each other. They found 8 such problems, plus a few untidy tests (for example, two Word-comment fixes that disagreed about which paragraph holds the comment's id). All were fixed, and the last review found nothing.
 
 ## Proof it works
 
@@ -58,7 +58,7 @@ These are real bugs, but fixing them needs new wording or a policy choice:
 
 ## What happens next
 
-Nothing lands until you say so. If you're happy, the next step is a pull request for each branch, a fresh review, GitHub's checks, then merging.
+Nothing lands until you say so. The branches stay as they are until you've looked.
 
 
 ## Every fix, in plain words
