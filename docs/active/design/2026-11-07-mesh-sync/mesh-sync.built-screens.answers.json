@@ -1,0 +1,763 @@
+{
+ "deck": "mesh-sync-built-screens",
+ "started": "2026-12-09T23:31:43.335Z",
+ "submitted": "2026-12-09T23:51:43Z",
+ "cur": 105,
+ "answers": {
+  "A-1": {
+   "v": "yes",
+   "t": 1796859109990,
+   "seconds": 7,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-1p": {
+   "v": "yes",
+   "t": 1796859113614,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-2": {
+   "v": "yes",
+   "t": 1796859302596,
+   "seconds": 189,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-2p": {
+   "v": "yes",
+   "t": 1796859305430,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-3": {
+   "v": "yes",
+   "t": 1796859310957,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-3p": {
+   "v": "yes",
+   "t": 1796859359177,
+   "seconds": 23,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "note": "wait how does this differ from the no-device/unpaired state shown like 3 slides from now?"
+  },
+  "A-4": {
+   "v": "yes",
+   "t": 1796859337918,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-4p": {
+   "v": "yes",
+   "t": 1796859360265,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-5": {
+   "v": "other",
+   "t": 1796859376773,
+   "seconds": 29,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "note": "wait why does this differ from the 1-device state shown earlier?"
+  },
+  "A-5p": {
+   "v": "other",
+   "seconds": 7,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "t": 1796859379261
+  },
+  "A-6": {
+   "v": "yes",
+   "t": 1796859384258,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-6p": {
+   "v": "yes",
+   "t": 1796859386137,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-7": {
+   "v": "yes",
+   "t": 1796859391072,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-7p": {
+   "v": "yes",
+   "t": 1796859393996,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-8": {
+   "v": "yes",
+   "t": 1796859397620,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-8p": {
+   "v": "yes",
+   "t": 1796859400553,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-9": {
+   "v": "yes",
+   "t": 1796859408231,
+   "seconds": 8,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-9p": {
+   "v": "yes",
+   "t": 1796859410340,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-10": {
+   "v": "yes",
+   "t": 1796859414986,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-10p": {
+   "v": "yes",
+   "t": 1796859417590,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-11": {
+   "v": "yes",
+   "t": 1796859420457,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-11p": {
+   "v": "yes",
+   "t": 1796859422459,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-12": {
+   "v": "yes",
+   "t": 1796859425556,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-12p": {
+   "v": "yes",
+   "t": 1796859427691,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-13": {
+   "v": "yes",
+   "t": 1796859431093,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-13p": {
+   "v": "yes",
+   "t": 1796859432824,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-14": {
+   "v": "yes",
+   "t": 1796859434834,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-14p": {
+   "v": "yes",
+   "t": 1796859436763,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-15": {
+   "v": "yes",
+   "t": 1796859438566,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-15p": {
+   "v": "yes",
+   "t": 1796859441968,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-16": {
+   "v": "yes",
+   "t": 1796859453817,
+   "seconds": 12,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-16p": {
+   "v": "yes",
+   "t": 1796859455876,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-17": {
+   "v": "yes",
+   "t": 1796859460095,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-17p": {
+   "v": "yes",
+   "t": 1796859461570,
+   "seconds": 1,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-18": {
+   "v": "yes",
+   "t": 1796859464149,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-18p": {
+   "v": "yes",
+   "t": 1796859465780,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-19": {
+   "v": "yes",
+   "t": 1796859470171,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-19p": {
+   "v": "yes",
+   "t": 1796859473129,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-20": {
+   "v": "yes",
+   "t": 1796859479514,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-20p": {
+   "v": "yes",
+   "t": 1796859481607,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-21": {
+   "v": "yes",
+   "t": 1796859491899,
+   "seconds": 10,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-21p": {
+   "v": "yes",
+   "t": 1796859494321,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-1": {
+   "v": "yes",
+   "t": 1796859499068,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-1p": {
+   "v": "yes",
+   "t": 1796859505527,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-2": {
+   "v": "yes",
+   "t": 1796859509401,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-2p": {
+   "v": "yes",
+   "t": 1796859533393,
+   "seconds": 12,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-3": {
+   "v": "yes",
+   "t": 1796859538015,
+   "seconds": 11,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-3p": {
+   "v": "yes",
+   "t": 1796859539737,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-4": {
+   "v": "other",
+   "seconds": 41,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "t": 1796859578207,
+   "note": "i think this is confusing. the copy makes it sound like i have to wait and cant interrupt or move now?"
+  },
+  "B-4p": {
+   "v": "other",
+   "t": 1796859580753,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-5": {
+   "v": "other",
+   "t": 1796859607221,
+   "seconds": 25,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "note": "that seems like wasted text. literally nobody cares about that."
+  },
+  "B-5p": {
+   "v": "other",
+   "seconds": 7,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "t": 1796859612091
+  },
+  "B-6": {
+   "v": "yes",
+   "t": 1796859618105,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-6p": {
+   "v": "yes",
+   "t": 1796859619639,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-7": {
+   "v": "yes",
+   "t": 1796859633985,
+   "seconds": 14,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-7p": {
+   "v": "yes",
+   "t": 1796859637561,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-8": {
+   "v": "yes",
+   "t": 1796859640001,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-8p": {
+   "v": "yes",
+   "t": 1796859641763,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-9": {
+   "v": "other",
+   "t": 1796859667499,
+   "note": "this shouldn't be a real blocker. i should be allowed to just resume with a different model.",
+   "seconds": 26,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-9p": {
+   "v": "other",
+   "t": 1796859669526,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-10": {
+   "v": "yes",
+   "t": 1796859759101,
+   "note": "",
+   "seconds": 90,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-10p": {
+   "v": "yes",
+   "t": 1796859762850,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-11": {
+   "v": "other",
+   "t": 1796859862131,
+   "note": "i'm kind of confused. i thought in our design rounds previously we had decided most of these errors should not be blocking. or, at a minimum, should have a clear and simple way to resolve (in this case, fetching the project or contnuing without the relevant project folder in a copy of the chat or something). same kinda goes for the last slide. seems like there are a LOT of opportunities to block users from experiencing a real, frictionless mesh experience that i thought we had already designed around in earlier decks and conversations?",
+   "seconds": 99,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-11p": {
+   "v": "other",
+   "t": 1796859864207,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-12": {
+   "v": "other",
+   "t": 1796859876731,
+   "note": "confusing. this seems blocking? ",
+   "seconds": 13,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-12p": {
+   "v": "other",
+   "t": 1796859879467,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-1": {
+   "v": "yes",
+   "t": 1796859890770,
+   "seconds": 11,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-1p": {
+   "v": "yes",
+   "t": 1796859898377,
+   "seconds": 8,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-2": {
+   "v": "yes",
+   "t": 1796859915722,
+   "seconds": 17,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-2p": {
+   "v": "other",
+   "t": 1796859929985,
+   "note": "on a phone, the line should say \"This phone\"",
+   "seconds": 14,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-3": {
+   "v": "yes",
+   "t": 1796859940211,
+   "seconds": 10,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-3p": {
+   "v": "yes",
+   "t": 1796859942551,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-4": {
+   "v": "other",
+   "t": 1796859980206,
+   "note": "this seems kind of strange. \"continuing\" doesn't sound like it should be a process or verb that requires loading? so a bar with a loading spinner is a bit strange.",
+   "seconds": 38,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-4p": {
+   "v": "other",
+   "t": 1796859982901,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-5": {
+   "v": "other",
+   "t": 1796860044925,
+   "note": "this doesn't make any sense? the entire premise of our mesh system is i'm looking into basically the same app window and same set of conversations on all of my devices. if the conversation closed on phone (intentionally), it should be closed in this window too? ",
+   "seconds": 62,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-5p": {
+   "v": "other",
+   "t": 1796860047858,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-6": {
+   "note": "this also seems confusing. how could the chat window show me the messages above this warning, and open the conversation, if the chat is not avaialable? also this appears to be unique styling for the error bar that we have not used and i have not approved elsewhere. and the copy is poor/confusing.",
+   "t": 1796860117856,
+   "v": "other",
+   "seconds": 70,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-6p": {
+   "v": "other",
+   "t": 1796860120568,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-7": {
+   "v": "yes",
+   "t": 1796860126995,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-7p": {
+   "v": "yes",
+   "t": 1796860131288,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-8": {
+   "v": "yes",
+   "t": 1796860135695,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-8p": {
+   "v": "yes",
+   "t": 1796860138232,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-9": {
+   "v": "yes",
+   "t": 1796860143250,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-9p": {
+   "v": "yes",
+   "t": 1796860147494,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-1": {
+   "v": "yes",
+   "t": 1796860154976,
+   "seconds": 7,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-1p": {
+   "v": "yes",
+   "t": 1796860171347,
+   "seconds": 16,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-2": {
+   "note": "confusing copy. \"Chat is still on phone\". okay, and? why is it being on phone a problem? why can i not open my conversation without the phone?",
+   "t": 1796860208489,
+   "v": "other",
+   "seconds": 37,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-2p": {
+   "v": "other",
+   "t": 1796860210953,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-3": {
+   "v": "yes",
+   "t": 1796860237511,
+   "seconds": 27,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-3p": {
+   "v": "yes",
+   "t": 1796860242224,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-4": {
+   "v": "yes",
+   "t": 1796860248149,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-4p": {
+   "v": "yes",
+   "t": 1796860251684,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-5": {
+   "v": "yes",
+   "t": 1796860255170,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-5p": {
+   "v": "yes",
+   "t": 1796860257181,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-6": {
+   "v": "yes",
+   "t": 1796860267093,
+   "seconds": 10,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-6p": {
+   "v": "yes",
+   "t": 1796860268808,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-7": {
+   "v": "yes",
+   "t": 1796860271774,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-7p": {
+   "v": "yes",
+   "t": 1796860274460,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-8": {
+   "v": "yes",
+   "t": 1796860276619,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-8p": {
+   "v": "yes",
+   "t": 1796860279305,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-1": {
+   "v": "yes",
+   "t": 1796860288155,
+   "seconds": 9,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-1p": {
+   "v": "yes",
+   "t": 1796860290347,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-2": {
+   "v": "yes",
+   "t": 1796860293115,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-2p": {
+   "v": "yes",
+   "t": 1796860296041,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-3": {
+   "v": "yes",
+   "t": 1796860299897,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-3p": {
+   "v": "yes",
+   "t": 1796860302089,
+   "seconds": 2,
+   "theme": "meadow-mist",
+   "zoom": 1
+  }
+ }
+}
