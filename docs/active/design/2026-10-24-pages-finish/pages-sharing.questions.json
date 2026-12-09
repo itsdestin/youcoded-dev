@@ -742,7 +742,7 @@
      ]
     }
    ],
-   "reopened": "You wrote: build the whole thing in its final state, no waiting and no redoing later."
+   "resolved": "Built here, now, as you picked. The independent review you asked for is done: its findings and a plainer account of the whole thing are on the next pages."
   },
   {
    "id": "P-d-share",
@@ -863,7 +863,8 @@
       "The link text is long and gets cut off."
      ]
     }
-   ]
+   ],
+   "resolved": "Redrawn simpler as one fold-out row with three states. A public page shows a public link and no private one. A saved file shows its version number."
   },
   {
    "id": "P-d-get",
@@ -924,7 +925,8 @@
       "The tallest top card; About is pushed furthest down."
      ]
     }
-   ]
+   ],
+   "resolved": "Redrawn with no empty space, rows you can open to view or ask about, and a picture of a page inside a bundle. Two layouts to pick from below."
   },
   {
    "id": "Q-d-install",
@@ -979,7 +981,8 @@
       "Needs the link to open the app, which a file sent by other means cannot do."
      ]
     }
-   ]
+   ],
+   "resolved": "\"Make a page\" is now \"Add a page\" with your three choices. Drawn two ways below."
   },
   {
    "id": "Q-d-firstrun",
@@ -1034,7 +1037,8 @@
       "Splitting it may read as two unrelated questions."
      ]
     }
-   ]
+   ],
+   "resolved": "The tick now sits inside the yellow box, and the wording fits a page from the marketplace as well as one sent privately."
   },
   {
    "id": "P-d-update",
@@ -1096,6 +1100,273 @@
      ]
     }
    ]
+  },
+  {
+   "id": "P-e-plain",
+   "page": "What we are building, plainly",
+   "intro": "You said it was still slightly confusing. This is all of it, with nothing about how it is made.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-plain",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The whole thing",
+   "headline": "Sharing a page, start to finish, in five sentences.",
+   "changed": "You press Share on a page and the assistant makes a clean copy without your personal details. You choose who can get it: everyone, in the marketplace, or only people you send it to. Other people add it from the marketplace, or from the link or file you sent, and see what it connects to and what programs it runs before it is added.",
+   "notice": "A page nobody has reviewed says \"Not reviewed\", and a program in it asks for a tick the first time it runs. When the author publishes a new version you are told, and you choose what happens to your copy.",
+   "yes": "Holds",
+   "no": "Fails",
+   "reopened": "You wrote: \"still slightly confused by what we're doing\".",
+   "reframed": "The whole of sharing in five sentences, with nothing about how it is built. Every later page is one of these sentences drawn as a screen."
+  },
+  {
+   "id": "P-e-review",
+   "page": "The independent review",
+   "intro": "A fresh reviewer who had not seen my opinions looked for what is overcomplicated. Each line is a change I made because of it. Mark any you disagree with.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-two",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing a page",
+   "headline": "Share asks one question, \"Who can get this?\", with two answers. A file is not a third kind of sharing.",
+   "changed": "Before: three choices (public, private link, file), each with its own screens. Now: Everyone, in the marketplace, or Only people I send it to. Sending privately makes a link; Save as a file is a button beside it.",
+   "notice": "A file cannot update itself, and the button says so: \"Send a new one after changes.\"",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist.png",
+   "caption": "Step 2 of the Share popup"
+  },
+  {
+   "id": "S-e-retire",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page shared both ways",
+   "headline": "Publishing a page to the marketplace ends its private link.",
+   "changed": "As you asked: a public page has a public link and no private one. People who added it from the old private link keep their copy and get updates from the marketplace listing from then on.",
+   "notice": "The Share popup says this before you publish. To go back to private you remove it from the marketplace first.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
+   "caption": "Page settings for a public page"
+  },
+  {
+   "id": "S-e-filever",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page saved as a file",
+   "headline": "The app numbers saved files itself: version 1, 2, 3.",
+   "changed": "The number goes up only when the page actually changed since the last save. It shows in the file's name, in Page settings, and to the person opening it: \"A newer version of Money than the one you have.\"",
+   "notice": "Saving twice without changing anything gives the same number. You never type a version.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+   "caption": "Page settings for a page shared with a link"
+  },
+  {
+   "id": "S-e-once",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Warnings",
+   "headline": "The program warning is read twice, not three times, and \"Not reviewed\" shows once per screen.",
+   "changed": "The reviewer found the same warning on the listing, again when adding, and again at first open. Now: the listing says \"Runs a program\", adding only lists what it does, and the full warning with the tick comes when the program first runs.",
+   "notice": "Someone adding a page sees less red and yellow. The one warning that stops them is the one at the moment of risk.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/D-add-r2-confirm-meadow-mist.png",
+   "caption": "Adding a page: a list, no second warning"
+  },
+  {
+   "id": "S-e-update",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Updates",
+   "headline": "An unchanged copy gets one Update button. The banner can be put off with Later.",
+   "changed": "The three choices (Update and keep my changes, Replace with the new one, Keep mine) show only when you changed your copy. Later hides the banner until you next open the app; a dot stays on the page in the side list.",
+   "notice": "On a phone the banner is one line, \"Update available\", and opens a sheet with the choices, because three buttons do not fit.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/F-update-r2-changed-meadow-mist.png",
+   "caption": "The banner on a copy you changed"
+  },
+  {
+   "id": "S-e-remove",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Taking a page back",
+   "headline": "A public page has \"Remove from marketplace\" in Page settings.",
+   "changed": "The first drawings had Stop sharing only for private links. Removing takes the listing down for new people. Copies people already added stay theirs and stop getting updates.",
+   "notice": "It cannot pull a page back off someone else's computer. The button says so before you confirm.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-e-merge",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Something the reviewer would postpone",
+   "headline": "\"Update and keep my changes\" stays in this work.",
+   "changed": "The reviewer called it the hardest part and suggested shipping without it at first. You said to build the final state and not redo things, so it stays.",
+   "notice": "It makes the work longer. When the assistant cannot combine the two versions cleanly it says so and offers Replace or Keep mine, as you approved.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-e-bundle",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page inside a bundle",
+   "headline": "A page bundled with a skill or connection is a row under \"What's inside\" that opens.",
+   "changed": "You already decided with the marketplace work that a bundle is a Plugin with parts. This is only how the page's row looks: opened, it shows a preview, what the page can do, and View / Ask the assistant.",
+   "notice": "The layout of the rest of a Plugin's listing belongs to the marketplace work and is not decided here.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
+   "caption": "A Plugin listing with its page row opened"
+  },
+  {
+   "id": "P-e-screens",
+   "page": "The redrawn screens",
+   "intro": "Your picks from the last round with your changes applied. Two still need a choice. Real app, sample content; buttons do nothing yet.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-publish",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing a page",
+   "headline": "The Share popup, redrawn: what will be shared, who can get it, done.",
+   "changed": "Step 1 lists what the assistant did to the copy, with a tick to include what you typed into the page (off). Step 2 is the one question. Step 3 gives the link with Copy.",
+   "notice": "Three presses to share when nothing needs changing. The private finish also offers Save as a file.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png",
+   "caption": "Step 1 of the Share popup"
+  },
+  {
+   "id": "S-e-settings",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing in Page settings",
+   "headline": "One Sharing row in Page settings that says the state and opens to the controls for it.",
+   "changed": "Not shared: a Share button. Shared with a link: the link, Copy, Save as a file, Make public, Stop sharing. Public: the link, Copy, View in marketplace, Publish changes, Remove from marketplace.",
+   "notice": "Closed, it is one line. Nothing about private links shows on a public page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "Q-e-listing",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page's listing",
+   "headline": "Which redrawn listing?",
+   "today": "Your pick from the last round: two columns, which you marked as having too much empty space and permission boxes you could not open.",
+   "checked": "From the app in a practice copy, 2026-12-09.",
+   "problem": "The listing has to show a preview, what the page does, what it can do on your computer, what it needs and what changed, with Install reachable and nothing left empty.",
+   "proposal": "A main column with the preview and description, and a narrow side column for what it can do, what it needs and what changed. Rows open to \"Ask the assistant\" and \"View\".",
+   "picture": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
+   "caption": "Your pick last round",
+   "options": [
+    {
+     "id": "rail",
+     "label": "Main column and side column",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-open-meadow-mist.png",
+     "summary": "Preview and description at the left; what it can do, needs and changes at the right.",
+     "pros": [
+      "The preview is the first thing seen.",
+      "Both columns are full; little scrolling."
+     ],
+     "cons": [
+      "On a phone the side column drops below the description, so permissions come later."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "one",
+     "label": "One column",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c2-open-meadow-mist.png",
+     "summary": "What it can do sits directly under the top card, then the preview and description.",
+     "pros": [
+      "Permissions are read before anything else.",
+      "Same order on computer and phone."
+     ],
+     "cons": [
+      "The preview is pushed below the first screen.",
+      "More scrolling."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-e-add",
+   "words": true,
+   "surface": "Pages",
+   "path": "Add a page",
+   "headline": "\"Add a page\": a popup or a small menu?",
+   "today": "Manage pages has a Make a page button that starts a new page with the assistant. Your pick last round was a popup for pasting a link.",
+   "checked": "From the app in a practice copy, 2026-12-09.",
+   "problem": "You asked for one Add a page button with three choices: create a page, browse the marketplace, add a private page from a link or file.",
+   "proposal": "A popup with three large rows, each with a line saying what it does. It works the same on a phone.",
+   "picture": "images/pages-sharing/3-install-install-a-paste-meadow-mist.png",
+   "caption": "Your pick last round",
+   "options": [
+    {
+     "id": "popup",
+     "label": "Popup with three rows",
+     "picture": "images/pages-sharing/r2/D-add-r2-d1-meadow-mist.png",
+     "summary": "The button opens a popup; each choice is a large row with a one-line explanation.",
+     "pros": [
+      "Room to explain each choice.",
+      "Large targets; same on a phone."
+     ],
+     "cons": [
+      "Covers the screen for a three-way choice."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "menu",
+     "label": "Menu under the button",
+     "picture": "images/pages-sharing/r2/D-add-r2-d2-meadow-mist.png",
+     "summary": "The button drops a small menu with the same three choices.",
+     "pros": [
+      "Fastest; the page list stays visible."
+     ],
+     "cons": [
+      "Small text and targets.",
+      "On a phone a menu at the top corner is harder to reach."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-e-paste",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Adding a private page",
+   "headline": "Add a private page is one box that takes a pasted link or a dropped file.",
+   "changed": "Paste the link, or drop the file on the box, or press Open a file. Then one popup lists what the page connects to and what programs it runs, with Add and Cancel.",
+   "notice": "The strip \"Got a shared page?\" from the first drawings is gone from Manage pages.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png",
+   "caption": "The box for a link or a file"
+  },
+  {
+   "id": "S-e-warning",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The program warning",
+   "headline": "The tick is inside the yellow box, and the words fit any shared page.",
+   "changed": "It reads: \"Nobody has reviewed this program. It can do anything you can do on this computer.\" The tick: \"I understand, and I trust where this page came from.\" Allow and open stays grey until ticked.",
+   "notice": "Asked once for each version of a program. A page whose program changes asks again.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/E-firstrun-r2-default-meadow-mist.png",
+   "caption": "Before ticking"
   }
- ]
+ ],
+ "notes_handled": {}
 }
