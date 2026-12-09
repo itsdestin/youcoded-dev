@@ -339,6 +339,7 @@ if [[ $DRY -eq 1 ]]; then
   elif [[ ${#REL[@]} -gt 0 ]]; then
     printf '  npx vitest related --run%s\n' "$(printf ' %s' "${REL[@]}")"
   fi
+  [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]] && echo "  node scripts/hygiene-check.mjs (stale notes)"
   echo "  bash $ROOT/scripts/ast-grep/check.sh $DESKTOP/src"
   printf '%s\n' "${CHANGED[@]:-}" | grep '^desktop/src/renderer/' >/dev/null && echo "  node $ROOT/scripts/shoot/shoot.mjs --check (renderer changed)"
   printf '%s\n' "${CHANGED[@]:-}" | grep -E '^desktop/(src/renderer/|tests/journeys/)' >/dev/null && echo "  node $ROOT/scripts/shoot/journeys.mjs (renderer or journeys changed)"
@@ -392,6 +393,13 @@ fi
 if [[ -f "$DESKTOP/scripts/silent-catch-check.mjs" ]]; then
   start silentcatch "silent catches (R-1 frozen list)" node scripts/silent-catch-check.mjs "$DESKTOP/src"
 fi
+# Stale-notes check (hygiene audit 2026-12-09): a file path or "Pinned by <test>" named in a code comment, a dead
+# markdown link or backticked path in the app repo's docs, and a hook script that reads a ~/.claude file nothing
+# writes must each resolve. Exceptions live in desktop/scripts/hygiene-allowlist.json, each with a reason.
+# Skipped on a checkout that predates the script.
+if [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]]; then
+  start hygiene "stale notes (comment paths, md links, hook files)" node scripts/hygiene-check.mjs
+fi
 start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" "$DESKTOP/src"
 
 # Screens: open every screen in the list once, in the photo-only build, and fail
@@ -435,7 +443,7 @@ fi
 
 FAILED=0
 FAILED_KEYS=()
-for key in types testtypes tests knip lint design invariants silentcatch screens journeys; do
+for key in types testtypes tests knip lint design invariants silentcatch hygiene screens journeys; do
   [[ -n "${PID[$key]:-}" ]] || continue
   wait "${PID[$key]}"; rc=$?
   [[ -n "$KEEP" ]] && cp "$LOGDIR/$key.log" "$KEEP/$key.log" 2>/dev/null
