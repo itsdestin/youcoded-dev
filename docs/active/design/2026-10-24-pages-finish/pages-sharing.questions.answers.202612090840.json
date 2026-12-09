@@ -1,0 +1,187 @@
+{
+ "deck": "pages-sharing",
+ "started": "2026-12-09T08:35:34.005Z",
+ "submitted": "2026-12-09T08:40:51Z",
+ "cur": 6,
+ "answers": {
+  "S-e-plain": {
+   "v": "yes",
+   "t": 1796805350480,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-two": {
+   "v": "yes",
+   "t": 1796805478434,
+   "note": "",
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-retire": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-filever": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-once": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-update": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-remove": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-merge": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-bundle": {
+   "v": "yes",
+   "t": 1796805478434,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "S-e-publish": {
+   "v": "yes",
+   "t": 1796805650585,
+   "seconds": 29,
+   "theme": "devils-garden"
+  },
+  "S-e-settings": {
+   "v": "yes",
+   "t": 1796805650585,
+   "seconds": 29,
+   "theme": "devils-garden"
+  },
+  "Q-e-listing": {
+   "v": "pick",
+   "pick": "rail",
+   "t": 1796805650585,
+   "marks": [
+    {
+     "pic": "option rail",
+     "x": 21.7,
+     "y": 35.2,
+     "w": 39.5,
+     "h": 6.6,
+     "text": "dead space"
+    },
+    {
+     "pic": "option rail",
+     "x": 41.3,
+     "y": 19.2,
+     "w": 35.7,
+     "h": 16,
+     "text": "dead space. you ignored my previous comments on this."
+    }
+   ],
+   "seconds": 29,
+   "theme": "devils-garden"
+  },
+  "Q-e-add": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1796805650585,
+   "marks": [
+    {
+     "pic": "option popup",
+     "x": 40.2,
+     "y": 56.9,
+     "w": 8.8,
+     "h": 3.4,
+     "text": "import a shared page"
+    }
+   ],
+   "seconds": 29,
+   "theme": "devils-garden"
+  },
+  "S-e-paste": {
+   "v": "yes",
+   "t": 1796805650585,
+   "seconds": 29,
+   "theme": "devils-garden"
+  },
+  "S-e-warning": {
+   "v": "yes",
+   "t": 1796805650585,
+   "seconds": 29,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-09T08:25:07Z",
+  "branch": "session/90-pages-finish",
+  "commit": "270ad6656e33ab3c228024a9166ecaa3b0ffe3fb",
+  "spec_sha256": "7c48cac8c08df81e2e10482e9de9e8cac071681977ddeb2db644c8ae59389a73",
+  "spec_dirty": true,
+  "ids": [
+   "Q-startover",
+   "S-instructions",
+   "S-what",
+   "S-programs",
+   "S-updates",
+   "S-own",
+   "S-prepare",
+   "S-later",
+   "S-github",
+   "S-notreviewed",
+   "S-permissions",
+   "S-private",
+   "Q-private-how",
+   "Q-private-who",
+   "Q-size",
+   "Q-label",
+   "Q-data",
+   "Q-automations",
+   "Q-edited",
+   "Q-picture",
+   "S-step5-what",
+   "S-step5-approvals",
+   "S-step5-said",
+   "S-step5-google",
+   "L-step5-gaps",
+   "L-step5-open",
+   "Q-step5-where",
+   "Q-public-wait",
+   "Q-d-publish",
+   "Q-d-settings",
+   "Q-d-listing",
+   "Q-d-install",
+   "Q-d-firstrun",
+   "Q-d-update",
+   "S-e-plain",
+   "S-e-two",
+   "S-e-retire",
+   "S-e-filever",
+   "S-e-once",
+   "S-e-update",
+   "S-e-remove",
+   "S-e-merge",
+   "S-e-bundle",
+   "S-e-publish",
+   "S-e-settings",
+   "Q-e-listing",
+   "Q-e-add",
+   "S-e-paste",
+   "S-e-warning"
+  ]
+ }
+}

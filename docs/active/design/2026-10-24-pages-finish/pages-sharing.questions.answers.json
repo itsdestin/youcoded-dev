@@ -1,137 +1,174 @@
 {
  "deck": "pages-sharing",
- "started": "2026-12-09T08:35:34.005Z",
- "submitted": "2026-12-09T08:40:51Z",
- "cur": 6,
+ "started": "2026-12-09T09:46:35.051Z",
+ "submitted": "2026-12-09T10:06:22Z",
+ "cur": 4,
  "answers": {
-  "S-e-plain": {
+  "W-b-asked": {
+   "ok": {
+    "whole": true,
+    "market-first": true,
+    "two": true,
+    "nolist": true,
+    "label": true,
+    "public-link": true,
+    "filever": true,
+    "settings": true,
+    "deadspace": true,
+    "openrows": true,
+    "bundle": true,
+    "add": true,
+    "import": true,
+    "tick": true,
+    "popup": true,
+    "banner": true,
+    "merge": true,
+    "remove": true
+   },
+   "t": 1796809858344,
    "v": "yes",
-   "t": 1796805350480,
-   "seconds": 16,
+   "seconds": 263,
    "theme": "devils-garden"
   },
-  "S-e-two": {
-   "v": "yes",
-   "t": 1796805478434,
-   "note": "",
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-retire": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-filever": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-once": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-update": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-remove": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-merge": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-bundle": {
-   "v": "yes",
-   "t": 1796805478434,
-   "seconds": 16,
-   "theme": "devils-garden"
-  },
-  "S-e-publish": {
-   "v": "yes",
-   "t": 1796805650585,
-   "seconds": 29,
-   "theme": "devils-garden"
-  },
-  "S-e-settings": {
-   "v": "yes",
-   "t": 1796805650585,
-   "seconds": 29,
-   "theme": "devils-garden"
-  },
-  "Q-e-listing": {
-   "v": "pick",
-   "pick": "rail",
-   "t": 1796805650585,
+  "W-b-screens": {
+   "ok": {
+    "s-who": true,
+    "s-done-pub": true,
+    "s-done-priv": true,
+    "s-set-pub": true,
+    "s-listing-open": true,
+    "s-confirm": true,
+    "s-warn": true,
+    "s-upd": true,
+    "s-dot": true,
+    "s-phone-listing": true,
+    "s-phone-add": true
+   },
    "marks": [
     {
-     "pic": "option rail",
-     "x": 21.7,
-     "y": 35.2,
-     "w": 39.5,
-     "h": 6.6,
-     "text": "dead space"
+     "pic": "row s-share",
+     "x": 35.8,
+     "y": 53,
+     "w": 27.8,
+     "h": 6,
+     "text": "this would be very confusing to most users."
     },
     {
-     "pic": "option rail",
-     "x": 41.3,
-     "y": 19.2,
-     "w": 35.7,
-     "h": 16,
-     "text": "dead space. you ignored my previous comments on this."
-    }
-   ],
-   "seconds": 29,
-   "theme": "devils-garden"
-  },
-  "Q-e-add": {
-   "v": "pick",
-   "pick": "popup",
-   "t": 1796805650585,
-   "marks": [
+     "pic": "row s-set",
+     "x": 29.9,
+     "y": 53.3,
+     "w": 40.4,
+     "h": 20.2,
+     "text": "this is terrible. button styling and overall layout is terrible. look at all the dead space. inconsisstent with existsing/similar menus elsewhere"
+    },
     {
-     "pic": "option popup",
-     "x": 40.2,
-     "y": 56.9,
-     "w": 8.8,
-     "h": 3.4,
-     "text": "import a shared page"
+     "pic": "row s-listing",
+     "x": 59.8,
+     "y": 19.4,
+     "w": 17.8,
+     "h": 15,
+     "text": "you're still ignoring our design guide and existing references. these should be at the bottom if right-aligned."
+    },
+    {
+     "pic": "row s-bundle",
+     "x": 59.1,
+     "y": 32.4,
+     "w": 3.4,
+     "h": 27,
+     "text": "why'd these margins get janky"
+    },
+    {
+     "pic": "row s-bundle",
+     "x": 20.8,
+     "y": 53.9,
+     "w": 8.1,
+     "h": 7.5,
+     "text": "same here, weird margins"
+    },
+    {
+     "pic": "row s-add",
+     "x": 35.5,
+     "y": 40.1,
+     "w": 28.9,
+     "h": 26.9,
+     "text": "this might be a better reference for the sharing ui when selecting to share privately or to the marketaplce."
+    },
+    {
+     "pic": "row s-upd-ch",
+     "x": 18.2,
+     "y": 5.4,
+     "w": 80.6,
+     "h": 8.8,
+     "text": "this alignement is fucked. look at all that dead space."
     }
    ],
-   "seconds": 29,
+   "v": "other",
+   "t": 1796810586230,
+   "changes": {
+    "s-import": "definitely more polished way to do this. i dont like the new outer dashed box, thats an unapproved unique design element",
+    "s-phone-share": "switch this and desktop to styling of add page menu",
+    "s-phone-upd": "i dont like this unique styl8ng"
+   },
+   "seconds": 728,
    "theme": "devils-garden"
   },
-  "S-e-paste": {
+  "W-b-behind": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true,
+    "b7": true,
+    "b8": true,
+    "b9": true,
+    "b10": true,
+    "b11": true
+   },
+   "t": 1796810645336,
    "v": "yes",
-   "t": 1796805650585,
-   "seconds": 29,
+   "seconds": 59,
    "theme": "devils-garden"
   },
-  "S-e-warning": {
-   "v": "yes",
-   "t": 1796805650585,
-   "seconds": 29,
+  "W-b-choices": {
+   "ok": {
+    "c-default-who": true,
+    "c-auto": true,
+    "c-phone-listing": true,
+    "c-phone-update": true,
+    "c-later": true,
+    "c-nogithub": true,
+    "c-fail-publish": true,
+    "c-fail-link": true,
+    "c-fail-old": true,
+    "c-same": true,
+    "c-remove-words": true,
+    "c-size": true,
+    "c-own": true
+   },
+   "t": 1796810779211,
+   "changes": {
+    "c-default-tick": "i still think the phrasing for htis question is far too vague. should more clearly/tangibly help a user understand what they're including or skipping "
+   },
+   "v": "other",
+   "seconds": 134,
    "theme": "devils-garden"
+  },
+  "W-b-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 2,
+   "theme": "devils-garden",
+   "t": 1796810781469
   }
  },
  "built": {
-  "at": "2026-12-09T08:25:07Z",
+  "at": "2026-12-09T09:45:44Z",
   "branch": "session/90-pages-finish",
-  "commit": "270ad6656e33ab3c228024a9166ecaa3b0ffe3fb",
-  "spec_sha256": "7c48cac8c08df81e2e10482e9de9e8cac071681977ddeb2db644c8ae59389a73",
-  "spec_dirty": true,
+  "commit": "3e8cdb77dead65f9e4d4bb1184d52c5a46ae6ddd",
+  "spec_sha256": "485b5cd30068b905200ceb04f43e3ed37a12cf00f73337cb4df86cd2bcaa033b",
+  "spec_dirty": false,
   "ids": [
    "Q-startover",
    "S-instructions",
@@ -181,7 +218,12 @@
    "Q-e-listing",
    "Q-e-add",
    "S-e-paste",
-   "S-e-warning"
+   "S-e-warning",
+   "W-b-asked",
+   "W-b-screens",
+   "W-b-behind",
+   "W-b-choices",
+   "W-b-checks"
   ]
  }
 }
