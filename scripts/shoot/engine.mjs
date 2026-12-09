@@ -204,7 +204,9 @@ export async function backOff() {
  * the run's peak from 12.0 GB to 9.4 GB at the same speed, pictures within run-to-run noise. Each item is
  * a background service or helper process: extensions, component and other background downloads, sync,
  * first-run setup, the separate audio process (sound still plays in-page, muted), and the spare page
- * process Chrome keeps warm for the next tab. Nothing here changes how a page draws.
+ * process Chrome keeps warm for the next tab. Nothing here changes how a page draws. Every engine launch
+ * gets them, so `explore`, `record` and `embed-posters` too: none of those captures or checks sound (checked
+ * 2026-12-09), so muting costs nothing there; a future tool that records audio must drop `--mute-audio`.
  */
 const LEAN_FLAGS = [
   '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-sync',
@@ -431,8 +433,9 @@ export async function runQueue(pool, jobs, work) {
       // WHY (2026-12-09): a tab is reused for many screens, and its page process grew to ~700 MB because
       // the engine rarely collects while the computer has memory to spare. Collecting between screens
       // frees what the last screen left behind (alone: 12.0 → 10.8 GB peak per `shoot --check`). Best
-      // effort: a tab that cannot collect just carries on.
-      await tab.send('HeapProfiler.collectGarbage').catch(() => {});
+      // effort: a tab that cannot collect just carries on, after 5 s at most (not send's 15 s default),
+      // so a stalled tab does not add a long wait after every one of its screens.
+      await tab.send('HeapProfiler.collectGarbage', undefined, 5_000).catch(() => {});
     }
   }));
   return results;
