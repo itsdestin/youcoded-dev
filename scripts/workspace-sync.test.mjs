@@ -1486,11 +1486,14 @@ test('a newer sync removes the older candidate checkout but keeps its small evid
   const first = syncWorkspace({ root: f.root });
   const older = first.report.evidence.candidate;
   assert.ok(fs.existsSync(path.join(older, 'repo')));
-  const second = syncWorkspace({ root: f.root });
+  // Within the default hour of grace another session may still be using it, so it stays.
+  syncWorkspace({ root: f.root });
+  assert.ok(fs.existsSync(path.join(older, 'repo')), 'a fresh candidate survives a quick second sync');
+  const second = syncWorkspace({ root: f.root, retention: { candidateGraceMs: 0 } });
   assert.equal(fs.existsSync(path.join(older, 'repo')), false);
   for (const kept of ['candidate.json', 'result.patch', 'REMOVED.txt', 'inputs']) assert.ok(fs.existsSync(path.join(older, kept)), kept);
   assert.ok(fs.existsSync(path.join(second.report.evidence.candidate, 'repo')), 'newest candidate stays usable');
-  assert.equal(second.report.maintenance.removedCandidates, 1);
+  assert.equal(second.report.maintenance.removedCandidates, 2);
   // The first run is recent, so its folder and recovery ref both stay.
   assert.ok(fs.existsSync(first.report.evidence.directory));
   assert.equal(f.git(f.root, 'rev-parse', first.report.evidence.recoveryRef), first.report.action.beforeHead);
@@ -1503,7 +1506,7 @@ test('a failed candidate checkout is also removed by the next sync', t => {
     throw new Error('injected candidate failure');
   } });
   assert.equal(candidateManifest(first).status, 'failed');
-  syncWorkspace({ root: f.root });
+  syncWorkspace({ root: f.root, retention: { candidateGraceMs: 0 } });
   assert.equal(fs.existsSync(path.join(first.report.evidence.candidate, 'repo')), false);
 });
 
@@ -1511,7 +1514,7 @@ test('prune keeps the newest runs and recent runs, deletes the rest with their r
   const f = makeWorkspace(t);
   const now = Date.now();
   const old = Array.from({ length: RETENTION.keepNewest + 4 }, (_, i) => plantRun(f, now - (10 + i) * DAY));
-  const recent = Array.from({ length: 3 }, (_, i) => plantRun(f, now - (i + 1) * 60 * 60 * 1000));
+  const recent = Array.from({ length: 3 }, (_, i) => plantRun(f, now - (i + 2) * 60 * 60 * 1000));
   const orphanRef = `refs/youcoded-sync/${now - 40 * DAY}-1-abc`;
   f.git(f.root, 'update-ref', orphanRef, 'HEAD');
   const freshOrphanRef = `refs/youcoded-sync/${now - 60 * 1000}-1-def`;

@@ -165,7 +165,9 @@ function privateDirectory(root, id = runId()) {
 // WHY retention: every run leaves a private folder (and often a multi-GB candidate checkout) and
 // nothing used to delete them — 1,415 folders / 122 GB filled Destin's disk and crashed his
 // desktop on 2026-12-09. Recent runs stay recoverable; older ones go on their own.
-export const RETENTION = { keepNewest: 10, keepDays: 3 };
+// WHY candidateGraceMs: several sessions start close together; an assistant may still be working
+// inside the previous run's candidate, so it is never removed within an hour of being made.
+export const RETENTION = { keepNewest: 10, keepDays: 3, candidateGraceMs: 60 * 60 * 1000 };
 // WHY a floor: a candidate checkout is about the size of the workspace's tracked files (~3.5 GB
 // in Dec 2026). Sync must never be the thing that fills the disk, so below this it is skipped.
 export const CANDIDATE_MIN_FREE_BYTES = 20 * 1024 ** 3;
@@ -186,7 +188,7 @@ function removeCandidateCheckout(candidatePath, reason) {
 }
 
 // Runs under the sync lock, so no other sync is mid-run; `currentId` is this run's own folder.
-export function pruneRecoveryEvidence(root, currentId, hooksPath, { keepNewest = RETENTION.keepNewest, keepDays = RETENTION.keepDays, now = Date.now() } = {}) {
+export function pruneRecoveryEvidence(root, currentId, hooksPath, { keepNewest = RETENTION.keepNewest, keepDays = RETENTION.keepDays, candidateGraceMs = RETENTION.candidateGraceMs, now = Date.now() } = {}) {
   const result = { removedFolders: 0, removedCandidates: 0, removedRefs: 0, errors: [] };
   const base = path.join(gitCommonDirectory(root), 'youcoded-sync');
   const cutoff = now - keepDays * 24 * 60 * 60 * 1000;
@@ -205,7 +207,7 @@ export function pruneRecoveryEvidence(root, currentId, hooksPath, { keepNewest =
         fs.rmSync(folder, { recursive: true, force: true });
         removed.add(run.name);
         result.removedFolders++;
-      } else if (removeCandidateCheckout(path.join(folder, 'candidate'), 'a newer sync has run since.')) {
+      } else if (run.time < now - candidateGraceMs && removeCandidateCheckout(path.join(folder, 'candidate'), 'a newer sync has run since.')) {
         // WHY: only the newest run's checkout is worth its gigabytes; older ones keep their small evidence.
         result.removedCandidates++;
       }
