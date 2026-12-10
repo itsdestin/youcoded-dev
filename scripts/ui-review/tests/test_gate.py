@@ -130,6 +130,17 @@ class Gate(unittest.TestCase):
         self.assertEqual(also_check(BEFORE, ans), {'W-5/c1': 'look at the empty state'})
         self.assertIn('also check (W-5/c1): look at the empty state', check_gate(self.b)[1][-1])
 
+    def test_a_growing_deck_at_its_after_stage_is_its_own_after_walkthrough(self):
+        # WHY: a growing deck holds the before AND after pages in one file; the gate must not ask for a separate .after.json.
+        # The before pages, then the after pages under new step ids (W-1/W-5 of AFTER become W-6/W-9).
+        after_pages = [{**AFTER['steps'][0], 'id': 'W-6'}, {**AFTER['steps'][1], 'id': 'W-9'}] + AFTER['steps'][2:]
+        one = {**BEFORE, 'grows': True, 'stage': 'after', 'steps': BEFORE['steps'] + after_pages}
+        self.put(before=one, after=None, b_ans=TICKED, a_ans=None)
+        self.assertEqual(check_gate(self.b)[0], [])
+        # Still at the before stage: no after-build pages yet, so the gate still says so.
+        self.put(before={**one, 'stage': 'before'}, after=None, b_ans=TICKED, a_ans=None)
+        self.has(check_gate(self.b)[0], 'no after-build walkthrough yet')
+
     def test_changes_requested_empty(self):
         self.assertEqual(changes_requested(SUB), [])
 

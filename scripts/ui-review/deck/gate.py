@@ -201,6 +201,15 @@ def is_hands_off_file(path):
     return isinstance(spec, dict) and 'hands_off' in spec
 
 
+def _is_growing_after(path):
+    """True when the spec at `path` is a growing deck already at its `after` stage."""
+    try:
+        spec = _load(path)
+    except (OSError, ValueError):
+        return False
+    return isinstance(spec, dict) and spec.get('grows') is True and spec.get('stage') == 'after'
+
+
 def check_hands_off(path):
     """-> (problems, notes) for a hands-off deck: the ONE after-build deck he sees when he told a session to do the work without him.
     WHY (Destin, 2026-11-18: "I just want to see it at the very end"): there is no before-build deck to compare against, so "finished" means
@@ -242,6 +251,12 @@ def check_gate(before_path, after=None):
     if after is None and is_hands_off_file(before_path):
         return check_hands_off(before_path)
     problems, notes = [], []
+    # WHY: a growing deck is ONE file holding both halves — the before pages and, once its stage is
+    # `after`, the after-build pages. With no separate `.after.json` beside it, that same file is the
+    # after-build walkthrough. Without this the gate said "no after-build walkthrough yet" for every
+    # growing deck, and sessions had to pass the file twice by hand (wrap-ups 2026-12-07, recurred 2026-12-10).
+    if after is None and not os.path.exists(after_path(before_path)) and _is_growing_after(before_path):
+        after = before_path
     after = after or after_path(before_path)
     b_ans = _read_answers(answers_file(before_path))
     # WHY the before-walkthrough is read AS HE SAW IT (Destin, round 15): see as_he_saw_it. A later edit must not change what "his requests" were.
