@@ -1374,6 +1374,61 @@
    "stage": "before"
   },
   {
+   "id": "Q-b-end",
+   "words": true,
+   "surface": "Page settings",
+   "path": "Sharing",
+   "headline": "How do you take a shared page back?",
+   "today": "Pages cannot be shared today, so nothing ends sharing. My last drawing put a red \"Stop sharing\" button at the foot of the Sharing page without explaining it.",
+   "checked": "From the drawings in a practice copy, 2026-12-10.",
+   "problem": "The Sharing page covers three things, and each ends differently. A link can be turned off: new people cannot open it. A marketplace page can be removed: no new installs. A saved file cannot be taken back at all. Copies people already added always stay theirs and stop getting updates.",
+   "proposal": "A page is shared one way at a time, so there is one ending action, named for what it ends: \"Turn off the link\" or \"Remove from the marketplace\". It sits as the last row, with a line saying what happens, and asks first.",
+   "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+   "caption": "Last round's drawing",
+   "options": [
+    {
+     "id": "row",
+     "label": "A row in the list",
+     "picture": "images/pages-sharing/r2/E-end-r2-a-link-meadow-mist.png",
+     "summary": "The last row reads \"Turn off the link\" (or \"Remove from the marketplace\") with what happens under it. Pressing it asks first.",
+     "pros": [
+      "Says what it ends and what happens before you press.",
+      "Looks like the other rows; no separate button."
+     ],
+     "cons": [
+      "Not red, so it stands out less as something that ends sharing.",
+      "On a phone the grey line is cut short."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "button",
+     "label": "A red button at the foot",
+     "picture": "images/pages-sharing/r2/E-end-r2-b-link-meadow-mist.png",
+     "summary": "The same small red button as Delete page, labelled \"Turn off link\" (or \"Remove from marketplace\"). What happens shows only after pressing.",
+     "pros": [
+      "Matches Delete page.",
+      "Red marks it as the one action that ends something."
+     ],
+     "cons": [
+      "No explanation until you press it.",
+      "Sits apart from the link it ends."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "No way to end it here",
+     "summary": "Leave it out. A link stays live until you delete it on GitHub yourself; a marketplace page stays listed.",
+     "pros": [
+      "Nothing to explain."
+     ],
+     "cons": [
+      "Most people could never take a page back."
+     ]
+    }
+   ]
+  },
+  {
    "id": "W-b-asked",
    "words": true,
    "surface": "Sharing",
@@ -1467,14 +1522,14 @@
     },
     {
      "id": "deadspace",
-     "call": "The listing's name card is on the left.",
-     "why": "The narrow column (name, labels, buttons, what it can do, what it needs) is at the left; the preview and description at the right.",
+     "call": "The listing's name card has no \"Runs a program\" line.",
+     "why": "\"What this can do\" just below already says it. The warning at first run stays.",
      "decided": "dead space. you ignored my previous comments on this.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
      "more": {
       "today": "A skill's details popup has a tall top card with its buttons on a row of their own.",
-      "change": "The narrow column (name, labels, buttons, what it can do, what it needs) is at the left; the preview and description at the right."
+      "change": "\"What this can do\" just below already says it. The warning at first run stays."
      }
     },
     {
@@ -1578,14 +1633,14 @@
     },
     {
      "id": "guide",
-     "call": "Stop sharing works exactly like Delete page.",
-     "why": "The same small red button at the bottom right with nothing beside it. Pressing it asks first, the way Delete page does.",
+     "call": "How you end sharing is the question above.",
+     "why": "Nothing is built for it until you pick.",
      "decided": "you're still ignoring our design guide and existing references",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The same small red button at the bottom right with nothing beside it. Pressing it asks first, the way Delete page does."
+      "change": "Nothing is built for it until you pick."
      },
-     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png"
+     "picture": "images/pages-sharing/r2/E-end-r2-a-link-meadow-mist.png"
     },
     {
      "id": "nodash",
@@ -1621,8 +1676,8 @@
      "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
     }
    ],
-   "reopened": "You asked for the name card on the left, and said you never approved the red line at the foot of the Sharing page.",
-   "reframed": "The red line at the foot was my own addition, not something you approved. It is gone. Stop sharing now copies Delete page exactly: same button, same place, same asking step."
+   "reopened": "You asked what the red button does and how it differs between the marketplace, private links and files. You also said the \"Runs a program\" line is not needed.",
+   "reframed": "The button is now its own question just above, with what it ends for each kind of sharing and two drawings. \"Runs a program\" is off the name card."
   },
   {
    "id": "P-b-screens",
@@ -1691,32 +1746,32 @@
     {
      "id": "s-set",
      "call": "Page settings, the Sharing page",
-     "why": "Copy link, Save as a file, Share in the marketplace as large rows; Stop sharing is the small red button at the bottom right, like Delete page.",
-     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+     "why": "Copy link, Save as a file, Share in the marketplace as large rows. How it ends is the question on the first page.",
+     "picture": "images/pages-sharing/r2/E-end-r2-a-link-meadow-mist.png",
      "before": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
      "more": {
       "today": "Page settings has nothing about sharing.",
-      "change": "Copy link, Save as a file, Share in the marketplace as large rows; Stop sharing is the small red button at the bottom right, like Delete page."
+      "change": "Copy link, Save as a file, Share in the marketplace as large rows. How it ends is the question on the first page."
      }
     },
     {
      "id": "s-set-pub",
      "call": "Page settings, the Sharing page for a public page",
-     "why": "Copy link, View in the marketplace, Publish changes; Remove from marketplace is the small red button at the bottom right.",
-     "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
+     "why": "Copy link, View in the marketplace, Publish changes. How it ends is the question on the first page.",
+     "picture": "images/pages-sharing/r2/E-end-r2-a-public-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Copy link, View in the marketplace, Publish changes; Remove from marketplace is the small red button at the bottom right."
+      "change": "Copy link, View in the marketplace, Publish changes. How it ends is the question on the first page."
      }
     },
     {
      "id": "s-set-ask",
-     "call": "Stop sharing, asking first",
-     "why": "The same red notice Delete page shows: what happens, then Keep it and Stop sharing.",
-     "picture": "images/pages-sharing/r2/B-settings-r2-link-stop-ask-meadow-mist.png",
+     "call": "Ending sharing, asking first",
+     "why": "The red box says what happens to new people, to copies already added and to saved files, then Keep it or Turn off link.",
+     "picture": "images/pages-sharing/r2/E-end-r2-a-link-ask-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Pressing Stop sharing or Remove from marketplace asks first, in place, like Delete page."
+      "change": "The red box says what happens to new people, to copies already added and to saved files, then Keep it or Turn off link."
      }
     },
     {
@@ -1732,12 +1787,12 @@
     {
      "id": "s-listing",
      "call": "A page's listing",
-     "why": "Name card, what it can do and what it needs at the left; preview, description and what changed at the right.",
+     "why": "Name card with no \"Runs a program\" line; what it can do and what it needs under it; preview and description at the right.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
      "more": {
       "today": "The marketplace's details popup for a skill.",
-      "change": "Name card, what it can do and what it needs at the left; preview, description and what changed at the right."
+      "change": "Name card with no \"Runs a program\" line; what it can do and what it needs under it; preview and description at the right."
      }
     },
     {
@@ -1753,11 +1808,11 @@
     {
      "id": "s-bundle",
      "call": "A page inside a bundle",
-     "why": "The same left-hand name card; the page is an opened row under What's inside, at the right.",
+     "why": "The same name card, without the \"Runs a program\" line.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The same left-hand name card; the page is an opened row under What's inside, at the right."
+      "change": "The same name card, without the \"Runs a program\" line."
      }
     },
     {
@@ -1884,7 +1939,7 @@
     }
    ],
    "gallery": true,
-   "reopened": "Four pictures changed from your two marks, and one was added."
+   "reopened": "The listing pictures lost the \"Runs a program\" line, and the Sharing page's foot waits on the question about ending sharing."
   },
   {
    "id": "P-b-behind",
