@@ -1,8 +1,8 @@
 {
  "deck": "pages-sharing",
- "started": "2026-12-10T21:22:42.104Z",
- "submitted": "2026-12-10T21:25:33Z",
- "cur": 4,
+ "started": "2026-12-10T21:32:01.285Z",
+ "submitted": "2026-12-10T23:52:28Z",
+ "cur": 3,
  "answers": {
   "W-b-asked": {
    "ok": {
@@ -25,24 +25,13 @@
     "remove": true,
     "nodash": true,
     "entries": true,
-    "nosheet": true
+    "nosheet": true,
+    "guide": true,
+    "deadspace": true
    },
-   "t": 1796937917568,
-   "marks": [
-    {
-     "pic": "row deadspace",
-     "x": 22,
-     "y": 36.4,
-     "w": 19.1,
-     "h": 3.2,
-     "text": "i don;t think this separate \"runs a program\" is necessary. the \"what this can do\" tab below already covers all of this. "
-    }
-   ],
-   "v": "other",
-   "changes": {
-    "guide": "bro no. at no point have we discussed this button or have you explain the logic behind it. its on the front of a tab that separately ties into the marketplace, private links, and file downloads. this is just stupid. you need to actually explain how this differs between marketplace and privately shared items, what this button would actually do, etc"
-   },
-   "seconds": 155,
+   "t": 1796946721144,
+   "v": "yes",
+   "seconds": 53,
    "theme": "golden-sunbreak"
   },
   "W-b-screens": {
@@ -69,12 +58,12 @@
     "s-set": true,
     "s-set-pub": true,
     "s-set-ask": true,
-    "s-listing": true,
-    "s-bundle": true
+    "s-bundle": true,
+    "s-listing": true
    },
-   "t": 1796937930976,
+   "t": 1796946747568,
    "v": "yes",
-   "seconds": 13,
+   "seconds": 24,
    "theme": "golden-sunbreak"
   },
   "W-b-choices": {
@@ -95,16 +84,24 @@
     "c-own": true
    },
    "v": "yes",
-   "t": 1796937932630,
+   "t": 1796946743393,
    "seconds": 2,
+   "theme": "golden-sunbreak"
+  },
+  "Q-b-end": {
+   "v": "pick",
+   "t": 1796946721144,
+   "note": "i ",
+   "pick": "none",
+   "seconds": 53,
    "theme": "golden-sunbreak"
   }
  },
  "built": {
-  "at": "2026-12-10T21:17:42Z",
+  "at": "2026-12-10T21:32:00Z",
   "branch": "session/90-pages-finish",
-  "commit": "46c3882f7310e8d02e76a9cde87eecf27792774d",
-  "spec_sha256": "6f4aa4869f47d3f475d7cae2772d49623aca7f8b5aed1578a5346c079d18170c",
+  "commit": "24807a9d1bf62190e732553cba61b96b80544e36",
+  "spec_sha256": "c7801ebb57ddaaf5e64a5b0c06ca609bb94f20a650ad4dbf0858940c74bd7eef",
   "spec_dirty": false,
   "ids": [
    "Q-startover",
@@ -156,6 +153,7 @@
    "Q-e-add",
    "S-e-paste",
    "S-e-warning",
+   "Q-b-end",
    "W-b-asked",
    "W-b-screens",
    "W-b-behind",
