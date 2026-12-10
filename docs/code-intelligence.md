@@ -11,7 +11,7 @@ orientation, edits, and verification about the same version of the code.
 | "Where is this exact name, IPC channel, or CSS class?" | Grep (`literal: true`) or `rg -n -F 'exact text' <repo>` | Search each relevant repo explicitly before narrowing; includes comments and strings |
 | "Where does this code shape appear?" | `ast-grep` | Use the right language (TS, TSX, or Kotlin) and worktree root |
 | "What does this function do?" | Focused Read (`offset` + `limit`) after locating it | Read the body and relevant surrounding definitions, not the whole large file |
-| "Is this dead / typed / in parity?" | `npm run knip`, `tsc --noEmit`, `ipc-channels.test.ts` | Prefer a verdict over interpreting search hits; inspect warnings and tool scope |
+| "Is this dead / typed / in parity?" | `npm run knip`, `tsc --noEmit`, `bridge-surface.test.ts` | Prefer a verdict over interpreting search hits; inspect warnings and tool scope |
 
 Stop when the question is answered. Whole-file reads are for files you need to edit,
 not initial orientation; even before editing large files, prefer focused ranges.
@@ -52,7 +52,7 @@ warning categories are not all release gates.
 Desktop verification does not replace Android or worker tests. Follow
 `docs/build-and-release.md` and the subsystem's MAP guard when those surfaces change.
 <!-- verify: {"path": "scripts/verify.sh"} -->
-<!-- verify: {"path": "youcoded/desktop/tests/ipc-channels.test.ts"} -->
+<!-- verify: {"path": "youcoded/desktop/tests/bridge-surface.test.ts"} -->
 
 ---
 

@@ -32,7 +32,7 @@ verify:
   - test: youcoded/desktop/tests/artifacts/visible-artifacts.test.ts
   - test: youcoded/desktop/tests/artifacts/canonicalize.test.ts
   - test: youcoded/desktop/tests/artifacts/cas-write.test.ts
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/missing-artifacts-cache.test.tsx
   - path: youcoded/desktop/src/renderer/hooks/useMissingArtifacts.ts
     contains: "NEVER cleared before"

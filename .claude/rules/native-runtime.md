@@ -50,7 +50,7 @@ verify:
   - test: youcoded/desktop/tests/native-home.test.ts
   - test: youcoded/desktop/tests/session-namer.test.ts
   - test: youcoded/desktop/tests/provider-registry.test.ts
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/permission-engine.test.ts
   - test: youcoded/desktop/tests/harness-session-loop.test.ts
   - test: youcoded/desktop/tests/harness-history-rebuild.test.ts
@@ -64,7 +64,7 @@ verify:
 
 `SessionProvider` is `'claude' | 'native' | 'shell'`; shell is a terminal, not AI. Every provider branch handles it. **Depth: `youcoded/docs/native-runtime.md`, `provider-dependencies.md`; siblings: `harness-tools.md`, `native-permissions.md`.**
 
-## Provider seam (Phase 0) — guard: `ipc-channels.test.ts`
+## Provider seam (Phase 0) — guard: `bridge-surface.test.ts`
 - **`'gemini'` is GONE**. **`native.supported` is the ONLY gate** — a boolean, not IPC; ON by default, kill switch `YOUCODED_NATIVE=0`; remote-shim's `native.supported` reads the host's `capabilities.nativeSessions` (false on an older computer and on Android's own runtime).
 - **`createSession` throws only for a fresh native session without a binding**; the native branch builds NO PTY worker — guard every `session.worker.X`.
 

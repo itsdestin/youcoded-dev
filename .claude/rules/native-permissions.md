@@ -41,7 +41,7 @@ verify:
   - test: youcoded/desktop/tests/native-session-host.test.ts
   - test: youcoded/desktop/tests/permissions-section.test.tsx
   - test: youcoded/desktop/tests/describe-rule.test.ts
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
 ---
 # Remembered "Always allow" rules + the management screen (M5 2a)
 
@@ -112,7 +112,7 @@ chat memory (`HarnessSession.approvedSites`) must all agree on what one site is.
 `permissions:list` / `:remove` / `:remove-project` are one table entry each (`main/ipc/permissions.ts`),
 plus `remote-shim`. NOT gated on `native.supported`
 (`remote-shim` hardcodes `false`, which would kill revoke from a phone).
-**Guard:** `ipc-channels.test.ts` → "permissions:* channel parity".
+**Guard:** `bridge-surface.test.ts` (both bridges built and compared call by call).
 
 ## What a rule covers, and what may be offered (M5 2c)
 **Invariant:** `ruleMatches` (`shared/subject-glob.ts`) is the only decision-path matcher.

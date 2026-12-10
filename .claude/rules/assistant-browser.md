@@ -56,5 +56,5 @@ neutralises look-alike tags; the same function frames WebFetch. **Guard:**
 
 ## Desktop only
 **Invariant:** every `browser:*` channel is `desktopOnly`; screens gate on
-`capabilities.assistantBrowser` (false on phones and Android). **Guard:** `ipc-channels.test.ts`
+`capabilities.assistantBrowser` (false on phones and Android). **Guard:** `bridge-surface.test.ts`
 ("browser:* channel parity").

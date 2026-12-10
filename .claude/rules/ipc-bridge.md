@@ -20,7 +20,7 @@ verify:
   - test: youcoded/desktop/tests/ipc-error.test.ts
   - path: youcoded/desktop/src/main/dev-tools.ts
     contains: "buildIssueBody"
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - path: youcoded/desktop/src/main/ipc/channel-table.ts
     contains: "serveRemoteChannel"
   - path: youcoded/desktop/src/shared/backend-contract.ts
@@ -33,7 +33,7 @@ verify:
 
 # IPC Bridge (cross-platform parity)
 
-Desktop, Android and a remote browser render the SAME React UI over the SAME JSON protocol. **Architecture: `youcoded/docs/shared-ui-architecture.md`.** Drift: `tests/ipc-channels.test.ts`.
+Desktop, Android and a remote browser render the SAME React UI over the SAME JSON protocol. **Architecture: `youcoded/docs/shared-ui-architecture.md`.** Drift: `tests/bridge-surface.test.ts`.
 
 ## Core parity invariants
 - **`preload.ts` and `remote-shim.ts` must expose the same SHARED `window.claude` shape**, both typed against the one `Window['claude']` in `shared/backend-contract.ts`. If one has a shared API the other lacks, React crashes there. Five closed exceptions: `window.claude.window` (Electron-only), `window.claude.android` (Android-only), the three below.
@@ -52,8 +52,8 @@ Desktop, Android and a remote browser render the SAME React UI over the SAME JSO
 - **The React UI bundle must be in `app/src/main/assets/web/assets/` before APK packaging** or Android launches a blank WebView (`app/src/main/assets/web/` is generated and untracked). `bundleWebUi` runs `scripts/build-web-ui.sh` — don't bypass it (`-x bundleWebUi`) without running that script first.
 - **Transcript parser:** `desktop/src/main/transcript-watcher.ts` is the only one (the Kotlin mirror was deleted with the old Android app).
 
-## Settings → Development — guard: `ipc-channels.test.ts`
-- **`ipc-channels.test.ts` derives the `dev:*` list from `IPC` in `shared/backend-contract.ts` — TEN types today** (`log-tail`, `diagnostics`, `summarize-issue`, `submit-issue`, `install-workspace`, `install-progress`, `setup-workspace`, `setup-status`, `setup-clear`, `open-session-in`), entries in `main/ipc/dev.ts`. Parity across `preload.ts` and `remote-shim.ts`; `setup-*`, `install-workspace` and `open-session-in` are `desktopOnly` in `ipc/dev.ts` (the parity test's DESKTOP_ONLY set lists only `setup-*`) (refused, not missing, on a phone).
+## Settings → Development — guard: `bridge-surface.test.ts`, `channel-table-policy.test.ts`
+- **The `dev:*` list lives in `IPC` in `shared/backend-contract.ts` — TEN types today** (`log-tail`, `diagnostics`, `summarize-issue`, `submit-issue`, `install-workspace`, `install-progress`, `setup-workspace`, `setup-status`, `setup-clear`, `open-session-in`), entries in `main/ipc/dev.ts`. Parity across `preload.ts` and `remote-shim.ts`; `setup-*`, `install-workspace` and `open-session-in` are `desktopOnly` in `ipc/dev.ts` (the parity test's DESKTOP_ONLY set lists only `setup-*`) (refused, not missing, on a phone).
 - **`submitIssue` payload is `{kind, title, summary, description, log?, label}` — NOT `{title, body, label}`.** The body is assembled in main by `buildIssueBody()`. The renderer must NOT format the environment line (`navigator.userAgent` drops the YouCoded version).
 - **GitHub labels (`bug`, `enhancement`, `youcoded-app:reported`) must exist on `itsdestin/youcoded`** — never strip one from `gh issue create`.
 - **An existing `~/youcoded-dev` gets `git pull` + `bash setup.sh`, not a clone.**

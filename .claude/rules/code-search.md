@@ -17,7 +17,7 @@ last_verified: 2026-09-05
 verify:
   - path: scripts/verify.sh
   - path: scripts/ast-grep/check.sh
-  - path: youcoded/desktop/tests/ipc-channels.test.ts
+  - path: youcoded/desktop/tests/bridge-surface.test.ts
 ---
 
 # Searching large files
@@ -32,7 +32,7 @@ that worktree. A result from another checkout is not evidence about this branch.
 | "Where does this call / declaration / implementation shape occur?" | `ast-grep` with the appropriate language and worktree root |
 | "What does this function do?" | Locate it with Grep/`rg`, then focused Read (`offset` + `limit`) |
 | "Who calls this?" | Search the name and imports repo-wide, inspect candidate call sites; follow aliases/re-exports rather than treating text hits as a resolved call graph |
-| "Is it dead / correctly typed / in parity?" | Verdict tools: `npm run knip`, `tsc --noEmit`, `ipc-channels.test.ts` |
+| "Is it dead / correctly typed / in parity?" | Verdict tools: `npm run knip`, `tsc --noEmit`, `bridge-surface.test.ts` |
 
 Stop as soon as the question is answered. Whole-file reads are for files you need to
 edit, not initial orientation; even before editing a large file, prefer focused ranges.

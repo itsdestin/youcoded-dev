@@ -96,7 +96,7 @@ Session lifecycle: `native-runtime.md`. **Depth + why for every bullet: `youcode
 - **Startup instruction files span filesystem-root → cwd, one AGENTS.md (else CLAUDE.md) per folder** — async discovery and one aggregate `fitProjectInstructions` budget with source-labelled cuts; no fresh re-selection for the context panel. **Sizing is fixed at session start — `setBinding` does NOT re-apply it.**
 - **`Skill` is CONDITIONAL and absent from `NATIVE_TOOL_NAMES`** — attached only when the profile affords its catalog; re-synced on `setBinding`; `/skill-name` works on every model.
 - **A rule with no `paths:` is SKIPPED, never global** — eager rules ride every turn.
-- **`native:*` four-surface parity is pinned** (`ipc-channels.test.ts` → "native:* channel parity").
+- **`native:*` four-surface parity is pinned** (`bridge-surface.test.ts`: both bridges are built and compared call by call).
 
 ## MCP (M3) — guards: the seven `mcp-*.test.ts` suites
 - **MCP secret plaintext NEVER enters `~/.youcoded/mcp.json`** — `secretRef` only; plaintext in `SecretsStore`.
