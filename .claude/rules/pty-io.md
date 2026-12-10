@@ -34,7 +34,7 @@ verify:
   - test: youcoded/desktop/test-conpty/test-worker-submit.mjs
   - path: youcoded/desktop/src/renderer/state/prompt-input.ts
     contains: "PROMPT_SUBMIT_DELAY_MS"
-  - test: youcoded/desktop/tests/keystroke-diagnostic.test.ts
+  - test: youcoded/desktop/tests/ink-select-parser.test.ts
   - test: youcoded/desktop/tests/startup-dialogs.test.ts
   - test: youcoded/desktop/tests/plan-menu-driver.test.ts
   - test: youcoded/desktop/tests/menu-answer-lock.test.ts
@@ -67,7 +67,7 @@ verify:
 
 ## Never write to the PTY during a pending interaction (`pty-input-gate.ts`)
 - **CC's Ink select menu is LIVE in the PTY while a hook permission card is up** — a bare `\r` auto-answers the highlighted option. Every automated writer MUST consult `hasPendingInteraction`/`canRetrySubmit` (or `HookRelay.hasPendingPermission`). Deliberate menu-drivers (the card drivers below, xterm keystrokes) bypass.
-- **Answer a numbered menu by typing the option's DIGIT — never arrows + `\r` in one write.** CC drops arrows sharing a write with Enter and confirms the HIGHLIGHTED row: every Resume Session button ran `/compact` (2026-07-26). Guard: `keystroke-diagnostic.test.ts`. The plan card (`state/plan-menu-driver.ts`) types the digit CC printed, re-read from screen first; only off the feedback text row does one confirmed up-arrow go first.
+- **Answer a numbered menu by typing the option's DIGIT — never arrows + `\r` in one write.** CC drops arrows sharing a write with Enter and confirms the HIGHLIGHTED row: every Resume Session button ran `/compact` (2026-07-26). Guard: `ink-select-parser.test.ts`. The plan card (`state/plan-menu-driver.ts`) types the digit CC printed, re-read from screen first; only off the feedback text row does one confirmed up-arrow go first.
 - **Unnumbered menus (2.1.281 startup dialogs) go only through `state/ink-menu-driver.ts`** — one confirmed arrow per write, Enter alone, under the host's one-device lease (`main/menu-answer-lock.ts`, `session:menu-lock`). Guards: `startup-dialogs.test.ts`, `menu-answer-lock.test.ts`.
 - **Unreported pop-ups block too:** `sendBlock` asks the computer's reading (main/session-screens.ts runs `shared/cc-input-focus.ts` and publishes `input-block`; a phone gets the same gate). Only record-less hosts use renderer fallback; rebuilt Android uses backend readings. Drift: `test-conpty/check-popup-drift.mjs`.
 - **`useSubmitConfirmation` is the second-line defense** — a bare `\r` only when `pending` stays 8s AND `canRetrySubmit()` passes. `attentionState==='ok'` ALONE is NOT idle (mid-turn, or with a menu up) — gating on it auto-answered prompts. `!isThinking` is no better.

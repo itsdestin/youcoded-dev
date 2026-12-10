@@ -17,7 +17,7 @@
 // Re-introducing the `on[A-Z]` registrar bug (a Promise where React expects an
 // effect cleanup) does NOT fail this script, because a Promise-as-cleanup only
 // throws when something UNMOUNTS and a static page load never does. That class
-// is covered by tests/mock-shim.test.ts (proxy semantics) instead. Treat the two
+// is not tested (the proxy tests were dropped with the other preview-tool tests, 2026-12-10). Treat the two
 // as complementary: unit tests pin channel SHAPES, this pins that the real app
 // can mount against them at all.
 //

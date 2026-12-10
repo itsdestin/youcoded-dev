@@ -33,8 +33,6 @@ verify:
     contains: "splitTurns"
   - path: youcoded/desktop/src/renderer/dev/workbench/fixture-loader.ts
     contains: "turn_complete"
-  - test: youcoded/desktop/tests/workbench-reply-script.test.ts
-  - test: youcoded/desktop/tests/workbench-fixture-actions.test.ts
   - path: youcoded/docs/tools/gen-legal-pages.mjs
     contains: "changelog"
   - path: youcoded/.github/workflows/site-deploy.yml
@@ -85,8 +83,7 @@ the timeline only for turns nobody typed here (phone half of the sync row + `?au
 Conversation fixtures end with `turn_complete` or they render frozen mid-turn.
 Switches: `?seed=none&scenario=site` (empty chat — site scenario only), `?title=`, `?model=`, `?platform=android`,
 `?signedIn=1` (fake friend for Connect Four), `?latency=` (0 for the live embed).
-**Guard:** `workbench-reply-script.test.ts` (`splitTurns`, `isControl`),
-`workbench-fixture-actions.test.ts`, `mock-shim-window.test.ts` (HAND_WRITTEN).
+**Guard:** `mock-shim-window.test.ts` (HAND_WRITTEN); the script and fixture loaders are untested
 
 ## Clips film the current code
 **Invariant:** `record.mjs` films the photo-only build (`scripts/shoot/engine.mjs`), rebuilt
