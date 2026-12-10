@@ -148,3 +148,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#818 behind | Nothing visible.
 - youcoded#825 fixes | On phones, theme cards in Appearance no longer show through the Browse marketplace button when its text wraps.
 - youcoded#825 fixes | Your starred themes now appear right away when you open Appearance, instead of popping in a second or two later.
+- youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
