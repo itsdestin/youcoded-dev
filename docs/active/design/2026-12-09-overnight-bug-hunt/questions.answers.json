@@ -1,0 +1,80 @@
+{
+ "deck": "overnight-bug-hunt-questions",
+ "started": "2026-12-09T23:57:16.030Z",
+ "submitted": "2026-12-10T00:00:50Z",
+ "cur": 1,
+ "answers": {
+  "land": {
+   "v": "pick",
+   "pick": "invisible-first",
+   "t": 1796860848010,
+   "seconds": 21,
+   "theme": "devils-garden"
+  },
+  "localhost": {
+   "v": "pick",
+   "seconds": 21,
+   "theme": "devils-garden",
+   "t": 1796860848010,
+   "pick": "http-local"
+  },
+  "signin": {
+   "v": "yes",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "theme-hash": {
+   "v": "pick",
+   "pick": "fix",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "plaid": {
+   "note": "this is not an app feature? this is a private personal page?",
+   "t": 1796860781511,
+   "v": "other",
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "keystore": {
+   "v": "no",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "engine-card": {
+   "v": "yes",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "game-room": {
+   "v": "yes",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "theme-preview": {
+   "v": "yes",
+   "t": 1796860781511,
+   "seconds": 18,
+   "theme": "devils-garden"
+  },
+  "cleanup": {
+   "note": "confused. are these obsolete or not? if the content is no longer needed/relevant, you can delete",
+   "t": 1796860824691,
+   "v": "other",
+   "seconds": 43,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-09T21:55:48Z",
+  "branch": "session/overnight-bug-hunt",
+  "commit": "49ae7e7f6df1c4ec3fd5005f50565f3e35f7f49e",
+  "spec_sha256": "d40e282e2aac8341da8217a916024f606c47d70185217af8e192a510a7b5f2e8",
+  "spec_dirty": true
+ }
+}
