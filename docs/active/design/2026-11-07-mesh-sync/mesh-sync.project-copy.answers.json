@@ -1,0 +1,90 @@
+{
+ "deck": "mesh-sync-project-copy",
+ "started": "2026-12-10T21:40:55.244Z",
+ "submitted": "2026-12-10T21:45:47Z",
+ "cur": 10,
+ "answers": {
+  "I-1": {
+   "v": "yes",
+   "t": 1796938859274,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "P-2": {
+   "v": "yes",
+   "t": 1796938874961,
+   "seconds": 16,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "P-3": {
+   "v": "yes",
+   "t": 1796938888013,
+   "seconds": 13,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "one-card",
+   "t": 1796938906637,
+   "seconds": 19,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-5": {
+   "v": "other",
+   "t": 1796938991844,
+   "note": "i'm not sure how a user would keep chatting mid-download? i hate the popup and row options, bu think we need to explore the specifics of b further",
+   "seconds": 85,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-5p": {
+   "v": "other",
+   "t": 1796938996005,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "auto",
+   "t": 1796939018511,
+   "seconds": 23,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "P-7": {
+   "v": "other",
+   "t": 1796939066418,
+   "note": "idk it seems like the \"phone turned off\" midway case shouldnt fully restart the download from scratch? seems like a waste of time/effort that would annoy the fuck out of users.",
+   "seconds": 48,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "P-7p": {
+   "v": "other",
+   "t": 1796939078641,
+   "seconds": 12,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "P-8": {
+   "v": "yes",
+   "t": 1796939092757,
+   "seconds": 14,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-9": {
+   "v": "other",
+   "t": 1796939146612,
+   "note": "this is so confusing. why would the git not be copied? this should literally be the same as enabling the existing sycn feature for a project. why are you making this so convoluted and confusing?",
+   "seconds": 54,
+   "theme": "meadow-mist",
+   "zoom": 1
+  }
+ }
+}
