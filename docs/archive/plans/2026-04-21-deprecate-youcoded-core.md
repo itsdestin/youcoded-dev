@@ -32,8 +32,9 @@ status: shipped (app retirement: youcoded session/retire-youcoded-core; write-gu
 >   18c decided: theme `source: 'youcoded-core'` is KEPT — live registries and already-installed apps
 >   use it. `desktop/tests/no-youcoded-core-guard.test.ts` stops the name coming back elsewhere.
 > - **Phase 3 Tasks 20–23 are dropped:** the repo was archived early (2026-09-20) and is read-only.
->   Leftover `recommends: ["youcoded-core"]` in marketplace plugin.json files and mentions in
->   youcoded-admin's release instructions are reported to Destin, not done here.
+>   The leftover `recommends: ["youcoded-core"]` in 7 marketplace plugin.json files was removed
+>   (versions bumped, so installed copies show one no-op Update — Destin chose that, 2026-12-10), and
+>   youcoded-admin's live release instructions went app-only, all on `session/retire-youcoded-core`.
 > - **Phase 4:** CLAUDE.md, PITFALLS, and the registries/toolkit rules updated in the same session.
 
 > **ARCHIVED EARLY, 2026-09-20 (Destin's call).** `itsdestin/youcoded-core` is now archived on
