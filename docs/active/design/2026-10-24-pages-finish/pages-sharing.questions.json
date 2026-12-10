@@ -1467,14 +1467,14 @@
     },
     {
      "id": "deadspace",
-     "call": "The listing has no full-width top card. The name, labels and buttons sit in a narrow card beside the preview.",
-     "why": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right.",
+     "call": "The listing's name card is on the left.",
+     "why": "The narrow column (name, labels, buttons, what it can do, what it needs) is at the left; the preview and description at the right.",
      "decided": "dead space. you ignored my previous comments on this.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
      "more": {
       "today": "A skill's details popup has a tall top card with its buttons on a row of their own.",
-      "change": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right."
+      "change": "The narrow column (name, labels, buttons, what it can do, what it needs) is at the left; the preview and description at the right."
      }
     },
     {
@@ -1578,12 +1578,12 @@
     },
     {
      "id": "guide",
-     "call": "Sharing in Page settings is one large row, like the Add a page rows, that opens a Sharing page of the same rows.",
-     "why": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot.",
+     "call": "Stop sharing works exactly like Delete page.",
+     "why": "The same small red button at the bottom right with nothing beside it. Pressing it asks first, the way Delete page does.",
      "decided": "you're still ignoring our design guide and existing references",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot."
+      "change": "The same small red button at the bottom right with nothing beside it. Pressing it asks first, the way Delete page does."
      },
      "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png"
     },
@@ -1621,7 +1621,7 @@
      "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
     }
    ],
-   "reopened": "You marked the listing's top card as a poor use of space, and asked for sharing in Page settings to follow the Add a page menu."
+   "reopened": "You asked for the name card on the left, and said you never approved the red line at the foot of the Sharing page."
   },
   {
    "id": "P-b-screens",
@@ -1690,22 +1690,32 @@
     {
      "id": "s-set",
      "call": "Page settings, the Sharing page",
-     "why": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red.",
+     "why": "Copy link, Save as a file, Share in the marketplace as large rows; Stop sharing is the small red button at the bottom right, like Delete page.",
      "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
      "before": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
      "more": {
       "today": "Page settings has nothing about sharing.",
-      "change": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red."
+      "change": "Copy link, Save as a file, Share in the marketplace as large rows; Stop sharing is the small red button at the bottom right, like Delete page."
      }
     },
     {
      "id": "s-set-pub",
      "call": "Page settings, the Sharing page for a public page",
-     "why": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red.",
+     "why": "Copy link, View in the marketplace, Publish changes; Remove from marketplace is the small red button at the bottom right.",
      "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red."
+      "change": "Copy link, View in the marketplace, Publish changes; Remove from marketplace is the small red button at the bottom right."
+     }
+    },
+    {
+     "id": "s-set-ask",
+     "call": "Stop sharing, asking first",
+     "why": "The same red notice Delete page shows: what happens, then Keep it and Stop sharing.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-stop-ask-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Pressing Stop sharing or Remove from marketplace asks first, in place, like Delete page."
      }
     },
     {
@@ -1721,12 +1731,12 @@
     {
      "id": "s-listing",
      "call": "A page's listing",
-     "why": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs.",
+     "why": "Name card, what it can do and what it needs at the left; preview, description and what changed at the right.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
      "before": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
      "more": {
       "today": "The marketplace's details popup for a skill.",
-      "change": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs."
+      "change": "Name card, what it can do and what it needs at the left; preview, description and what changed at the right."
      }
     },
     {
@@ -1742,11 +1752,11 @@
     {
      "id": "s-bundle",
      "call": "A page inside a bundle",
-     "why": "The same right-hand name card; the page is an opened row under What's inside.",
+     "why": "The same left-hand name card; the page is an opened row under What's inside, at the right.",
      "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
      "more": {
       "today": "Pages cannot be shared at all today.",
-      "change": "The same right-hand name card; the page is an opened row under What's inside."
+      "change": "The same left-hand name card; the page is an opened row under What's inside, at the right."
      }
     },
     {
@@ -1873,8 +1883,7 @@
     }
    ],
    "gallery": true,
-   "reopened": "You wrote \"change row\" on the Page settings picture and marked the Share popup's rows as the style to reuse.",
-   "reframed": "I read \"change row\" as: make it one large row like Add a page. If you meant something else, write it on that row."
+   "reopened": "Four pictures changed from your two marks, and one was added."
   },
   {
    "id": "P-b-behind",
