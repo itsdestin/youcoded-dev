@@ -1,0 +1,295 @@
+{
+ "title": "Chats on every device: copying a chat's project to this device",
+ "key": "mesh-sync-project-copy",
+ "out": "mesh-sync.project-copy.html",
+ "images": "images-project-copy/mesh-sync.project-copy",
+ "runs": {
+  "today": "../../../../scratch/project-copy-shots"
+ },
+ "labels": {
+  "today": "Drawing"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "I-1",
+   "words": true,
+   "surface": "Copying a chat's project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "How I understand this, and what these drawings are built from. Does it hold?",
+   "changed": "Today a chat whose project is only on another device can be continued here without its files. This adds a second, quieter button that copies the project here first and keeps it in sync afterwards. You see what is missing, why, and the space it needs against the space free. A bar shows the copy. If it stops, nothing half-copied is kept. Decided already, shown not asked: main button 'Continue on this device'; the greyed button explains itself only in a hover hint; the standard loading bar with the spinner and the sizes in line; (Not Available) after the project name is the only mark. Built from the app's existing popups, studied before drawing: 'Download Gemma 4?' (a confirmation before a download: one card, buttons stacked), 'Close session' and 'Close window' (labelled groups, buttons on the popup's own bottom line), the Resume list's 'arriving' line (spinner, outlined bar, sizes), the first-run download strip above the message box, and the failed-send notice (the red box takes the buttons' place).",
+   "notice": "All numbers and names in the drawings are made up, and every word is a placeholder except 'Continue on this device' and 'The project for this chat is not on this device.' You edit wording last, on the real screens. Nothing here works yet.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-2",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, on a chat whose project this device does not have",
+   "headline": "The popup with both buttons: continue here without the project, or copy the project here first (computer and phone).",
+   "crop": [
+    {
+     "crop": "chat/project-copy#offer@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat/project-copy#offer-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "The real popup you picked, now with its second button. 'Continue on this device' is the main one; 'Sync this project here first' sits under it, quieter; Cancel last. Same stacked buttons as every other one-job popup.",
+   "notice": "You see this when you continue a chat whose project is not on this device. Pressing the second button leads to the confirmation, not straight to copying.",
+   "risk": "None of the order or looks is open: this is the layout you already decided."
+  },
+  {
+   "id": "P-3",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, on a chat whose project this device does not have",
+   "headline": "When the other device is off, the second button is greyed and the reason shows only in a hover hint (press-and-hold on a phone).",
+   "crop": [
+    {
+     "crop": "chat/project-copy#offer-off@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat/project-copy#offer-off-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "The greyed button gets the app's own hover hint: 'Phone is off. Turn it on to copy the project.' Nothing else changes; the main button still works.",
+   "notice": "On a computer the reason appears after resting the pointer on the greyed button. On a phone a quick tap on it does nothing; pressing and holding shows the same hint, which is how every hint in the app works on a phone.",
+   "risk": "A phone user who only taps may not find out why it is greyed. A tap could show the hint too, but that would be a second way of showing hints that no other control has."
+  },
+  {
+   "id": "Q-4",
+   "surface": "Sync this project here (confirmation)",
+   "path": "After pressing 'Sync this project here first'",
+   "headline": "How should the confirmation show what is missing, why it is needed, and the space it takes against the space free?",
+   "notice": "Recommended: One card. It is the same shape as the 'Download Gemma 4?' confirmation, so it reads like every other confirmation before a download: one card, a few short lines, the size block, two stacked buttons. Pictured on computer and phone; the numbers are invented.",
+   "risk": "Whichever you pick: the confirmation also says the project stays in sync afterwards and that secret files, files over 50 MB and files the project can rebuild stay on the other device.",
+   "variants": [
+    {
+     "id": "one-card",
+     "label": "One card",
+     "crop": [
+      {
+       "crop": "chat/project-copy#confirm-a@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/project-copy#confirm-a-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Short lines, then a block with the size needed, the space free and a bar. Pro: shortest, familiar from other downloads, buttons where you expect them. Con: three lines of text before the size, so the size is the last thing you read."
+    },
+    {
+     "id": "groups",
+     "label": "Labelled groups",
+     "crop": [
+      {
+       "crop": "chat/project-copy#confirm-b@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/project-copy#confirm-b-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Three small labelled cards (what is missing, space, what to expect) with one button on the popup's bottom line; the \u2715 is the way out. Pro: each fact has its own label, so it is easy to find the size. Con: tallest, needs scrolling on a small phone, and has no Cancel button."
+    },
+    {
+     "id": "size-first",
+     "label": "Size first",
+     "crop": [
+      {
+       "crop": "chat/project-copy#confirm-c@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/project-copy#confirm-c-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Leads with 'The copy needs 2.4 GB', the bar, then the reasons. Pro: the one number that matters comes first, with what is left after the copy. Con: the reasons come second, so the popup opens on a number before saying what is being copied."
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "surface": "While the project copies (computer)",
+   "path": "After pressing 'Turn on sync and copy'",
+   "headline": "Where should the copy's progress live, and can you keep chatting while it copies? (computer)",
+   "pick": "several",
+   "notice": "Recommended: a bar above the message box. You can keep chatting without the project's files, exactly like the app's first-run download strip, and nothing blocks you. The Resume row can be added on top at no extra cost, because that list already has this line. You can pick more than one.",
+   "risk": "The popup is the only one that stops you chatting, because the window stays in front until it ends. Under every option nothing half-copied is kept if the copy stops.",
+   "variants": [
+    {
+     "id": "popup",
+     "label": "Stays in the popup",
+     "crop": "chat/project-copy#progress-a@1000x260+220+320",
+     "summary": "The popup turns into 'Copying the project' with the standard bar and sizes and a Stop copying button. Pro: nothing else to watch, and you know when it ends. Con: you cannot chat until it finishes, a long wait for a big project."
+    },
+    {
+     "id": "bar",
+     "label": "Bar above the message box",
+     "crop": "chat#copy-progress-b@1000x260+0+640",
+     "summary": "The popup closes and a strip above the box shows the bar and sizes, with 'You can keep chatting'. Pro: you keep working, in the same place other downloads show. Con: the assistant cannot use the project's files until it ends, and you must remember that."
+    },
+    {
+     "id": "row",
+     "label": "On the Resume row",
+     "crop": "chat/resume#copy-progress-c@1000x260+220+250",
+     "summary": "The chat's row in the Resume list carries the bar, as a chat that is arriving does today. Pro: shows for any chat, wherever you look at the list. Con: out of sight while you are in the chat, so on its own it is easy to miss."
+    }
+   ]
+  },
+  {
+   "id": "Q-5p",
+   "surface": "While the project copies (phone)",
+   "path": "After pressing 'Turn on sync and copy'",
+   "headline": "The same three places for the progress on the phone",
+   "pick": "several",
+   "notice": "Recommended: a bar above the message box. You can keep chatting without the project's files, exactly like the app's first-run download strip, and nothing blocks you. The Resume row can be added on top at no extra cost, because that list already has this line. You can pick more than one.",
+   "risk": "The popup is the only one that stops you chatting, because the window stays in front until it ends. Under every option nothing half-copied is kept if the copy stops.",
+   "variants": [
+    {
+     "id": "popup",
+     "label": "Stays in the popup",
+     "crop": "chat/project-copy#progress-a-phone@390x260+0+292",
+     "summary": "The popup turns into 'Copying the project' with the standard bar and sizes and a Stop copying button. Pro: nothing else to watch, and you know when it ends. Con: you cannot chat until it finishes, a long wait for a big project."
+    },
+    {
+     "id": "bar",
+     "label": "Bar above the message box",
+     "crop": "chat#copy-progress-b-phone@390x260+0+584",
+     "summary": "The popup closes and a strip above the box shows the bar and sizes, with 'You can keep chatting'. Pro: you keep working, in the same place other downloads show. Con: the assistant cannot use the project's files until it ends, and you must remember that."
+    },
+    {
+     "id": "row",
+     "label": "On the Resume row",
+     "crop": "chat/resume#copy-progress-c-phone@390x260+0+340",
+     "summary": "The chat's row in the Resume list carries the bar, as a chat that is arriving does today. Pro: shows for any chat, wherever you look at the list. Con: out of sight while you are in the chat, so on its own it is easy to miss."
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "surface": "When the copy finishes",
+   "path": "The chat you are in, after the copy",
+   "headline": "When the project has arrived, should the chat switch to full abilities by itself, or wait for a button?",
+   "notice": "Recommended: a button. Switching changes what the assistant can do in the middle of a conversation, so it should happen when you choose, never in the middle of a reply. It is one tap and the strip says exactly what it will do.",
+   "risk": "With the button, until you press it the assistant still cannot use the files, even though they are here.",
+   "variants": [
+    {
+     "id": "auto",
+     "label": "Switches by itself",
+     "crop": [
+      {
+       "crop": "chat#copy-done-a@1440x200+0+700",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy-done-a-phone@390x240+0+604",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The strip says 'The project is here. This chat can use its files now.' and the chat is switched. Pro: nothing to do. Con: the assistant restarts with new abilities at a moment you did not pick, and a reply in progress would have to be waited for."
+    },
+    {
+     "id": "button",
+     "label": "A button",
+     "crop": [
+      {
+       "crop": "chat#copy-done-b@1440x200+0+700",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy-done-b-phone@390x240+0+604",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The strip says 'The project is here' with a 'Continue with files' button. Pro: you pick the moment; nothing changes under you. Con: one more tap, and easy to leave sitting."
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "surface": "When the copy stops part-way (computer)",
+   "path": "The other device turns off, the space runs out, or you stop it",
+   "headline": "If the copy stops part-way, nothing half-copied is kept and the app says so plainly.",
+   "crop": [
+    {
+     "crop": "chat/project-copy#stopped-off@panel",
+     "label": "Device turned off"
+    },
+    {
+     "crop": "chat/project-copy#stopped-space@panel",
+     "label": "No space"
+    },
+    {
+     "crop": "chat#copy-stopped-cancel@1440x200+0+700",
+     "label": "Cancelled"
+    }
+   ],
+   "changed": "A stop never leaves a half project behind. The app's red notice box says what happened and offers Try again; stopping it yourself just returns you to the chat with one grey line.",
+   "notice": "The chat carries on without the project, as before. Try again starts the copy over.",
+   "risk": "The cause is only named when the app knows it (device off, no space); otherwise it says it could not finish."
+  },
+  {
+   "id": "P-7p",
+   "surface": "When the copy stops part-way (phone)",
+   "path": "The other device turns off, the space runs out, or you stop it",
+   "headline": "The same three endings on the phone.",
+   "crop": [
+    {
+     "crop": "chat/project-copy#stopped-off-phone@panel",
+     "label": "Device turned off"
+    },
+    {
+     "crop": "chat/project-copy#stopped-space-phone@panel",
+     "label": "No space"
+    },
+    {
+     "crop": "chat#copy-stopped-cancel-phone@390x240+0+604",
+     "label": "Cancelled"
+    }
+   ],
+   "changed": "Same as the computer.",
+   "notice": "Same as the computer. On mobile data the copy asks before starting (listed on the last slide).",
+   "risk": "Same as the computer."
+  },
+  {
+   "id": "P-8",
+   "surface": "A project with that name is already here",
+   "path": "After pressing 'Turn on sync and copy'",
+   "headline": "If this device already has a project with the same name, the app asks: 'Is this the same project?'",
+   "crop": [
+    {
+     "crop": "chat/project-copy#same@panel",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat/project-copy#same-phone@panel",
+     "label": "Phone"
+    }
+   ],
+   "changed": "The question you already decided for pairing, now also asked here. Same project: combined, no file replaced. Different or not sure: both kept, the copy renamed, for example 'website (from Phone)'.",
+   "notice": "You see it only when a project with that name already exists on this device.",
+   "risk": "Some people will not know the answer, so 'not sure' keeps both and loses nothing."
+  },
+  {
+   "id": "E-9",
+   "words": true,
+   "surface": "Copying a chat's project",
+   "path": "Several screens",
+   "headline": "Also changing, tell me if not OK: five things you could notice about where the project goes and what comes with it.",
+   "changed": "1) The project goes in the same place on this device as on the other one, inside your home location, and you do not pick where. 2) The project's version history (git) is not copied; the files are. 3) Files over 50 MB are left behind and listed in the confirmation. 4) Turning sync off for a project later is in Settings, then Devices; that screen is not built yet. 5) A phone uses mobile data for the copy, and the confirmation shows the size so you can decide.",
+   "notice": "All five are the plan as the build stands. 'Not OK' on any of them reopens that one.",
+   "yes": "All OK",
+   "no": "Not OK"
+  }
+ ]
+}
