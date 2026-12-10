@@ -1,0 +1,272 @@
+{
+ "title": "Chats on every device: the project copying in the background",
+ "key": "mesh-sync-project-copy-2",
+ "out": "mesh-sync.project-copy-2.html",
+ "images": "images-project-copy-2/mesh-sync.project-copy-2",
+ "runs": {
+  "today": "../../../../scratch/project-copy-shots"
+ },
+ "labels": {
+  "today": "Drawing"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "I-1",
+   "words": true,
+   "surface": "Copying a chat's project to this device",
+   "path": "Continue here, then the second button, then 'Turn on sync and copy'",
+   "headline": "How I understand it now. Does this hold?",
+   "changed": "1) After 'Turn on sync and copy' the popup closes. 2) The chat is open and works straight away, exactly like 'Continue on this device': the assistant answers but cannot see the project's files yet. 3) The project copies in the background, in a strip above the message box. 4) When it is all here, the chat switches by itself and the assistant can use the files. This is how you keep chatting while it copies: the next slide shows it in a real chat. The copy carries exactly what project sync carries; nothing of its own is left out. Built from three existing surfaces, opened before drawing: the first-run download strip, the watch strip above the message box, and an arriving chat's bar (spinner, bar, sizes in line).",
+   "notice": "Every word here is placeholder; you edit wording later, on the real screens. All numbers and names are made up. Nothing works yet.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "V-1",
+   "surface": "Chat while the project copies",
+   "path": "Continue here, then the second button, then 'Turn on sync and copy'",
+   "headline": "A chat mid-copy: the conversation carries on, and the strip above the message box shows the copy.",
+   "crop": [
+    {
+     "crop": "chat#copy2-copying-two",
+     "label": "Computer"
+    },
+    {
+     "crop": "chat#copy2-copying-two-phone",
+     "label": "Phone"
+    }
+   ],
+   "changed": "The same chat as before the copy, with one strip added above the message box. You can type and send as usual; the assistant answers but cannot see the project's files until the copy ends.",
+   "notice": "The strip is the only thing that changes in the chat. It has the standard bar with the spinner and the sizes in line, and a Stop button.",
+   "risk": "The assistant may answer a question about the project's files as if it could not see them. The strip's second line says so.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "Q-2",
+   "surface": "Chat while the project copies",
+   "path": "Continue here, then the second button, then 'Turn on sync and copy'",
+   "headline": "Which strip should show the copy while it runs?",
+   "today": "Nothing yet: copying does not exist, and the app's other downloads show a strip above the message box.",
+   "problem": "The copy takes minutes and the chat stays open, so the strip must say it is working without getting in the way of typing.",
+   "proposal": "A strip that shows the bar and sizes with a Stop button, drawn three ways.",
+   "notice": "Recommended: the two-line strip. It is the only one that says in words that the assistant cannot see the project's files yet, which is what you would otherwise be surprised by. It costs one extra line above the box.",
+   "variants": [
+    {
+     "id": "slim",
+     "label": "One slim line",
+     "crop": [
+      {
+       "crop": "chat#copy2-copying-slim@1000x230+0+670",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-copying-slim-phone@390x244+0+600",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Spinner, bar, sizes and Stop on one line. Pro: smallest, leaves the most room for the chat. Con: says nothing about what the assistant cannot do yet."
+    },
+    {
+     "id": "two",
+     "label": "Two lines",
+     "crop": [
+      {
+       "crop": "chat#copy2-copying-two@1000x230+0+670",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-copying-two-phone@390x244+0+600",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Title and sizes, the bar, then a plain sentence, with Stop at the right. Pro: tells you what to expect. Con: about twice as tall as the slim one."
+    },
+    {
+     "id": "head",
+     "label": "Under the header",
+     "crop": [
+      {
+       "crop": "chat#copy2-copying-head@1000x240+0+0",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-copying-head-phone@390x240+0+0",
+       "label": "Phone"
+      }
+     ],
+     "summary": "The strip hangs under the chat's header with the project's name, not above the box. Pro: names the project and stays out of the typing area. Con: covers the top of the conversation, and no other download does it this way."
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "surface": "Chat while the project waits",
+   "path": "Continue here, then the second button, then 'Turn on sync and copy'",
+   "headline": "Which strip should show that the copy is waiting for the other device?",
+   "today": "Nothing yet. If the other device goes off, the copy pauses and carries on by itself when it is back on.",
+   "problem": "A paused copy must not look stuck or failed, and you must see it will carry on without you doing anything.",
+   "proposal": "The same strip with a resting dot instead of the spinner, the bar kept where it got to, and Stop still there.",
+   "notice": "Recommended: the two-line strip, for the same reason as the last question: it says, in one sentence, that it carries on by itself and that chatting still works.",
+   "variants": [
+    {
+     "id": "slim",
+     "label": "One slim line",
+     "crop": [
+      {
+       "crop": "chat#copy2-waiting-slim@1000x230+0+670",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-waiting-slim-phone@390x244+0+600",
+       "label": "Phone"
+      }
+     ],
+     "summary": "'Waiting for Phone', the bar where it stopped, sizes and Stop. Pro: calm and small. Con: does not say it will carry on by itself."
+    },
+    {
+     "id": "two",
+     "label": "Two lines",
+     "crop": [
+      {
+       "crop": "chat#copy2-waiting-two@1000x230+0+670",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-waiting-two-phone@390x244+0+600",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Adds: the device is off, this carries on by itself, you can keep chatting. Pro: no doubt about what happens next. Con: taller, and a long sentence on a phone."
+    },
+    {
+     "id": "head",
+     "label": "Under the header",
+     "crop": [
+      {
+       "crop": "chat#copy2-waiting-head@1000x240+0+0",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat#copy2-waiting-head-phone@390x240+0+0",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Hangs under the header with the project's name and a short line. Pro: easy to see. Con: covers the top of the conversation."
+    }
+   ]
+  },
+  {
+   "id": "S-4",
+   "surface": "When the copy finishes (computer)",
+   "path": "The chat you are in, when the copy ends",
+   "headline": "When it finishes the chat switches by itself, and if the assistant is mid-reply the switch waits for the reply to end.",
+   "crop": [
+    {
+     "crop": "chat#copy2-done@1000x230+0+670",
+     "label": "Finished"
+    },
+    {
+     "crop": "chat#copy2-done-late@1000x230+0+670",
+     "label": "Reply still running"
+    }
+   ],
+   "changed": "The bar reaches 100% and says the project is here; a moment later the strip goes (shown on the phone slide; on the computer the chat is simply the plain one). If the assistant is still replying, the strip says its files switch on when the reply ends.",
+   "notice": "Nothing for you to press. The assistant simply starts seeing the files from the next reply.",
+   "risk": "The strip disappears by itself, so a very short glance could miss that the copy finished.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-4p",
+   "surface": "When the copy finishes (phone)",
+   "path": "The chat you are in, when the copy ends",
+   "headline": "The same three moments on the phone.",
+   "crop": [
+    {
+     "crop": "chat#copy2-done-phone@390x244+0+600",
+     "label": "Finished"
+    },
+    {
+     "crop": "chat#copy2-done-late-phone@390x244+0+600",
+     "label": "Reply still running"
+    },
+    {
+     "crop": "chat#copy2-gone-phone@390x244+0+600",
+     "label": "Strip gone"
+    }
+   ],
+   "changed": "Same as the computer.",
+   "notice": "Same as the computer.",
+   "risk": "Same as the computer.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-5",
+   "surface": "When the copy ends early (computer)",
+   "path": "The chat you are in",
+   "headline": "If you press Stop, one grey line says so. If there is no space, a red notice offers Try again.",
+   "crop": [
+    {
+     "crop": "chat#copy2-stopped@1000x230+0+670",
+     "label": "You pressed Stop"
+    },
+    {
+     "crop": "chat#copy2-nospace@1000x230+0+670",
+     "label": "No space"
+    }
+   ],
+   "changed": "Stop returns you to a normal chat with one grey line; nothing half-copied is kept. No space shows the app's red notice box with Try again. An interrupted copy (the other device off) is not here: it waits and carries on by itself.",
+   "notice": "The chat keeps working either way, without the project's files.",
+   "risk": "None beyond the wording, which is placeholder.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-5p",
+   "surface": "When the copy ends early (phone)",
+   "path": "The chat you are in",
+   "headline": "The same two endings on the phone.",
+   "crop": [
+    {
+     "crop": "chat#copy2-stopped-phone@390x244+0+600",
+     "label": "You pressed Stop"
+    },
+    {
+     "crop": "chat#copy2-nospace-phone@390x244+0+600",
+     "label": "No space"
+    }
+   ],
+   "changed": "Same as the computer.",
+   "notice": "Same as the computer.",
+   "risk": "Same as the computer.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-6",
+   "surface": "Leaving or closing the chat mid-copy",
+   "path": "Leave the chat, or close it, while it copies; then open it again",
+   "headline": "The copy carries on when you leave or close the chat. Reopening it shows the strip again.",
+   "crop": [
+    {
+     "crop": "chat#copy2-reopened@1000x230+0+670",
+     "label": "Computer, reopened"
+    },
+    {
+     "crop": "chat#copy2-reopened-phone@390x244+0+600",
+     "label": "Phone, reopened"
+    }
+   ],
+   "changed": "Leaving does not stop the copy. Reopening the chat shows the strip at the point it has reached. Only Stop, or no space, ends it.",
+   "notice": "If the whole app is closed, the copy waits and carries on when the app is open again.",
+   "risk": "A copy you forgot about keeps using mobile data on a phone until it ends or you press Stop.",
+   "yes": "Holds",
+   "no": "Fails"
+  }
+ ]
+}
