@@ -1039,23 +1039,22 @@
    "visual": true,
    "surface": "Chat",
    "path": "A message being read aloud",
-   "headline": "How deep should the outline cut across the Reading chip?",
+   "headline": "How short should the Reading chip be?",
    "today": "You start reading from the reply's right-click menu (Read aloud). Nothing on screen shows which reply is playing, and nothing stops it.",
-   "problem": "The chip is in the right spot, across the top outline at the right, but how it sits on that line still looks off.",
-   "proposal": "Same chip, same spot. Only how deep the outline runs across it changes: through its middle, through its upper third, or along its top edge. Anything else that looks off, say so in the comment box.",
-   "checked": "Built into the real chat in the practice copy of the app on 2026-12-08, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
+   "problem": "You picked the outline through the chip's upper third, and asked for less room above and below the word Reading.",
+   "proposal": "Same chip, same spot, same depth on the outline. Only its height changes: a little shorter, shorter, or as short as it goes. Anything else that looks off, say so in the comment box.",
+   "checked": "Built into the real chat in the practice copy of the app on 2026-12-09, photographed with the app's screenshot tool in Devil's Garden, Midnight and Light.",
    "options": [
     {
-     "id": "center",
-     "label": "Outline through its middle",
-     "picture": "pictures/design14-media-read-aloud-center.png",
-     "summary": "Look at the middle reply's top right: half the chip sits above the reply, half inside, and the outline runs through its middle.",
+     "id": "h22",
+     "label": "A little shorter",
+     "picture": "pictures/design15-media-read-aloud-h22.png",
+     "summary": "Look at the middle reply's top right: the chip is a sliver shorter than last time.",
      "pros": [
-      "Most like a label tied onto the outline.",
-      "Nothing in the reply moves."
+      "Still roomy: the word and buttons sit clear of the yellow line."
      ],
      "cons": [
-      "Sticks up highest: in Light it touches the message above."
+      "Barely different from what you last saw."
      ],
      "reuse": {
       "from": [
@@ -1069,16 +1068,15 @@
      }
     },
     {
-     "id": "third",
-     "label": "Outline through its upper third (as you last saw it)",
-     "picture": "pictures/design14-media-read-aloud-third.png",
-     "summary": "Look at the middle reply's top right: the chip sits mostly inside, and the outline runs through its upper third.",
+     "id": "h20",
+     "label": "Shorter",
+     "picture": "pictures/design15-media-read-aloud-h20.png",
+     "summary": "Look at the middle reply's top right: the chip is clearly shorter, with a thin gap above and below the word.",
      "pros": [
-      "Clears the message above.",
-      "Nothing in the reply moves."
+      "Tighter, and the Pause and Stop buttons are still easy to hit."
      ],
      "cons": [
-      "Can still touch a reply right on top of it."
+      "The buttons get a little smaller to fit."
      ],
      "reuse": {
       "from": [
@@ -1092,15 +1090,15 @@
      }
     },
     {
-     "id": "below",
-     "label": "Resting just under the outline",
-     "picture": "pictures/design14-media-read-aloud-below.png",
-     "summary": "Look at the middle reply's top right: the chip's top edge sits on the outline and the rest hangs inside the reply.",
+     "id": "h18",
+     "label": "As short as it goes",
+     "picture": "pictures/design15-media-read-aloud-h18.png",
+     "summary": "Look at the middle reply's top right: the word Reading almost touches the yellow line above and below.",
      "pros": [
-      "Nothing sticks out above the reply, so it never touches another message."
+      "The slimmest chip; sits closest to being part of the outline."
      ],
      "cons": [
-      "The reply's text moves down a little when reading starts, and back when it stops."
+      "Pause and Stop become small targets, harder to click, hardest on a phone."
      ],
      "reuse": {
       "from": [
@@ -1114,8 +1112,8 @@
      }
     }
    ],
-   "reopened": "You said the chip stays across the top outline at the right, and only how it sits there needs refining.",
-   "reframed": "The same chip in the same spot at three depths on the outline, photographed in the real chat. The other spots are gone."
+   "reopened": "You picked the middle depth and asked for tighter spacing above and below inside the chip.",
+   "reframed": "The chip you picked, at three heights, photographed in the real chat."
   },
   {
    "id": "Q-d-voice",
