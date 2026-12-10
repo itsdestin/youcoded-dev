@@ -228,7 +228,7 @@
   {
    "id": "P-4",
    "page": "Getting around",
-   "intro": "Four ways to get around the places on a phone. Each shows Projects, Games and Pages.",
+   "intro": "Three versions styled after the youcoded menu page, and Settings' header to match.",
    "stage": "design"
   },
   {
@@ -236,111 +236,86 @@
    "words": true,
    "surface": "Places on a phone",
    "path": "☰ menu, then any place tile (Projects shown)",
-   "headline": "Which way of getting around the places should phones use?",
+   "headline": "Which version of the menu-page style should the places use?",
    "today": "Projects, Pages and pinned pages have tiny icons top left and Back to chat top right; Games is a box over the chat.",
-   "checked": "Built all four in the practice app and photographed them on a phone-sized screen, 2026-12-10.",
-   "problem": "The ways around are in the corners, out of thumb reach, and each place leaves differently.",
-   "proposal": "Design b: Settings' top, plus a bar of places along the bottom for one-tap hops. In every design Games is a full screen and the back-swipe goes back to the menu.",
+   "checked": "Rebuilt all three from the menu's own parts and photographed them on a phone-sized screen, 2026-12-10.",
+   "problem": "The places should look like the youcoded menu page: its header size and spacing, its buttons and its foot.",
+   "proposal": "Version e: the menu's header with the place's name and ✕, the place's main button at the foot at New session's size, and the menu's tile row under it with the place you are in lit.",
    "options": [
     {
-     "id": "a",
-     "label": "Like Settings",
-     "picture": "design-a-projects.png",
-     "caption": "Projects, design a",
-     "summary": "‹ and the name at the top, nothing at the bottom. Another place is back to the menu, then its tile.",
+     "id": "e",
+     "label": "Menu page",
+     "recommended": true,
+     "picture": "design-e-projects.png",
+     "caption": "Projects, version e",
+     "summary": "Exactly the menu's layout: the name at the logo's size with ✕ at right (back to the chat), New conversation at the foot, the tile row under it with Projects lit.",
      "pros": [
-      "The least change; matches Settings exactly.",
-      "All the screen is the place's own."
+      "Every place reads as a page of the same menu.",
+      "Hop to another place in one tap from the tiles you already know."
      ],
      "cons": [
-      "Two taps to hop between places."
+      "The tile row takes about two finger-heights at the bottom.",
+      "Back to the menu is the back-swipe only; ✕ goes to the chat."
      ],
      "reuse": {
       "from": [
-       "Settings' phone header (‹ and the title)",
-       "the phone's Back"
+       "the menu's header and ✕",
+       "the menu's New session button size",
+       "the menu's tile row"
+      ],
+      "new": [
+       "a lit tile for the place you are in"
+      ],
+      "note": "Every piece is the menu's own."
+     }
+    },
+    {
+     "id": "f",
+     "label": "With ‹ back",
+     "picture": "design-f-projects.png",
+     "caption": "Projects, version f",
+     "summary": "Version e with Settings' ‹ before the name instead of the ✕, so the top goes back to the menu.",
+     "pros": [
+      "Same as Settings: ‹ returns to the menu you came from."
+     ],
+     "cons": [
+      "No one-tap way back to the chat; it is ‹ then ✕ in the menu."
+     ],
+     "reuse": {
+      "from": [
+       "Settings' ‹ button",
+       "everything else from e"
       ],
       "new": [
        "nothing"
       ],
-      "note": "Nothing new; the top Settings already has."
+      "note": "e and Settings combined."
      }
     },
     {
-     "id": "b",
-     "label": "Bottom bar",
-     "recommended": true,
-     "picture": "design-b-projects.png",
-     "caption": "Projects, design b",
-     "summary": "Design a, plus a bar of places along the bottom. The lit one is where you are; more than five scroll sideways.",
+     "id": "g",
+     "label": "No tiles",
+     "picture": "design-g-projects.png",
+     "caption": "Projects, version g",
+     "summary": "Version e without the tile row: only the main button at the foot.",
      "pros": [
-      "One tap from any place to any other, right under your thumb.",
-      "You always see where you are."
+      "The most room for the place itself."
      ],
      "cons": [
-      "Takes about a finger's height from each place.",
-      "Settings and later pinned pages sit off the right edge until you scroll the bar."
+      "Moving to another place is back to the menu, then its tile."
      ],
      "reuse": {
       "from": [
-       "Settings' phone header",
-       "the menu's place tiles, their icons and order"
+       "the menu's header, ✕ and button size"
       ],
       "new": [
-       "the bar along the bottom"
+       "nothing"
       ],
-      "note": "The bar is the menu's tile row redrawn as tabs."
-     }
-    },
-    {
-     "id": "c",
-     "label": "Bar with Chat",
-     "picture": "design-c-projects.png",
-     "caption": "Projects, design c",
-     "summary": "The bar's first tab is Chat, so even leaving is at the bottom; the top shows only the name.",
-     "pros": [
-      "Everything, including going back to the chat, is at the bottom."
-     ],
-     "cons": [
-      "Chat sits beside places though it works differently.",
-      "One fewer place fits before the bar scrolls."
-     ],
-     "reuse": {
-      "from": [
-       "the bar from b",
-       "the app's chat icon"
-      ],
-      "new": [
-       "a Chat tab"
-      ],
-      "note": "Same bar as b with Chat first."
-     }
-    },
-    {
-     "id": "d",
-     "label": "Bar and buttons",
-     "picture": "design-d-projects.png",
-     "caption": "Projects, design d",
-     "summary": "Design b, plus the place's main button floats just above the bar (Projects: New conversation).",
-     "pros": [
-      "The button you use most in a place is under your thumb."
-     ],
-     "cons": [
-      "Less of the place shows; the button covers what scrolls under it.",
-      "Pages and Games look the same as b."
-     ],
-     "reuse": {
-      "from": [
-       "the bar from b",
-       "Projects' own New conversation button"
-      ],
-      "new": [
-       "the button's spot above the bar"
-      ],
-      "note": "Same as b; one existing button moved."
+      "note": "e minus the tiles."
      }
     }
-   ]
+   ],
+   "reopened": "You turned down all four bar designs: every place should be styled after the youcoded menu page instead."
   },
   {
    "id": "U-8",
@@ -365,6 +340,19 @@
    "notice": "Pinned pages in the bar open straight onto that page, as their menu tiles do.",
    "picture": "design-b-pages.png",
    "caption": "Pages, design b",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-10",
+   "words": true,
+   "surface": "Settings on a phone",
+   "path": "☰ menu, Settings tile",
+   "headline": "Settings' header takes the menu page's spacing and title size; the ‹ stays.",
+   "changed": "The header gains the menu's height, side spacing and the short tapered line under it, and the title grows to the menu logo's height. Nothing else in Settings changes.",
+   "notice": "Settings and every place now open with the same header.",
+   "picture": "settings-menu-head.png",
+   "caption": "Settings with the menu page's header",
    "yes": "Holds",
    "no": "Fails"
   },
