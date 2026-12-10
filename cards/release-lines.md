@@ -146,3 +146,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#817 fixes | The terminal status line no longer shows a dead 'No Sync Status' line.
 - youcoded#823 fixes | Chats with background helpers no longer fill up with "No response requested." messages.
 - youcoded#818 behind | Nothing visible.
+- youcoded#825 fixes | Your starred themes now appear right away when you open Appearance, instead of popping in a second or two later.
