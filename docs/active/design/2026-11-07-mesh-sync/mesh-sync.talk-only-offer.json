@@ -1,0 +1,351 @@
+{
+ "title": "Chats on every device: when the project is not on this device",
+ "key": "mesh-sync-talk-only-offer",
+ "out": "mesh-sync.talk-only-offer.html",
+ "images": "images-talk-only-offer/mesh-sync.talk-only-offer",
+ "runs": {
+  "today": "../../../../scratch/talk-offer-shots"
+ },
+ "labels": {
+  "today": "Drawing"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "I-1",
+   "words": true,
+   "surface": "All the screens in this deck",
+   "path": "Chat, the device chip, Resume",
+   "headline": "These are drawings built from parts the app already has. All wording here is a placeholder.",
+   "changed": "Every picture is drawn with the app's own popup, buttons, strips and chips, laid out in different ways for you to choose. Nothing is wired up: none of it works yet. Built-from references: the Switch model popup (one card, buttons stacked), the Resume list's 'Phone is offline' popup (Continue here / Cancel), the thin strip above the message box for a chat on another device, and the device chip and rows in the Resume list.",
+   "notice": "Only two sentences are already approved: 'Talk here; files stay there' and 'The project for this chat is not on this device.' (the approved one says 'folder'; these drawings say 'project'). Every other word is a stand-in; you edit wording last, on the real screens. The slides marked Not built yet show a step that does not exist yet, so you can see the whole path.",
+   "yes": "Understood",
+   "no": "Something is off"
+  },
+  {
+   "id": "A-1",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, or Move to this device, on a chat whose project this device does not have",
+   "headline": "When the project is not on this device, how should the two ways forward be offered?",
+   "notice": "Recommended: One main button. Most people just want to keep talking, so that is one tap; syncing is there but quieter. Pictured: the other device is on and both ways work.",
+   "risk": "Whichever you pick, 'Cancel' always leaves the chat exactly where it was.",
+   "variants": [
+    {
+     "id": "rows",
+     "label": "Two choice rows",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#a-rows-both@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#a-rows-both-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Two rows you tick, then Continue. Pro: both ways look equal and the words under each explain it. Con: two taps (tick, then Continue) for the common case, and more text to read."
+    },
+    {
+     "id": "main",
+     "label": "One main button",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#a-main-both@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#a-main-both-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "'Talk here; files stay there' is the big button; syncing is a smaller button under it. Pro: the common case is one tap, and it reads like the other popups. Con: syncing looks like the lesser option, and a short paragraph sits above the buttons."
+    },
+    {
+     "id": "cards",
+     "label": "Two cards",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#a-cards-both@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#a-cards-both-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Each way is a small card with its own button. Pro: each choice explains itself right beside its button. Con: the tallest layout, and on a phone it needs scrolling more often."
+    }
+   ]
+  },
+  {
+   "id": "A-2",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, or Move to this device, on a chat whose project this device does not have",
+   "headline": "When the other device is off, syncing is greyed out and says why (computer, all three layouts)",
+   "crop": [
+    {
+     "crop": "chat/talk-offer#a-rows-off@panel",
+     "label": "Choice rows"
+    },
+    {
+     "crop": "chat/talk-offer#a-main-off@panel",
+     "label": "Main button"
+    },
+    {
+     "crop": "chat/talk-offer#a-cards-off@panel",
+     "label": "Cards"
+    }
+   ],
+   "changed": "Talk here still works, because the assistant keeps the whole chat. Syncing is unavailable and the popup says the other device is off.",
+   "notice": "You see this only when the device holding the project is off or asleep.",
+   "risk": "Sync can only start once that device is back on."
+  },
+  {
+   "id": "A-2p",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, or Move to this device, on a chat whose project this device does not have",
+   "headline": "When the other device is off (phone, all three layouts)",
+   "crop": [
+    {
+     "crop": "chat/talk-offer#a-rows-off-phone@panel",
+     "label": "Choice rows"
+    },
+    {
+     "crop": "chat/talk-offer#a-main-off-phone@panel",
+     "label": "Main button"
+    },
+    {
+     "crop": "chat/talk-offer#a-cards-off-phone@panel",
+     "label": "Cards"
+    }
+   ],
+   "changed": "Same as the computer: only 'Talk here; files stay there' can be used.",
+   "notice": "You see this only when the device holding the project is off or asleep.",
+   "risk": "Sync can only start once that device is back on."
+  },
+  {
+   "id": "A-3",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, or Move to this device, on a chat whose project this device does not have",
+   "headline": "Until syncing is built, only 'Talk here' is offered (computer, all three layouts)",
+   "crop": [
+    {
+     "crop": "chat/talk-offer#a-rows-talk@panel",
+     "label": "Choice rows"
+    },
+    {
+     "crop": "chat/talk-offer#a-main-talk@panel",
+     "label": "Main button"
+    },
+    {
+     "crop": "chat/talk-offer#a-cards-talk@panel",
+     "label": "Cards"
+    }
+   ],
+   "changed": "The popup offers a single way forward, so the dead end becomes a confirmation instead.",
+   "notice": "You would see this until syncing a project exists; after that, the version with both ways replaces it.",
+   "risk": "With one way only, there is nothing to choose, so the popup is mostly a confirmation."
+  },
+  {
+   "id": "A-3p",
+   "surface": "Chat, when the project is not on this device",
+   "path": "Continue here, or Move to this device, on a chat whose project this device does not have",
+   "headline": "Until syncing is built, only 'Talk here' is offered (phone, all three layouts)",
+   "crop": [
+    {
+     "crop": "chat/talk-offer#a-rows-talk-phone@panel",
+     "label": "Choice rows"
+    },
+    {
+     "crop": "chat/talk-offer#a-main-talk-phone@panel",
+     "label": "Main button"
+    },
+    {
+     "crop": "chat/talk-offer#a-cards-talk-phone@panel",
+     "label": "Cards"
+    }
+   ],
+   "changed": "Same as the computer.",
+   "notice": "You would see this until syncing a project exists; after that, the version with both ways replaces it.",
+   "risk": "With one way only, there is nothing to choose, so the popup is mostly a confirmation."
+  },
+  {
+   "id": "B-1",
+   "surface": "Chat, while talking without the project",
+   "path": "Open a chat you continued with Talk here",
+   "headline": "How should a chat that can talk but not touch files be marked while you are in it (computer)?",
+   "notice": "Recommended: the strip above the message box. It sits exactly where you type, uses the same strip the app already shows for a chat on another device, and carries the sentence naming the device that has the files. A chip is easy to miss, and a top line covers the start of the chat.",
+   "risk": "Whichever you pick, the assistant also tells you in its own words when you ask it to do something with files.",
+   "variants": [
+    {
+     "id": "strip",
+     "label": "Strip above the box",
+     "crop": "chat#talk-b-strip@1440x200+0+700",
+     "summary": "A thin line above the message box: 'Talking only. The project's files are on Phone.' Pro: you see it while typing; reads as a sentence. Con: uses one line of chat height all the time."
+    },
+    {
+     "id": "chip",
+     "label": "Chip by the device chip",
+     "crop": "chat#talk-b-chip@1440x200+0+700",
+     "summary": "A small chip, 'Files on Phone', right next to 'This computer' in the bottom bar. Pro: takes no chat height. Con: easy to overlook; no room for a full sentence; the bar gets crowded."
+    },
+    {
+     "id": "header",
+     "label": "Line at the top of the chat",
+     "crop": "chat#talk-b-header@1440x200+0+0",
+     "summary": "A line across the top of the chat. Pro: always in view at the start. Con: far from where you type, and (drawn here over the chat) it would push the messages down."
+    }
+   ]
+  },
+  {
+   "id": "B-1p",
+   "surface": "Chat, while talking without the project",
+   "path": "Open a chat you continued with Talk here",
+   "headline": "The same three markings on the phone",
+   "variants": [
+    {
+     "id": "strip",
+     "label": "Strip above the box",
+     "crop": "chat#talk-b-strip-phone@390x190+0+654",
+     "summary": "The strip above the message box, full width."
+    },
+    {
+     "id": "chip",
+     "label": "Chip by the device chip",
+     "crop": "chat#talk-b-chip-phone@390x190+0+654",
+     "summary": "The chip in the bottom bar, which is tighter on a phone."
+    },
+    {
+     "id": "header",
+     "label": "Line at the top of the chat",
+     "crop": "chat#talk-b-header-phone@390x190+0+0",
+     "summary": "The line across the top of the chat."
+    }
+   ],
+   "notice": "Pick the same as above unless one reads badly on a phone."
+  },
+  {
+   "id": "C-1",
+   "surface": "Resume list",
+   "path": "Resume session, the first chat in the list is one continued with Talk here (computer)",
+   "headline": "Should a chat continued without its project look different in the Resume list?",
+   "notice": "Recommended: a small chip. It is the same size as the other facts in the row and tells you at a glance why you cannot change files there. No mark is simplest, but you only find out after opening the chat.",
+   "risk": "This marks the chat only while it is without the project; once the project is synced the mark goes away.",
+   "variants": [
+    {
+     "id": "none",
+     "label": "No mark",
+     "crop": "chat/resume#talk-c-none@420x130+225+250",
+     "summary": "The row looks exactly as built today. Pro: nothing new to learn or read. Con: you cannot tell which chats cannot touch files until you open one."
+    },
+    {
+     "id": "chip",
+     "label": "A chip in the row",
+     "crop": "chat/resume#talk-c-chip@420x130+225+250",
+     "summary": "A chip 'Files on Phone' after the device name. Pro: visible at a glance, same size as the other facts. Con: the row gets longer and may cut off other facts on narrow windows."
+    },
+    {
+     "id": "line",
+     "label": "A line under the row",
+     "crop": "chat/resume#talk-c-line@420x130+225+250",
+     "summary": "A grey line 'Talking only \u00b7 files on Phone' under the row. Pro: always readable in full. Con: makes this row taller than its neighbours."
+    }
+   ]
+  },
+  {
+   "id": "C-1p",
+   "surface": "Resume list",
+   "path": "Resume session (phone)",
+   "headline": "The same three choices on the phone",
+   "notice": "Pick the same as above unless one reads badly on a phone. Tabs at the top of the window are not marked in any option.",
+   "variants": [
+    {
+     "id": "none",
+     "label": "No mark",
+     "crop": "chat/resume#talk-c-none-phone@340x115+25+368",
+     "summary": "The row as built today."
+    },
+    {
+     "id": "chip",
+     "label": "A chip in the row",
+     "crop": "chat/resume#talk-c-chip-phone@340x115+25+368",
+     "summary": "The chip; on a phone it may squeeze other facts."
+    },
+    {
+     "id": "line",
+     "label": "A line under the row",
+     "crop": "chat/resume#talk-c-line-phone@340x115+25+368",
+     "summary": "The extra line."
+    }
+   ]
+  },
+  {
+   "id": "D-1",
+   "surface": "Sync a project to this device (NOT BUILT YET)",
+   "path": "After choosing 'Sync this project here first'",
+   "headline": "Not built yet: how should the sync confirmation explain what is missing, why, and the space it needs?",
+   "notice": "Recommended: the short table. It lists what is missing, why it is needed, the space and what happens afterwards in four lines you can scan. All sizes and names shown are made up. Drawn now so you can see the whole path, even though it is built later.",
+   "risk": "Space shown is an estimate; the real number comes from the project once this is built.",
+   "variants": [
+    {
+     "id": "words",
+     "label": "Three short sentences",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#d-words@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#d-words-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "What is missing, why it is needed, the space. Pro: reads like the other popups. Con: you have to read all of it to find the size."
+    },
+    {
+     "id": "table",
+     "label": "Four-line table",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#d-table@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#d-table-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "Missing, needed so, space, afterwards, one line each. Pro: scannable, size is easy to find. Con: a little more formal than the rest of the app's popups."
+    },
+    {
+     "id": "space",
+     "label": "Words plus a space bar",
+     "crop": [
+      {
+       "crop": "chat/talk-offer#d-space@panel",
+       "label": "Computer"
+      },
+      {
+       "crop": "chat/talk-offer#d-space-phone@panel",
+       "label": "Phone"
+      }
+     ],
+     "summary": "One paragraph and a bar showing the size against your free space. Pro: shows whether it is a big deal for this device. Con: needs the device's free space, and the bar is tiny for small projects."
+    }
+   ]
+  },
+  {
+   "id": "E-1",
+   "words": true,
+   "surface": "Talking without the project, and the Continue here button",
+   "path": "Several screens",
+   "headline": "Also changing, tell me if not OK: five things you could notice.",
+   "changed": "1) Plain 'Continue here' on a chat whose project is missing now stops and offers the two ways forward, instead of quietly opening the chat in the home directory. 2) In a chat that is talking only, the assistant has no tools at all, so it cannot search the web either. 3) /clear and /resume are not available in such a chat. 4) 'Trust this folder?' is asked once per device the first time; its text says the assistant can read, change and run files there, which is untrue for talking only, so it needs a wording pass. 5) Your own add-ons do not run in a talking-only chat.",
+   "notice": "All five are defaults the build already does. 'Not OK' on any of them reopens that one.",
+   "yes": "All OK",
+   "no": "Not OK"
+  }
+ ]
+}
