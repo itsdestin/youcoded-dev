@@ -149,3 +149,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#825 fixes | On phones, theme cards in Appearance no longer show through the Browse marketplace button when its text wraps.
 - youcoded#825 fixes | Your starred themes now appear right away when you open Appearance, instead of popping in a second or two later.
 - youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
+- youcoded#827 new | A running Claude Code workflow shows its steps and helpers live in chat and in a new Workflow chip, with a Stop button.
+- youcoded#827 new | Messages between your sessions show your session titles and whether each was held, delivered or declined; a setting controls incoming ones.
