@@ -134,9 +134,16 @@ class Gate(unittest.TestCase):
         # WHY: a growing deck holds the before AND after pages in one file; the gate must not ask for a separate .after.json.
         # The before pages, then the after pages under new step ids (W-1/W-5 of AFTER become W-6/W-9).
         after_pages = [{**AFTER['steps'][0], 'id': 'W-6'}, {**AFTER['steps'][1], 'id': 'W-9'}] + AFTER['steps'][2:]
-        one = {**BEFORE, 'grows': True, 'stage': 'after', 'steps': BEFORE['steps'] + after_pages}
+        one = {**BEFORE, 'grows': True, 'stage': 'after',
+               'steps': [{'id': 'P-1', 'page': 'Before', 'stage': 'before'}] + BEFORE['steps']
+                        + [{'id': 'P-2', 'page': 'After', 'stage': 'after'}] + after_pages}
         self.put(before=one, after=None, b_ans=TICKED, a_ans=None)
         self.assertEqual(check_gate(self.b)[0], [])
+        # A change he asked for on a before row in an EARLIER round (moved aside to a dated answers file) is still a request.
+        w(os.path.join(self.tmp, 'x.walkthrough.answers.202611100900.json'),
+          {'submitted': '2026-11-10T09:00:00Z', 'built': {'at': 'r1'}, 'answers': {'W-1': {'changes': {'extra': 'make it smaller'}}}})
+        self.has(check_gate(self.b)[0], 'request W-1/extra')
+        os.remove(os.path.join(self.tmp, 'x.walkthrough.answers.202611100900.json'))
         # Still at the before stage: no after-build pages yet, so the gate still says so.
         self.put(before={**one, 'stage': 'before'}, after=None, b_ans=TICKED, a_ans=None)
         self.has(check_gate(self.b)[0], 'no after-build walkthrough yet')
