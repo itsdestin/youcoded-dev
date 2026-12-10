@@ -3,6 +3,8 @@
 **Status:** Accepted
 **Date:** Pre-2026 (foundational)
 
+**Update (2026-12-10):** Android now runs the desktop backend (headless-main.ts in bundled Node). The Kotlin LocalBridgeServer on ws://localhost:9901 and SessionService.kt named below no longer exist; parity now means preload.ts, remote-shim.ts and backend-contract.ts. See youcoded/docs/android-runtime.md.
+
 ## Context
 
 YouCoded targets both desktop (Windows/Mac/Linux via Electron) and Android. The creator is a non-developer; maintaining two UI codebases through conversation with Claude would be prohibitively complex.

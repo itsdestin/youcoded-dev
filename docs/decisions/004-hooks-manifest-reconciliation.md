@@ -3,6 +3,8 @@
 **Status:** Accepted
 **Date:** Pre-2026
 
+**Update (2026-12-10):** Android now runs the desktop backend; the Kotlin HookReconciler named below no longer exists. Hooks are installed by desktop/scripts/install-hooks.js and headless-boot.ts.
+
 ## Context
 
 Claude Code reads hook configuration from `~/.claude/settings.json`. The toolkit ships with hooks users need, but users may also customize their settings.json for other tools or personal preferences. Direct writes to settings.json during toolkit updates would clobber user edits.

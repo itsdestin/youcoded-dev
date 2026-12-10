@@ -2,6 +2,7 @@
 
 **Status:** Accepted (owner moved to the app in 2026-04)
 **Date:** Pre-2026
+**Update (2026-12-10):** Android now runs the desktop backend; the Kotlin SyncService.kt named below no longer exists.
 **Update:** The decision still stands — YouCoded supports Drive + GitHub + iCloud concurrently. What changed is *where* the logic lives. Originally implemented as a `sync` skill inside `youcoded-core`, the sync engine moved into the app (`youcoded/desktop/src/main/sync-service.ts` + Android `SyncService.kt`) and the plugin-level skill was retired alongside Phase 3's flatten. The backend choice and `config.json` / `config.local.json` split described below are unchanged.
 
 ## Context

@@ -35,7 +35,7 @@ Both registries are GitHub repos fetched at runtime via `raw.githubusercontent.c
 
 ## Theme marketplace entries (`local-theme-synthesizer.ts`) — guard: `local-theme-synthesizer.test.ts`
 - **`isLocal` is distinct from `installed`.** `installed` = a `manifest.json` exists at `~/.claude/wecoded-themes/<slug>/`; `isLocal` = synthesized because no registry entry exists (user-built, unpublished). Code branching on "deletable forever vs reinstallable" reads `isLocal`, NOT `installed`.
-- **Slug collisions: marketplace entry wins**; merge order `[...marketplace, ...synthesized]` is locked by the test. **Synthesizer is PURE** (no `fs`/`path`/`os`) — all I/O in `theme-marketplace-provider.ts::listThemes()`. Android does NOT synthesize local themes (parity gap).
+- **Slug collisions: marketplace entry wins**; merge order `[...marketplace, ...synthesized]` is locked by the test. **Synthesizer is PURE** (no `fs`/`path`/`os`) — all I/O in `theme-marketplace-provider.ts::listThemes()`.
 
 ## Plugin install & CC registries (`claude-code-registry.ts`)
 - **Claude Code v2.1+ does NOT filesystem-scan `~/.claude/plugins/`** — its loader iterates `enabledPlugins` in `settings.json`. Dropping files in without writing the registries leaves the plugin invisible.
