@@ -15,5 +15,6 @@ Next: New single branch per repo off master; bring decided work over by cherry-p
 Blocked: Nothing; Destin parked it 2026-11-19 to pick up later
 
 Chats
+- 2026-12-09 session/narrow-screen-proposals: chat started
 - 2026-11-15 session/narrow-screen-proposals: chat started
 - 2026-11-10 session/narrow-screen-proposals: phone layout rounds 1-4 answered; build continues here (Destin 2026-11-10)

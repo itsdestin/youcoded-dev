@@ -8,8 +8,8 @@ finish: Security deck question Q-14 (2026-11): file previews and YouCoded Pages 
 created: 2026-11-05
 ---
 Progress
-Done: nothing yet. Destin said yes to this on 2026-10-31 (security decisions deck, question Q-14), so it is the next security project after the current release.
-Next: its own design review, then a plan. Open question for Destin (2026-12-04, to be asked on the Pages sharing deck): whether PUBLIC sharing of pages waits for this; the marketplace design says it does, and programs in shared pages make it matter more.
+Done: Destin decided 2026-12-08 (sharing deck): build it now, inside the Pages sharing work (#90), as a general separate address for anything untrusted, not pages only.
+Next: Design and plan it with page sharing on session/90-pages-finish.
 Blocked: nothing.
 
 Chats

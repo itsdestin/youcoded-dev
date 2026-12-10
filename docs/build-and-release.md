@@ -103,7 +103,7 @@ bash scripts/run-dev.sh
 - Launches a second Electron window labelled **YouCoded Dev**
 - Shifts ports via `YOUCODED_PORT_OFFSET=50` (Vite 5173 → 5223, remote 9900 → 9950)
 - Splits Electron `userData` via `YOUCODED_PROFILE=dev` so dev's localStorage / cookies / window bounds don't clobber the built app's
-- Shares `~/.claude/` with the built app intentionally (plugins, settings, memory) so dev tests against real state — `write-guard.sh` and `.sync-lock` prevent corruption; expect occasional `WRITE BLOCKED` messages as normal friction
+- Shares `~/.claude/` with the built app intentionally (plugins, settings, memory) so dev tests against real state — cross-process JSON writes are lock-guarded (`mutateFileUnderLock` / `casWrite`), so two writers is a normal state
 
 First time only: `cd youcoded/desktop && npm ci` to install deps. After that `scripts/run-dev.sh` is a one-shot command.
 

@@ -37,3 +37,7 @@ Parked ideas: tools, secrets and sandboxing — 9 things. (a) The assistant cann
 
 From the 2026-10-16 document sweep
 - Codex as a session provider (using the Codex agent inside YouCoded); parked. Sources: docs/active/specs/2026-08-31-codex-session-provider-design.md, docs/active/handoffs/2026-08-31-codex-spec-review.md
+
+From the 2026-12-07 harness review
+- (n) Undo what the assistant changed in my files: keep a hidden snapshot before each Edit/Write/Bash change so a person can roll a chat's file changes back (OpenCode: git-based revert; Hermes: shadow-git checkpoints before file changes; Claude Code: /rewind). Same goal as (i), seeing and reversing what the assistant changed, so it is kept beside it. Nothing like it exists in the native engine today.
+- (f) is how OpenCode v1 works (it appends language-server errors after every edit); Pi and Hermes have no such check.
