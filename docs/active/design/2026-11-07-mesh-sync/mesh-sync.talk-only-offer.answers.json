@@ -1,0 +1,100 @@
+{
+ "deck": "mesh-sync-talk-only-offer",
+ "started": "2026-12-10T09:14:25.349Z",
+ "submitted": "2026-12-10T09:22:37Z",
+ "cur": 11,
+ "answers": {
+  "I-1": {
+   "v": "yes",
+   "t": 1796894069496,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-1": {
+   "v": "pick",
+   "pick": "main",
+   "t": 1796894210165,
+   "note": "refine copy though. i hate language like \"talk here\". it just sounds so weirdly incorrect/unprofessional. \"Continue on this device\"",
+   "seconds": 141,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-2": {
+   "v": "other",
+   "t": 1796894294272,
+   "note": "this looks janky as fuck. this should be a hover tooltip over the button.",
+   "seconds": 84,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-2p": {
+   "v": "other",
+   "t": 1796894299069,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-3": {
+   "note": "wdym until syncing is build? don't we already have some form of sync in place? explain. ",
+   "t": 1796894330307,
+   "v": "other",
+   "seconds": 31,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "A-3p": {
+   "v": "other",
+   "t": 1796894335514,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-1": {
+   "v": "no",
+   "t": 1796894426557,
+   "note": "this doesn't need a separate warning. it should just show as a (Not Available) next to the project folder name on the session card.",
+   "seconds": 91,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "B-1p": {
+   "v": "no",
+   "t": 1796894470962,
+   "seconds": 44,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-1": {
+   "v": "no",
+   "t": 1796894494963,
+   "note": "(Not Available) next to the folder name.",
+   "seconds": 24,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "C-1p": {
+   "v": "no",
+   "t": 1796894497765,
+   "seconds": 3,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "D-1": {
+   "v": "pick",
+   "t": 1796894536422,
+   "note": "this is best of the options, but these are all quite terribly done.",
+   "pick": "space",
+   "seconds": 39,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "E-1": {
+   "v": "yes",
+   "t": 1796894556459,
+   "seconds": 20,
+   "theme": "meadow-mist",
+   "zoom": 1
+  }
+ }
+}
