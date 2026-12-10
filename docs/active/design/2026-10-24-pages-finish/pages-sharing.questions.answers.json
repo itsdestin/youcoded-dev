@@ -1,8 +1,8 @@
 {
  "deck": "pages-sharing",
- "started": "2026-12-10T21:08:24.190Z",
- "submitted": "2026-12-10T21:11:55Z",
- "cur": 3,
+ "started": "2026-12-10T21:22:42.104Z",
+ "submitted": "2026-12-10T21:25:33Z",
+ "cur": 4,
  "answers": {
   "W-b-asked": {
    "ok": {
@@ -13,6 +13,7 @@
     "label": true,
     "public-link": true,
     "filever": true,
+    "settings": true,
     "openrows": true,
     "bundle": true,
     "add": true,
@@ -24,37 +25,34 @@
     "remove": true,
     "nodash": true,
     "entries": true,
-    "nosheet": true,
-    "settings": true
+    "nosheet": true
    },
-   "t": 1796937027264,
-   "v": "other",
-   "seconds": 121,
-   "theme": "golden-sunbreak",
+   "t": 1796937917568,
    "marks": [
     {
      "pic": "row deadspace",
-     "x": 58.7,
-     "y": 19.8,
-     "w": 19.5,
-     "h": 35.1,
-     "text": "put the name/primary card on the lefthand side"
-    },
-    {
-     "pic": "row guide",
-     "x": 29.8,
-     "y": 60.8,
-     "w": 41.2,
-     "h": 5.7,
-     "text": "where did this come from? i certainly didnt approve it. "
+     "x": 22,
+     "y": 36.4,
+     "w": 19.1,
+     "h": 3.2,
+     "text": "i don;t think this separate \"runs a program\" is necessary. the \"what this can do\" tab below already covers all of this. "
     }
-   ]
+   ],
+   "v": "other",
+   "changes": {
+    "guide": "bro no. at no point have we discussed this button or have you explain the logic behind it. its on the front of a tab that separately ties into the marketplace, private links, and file downloads. this is just stupid. you need to actually explain how this differs between marketplace and privately shared items, what this button would actually do, etc"
+   },
+   "seconds": 155,
+   "theme": "golden-sunbreak"
   },
   "W-b-screens": {
    "ok": {
     "s-share": true,
+    "s-who": true,
     "s-done-pub": true,
     "s-done-priv": true,
+    "s-set-row": true,
+    "s-set-none": true,
     "s-listing-open": true,
     "s-add": true,
     "s-import": true,
@@ -68,17 +66,15 @@
     "s-phone-listing": true,
     "s-phone-add": true,
     "s-phone-upd": true,
-    "s-who": true,
-    "s-set-row": true,
     "s-set": true,
     "s-set-pub": true,
-    "s-set-none": true,
+    "s-set-ask": true,
     "s-listing": true,
     "s-bundle": true
    },
-   "t": 1796937114271,
+   "t": 1796937930976,
    "v": "yes",
-   "seconds": 90,
+   "seconds": 13,
    "theme": "golden-sunbreak"
   },
   "W-b-choices": {
@@ -99,14 +95,16 @@
     "c-own": true
    },
    "v": "yes",
-   "t": 1796936904242
+   "t": 1796937932630,
+   "seconds": 2,
+   "theme": "golden-sunbreak"
   }
  },
  "built": {
-  "at": "2026-12-10T21:03:12Z",
+  "at": "2026-12-10T21:17:42Z",
   "branch": "session/90-pages-finish",
-  "commit": "24bca5f3195f6c06bf6808e96cf1a70b6a3c7d51",
-  "spec_sha256": "25d2b06e6a9f5513e62a9badcc6cb632cf62c79f483ce7815bac2c098d9e2048",
+  "commit": "46c3882f7310e8d02e76a9cde87eecf27792774d",
+  "spec_sha256": "6f4aa4869f47d3f475d7cae2772d49623aca7f8b5aed1578a5346c079d18170c",
   "spec_dirty": false,
   "ids": [
    "Q-startover",
@@ -174,6 +172,7 @@
    "label",
    "public-link",
    "filever",
+   "settings",
    "openrows",
    "bundle",
    "add",
@@ -189,8 +188,11 @@
   ],
   "W-b-screens": [
    "s-share",
+   "s-who",
    "s-done-pub",
    "s-done-priv",
+   "s-set-row",
+   "s-set-none",
    "s-listing-open",
    "s-add",
    "s-import",
