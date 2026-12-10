@@ -1622,3 +1622,11 @@ recurred — the repetition is the data.
 - Two before/after dev windows from the #334 comparison (offsets 170/180) ran ~15 hours unnoticed until worktree cleanup found their processes → dropped: my slip; the prune check is what surfaced it.
 - Destin's words filed: "a different session is already fixing the engine" (no card); memory-warning wording "good enough for now" → #333 progress note.
 - deleted/merged: the `?edm=` workbench switch and its mockup file; #334's stale rule line corrected rather than duplicated.
+
+## 2026-12-10 — Claude Code workflows and messages between sessions, design to merge (session/cc-workflows-messaging; youcoded#827, card #304)
+- RECURRED (2026-12-07, card #19): `walkthrough-check` on a growing deck said "no after-build walkthrough yet" until the same file was passed twice → applied: `deck/gate.py` treats a growing deck at stage `after` as its own after-walkthrough; `test_gate.py` pins it (red without the fix); AUTHORING.md line. [2 calls each time, plus a misleading "NOT FINISHED"]
+- RECURRED (2026-12-04, 2026-12-07, card #29): a fresh `buildRuntimeDebug` fails on the Alpine busybox pin (r31 vs r32), blocking `./gradlew test` → dropped: youcoded#793 (pin refresh, open) fixes it and needs a phone test; `gradlew test -x buildRuntimeDebug -x buildRuntimeRelease` ran all 154 JVM tests meanwhile.
+- The after-build deck said the restart limit was "added to card #304", but the card was never edited; found only at close-out → card #341 (both known limits). Dropped as a rule: my slip; close-out's card step caught it.
+- Fixes made after the fresh code review (late helper answer, name fallback) went unreviewed until Destin asked "has this all been independently reviewed" → dropped: CLAUDE.md already requires a fresh review before landing; I had not re-run it after the last fixes.
+- The review deck's server was stopped by the memory-pressure reaper while idle → dropped: environment; `serve --no-build` restarted it on the same port.
+- deleted/merged: the deck moved to `docs/archive/design/2026-12-04-cc-workflows-messaging/`; the scratch master-base worktree removed.

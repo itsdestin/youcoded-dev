@@ -1,0 +1,109 @@
+{
+ "deck": "cc-workflows-messaging",
+ "started": "2026-12-05T21:42:49.104Z",
+ "submitted": "2026-12-05T21:47:33Z",
+ "cur": 2,
+ "answers": {
+  "L-1": {
+   "ok": {
+    "U-1": true,
+    "U-2": true,
+    "U-3": true,
+    "U-4": true,
+    "U-5": true
+   },
+   "t": 1796507005766,
+   "v": "yes",
+   "seconds": 37,
+   "theme": "devils-garden"
+  },
+  "L-2": {
+   "ok": {
+    "F-1": true,
+    "F-2": true,
+    "F-3": true
+   },
+   "t": 1796507062422,
+   "v": "yes",
+   "seconds": 57,
+   "theme": "devils-garden"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "hidden",
+   "t": 1796507252800,
+   "note": "keep hidden for now, but add a card to evenetually upgrade the ui/ux for cross-session messages and chats with multiple messengers/users",
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "titles",
+   "t": 1796507252800,
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "ask-plus-setting",
+   "t": 1796507252800,
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796507252800,
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-5": {
+   "v": "other",
+   "t": 1796507252800,
+   "note": "idk. would need to see how these actually look and relation to other things like the individual helper/subagent cards",
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796507252800,
+   "note": "still confused where our \"workflow builder\" work stands from before. this ui might overlap a bit?",
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "shared",
+   "t": 1796507252800,
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "Q-8": {
+   "v": "wrote",
+   "seconds": 24,
+   "theme": "devils-garden",
+   "t": 1796507252800,
+   "text": "nah"
+  }
+ },
+ "built": {
+  "at": "2026-12-04T12:29:43Z",
+  "branch": "session/cc-workflows-messaging",
+  "commit": "5926ccb70083b00e322b98e0482227b9ffa7cb88",
+  "spec_sha256": "509251650e1e67f6111c437ead9212a8c42008bc1e142ed5f801a604d00cc020",
+  "spec_dirty": false,
+  "ids": [
+   "L-1",
+   "L-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8"
+  ]
+ }
+}
