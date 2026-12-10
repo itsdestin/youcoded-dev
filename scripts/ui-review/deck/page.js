@@ -612,6 +612,15 @@
     if (!doc && fr.getAttribute('src') && !fr._warned) { fr._warned = true; screenNote(fr.closest('.card.screen'), 'The words on this screen cannot be edited here: the deck was opened as a plain file. Open it from its served link (review-cards.py serve) to edit.', true); return; }
     if (!doc) return;
     if (!doc || !doc.body || !doc.body.childElementCount || fr._armed === doc) return;
+    // WHY wait until it is in view (same report): what is covered is judged by what the screen
+    // draws, and the browser does not draw a frame scrolled out of sight, so a screen further down
+    // the page was set up seeing nothing and none of its words could be clicked. It is set up the
+    // first time any of it scrolls into view instead.
+    { const wr = fr.parentElement.getBoundingClientRect();
+      if (!wr.width || !wr.height || wr.bottom <= 0 || wr.top >= innerHeight) {
+        if (!fr._seen) { fr._seen = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { fr._seen.disconnect(); fr._seen = null; paintScreens(); } }); fr._seen.observe(fr.parentElement); }
+        return;
+      } }
     fr._armed = doc; const sid = fr.dataset.sid;
     // A freshly frozen copy takes the stage BEFORE it is measured: what is covered is judged by
     // what is drawn, and a frame that is still faded out would be judged as if nothing covered it.
@@ -623,7 +632,7 @@
     fr.dataset.w = size[0]; fr.dataset.h = size[1]; fr.style.width = size[0] + 'px'; fr.style.height = size[1] + 'px';
     doc.querySelectorAll('[data-frozen-scroll]').forEach(el => { const p = el.getAttribute('data-frozen-scroll').split(',').map(Number); el.scrollLeft = p[0]; el.scrollTop = p[1]; });
     const css = doc.createElement('style');
-    css.textContent = '[data-w]{cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
+    css.textContent = '[data-w]{pointer-events:auto!important;cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
     doc.head.appendChild(css);
     const tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); const texts = []; while (tw.nextNode()) texts.push(tw.currentNode);
     // WHY only inside the screen's own panel (round 5: "things that would be specific to a
@@ -632,10 +641,25 @@
     // users will see the same"): around a popup sits the chat behind it — one person's messages,
     // not the app's wording. With a panel, only text whose middle falls inside it is editable.
     const pb = (fr.dataset.panel || '').split(',').map(Number);
-    const inPanel = el => { if (el.closest(USER_STATE)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
+    // WHY a notice inside a locked part stays editable (waiting-notice wording pass, Destin: "i cant
+    // actually seem to edit the relevant wording"): the app's notice band sits INSIDE the typing area
+    // (`.input-bar-container`), so every notice above the box was locked along with the chips. A
+    // notice (role=status / alert) is the app's own sentence, the same for everyone; only one that
+    // sits wholly inside the locked part is let through, so a status role wrapping a locked part
+    // never unlocks it.
+    const locked = el => { const u = el.closest(USER_STATE); if (!u) return false; const n = el.closest('[role=status],[role=alert]'); return !(n && u.contains(n)); };
+    const inPanel = el => { if (locked(el)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
       // …and it must be what is actually SEEN there: chat text lying behind the popup has its middle
       // inside the popup's box too, but the popup covers it.
-      const top = doc.elementFromPoint(x, y); return !top || top === el || el.contains(top) || top.contains(el); };
+      // WHY lend it the pointer for the test (waiting-notice wording pass): a floating notice lets
+      // clicks fall through to the chat (`pointer-events: none`), so the test saw the chat under it
+      // and locked the notice's own sentence. The `[data-w]` rule above gives the words the pointer
+      // back so a click lands on them.
+      const pe = el.style.getPropertyValue('pointer-events'), pp = el.style.getPropertyPriority('pointer-events');
+      el.style.setProperty('pointer-events', 'auto', 'important');
+      const top = doc.elementFromPoint(x, y);
+      if (pe) el.style.setProperty('pointer-events', pe, pp); else el.style.removeProperty('pointer-events');
+      return !top || top === el || el.contains(top) || top.contains(el); };
     fr._state = describeState(doc, pb);
     let n = 0; const occ = {};
     // Each piece of text is known by its own words (the same words twice: first, second…).

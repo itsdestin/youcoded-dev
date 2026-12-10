@@ -12,6 +12,7 @@ import { cpus, loadavg, tmpdir } from 'node:os';
 import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHROME_FLAGS } from '../ui-review/cdp-helpers.mjs';
+import { tryAcquireLock } from '../lib/lock.mjs';
 
 // SHOOT_SCALE=1.5 photographs at a screen's pixel density instead of 1×. WHY: Destin's
 // laptop runs at 1.5×, where half-pixel offsets show that a 1× picture rounds away — a tag
@@ -98,12 +99,14 @@ export async function ensureBuild(checkout, log = () => {}) {
   if (ready()) return use();
 
   // One build at a time per checkout: a second `shoot` waits instead of building the same thing twice.
-  const lock = join(home, 'lock');
-  for (let t0 = Date.now(); ; await sleep(200)) {
-    try { mkdirSync(lock); break; } catch {
-      if (Date.now() - t0 > 120_000) { rmSync(lock, { recursive: true, force: true }); continue; } // a crashed builder's lock
-      if (ready()) return use();
-    }
+  // WHY shared helper: a crashed builder's lock is now recognised by its dead pid instead of
+  // being force-removed after 120s (which also stole the lock from a slow but live builder).
+  // Ceiling 15 min covers a stuck-but-alive builder.
+  let held;
+  for (;; await sleep(200)) {
+    held = tryAcquireLock(join(home, 'lock'), { maxAgeMs: 15 * 60_000 });
+    if (held.acquired) break;
+    if (ready()) return use();
   }
   try {
     // WHY re-check after taking the lock (2026-09-26): shoot --check and journeys start together
@@ -128,7 +131,7 @@ export async function ensureBuild(checkout, log = () => {}) {
     log(`built in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     sweepOldBuilds(home, dist);
     return use();
-  } finally { rmSync(lock, { recursive: true, force: true }); }
+  } finally { held.release(); }
 }
 
 // ─── Serving it ─────────────────────────────────────────────────────────────
@@ -195,12 +198,28 @@ export async function backOff() {
   for (let t0 = Date.now(); loadavg()[0] / cores > 0.85 && Date.now() - t0 < 10_000;) await sleep(250);
 }
 
+/**
+ * Browser parts a picture never uses, switched off to save memory. WHY (2026-12-09): measured on a full
+ * `shoot --check` (722 screens, 8 browsers), these flags plus the per-screen collection in runQueue took
+ * the run's peak from 12.0 GB to 9.4 GB at the same speed, pictures within run-to-run noise. Each item is
+ * a background service or helper process: extensions, component and other background downloads, sync,
+ * first-run setup, the separate audio process (sound still plays in-page, muted), and the spare page
+ * process Chrome keeps warm for the next tab. Nothing here changes how a page draws. Every engine launch
+ * gets them, so `explore`, `record` and `embed-posters` too: none of those captures or checks sound (checked
+ * 2026-12-09), so muting costs nothing there; a future tool that records audio must drop `--mute-audio`.
+ */
+const LEAN_FLAGS = [
+  '--disable-extensions', '--disable-component-update', '--disable-background-networking', '--disable-sync',
+  '--no-first-run', '--disable-default-apps', '--mute-audio',
+  '--disable-features=SpareRendererForSitePerProcess,AudioServiceOutOfProcess,MediaRouter,OptimizationHints,Translate',
+];
+
 async function launchBrowser(width, height, record) {
   const profile = mkdtempSync(join(tmpdir(), 'youcoded-shoot-'));
   // Port 0 = Chrome picks a free debugging port and writes it to DevToolsActivePort.
   // The real density matches the one each tab emulates (prepare → deviceScaleFactor): see
   // CHROME_FLAGS' `scale` for the misplaced pointer event a mismatch caused.
-  const proc = spawn('google-chrome-stable', CHROME_FLAGS(width, height, 0, profile, SHOT_SCALE), { stdio: 'ignore' });
+  const proc = spawn('google-chrome-stable', [...LEAN_FLAGS, ...CHROME_FLAGS(width, height, 0, profile, SHOT_SCALE)], { stdio: 'ignore' });
   record.browsers.push({ pid: proc.pid, profile }); record.save();
   let port = 0;
   for (let i = 0; i < 100 && !port; i++) {
@@ -376,6 +395,9 @@ export function findDevWindow(checkout) {
   for (const f of existsSync(dir) ? readdirSync(dir).filter((x) => x.endsWith('.json')) : []) {
     let m; try { m = JSON.parse(readFileSync(join(dir, f), 'utf8')); } catch { continue; }
     if (!m.pid || !alive(m.pid) || !m.devtoolsPort || !m.vitePort) continue;
+    // WHY: several sessions can run dev windows from one checkout (offsets 170/180/190...); YC_DEV_OFFSET picks the one
+    // that is yours instead of whichever marker sorts first.
+    if (process.env.YC_DEV_OFFSET && String(m.offset) !== process.env.YC_DEV_OFFSET) continue;
     let cmd = null; try { cmd = readFileSync(`/proc/${m.pid}/cmdline`, 'utf8'); } catch { /* no /proc (Windows): the live pid is the check */ }
     if (cmd !== null && !cmd.includes('run-dev.sh')) continue;
     return m;
@@ -406,7 +428,15 @@ export async function attachPage(port, urlPrefix) {
 export async function runQueue(pool, jobs, work) {
   const queue = [...jobs]; const results = [];
   await Promise.all(pool.tabs.map(async (tab) => {
-    while (queue.length) { const job = queue.shift(); await backOff(); results.push(await work(tab, job)); }
+    while (queue.length) {
+      const job = queue.shift(); await backOff(); results.push(await work(tab, job));
+      // WHY (2026-12-09): a tab is reused for many screens, and its page process grew to ~700 MB because
+      // the engine rarely collects while the computer has memory to spare. Collecting between screens
+      // frees what the last screen left behind (alone: 12.0 → 10.8 GB peak per `shoot --check`). Best
+      // effort: a tab that cannot collect just carries on, after 5 s at most (not send's 15 s default),
+      // so a stalled tab does not add a long wait after every one of its screens.
+      await tab.send('HeapProfiler.collectGarbage', undefined, 5_000).catch(() => {});
+    }
   }));
   return results;
 }

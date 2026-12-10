@@ -1,0 +1,120 @@
+{
+ "W-1/ask": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/engine/model-folders.ts:scanModelFolder + engine-manager.ts external preset writing; test 'the settings file names each complete model on the drive by its absolute path'; real SanDisk listing in docs/active/design/2026-12-07-external-drive-models/pics/built-folders.png shows 8 models; SanDisk ai-models holds exactly 8 non-helper models (inkling has only a vision file). vitest run on 8 files (model-folders, ModelFoldersCard, engine-manager, model-manager, engine-config, model-presets, ipc-channels, remote-shim-refusals): 586 passed"
+ },
+ "W-1/folders": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/ModelFoldersCard.tsx (card, one row per folder with name, path, count; Add model folder under list); docs/active/design/2026-12-07-external-drive-models/pics/built-folders.png; ModelFoldersCard.test 'lists each folder with its path and model count...'. vitest run on 8 files (model-folders, ModelFoldersCard, engine-manager, model-manager, engine-config, model-presets, ipc-channels, remote-shim-refusals): 586 passed"
+ },
+ "W-1/target": {
+  "verdict": "built",
+  "proof": "ModelFoldersCard.tsx Select 'Default download location' (full width, under Add model folder, default This computer); model-manager.download writes into chosen folder; tests 'goes to This computer until a folder is chosen, then writes into the chosen folder'. Matches his final marks in answers.202612071008. docs/active/design/2026-12-07-external-drive-models/pics/built-folders.png"
+ },
+ "W-1/unplug": {
+  "verdict": "built differently",
+  "what": "Dimmed rows with 'SanDisk SSD not connected' note and no buttons are built. But 'back to normal the moment the drive is plugged in' is not instant: the list re-reads the drive only when the screen is opened or a list refresh happens, not by itself while Settings sits open.",
+  "why": "Scans are on request only so a slow drive can never stall the app (comment above externalInstalledRows, engine-manager.ts:2246-2248: 'the next open is current').",
+  "proof": "youcoded/desktop/src/renderer/components/LocalModelsSection.tsx (opacity-60, data-away, no buttons); docs/active/design/2026-12-07-external-drive-models/pics/built-unplugged-row.png; test 'on an unplugged drive the row is dimmed, says which drive, and has no buttons'"
+ },
+ "W-1/delete": {
+  "verdict": "built",
+  "proof": "LocalModelsSection.tsx DeleteFromFolderDialog: popup titled 'Delete this model from <drive>?', path, every file with size, red 'Delete <total>'; docs/active/design/2026-12-07-external-drive-models/pics/built-delete-popup.png beside docs/active/design/2026-12-07-external-drive-models/pics/popup.png; ModelFoldersCard/LocalModels test 'Delete opens a popup naming the drive, listing every file with its size, and Keep leaves everything'"
+ },
+ "W-1/where": {
+  "verdict": "built",
+  "proof": "ModelFoldersCard.tsx canEditModelFolders (hides Add, Remove, drop-down on phone/browser); ipc/models.ts foldersRefusal remoteAllowed:false; test 'on a phone the list shows but there is no Add, Remove or download chooser'; drive-name and case-blind path rules tested for Windows/Mac in model-folders.test ('treats two spellings of one folder as one on a case-blind file system'). Not run on a real Windows/Mac machine or a real phone (device-table.ts note says phone cell untried)."
+ },
+ "W-2/s1": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-folders.png vs docs/active/design/2026-12-07-external-drive-models/pics/folders-final.png: same order (folder rows, Remove at right, full-width Add model folder, Default download location heading, full-width drop-down), 'Downloads go here' pill on This computer. Only differences are test data (full path instead of ~/.youcoded/models, 0 models)."
+ },
+ "W-2/s2": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-unplugged-row.png vs docs/active/design/2026-12-07-external-drive-models/pics/per-row.png: dimmed card, amber dot pill '<drive> not connected' beside the name, size and quant lines, no Settings/Delete buttons. Row stays in place."
+ },
+ "W-2/s3": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-delete-popup.png vs docs/active/design/2026-12-07-external-drive-models/pics/popup.png: same title wording, same sentence with path, bullet list of files with sizes, Keep (outlined) and red Delete <total>. Built uses a test drive (USB-Stick)."
+ },
+ "W-3/b1": {
+  "verdict": "built",
+  "proof": "ModelFoldersCard.tsx add() uses window.claude.dialog.openFolder then models.addFolder; engine-manager.addModelFolder only writes the path to config; test 'adding a folder lists its models after the app's own, and removing it stops listing them but touches no file'"
+ },
+ "W-3/b2": {
+  "verdict": "built differently",
+  "what": "Sub-folders are searched, helper and vision files are set aside and vision matched by name. But 'every level' is not true: the search stops at 5 levels, 4000 folders or 20000 entries, and a model whose path contains # ; or a line break is quietly not listed. The screen says nothing when a limit is hit.",
+  "why": "Bounded so a drive root can never hang the app (comment on SCAN_LIMITS, model-folders.ts:21-23; isWritablePresetPath for the path rule). The 'truncated' and 'skippedUnservable' results are produced but no screen reads them (searched src: no consumer).",
+  "proof": "youcoded/desktop/src/main/engine/model-folders.ts:24 SCAN_LIMITS, :136 isHelperGgufFile, pairProjectors by name; tests 'finds models in sub-folders ... not beyond the depth limit', 'with several models a vision file is matched to its model by NAME', 'stops at its entry limit and says so'"
+ },
+ "W-3/b3": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/engine/model-presets.ts:519-523 writes [id] + model = <absolute path> (+ mmproj); isWritablePresetPath rejects unsafe paths; tests model-presets 'writes [id] with the absolute path, and a vision model's projector beside it', 'never writes a path that would corrupt the file'; engine probe youcoded/desktop/test-engine/probe-external-models.mjs recorded in docs/engine-dependencies.md. vitest run on 8 files (model-folders, ModelFoldersCard, engine-manager, model-manager, engine-config, model-presets, ipc-channels, remote-shim-refusals): 586 passed"
+ },
+ "W-3/b4": {
+  "verdict": "built",
+  "proof": "engine-config.ts updateModelFolders keeps 'seen' rows; model-folders.ts ModelFolderIndex.away keeps last list; test 'an unplugged drive's models stay listed, marked not connected, and come back when it returns'. Caveat: returns on next open/refresh (see W-1/unplug)."
+ },
+ "W-3/b5": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/models/model-manager.ts:download (target folder, isDirectory check, freeBytesNear(target), reservedBytes per device, checkDiskSpace); downloader size/fingerprint checks unchanged; tests 'checks the free space of the DRIVE it will write to, not of the computer', 'goes to This computer until a folder is chosen...'"
+ },
+ "W-3/b6": {
+  "verdict": "built",
+  "proof": "List is stored in the app's own engine config (engine-config.ts FILE='config.json' in the app home, key engine.modelFolders). Sync works on toolkit-state/config.json and its own files (sync-service.ts:219); searched src/main for modelFolders: only engine, models and ipc files reference it. Phone cannot write (foldersRefusal)."
+ },
+ "W-4/c1": {
+  "verdict": "built",
+  "proof": "model-folders.ts resolveFolders 'first folder wins' (app's own, then added in order); test 'a model id held by two folders is listed once, the first folder's, and the other copy is not deleted'"
+ },
+ "W-4/c2": {
+  "verdict": "built differently",
+  "what": "Built: pressing Download on an unplugged target is refused with \"The folder \\\"X\\\" isn't connected. Plug it in, or choose another download folder.\", and a warning notice above the Models card names the drive. The way to choose another folder is a drop-down inside that notice, not a button, and the notice is shown whenever the target is unplugged, not only after pressing Download.",
+  "why": "reason not found (no note in code); the notice component is DownloadFolderNotice in ModelFoldersCard.tsx.",
+  "proof": "youcoded/desktop/src/main/models/model-manager.ts download() isDirectory check; ModelFoldersCard.tsx DownloadFolderNotice; test 'refuses plainly, naming the drive, when the chosen download folder is not connected - and writes nothing'. No built screenshot of this notice exists."
+ },
+ "W-4/c3": {
+  "verdict": "built",
+  "proof": "ModelFoldersCard.tsx FolderRow Remove calls removeFolder with no confirm; test 'Remove asks nothing and just removes the folder from the list'; engine test 'removing it stops listing them but touches no file'"
+ },
+ "W-4/c4": {
+  "verdict": "built",
+  "proof": "model-folders.ts scan uses Dirent.isFile/isDirectory so links are never followed; tests 'never lists a link - to a file or to a folder', 'delete never follows a link out of the folder'. I could not confirm which two models were linked."
+ },
+ "D-1": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-folders.png vs docs/active/design/2026-12-07-external-drive-models/pics/folders-final.png: no Download here button, Remove only on added folders, full-width Add model folder directly under list, 'Default download location' heading above full-width drop-down. Code ModelFoldersCard.tsx. Final marks in answers.202612071008 all followed."
+ },
+ "D-2": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-unplugged-row.png vs docs/active/design/2026-12-07-external-drive-models/pics/per-row.png; LocalModelsSection.tsx opacity-60 + warning Pill + no buttons when away"
+ },
+ "D-3": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-07-external-drive-models/pics/built-delete-popup.png vs docs/active/design/2026-12-07-external-drive-models/pics/popup.png; LocalModelsSection.tsx DeleteFromFolderDialog; app's own folder keeps in-row ask (test 'a model of the app's own folder still asks in the row, with no popup')"
+ },
+ "D-4/r1": {
+  "verdict": "built",
+  "proof": "engine-config.ts downloadFolder null by default; test 'reads no folders and \"This computer\" as the download folder when nothing was ever added'. Wording 'Download here' in the row is superseded by his later marks (default location drop-down)."
+ },
+ "D-4/r2": {
+  "verdict": "built",
+  "proof": "ModelFoldersCard.tsx canEdit gates Add/Remove/drop-down; rows, counts and Not connected pill still show; test 'on a phone the list shows but there is no Add, Remove or download chooser'"
+ },
+ "D-4/r3": {
+  "verdict": "built",
+  "proof": "engine-manager.removeModelFolder only edits config; test 'adding a folder lists its models ... removing it stops listing them but touches no file'"
+ },
+ "D-4/r4": {
+  "verdict": "built",
+  "proof": "model-folders.ts:136 isHelperGgufFile and isVisionProjectorFile skip helpers; test 'never lists a drafter or a vision file as a model'; real SanDisk: mtp-*.gguf files not listed (8 models)"
+ },
+ "D-4/r5": {
+  "verdict": "built",
+  "proof": "model-folders.ts resolveFolders and engine-manager.modelFolders (own first, then added order); test 'keeps the added folders in the order added...'"
+ },
+ "D-4/r6": {
+  "verdict": "built",
+  "proof": "test 'a folder with no models is an ordinary empty result, not an error' (model-folders.test.ts:60); card shows '0 models' (built-folders.png This computer row)"
+ }
+}

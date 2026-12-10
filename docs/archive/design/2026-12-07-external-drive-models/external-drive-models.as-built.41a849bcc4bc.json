@@ -1,0 +1,408 @@
+{
+  "title": "Local models on an external drive",
+  "key": "external-drive-models",
+  "out": "external-drive-models.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "themes": ["midnight", "light"],
+  "retired": {},
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I found",
+      "intro": "Tested on this computer with copies of a tiny model, not your drive. Mark what holds and what does not.",
+      "stage": "understanding"
+    },
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "Your two linked models on the SanDisk are missing from the app only because of the app's own list, not the engine.",
+      "changed": "The engine already follows a link to a model file or a model folder and can load it. The app's list skips links, so Qwen3.5-9B and Qwen3.8-27B never show up.",
+      "notice": "Fixing the list alone would make both appear and work, with nothing else changed.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "The engine only looks one folder deep, so split models and drafter files tucked in sub-folders are invisible to it today.",
+      "changed": "Your qwen4-35b model sits in qwen4-35b/UD-Q6_K_XL/, two folders down. The engine's own search never reaches it. But the app can name each model's exact file to the engine, and I confirmed the engine then loads it from any depth, any folder, including names with spaces.",
+      "notice": "The app would search your folders itself and hand the engine a list, instead of relying on the engine's own one-folder search.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "A folder holding several models, like your small folder, shows up today as ONE model named after the folder.",
+      "changed": "The engine treats any folder as one model and silently uses the first file in it. Your small folder has five models, so four would be hidden and the one shown would be called 'small'.",
+      "notice": "With the app naming each file itself, each of the five shows as its own model with its own name.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "Vision files would be matched to models by name, and a folder with one model and one vision file is paired automatically.",
+      "changed": "In your small folder, Qwen3.5-9B-mmproj-F16.gguf goes with Qwen3.5-9B-Q8_0.gguf, and so on. In qwen27 there is one model and one mmproj-F16.gguf, so they pair. When the app cannot tell which vision file belongs to which model, it pairs none rather than guess.",
+      "notice": "A model only offers image reading when its vision file is clearly its own.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "When the drive is unplugged, its models vanish today with no explanation.",
+      "changed": "The app reads a missing drive as an empty folder. Your two linked models would also become broken links, which the engine skips quietly.",
+      "notice": "Something should say the drive is not connected instead. How it looks is decided later on drawings.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "A model that is still downloading in another tool, like flash-next (part 1 of 4 so far), is shown as incomplete and cannot be picked.",
+      "changed": "The app already refuses to offer a split model until every part is there. It would show it as incomplete with how many parts exist, and no Resume button, because the app did not start that download.",
+      "notice": "You see it is coming, and it becomes usable on its own once the last part lands.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-7",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "This is built on today's engine and checked again on the newer one, without bundling the engine upgrade.",
+      "changed": "Everything above was tested on the engine the app ships (b10665). The newer engine (card 300) is downloading here and will get the same tests before anything is built.",
+      "notice": "This work does not change which engine you run; that stays its own decision.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "What it should do",
+      "intro": "The scope: what is in this piece of work and what waits.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "How should you tell the app where your models are?",
+      "today": "There is one models folder, set by the app (a hidden folder in your home folder). No screen lets you change it. It is shown, read-only, under Advanced.",
+      "checked": "Read in the code on today's master (engine-config.ts, EngineCard.tsx), 7 Dec 2026.",
+      "problem": "Models of 30 to 110 GB often live on another drive. Today the only way in is making links by hand, which most people cannot do, and which the app does not even read.",
+      "proposal": "Let you add more folders. The app's own folder stays; your SanDisk folder is added beside it, and every model found in either is listed.",
+      "options": [
+        {
+          "id": "add-folders",
+          "label": "Add several folders",
+          "recommended": true,
+          "pros": [
+            "Your SanDisk, the card at /mnt/sdcard and the app's own folder can all be used at once.",
+            "Nothing moves; your files stay where they are.",
+            "Matches how big model libraries really get spread across drives."
+          ],
+          "cons": [
+            "A list of folders to manage instead of one setting.",
+            "The same model in two folders needs to be shown once, not twice (I would handle that)."
+          ]
+        },
+        {
+          "id": "move-one",
+          "label": "Change the one folder",
+          "summary": "Keep a single models folder but let you point it somewhere else.",
+          "pros": [
+            "Simplest screen: one folder, one Change button."
+          ],
+          "cons": [
+            "Models already in the old folder disappear from the list.",
+            "Unplugging that drive leaves you with no local models at all.",
+            "Your models are already split across two drives, so this would not cover you."
+          ]
+        },
+        {
+          "id": "links-only",
+          "label": "Only follow links",
+          "summary": "Fix the list so links work, and add nothing else.",
+          "pros": [
+            "Smallest change; your two links start working."
+          ],
+          "cons": [
+            "Anyone else has to learn to make links in a terminal.",
+            "Still blind to models two folders deep and to folders with several models."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Download",
+      "headline": "Where should models you download from the app go?",
+      "today": "Every download goes into the app's own folder on your computer's main drive.",
+      "checked": "Read in the code on today's master (model-manager.ts, downloadDirFor), 7 Dec 2026.",
+      "problem": "A 100 GB download fills the main drive even if you want it on the SanDisk, and moving it after is slow and manual.",
+      "proposal": "One of your folders is marked as where new downloads go. It starts as the app's own folder; you can switch it to the SanDisk.",
+      "options": [
+        {
+          "id": "one-target",
+          "label": "One chosen folder",
+          "recommended": true,
+          "pros": [
+            "Set once; every later download lands on the drive you want.",
+            "No extra question each time you download."
+          ],
+          "cons": [
+            "If that drive is unplugged, downloads need to fall back or stop (I would stop and say why, never quietly switch drives)."
+          ]
+        },
+        {
+          "id": "ask-each",
+          "label": "Ask each time",
+          "pros": [
+            "Every download can go to a different drive."
+          ],
+          "cons": [
+            "One more step on every download, even for people with one folder."
+          ]
+        },
+        {
+          "id": "app-only",
+          "label": "Always the app's folder",
+          "summary": "Downloads stay as today; only reading from other folders is added.",
+          "pros": [
+            "No change to downloads at all."
+          ],
+          "cons": [
+            "Big downloads still fill your main drive."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → a model's Delete button",
+      "headline": "Should Delete work on models in folders you added?",
+      "today": "Every model row has a Delete button that removes its files from disk, after you confirm.",
+      "checked": "Read in the code and seen on the Local models screen (shoot, 7 Dec 2026).",
+      "problem": "Files in your own folders may be shared with other tools you use. A Delete that only says the model's name could remove something you did not expect, on a drive you did not think of.",
+      "proposal": "Keep Delete everywhere, but for models outside the app's own folder the confirmation names the drive, the folder and the size, and lists every file it will remove.",
+      "options": [
+        {
+          "id": "delete-named",
+          "label": "Delete, clearly named",
+          "recommended": true,
+          "pros": [
+            "You can still free space on the drive from the app.",
+            "You see exactly which files go before anything happens."
+          ],
+          "cons": [
+            "One more line to read in the confirmation."
+          ]
+        },
+        {
+          "id": "hide-only",
+          "label": "Hide, never delete",
+          "summary": "Models in your folders get Hide instead of Delete; files are never touched.",
+          "pros": [
+            "The app can never remove a file it did not download."
+          ],
+          "cons": [
+            "Freeing space means using the file manager.",
+            "Two different buttons for what looks like the same kind of row."
+          ]
+        },
+        {
+          "id": "same-as-today",
+          "label": "Same as today",
+          "pros": [
+            "Nothing new to learn."
+          ],
+          "cons": [
+            "The confirmation does not say which drive the files are on."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models, and the model picker in a chat",
+      "headline": "When the drive is unplugged, should the app keep listing its models?",
+      "today": "They simply disappear from Local models and the chat model picker.",
+      "checked": "Read in the code (cache-scan.ts treats a missing folder as empty), 7 Dec 2026.",
+      "problem": "You cannot tell 'the drive is unplugged' from 'my models are gone', and a chat set to one of those models has nothing to explain why it stopped.",
+      "proposal": "The app remembers what was on each folder. While the drive is away its models stay listed but greyed out with 'SanDisk SSD is not connected', and come back by themselves when you plug it in.",
+      "options": [
+        {
+          "id": "remember",
+          "label": "Keep them, greyed out",
+          "recommended": true,
+          "pros": [
+            "You see at once what is missing and why.",
+            "A chat using one of them can say 'plug in SanDisk SSD' instead of failing vaguely."
+          ],
+          "cons": [
+            "Rows you cannot use stay on screen while the drive is away."
+          ]
+        },
+        {
+          "id": "folder-note",
+          "label": "One note, models hidden",
+          "summary": "Hide the models, but the folder itself says 'not connected'.",
+          "pros": [
+            "The list only shows what works right now."
+          ],
+          "cons": [
+            "You do not see which models went with it.",
+            "The chat picker has nothing to say about the missing model."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "Should this work also use the separate speed-up (drafter) files beside your models?",
+      "today": "Your qwen4-35b and flash-next folders hold separate mtp- files that can speed up writing. The app ignores separate files like these; it only uses the speed-up when it is built into the model file itself.",
+      "checked": "Read in the code (quant-parser.ts sets mtp- files aside; mtp-fallback.ts uses built-in heads only), and listed on your drive, 7 Dec 2026.",
+      "problem": "Those files take 2 to 4 GB and do nothing in YouCoded today.",
+      "proposal": "Leave them out of this work and file them as their own item. They change speed and memory use, which needs its own testing on several machines.",
+      "options": [
+        {
+          "id": "later",
+          "label": "Separate item, later",
+          "recommended": true,
+          "pros": [
+            "This work stays about finding and showing models, and ships sooner.",
+            "The speed-up gets its own measurements before anyone relies on it."
+          ],
+          "cons": [
+            "The drafter files keep doing nothing for a while."
+          ]
+        },
+        {
+          "id": "now",
+          "label": "Include it now",
+          "pros": [
+            "Your two big models could get faster as part of this."
+          ],
+          "cons": [
+            "More to test, more ways a model can fail to load; this work takes noticeably longer."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models on Windows, Mac and phone",
+      "headline": "Which devices should get this first?",
+      "today": "Local models run on Windows, Mac and Linux computers. A phone cannot run them; it can only manage a computer's models from a distance.",
+      "checked": "Read in the code and card 177 (the phone hides this page), 7 Dec 2026.",
+      "problem": "Picking a folder needs the computer's own folder chooser, which a phone managing the computer from elsewhere does not have.",
+      "proposal": "Windows, Mac and Linux all get adding folders and the unplugged state. A phone managing a computer sees the folders and their status, but adding a folder is done on the computer.",
+      "options": [
+        {
+          "id": "computers-all",
+          "label": "All computers; phone views",
+          "recommended": true,
+          "pros": [
+            "The same feature on every computer from day one.",
+            "No typing of folder paths on a phone."
+          ],
+          "cons": [
+            "From a phone you cannot add a folder; you do it at the computer.",
+            "Windows and Mac folder choosers and drive detection can only be checked on those machines; I can test Linux here."
+          ]
+        },
+        {
+          "id": "linux-first",
+          "label": "Linux first",
+          "pros": [
+            "Everything can be tested here before it ships."
+          ],
+          "cons": [
+            "Windows and Mac users wait for a second round."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "One test only you can do",
+      "intro": "I cannot safely fake a drive being pulled out, so this one needs your hands.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "Local models",
+      "path": "A chat using a model from the SanDisk",
+      "headline": "Once it is built, will you unplug the SanDisk once while a test copy of the app is using a model from it?",
+      "today": "Nobody knows what the engine does if the drive is pulled out while a model from it is loaded. It may keep working from memory, or crash and restart.",
+      "checked": "Not testable from here: faking it needs administrator access and would not behave like a real unplug. Checked 7 Dec 2026.",
+      "problem": "Without the real test, I can only guess what you would see, and the app's message for it could be wrong.",
+      "proposal": "I run a separate test copy of the app (never your everyday one), start a chat on a SanDisk model, and ask you to pull the drive. Yes adds this to the testing; No leaves it untested and says so.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, I will unplug it",
+          "recommended": true,
+          "pros": [
+            "The message you see is written from what really happens.",
+            "Takes a couple of minutes, in the test copy only."
+          ],
+          "cons": [
+            "Unplugging a drive that is being read is not ideal for it; I would make sure nothing is being written to it at the time."
+          ]
+        },
+        {
+          "id": "no",
+          "label": "No, leave it",
+          "pros": [
+            "No risk to the drive at all."
+          ],
+          "cons": [
+            "What happens on an unplug mid-chat stays unknown."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-8",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "If you already picture how this should look, describe it here.",
+      "answer": "words",
+      "prompt": "Optional. Skip it and I will draw two to four designs for you to pick from.",
+      "today": "Folders are not shown anywhere except one read-only line under Advanced.",
+      "checked": "Seen on the Local models screen (shoot, 7 Dec 2026).",
+      "problem": "Layout is decided on drawings, but anything you already have in mind saves a round.",
+      "proposal": "Anything you write here shapes the designs I draw next."
+    }
+  ]
+}

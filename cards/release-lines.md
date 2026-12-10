@@ -126,3 +126,28 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#797 fixes | Resuming a chat after a crash or restart no longer shows a stray "No response requested." reply; the reply that was cut off now says "Interrupted."
 - youcoded#801 fixes | The app's usage counts now include a first message sent in a Claude Code chat, plus a one-word note when a setup step fails or is cancelled.
 - youcoded#802 behind | Nothing visible.
+- youcoded#803 fixes | The app freezes far less often with many Claude Code chats open — it no longer re-reads your whole chat history folder every time a chat shows activity.
+- youcoded#804 fixes | Fewer small freezes: the app's own slowdown recorder no longer briefly freezes it every 25 seconds, and git checks no longer pile up.
+- youcoded#804 fixes | The session menu opens more smoothly and shows each chat's tags and pin straight away.
+- youcoded#805 fixes | The new-comment box stays next to its words when the file's text re-wraps (for example while you drag the file panel wider or narrower).
+- youcoded#806 behind | Nothing visible.
+- youcoded#807 fixes | YouCoded no longer freezes for several seconds when it starts with your Linux computer, while the system password wallet is still starting.
+- youcoded#808 behind | The app stays less busy while several chats reply at once.
+- youcoded#809 behind | YouCoded opens a little faster, and uses less power while chats sit in the background.
+- youcoded#810 fixes | Theme particles now hold still while another app is in front, so YouCoded uses far less power when it's in the background.
+- youcoded#811 fixes | Notices are easier to read: every warning and error over a chat now sits on the same solid band, and none get lost when several arrive at once.
+- youcoded#813 fixes | YouCoded starts faster, most noticeably on Android phones (about a fifth quicker to a usable screen).
+- youcoded#815 new | Use local models stored on an external drive or any folder, choose where downloads go, and see drive models greyed out while it is unplugged.
+- youcoded#815 new | A local model that can't load now says why once, instead of retrying with a restarting loading bar.
+- youcoded#815 new | Drafter helper files no longer show up as fake versions of a model, and the chat memory warning no longer spills out of its label.
+- youcoded#816 fixes | The assistant on YouCoded's own engine finishes multi-search steps faster: reads and searches it asks for together now run at the same time.
+- youcoded#816 fixes | Fixed: an edit request with nothing to match could scramble a whole file; it is now refused.
+- youcoded#816 fixes | Fixed: long command output in other languages or with emoji no longer shows stray � characters.
+- youcoded#817 fixes | The terminal status line no longer shows a dead 'No Sync Status' line.
+- youcoded#823 fixes | Chats with background helpers no longer fill up with "No response requested." messages.
+- youcoded#818 behind | Nothing visible.
+- youcoded#825 fixes | On phones, theme cards in Appearance no longer show through the Browse marketplace button when its text wraps.
+- youcoded#825 fixes | Your starred themes now appear right away when you open Appearance, instead of popping in a second or two later.
+- youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
+- youcoded#827 new | A running Claude Code workflow shows its steps and helpers live in chat and in a new Workflow chip, with a Stop button.
+- youcoded#827 new | Messages between your sessions show your session titles and whether each was held, delivered or declined; a setting controls incoming ones.

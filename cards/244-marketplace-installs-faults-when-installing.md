@@ -11,9 +11,9 @@ area: Marketplace & library
 work: session/security-server-batch
 ---
 Progress
-Done: 2026-11-13: update faults F1-F6 confirmed plus 9 more (uninstall reports success on failure, interrupted installs, no locks, drift, delisted plugins unflagged). Destin answered the marketplace-overhaul questions deck: updates follow the author's newest, only built-ins update by themselves, plugins move to an app-owned folder, hide 77 dead Docker listings, Messaging marked Windows only, badge reworded with a What-we-checked section, Library warns on Caution. Draft design: docs/active/specs/2026-11-13-marketplace-foundation-design.md on session/marketplace-update-faults.
-Next: Destin confirms two scope points (plugins under YouCoded's own engine; key entry for Todoist), then mockups of the visible changes.
-Blocked: nothing.
+Done: 2026-12-04: faults F1-F6 re-checked against master, all still present; failed installs now clean up and failed uninstalls and update checks now say so (card #134 work). Destin widened this to a full marketplace design; two decks answered (2026-11-13, 2026-11-14). Entry point: docs/active/handoffs/2026-12-04-marketplace-rebuild-START-HERE.md on session/marketplace-update-faults.
+Next: Destin answers the waiting deck (categories, full open-source apps, Suggest to the author). Phasing and cards are decided only after the whole design is settled (his instruction, 2026-11-14).
+Blocked: nothing
 
 Open choices for Destin (2026-11-10)
 

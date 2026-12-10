@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { makeWorkspace } from './fixtures/workspace-sync.mjs';
-import { formatBriefing, parseStatusInventory, syncWorkspace, trackedTypeBlockers } from './workspace-sync.mjs';
+import { CANDIDATE_MIN_FREE_BYTES, RETENTION, formatBriefing, parseStatusInventory, pruneRecoveryEvidence, syncWorkspace, trackedTypeBlockers } from './workspace-sync.mjs';
 
 test('clean behind workspace fast-forwards', t => {
   const f = makeWorkspace(t);
@@ -72,18 +72,20 @@ test('final recheck refuses unrelated tracked edits and new untracked files befo
   }
 });
 
+// WHY a live pid (this test run): a lock whose owner process is gone is now taken over, so a fake dead pid no longer reads as busy.
+const liveOwner = { pid: process.pid, acquiredAt: new Date().toISOString() };
 test('lock contention reports busy without fetching or mutating', t => {
   const f = makeWorkspace(t);
   f.publish('incoming.txt', 'remote\n');
   const lock = path.join(f.root, '.git', 'youcoded-sync.lock');
   fs.mkdirSync(lock);
-  fs.writeFileSync(path.join(lock, 'owner.json'), JSON.stringify({ pid: 4242, acquiredAt: 'then' }));
+  fs.writeFileSync(path.join(lock, 'owner.json'), JSON.stringify(liveOwner));
   const before = f.capture();
   const cachedBefore = f.git(f.root, 'rev-parse', 'refs/remotes/origin/master');
   const out = syncWorkspace({ root: f.root });
   assert.equal(out.report.action.status, 'busy');
   assert.equal(out.report.freshness.status, 'unknown');
-  assert.deepEqual(out.report.lock.owner, { pid: 4242, acquiredAt: 'then' });
+  assert.deepEqual(out.report.lock.owner, liveOwner);
   assert.equal(f.git(f.root, 'rev-parse', 'refs/remotes/origin/master'), cachedBefore);
   assertPreserved(f, before);
   assert.ok(fs.existsSync(lock));
@@ -1439,4 +1441,148 @@ test('briefing includes exact action status reason and heads', () => {
   assert.match(briefing, /failed/);
   assert.match(briefing, /postcondition detail/);
   assert.match(briefing, new RegExp(`a{40}.*c{40}`));
+});
+
+// --- Disk use (2026-12-09: 1,415 leftover run folders, 122 GB, filled Destin's disk) ---
+
+function conflictingWorkspace(t) {
+  const f = makeWorkspace(t);
+  fs.writeFileSync(path.join(f.root, 'source.txt'), 'local\n');
+  f.git(f.root, 'add', 'source.txt');
+  f.publish('source.txt', 'remote\n');
+  return f;
+}
+
+const syncBase = f => path.join(f.root, '.git', 'youcoded-sync');
+const DAY = 24 * 60 * 60 * 1000;
+
+// Plants a folder shaped like an old run's, with a candidate checkout and a recovery ref.
+function plantRun(f, time, { candidate = true, ref = true, pid = 4242 } = {}) {
+  const id = `${time}-${pid}-${time.toString(16)}`;
+  const folder = path.join(syncBase(f), id);
+  fs.mkdirSync(path.join(folder, candidate ? 'candidate/repo/.git' : 'snapshot'), { recursive: true });
+  fs.writeFileSync(path.join(folder, 'report.json'), '{}\n');
+  if (candidate) fs.writeFileSync(path.join(folder, 'candidate', 'candidate.json'), '{}\n');
+  if (ref) f.git(f.root, 'update-ref', `refs/youcoded-sync/${id}`, 'HEAD');
+  return id;
+}
+
+test('candidate borrows the shared object store instead of copying history, and keeps a result patch', t => {
+  const f = conflictingWorkspace(t);
+  const out = syncWorkspace({ root: f.root });
+  const candidate = out.report.evidence.candidate;
+  const repository = path.join(candidate, 'repo');
+  assert.equal(candidateManifest(out).status, 'partial');
+  assert.equal(fs.readFileSync(path.join(repository, '.git', 'objects', 'info', 'alternates'), 'utf8').trim(), path.join(f.root, '.git', 'objects'));
+  // No commit was copied in: every commit object the candidate can see lives in the shared store.
+  assert.deepEqual(fs.readdirSync(path.join(repository, '.git', 'objects', 'pack')), []);
+  assert.equal(f.git(repository, 'rev-parse', 'HEAD'), out.report.freshness.fetchedOid);
+  assert.match(fs.readFileSync(path.join(candidate, 'result.patch'), 'utf8'), /source\.txt/);
+  assert.equal(f.git(f.remote, 'for-each-ref', '--format=%(refname)').includes('youcoded-sync'), false);
+});
+
+test('a newer sync removes the older candidate checkout but keeps its small evidence', t => {
+  const f = conflictingWorkspace(t);
+  const first = syncWorkspace({ root: f.root });
+  const older = first.report.evidence.candidate;
+  assert.ok(fs.existsSync(path.join(older, 'repo')));
+  // Within the default hour of grace another session may still be using it, so it stays.
+  syncWorkspace({ root: f.root });
+  assert.ok(fs.existsSync(path.join(older, 'repo')), 'a fresh candidate survives a quick second sync');
+  const second = syncWorkspace({ root: f.root, retention: { candidateGraceMs: 0 } });
+  assert.equal(fs.existsSync(path.join(older, 'repo')), false);
+  for (const kept of ['candidate.json', 'result.patch', 'REMOVED.txt', 'inputs']) assert.ok(fs.existsSync(path.join(older, kept)), kept);
+  assert.ok(fs.existsSync(path.join(second.report.evidence.candidate, 'repo')), 'newest candidate stays usable');
+  assert.equal(second.report.maintenance.removedCandidates, 2);
+  // The first run is recent, so its folder and recovery ref both stay.
+  assert.ok(fs.existsSync(first.report.evidence.directory));
+  assert.equal(f.git(f.root, 'rev-parse', first.report.evidence.recoveryRef), first.report.action.beforeHead);
+});
+
+test('a failed candidate removes its half-built checkout at once and keeps its evidence', t => {
+  const f = conflictingWorkspace(t);
+  const first = syncWorkspace({ root: f.root, beforeCandidate({ candidatePath }) {
+    fs.mkdirSync(path.join(candidatePath, 'repo', '.git'), { recursive: true });
+    fs.writeFileSync(path.join(candidatePath, 'repo', 'big-partial-file'), 'x');
+    throw new Error('injected candidate failure');
+  } });
+  const candidate = first.report.evidence.candidate;
+  assert.equal(candidateManifest(first).status, 'failed');
+  assert.equal(fs.existsSync(path.join(candidate, 'repo')), false);
+  for (const kept of ['candidate.json', 'RECOVERY.txt', 'REMOVED.txt', 'inputs']) assert.ok(fs.existsSync(path.join(candidate, kept)), kept);
+  assert.match(fs.readFileSync(path.join(candidate, 'REMOVED.txt'), 'utf8'), /injected candidate failure/);
+});
+
+test('a candidate someone is still working in survives pruning past its grace period', t => {
+  const f = makeWorkspace(t);
+  const now = Date.now();
+  const busy = plantRun(f, now - 5 * 60 * 60 * 1000);
+  const idle = plantRun(f, now - 4 * 60 * 60 * 1000);
+  // Work through git-safe.mjs rewrites the index; here, ten minutes ago.
+  const index = path.join(syncBase(f), busy, 'candidate', 'repo', '.git', 'index');
+  fs.writeFileSync(index, '');
+  fs.utimesSync(index, new Date(now - 10 * 60 * 1000), new Date(now - 10 * 60 * 1000));
+  const current = plantRun(f, now, { ref: false });
+  const result = pruneRecoveryEvidence(f.root, current, path.join(f.root, '.git', 'no-hooks'), { now });
+  assert.ok(fs.existsSync(path.join(syncBase(f), busy, 'candidate', 'repo')), 'recently used checkout stays');
+  assert.equal(fs.existsSync(path.join(syncBase(f), idle, 'candidate', 'repo')), false, 'idle checkout goes');
+  assert.equal(result.removedCandidates, 1);
+});
+
+test('prune keeps the newest runs and recent runs, deletes the rest with their refs', t => {
+  const f = makeWorkspace(t);
+  const now = Date.now();
+  const old = Array.from({ length: RETENTION.keepNewest + 4 }, (_, i) => plantRun(f, now - (10 + i) * DAY));
+  const recent = Array.from({ length: 3 }, (_, i) => plantRun(f, now - (i + 2) * 60 * 60 * 1000));
+  const orphanRef = `refs/youcoded-sync/${now - 40 * DAY}-1-abc`;
+  f.git(f.root, 'update-ref', orphanRef, 'HEAD');
+  const freshOrphanRef = `refs/youcoded-sync/${now - 60 * 1000}-1-def`;
+  f.git(f.root, 'update-ref', freshOrphanRef, 'HEAD');
+  const stranger = path.join(syncBase(f), 'notes-from-destin');
+  fs.mkdirSync(stranger);
+  const current = plantRun(f, now, { ref: false });
+  const result = pruneRecoveryEvidence(f.root, current, path.join(f.root, '.git', 'no-hooks'), { now });
+  assert.deepEqual(result.errors, []);
+  const exists = id => fs.existsSync(path.join(syncBase(f), id));
+  const hasRef = id => spawnSync('git', ['-C', f.root, 'rev-parse', '--verify', '-q', `refs/youcoded-sync/${id}`]).status === 0;
+  // 3 recent + the 7 newest old ones make the newest 10; the oldest 7 go.
+  const kept = old.slice(0, RETENTION.keepNewest - recent.length);
+  const gone = old.slice(RETENTION.keepNewest - recent.length);
+  for (const id of [...recent, ...kept]) assert.ok(exists(id) && hasRef(id), `kept ${id}`);
+  for (const id of gone) assert.ok(!exists(id) && !hasRef(id), `removed ${id}`);
+  assert.equal(result.removedFolders, gone.length);
+  assert.equal(result.removedRefs, gone.length + 1);
+  assert.equal(spawnSync('git', ['-C', f.root, 'rev-parse', '--verify', '-q', orphanRef]).status, 1, 'old ref without a folder goes');
+  assert.equal(spawnSync('git', ['-C', f.root, 'rev-parse', '--verify', '-q', freshOrphanRef]).status, 0, 'recent ref without a folder stays');
+  assert.ok(fs.existsSync(stranger), 'folders not named like a run are never touched');
+  assert.ok(fs.existsSync(path.join(syncBase(f), current, 'candidate', 'repo')), 'the current run keeps its checkout');
+  for (const id of [...recent, ...kept]) assert.equal(fs.existsSync(path.join(syncBase(f), id, 'candidate', 'repo')), false, `checkout stripped ${id}`);
+});
+
+test('sync prunes old runs before doing its own work and never runs user hooks while deleting refs', t => {
+  const f = makeWorkspace(t);
+  const now = Date.now();
+  const old = Array.from({ length: RETENTION.keepNewest + 2 }, (_, i) => plantRun(f, now - (10 + i) * DAY));
+  const marker = path.join(f.root, 'hook-ran');
+  fs.writeFileSync(path.join(f.root, '.git', 'hooks', 'reference-transaction'), `#!/bin/sh\nprintf ran > ${JSON.stringify(marker)}\n`, { mode: 0o755 });
+  const out = syncWorkspace({ root: f.root });
+  assert.equal(out.report.maintenance.removedFolders, 2);
+  assert.deepEqual(out.report.maintenance.errors, []);
+  assert.equal(fs.existsSync(path.join(syncBase(f), old.at(-1))), false);
+  assert.ok(fs.existsSync(out.report.evidence.directory));
+  assert.equal(fs.existsSync(marker), false);
+});
+
+test('low free disk skips the candidate checkout with a clear message', t => {
+  const f = conflictingWorkspace(t);
+  const before = f.capture();
+  assert.ok(CANDIDATE_MIN_FREE_BYTES >= 20 * 1024 ** 3);
+  const out = syncWorkspace({ root: f.root, candidateMinFreeBytes: Number.MAX_SAFE_INTEGER });
+  const manifest = candidateManifest(out);
+  assert.equal(manifest.status, 'skipped-low-disk');
+  assert.equal(fs.existsSync(path.join(out.report.evidence.candidate, 'repo')), false);
+  assert.ok(fs.statSync(path.join(out.report.evidence.candidate, 'inputs', 'staged.patch')).size > 0, 'patches are still saved');
+  assert.match(out.report.blockers.join(' '), /GB of disk is free, under the .* GB floor/);
+  assert.equal(out.report.action.status, 'review-required');
+  assert.deepEqual(f.capture(), before);
 });

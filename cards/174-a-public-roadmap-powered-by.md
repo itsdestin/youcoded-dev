@@ -10,8 +10,8 @@ created: 2026-10-21
 why: Destin: we should rethink how to turn cards into a public-facing roadmap surface as well for users. Keep cards as the source of truth, with a curated user-facing view: plain-language summaries, what is being considered/worked on/shipped, and no internal notes or sensitive details. Replace the broken Help & feedback Roadmap destination; keep the public surface separate from the internal Work board.
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: youcoded.ai/roadmap exists as a 'coming soon' page (ROADMAP.md, generated like the policy pages); Help → Roadmap opens it (branch session/codebase-hygiene-audit, not yet merged)
+Next: Build the real public roadmap on that page
 Blocked: nothing.
 
 Chats

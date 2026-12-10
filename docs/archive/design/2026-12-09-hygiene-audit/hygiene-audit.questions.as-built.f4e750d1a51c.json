@@ -1,0 +1,367 @@
+{
+  "title": "Code clean-up review: what's stale, wrong or doubled up",
+  "key": "hygiene-audit-2026-12-09",
+  "out": "hygiene-audit.questions.html",
+  "steps": [
+    {
+      "id": "F-summary",
+      "words": true,
+      "surface": "The whole app's code",
+      "path": "Nothing to open: this is about the code behind the app",
+      "headline": "The short version of what seven review agents found",
+      "context": true,
+      "calls": [
+        {
+          "id": "s1",
+          "call": "The code itself is in good shape.",
+          "why": "No file in the app is unused, and only about 1% of the code is copied. Files untouched for 6+ months are old because they work."
+        },
+        {
+          "id": "s2",
+          "call": "The rot is in the notes around the code.",
+          "why": "Comments and documents still describe the app as it was before three big clean-ups: the Android rebuild, retiring the old plugin, and archiving finished plans."
+        },
+        {
+          "id": "s3",
+          "call": "About 140 problems found, each with proof.",
+          "why": "Every one points at a file and line. I re-checked the most surprising ones by hand and they hold up."
+        },
+        {
+          "id": "s4",
+          "call": "Nothing has been changed.",
+          "why": "This was a read-only review. Every fix waits for your choices on the last page."
+        }
+      ]
+    },
+    {
+      "id": "P-users",
+      "page": "Things a user can notice",
+      "intro": "Most findings are invisible. These six are not."
+    },
+    {
+      "id": "F-users",
+      "words": true,
+      "surface": "Help menu, hooks, status line, marketplace, downloads",
+      "path": "Various places in the app",
+      "headline": "Six problems someone using the app could run into",
+      "context": true,
+      "calls": [
+        {
+          "id": "u1",
+          "call": "Help menu: the Roadmap button opens a 'page not found'.",
+          "why": "The roadmap page it links to was deleted in October. Checked today: the link returns 404."
+        },
+        {
+          "id": "u2",
+          "call": "A safety check installed for every user never blocks anything.",
+          "why": "It only acts when a certain file exists, and the only thing that made that file was the retired plugin. Harmless, but it is false comfort."
+        },
+        {
+          "id": "u3",
+          "call": "The status line's sync line always says 'No Sync Status'.",
+          "why": "It reads a file nothing writes any more. Only shown in the terminal version of Claude Code."
+        },
+        {
+          "id": "u4",
+          "call": "The marketplace still offers the retired plugin.",
+          "why": "If someone installs it, the app deletes it again the next time it starts."
+        },
+        {
+          "id": "u5",
+          "call": "Downloads act differently depending on what you download.",
+          "why": "Three copies of the 'download a big file' code drifted apart. Only one shows a clear error when the internet drops; only one can be cancelled."
+        },
+        {
+          "id": "u6",
+          "call": "Two places match model names without ignoring capital letters.",
+          "why": "The shared helper fixed exactly that bug, but these two places wrote their own copy instead of using it."
+        }
+      ]
+    },
+    {
+      "id": "P-privacy",
+      "page": "Privacy",
+      "intro": "One thing to decide, and two out-of-date promises."
+    },
+    {
+      "id": "F-privacy",
+      "words": true,
+      "surface": "The app's public code and privacy page",
+      "path": "github.com/itsdestin/youcoded and the website's Privacy page",
+      "headline": "What the review found about privacy",
+      "context": true,
+      "calls": [
+        {
+          "id": "p1",
+          "call": "Your personal 'how to talk to me' rules are in the public code.",
+          "why": "Four leftover experiment files from August copy them word for word. No email, password or address, just that text. Nothing uses the files."
+        },
+        {
+          "id": "p2",
+          "call": "The privacy page promises a button 'in the next update' that already shipped.",
+          "why": "'Sign out everywhere' came out in 1.3.4. The website's privacy and changelog pages are also older copies with no 1.3.4 entry."
+        },
+        {
+          "id": "p3",
+          "call": "A setup note says remote access works without Tailscale. It doesn't.",
+          "why": "The app now refuses remote access without Tailscale. The note undersells the protection, so users aren't at risk, but it would mislead the next edit."
+        }
+      ]
+    },
+    {
+      "id": "Q-private-files",
+      "words": true,
+      "surface": "The app's public code",
+      "path": "github.com/itsdestin/youcoded, folder desktop/test-engine/eval-guidance",
+      "headline": "What should happen to the experiment files that copy your personal rules?",
+      "today": "Four unused files in the public code hold your communication rules word for word, and have since August.",
+      "checked": "Read the files and confirmed the repository is public on 2026-12-09.",
+      "problem": "Anyone browsing the code can read your personal instructions to Claude. They contain no contact details or passwords.",
+      "proposal": "Remove them. Old versions of the code would still contain them unless the history is rewritten.",
+      "options": [
+        {
+          "id": "remove",
+          "label": "Remove going forward",
+          "recommended": true,
+          "pros": [
+            "They disappear from the current code right away.",
+            "Nothing else changes for anyone."
+          ],
+          "cons": [
+            "Someone digging through old versions could still find them."
+          ]
+        },
+        {
+          "id": "scrub",
+          "label": "Remove and scrub history",
+          "pros": [
+            "Gone from every old version too."
+          ],
+          "cons": [
+            "Rewrites the project's whole history: every open piece of work and every copy on other computers breaks and has to be redone.",
+            "Copies others already made are not affected."
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "Leave them",
+          "pros": [
+            "No work."
+          ],
+          "cons": [
+            "Your personal text stays public, in files that serve no purpose."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-roadmap",
+      "words": true,
+      "surface": "Help menu",
+      "path": "The ? button → Roadmap",
+      "headline": "What should the Help menu's Roadmap button do now?",
+      "today": "Pressing Roadmap opens a GitHub 'page not found', because the roadmap page was deleted on 2026-10-15.",
+      "checked": "Opened the link on 2026-12-09: it returns 404.",
+      "problem": "Users who press it think the app is broken.",
+      "proposal": "Point it at something that exists, or take it out.",
+      "options": [
+        {
+          "id": "changelog",
+          "label": "Open the changelog",
+          "recommended": true,
+          "pros": [
+            "Users still get a 'what's new' link.",
+            "The changelog page is already kept up to date by each release."
+          ],
+          "cons": [
+            "It shows what shipped, not what's coming, so the name 'Roadmap' would change to something like 'What's new'."
+          ]
+        },
+        {
+          "id": "remove",
+          "label": "Remove the button",
+          "pros": [
+            "One less item in the Help menu."
+          ],
+          "cons": [
+            "No 'what's coming' or 'what's new' link left in the app."
+          ]
+        },
+        {
+          "id": "new-roadmap",
+          "label": "Write a new public roadmap",
+          "pros": [
+            "Users see where the app is headed."
+          ],
+          "cons": [
+            "A new page someone has to keep current, or it goes stale again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-claude",
+      "page": "Notes that could lead me into mistakes",
+      "intro": "Users never see these, but I read them every time I work on the app."
+    },
+    {
+      "id": "F-notes",
+      "words": true,
+      "surface": "Code comments and documents",
+      "path": "Inside the code",
+      "headline": "Wrong or outdated notes in the code and documents",
+      "context": true,
+      "calls": [
+        {
+          "id": "n1",
+          "call": "About 20 comments say 'keep this in step with the Android copy'.",
+          "why": "Those Android files were deleted in the rebuild; only 28 remain. One says Android still reads old sync settings, which would make me keep dead settings alive."
+        },
+        {
+          "id": "n2",
+          "call": "About 105 comments and documents point at documents that moved.",
+          "why": "Finished plans were moved to the archive, and nothing updated the pointers to them."
+        },
+        {
+          "id": "n3",
+          "call": "Some comments describe things that were never built.",
+          "why": "For example a red 'offline' dot in the marketplace, and tests that supposedly guard a behaviour but were renamed or never written."
+        },
+        {
+          "id": "n4",
+          "call": "Some comments claim 'this is the only place' for settings read in 4 to 7 places.",
+          "why": "That kind of claim goes wrong fastest, because nobody updates it when a second place is added."
+        },
+        {
+          "id": "n5",
+          "call": "Old one-off files and dead code are lying around.",
+          "why": "26 leftover scratch files, 4.7 MB of unused pictures, unused buttons and tooltips, debug scripts nobody runs."
+        },
+        {
+          "id": "n6",
+          "call": "Copies instead of shared pieces.",
+          "why": "The same explanation is pasted 18 to 22 times in places, and one small helper's work is hand-copied 7 times next to the helper itself."
+        }
+      ]
+    },
+    {
+      "id": "F-guidance",
+      "words": true,
+      "surface": "Claude's own guidance files",
+      "path": "The instructions I read at the start of every session",
+      "headline": "My own guidance has the facts right but has grown too big and repeats itself",
+      "context": true,
+      "calls": [
+        {
+          "id": "g1",
+          "call": "None of the 50 technical facts I checked were wrong.",
+          "why": "The rules about how the app works still match the code."
+        },
+        {
+          "id": "g2",
+          "call": "The main file is about 3,700 words; roughly half could move to on-demand pages.",
+          "why": "Research and Anthropic's own advice: long always-loaded instructions are followed less reliably."
+        },
+        {
+          "id": "g3",
+          "call": "A few rules contradict each other.",
+          "why": "Example: two files say the desktop and remote versions may differ in 2 ways; the right answer is 5. When rules conflict, the AI picks one more or less at random."
+        },
+        {
+          "id": "g4",
+          "call": "The same rule is repeated in 3 to 4 files, and the copies are drifting.",
+          "why": "For instance 'merge means merge and push' and the secrets-scan rule."
+        },
+        {
+          "id": "g5",
+          "call": "20 of 35 topic guides are over their own length limit.",
+          "why": "Mostly old incident stories that belong in history, not in rules."
+        },
+        {
+          "id": "g6",
+          "call": "The old plugin's clean-up is described as shipping in 1.3.1.",
+          "why": "1.3.4 is out and that clean-up is only about a third done."
+        }
+      ]
+    },
+    {
+      "id": "P-plan",
+      "page": "What to fix",
+      "intro": "Tick each fix you want done, or use the pencil to change it. I'd start with the ones marked invisible."
+    },
+    {
+      "id": "F-overlap",
+      "words": true,
+      "surface": "Other open work",
+      "path": "Open branches, sessions and work cards",
+      "headline": "Checked against all other open work: almost nothing here is already being handled",
+      "context": true,
+      "calls": [
+        {
+          "id": "o1",
+          "call": "No other branch or recent change has fixed any of these.",
+          "why": "Checked every open pull request, unfinished branch, session folder and change since the review, across the app, workspace and marketplace."
+        },
+        {
+          "id": "o2",
+          "call": "The safety check that never blocks already has a card (#330).",
+          "why": "Filed Dec 5, not started. I'd do it under that card rather than make a new one."
+        },
+        {
+          "id": "o3",
+          "call": "The Android notes that contradict each other have a card (#329).",
+          "why": "It covers documents only; the code comments are new. I'd fold both into #329."
+        },
+        {
+          "id": "o4",
+          "call": "One shared downloader is card #45, which you put on hold in September.",
+          "why": "Its first half shipped. The second half waits for your go-ahead, which is the 'merge the download copies' fix below."
+        },
+        {
+          "id": "o5",
+          "call": "Slimming my guidance overlaps two big unfinished sessions.",
+          "why": "The marketing session edits the same paragraph of my main file; a testing session edits four of the same topic guides. That fix should wait until they land."
+        }
+      ]
+    },
+    {
+      "id": "F-plan",
+      "words": true,
+      "surface": "The whole app's code",
+      "path": "Nothing to open",
+      "headline": "The proposed fixes, in order of value",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "Clear out the retired plugin's leftovers.",
+          "why": "The safety check that never blocks, the dead status-line sync line, and the marketplace listing. Invisible, apart from the status line losing a line that never worked. Done under card #330."
+        },
+        {
+          "id": "f2",
+          "call": "Fix the wrong and outdated comments and documents.",
+          "why": "The ~105 dead pointers, the ~20 false 'Android copy' notes, the privacy page promise and the Tailscale note. Invisible."
+        },
+        {
+          "id": "f3",
+          "call": "Delete the leftover scratch files and dead code.",
+          "why": "Invisible. The installer gets slightly smaller."
+        },
+        {
+          "id": "f4",
+          "call": "Add automatic checks so this doesn't come back.",
+          "why": "Every file a comment names must exist; every link in a document must work; every file a hook reads must have something that writes it; guidance can only shrink. Invisible."
+        },
+        {
+          "id": "f5",
+          "call": "Merge the three download copies into one.",
+          "why": "Visible: every download gets clear errors and a cancel button. This is the paused half of card #45; ticking it un-pauses it. I'd show you before landing it."
+        },
+        {
+          "id": "f6",
+          "call": "Slim my guidance files and fix their contradictions.",
+          "why": "Changes how I behave, so I'd show you a before/after first. Waits until the marketing and testing sessions land, to avoid clashing edits."
+        }
+      ]
+    }
+  ]
+}

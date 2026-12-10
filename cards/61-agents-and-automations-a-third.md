@@ -16,8 +16,8 @@ side: both
 vision: agents.background.scheduled, agents.background.view
 ---
 Progress
-Done: Being designed as part of the Pages work (card #90, step 4). Screens and main decisions are approved, recorded on the unmerged branch session/90-pages-finish; nothing is built yet.
-Next: Destin's answer to the remaining "what a command may reach" question, then build step 4 under #90; chains of jobs wait on #74.
+Done: Built as step 4 of the Pages work (card #90) on the unmerged branch session/90-pages-finish: runner, schedules, page buttons, per-job permissions, spending limits; opened to paired phones 2026-12-02. Not merged or released.
+Next: Ships with #90. Open with Destin: a Claude run carrying on after a restart. Later: chains of jobs (#74), notifications (#240), runs not owned by one device (#64).
 Blocked: one pending Destin decision (plan-g). The design docs are not on master yet.
 
 Chats
