@@ -1,0 +1,116 @@
+{
+ "deck": "install-on-start-walkthrough-after2",
+ "started": "2026-12-09T22:32:34.085Z",
+ "submitted": "2026-12-09T22:34:08Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "progress": true,
+    "failed": true,
+    "phone": true,
+    "words": true,
+    "tab": true
+   },
+   "t": 1796855578133,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "W-2": {
+   "ok": {
+    "installing": true,
+    "unknown": true,
+    "failed": true,
+    "installing-phone": true,
+    "failed-phone": true,
+    "tab": true,
+    "tab-failed": true,
+    "tab-phone": true,
+    "tab-failed-phone": true
+   },
+   "t": 1796855602021,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "devils-garden"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1796855609106,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "devils-garden"
+  },
+  "W-4": {
+   "ok": {
+    "draft": true,
+    "keys": true,
+    "close": true,
+    "again": true,
+    "second": true,
+    "chips": true,
+    "details": true
+   },
+   "t": 1796855616570,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "devils-garden"
+  },
+  "W-7": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true
+   },
+   "t": 1796855647662,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "devils-garden"
+  },
+  "W-8": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true
+   },
+   "t": 1796855647662,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "devils-garden"
+  },
+  "W-6": {
+   "results": {
+    "v1": "pass"
+   },
+   "v": "other",
+   "t": 1796855647662,
+   "seconds": 8,
+   "theme": "devils-garden"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 8,
+   "theme": "devils-garden",
+   "t": 1796855647662
+  }
+ },
+ "built": {
+  "at": "2026-12-09T09:59:09Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "572511e8ba33a3301f25d649b2d311a56d88b25a",
+  "spec_sha256": "3b443d77e2907ccf50fff9500a3d74684b5ed0cdb9c1b77b8e3f5beb642620af",
+  "spec_dirty": true
+ }
+}
