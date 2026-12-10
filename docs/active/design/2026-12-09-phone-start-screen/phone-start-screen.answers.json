@@ -1,0 +1,52 @@
+{
+ "deck": "phone-start-screen",
+ "started": "2026-12-10T00:41:39.426Z",
+ "submitted": null,
+ "cur": 1,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1796863334006,
+   "seconds": 12,
+   "theme": "golden-sunbreak"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1796863334006,
+   "seconds": 12,
+   "theme": "golden-sunbreak"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1796863334006,
+   "seconds": 12,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "on-send",
+   "t": 1796863337109
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "menu-only",
+   "t": 1796863350848
+  }
+ },
+ "built": {
+  "at": "2026-12-10T00:28:58Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "b8ff320295b35612596509d6e78a04f6308439b3",
+  "spec_sha256": "3dd81244a3e39a188a1422cd445987ed34cbcfa8ab158c551ad226b9fafe04c8",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4"
+  ]
+ }
+}
