@@ -263,8 +263,8 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "You asked for a bigger ring with used/size under the percent, a smaller size choice and buttons, a \"Session management\" heading, and a look without the status bar choice's outer box.",
-      "proposal": "All of those are in both pictures. They differ only in the box around \"Status bar shows\".",
+      "problem": "You asked for a bigger ring with used/size under the percent, a smaller size choice and buttons, a \"Session management\" heading, and a look without the status bar choice's outer box. Then the ring came out far too big next to the size choice.",
+      "proposal": "The ring is now about twice the size choice's height, and reads \"310/500k\" (with both k's, the text touched the ring). The two pictures differ only in the box around \"Status bar shows\".",
       "options": [
         {
           "id": "r6-bare",
