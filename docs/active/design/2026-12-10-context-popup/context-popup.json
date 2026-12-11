@@ -252,7 +252,7 @@
     {
       "id": "P-3",
       "page": "How it looks",
-      "intro": "Three versions of the popup, photographed in the real app. Pick one, then check how it behaves.",
+      "intro": "Three tighter versions of the popup, photographed in the real app. Pick one.",
       "stage": "design"
     },
     {
@@ -261,49 +261,59 @@
       "surface": "Context popup",
       "path": "Status bar → context chip → Context popup",
       "headline": "Which arrangement should the Context popup use?",
-      "today": "The popup shows the room left in a big centred number box, a status-bar choice in a card, and big Compact and Clear buttons in a third card with an explanation line under Clear.",
+      "today": "The popup shows the room left as a big number alone in a box, then two more cards, each holding one control on a line of its own.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "It has its own look, unlike the newer popups, and the new per-chat size has to fit in without making it scroll.",
-      "proposal": "Pick one of three arrangements. All use the app's standard parts; the title bar, (i) and ✕ stay as today, and the popup grows from 340 to 420 wide so nothing scrolls.",
+      "problem": "Lines with one thing on the left and nothing on the right leave the popup tall and mostly empty.",
+      "proposal": "Pick one of three tighter arrangements, all back at today's narrow width. Every line carries something at both ends or spans the width.",
       "options": [
         {
-          "id": "rows",
-          "label": "Rows, like Settings",
+          "id": "line",
+          "label": "Number and Compact together",
           "recommended": true,
-          "picture": "design-rows.png",
-          "summary": "Size, Compact and Clear are rows in one \"This chat\" card, each explained in its own row.",
+          "picture": "design-line.png",
+          "summary": "\"38% left\" with Compact at its right and the bar under both; one \"This chat\" card holds size, status bar and Clear, each control at the right of its row.",
           "pros": [
-            "Looks like the Settings popups and \"What the assistant was given\".",
-            "Clear keeps its warning line, right beside its button."
+            "The number and the thing you do about it share one line.",
+            "Every control sits beside its label, like Settings."
           ],
           "cons": [
-            "Compact and Clear become smaller buttons at the right of their rows."
+            "Two cards, so a little taller than the other two."
           ]
         },
         {
-          "id": "room",
-          "label": "Room card, big buttons",
-          "picture": "design-room.png",
-          "summary": "Room left and size share the top card; Compact and Clear stay big and stacked at the bottom, like today.",
+          "id": "meter",
+          "label": "The bar picks the size",
+          "picture": "design-meter.png",
+          "summary": "The bar runs from 0 to 1M; 250k, 500k and 1M sit under it where they fall, and the part past your size is faded. Compact and Clear share one row.",
           "pros": [
-            "Closest to today, so nothing feels moved.",
-            "Big buttons are easy to hit."
+            "You see how full the chat is and how big it can get in one picture.",
+            "Shortest of the three."
           ],
           "cons": [
-            "Clear loses its explanation line; only the (i) page explains it."
+            "A new kind of control the app doesn't use anywhere else.",
+            "Clear sits right beside Compact."
           ]
         },
         {
-          "id": "actions",
-          "label": "Actions by the reading",
-          "picture": "design-actions.png",
-          "summary": "Compact and Clear sit side by side right under the number, the first thing you reach when running low.",
+          "id": "title",
+          "label": "Reading in the title",
+          "picture": "design-title.png",
+          "summary": "\"38% left · 310k of 500k used\" moves under the title; the body is one card: bar, size, Compact, Clear, status bar.",
           "pros": [
-            "The two things you do when low are right next to the number."
+            "One card, nothing repeated.",
+            "The number is the first thing you read."
           ],
           "cons": [
-            "Clear sits right beside Compact with no warning line, so it's easier to hit by mistake."
+            "The number is small grey text instead of a heading."
           ]
+        }
+      ],
+      "reopened": "You turned down the first three as full of empty space; these three put something at both ends of every line.",
+      "trail": [
+        {
+          "round": "Round 2",
+          "built": "Three roomy arrangements at 420 wide: rows, a room card, and actions under the number.",
+          "said": "i hate all of these. look at how much empty dead space you introduced. there are definitely better/more intuitive ways to organize this"
         }
       ]
     },
@@ -386,12 +396,12 @@
         },
         {
           "id": "phone",
-          "call": "The popup grows from 340 to 420 wide on a computer; on a phone it fills the screen width, and the three size choices stay on one line.",
-          "why": "420 is the app's standard wide-popup size; the narrow size can't hold the new card without scrolling.",
+          "call": "The popup stays at today's width (340) on a computer; on a phone it fills the screen width, and the three size choices stay on one line.",
+          "why": "The tighter designs fit without scrolling at today's width.",
           "more": {
-            "today": "The popup is 340 wide and 476 tall at most.",
-            "problem": "With the size control added, every design scrolled at 340.",
-            "change": "The popup uses the 420-wide size, which also allows a little more height."
+            "today": "The popup is 340 wide.",
+            "problem": "The first designs needed 420 to avoid scrolling.",
+            "change": "Nothing changes in width."
           }
         },
         {
@@ -404,7 +414,8 @@
             "change": "One added section on the existing explainer page."
           }
         }
-      ]
+      ],
+      "reopened": "One row changed: with the tighter designs the popup stays at today's width instead of growing."
     }
   ]
 }
