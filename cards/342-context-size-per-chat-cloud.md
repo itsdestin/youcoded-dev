@@ -1,7 +1,7 @@
 ---
 id: 342
 title: Context size per chat: cloud chats, and the Context popup polish
-stage: planning
+stage: merged
 tags: native-harness, chat, feature
 vision: chat.harness.compaction, chat.converse.cloud
 branch: 342-context-size-per-chat-cloud
