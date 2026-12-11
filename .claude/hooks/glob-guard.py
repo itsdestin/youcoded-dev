@@ -245,6 +245,36 @@ def unsplit_var_offender(command: str):
     return var_command_offender(body)
 
 
+# ── guard 8b: a loop or read variable named after a zsh special array ───────────────
+# zsh ties lowercase `path` to PATH (likewise fpath, cdpath, manpath). `while read -r n path`
+# or `for path in …` therefore REPLACES the command search path, and every later command in the
+# loop fails "command not found" (39 failed GitHub calls, 2026-12-10). `status` is read-only in
+# zsh, so assigning it errors. The fix is a different name.
+_ZSH_SPECIAL = r"(?:path|fpath|cdpath|manpath|module_path|status|pipestatus)"
+_ZSH_SPECIAL_USE = re.compile(
+    r"(?:\bread\s+(?:-\S+\s+)*(?:[A-Za-z_]\w*\s+)*" + _ZSH_SPECIAL + r"(?=\s|;|$)"
+    r"|\bfor\s+" + _ZSH_SPECIAL + r"\s+in\b"
+    r"|(?:^|[;&|(]\s*|\s)" + _ZSH_SPECIAL + r"=)",
+    re.M,
+)
+
+
+def zsh_special_var_offender(command: str):
+    body = strip_heredocs(command)
+    if _SPLITTING_SHELL.search(body):
+        return None   # `bash -c '…'` has no tied arrays
+    m = _ZSH_SPECIAL_USE.search(body)
+    return m.group(0).strip(" ;&|(") if m else None
+
+
+ZSH_SPECIAL_MESSAGE = (
+    "Blocked before it ran: `{frag}` assigns a zsh special variable. This Bash tool runs zsh, "
+    "where `path` IS your PATH (as an array) and `status` is read-only, so every command after "
+    "it fails with \"command not found\" (39 failed calls, 2026-12-10).\n"
+    "Use another name, e.g. `fpath_`→`file`, `path`→`p` or `fpath2`."
+)
+
+
 # ── guard 9: `pgrep -f` feeding a kill, unfiltered ───────────────────────────────────
 # The wrapper `zsh -c '<whole command>'` contains the pattern, so `pgrep -f X` lists the
 # calling shell too; `kill $(pgrep -f X)` (or a variable filled from it) kills the shell
@@ -620,6 +650,14 @@ def main() -> int:
     try:
         if pgrep_kill_offender(command):
             print(PGREP_KILL_MESSAGE, file=sys.stderr)
+            return 2
+    except Exception:
+        pass   # fail open, same contract as everything else in this hook
+
+    try:
+        frag = zsh_special_var_offender(command)
+        if frag:
+            print(ZSH_SPECIAL_MESSAGE.format(frag=frag), file=sys.stderr)
             return 2
     except Exception:
         pass   # fail open, same contract as everything else in this hook
