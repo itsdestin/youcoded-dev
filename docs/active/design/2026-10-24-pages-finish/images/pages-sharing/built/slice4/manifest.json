@@ -1,0 +1,682 @@
+[
+  {
+    "name": "pages/library/add#menu-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#menu-phone/meadow-mist.png",
+    "ms": 3163,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 300,
+      "w": 374,
+      "h": 245
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#import-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#import-phone/meadow-mist.png",
+    "ms": 3786,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 292,
+      "w": 374,
+      "h": 260
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#menu-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#menu-phone/halftone-dimension.png",
+    "ms": 3802,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 300,
+      "w": 374,
+      "h": 245
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#checking-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#checking-phone/meadow-mist.png",
+    "ms": 5336,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 278,
+      "w": 374,
+      "h": 289
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#menu",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#menu/meadow-mist.png",
+    "ms": 5444,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 320,
+      "w": 420,
+      "h": 261
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#confirm-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#confirm-phone/meadow-mist.png",
+    "ms": 5705,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 182,
+      "w": 374,
+      "h": 481
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#confirm-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#confirm-phone/halftone-dimension.png",
+    "ms": 7208,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 162,
+      "w": 374,
+      "h": 521
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#import-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#import-phone/halftone-dimension.png",
+    "ms": 7490,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 292,
+      "w": 374,
+      "h": 260
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#menu",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#menu/halftone-dimension.png",
+    "ms": 8610,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 320,
+      "w": 420,
+      "h": 261
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#import",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#import/meadow-mist.png",
+    "ms": 9529,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 315,
+      "w": 420,
+      "h": 271
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#checking-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#checking-phone/halftone-dimension.png",
+    "ms": 9572,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 278,
+      "w": 374,
+      "h": 289
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#checking",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#checking/meadow-mist.png",
+    "ms": 11647,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 300,
+      "w": 420,
+      "h": 299
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#confirm",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#confirm/meadow-mist.png",
+    "ms": 11680,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 200,
+      "w": 420,
+      "h": 501
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#import",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#import/halftone-dimension.png",
+    "ms": 13194,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 315,
+      "w": 420,
+      "h": 271
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#confirm",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#confirm/halftone-dimension.png",
+    "ms": 18769,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 190,
+      "w": 420,
+      "h": 521
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#checking",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#checking/halftone-dimension.png",
+    "ms": 19706,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 300,
+      "w": 420,
+      "h": 299
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#link-gone-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#link-gone-phone/meadow-mist.png",
+    "ms": 6865,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 257,
+      "w": 374,
+      "h": 329
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#offline-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#offline-phone/meadow-mist.png",
+    "ms": 6454,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 266,
+      "w": 374,
+      "h": 311
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#link-gone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#link-gone/meadow-mist.png",
+    "ms": 10633,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 288,
+      "w": 420,
+      "h": 324
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#offline-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#offline-phone/halftone-dimension.png",
+    "ms": 7275,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 266,
+      "w": 374,
+      "h": 311
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#offline",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#offline/meadow-mist.png",
+    "ms": 9707,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 289,
+      "w": 420,
+      "h": 322
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-same-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-same-phone/meadow-mist.png",
+    "ms": 7957,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 155,
+      "w": 374,
+      "h": 534
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#link-gone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#link-gone/halftone-dimension.png",
+    "ms": 14426,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 280,
+      "w": 420,
+      "h": 340
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#offline",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#offline/halftone-dimension.png",
+    "ms": 13820,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 289,
+      "w": 420,
+      "h": 322
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#link-gone-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#link-gone-phone/halftone-dimension.png",
+    "ms": 15412,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 257,
+      "w": 374,
+      "h": 329
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-same",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-same/meadow-mist.png",
+    "ms": 13032,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 173,
+      "w": 420,
+      "h": 554
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-older",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-older/meadow-mist.png",
+    "ms": 11105,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 173,
+      "w": 420,
+      "h": 554
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-same",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-same/halftone-dimension.png",
+    "ms": 13549,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 163,
+      "w": 420,
+      "h": 574
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-same-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-same-phone/halftone-dimension.png",
+    "ms": 14376,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 135,
+      "w": 374,
+      "h": 574
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-older",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-older/halftone-dimension.png",
+    "ms": 14501,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 156,
+      "w": 420,
+      "h": 588
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-older-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-older-phone/meadow-mist.png",
+    "ms": 9358,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 147,
+      "w": 374,
+      "h": 550
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-work-board#firstrun-foreign",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/page/page-work-board#firstrun-foreign/meadow-mist.png",
+    "ms": 4928,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/focus/page-work-board#firstrun-foreign-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/focus/page-work-board#firstrun-foreign-phone/meadow-mist.png",
+    "ms": 4393,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 58,
+      "w": 370,
+      "h": 674
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/focus/page-work-board#firstrun-foreign-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/focus/page-work-board#firstrun-foreign-phone/halftone-dimension.png",
+    "ms": 3182,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 56,
+      "w": 374,
+      "h": 678
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-work-board#firstrun-foreign",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/page/page-work-board#firstrun-foreign/halftone-dimension.png",
+    "ms": 5437,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#add-failed-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#add-failed-phone/halftone-dimension.png",
+    "ms": 10422,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 133,
+      "w": 374,
+      "h": 578
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#add-failed-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#add-failed-phone/meadow-mist.png",
+    "ms": 12161,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 156,
+      "w": 374,
+      "h": 532
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#already-older-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#already-older-phone/halftone-dimension.png",
+    "ms": 16787,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 127,
+      "w": 374,
+      "h": 590
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#add-failed",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#add-failed/meadow-mist.png",
+    "ms": 15965,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 174,
+      "w": 420,
+      "h": 552
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/library/add#add-failed",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice4/pages/library/add#add-failed/halftone-dimension.png",
+    "ms": 19241,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 161,
+      "w": 420,
+      "h": 578
+    },
+    "parts": []
+  }
+]
