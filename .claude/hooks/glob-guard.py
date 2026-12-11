@@ -251,20 +251,34 @@ def unsplit_var_offender(command: str):
 # loop fails "command not found" (39 failed GitHub calls, 2026-12-10). `status` is read-only in
 # zsh, so assigning it errors. The fix is a different name.
 _ZSH_SPECIAL = r"(?:path|fpath|cdpath|manpath|module_path|status|pipestatus)"
+# Only where the shell itself reads the word as a variable name: at a command position (line start, or after
+# ; && || | ( { do then), and never inside quotes — commit messages, `python3 -c "for path in …"`, `rg 'path='`
+# and `gh api -f path=x` are all harmless and must pass (fresh review, 2026-12-10).
+_CMD_POS = r"(?:^|[;&|({]\s*|\b(?:do|then|else|while|until)\s+)\s*(?:[A-Za-z_]\w*=\S*\s+){0,3}"
 _ZSH_SPECIAL_USE = re.compile(
-    r"(?:\bread\s+(?:-\S+\s+)*(?:[A-Za-z_]\w*\s+)*" + _ZSH_SPECIAL + r"(?=\s|;|$)"
-    r"|\bfor\s+" + _ZSH_SPECIAL + r"\s+in\b"
-    r"|(?:^|[;&|(]\s*|\s)" + _ZSH_SPECIAL + r"=)",
+    _CMD_POS + r"(?:(?:local|typeset|declare|export|readonly)\s+)?"
+    r"(?:(?:for|select|vared)\s+" + _ZSH_SPECIAL + r"\b|" + _ZSH_SPECIAL + r"\+?=)",
     re.M,
 )
+# `read` is checked token by token (its flags may take an argument, `-d ''`), never with a nested regex: this
+# hook runs on every command, and a backtracking pattern here would stall every Bash call.
+_READ_CMD = re.compile(_CMD_POS + r"read\b([^;&|\n]*)", re.M)
+_SPECIAL_NAME = re.compile(_ZSH_SPECIAL + r"$")
+_QUOTED = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
 
 
 def zsh_special_var_offender(command: str):
     body = strip_heredocs(command)
-    if _SPLITTING_SHELL.search(body):
+    if re.search(r"(?:^|[|&;(]\s*|\s)(?:bash|sh|dash)\s+(?:-\S+\s+)*-l?c\s", body) and not re.search(r"\bzsh\s", body):
         return None   # `bash -c '…'` has no tied arrays
-    m = _ZSH_SPECIAL_USE.search(body)
-    return m.group(0).strip(" ;&|(") if m else None
+    flat = _QUOTED.sub("''", body)
+    m = _ZSH_SPECIAL_USE.search(flat)
+    if m:
+        return m.group(0).strip(" ;&|({")
+    for r in _READ_CMD.finditer(flat):
+        if any(_SPECIAL_NAME.match(tok) for tok in r.group(1).split()):
+            return r.group(0).strip(" ;&|({")
+    return None
 
 
 ZSH_SPECIAL_MESSAGE = (

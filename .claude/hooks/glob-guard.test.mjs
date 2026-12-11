@@ -586,6 +586,10 @@ for (const cmd of [
   'for path in a b; do ls; done',
   'path=/tmp/x; ls $path',
   'read -r status',
+  "read -r -d '' path",
+  'path+=(x)',
+  'select path in a b; do :; done',
+  'ls; for path in a; do :; done',
 ]) {
   test(`blocks zsh special var: ${cmd}`, () => {
     const { blocked, message } = run(cmd);
@@ -600,6 +604,18 @@ for (const cmd of [
   'git log -- some/path',
   "bash -c 'for path in a b; do echo $path; done'",
   'cat file_path=1',
+  'git commit -m "fix: for path in loops"',
+  "rg 'for path in' .",
+  'echo read path',
+  'gh api repos/a/b/contents -f path=x -f ref=y',
+  "curl 'http://x/?a=1&path=2'",
+  'echo status=ok',
+  "awk -F, '{ status=$2; print status}' f",
+  'make path=x',
+  'python3 -c "for path in paths: print(path)"',
+  "node -e \"let path=require('path')\"",
+  'export PYTHONPATH=x',
+  'git status',
 ]) {
   test(`allows: ${cmd}`, () => {
     const { blocked } = run(cmd);
