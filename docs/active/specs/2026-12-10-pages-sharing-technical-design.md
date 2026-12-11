@@ -843,8 +843,8 @@ Transports (one registry):
 | Where | Mechanism | State |
 |---|---|---|
 | Desktop window | Electron scheme `ycwall:` beside `office:` (`main.ts:454`; `{standard, secure, supportFetchAPI}`), token = hostname, so each document is its own origin like Office. `ycwall-frame-guard.ts` generalises the Office/page guards | Expected to work (same pattern as Office). Still checked in S3 |
-| Remote browser | A second listener in `remote-server.ts` on a different port (a different origin), serving only tokens | **Unproven.** The app CSP is a build-time `<meta>` stamped by Vite (`app-csp.ts`; `frame-src 'self' office: blob: https:`), so a per-install port cannot be listed in it. Options for S3 to test: serve the app's CSP as an HTTP **header** per transport (header can name the wall origin); or a fixed wall port; or `frame-src` widened to `http:` for the remote build only (weakest). The remote door has no frame-guard hook |
-| Android app | The headless backend serves the same listener on `127.0.0.1:<fixed or injected port>` | **Blocked by existing code as designed.** `WebViewUrlRouter.kt:252-257` refuses any sub-frame navigation that is not `about:*` and has no user gesture, which is exactly an iframe `src`. And `ycwall:` itself does not exist there: `main/headless/electron-headless.ts:244` stubs `protocol.handle` as a no-op. Needs a Kotlin change (a router exemption keyed to the exact wall origin only, never "any http"), a Kotlin unit test, a CSP route like the remote row, and a mixed-content check (the page is `https://appassets.androidplatform.net`; framing `http://127.0.0.1` depends on WebView settings not yet read) |
+| Remote browser | A second listener in `remote-server.ts` on a different port (a different origin), serving only tokens, **with the app's CSP sent as an HTTP header that names the wall origin** (S3 result, section 8) | **Spike PASS on that condition.** Today's `<meta>` CSP refuses a second-port frame. A same-listener `/w/<token>` path works with no CSP change but lets the frame navigate itself off-site, so the header route is the production choice. The remote door has no frame-guard hook |
+| Android app | The headless backend answers a **fake https host** `https://ycwall.invalid/w/<token>`, intercepted in `AppWebView.shouldInterceptRequest` (no loopback listener, no http, so no mixed content) | **UNVERIFIED on a device.** Router exemption for that exact host plus 4 Kotlin unit tests pass (youcoded commit `627e745b7`, `WebViewUrlRouter.kt`); `ycwall:` itself does not exist there (`electron-headless.ts:244` stubs `protocol.handle`), so the interception serves the same wall registry. An emulator round trip is still owed |
 
 **S3 pass/fail and the fallback are in section 8.** The two http transports put the token in the URL
 path; different tokens share one origin there and are separated only by the sandbox (opaque origin)
@@ -1009,6 +1009,10 @@ fetched anonymously from a second dev instance, `contentId` matching; also an up
   (needs the router exemption in `WebViewUrlRouter.kt` plus a unit test) and completes the same round
   trip; mixed-content result written down. If the SDK is not present that day, this row is recorded
   **not run**, never passed.
+**S3 result (recorded 2026-12-11).**
+- *Desktop:* **PASS.** `ycwall:` scheme, 27 of 27 checks, youcoded commit `b594dad36`, harness `desktop/spikes/wall/run-spike.cjs`.
+- *Remote browser:* **PASS on condition** the app CSP is sent as an HTTP header naming the wall origin. A second-port frame is refused by today's `<meta>` CSP. A same-listener `/w/<token>` path works with no CSP change but lets the frame navigate itself off-site, so the header route is the production choice (T-4 decided).
+- *Android:* **UNVERIFIED on a device.** The router exemption and 4 unit tests (commit `627e745b7`) pass. Recommended shape: a fake https host `https://ycwall.invalid/w/<token>` intercepted in `AppWebView.shouldInterceptRequest`, not loopback http. An emulator round trip is still owed, so the build must treat Android as not passed (fallback below applies until it is).
 **Pass** for a platform = every line of its row. **The build must not assume a pass.**
 **Fallback if a platform fails** (the user-visible limit, Needs Destin item 3): on that platform, pages
 that came from someone else (anything with `origin != local`: imported, marketplace, plugin) **open on
@@ -1256,3 +1260,7 @@ reasons given above, not because the evidence was incorrect.
    S2; two screens to be drawn; same hidden id.
 
 Build order was renumbered: spikes S1-S3, then tasks 1-24 (old tasks 24 "ending sharing" removed, old 25 is now 24).
+
+## Changed while building
+
+(Each entry: what the code forced, the smallest deviation, and why.)
