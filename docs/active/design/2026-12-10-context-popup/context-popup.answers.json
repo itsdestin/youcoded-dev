@@ -1,6 +1,6 @@
 {
  "deck": "context-popup",
- "started": "2026-12-11T01:10:44.213Z",
+ "started": "2026-12-11T01:16:19.619Z",
  "submitted": null,
  "cur": 0,
  "answers": {
@@ -14,14 +14,14 @@
     "ask": true,
     "live": true
    },
-   "t": 1796951444227
+   "t": 1796951779634
   }
  },
  "built": {
-  "at": "2026-12-11T01:10:43Z",
+  "at": "2026-12-11T01:16:18Z",
   "branch": "session/context-popup-polish",
-  "commit": "18cc56ff969127c40fdf164fa9cc08ba8427bdb0",
-  "spec_sha256": "d9351c4241eea6f647bdbfffd3bc66dce82b062a84c59b732dcfc917171f8bf4",
+  "commit": "adfce5fa698961c7f60a14de25a319c2d448248b",
+  "spec_sha256": "087a537b66fd43cd9758e3f79d8996c07bf6f2209cb4636b072b58f6a943f747",
   "spec_dirty": true,
   "ids": [
    "S-1",

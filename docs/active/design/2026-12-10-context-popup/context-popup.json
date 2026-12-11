@@ -252,7 +252,7 @@
     {
       "id": "P-3",
       "page": "How it looks",
-      "intro": "Your combination, drawn three ways: only how \"used so far\" looks differs. Pick one.",
+      "intro": "Three calmer rings: each says how much is left once. Pick one.",
       "stage": "design"
     },
     {
@@ -263,50 +263,50 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "You asked for one top card holding how much is used, the size choice with no label, and Compact and Clear right under it, plus a new look for the usage.",
-      "proposal": "All three share that card and the restyled buttons: Clear outlined on the left, Compact filled on the right, same height and the theme's button corners. They differ only in how the usage is drawn. The popup stays 340 wide.",
+      "problem": "The last ring said \"190k left\", \"310k used\" and \"38% free\": one fact three times.",
+      "proposal": "Keep your layout and buttons exactly; only the ring changes, saying the amount once. The popup stays 340 wide.",
       "options": [
         {
-          "id": "ring",
-          "label": "Ring",
+          "id": "ring-inside",
+          "label": "Share in the ring",
           "recommended": true,
-          "picture": "design-ring.png",
-          "summary": "A round gauge of what's left, with \"190k left\" and \"310k of 500k used · 38% free\" beside it.",
+          "picture": "design-ring-inside.png",
+          "summary": "\"38%\" inside the ring; \"190k left\" with a small \"of 500k\" beside it.",
           "pros": [
-            "Reads at a glance, and the figures fill the space beside it.",
-            "Shows what's left, which is the thing you act on."
+            "The share and the amount each said once.",
+            "The amount is the biggest thing in the popup."
           ],
           "cons": [
-            "A new shape; nothing else in the app uses a ring."
+            "Tallest of the three by one line."
           ]
         },
         {
-          "id": "bar",
-          "label": "Thick bar with figures",
-          "picture": "design-bar.png",
-          "summary": "One tall bar: the used part says \"310k used\", the free part says \"190k left\".",
+          "id": "ring-line",
+          "label": "Ring and one line",
+          "picture": "design-ring-line.png",
+          "summary": "A plain ring and one line: \"190k of 500k left\".",
           "pros": [
-            "Shortest of the three; one line carries everything.",
-            "Changing the size visibly grows or shrinks the free part."
+            "The calmest: one shape, one line."
           ],
           "cons": [
-            "When almost full or almost empty, one side's words get tight."
+            "No percentage in the popup; the ring alone shows the share."
           ]
         },
         {
-          "id": "pair",
-          "label": "Two figures",
-          "picture": "design-pair.png",
-          "summary": "\"190k left · 38%\" and \"310k used of 500k\" as two boxed figures, a thin bar under both.",
+          "id": "ring-row",
+          "label": "Ring on the size line",
+          "picture": "design-ring-row.png",
+          "summary": "A small ring with \"38%\" sits left of the 250k / 500k / 1M choice.",
           "pros": [
-            "Both numbers equally easy to read."
+            "Shortest popup.",
+            "Change the size and the ring beside it moves."
           ],
           "cons": [
-            "Tallest of the three; boxes inside a card."
+            "No amount in words, only the percentage; the count needs the status bar set to Count."
           ]
         }
       ],
-      "reopened": "You asked for the shared top card and the buttons-under-the-number layout combined, size choice right above the buttons, no label, and a new look for how much is used.",
+      "reopened": "You liked the ring but found it busy and repetitive; it said the same amount three ways. Each version here says it once.",
       "trail": [
         {
           "round": "Round 2",
@@ -322,6 +322,11 @@
           "round": "Round 4",
           "built": "The first three designs again, with the number and count on one line.",
           "said": "lets try b+c. the context-selector mar directly above the compact/clear buttons. restyle compact/clear to better match app design guide/principles. no \"size of this chat\" needed. fully restyled how \"context used so far\" is displayed"
+        },
+        {
+          "round": "Round 5",
+          "built": "Your combined layout with three looks for the usage: a ring, a thick bar, two boxed figures.",
+          "said": "dont like the context used display in any of these. i kinda like ring more than the others, but its far too bust/repetitive"
         }
       ]
     },
