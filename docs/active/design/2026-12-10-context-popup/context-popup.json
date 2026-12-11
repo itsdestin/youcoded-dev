@@ -252,7 +252,7 @@
     {
       "id": "P-3",
       "page": "How it looks",
-      "intro": "Your pick, without the box, with the last two changes. Confirm it, or say what to change.",
+      "intro": "The ring beside the size switch, the same height, showing whichever unit the status bar uses.",
       "stage": "design"
     },
     {
@@ -263,36 +263,37 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "The count under the ring was wider than the ring, and the size switch looked short beside it.",
-      "proposal": "The count drops to 9px, about the ring's width; that is the one place below the app's 11px smallest text, as you allowed. The size switch grows back taller, close to the ring's height. Both pictures have these; they differ only in the box around \"Status bar shows\".",
+      "problem": "The ring and the switch didn't line up, and the count under the ring cluttered it.",
+      "proposal": "The ring is the switch's height. With Percentage chosen below, it shows \"38%\"; with Count chosen, \"310k\" over \"500k\". Nothing sits under the ring, and both fit at the app's normal smallest text, so the 9px exception is dropped.",
       "options": [
         {
-          "id": "r6-bare",
-          "label": "Without the box",
+          "id": "r7-follow",
+          "label": "Ring follows the status bar choice",
           "recommended": true,
-          "picture": "design-r6-bare.png",
-          "summary": "Percentage / Count sits right under its heading, with no card around it.",
+          "picture": "design-r7-count.png",
+          "summary": "What you described. Shown here with Count chosen: \"310k\" over \"500k\". With Percentage chosen it shows \"38%\" (second picture).",
           "pros": [
-            "Shorter, and one less frame inside a frame."
+            "The popup and the status bar always speak the same unit.",
+            "One thing in the ring at a time; nothing under it."
           ],
           "cons": [
-            "The two parts of the popup look less alike."
+            "To see the other unit you flip the status bar choice."
           ]
         },
         {
-          "id": "r6-boxed",
-          "label": "With the box",
-          "picture": "design-r6-boxed.png",
-          "summary": "Percentage / Count sits inside its own card, like the main box.",
+          "id": "r7-percent",
+          "label": "Same, with Percentage chosen",
+          "picture": "design-r7-percent.png",
+          "summary": "The same design with Percentage chosen below: the ring shows \"38%\". Pick this only if you want the ring to ALWAYS show the percent.",
           "pros": [
-            "Matches the main box above it."
+            "The ring never changes what it says."
           ],
           "cons": [
-            "A box inside a box for a single switch."
+            "With Count chosen, the popup and the status bar disagree on the unit."
           ]
         }
       ],
-      "reopened": "Your pick, with the count about as wide as the circle and a taller size switch.",
+      "reopened": "The ring and size switch now sit side by side at the same height; inside the ring is either the percent or the count, stacked.",
       "trail": [
         {
           "round": "Round 2",
@@ -333,6 +334,11 @@
           "round": "Round 9",
           "built": "A 44 ring with \"38%\" inside and \"310k/500k\" under it; you picked the version without the box.",
           "said": "subtext is still too big. should be roughly the width of the circle. and the switcher bar should be taller so it all looks more balanced together"
+        },
+        {
+          "round": "Round 10",
+          "built": "A small ring with \"38%\" inside and a 9px \"310k/500k\" under it; a taller size switch.",
+          "said": "alright this is not working as i want. circle and switcher should be aligned side-by-side and be roughly the same height. inside the circle, we should show JUSt percent OR ##k/##k depending on whether percentage or count is selected. put the numbers above one another instead of a / between."
         }
       ]
     },
@@ -439,8 +445,8 @@
   ],
   "notes_handled": {
     "Q-7": {
-      "round": "Round 9",
-      "done": "Count shrunk to about the circle's width (9px); size switch made taller."
+      "round": "Round 10",
+      "done": "Ring and switch side by side at the same height; the ring shows percent or the stacked count, following the status bar choice."
     }
   }
 }
