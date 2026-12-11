@@ -162,3 +162,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#832 behind | Security updates: patched libraries, and an HTML preview built to freeze the app can no longer do so.
 - youcoded#833 behind | Nothing visible.
 - youcoded#834 behind | Nothing visible.
+- youcoded#835 behind | Nothing visible.
