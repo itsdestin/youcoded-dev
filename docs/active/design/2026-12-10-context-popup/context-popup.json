@@ -4,7 +4,7 @@
   "out": "context-popup.html",
   "grows": true,
   "tag": "feature",
-  "stage": "design",
+  "stage": "before",
   "retired": {},
   "steps": [
     {
@@ -293,7 +293,6 @@
           ]
         }
       ],
-      "reopened": "The ring and size switch now sit side by side at the same height; inside the ring is either the percent or the count, stacked.",
       "trail": [
         {
           "round": "Round 2",
@@ -340,7 +339,9 @@
           "built": "A small ring with \"38%\" inside and a 9px \"310k/500k\" under it; a taller size switch.",
           "said": "alright this is not working as i want. circle and switcher should be aligned side-by-side and be roughly the same height. inside the circle, we should show JUSt percent OR ##k/##k depending on whether percentage or count is selected. put the numbers above one another instead of a / between."
         }
-      ]
+      ],
+      "resolved": "You approved the ring beside the size switch, showing the percent or the stacked count to match the status bar choice.",
+      "past": "Ten rounds of designs, ending with the ring beside the size switch."
     },
     {
       "id": "D-1",
@@ -439,8 +440,324 @@
             "change": "One added Size section; the Clear warning stays on the (i) page only."
           }
         }
-      ],
-      "reopened": "Two rows changed: the popup stays at today's width, and Clear's warning line moves to the (i) page."
+      ]
+    },
+    {
+      "id": "P-4",
+      "page": "What you asked for",
+      "intro": "One row per thing you asked for, in your own words.",
+      "stage": "before"
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "What you asked for, and what you'll get",
+      "calls": [
+        {
+          "id": "live",
+          "call": "Changing the size takes effect in the open chat straight away; its next message uses the new size.",
+          "why": "Today the setting only reaches chats started after it changed.",
+          "decided": "i think we should make it apply immediatly"
+        },
+        {
+          "id": "inpopup",
+          "call": "The size is chosen in the Context popup, from the status bar chip.",
+          "why": "250k, 500k and 1M sit beside the ring.",
+          "decided": "make this setting accessible via the context popup from the status bar context chip"
+        },
+        {
+          "id": "perchat",
+          "call": "Each ChatGPT and OpenRouter chat keeps its own size, saved with it.",
+          "why": "Two open chats can run at different sizes.",
+          "decided": "each chatgpt/openrouter/native session should have its OWN stored context settings/preference that can be change from the context popup"
+        },
+        {
+          "id": "default",
+          "call": "Assistant settings → Context only sets the size new chats start at; changing it never touches a chat already started.",
+          "why": "Exactly the split you described.",
+          "decided": "the option in the assistant settings panel just serves as a default and never impacts active sessions"
+        },
+        {
+          "id": "notpicker",
+          "call": "The model picker is left as it is; the size lives only in the Context popup.",
+          "why": "You dropped the model picker idea.",
+          "decided": "nevermind on modelswitcher. just put it in context popup"
+        },
+        {
+          "id": "shrink",
+          "call": "Picking a size smaller than the chat already holds asks first, with Summarize or Cancel.",
+          "why": "Summarize shortens the chat to fit, then switches.",
+          "decided": "and probably offer summary/compaction if needed or if conversation wont fit"
+        },
+        {
+          "id": "localcard",
+          "call": "Per-chat size for models on this computer is filed as its own card for later.",
+          "why": "Local chats keep their size from Local models for now.",
+          "decided": "but add a card to eventually implement for local models"
+        },
+        {
+          "id": "polish",
+          "call": "The popup is rebuilt to the approved design: one \"Session management\" card, the ring beside the size switch, smaller Clear and Compact side by side, and the status bar choice without an outer box.",
+          "why": "The look you settled on in the design rounds.",
+          "decided": "its kinda ugly and inconsitent with the rest of hte app"
+        },
+        {
+          "id": "ring",
+          "call": "The ring shows the percent left, or the count used over the size stacked, matching the status bar choice.",
+          "why": "The ring and the size switch are the same height, side by side.",
+          "decided": "inside the circle, we should show JUSt percent OR ##k/##k depending on whether percentage or count is selected"
+        }
+      ]
+    },
+    {
+      "id": "P-5",
+      "page": "Every screen that changed",
+      "intro": "Each state of the popup. Click a picture to open it large; drag on it to comment.",
+      "stage": "before"
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "main",
+          "call": "The popup, Percentage chosen",
+          "why": "Ring with 38% beside the size switch; Clear and Compact under them.",
+          "picture": "design-r7-percent.png",
+          "before": "popup-today.png"
+        },
+        {
+          "id": "count",
+          "call": "The popup, Count chosen",
+          "why": "The ring shows 310k over 500k.",
+          "picture": "design-r7-count.png"
+        },
+        {
+          "id": "ask",
+          "call": "Picking a smaller size than the chat holds",
+          "why": "Asks inside the card: Summarize or Cancel.",
+          "picture": "design-r7-shrink.png"
+        },
+        {
+          "id": "capped",
+          "call": "A model that holds less than the chosen size",
+          "why": "1M chosen, the model holds 400k: a line says so and the ring counts against 400k.",
+          "picture": "design-r7-capped.png"
+        },
+        {
+          "id": "claude",
+          "call": "A Claude Code chat",
+          "why": "No size switch: the size and \"Set by Claude Code\".",
+          "picture": "design-r7-claude.png"
+        },
+        {
+          "id": "local",
+          "call": "A chat on a model on this computer",
+          "why": "The size, \"Set in Local models\" and a Change button that opens that page.",
+          "picture": "design-r7-local.png"
+        },
+        {
+          "id": "info",
+          "call": "The (i) page",
+          "why": "A new Size section first; the rest as today, Clear's warning included.",
+          "picture": "design-r7-info.png"
+        }
+      ]
+    },
+    {
+      "id": "P-6",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen of its own, in order.",
+      "stage": "before"
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "What happens to a chat's size",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "b-start",
+          "call": "A new ChatGPT or OpenRouter chat takes the size from Assistant settings and saves it for that chat.",
+          "why": "Saved on this computer, beside the chat's other settings."
+        },
+        {
+          "id": "b-reopen",
+          "call": "Reopening the chat later, even after a restart, uses its saved size, whatever the default is by then.",
+          "why": "So changing the default never moves an old chat."
+        },
+        {
+          "id": "b-pick",
+          "call": "Picking a bigger size in the popup switches at once: the ring and the status bar update on every screen showing the chat, your phone included.",
+          "why": "Nothing is sent to the model until your next message."
+        },
+        {
+          "id": "b-shrink",
+          "call": "Picking a smaller size than the chat holds changes nothing until you press Summarize; then the same summary as Compact runs, and the size switches when it is done.",
+          "why": "Cancel leaves the chat as it was. If the summary fails, the size stays and the card says so."
+        },
+        {
+          "id": "b-model",
+          "call": "Switching the chat's model keeps its chosen size; a model that holds less runs at its own maximum, and the popup says so.",
+          "why": "Switching back to a bigger model gives the chosen size back."
+        }
+      ]
+    },
+    {
+      "id": "P-7",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking. Change any row.",
+      "stage": "before"
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "c-old",
+          "call": "Chats started before this update take the default size the first time they are opened, then keep it.",
+          "why": "They have no saved size; guessing an older default would be wrong as often as right."
+        },
+        {
+          "id": "c-machine",
+          "call": "A chat's size is saved per computer: the same chat opened on another computer uses that computer's saved size, or its default.",
+          "why": "The same rule the chat's permission mode follows today."
+        },
+        {
+          "id": "c-reply",
+          "call": "While your assistant is replying, a bigger size can still be picked and counts from your next message; Summarize waits until the reply ends, and says so.",
+          "why": "Shortening a chat mid-reply could cut the reply off."
+        },
+        {
+          "id": "c-labels",
+          "call": "The switch keeps the round labels 250k, 500k and 1M; the ring and status bar show the exact size the chat holds.",
+          "why": "A ChatGPT chat at \"250k\" really holds 272k, the most that setting allows."
+        },
+        {
+          "id": "c-unit",
+          "call": "Percentage or Count stays one choice for every chat, as today; the ring follows it.",
+          "why": "It is an appearance choice, not a chat setting."
+        },
+        {
+          "id": "c-phone",
+          "call": "On a phone the popup fills the width with the same layout, and the size can be changed from the phone too.",
+          "why": "The phone talks to the same computer the chat runs on."
+        }
+      ]
+    },
+    {
+      "id": "P-8",
+      "page": "Checks",
+      "intro": "Checks I suggest for this build. Switch any of them off or on.",
+      "stage": "before"
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Checks to run after the build",
+      "calls": [
+        {
+          "id": "k-review",
+          "call": "A fresh reviewer reads the finished change.",
+          "why": "Looks for mistakes and anything that breaks the app's rules.",
+          "result": "run",
+          "check": "code-review",
+          "more": {
+            "does": "A reviewer who has seen none of this conversation reads the changed code and this deck, then lists anything that is wrong or could surprise you.",
+            "returns": "One status row, and each thing it found as its own row in plain words.",
+            "why": "Suggested on: this changes how big every ChatGPT and OpenRouter chat runs, and when the app summarizes it."
+          }
+        },
+        {
+          "id": "k-trace",
+          "call": "Every request row above is traced to what was built.",
+          "why": "So nothing you asked for is quietly dropped.",
+          "result": "run",
+          "more": {
+            "does": "Goes through each row on the first page and points to the screen or behaviour that delivers it.",
+            "returns": "The after-build version of the first page, each row linked to what it became.",
+            "why": "Suggested on: nine requests over many rounds."
+          }
+        },
+        {
+          "id": "k-grader",
+          "call": "A fresh grader compares the built popup with the approved pictures.",
+          "why": "Catches drift from the design you signed off.",
+          "result": "run",
+          "more": {
+            "does": "A reviewer with no context sets the real built screens beside the approved pictures and lists every difference.",
+            "returns": "A pass, or each difference as a row.",
+            "why": "Suggested on: the design took ten rounds; small drifts matter here."
+          }
+        },
+        {
+          "id": "k-tests",
+          "call": "New automatic tests: a chat keeps its own size across a restart; changing the default leaves open chats alone; shrinking asks and summarizes; a smaller model caps the size.",
+          "why": "They run on every future change, so this can't quietly break later.",
+          "result": "run",
+          "more": {
+            "does": "Adds tests for each behaviour row, sees each fail with the feature removed, then runs the app's full desktop check.",
+            "returns": "A pass or fail row with the count of tests.",
+            "why": "Suggested on: the behaviour is invisible until a chat gets long, so a test is the only early warning."
+          }
+        },
+        {
+          "id": "k-gate",
+          "call": "The done gate: this deck is finished only when you have gone through the after-build version and changed nothing.",
+          "why": "The finish line for this work.",
+          "result": "run",
+          "more": {
+            "does": "A script checks that every request has a matching built row, every check has a result, and your last pass changed nothing.",
+            "returns": "Pass or the missing piece.",
+            "why": "Always on."
+          }
+        },
+        {
+          "id": "k-ux",
+          "call": "A tester with no context tries the popup cold.",
+          "why": "Finds what a first-time user would not understand.",
+          "result": "skip",
+          "more": {
+            "does": "A reviewer who knows nothing about the feature opens the popup and says what is unclear.",
+            "returns": "A list of confusions.",
+            "why": "Off unless you want it: you shaped every part of this popup yourself, so it adds little."
+          }
+        }
+      ]
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "t-live",
+          "call": "In the practice copy of the app, open a ChatGPT chat, change its size in the popup, and send a message.",
+          "why": "I can't sign in to your accounts; the status bar should show the new size at once.",
+          "result": "todo"
+        },
+        {
+          "id": "t-shrink",
+          "call": "In a long chat, pick a smaller size and press Summarize.",
+          "why": "Only a real long chat shows whether the summary fits well.",
+          "result": "todo"
+        }
+      ]
     }
   ],
   "notes_handled": {
