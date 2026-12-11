@@ -252,7 +252,7 @@
     {
       "id": "P-3",
       "page": "How it looks",
-      "intro": "Your pick, with your changes, two ways: with and without the box around the status bar choice.",
+      "intro": "Your pick, without the box, with the last two changes. Confirm it, or say what to change.",
       "stage": "design"
     },
     {
@@ -263,8 +263,8 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "You wanted the count under the ring instead of inside it, and the ring a bit smaller.",
-      "proposal": "The ring shrinks to 44 and holds only \"38%\". \"310k/500k\" sits under it at the app's normal smallest text, so the 9px exception is no longer needed. The two pictures differ only in the box around \"Status bar shows\".",
+      "problem": "The count under the ring was wider than the ring, and the size switch looked short beside it.",
+      "proposal": "The count drops to 9px, about the ring's width; that is the one place below the app's 11px smallest text, as you allowed. The size switch grows back taller, close to the ring's height. Both pictures have these; they differ only in the box around \"Status bar shows\".",
       "options": [
         {
           "id": "r6-bare",
@@ -292,7 +292,7 @@
           ]
         }
       ],
-      "reopened": "The count moves under the ring, and the ring gets a bit smaller.",
+      "reopened": "Your pick, with the count about as wide as the circle and a taller size switch.",
       "trail": [
         {
           "round": "Round 2",
@@ -328,6 +328,11 @@
           "round": "Round 8",
           "built": "A 56 ring with \"38%\" and a 9px \"310/500k\" inside it.",
           "said": "i lied lets try putting it under ring. and make ring a bit smaller"
+        },
+        {
+          "round": "Round 9",
+          "built": "A 44 ring with \"38%\" inside and \"310k/500k\" under it; you picked the version without the box.",
+          "said": "subtext is still too big. should be roughly the width of the circle. and the switcher bar should be taller so it all looks more balanced together"
         }
       ]
     },
@@ -434,8 +439,8 @@
   ],
   "notes_handled": {
     "Q-7": {
-      "round": "Round 8",
-      "done": "Moved the count under the ring and shrank the ring to 44; the count is back at normal small text."
+      "round": "Round 9",
+      "done": "Count shrunk to about the circle's width (9px); size switch made taller."
     }
   }
 }

@@ -1,0 +1,63 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:59:32.032Z",
+ "submitted": "2026-12-11T02:07:22Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796954841197,
+   "v": "skip",
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "subtext is still too big. should be roughly the width of the circle. and the switcher bar should be taller so it all looks more balanced together",
+   "t": 1796954841197,
+   "v": "pick",
+   "pick": "r6-bare",
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:59:31Z",
+  "branch": "session/context-popup-polish",
+  "commit": "ff0ea5f07e2a41fc3c4a1f19cf3759d39f8b1ba1",
+  "spec_sha256": "5060d9c83dbca79a75a03a61dbde0432361ff2f2d5862e43dbc4212ca790fc42",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}
