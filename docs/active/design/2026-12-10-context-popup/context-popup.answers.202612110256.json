@@ -1,0 +1,112 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T02:55:09.451Z",
+ "submitted": "2026-12-11T02:56:12Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "live": true,
+    "inpopup": true,
+    "perchat": true,
+    "default": true,
+    "notpicker": true,
+    "shrink": true,
+    "localcard": true,
+    "polish": true,
+    "ring": true
+   },
+   "t": 1796957742197,
+   "v": "yes",
+   "seconds": 33,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "count": true,
+    "main": true,
+    "ask": true,
+    "capped": true,
+    "claude": true,
+    "local": true,
+    "info": true
+   },
+   "t": 1796957755468,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "b-start": true,
+    "b-reopen": true,
+    "b-pick": true,
+    "b-shrink": true,
+    "b-model": true
+   },
+   "t": 1796957758688,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "c-old": true,
+    "c-machine": true,
+    "c-reply": true,
+    "c-unit": true,
+    "c-labels": true,
+    "c-phone": true
+   },
+   "t": 1796957761393,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "golden-sunbreak",
+   "t": 1796957771815
+  },
+  "W-6": {
+   "v": "other",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "golden-sunbreak",
+   "t": 1796957771815,
+   "results": {
+    "t-live": "pass",
+    "t-shrink": "pass"
+   }
+  }
+ },
+ "built": {
+  "at": "2026-12-11T02:39:10Z",
+  "branch": "session/context-popup-polish",
+  "commit": "7728e4b822a96d122fbe07047a998e9fb848e469",
+  "spec_sha256": "272078cb12c1ec2afe9abb16f737ede6d9ceb2a939a984b0da03894a1fa838b7",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6"
+  ]
+ }
+}
