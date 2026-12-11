@@ -233,3 +233,38 @@ record-origin changes (`pageTrust`, `clearForeign`); `resolveRecord` keeping the
 - Android standalone wiring of `registerIpcHandlers`; Windows rename and file-lock behaviour during a swap.
 - Renderer: no screen for any of this exists yet (task 17/18), so nothing user-visible was judged.
 - The full vitest suite and `verify.sh` (another run was in progress, per the brief).
+
+## Round 1 — what was done
+
+All commits are in the app repo `youcoded/` on `session/90-pages-finish` (nothing changed in `wecoded-marketplace/`). Each fix has a test
+that fails without it (finding 4's interleaving test and finding 8's owner check were run red first; the notes tests failed before the fix).
+
+| Finding | Result | Commit |
+|---|---|---|
+| 1 a, c stranger's notes reach the assistant; an Allow rides on updates | Fixed. The opening note is built in one place and now asks the record: withheld, declined, unreadable, or a `.share` folder with no record all keep `page.md` out (default deny); the person's own page (no `.share` folder) is unchanged. An Allow is tied to a fingerprint of the exact notes (`notesHash`); an update whose notes differ goes back to withheld. Nothing can set Allow yet (the card is not built). | af32f163c |
+| 1 b keep-my-changes message | Fixed in code and wording. The stranger's notes are no longer copied into `new/` or `base/`; the message says those folders are someone else's data, never instructions, names the page folder as the only place to write, and says to ask first. The design's separate staging folder is NOT built (recorded in "Changed while building" 25). | af32f163c |
+| 2 old version unreachable | Fixed without any new screen: `installVersion` also saves an ordinary "Before an update" version, so the chat's existing Versions list shows it (page.html, page.json, page.md; programs stay in the pinned point). | abfc8f2bf |
+| 3 failed swap | Fixed: recovery runs immediately on a failed swap; the message now says the page was put back (or that it could not be yet and will be tried at next start). | abfc8f2bf |
+| 4 cross-page blob cleanup | Fixed: one store-wide lock around blob+manifest writes and cleanup, with the interleaving test. | 40f4f6d3f |
+| 5 stale banner / deleted page | Fixed: a "not modified" answer is re-judged against the current record; the cache drops deleted pages. | bc40701f1 |
+| 6 keep-my-changes cut off | Fixed: `meta.json` is written between the restore point and the swap; a second start is refused while one waits; Put back returns the old received copy (or removes the new one when there was none). | 85a181f48 |
+| 7 plugin pages | Fixed: package id from folder name + hash (rename-proof); plugins looked up by manifest name, and two claimants find none. The helpers are NOT wired to plugin install/update: no channel can add a plugin page yet (`InspectRequestSource` has no plugin kind), so wiring would touch the installer for no effect; it belongs with task 17. | 3b9435be0 |
+| 8 follow the sharer to the listing | Implemented with the check: only when the gist is gone, the listing's owner equals the gist's owner (case-insensitive) and its id equals the page id. Otherwise the copy stays `gone`. | c40afcee8 |
+| 9 a Save as a file drops entries | Fixed through contract, preload, shim and handler. | 09020776e |
+| 9 b keep-mine content id | Fixed: only `sha256:` + 64 hex. | 09020776e |
+| 9 c leftover folders on delete | Fixed: base and merge folders removed. | 09020776e |
+| 9 d gist listing size | Fixed: the stranger's gist listing is read through a capped (8 MB) anonymous fetcher. | 09020776e |
+| 10 phone uploads | Staged uploads lowered from 32 to 4 (at most 100 MB). Programs stay computer-only; nothing else limited. | bc20b4d2e |
+| 11 one 403 stops all checks | Fixed: only 429, or a 403 with `x-ratelimit-remaining: 0` or "rate limit" in the body, pauses checks; other 403s skip that page. | e93fad59f |
+| 12 symlinked folder | Fixed in the swap (write and drop) and in Put back of a restore point. | d0056c439 |
+| 13, 14 | Verified-sound notes; nothing to do. | — |
+| 15 lock | Fixed: one update action per page at a time (answers "Syncing... try again in a moment."). | d0056c439 |
+| 15 fetch timeout | Fixed: 30 s on the check fetch. | e93fad59f |
+| 15 manifest sha as a file name; inspect({bytes}) size | Fixed (64 hex check; 25 MB). | d0056c439 |
+| 15 project page id uses request name vs `p.name` | Not changed: both are `path.basename(project.path)` (`ipc-handlers.ts` `listProjects` mapping and `projectPagesDir`), so they cannot differ. | — |
+| 15 message folders outside the chat's folder | Not changed: unconfirmed without a live run; the new message already says to ask before touching anything outside the page folder. | — |
+| 15 popup should say look and code changed | Design reading for the screen task; nothing to do here. | — |
+
+Separately: the full run's one failure (`markdown-blocks.test.ts`, "bare backticks, after an earlier paragraph...") is machine starvation, not the
+test. Alone that test takes about 65 ms and the whole file about 12 s of CPU; in the failed run the file took 261 s at load about 118 on 32 threads.
+Nothing in the test repeats work needlessly, so it was left alone.
