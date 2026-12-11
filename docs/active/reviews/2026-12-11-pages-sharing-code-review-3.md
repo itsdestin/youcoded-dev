@@ -238,3 +238,12 @@ about content rather than route, the listing step needs to mark any page it did 
 - Re-review of items already closed in reviews 1 and 2 (update flow, restore points, notes withholding), and the full
   `ShareDesignsR2/R3/R4` drawings beyond their use in the real build.
 - The design deck rows / walkthrough answers (the brief's "broken promises" pass) were not traced; only the code was read.
+
+## Round 1 — what was done
+App repo commits (`youcoded/`, branch `session/90-pages-finish`); marketplace commit in `wecoded-marketplace/`. Design entries 52 to 56 in the technical design.
+- **#1 (blocker), #4:** fixed and tested, `05a789566`. The list now asks `pageTrust` for every page; the Share/`NOT_YOURS` rule is built on it; `tests/pages-from-someone-else.test.ts` pins that list, trust, publish-hiding and withheld notes cannot disagree; `wall-frames.test.tsx` pins the no-wall fallback (the renderer rule itself was already right).
+- **#2:** fixed, `fc5de5b50`. The compressed copy remembers a fingerprint of its source bytes; the review's flip-on-and-off case is a test.
+- **#3:** the finding was partly wrong and partly right. The reproduction had no `frame-src` on the holding page; with the real app policy http addresses were already refused, but `https:` was allowed and carried data out (2 connections per case, shown). Fixed for a phone's browser in Chromium, `0df1aa316`: four off-site cases in `wall-remote-check.cjs`, 0 connections now. Firefox and Safari not run. Android: wall off; dropping `https:` there is a condition of switching it on (entry 52).
+- **#5:** plumbing only, `559744d9a` (asked items returned, staged-copy replacement, nothing calls it). The wording/screen choice is left. Empty "What the assistant did": a label over an empty card; no picture exists.
+- **#6** `41a202126`; **#7** `1fbc7b890`; **#8** `8d645db8e` (Kotlin WebViewUrlRouterTest 27 run, 0 failed); **#9** `f3d807abc`; **#10** `1537c98b0` (app) and marketplace `2a16c51`; **#11** `2bf6999fa`; **#12** `0ab5d73ee`: fixed with tests. Not done under #12: the Worker's `Cache-Control` and per-request D1 read.
+- **#13:** unchanged by decision; written up as a known limit (entry 53). The plugin path already wrote a foreign record; pinned by a test, `773e95736`.
