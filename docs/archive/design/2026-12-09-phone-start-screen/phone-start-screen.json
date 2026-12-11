@@ -1,0 +1,179 @@
+{
+  "title": "Phone start screen: open into a fresh chat",
+  "key": "phone-start-screen",
+  "out": "phone-start-screen.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I understood",
+      "intro": "Your new direction, as I read it. Mark what holds and what does not.",
+      "stage": "understanding"
+    },
+    {
+      "id": "S-4",
+      "words": true,
+      "surface": "Opening the phone app",
+      "path": "Open the app on a phone",
+      "headline": "On phones there is no start page: the app always opens on the chat you used last.",
+      "changed": "The No active session page goes away on phones. Whatever chat you were in last is on screen when the app opens. Starting a new chat or reopening a past one is done only from the ☰ menu.",
+      "notice": "You never land on an empty page with buttons. The mascot, New session and Resume session buttons are gone on phones.",
+      "picture": "today-returning.png",
+      "caption": "Today: the page phones show with no chat open, which goes away",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-5",
+      "words": true,
+      "surface": "Opening the phone app",
+      "path": "The very first time the app is opened",
+      "headline": "The first-ever launch keeps today's Start your first session screen, because there is no last chat yet.",
+      "changed": "A brand-new user still sees the welcome heading, one line on what a session is, and the folder and model form, with the guided tour as it is today.",
+      "notice": "The same screen would also show if every past chat had been deleted, since there would again be nothing to return to.",
+      "picture": "today-first.png",
+      "caption": "Today: the first-time screen on a phone, which stays",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "Wherever the phone layout shows",
+      "headline": "This is for the phone layout only; the computer's start screen stays as it is.",
+      "changed": "The phone layout shows in the Android app and on any screen narrower than a phone-sized window (a phone browser connected to your computer, or a very narrow computer window).",
+      "notice": "A normal-width computer window keeps today's start screen with its New session form.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "What it should do",
+      "intro": "Two cases the new rule has to answer.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Opening the phone app",
+      "path": "Opening the app after it was closed or the phone restarted",
+      "headline": "When your last chat is no longer running, how does it come back?",
+      "today": "When the phone app is closed or restarted, its open chats stop, and you land on No active session. Your chats are kept and listed under Previous sessions in the ☰ menu.",
+      "checked": "Read the start-up code on 2026-12-09: the Welcome back offer to reopen chats never runs on phones.",
+      "problem": "To open on your last chat, the app has to bring back a chat that stopped.",
+      "proposal": "Show it the way Previous sessions already does: the whole conversation, ready to read, restarting only when you send a message.",
+      "options": [
+        {
+          "id": "on-send",
+          "label": "Restart when you send",
+          "recommended": true,
+          "summary": "It looks normal right away; the assistant starts when you send.",
+          "pros": [
+            "Opens instantly.",
+            "Nothing runs in the background just because you opened the app."
+          ],
+          "cons": [
+            "Your first reply takes a few seconds longer while it starts."
+          ]
+        },
+        {
+          "id": "right-away",
+          "label": "Restart right away",
+          "summary": "The app restarts the chat as it opens.",
+          "pros": [
+            "Your first reply is as quick as usual."
+          ],
+          "cons": [
+            "Every app open starts the assistant, even if you only wanted to read.",
+            "A few seconds of starting up on every open."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Closing a chat on a phone",
+      "path": "☰ menu, ✕ on the only open chat",
+      "headline": "When you close the only open chat, what shows next?",
+      "today": "Closing your only open chat takes you to the No active session page.",
+      "checked": "Read the phone menu code on 2026-12-09.",
+      "problem": "With no start page, something else has to fill the screen.",
+      "proposal": "The menu stays open (as it does now when you close a chat from it), and behind it the chat you used most recently before that one takes its place, shown the past-chat way.",
+      "options": [
+        {
+          "id": "next-recent",
+          "label": "Next most recent",
+          "recommended": true,
+          "summary": "The menu stays open; your previous chat is behind it.",
+          "pros": [
+            "Same rule as opening the app: you are always in your latest chat.",
+            "Closing a chat never shows an empty screen."
+          ],
+          "cons": [
+            "The chat behind the menu may not be the one you want next."
+          ]
+        },
+        {
+          "id": "same-chat",
+          "label": "Keep the closed chat",
+          "summary": "The chat you closed stays on screen, now as a past chat.",
+          "pros": [
+            "Nothing on screen changes."
+          ],
+          "cons": [
+            "It looks like the close did nothing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "The Resume session button",
+      "headline": "Where does reopening a past chat go?",
+      "today": "Below New session there is a Resume session button. Past chats are also listed in the ☰ menu under Previous sessions.",
+      "checked": "Photographed the phone start screen and the ☰ menu in the practice app, 2026-12-09.",
+      "problem": "A fresh chat has no obvious place for a Resume button, and the ☰ menu already does the same job.",
+      "proposal": "Drop the Resume session button on phones. Past chats stay one tap away in the ☰ menu.",
+      "options": [
+        {
+          "id": "menu-only",
+          "label": "Menu only",
+          "recommended": true,
+          "summary": "Remove the button; use the ☰ menu.",
+          "pros": [
+            "A cleaner screen.",
+            "One place for past chats, the same as when a chat is open."
+          ],
+          "cons": [
+            "Someone who never opens the ☰ menu may not find past chats."
+          ]
+        },
+        {
+          "id": "recent",
+          "label": "Show recent chats",
+          "summary": "The empty middle lists your last few chats to tap.",
+          "pros": [
+            "Past chats are visible right away."
+          ],
+          "cons": [
+            "The screen looks less like a fresh chat.",
+            "Repeats what the ☰ menu shows."
+          ]
+        }
+      ]
+    }
+  ],
+  "retired": {
+    "S-1": "You changed direction after reading the deck: the phone opens on your last chat, with no start page at all.",
+    "S-2": "You changed direction after reading the deck: the phone opens on your last chat, with no start page at all.",
+    "Q-1": "No longer needed: chats are started from the ☰ menu's New session form as today, not from a blank chat.",
+    "Q-3": "Answered in chat: the first-ever launch is the one exception and keeps its screen.",
+    "Q-4": "You changed direction after reading the deck: the phone opens on your last chat, with no start page at all."
+  }
+}

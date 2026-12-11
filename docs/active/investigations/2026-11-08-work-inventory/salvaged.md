@@ -74,19 +74,19 @@ Not copied, deliberately:
 - copied: 15 files; pictures skipped: 2; edits to existing master files (patch only): 0
 - tip: 9a7dd4384 narrow screens: one status page (decided, done, remaining); built deck pages; hub reference links #2
 
-  - `docs/active/design/2026-11-04-narrow-screens/README.md`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-2.live.answers.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-2.live.html`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-2.live.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-3.live.answers.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-3.live.html`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-3.live.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-4.live.answers.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-4.live.html`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens-4.live.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens.questions.answers.json`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens.questions.html`
-  - `docs/active/design/2026-11-04-narrow-screens/narrow-screens.questions.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/README.md`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-2.live.answers.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-2.live.html`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-2.live.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-3.live.answers.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-3.live.html`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-3.live.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-4.live.answers.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-4.live.html`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens-4.live.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens.questions.answers.json`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens.questions.html`
+  - `docs/archive/design/2026-11-04-narrow-screens/narrow-screens.questions.json`
   - `docs/active/prototypes/2026-11-05-phone-hub/README.md`
   - `docs/active/prototypes/2026-11-05-phone-hub/round-3-code.patch`
 

@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { parseCard, renderCard, createCard, loadCards, check, neededBy, slug, index, closeCard, SHIPPED } from './cards.mjs';
-import { setStage, deleteCards, combineCards } from './cards.mjs';
+import { setStage, deleteCards, combineCards, args } from './cards.mjs';
 
 function tmp() { return fs.mkdtempSync(path.join(os.tmpdir(), 'cards-')); }
 
@@ -192,4 +192,9 @@ test('check refuses the retired roadmap coming back (an old branch merging would
   assert.match(run(), /cards: 1 ok/);
   fs.mkdirSync(path.join(root, 'docs', 'roadmap'), { recursive: true });
   assert.throws(run, /old roadmap was retired/);
+});
+
+test('notice keeps every repeated --line, not just the last', () => {
+  const o = args(['notice', '829', '--group', 'new', '--line', 'one', '--line', 'two', '--line', 'three']);
+  assert.deepEqual(o.lines, ['one', 'two', 'three']);
 });

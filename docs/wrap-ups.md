@@ -1630,3 +1630,12 @@ recurred — the repetition is the data.
 - Fixes made after the fresh code review (late helper answer, name fallback) went unreviewed until Destin asked "has this all been independently reviewed" → dropped: CLAUDE.md already requires a fresh review before landing; I had not re-run it after the last fixes.
 - The review deck's server was stopped by the memory-pressure reaper while idle → dropped: environment; `serve --no-build` restarted it on the same port.
 - deleted/merged: the deck moved to `docs/archive/design/2026-12-04-cc-workflows-messaging/`; the scratch master-base worktree removed.
+
+## 2026-12-10 — phone navigation: tab bar, rising drawer, swipe-open, browser Back, keyboard and Projects flicker (session/narrow-screen-proposals, app + workspace)
+- A backup push silently went to the wrong repo (a `cd ../..` inside a compound command), so the phone build came from the previous commit and was reported as the new one; Destin caught it ("the drawer didnt update?") → applied: `scripts/android-install-test-copy.sh --build` refuses when this computer's branch is ahead of GitHub (proven on an unpushed probe branch). [one wasted 25-minute phone build, one wrong report]
+- RECURRED (2026-12-04, 2026-12-07, 2026-12-10 ×2): `./gradlew test` stops at `buildRuntimeDebug` on the Alpine pin → applied: CLAUDE.md's command now skips the runtime tasks (154 JVM tests ran); paragraph trimmed to stay under its word cap.
+- Frame-by-frame diffs of Destin's screen recordings located both flickers (Projects drew a no-project layout for one frame; the chat scroller clipped the last message for ~130 ms as the keyboard closed) in a few calls each → no change: ad-hoc ffmpeg + PIL was enough.
+- Full-screen Games showed the chat through it in floating-chrome themes since the places work; only the final wrap-up pictures caught it → dropped: the final picture sweep is the step that exists to catch this, and did.
+- A verify run overlapped my deliberate break-test and reported the new test as load-sensitive → dropped: my slip (break-test only while no verify runs).
+- deleted/merged: CLAUDE.md's Android paragraph tightened (net no growth); none deleted beyond that (looked: nothing read this session was obsolete).
+- RECURRED (2026-12-07, card #19): `cards.mjs notice --line a --line b --line c` kept only the last line (the header usage names `--line` alone; `--line2/--line3` were only in the help) → applied: repeated `--line` is kept (`cards.test.mjs`, red without the fix). [1 wrong release entry, 2 extra calls]
