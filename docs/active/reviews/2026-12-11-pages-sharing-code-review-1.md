@@ -239,3 +239,34 @@ Not ready to build the screens on. Fix blockers 1-3 and the should-fix items 4-9
 id, Add atomicity, version counter and program-set hash are otherwise sound, and own pages are unchanged on the
 desktop path. Disagreement with the approved design (one line): `origin:'local'` for a stranger's code in "Create
 your own" (2.4, c-own) is the design's own hole, not just an implementation slip.
+
+## Round 1 — what was done
+
+Every finding was re-verified (the three timing findings by a test that hung before the fix; the rest by a failing test or by reading the code at the quoted lines, which had not moved in tasks 11-16). None was wrong. App repo `youcoded/` commits are named by their short id; `wecoded-marketplace/` ones are marked (mkt). Newer modules (page-updates, page-swap, page-update-apply, page-update-chat, page-parts, sharing-service) repeated three of the mistakes and were fixed with the same commits: they all read gists through `readGistPackage` (finding 1), the update path built its own listing URL (finding 10), and `sharing-service` published on a `null` record (finding 13).
+
+| # | Result |
+|---|---|
+| 1 | Fixed in 9a33e4683. Chunk count (5) and declared sizes are checked before any fetch, each body is cut at 8 MiB and the total at 38 MB while downloading (`makeRawFetcher` takes a per-call cap and checks `content-length` first). Tests: 300-file listing, 6 chunks, summed sizes, a lying small `size` with a huge body. |
+| 2 | Fixed in cd911b96d, by the owner's decision: `foreign:true` on a Create-your-own copy keeps the acknowledgement, the program-set hash and the scrubbed environment until the first recorded program approval; the program-set hash stays after that (lineage), so nothing is asked twice. Design 2.4 text updated and recorded under "Changed while building" (20 to 24). The old test that pinned the hole was rewritten. |
+| 3a, 3b, 3c | Fixed in 59596e5 (mkt). Modes come from `tree(sha)`; a new id needs a positive `null` from `baseOwners` (any throw or non-answer is no-merge); `added`x2 for new, `modified`x2 for existing; every read pinned to one sha, head re-read right before merge, merge pinned to it. A->B->A test added. |
+| 4 | Fixed in 9853db871. `authorization`, JWT (`eyJ`, bounded, lookbehind) and the line counter (binary search) are linear; 2 MB adversarial tests for every shape under 1 s (they hung before). The same JWT fix reaches bug-report redaction. |
+| 5 | Fixed in 9853db871: PEM private keys (whole body redacted), Stripe live and webhook, SendGrid, npm, GitLab in `SECRET_SHAPES`; `credentials-in-url` blocked pattern. Look-alike text is tested not to match. Not done: the side note about a page's own `// authorization: see docs` comment (it stays blocked; making it asked-tier is a product choice). |
+| 6a, 6b | Fixed in 21536c4f5. A lone valid copy is written as `record.json` first, an unparsable copy is never deleted, re-derive keeps the link, listing, merged history and larger version, and also where a stranger's page came from. Junk in a synced `history` is cleaned (counter never NaN). |
+| 7 | Fixed in 9a33e4683 (manifest layout, one atomic swap, reader retries once). Test reads at every step of an update and after a mid-update failure. Not done: offering "make a new link" when the sharer deleted the gist (`LINK_GONE` on publish) is a screen change. |
+| 8 | Fixed in 266e4347d and 8b73a8d (mkt): only a comment by `github-actions[bot]` that starts with the checker marker is shown. |
+| 9 | Fixed in 1690aee2e: sha256 of each program file kept at prepare and compared after the assistant; `customIcon` re-checked with `parsePageCustomIcon`; `prepId` validated in `prepareCopy`. |
+| 10a, 10b | Fixed in 266e4347d: the commit must be 40 hex and the id a package id before a URL is built (Add and the update path); `listingFiles` checks id and content id against the bytes; 40 MB read cap for `package.page`, the cap error is `TOO_BIG`. |
+| 11 | Fixed in 1690aee2e (app) and 5a10b26 (mkt): `pathCollision` in both validators, in `prepareCopy`, with four shared fixture cases. |
+| 12 | Fixed in cd911b96d: the own copy is `notes:'withheld'` too. |
+| 13 | Fixed in cd911b96d and 2b2ddb696: `pageTrust` (unreadable record or a `.share` folder with no record = foreign; only no `.share` = own), read once per page in the listing, publishing refuses on an unreadable record. |
+| 14 | Fixed in 1690aee2e (app) and 5a10b26 (mkt): container-count pre-scan (2,000,000 for the package, 200,000 for `page.json`), depth check on `page.json`. The 27 MB `[]` case is refused in well under a second. |
+| 15 | Fixed with the findings they belong to (check-pr tests, the rewritten Create-your-own test, gist cap tests, a 20 MB listing through `makeRawFetcher`, `resolveRecord` single copy) and in 6dfdc02f2 (base branch each `forkPublish` caller passes is pinned). |
+| 16 | `.gitattributes` `pages/** -text` added (f3d2c82, mkt) with a test. Open question for Destin: the remote-door change (a phone cannot approve ANY page that has a waiting program line, and the refusal comes before the page's other lines are recorded) was left as built; say if a phone should still be able to allow the non-program lines. |
+| 17 | Not changed. Plausible but it is a product choice: a value the address check refuses would show on the card as a refused address. Needs Destin. |
+| 18 | Partly fixed in 1690aee2e: name 80 and description 500 caps (prepare shortens and lists it), file reads through a linked folder refused. Not changed, by design: project names and automation folder paths still travel (the popup lists them), and unknown `page.json` keys still travel (needs the list of keys real pages use). |
+| 19 | Fixed in 4db6270d9: at most 4 staged inspections. |
+| 20 | Fixed in 4db6270d9: the listing is read at the PR's merge commit. |
+| 21 | Not changed: refusing a reserved word anywhere in a name, or Cyrillic look-alikes, changes what people may call a page; needs Destin. |
+| 22 | Fixed in 4db6270d9 and f3d2c82 (mkt): the always-true `exists` check, a bad `minApp` is refused, Windows folders in the scrubbed environment. Not done: sweeping old `.add-*` folders, `NEEDS_NEWER_APP` for unknown connection kinds, merging the three mappers/state machine. |
+
+Verify failures (not flakes): the LOOK-ALIKE between `pages/page/page-home#media-group` and `#group` was both screens photographed while the Home page still said "Loading your rooms...", because the app's own mark shows before the page's first fetch answers; each now waits for what proves its own state (`.mv-tog`, `.glist`) (8527ba100). The `comment-box-markdown` step 2 failure was a fixed 800 ms wait for the first comment's highlight redraw, which clears the selection and closes the menu; the check now waits until the document is quiet, and selects again if the menu did not open (8527ba100).

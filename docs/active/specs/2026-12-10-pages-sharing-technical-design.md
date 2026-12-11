@@ -279,6 +279,7 @@ Two files, both small, both JSON:
      source: {kind:"catalog",id} | {kind:"gist",id,owner} | {kind:"file"} | {kind:"plugin",pluginId,part} | null,
      contentId, displayVersion, installedAt,                       // what was received
      basedOn?: {id, version, contentId},
+     foreign?: boolean,                                             // a "Create your own" copy whose code is still a stranger's (review 1 #2)
      dismissed?: contentId,                                         // "Keep mine" for that version
      pending?: { contentId, checkpointAt },                         // an update swap in progress (3.9)
      share?: { version, lastContentId, mode:"link"|"public",        // what THIS person published
@@ -292,8 +293,14 @@ Two files, both small, both JSON:
    **Race with sync (review 13):** the record syncs but the files may arrive in another order. Rules:
    the record is written **last** in every swap; "unchanged" means files hash to `record.contentId`
    **or** to `record.pending.contentId`; a sync conflict copy of `record.json` is resolved by taking
-   the one whose `contentId` matches the files on disk, and if neither does the record is dropped
-   and re-derived from the files (`origin:"local"`, no source) rather than guessed. A merge or update
+   the one whose `contentId` matches the files on disk, and if neither does the `contentId` is
+   re-derived from the files rather than guessed, **keeping everything else that matters** (review 1 #6):
+   `origin`/`source`/`basedOn`/`foreign` of the most restrictive copy (a stranger's page never becomes
+   "mine" because two computers disagreed), and the sharer's `share` (link, listing, the larger version,
+   merged `history`). Only a copy that was read as a valid record is ever deleted, and a lone valid copy
+   is written as `record.json` first. **Trust is read by `pageTrust`:** a record that exists but cannot be
+   read, or a `.share` folder with no record, counts as a stranger's; only "no `.share` folder" is the
+   person's own. A merge or update
    started while files and record disagree waits until they agree (the banner says "Syncing...").
 2. **`<userData>/page-bases/<sha1(pageId)[:20]>/`**: the pristine received package, per computer.
    Needed to tell "your copy changed" (current files vs `contentId`, needs no base) and to merge
@@ -547,7 +554,13 @@ deferred "someone else's page.md" decision; wording is Destin's to edit last).
 inspect and validation, writes the copy under a new id (`<slug>-<suffix>`), records
 `basedOn {id, version, contentId}`, and **no `source`**, so it never receives the original's updates
 (the deck: "no longer gets the original's updates unless you ask"). The listing and Page settings show
-"Originally forked from: X" from `basedOn`.
+"Originally forked from: X" from `basedOn`. **Safety provenance (review 1 #2, owner decision 2026-12-11):**
+the copy is `origin:"local"` (it is the person's page to publish, `basedOn` makes it publishable) but
+carries `foreign:true`, so for everything safety-related it is still the stranger's code: a program line
+needs the acknowledgement tick, the program-**set** hash is used (a changed helper is noticed), the
+program runs with the scrubbed environment, and `page.md` is `notes:'withheld'`. The first program
+approval that is recorded (`approve` with a waiting program line) sets `foreign:false`; the program-set
+hash stays because `basedOn` is lineage, so no approval is invalidated by clearing it.
 
 **A page inside a Plugin** (`page-parts.ts`): a plugin lists pages as `pages/<slug>/{page.html,
 page.json,...}`. The folder is **not copied raw**: it goes through the same `package-format` builder
@@ -1288,3 +1301,11 @@ Build order was renumbered: spikes S1-S3, then tasks 1-24 (old tasks 24 "ending 
 17. **Channels (task 16).** Twelve requests and one push (`pageshare:update-changed`), more than the design named: `discard`, `package-bytes`, `choose-file`, `upload`, `updates`, `keep-changes` were added so every call the screens need exists. All twelve are open to a paired phone (the owner's decision). `choose-file` and `save-file` are **not** `desktopOnly`; they answer a phone with `USE_UPLOAD` / `USE_PACKAGE_BYTES` without opening a window on the computer, and a phone saves the file itself from `package-bytes` (base64). **`wall:open` / `wall:close` do not exist until task 18**, so their fixture lines are added with them (the fixture note says so). No Kotlin entry was needed (nothing here is phone-only; the Android app runs this table).
 18. **Two safety rules added in main that the design only implied (task 16).** A page whose record says it came from elsewhere (`origin != local` and no `basedOn`) cannot be published: its package id is someone else's (`NOT_YOURS`; "Create your own" makes it the person's). A key in the page answers `SECRET_FOUND` before any other check. While a listing is only `submitted` the private link stays in the record (the gist is deleted only once the listing is confirmed live).
 19. **Not done in this batch (task 16).** The assistant's wording pass of the Share popup (design 3.1 step 3) is not run by `prepare`; the deterministic re-check (`revalidateStaging`) runs at publish and save, so the pass can be added in task 17/23 without weakening anything. "Save as a file" does not advance the sharer's version counter (it records no share state), so a file saved before a link is shared can carry the same number as different later content; fixing it needs a `share.mode` for "file only" (cheap, but a record-shape change to be decided with the screens). Startup runs the first update check 60 seconds after launch, then looks hourly whether a day has passed.
+
+**Round 1 code review fixes, 2026-12-11 (`docs/active/reviews/2026-12-11-pages-sharing-code-review-1.md`).**
+
+20. **Gist layout changed to a manifest (finding 7 and 1).** A private link now holds chunk files named `package.<12-hex revision>.NNN` and a small `manifest.json` `{v:1, contentId, chunks:[...]}`. An update writes the new chunks beside the old, then ONE request swaps the manifest and removes every old chunk, so a reader sees the whole old page or the whole new one. Readers follow the manifest (a gist with no manifest is still read as the old `package.NNN` layout), refuse more than 5 chunks or more than 38 MB declared before fetching anything, cut each body at 8 MiB and the running total at 38 MB while downloading, and read once more by themselves if the revision moved mid-read. A package whose content id disagrees with the manifest is read once more, then refused as not a page.
+21. **`foreign` flag and `pageTrust` (finding 2, 12, 13).** See 2.4: the record gained `foreign`, `originOf` was replaced by `pageTrust` (`foreign` for the acknowledgement and scrubbed environment, `setHash` for the program-set hash), and an unreadable record is foreign. Publishing refuses (`NOT_YOURS`) when the record is unreadable and a `.share` folder exists.
+22. **PR guard contract (finding 3).** `runCheck`'s API is now `headSha()`, `listFiles(sha)`, `tree(sha)` (modes come from the git tree, the files API has none), `blob(path, sha)`, `baseOwners(id)` (an owner, or `null` ONLY for a clean "no such page"; it must throw on any other failure), `merge(sha)`. Every read is pinned to the one sha captured first; the head is re-read immediately before merging and any movement is no-merge. A new id must be `added` x2, an existing one `modified` x2. Every comment the checker writes starts with `<!-- youcoded-page-check -->`; the app shows a rejection reason only from a comment by `github-actions[bot]` carrying that marker.
+23. **More validator rules in both twins (findings 11, 14, 18, 22).** A path that is also a folder of another (`a.js` + `a.js/b.js`), more than 2,000,000 JSON containers in the package or 200,000 in `page.json`, `page.json` deeper than 21, a name over 80 or description over 500 characters (prepare shortens them and lists "Shortened the name/description"), and a `minApp` that is not `x.y.z` are refused. Four shared fixture cases were added to `package-cases.json` in both repos.
+24. **Smaller changes.** New secret shapes (PEM private keys, Stripe live/webhook, SendGrid, npm, GitLab) in `secret-shapes.ts` and `credentials-in-url` in the scanner; the JWT shape needs a lookbehind and bounds, the line counter is a binary search; listing URLs are built only from a 40-hex commit and a package id; `package.page` reads may be 40 MB and the cap error is `TOO_BIG`; the listing is checked at the PR's merge commit, not the cached branch; the assistant's edits may not change a program file (sha256 per file) and `customIcon` is re-validated; staged inspections are capped at 4; the scrubbed environment keeps the Windows folder variables.
