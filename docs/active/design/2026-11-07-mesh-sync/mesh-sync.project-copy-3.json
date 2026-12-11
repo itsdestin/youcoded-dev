@@ -1,0 +1,832 @@
+{
+ "title": "Syncing a project to this device: built screens and open questions",
+ "key": "mesh-sync-project-copy-3",
+ "out": "mesh-sync.project-copy-3.html",
+ "build": "after",
+ "images": "images-project-copy-3/mesh-sync.project-copy-3",
+ "runs": {
+  "today": "../../../../scratch/pc3-shots"
+ },
+ "labels": {
+  "today": "Built app"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "page": "What you asked for, and what you got",
+   "intro": "Every row is a real screen of the built app, not a drawing. Tick a row that is right; use the pencil on one you want changed. All wording is still draft: you edit it last, on page 7."
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "popup",
+     "call": "The popup has 'Continue on this device' as the main button, and 'Sync this project here first' under it. When the other device is off, the second button is greyed and says why on hover.",
+     "why": "Shown on page 2. The hover hint sits over the main button, which you may not like.",
+     "decided": "refine copy though... 'Continue on this device'. this should be a hover tooltip over the button."
+    },
+    {
+     "id": "card",
+     "call": "Pressing it opens one card: what is missing, why, and the space needed against the space free.",
+     "why": "Shown on page 2. If there is not enough space, a red notice appears in the card with Try again.",
+     "decided": "Q-4: picked one card"
+    },
+    {
+     "id": "bar",
+     "call": "While copying, a strip above the message box shows the bar and the sizes, with a Stop button. The bottom 'you can keep chatting' line is gone.",
+     "why": "It starts with no sizes, then shows them, then fills to 100% while the last steps finish.",
+     "decided": "remove the bottom \"you can keep chatting\" line"
+    },
+    {
+     "id": "wait",
+     "call": "If the other device goes off, the strip says 'Waiting for <device>' and carries on by itself from where it stopped. It never starts over.",
+     "why": "Tested live, including after quitting this app.",
+     "decided": "the \"phone turned off\" midway case shouldnt fully restart the download from scratch"
+    },
+    {
+     "id": "done",
+     "call": "When it is all here the strip becomes one line, with no bar: '<Project name> sync is complete. The assistant may now access this project's files'.",
+     "why": "Your own sentence.",
+     "decided": "Project name sync is complete. The assistant may now access this project's files. with no loading bar all in one line"
+    },
+    {
+     "id": "switch",
+     "call": "The chat switches by itself. Claude then asks its normal 'Trust this folder?' question. If you answer No, the chat comes back as it was, with a Try again.",
+     "why": "If the assistant is mid-reply, the switch waits for that reply (not seen live yet).",
+     "decided": "Q-6: picked the chat switches by itself"
+    },
+    {
+     "id": "stop",
+     "call": "Stop: one grey line, 'Copy stopped. Nothing was kept. The project is still on <device>.' You are back in the chat.",
+     "why": "Nothing half-copied is kept.",
+     "decided": "S-5: Holds"
+    },
+    {
+     "id": "stay",
+     "call": "After the copy the project stays in sync between your devices, both ways: new files, edits and deletes travel.",
+     "why": "Tested live: 2 to 9 seconds each way; a file edited on both keeps both copies.",
+     "decided": "this isn't just a one-time \"copy over the files\". this should actually enable sync for the project going forward"
+    },
+    {
+     "id": "na",
+     "call": "'(Not Available)' sits next to the project name on Resume rows and the session preview, and nothing else is added. Short names are never cut.",
+     "why": "Shown on page 2.",
+     "decided": "\"(Not Available)\" next to the folder name is the only mark"
+    },
+    {
+     "id": "same",
+     "call": "It works the same as the existing sync: the project's history travels; secret files, files over 50 MB and files the project can rebuild stay behind.",
+     "why": "Nothing of its own is left out or added.",
+     "decided": "this should literally be the same as enabling the existing sync feature for a project"
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "page": "Every screen that changed",
+   "intro": "Real pictures of the built app, computer on the left and phone on the right. Click one to open it large; drag on it to comment on a part."
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "offer",
+     "call": "The popup with both buttons",
+     "why": "'Continue on this device' main, 'Sync this project here first' quieter.",
+     "picture": "images-project-copy-3/offer.png"
+    },
+    {
+     "id": "off",
+     "call": "The second button greyed, with the reason on hover",
+     "why": "Phone: no hover, so the reason shows on a long press (not pictured).",
+     "picture": "images-project-copy-3/offer-off.png"
+    },
+    {
+     "id": "confirm",
+     "call": "The one-card confirmation",
+     "why": "Needed against free space, with a bar.",
+     "picture": "images-project-copy-3/confirm.png"
+    },
+    {
+     "id": "nospace",
+     "call": "The same card when there is not enough space",
+     "why": "Red notice with Try again; the main button is greyed.",
+     "picture": "images-project-copy-3/confirm-nospace.png"
+    },
+    {
+     "id": "preparing",
+     "call": "Strip: starting, no sizes yet",
+     "why": "Spinner and an empty bar.",
+     "picture": "images-project-copy-3/preparing.png"
+    },
+    {
+     "id": "copying",
+     "call": "Strip: copying, with sizes",
+     "why": "Bar, sizes in line, Stop.",
+     "picture": "images-project-copy-3/copying.png"
+    },
+    {
+     "id": "checking",
+     "call": "Strip: finishing the last steps",
+     "why": "Full bar, no sizes.",
+     "picture": "images-project-copy-3/checking.png"
+    },
+    {
+     "id": "waiting",
+     "call": "Strip: waiting for the other device",
+     "why": "Resting dot instead of the spinner; carries on by itself.",
+     "picture": "images-project-copy-3/waiting.png"
+    },
+    {
+     "id": "done",
+     "call": "Strip: finished, one line",
+     "why": "No bar.",
+     "picture": "images-project-copy-3/done.png"
+    },
+    {
+     "id": "latedone",
+     "call": "Finished while the assistant is still replying",
+     "why": "The files switch on when the reply ends.",
+     "picture": "images-project-copy-3/done-late.png"
+    },
+    {
+     "id": "stopped",
+     "call": "Strip: you pressed Stop",
+     "why": "One grey line.",
+     "picture": "images-project-copy-3/stopped.png"
+    },
+    {
+     "id": "nospacefail",
+     "call": "Strip: no space",
+     "why": "Red notice with Try again.",
+     "picture": "images-project-copy-3/nospace-failed.png"
+    },
+    {
+     "id": "held",
+     "call": "Strip: files that need approval",
+     "why": "The copy refuses a project whose settings files changed on the other device.",
+     "picture": "images-project-copy-3/held.png"
+    },
+    {
+     "id": "failed",
+     "call": "Strip: a reason the app cannot name",
+     "why": "The app's general error, no invented cause.",
+     "picture": "images-project-copy-3/failed.png"
+    },
+    {
+     "id": "na",
+     "call": "Resume rows: (Not Available)",
+     "why": "Next to the project name; short names kept whole, long ones cut before the label.",
+     "picture": "images-project-copy-3/notavail.png"
+    },
+    {
+     "id": "napreview",
+     "call": "Session preview: (Not Available)",
+     "why": "Same mark.",
+     "picture": "images-project-copy-3/notavail-preview.png"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "p3",
+   "page": "Behind the scenes",
+   "intro": "What happens, in order, that has no screen of its own."
+  },
+  {
+   "id": "W-3",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "What happens from the second button on",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "You press 'Turn on sync and copy'. The popup closes and the chat opens at once, as it does with 'Continue on this device'.",
+     "why": "The assistant answers but cannot see the project's files yet."
+    },
+    {
+     "id": "s2",
+     "call": "The other device sends the project into the same place under your home location on this device. You are not asked where.",
+     "why": "If a project with that name is already there, you are asked 'Is this the same project?' first."
+    },
+    {
+     "id": "s3",
+     "call": "If the other device goes off, the copy waits and carries on from where it stopped. This also holds after you quit and reopen the app.",
+     "why": "Only Stop or no space ends it."
+    },
+    {
+     "id": "s4",
+     "call": "When everything is here the chat switches by itself, once any running reply has ended.",
+     "why": "Claude's own 'Trust this folder?' question appears as usual."
+    },
+    {
+     "id": "s5",
+     "call": "From then on the project syncs both ways, like any project with sync turned on.",
+     "why": "Edits take a few seconds. A file edited on both devices keeps both copies, named with the device and the date."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "p4",
+   "page": "Choices I made",
+   "intro": "Things you could notice that nobody asked me about."
+  },
+  {
+   "id": "W-4",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "If another copy is already running, this one shows 'Waiting for its turn' and starts by itself.",
+     "why": "So two copies never fight over the connection."
+    },
+    {
+     "id": "c2",
+     "call": "After a restart of the app a half-finished copy picks itself up again, and shows the strip.",
+     "why": "So you never have to remember it."
+    },
+    {
+     "id": "c3",
+     "call": "If the other device will not share the project's location, or the chat is gone from your list, nothing is copied and a plain sentence says so.",
+     "why": "No cause is guessed."
+    },
+    {
+     "id": "c4",
+     "call": "Only Claude chats switch by themselves. Any other kind says 'To use its files, open this chat again from the Resume list.'",
+     "why": "The other kinds cannot be switched in place."
+    },
+    {
+     "id": "c5",
+     "call": "If the project's files will not let the chat switch, the chat stays open as before and says the project is here but the chat could not switch.",
+     "why": "Wording needs your eye: it also appears when you answer No to the trust question."
+    },
+    {
+     "id": "c6",
+     "call": "A project already on this device with the same name is never overwritten.",
+     "why": "Nothing was copied and nothing was changed."
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "page": "Checks",
+   "intro": "Tested live on two copies of the app on this computer. Honest list of what passed and what has not been seen."
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "Tested live on two copies of the app",
+   "calls": [
+    {
+     "id": "t1",
+     "call": "The copy resumed from the same point after the other device went off, and again after this app was quit and reopened.",
+     "why": "Never started over.",
+     "result": "pass"
+    },
+    {
+     "id": "t2",
+     "call": "Edits travel both ways in 2 to 9 seconds each; deletes travel too.",
+     "why": "Both directions.",
+     "result": "pass"
+    },
+    {
+     "id": "t3",
+     "call": "A file edited on both devices at once kept both copies (named with the other device and the date).",
+     "why": "Nothing lost.",
+     "result": "pass"
+    },
+    {
+     "id": "t4",
+     "call": "A device that was off caught up when it came back.",
+     "why": "Carries on by itself.",
+     "result": "pass"
+    },
+    {
+     "id": "t5",
+     "call": "Switching the chat while a long reply is running.",
+     "why": "Not seen live.",
+     "result": "todo"
+    },
+    {
+     "id": "t6",
+     "call": "The strip coming back after reopening the app mid-copy.",
+     "why": "Not seen live.",
+     "result": "todo"
+    },
+    {
+     "id": "t7",
+     "call": "Android and the phone.",
+     "why": "Only the drawings of the phone layout were checked.",
+     "result": "todo"
+    },
+    {
+     "id": "t8",
+     "call": "A real second computer over the internet.",
+     "why": "Both copies were on one computer.",
+     "result": "todo"
+    }
+   ]
+  },
+  {
+   "id": "W-7",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "The popup, the one card and the strip are as drawn and approved.",
+     "why": "As drawn and approved.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "The strip's bottom 'you can keep chatting' line is gone.",
+     "why": "You asked for it.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "A copy that is interrupted waits and continues instead of starting over.",
+     "why": "You asked that it never restart.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b4",
+     "call": "The finished line is your own sentence, on one line with no bar.",
+     "why": "You wrote the sentence.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b5",
+     "call": "The project keeps syncing after the copy, and carries exactly what the existing sync carries.",
+     "why": "You asked it to be the existing sync.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "p6",
+   "page": "Questions",
+   "intro": "Eight things still open. Seven need your word; the last is only so you know it is not forgotten."
+  },
+  {
+   "id": "Q-1p",
+   "words": true,
+   "surface": "Sync problems",
+   "path": "Continue here, then the second button",
+   "headline": "Three proposed places for a sync problem (drawings, not built)",
+   "calls": [
+    {
+     "id": "mark",
+     "call": "Quiet mark under the project, and a list",
+     "why": "Computer, the list, then phone.",
+     "picture": "images-project-copy-3/q1a.png"
+    },
+    {
+     "id": "notice",
+     "call": "A floating notice that stays until closed",
+     "why": "The app's own notice, with See details.",
+     "picture": "images-project-copy-3/q1b.png"
+    },
+    {
+     "id": "line",
+     "call": "An amber line above the message box",
+     "why": "Only in that project's chats.",
+     "picture": "images-project-copy-3/q1c.png"
+    }
+   ],
+   "gallery": true,
+   "context": true
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Sync problems",
+   "path": "Syncing a project",
+   "headline": "Where should a sync problem show up?",
+   "today": "Nothing. A file too big to sync, a project that went missing, an update that never arrived and a large deletion that is waiting all go only into a log you cannot see.",
+   "problem": "Sync could quietly stop working for one project and you would not know until a file you expected was missing.",
+   "proposal": "Show it where the app already shows things that need you: the three pictures above are proposals.",
+   "options": [
+    {
+     "id": "mark",
+     "label": "Quiet mark and a list",
+     "pros": [
+      "Calm: same look as the dots in Settings",
+      "Never interrupts"
+     ],
+     "cons": [
+      "Easy to miss for days"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "notice",
+     "label": "Floating notice",
+     "pros": [
+      "You cannot miss it"
+     ],
+     "cons": [
+      "It interrupts",
+      "Many problems mean many notices"
+     ]
+    },
+    {
+     "id": "line",
+     "label": "Line in the chat",
+     "pros": [
+      "Right where you work"
+     ],
+     "cons": [
+      "Only seen in that project's chats",
+      "Takes room above the box"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Disk space",
+   "path": "Syncing a project",
+   "headline": "A synced project takes about three times its size on each device. Keep that?",
+   "today": "The card says 'About X needed' using the real number.",
+   "problem": "The files, plus two hidden copies of the project's history, are on every device. A 2 GB project takes about 6 GB; a phone may run out.",
+   "proposal": "Keep it now and show the true number; shrink it to about twice the size later.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep now, shrink later",
+     "pros": [
+      "Nothing more to build",
+      "The card is honest, so there is no surprise"
+     ],
+     "cons": [
+      "Big projects need a lot of room",
+      "Phones fill up sooner"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "shrink",
+     "label": "Shrink first",
+     "pros": [
+      "Less space used from day one"
+     ],
+     "cons": [
+      "More work before this can ship",
+      "Delays everything after it"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Big files",
+   "path": "Syncing a project",
+   "headline": "Files over 50 MB never sync. Keep that limit?",
+   "today": "Same limit as the existing sync. A file that grows past it is removed from the other device; it stays on the device that has it.",
+   "problem": "Videos, datasets and design files over 50 MB do not travel. Everything counts three times on disk.",
+   "proposal": "Keep 50 MB for now; the problem list (Q-1) says which file was left out.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep 50 MB",
+     "pros": [
+      "Same as the existing sync",
+      "Fast, small on phones"
+     ],
+     "cons": [
+      "Large files stay on one device"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "raise",
+     "label": "Raise it to 200 MB or 1 GB",
+     "pros": [
+      "Videos and datasets can travel"
+     ],
+     "cons": [
+      "Slower",
+      "Three times the disk",
+      "Phones may not have room"
+     ]
+    },
+    {
+     "id": "ask",
+     "label": "Ask per file",
+     "pros": [
+      "You decide each time"
+     ],
+     "cons": [
+      "More questions, one more screen"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Deleting",
+   "path": "Syncing a project",
+   "headline": "A file deleted on one device vanishes from the other within seconds, with no way back. What should happen?",
+   "today": "Deleting a few files on one device deletes them on the other in seconds. A deletion of more than half a project (and over 20 files) is held for a minute first.",
+   "problem": "There is no screen to get a file back. It only exists inside the hidden history.",
+   "proposal": "Put deleted files in the receiving device's own trash, if that can be done. It needs an engineering check first.",
+   "options": [
+    {
+     "id": "trash",
+     "label": "Use the device's trash",
+     "pros": [
+      "Familiar: you already know where to look",
+      "No new screen"
+     ],
+     "cons": [
+      "Needs checking on each system",
+      "Not yet known to work everywhere"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "list",
+     "label": "A 'Recently deleted' list in the app",
+     "pros": [
+      "One place for every device"
+     ],
+     "cons": [
+      "A new screen to build and keep up"
+     ]
+    },
+    {
+     "id": "asis",
+     "label": "Leave it as it is",
+     "pros": [
+      "Nothing to build"
+     ],
+     "cons": [
+      "A wrong delete cannot be undone by you"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Sync stopped",
+   "path": "Syncing a project",
+   "headline": "If a clean-up tool wipes a project's hidden history, sync stops and never restarts by itself. What then?",
+   "today": "The project stops syncing and nothing tells you.",
+   "problem": "The app cannot tell a wiped project from a different project in the same place, so it must not guess.",
+   "proposal": "A 'Set up sync again' button in the problem list (Q-1) that you press yourself.",
+   "options": [
+    {
+     "id": "button",
+     "label": "'Set up sync again' button",
+     "pros": [
+      "You decide",
+      "Safe"
+     ],
+     "cons": [
+      "One more step for you"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "auto",
+     "label": "Rebuild by itself",
+     "pros": [
+      "No effort"
+     ],
+     "cons": [
+      "Could join the wrong project",
+      "Cannot be undone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Syncing a project",
+   "headline": "A copy of a synced project made by hand does not sync; only the original does. Fine?",
+   "changed": "If you duplicate a project's location by hand, the duplicate is refused for syncing. Two places syncing the same project would fight.",
+   "notice": "You will see a plain sentence saying why, with the same problem list as above.",
+   "yes": "Holds",
+   "no": "Change"
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Settings files",
+   "path": "Syncing a project",
+   "headline": "Some project files change how your assistant or editor behaves. Copy them like any other file?",
+   "today": "A copy refuses a project whose such files were changed on the other device, and says so (the 'files that need approval' strip on page 2). That approval step is not built yet.",
+   "problem": "Copying them like any file matches the existing sync, but a setting changed on one device would take effect on the other without asking, for example one that lets the assistant run programs.",
+   "proposal": "Ask once per project: the first copy lists the settings files and you say yes or no.",
+   "options": [
+    {
+     "id": "ask",
+     "label": "Ask once per project",
+     "pros": [
+      "Protects you from a change you did not make",
+      "One question, then it is quiet"
+     ],
+     "cons": [
+      "One more screen to build",
+      "One more thing to understand"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "copy",
+     "label": "Copy them like any file",
+     "pros": [
+      "Simplest",
+      "Same as the existing sync"
+     ],
+     "cons": [
+      "A setting can change on another device without asking"
+     ]
+    },
+    {
+     "id": "refuse",
+     "label": "Keep refusing",
+     "pros": [
+      "Safest"
+     ],
+     "cons": [
+      "Those projects cannot sync at all"
+     ]
+    }
+   ],
+   "risk": "With the second option, anyone able to change a project on one of your devices can change how the assistant behaves on the others."
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "Next design round: turning sync off for a project, and the Devices page",
+   "calls": [
+    {
+     "id": "off1",
+     "call": "Turning sync off for one project on one device.",
+     "why": "Not built. Needs its own drawings."
+    },
+    {
+     "id": "off2",
+     "call": "A Devices page listing every project that syncs, and where the problem list (Q-1) lives.",
+     "why": "Not built. Needs its own drawings."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "p7",
+   "page": "Wording",
+   "intro": "Every draft sentence on its real screen. Click any words to retype them. Nothing here can be pressed."
+  },
+  {
+   "id": "T-1",
+   "words": true,
+   "surface": "The popup",
+   "path": "Continue here, then the second button",
+   "headline": "The popup with both buttons",
+   "screen": "images-project-copy-3/words-offer.html"
+  },
+  {
+   "id": "T-2",
+   "words": true,
+   "surface": "The one card",
+   "path": "Continue here, then the second button",
+   "headline": "The confirmation card",
+   "screen": "images-project-copy-3/words-confirm.html"
+  },
+  {
+   "id": "T-3",
+   "words": true,
+   "surface": "The strip while copying",
+   "path": "Continue here, then the second button",
+   "headline": "Copying the project",
+   "screen": "images-project-copy-3/words-copying.html"
+  },
+  {
+   "id": "T-4",
+   "words": true,
+   "surface": "The strip while waiting",
+   "path": "Continue here, then the second button",
+   "headline": "Waiting for the other device",
+   "screen": "images-project-copy-3/words-waiting.html"
+  },
+  {
+   "id": "T-5",
+   "words": true,
+   "surface": "The strip after Stop",
+   "path": "Continue here, then the second button",
+   "headline": "Copy stopped",
+   "screen": "images-project-copy-3/words-stopped.html"
+  },
+  {
+   "id": "T-6",
+   "words": true,
+   "surface": "The strip, no space",
+   "path": "Continue here, then the second button",
+   "headline": "Not enough space",
+   "screen": "images-project-copy-3/words-nospace.html"
+  },
+  {
+   "id": "T-7",
+   "words": true,
+   "surface": "The strip, files that need approval",
+   "path": "Continue here, then the second button",
+   "headline": "Held files",
+   "screen": "images-project-copy-3/words-held.html"
+  },
+  {
+   "id": "T-8",
+   "words": true,
+   "surface": "Finished while replying",
+   "path": "Continue here, then the second button",
+   "headline": "The assistant is still replying",
+   "screen": "images-project-copy-3/words-donelate.html"
+  },
+  {
+   "id": "T-9",
+   "words": true,
+   "surface": "Syncing a project to this device",
+   "path": "Continue here, then the second button",
+   "headline": "Sentences that have no screen yet",
+   "calls": [
+    {
+     "id": "x1",
+     "call": "The greyed button's hint: '<device> is off. Turn it on to copy the project.' and, when the device is not named: 'The other device is off. Turn it on to copy the project.'",
+     "why": "Shows on hover."
+    },
+    {
+     "id": "x2",
+     "call": "'This project cannot be copied right now.'",
+     "why": "Hint for any reason that is not 'off'."
+    },
+    {
+     "id": "x3",
+     "call": "'Waiting for its turn' and 'This copy starts by itself.'",
+     "why": "When another copy is running."
+    },
+    {
+     "id": "x4",
+     "call": "'The project is here, but the chat could not switch to using its files. The chat is open as before.'",
+     "why": "Also shown after you answer No to the trust question, where 'could not' reads like an error."
+    },
+    {
+     "id": "x4b",
+     "call": "A calmer line for the No case: 'The project is here. This chat stays as it was; open it again from Resume to use its files.'",
+     "why": "Proposal, not built."
+    },
+    {
+     "id": "x5",
+     "call": "'To use its files, open this chat again from the Resume list.'",
+     "why": "For chats that cannot switch by themselves."
+    },
+    {
+     "id": "x6",
+     "call": "'The other device will not share this project's location, so it cannot be copied. Nothing was copied.'",
+     "why": "Draft."
+    },
+    {
+     "id": "x7",
+     "call": "'This chat is no longer in your list of chats. Nothing was copied.'",
+     "why": "Draft."
+    },
+    {
+     "id": "x8",
+     "call": "'Some files that change how your assistant or editor works were not copied.'",
+     "why": "After a copy that left some behind."
+    }
+   ]
+  }
+ ]
+}
