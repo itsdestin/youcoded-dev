@@ -28,12 +28,12 @@ verify:
   - path: youcoded/desktop/src/shared/attention-classifier.ts
     contains: "SPINNER_RE"
   - test: youcoded/desktop/tests/chat-reducer.test.ts
-  - test: youcoded/desktop/tests/attention-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.test.tsx
   - test: youcoded/desktop/tests/attention-banner.test.tsx
   - test: youcoded/desktop/tests/transcript-watcher.test.ts
   - test: youcoded/desktop/tests/transcript-page.test.ts
-  - test: youcoded/desktop/tests/history-paging-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-reducer-history.test.ts
   - test: youcoded/desktop/tests/chatview-history-sentinel.test.tsx
   - test: youcoded/desktop/tests/chatview-prepend-scroll-anchor.test.tsx
   - test: youcoded/desktop/tests/attention-classifier.test.ts

@@ -23,7 +23,7 @@ verify:
   - test: youcoded/desktop/tests/usage-snapshot.test.ts
   - test: youcoded/desktop/tests/provider-cost-check.test.ts
   - test: youcoded/desktop/tests/statusline-context-remaining.test.ts
-  - test: youcoded/desktop/tests/context-gauge-after-rewrite.test.ts
+  - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/tests/abandoned-turn-usage.test.ts
   - test: youcoded/desktop/tests/native-context-occupancy.test.ts
 ---

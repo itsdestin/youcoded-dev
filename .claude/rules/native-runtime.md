@@ -55,7 +55,7 @@ verify:
   - test: youcoded/desktop/tests/harness-session-loop.test.ts
   - test: youcoded/desktop/tests/harness-history-rebuild.test.ts
   - test: youcoded/desktop/tests/harness-sdk-toolcall-contract.test.ts
-  - test: youcoded/desktop/tests/prefill-lifecycle.test.ts
+  - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/tests/prefill-watchdog.test.ts
   - test: youcoded/desktop/tests/harness-stall-watchdog.test.ts
   - test: youcoded/desktop/tests/archive-boundary.test.ts
