@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped (app retirement: youcoded session/retire-youcoded-core; write-guard removed in youcoded#817) — archived 2026-12-09
 ---
 
 # Deprecate `youcoded-core` — Implementation Plan
@@ -15,6 +15,27 @@ status: active
 **Spec:** `docs/archive/specs/2026-04-21-deprecate-youcoded-core-design.md`
 
 **Scope note:** This is a cross-repo plan. It touches three repos: `youcoded-dev` (workspace), `youcoded` (the app — both `desktop/` and `app/`), and `youcoded-core` (the repo being deprecated). All paths in this document are rooted at `C:/Users/desti/youcoded-dev/` unless otherwise specified.
+
+> **CLOSED 2026-12-09.** What remained of this plan was finished or dropped:
+>
+> - **Phase 1 write-guard tasks (1–4) are obsolete:** the write-guard hook was removed from the app
+>   entirely in youcoded#817. Launch-time cleanup (Tasks 5–7) shipped in v1.3.0 and STAYS — it and
+>   the hook reconciler's owned-legacy-root list are deliberate keepers until the update check shows
+>   almost no 1.2.x installs left (removing them early leaves "No such file" hook errors for anyone
+>   jumping from 1.2.x straight to a new build).
+> - **Phase 2:** Task 12 (plugin-installer) and Task 13's source label are done on
+>   `session/retire-youcoded-core`. Task 13's original text was wrong: the `startsWith('youcoded')`
+>   bare-id rule is LIVE for current first-party plugins and must stay; it now lives in
+>   `desktop/src/shared/first-party-plugin.ts`, also used by the skill card's "YC" badge. Tasks 14, 17
+>   and 18 were already clean. Task 16 (output-styles rename) is moot: nothing reads that file any
+>   more. 18b's Android half is moot: Android became a thin shell over the desktop backend.
+>   18c decided: theme `source: 'youcoded-core'` is KEPT — live registries and already-installed apps
+>   use it. `desktop/tests/no-youcoded-core-guard.test.ts` stops the name coming back elsewhere.
+> - **Phase 3 Tasks 20–23 are dropped:** the repo was archived early (2026-09-20) and is read-only.
+>   The leftover `recommends: ["youcoded-core"]` in 7 marketplace plugin.json files was removed
+>   (versions bumped, so installed copies show one no-op Update — Destin chose that, 2026-12-10), and
+>   youcoded-admin's live release instructions went app-only, all on `session/retire-youcoded-core`.
+> - **Phase 4:** CLAUDE.md, PITFALLS, and the registries/toolkit rules updated in the same session.
 
 > **ARCHIVED EARLY, 2026-09-20 (Destin's call).** `itsdestin/youcoded-core` is now archived on
 > GitHub — out of the plan's order, which put the archive at the end of Phase 3. What that
