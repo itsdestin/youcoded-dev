@@ -51,7 +51,7 @@ verify:
   - test: youcoded/desktop/tests/tool-arg-errors.test.ts
   - test: youcoded/desktop/tests/native-tools-polish.test.ts
   - test: youcoded/desktop/tests/read-pdf.test.ts
-  - test: youcoded/desktop/tests/ask-user-question-card-other.test.tsx
+  - test: youcoded/desktop/tests/ToolCard.test.tsx
   - path: youcoded/desktop/src/main/harness/tools/send-user-file.ts
     contains: "permissionSubject: [(][)] => undefined"
   - path: youcoded/desktop/src/main/harness/mcp/mcp-registry.ts
