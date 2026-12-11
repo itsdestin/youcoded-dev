@@ -24,7 +24,7 @@ Recent restructure (unified-marketplace merge) split the registry into `/skills/
 - `marketplace.json` — YouCoded-only entries
 - Synced from upstream via `scripts/sync.js`. Entries with `sourceMarketplace: "youcoded"` are never overwritten by upstream sync
 - `youcoded-dev/scripts/apply-overrides.js` (workspace-side) merges edited `wecoded-marketplace/overrides/*.json` into `index.json` without a full `sync.js` re-run — use it when `sync.js` can't run (e.g. a GitHub rate limit) but overrides were just hand-edited
-- Apps cache for 24 hours at `~/.claude/youcoded-marketplace-cache/` — **`youcoded-`, not `wecoded-`** (7 code sites across desktop and Android; verified 2026-08-28, this line had it wrong)
+- Apps cache for 24 hours at `~/.claude/youcoded-marketplace-cache/` — **`youcoded-`, not `wecoded-`** (verified 2026-08-28, this line had it wrong; one shared backend now, so Android no longer has its own copy)
 - CI: `.github/workflows/validate-plugin-pr.yml` validates community plugin PRs
 
 ## Theme Registry (`wecoded-themes/`)
