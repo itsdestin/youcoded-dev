@@ -254,10 +254,10 @@ _ZSH_SPECIAL = r"(?:path|fpath|cdpath|manpath|module_path|status|pipestatus)"
 # Only where the shell itself reads the word as a variable name: at a command position (line start, or after
 # ; && || | ( { do then), and never inside quotes — commit messages, `python3 -c "for path in …"`, `rg 'path='`
 # and `gh api -f path=x` are all harmless and must pass (fresh review, 2026-12-10).
-_CMD_POS = r"(?:^|[;&|({]\s*|\b(?:do|then|else|while|until)\s+)\s*(?:[A-Za-z_]\w*=\S*\s+){0,3}"
+_CMD_POS = r"(?:^|[;&|({]|\b(?:do|then|else|while|until)\b)[ \t]*(?:[A-Za-z_]\w*=\S*[ \t]+){0,3}"
 _ZSH_SPECIAL_USE = re.compile(
-    _CMD_POS + r"(?:(?:local|typeset|declare|export|readonly)\s+)?"
-    r"(?:(?:for|select|vared)\s+" + _ZSH_SPECIAL + r"\b|" + _ZSH_SPECIAL + r"\+?=)",
+    _CMD_POS + r"(?:(?:local|typeset|declare|export|readonly)[ \t]+)?"
+    r"(?:(?:for|select|vared)[ \t]+" + _ZSH_SPECIAL + r"\b|" + _ZSH_SPECIAL + r"\+?=)",
     re.M,
 )
 # `read` is checked token by token (its flags may take an argument, `-d ''`), never with a nested regex: this
@@ -271,7 +271,7 @@ def zsh_special_var_offender(command: str):
     body = strip_heredocs(command)
     if re.search(r"(?:^|[|&;(]\s*|\s)(?:bash|sh|dash)\s+(?:-\S+\s+)*-l?c\s", body) and not re.search(r"\bzsh\s", body):
         return None   # `bash -c '…'` has no tied arrays
-    flat = _QUOTED.sub("''", body)
+    flat = re.sub(r"(^|[ \t])#[^\n]*", r"\1", _QUOTED.sub("''", body), flags=re.M)   # comments are not commands
     m = _ZSH_SPECIAL_USE.search(flat)
     if m:
         return m.group(0).strip(" ;&|({")

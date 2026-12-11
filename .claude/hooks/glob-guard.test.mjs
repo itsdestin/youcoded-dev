@@ -616,6 +616,7 @@ for (const cmd of [
   "node -e \"let path=require('path')\"",
   'export PYTHONPATH=x',
   'git status',
+  'echo foo # then path=1',
 ]) {
   test(`allows: ${cmd}`, () => {
     const { blocked } = run(cmd);
