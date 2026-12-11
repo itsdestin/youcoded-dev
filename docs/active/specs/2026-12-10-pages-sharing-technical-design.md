@@ -6,7 +6,9 @@ related: docs/active/design/2026-10-24-pages-finish/pages-sharing.questions.json
 
 # Pages sharing (step 6) and the walled-off address (#217): technical design
 
-Design only. Nothing here is built. Paths are under `youcoded/desktop/src/` unless they start with
+Design only. Nothing here is built. **Revised 2026-12-10 after independent review round 1**
+(`docs/active/reviews/2026-12-10-pages-sharing-design-review-1.md`); the last section answers each of
+its 25 findings. Paths are under `youcoded/desktop/src/` unless they start with
 `wecoded-marketplace/` or `docs/`. Everything in section 1 was checked by reading the code in this
 worktree on 2026-12-10; where something was looked for and not there, it says "not found".
 
@@ -159,7 +161,7 @@ Destin's decision** (rule `ipc-bridge.md`). The Android app runs this same backe
   `realpath`, and `office/office-frame-guard.ts` stops the frame navigating itself. The frame is
   `renderer/components/office/EditorFrame.tsx:945` (`sandbox` with `allow-same-origin`, which is safe
   there only because the origin is the document's own).
-- Navigation guards for srcdoc frames: `pages/page-frame-guard.ts`, `preview-frame-guard.ts`.
+- Navigation guards for srcdoc frames: `main/pages/page-frame-guard.ts`, `main/preview-frame-guard.ts`.
 - Android's own page already moved off `file://` to `https://appassets.androidplatform.net`
   (`AppWebView.kt`, audit A2; `LegacyStorageMigration.kt`). The remote browser is served by
   `remote-server.ts` (static `renderer/` over HTTP, WebSocket on the same port, `maxPayload` 50 MB,
@@ -169,7 +171,7 @@ Destin's decision** (rule `ipc-bridge.md`). The Android app runs this same backe
 
 ### 2.1 What a package is
 
-One file, `<id>.page` (name chosen in section 9), the same bytes whatever carries it (a gist, a
+One file, `<id>.page` (extension: open question T-2), the same bytes whatever carries it (a gist, a
 registry folder's contents, a saved file). Container: **gzip of one UTF-8 JSON document**.
 Deliberately not zip: no entry paths, symlinks, nested archives or compression tricks to validate.
 
@@ -195,19 +197,39 @@ author), never from the package, so a package cannot claim to be someone else (s
 
 | Travels | Never travels (enforced in code, not by the assistant) |
 |---|---|
-| `page.html`, `page.json` (canonical form, see below), `page.md`, program files named by `program` connections and any file those programs import from the page folder (section 3.5) | `data.json` (its contents only as `starterData`, only with "Your entries" on) |
+| Exactly: `page.html`, `page.json` (canonical form, see below), `page.md`, and the files named in `page.json.programFiles` (section 2.2a) | `data.json` (its contents only as `starterData`, only with "Your entries" on) |
 | `suggestedAutomations` (an array inside `page.json`; section 3.5) | Saved keys and sign-ins: they live in `SecretsStore` and `page-connections.json`, which are never in the folder |
 | | Approvals, remembered files, folder choices, open-site lists (`page-connections.json`), page chats, versions, pins, bank links (`plaid-items.json`) |
 | | Anything under `.share/`, `.page/`, `.youcoded/`, `.git/`, dot-files, `node_modules/` |
 | | A `files` connection's chosen folder or remembered files (paths stay on the computer; only the connection line travels) |
-| | A `device` connection's **address** (the person's own home address): the package carries the page's *suggested* address only if it was the manifest's own suggestion, otherwise empty (the receiver types theirs; `page-device-address.ts` already restricts to home/Tailscale) |
+| | A `device` connection's **address**: always dropped, never carried (even a "suggestion" in the manifest may be the person's own home address). The receiver types theirs; `shared/page-device-address.ts` already restricts it to home/Tailscale. Test: a package built from a page with a device address has none |
+| | Anything else in the folder. The Share popup lists it as "Not included" so a missing helper is visible, not silent |
 
 The allow-list is positive: the package builder reads **only** the named files plus the program set.
-It never "copies the folder and removes things". A content scanner then runs on the result and
-**blocks** (does not redact): `GH_TOKEN_RE`, `ANTHROPIC_KEY_RE`, `SECRET_SHAPES` from
-`main/dev-tools.ts` (reused, not copied), the sharer's home path, the sharer's GitHub login in a
-path, `Authorization:` literals. A hit lists the file and line and asks the person to let the
-assistant fix it; there is no "share anyway" for key shapes.
+It never "copies the folder and removes things". A content scanner then runs on **every file and on
+`starterData`** and sorts hits in two tiers:
+- **Blocked** (no "share anyway"): token/key shapes, `Authorization:` literals, URLs with
+  `?token=`/`api_key=`/signed query strings.
+- **Asked and listed** (the person may keep or let the assistant fix): the sharer's home path or OS
+  user name in any spelling (`/Users/sam`, `C:\Users\Sam`, `/home/sam`), the sharer's GitHub login,
+  email addresses, long digit runs (phone/account numbers), private-network addresses (192.168.x,
+  10.x, 100.x tailnet), and, in `starterData`, any key whose values look like those.
+**Review finding 5:** the key-shape regexes are file-private constants in `main/dev-tools.ts:18,19,24`
+(only `redactLog` is exported), so "reused" was wrong. Move them into one small module
+`main/secret-shapes.ts` exporting `findSecretShapes(text)`; `redactLog` and the scanner both call it;
+a test pins that both see the same shapes.
+
+### 2.2a The file set, and who decides it
+
+Imports cannot be discovered in general (`.sh`, `.py`, dynamic `import()`), so the set is **declared,
+not inferred**: `page.json.programFiles: string[]` lists every program entry and helper the page
+needs. It is written by the assistant in the prepare step (and by the page-builder skill for new
+pages) and **checked by code**: each listed file exists in the page folder, is a plain file (`lstat`,
+no links), has an allowed extension, is within the size cap, and every `program` connection's `file`
+is in the list. The package contains exactly `page.html`, `page.json`, `page.md` and `programFiles`.
+Everything else is "Not included" in the popup. For a page installed from a package the same list is
+the **program set** that approval hashes (3.5). Adding a helper file later is a change to
+`programFiles` and therefore to `page.json`, so it counts as a change (3.8) and is visible.
 
 `page.json` is rewritten into canonical form in the package: keys sorted, `updatedAt` removed,
 `customIcon` validated by `parsePageCustomIcon`. WHY: `readManifest` folds `page.json` conflict copies
@@ -256,6 +278,7 @@ Two files, both small, both JSON:
      contentId, displayVersion, installedAt,                       // what was received
      basedOn?: {id, version, contentId},
      dismissed?: contentId,                                         // "Keep mine" for that version
+     pending?: { contentId, checkpointAt },                         // an update swap in progress (3.9)
      share?: { version, lastContentId, mode:"link"|"public",        // what THIS person published
                link?:{gistId, url}, listing?:{id, url, sourceCommit} } }
    ```
@@ -263,6 +286,13 @@ Two files, both small, both JSON:
    carriers (the boundary left the set open; the marketplace adopts `catalog|builtin|local`, so
    `link` and `file` are stored as `origin:"local"` with `source.kind` saying how, if the
    marketplace session objects; see Open question T-14).
+
+   **Race with sync (review 13):** the record syncs but the files may arrive in another order. Rules:
+   the record is written **last** in every swap; "unchanged" means files hash to `record.contentId`
+   **or** to `record.pending.contentId`; a sync conflict copy of `record.json` is resolved by taking
+   the one whose `contentId` matches the files on disk, and if neither does the record is dropped
+   and re-derived from the files (`origin:"local"`, no source) rather than guessed. A merge or update
+   started while files and record disagree waits until they agree (the banner says "Syncing...").
 2. **`<userData>/page-bases/<sha1(pageId)[:20]>/`**: the pristine received package, per computer.
    Needed to tell "your copy changed" (current files vs `contentId`, needs no base) and to merge
    (needs the base). WHY per computer: keeping a second 20 MB copy inside a synced folder would
@@ -273,17 +303,21 @@ Two files, both small, both JSON:
 ### 2.5 Ids
 
 - Package `id` = slug of the name plus a short random suffix at the first Share (`money-3f9a2c`),
-  stored in the record. It is also the folder slug on install (fits `safeSlug`, <= 64). Public
-  publishing asks the registry for the bare slug (`money`) first and uses the suffixed one if taken.
-  "Never reused": the registry keeps a tombstone list (3.9).
+  stored in the record. **Always suffixed, including in the marketplace** (review simplification 5:
+  no bare-slug-first, which would let anyone squat `money` or `gmail`). The display name stays human.
+  It is also the folder slug on install (fits `safeSlug`, <= 64). "Never reused": the registry
+  keeps a tombstone list (3.9).
 - "Create your own" copies to a new id (`<slug>-2`, then a fresh suffix) and writes `basedOn`.
 
 ### 2.6 Validation on receipt (the same code for every carrier)
 
 Refuse, with the codes of section 7: unknown `format`/`formatVersion`; `minApp` above this app;
-more than 200 files; any path that is not in the safe set (absolute, `..`, backslash, drive letter,
-NUL, empty segment, more than 120 characters, Windows reserved names, a segment starting with `.`,
-two paths equal ignoring case); a `program` connection whose `file` is not in `files`; a file
+more than 200 files **(checked before allocating)**; any path that is not in the safe set (ASCII
+only, absolute, `..`, backslash, drive letter, NUL, empty segment, a segment ending in `.` or space
+(Windows trims them so `page.html.` would collide), more than 120 characters, Windows reserved
+names, a segment starting with `.`, two paths equal ignoring case); an inflated JSON text over
+28 MB (base64 makes 20 MB of bytes about 27 MB) **counted while inflating**; `starterData` deeper
+than 20 levels or over 1 MB (`MAX_PAGE_DATA_BYTES`) before it is parsed into objects; a `program` connection whose `file` is not in `files`; a file
 extension for a program the runner cannot run; total decoded size over 20 MB **counted while
 decoding** (gzip bomb: stop reading at the cap, do not inflate then check); `size`/`encoding`
 mismatches; a declared `contentId` different from the recomputed one; `page.html` over 5 MB;
@@ -298,7 +332,7 @@ installer's "write everything or nothing" rule).
 Main-process modules (new, all under `main/pages/sharing/` so the marketplace rebuild moves a mount
 point and untangles nothing): `package-format.ts` (build/parse/validate, pure), `prepare-copy.ts`,
 `share-record.ts`, `carrier-gist.ts`, `carrier-file.ts`, `carrier-registry.ts`, `page-install.ts`,
-`page-updates.ts`, `page-merge.ts`, `page-parts.ts` (pages inside a Plugin). Renderer: the drawn
+`page-updates.ts`, `page-update-chat.ts`, `page-parts.ts` (pages inside a Plugin). Renderer: the drawn
 components in `renderer/components/pages/sharing/` become real; `PageHost.tsx`, `PageSettings.tsx`,
 `PagesView.tsx` mount them (they already have the hooks: `SharingLibraryLayer`, `SharingAddButton`,
 `SharingRailDot`, `SharingUpdatePill`). No new branch in `plugin-installer.ts` or `skill-provider.ts`.
@@ -316,7 +350,11 @@ proposals; payload shapes in each flow. Phone policy is **proposed**, not decide
    scanner (2.2); resolve the program set (3.5); count what is in `data.json` for the "Your entries"
    line: top-level keys with array/object values and their lengths, e.g. `{bills: 14, accounts: 3}`.
    The words ("Your 14 bills and 3 accounts") come from humanising those keys; a `dataLabels` hint
-   in `page.md` front matter may rename them (Open question T-7).
+   in `page.md` front matter may rename them (Open question T-7). Because the counts name only
+   top-level keys, the switch text also says "may include names, amounts and notes" (review 9), and
+   the scanner (2.2) reads nested strings of `starterData` when the switch is on.
+   `suggestedAutomations` are written **fresh** by the prepare step, never copied from `jobs.json`
+   (a sharer's real jobs may carry paths and names).
 3. b2, assistant part: the page's assistant generalises the copy (replaces personal text in
    `page.html`/`page.md` with neutral placeholders, writes setup steps for the next person's
    assistant into `page.md`). It runs through the existing page-chat session machinery
@@ -341,7 +379,7 @@ Staging folders are deleted at app start and when the popup closes.
 1. Build the package; compute `contentId`; bump the number per 2.3.
 2. Needs GitHub: `getGithubClient().getToken()`; none -> `c-nogithub` (section 7).
 3. `carrier-registry.ts` calls `forkPublish` (reused as is) against the pages registry repo
-   (name decided in section 9; recommendation `itsdestin/wecoded-pages`) with files
+   (name: Needs Destin item 1; recommendation `itsdestin/wecoded-pages`) with files
    `pages/<id>/package.page` and `pages/<id>/meta.json` (`{id, name, description, version,
    contentId, minApp, basedOn?, abilities[]}`, derived by the app and **re-derived by CI**). The
    registry CI (section 3.10) validates and auto-merges; the app polls the PR (`GET
@@ -356,7 +394,24 @@ Staging folders are deleted at app start and when the popup closes.
    `basedOn`/`packageId`; the registry id equals the package id).
 5. Result `{ ok:true, mode:"public", listingUrl, version, contentId }`.
 
-Entries: `includeEntries` adds `starterData` to the package (size-counted). Default false (c-default-tick).
+Entries: `includeEntries` adds `starterData` to the package (size-counted and scanned). Default false (c-default-tick).
+
+**Publish an update to a public page** ("Publish changes", drawn as `s-set-pub`): the same prepare
+step, then `forkPublish` with `pages/<id>/` already existing, so the PR **modifies** that folder
+(its `meta.json` gets the new `contentId`/`version`). The popup shows "Waiting to appear" until the
+PR is merged and the registry's `contentId` equals the one just built; nothing else changes for the
+sharer. The version number follows 2.3 (no change in content = "Nothing new to publish"). CI accepts
+the PR only if its author equals the id's recorded owner. Both the first publish and an update are
+what spike S1 proves on a throwaway repo before any screen is wired (section 8).
+
+**Registry CI safety (review 4):** the workflow is `pull_request_target`, which runs with the
+repository's secrets, so it **never checks out or executes anything from the PR**. It reads the
+changed files through the GitHub API as data only, parses them with the same `package-format` rules
+(2.6), recomputes `contentId`, checks size/path/owner/reserved-name rules, and only then calls the
+merge API with a token that can do nothing but merge PRs and write that repository's files. A PR
+that fails gets one plain comment (shown by the app as the c-fail-publish reason). Also stated to the
+person on the finish screen: publishing creates a **fork of the registry under their GitHub account**
+(what Publish theme already does).
 
 ### 3.3 Publish: Only people I send it to (b5)
 
@@ -374,11 +429,17 @@ Entries: `includeEntries` adds `starterData` to the package (size-counted). Defa
 3. On re-Share with changes: `PATCH` the same gist (delete stale chunks by setting them to `null`),
    not a new gist, so the link the person already sent keeps working. Same `contentId` -> no PATCH.
 4. The link given to the person is the gist's own page URL
-   `https://gist.github.com/<login>/<id>`. **Not found:** a `youcoded://` protocol registration
+   `https://gist.github.com/<login>/<id>`. All chunks are read through the `raw_url`s of **one
+   revision** (they embed the commit); if the sharer updates mid-fetch the check fails and is shown as
+   "Try again", not as "damaged" (review 20). **Not found:** a `youcoded://` protocol registration
    (`main/skill-share.ts` encodes/decodes such links but `setAsDefaultProtocolClient` and an Android
    intent filter are both absent), so a link is pasted into Import, never clicked. (Making it
    clickable is a possible later piece; it is not required by the deck.)
 5. Save as a file (3.4) is offered beside it and does not need GitHub.
+
+The recipient's confirm popup and the gist URL show the sharer's **GitHub handle** (the gist owner).
+The deck never said so; the Share finish screen gets one line ("People you send this to will see your
+GitHub name"), and it is listed for Destin (section 9, item 5).
 
 Why a secret gist and not a repo: a repo has no unlisted state (public repos are browsable, private
 need an account), a new repo is an "external account/repo" creation on the sharer's account, and the
@@ -394,26 +455,36 @@ default name `<slug>-v<version>.page`, overwrite confirm) then write the package
 delivers the same bytes to the phone. The file number comes from 2.3 and is also inside the package,
 so a person opening it can be told "A newer version of Money than the one you have".
 
-### 3.5 What the program set and suggested automations are
+### 3.5 The program set, its approval, and suggested automations
 
-- **Program set** (new, closes a hole): `page-program.ts` approves only the entry file's hash. A
-  program can `import './helper.mjs'` from the page folder (cwd is the folder), and a helper is not
-  hashed, so an update that changes only a helper would run new code under the old approval. For
-  shared pages the approval hash is computed over **every package file that is not
-  `page.html`/`page.json`/`page.md`** (sorted, concatenated with their paths), stored as
-  `programHash` as before. For the person's own existing pages nothing changes (entry hash only) so
-  nobody is re-asked on upgrade. Implementation: `hashProgramSet(dir, files)` next to
-  `hashProgramFile`; the listing uses it when the page's record says `origin != local`.
-- Also for imported pages: spawn the program with a **scrubbed environment** (`PATH`, `HOME`,
-  `TMP*`, locale, `SYSTEMROOT` on Windows) instead of all of `process.env`, so a shared program
-  cannot read tokens the app was started with. Own pages keep the current behaviour. (Open question
-  T-9: Destin has not seen this; it is invisible unless a program relied on an env var.)
+- **One hash function for all three places** (review 7): `programApprovalHash(record, dir, programFiles)`
+  in `page-program.ts`, used by (a) the listing (`pages-store.ts:140`), (b) `approve`
+  (`pages-service.ts:363-371`) and (c) **the run itself** (`pages-service.ts:643-645`). For a page
+  with `origin != local` it hashes the **program set** (the `programFiles` of 2.2a, sorted, with their
+  paths); for the person's own pages it is today's entry-file hash, so nobody is re-asked on
+  upgrade. Test: change **only a helper** and expect the run to refuse and the listing to show it
+  unapproved.
+- **Enforced in main, not in the card** (review 3). Verified: `pages:approve` is phone-open and
+  `PagesService.approve` only refuses typed keys from a remote door (`pages-service.ts:409`); the
+  tick is a disabled button in the renderer. New rules in `approve`:
+  1. for a page with `origin != local`, a `program` line is recorded only when the call carries
+     `acknowledgedPrograms: [connectionId, ...]` naming it; without it main answers
+     `{ok:false, reason:'ACK_REQUIRED'}`; the renderer sends the list only after the tick;
+  2. when `opts.remote` is true (any phone or remote browser door) a `program` line is refused
+     outright (`{ok:false, reason:'PROGRAMS_COMPUTER_ONLY'}`), for every page, own or shared, so the
+     deck's "From a paired phone, programs stay refused" is true at the door, not only at run time;
+  3. `pages:run-program` re-checks the stored approval and hash at spawn, as today.
+  Tests: a table over `door: window | remote` x `origin: local | catalog | link | file` x
+  `acknowledgedPrograms present | absent` expecting exactly the outcomes above.
+- Imported pages' programs are spawned with a **scrubbed environment** (`PATH`, `HOME`, temp
+  folders, locale, `SYSTEMROOT` on Windows) instead of all of `process.env` (one `env` build in
+  `page-program.ts`, no new setting). Own pages keep today's behaviour. See Needs Destin item 8.
 - **Suggested automations:** `page.json.suggestedAutomations: [{name, instruction, start, permissions}]`
-  in the exact raw shape `draftFromProposal` already validates (`shared/propose-automation.ts`). On
-  Add, the confirm popup lists them; each ticked one becomes a draft job with `enabled:false` through
-  the same code path as the chat proposal, linked to the new page, and the person still presses
-  "Turn on" in the automation's own check popup (b-c-auto). Nothing is written to `jobs.json`
-  unticked.
+  in the raw shape `draftFromProposal` validates (`shared/propose-automation.ts:131`). On Add, the
+  confirm popup lists them (the drawn `s-confirm` shows only connections and programs, so showing
+  automations there is an undrawn addition: Needs Destin item 9); each ticked one becomes a draft
+  with `enabled:false` through the chat-proposal code path, linked to the new page. Nothing reaches
+  `jobs.json` unticked.
 
 ### 3.6 Import (link or file), the Add popup, and install from the marketplace
 
@@ -422,8 +493,12 @@ marketplace screen on pages, mounting the page listing) / Import a shared page (
 dropped/opened file).
 
 Common backend: `pageshare:inspect { source }` then `pageshare:add { inspectId, ... }`.
-`source` is `{ link }`, `{ file: bytesOrPath }` or `{ listingId }`. Nothing is written to the
-library until `add`.
+`source` is `{ link }`, `{ fileToken }`, `{ bytes }` (a phone's upload) or `{ listingId }`.
+**No request ever carries a file path** (review 8): on the computer the Open dialog runs in main and
+returns an opaque `fileToken`; a phone sends bytes through its own channel (`pageshare:upload`,
+which returns a token too). Otherwise a crafted call from a phone could make the computer read and
+describe any file. `save-file` likewise only writes to a path chosen by main's own Save dialog.
+Nothing is written to the library until `add`.
 
 `inspect` steps:
 1. **Fetch** (never executes anything):
@@ -459,8 +534,16 @@ the person presses Allow on a one-line card in the page's chat ("This page came 
 assistant. Allow / Don't use"), stored beside approvals as a `notes` line (this is the architecture's
 deferred "someone else's page.md" decision; wording is Destin's to edit last).
 
+**Create your own** (`c-own`, review 16): `pageshare:add { inspectId, as:'own' }` runs the same
+inspect and validation, writes the copy under a new id (`<slug>-<suffix>`), records
+`basedOn {id, version, contentId}`, and **no `source`**, so it never receives the original's updates
+(the deck: "no longer gets the original's updates unless you ask"). The listing and Page settings show
+"Originally forked from: X" from `basedOn`.
+
 **A page inside a Plugin** (`page-parts.ts`): a plugin lists pages as `pages/<slug>/{page.html,
-page.json,...}`. After a plugin installs, Pages scans `listInstalledPluginDirs()`
+page.json,...}`. The folder is **not copied raw**: it goes through the same `package-format` builder
+(allow-list, `lstat` refuses links, caps, `programFiles` check; review 15), so one code path
+validates every carrier and `contentId` equals a standalone page's (T-6). After a plugin installs, Pages scans `listInstalledPluginDirs()`
 (`claude-code-registry.ts:87`) at app start and on the marketplace change push, finds such folders,
 and offers "Add this page to my library". Taking it copies the folder into Personal Pages with
 `origin:"catalog"`, `source:{kind:"plugin", pluginId, part}`. Pages **reads** the plugin folder and
@@ -473,28 +556,27 @@ is Pages' component mounted by the marketplace session's detail layout (boundary
 
 ### 3.7 First run of a program
 
-No new mechanism for the gate itself: the existing approval card is the place (1.3), with two
-changes:
-- For a page with `origin != local`, a `program` line's card shows the warning **with the tick
-  inside the yellow box**, wording as drawn: "Nobody has reviewed this program. It can do anything
-  you can do on this computer." / "I understand, and I trust where this page came from." **Allow and
-  open** stays disabled until ticked. Approval stores `programHash` (program-set hash, 3.5).
-- A phone never reaches it: `pages:run-program` stays `desktopOnly`; on a phone the card says the
-  program can only be allowed on the computer (existing refusal text, not new).
-
-"Installing or opening a page never runs anything" holds: opening shows the card in place of the
-page; the page and its programs do not start until Allow. The listing and the Add popup carry only
-the one-line "what it can do" rows (the deck removed the extra warnings).
+The existing approval card is the place (1.3); the **enforcement is in main** (3.5), the card only
+collects the acknowledgement. For a page with `origin != local` a `program` line's card shows the
+warning with the tick inside the yellow box, wording as drawn ("Nobody has reviewed this program. It
+can do anything you can do on this computer." / "I understand, and I trust where this page came
+from."); **Allow and open** stays disabled until ticked, and the renderer then calls `pages:approve`
+with `acknowledgedPrograms`. A phone cannot allow a program at all (3.5 rule 2); its card says to
+open the page on the computer. "Installing or opening a page never runs anything" holds: the card
+shows in place of the page. The deck's b8 says "the first time a page's program would run"; the
+existing gate is the first **open** (section 10, item 5; Needs Destin item 10).
 
 ### 3.8 Update detection and the choices
 
 **Check** (`page-updates.ts`): at app start and then once a day (b9), for each page with a record
-whose `source.kind` is `catalog`, `gist` or `plugin`:
+whose `source.kind` is `catalog` or `gist` (review simplification 8: a plugin's pages are **not**
+polled; a plugin update arrives through the plugin's own flow and triggers one re-scan of that
+plugin's pages):
 - catalog: read the listing's current `contentId` from the catalog row (already fetched hourly with
   `If-None-Match`; no extra request);
 - gist: conditional `GET /gists/<id>` (ETag) anonymously, then recompute `contentId` from the bytes
-  (never trust a declared id);
-- plugin: re-read the installed plugin's page folder.
+  (never trust a declared id). Checks are **staggered** (one gist every few seconds) and stop at the
+  first 403/rate answer until the next day (60 per hour is per network, not per person; review 20).
 Result per page: `none | available(contentId) | gone`. `gone` (404/removed) shows nothing new in the
 banner; the page keeps working (copies stay theirs). A `file` source is never checked (the deck's
 "a file cannot be checked").
@@ -503,8 +585,11 @@ changed:boolean}`); the banner and the side-list dot read it. `Later` hides the 
 next app open (in memory only), the dot stays; `Keep mine` writes `record.dismissed = contentId`,
 which silences exactly that version.
 
-**changed** = `contentId(current files)` != `record.contentId` (computed on demand; canonical
-`page.json`; `data.json` excluded). Unchanged -> one button, `Update`. Changed -> the three choices.
+**changed** (review 12, decided deliberately): `contentId` over the package set of the *current*
+folder != `record.contentId`, **except that `page.md` edits do not count** (the assistant keeps notes
+current as a habit; counting them would make the one-button Update almost never appear). So changed
+= `page.html`, canonical `page.json` (including `programFiles` and `suggestedAutomations`) or a
+program file differs. `data.json` never counts. If this reads wrong in use it is one line to change. Unchanged -> one button, `Update`. Changed -> the three choices.
 
 Actions (`pageshare:update-apply { pageId, choice }`):
 - **Update** (unchanged copy): fetch, validate, stage the new package (as 3.6); history checkpoint
@@ -513,63 +598,82 @@ Actions (`pageshare:update-apply { pageId, choice }`):
   approval card again (the deck's "asks first").
 - **Replace with the new one:** same as Update on a changed copy; the person's version is in history.
 - **Keep mine:** `record.dismissed = newContentId`; no file changes.
-- **Update and keep my changes:** `page-merge.ts` (3.8.1).
+- **Update and keep my changes:** `page-update-chat.ts` (3.8.1): restore point, swap, then the assistant re-applies the person's changes in the page's chat.
 - **Later:** no state beyond memory.
 
-#### 3.8.1 How "keep my changes" merges, and conflicts
+#### 3.8.1 "Update and keep my changes": the assistant does it, in a chat
 
-Inputs: `base` (record's pristine package, per computer), `mine` (current page files), `theirs` (the
-new package). For each of `page.html`, `page.json`, `page.md` and each program file:
-1. `mine == base` -> take `theirs`. `theirs == base` -> keep `mine`. `mine == theirs` -> either.
-2. Both changed: three-way text merge with the `diff` package already in `package.json` (v9, `merge`
-   from jsdiff). Clean -> take the result. Conflicts -> that file is "needs the assistant".
-3. Files only in `theirs` are added; files `theirs` removed but `mine` changed are kept and flagged.
-4. **Assistant step** for flagged files: a staged candidate folder
-   `<userData>/page-staging/<id>/` plus the three inputs are given to the page's assistant
-   (staging-folder job, same machinery as 3.1) with the instruction "carry the person's changes
-   (the difference base -> mine) onto theirs". After it returns, deterministic checks run again:
-   `page.json` parses; its connections must equal `theirs`' connections **plus any the person's own
-   copy already had**; the program set must equal `theirs`' program files (a merge may never edit a
-   shared program: programs are always taken from `theirs` when they changed on both sides, with
-   the person's program edits listed as "not carried over"). WHY: a merge cannot be a channel for
-   widening permissions or smuggling a program change past the tick.
-5. **Preview** before anything is written: `pageshare:merge-preview { pageId }` returns the candidate
-   as a page document; the host shows it in the same page frame (a hidden folder name that
-   `safeSlug` refuses, e.g. `.merge-<id>`, so the store never lists it, and `pages:get` for that
-   private id is served only to the window that asked) with **Use this / Back**. Use this =
-   history checkpoint, then swap in. **Undo** = the existing Put back (history, 3.9).
-6. **Cannot combine cleanly** = any of: assistant reports it cannot, candidate fails checks, missing
-   `base` on this computer with `page.html` changed on both sides and no assistant available. The
-   popup says so in one sentence and offers **Replace** or **Keep mine** only (deck S-updates).
-   No half-merged state is ever written; the live page is untouched until Use this.
-7. Missing `base` (another computer): the same two-way path runs with `mine` vs `theirs` only and
-   the assistant is told it has no base; the preview and undo still guard. (T-8: whether to sync
-   the base.)
+No text-merge library (review 1, verified: `node_modules/diff` 9.0.0 has no `merge`; only `diffLines`
+and `structuredPatch` are used in the app). The assistant carries the person's changes onto the new
+version, the way it already edits a page:
 
-### 3.9 History for updates, and ending sharing
+1. **Restore point first.** A pinned full checkpoint of the current page (3.9) is saved. It is not
+   counted against the 40-version cap and **cannot be evicted until the person accepts the result**
+   (accepting = pressing "Keep this version" in the page's chat banner; discarding = Put back).
+2. The new package is staged and validated as for any update (3.6). Its files go into the page
+   (swap, 3.9) **as the new base**, and the page's assistant chat opens with a prepared message:
+   "This page was updated. Re-apply the changes I had made on top of the new version." The message
+   carries, in a staging folder the chat can read: `base` (the previously received package, when this
+   computer has it), `mine` (the restore point) and the new files. Without a `base` the message says
+   so and the assistant compares `mine` with the new version directly.
+3. The assistant edits `page.html`, `page.md` and, where needed, `page.json` in the live page like
+   any chat request. **Deterministic checks run after each assistant turn** and block "Keep this
+   version" until they pass: `page.json` parses; its connections equal the **new** package's plus any
+   that were already in the person's own copy; the program set equals the new package's (the assistant
+   may not edit a shared program; the person's program edits are listed as "not carried over");
+   `programFiles` valid (2.2a). Any widening of connections or any new/changed program appears as the
+   normal approval card, as for every update.
+4. If the assistant cannot do it, or a check cannot pass, the chat says so in one sentence and offers
+   **Replace with the new one** or **Keep mine**; the restore point puts everything back at any time
+   (Put back, existing feature). The page is never left half-merged without a way back, because the
+   restore point exists before step 2.
+5. **Preview.** b10 says the assistant "shows a preview". The deck's drawn screen for this
+   (`s-upd-review`) is only the small popup with the three choices; **no preview screen was drawn**.
+   Not invented here: the page is simply live in its normal frame beside its chat while the person
+   decides, with Keep this version / Put back. Whether that satisfies "shows a preview", or a separate
+   screen is wanted, is Needs Destin item 4.
 
-**History.** Extend `PageVersions` rather than add a store: `checkpoint(pageId, label, {full:true})`
-saves the **whole package file set** (all program files and `page.json` connections included), not
-only the four `VERSION_FILES`. Updates use `full:true`; chat requests keep the four-file behaviour
-(so existing versions and the 40-version cap are unchanged for them). `restore` of a `full` version
-removes files that version did not have (only inside the package file set) and writes the rest.
-Per computer as before. Tests in section 8 pin that a program replaced by an update comes back on
-Put back.
+Replace and Update (unchanged copy) never use the chat.
 
-**Ending sharing: PENDING (Destin's call).** The deck's last question (Q-b-end) offers a row, a red
-foot button, or nothing, and his latest saved answer picks "No way to end it here" with an unfinished
-note, while the Sharing page drawings and rows b11 / S-e-remove / c-remove-words assume an ending. Not
-resolved, so this is a separable piece with nothing else depending on it:
-- Data model already carries what it needs: `share.link.gistId` and `share.listing.id`.
+### 3.9 History for updates, crash-safe swap, and ending sharing
+
+**Pinned restore point (reviews 14, 1).** `PageVersions` gains `checkpoint(pageId, label,
+{full:true, pinned:true})`:
+- `full` saves the whole **package set** of 2.2a (not `data.json`, which is outside the set and is
+  **never removed or overwritten by any restore**) so a replaced program or helper comes back;
+- `pinned` versions are stored outside the 40-version cap (own cap: the newest 5 pinned per page) and
+  are not evicted while an update is awaiting acceptance;
+- size: each pinned checkpoint stores only files that differ from the newest earlier checkpoint
+  (others referenced), and the whole store has a byte cap (default 200 MB per computer) with a plain
+  message when it is reached rather than silent eviction of a pinned point.
+Per computer, as before. Chat checkpoints keep today's four-file behaviour.
+
+**Crash-safe swap (review 14).** To replace a page's files:
+1. write the record's `pending {contentId, checkpointAt}` (after the pinned checkpoint exists);
+2. write every new file into a temp folder next to the page (`<page>/.swap-<id>/`, dot name so the
+   store ignores it, excluded from sync by a `DEFAULT_IGNORES` addition) and verify hashes;
+3. move files into place; `page.html` last (its change reloads the open page);
+4. delete files of the old set the new package dropped (inside the set only; never `data.json`,
+   never anything outside the set; this is what Replace and Update do for dropped files, review 11);
+5. write the new record, clear `pending`.
+**Recovery on start/listing:** a leftover `pending` marker means a swap was interrupted: if the files
+hash to `pending.contentId` finish step 5, otherwise restore the pinned checkpoint and clear the
+marker, then show the update again. Test: inject a failure after the second file and after each step;
+assert the page is either wholly old or wholly new and opens.
+
+**Ending sharing: PENDING (Destin's call), and exactly what is and is not open.** The deck marks
+`remove` ("A public page can be taken down with Remove from marketplace") as **Holds**, so removing a
+*public* page is approved. What is open is the private "turn off the link" (Q-b-end; his saved answer
+picks "no way to end it here" with an unfinished note) and how it looks. `guide` says nothing is built
+until he picks. `c-remove-words`, b11, `s-set-ask` and check `k-two` ("has its link stopped") depend
+on it. It is the separable task at the end of the build order; nothing else depends on it.
+- Data model already carries `share.link.gistId` and `share.listing.id`.
 - Private: `pageshare:end { pageId }` -> `DELETE /gists/<id>`; clear `share.link`; the confirm
   (`FootConfirm`) says new people cannot open it and that copies stay.
-- Public: `pageshare:end` opens a removal PR (`pages/<id>/` deleted) to the registry; CI auto-merges
-  it only when the PR author equals the id's recorded owner (3.10); the catalog retires the row on
-  its next ingest (existing retire list; one removal is far below the mass-retire guard). Copies
-  already added stay and stop getting updates (`gone`).
+- Public: `pageshare:end` opens a removal PR; CI merges it only when the PR author equals the id's
+  recorded owner; the catalog retires the row on its next ingest (one removal is far below the
+  mass-retire guard). Copies stay and stop getting updates (`gone`).
 - A saved file cannot be recalled; the sentence says so.
-- If Destin picks "none", the only change is that those two buttons are not drawn; every other flow
-  is unaffected.
 
 ### 3.10 What the registry repo and Worker must provide, vs what exists
 
@@ -583,146 +687,157 @@ resolved, so this is a separable piece with nothing else depending on it:
 | Accounts / who is the author | Not in scope (#340) | Author = GitHub login from the PR / gist owner |
 
 The Worker needs **no new route** for sharing as designed. The one hard external dependency is the
-registry auto-merge policy (T-1/N-3): the deck says publishing makes the page appear in the
+registry auto-merge policy (spike S1, Needs Destin item 1): the deck says publishing makes the page appear in the
 marketplace; a PR that waits for a human does not do that. (`publishTheme` opens a PR; whether
 `wecoded-themes` auto-merges could not be checked because that repo is not in this worktree.)
 
 ## 4. #217: the walled-off address for untrusted content
 
+**Status: a spike decides how much of this ships (section 8, spike S3). Nothing in 4.2's Android and
+remote rows is assumed to work.**
+
 ### 4.1 What is isolated from what
 
-Today: a page, an HTML file preview and a card thumbnail are `srcDoc` frames inside the app's own
-page. Their sandbox gives them an opaque origin (no `allow-same-origin`), so they cannot read the
-app's storage or call `window.claude`. What they share with the app: **the same renderer process
-neighbourhood, and the app's CSP** (inherited), which is why `script-src` in `app-csp.ts` must stay
-`'unsafe-inline' 'unsafe-eval' https:` for the whole app. That is the exposure Q-14 named: a
-script that ever ran in the app's own page would face a policy that allows any https script.
+Today a page and an HTML file preview are `srcDoc` frames inside the app's own page. The sandbox
+gives them an opaque origin (no `allow-same-origin`), so they cannot read the app's storage or call
+`window.claude`. What they share with the app: the renderer process neighbourhood and **the app's
+CSP**, which they inherit, which is why `script-src` in `app-csp.ts` must stay
+`'unsafe-inline' 'unsafe-eval' https:` for the whole app (the exposure of security deck Q-14).
 
-Target: **every document from outside the app is loaded from its own origin on a separate
-scheme/port, as a cross-origin frame**, still sandboxed (no `allow-same-origin`), still talking to the
-host only by `postMessage` with the `e.source` check that already exists. Gains, each independently
-true:
-1. The frame's CSP is its own, delivered as an HTTP-style header by the wall, not inherited.
-2. The app's CSP can then become `script-src 'self'` (no inline, no eval, no https scripts), which
-   is the real protection of the app's own screens against injected script. (Office and the app's
-   own screens are the only remaining frames/scripts, and Office already has its own origin.)
-3. Chromium can put the frame in its own process (site isolation keys on the origin); an
-   opaque-origin srcdoc frame is not guaranteed that.
-4. Per-kind response headers: `X-Content-Type-Options: nosniff`, `Cross-Origin-Resource-Policy:
-   same-origin`, `Referrer-Policy: no-referrer`, a `Permissions-Policy` denying camera, microphone,
-   geolocation, clipboard-read, USB, serial, payment.
-5. The navigation guards (`page-frame-guard.ts`, `preview-frame-guard.ts`) get a stable thing to
-   match (the wall scheme) instead of `about:srcdoc`.
+Target: every document from outside the app that can run script is loaded from its own origin as a
+cross-origin frame, still sandboxed (no `allow-same-origin`), still talking to the host only by
+`postMessage` with the existing `e.source` check. Gains: (1) its CSP is its own, sent as a header, not
+inherited; (2) the app CSP can then become `script-src 'self'`; (3) Chromium can put the frame in its
+own process; (4) per-kind headers (`nosniff`, `Cross-Origin-Resource-Policy: same-origin`,
+`Referrer-Policy: no-referrer`, `Cache-Control: no-store`, a `Permissions-Policy` denying camera,
+microphone, geolocation, clipboard-read, USB, serial, payment); (5) the navigation guards match a
+stable scheme instead of `about:srcdoc`.
 
-What does **not** change: the page bridge (`youcoded.fetch`, `startSession`, `files`, `program`,
-sockets) is `postMessage` to the host, which forwards to main with all the approvals. A walled page
-still has no network of its own (`connect-src 'none'`), no storage (opaque origin), no popups
-(existing `open` handling in `shared/page-open-rule.ts`).
+**Frame inventory (verified: four `<iframe>`s in the renderer).** Office (`EditorFrame.tsx`) already
+has its own origin and stays as is. **Pages** (`PageHost.tsx`) and **HTML previews** (`HtmlView.tsx`)
+move to the wall. **Card thumbnails (`ArtifactThumbnail.tsx:236-238`) stay `srcDoc`** (review 17,
+simplification 2): they are `sandbox=""` (scripts off) with their own CSP, so inheriting the app's
+`script-src` is irrelevant to them, and moving them would cost an 8 MB IPC per card while scrolling.
+They sit on a named allow-list in the guard test (4.5).
+
+What does not change: the page bridge (`youcoded.fetch`, `startSession`, `files`, `program`, sockets)
+is `postMessage` to the host, which forwards to main with every approval. A walled page still has no
+network of its own (`connect-src 'none'`), no storage, no popups beyond `shared/page-open-rule.ts`.
 
 ### 4.2 The wall (general, not page-only)
 
-`main/wall/` (new), a registry of **documents the app serves to untrusted frames**:
+`main/wall/` (new): a registry of documents the app serves to untrusted frames.
 
 ```
 openWall({ kind, document, ownerKey }) -> { token, url }
 closeWall(token)
-kinds: "page" | "html-preview" | "thumbnail" | "app" (later)   // each kind = one policy row
-policy[kind] = { csp(connections?) , sandbox, headers, maxBytes, maxLive, ttl, bridge: "page"|"none" }
+kinds: "page" | "html-preview" | "app" (later)           // one policy row each
+policy[kind] = { csp, sandboxHeader, headers, maxBytes, maxLive, ttl, bridge }
 ```
 
-- `token` is 128 random bits; the registry maps `token -> { bytes, contentType, policy, ownerKey,
-  expires }`. A request without a live token is 404 with the same headers. Documents are immutable
-  per token; a theme change is a `postMessage` as today (the page's frame already never reloads for
-  a theme change).
-- Who builds the bytes: **still the renderer** (`prepareHostedDocument` needs the live theme CSS,
-  kit and data), which sends them to main in `wall:open` and gets back the URL; `PageHost.tsx`
-  changes `srcDoc={load.doc}` to `src={wallUrl}` and keeps `sandbox="allow-scripts allow-forms"`,
-  `name`, and the message handler. `HtmlView.tsx` and `ArtifactThumbnail.tsx` do the same with kind
-  `html-preview` / `thumbnail`. The kind's CSP comes from main (the wall), so a renderer cannot ask
-  for a looser one; `pageCsp(connections)` moves into a shared function the wall calls and the
-  renderer no longer sets by meta (it keeps the meta too as a second layer).
-- Caps: document 8 MB (`page.html` limit 5 MB + data 1 MB + theme/kit), 32 live per window, 5 minute
-  TTL until first request then bound to the frame's lifetime; closed when the frame unmounts, the
-  window navigates, crashes or is destroyed, or the phone drops (reusing `page-owner.ts`'s owner
-  rules, so the same cleanup path as sockets and videos).
+- `token`: 128 random bits. The registry maps it to `{bytes, contentType, policy, ownerKey, expires,
+  fetched}`. Unknown or closed tokens answer 404 with **identical headers**. Documents are immutable
+  per token; theme changes are `postMessage`, as today.
+- **One-shot fetch (review 17):** the first request consumes the right to fetch; a second request
+  needs a new `openWall`. A token in browser history or a log cannot be replayed within its TTL.
+- **Header sandbox (review 17):** every response carries `Content-Security-Policy: sandbox
+  allow-scripts allow-forms` (html-preview adds `allow-popups`) alongside the kind's own CSP, so a
+  wall URL opened *outside* the iframe still gets an opaque origin, not `ycwall://<token>`.
+- The CSP and sandbox come from main's per-kind policy; a renderer cannot ask for a looser one.
+- Who builds the bytes: still the renderer (`prepareHostedDocument` needs the live theme CSS), sent to
+  main in `wall:open`. `PageHost.tsx` changes `srcDoc={load.doc}` to `src={wallUrl}`, keeping
+  `sandbox="allow-scripts allow-forms"`, `name` and the message handler.
+- Caps: document 8 MB; 32 live per window; 5 minutes until first fetch, then the frame's lifetime;
+  closed on unmount, navigation, crash, window destroyed or phone dropped (`page-owner.ts` rules).
+- `webPreferences` stays `contextIsolation:true`, `sandbox:true`, no `nodeIntegrationInSubFrames`
+  (`main.ts:706-708`, verified), so a `ycwall:` frame gets no preload bridge. A test asserts it.
 
-Transports (one registry, three ways to serve it):
+Transports (one registry):
 
-| Where | How the wall is reached | Notes |
+| Where | Mechanism | State |
 |---|---|---|
-| Desktop window | Electron custom scheme `ycwall:` registered next to `office:` in `main.ts:454` (`{standard, secure, supportFetchAPI}`, no `bypassCSP`), host = token, so each document is its own origin, like Office | `protocol.handle('ycwall', ...)` mirrors `office-protocol.ts` (same header discipline, same confined lookups, a 404 for everything not a live token). `ycwall-frame-guard.ts` generalises `office-frame-guard.ts`/`page-frame-guard.ts` (a frame that loaded `ycwall:` may only go to `ycwall:` itself or `about:blank`). The app CSP gains `frame-src ycwall:` |
-| Remote browser (a phone's browser, a second computer) | A second listener in `remote-server.ts` on the next port (bound to the same address), serving `/<token>` from the same registry. A different port is a different origin | The URL returned to a remote door carries that host:port. The page document is a capability URL (token), so no cookie/auth is involved, which is also why cross-origin works. If the second port is unreachable (firewall) the page shows an error; **there is no fallback to srcdoc** (a silent downgrade would remove the wall). Open question T-4 |
-| Android app (the in-app WebView) | The headless backend (`main/headless/`) opens the same listener on `127.0.0.1:<random>`; the WebView already allows plain http only to loopback/Tailscale (`WebViewUrlRouter.kt`, `AppWebView.kt` mixed-content note) | No new Kotlin file expected; `frame-src` gets the loopback origin. **Not verified on a phone** (the repo's own rule: pins are phone tests) |
+| Desktop window | Electron scheme `ycwall:` beside `office:` (`main.ts:454`; `{standard, secure, supportFetchAPI}`), token = hostname, so each document is its own origin like Office. `ycwall-frame-guard.ts` generalises the Office/page guards | Expected to work (same pattern as Office). Still checked in S3 |
+| Remote browser | A second listener in `remote-server.ts` on a different port (a different origin), serving only tokens | **Unproven.** The app CSP is a build-time `<meta>` stamped by Vite (`app-csp.ts`; `frame-src 'self' office: blob: https:`), so a per-install port cannot be listed in it. Options for S3 to test: serve the app's CSP as an HTTP **header** per transport (header can name the wall origin); or a fixed wall port; or `frame-src` widened to `http:` for the remote build only (weakest). The remote door has no frame-guard hook |
+| Android app | The headless backend serves the same listener on `127.0.0.1:<fixed or injected port>` | **Blocked by existing code as designed.** `WebViewUrlRouter.kt:252-257` refuses any sub-frame navigation that is not `about:*` and has no user gesture, which is exactly an iframe `src`. And `ycwall:` itself does not exist there: `main/headless/electron-headless.ts:244` stubs `protocol.handle` as a no-op. Needs a Kotlin change (a router exemption keyed to the exact wall origin only, never "any http"), a Kotlin unit test, a CSP route like the remote row, and a mixed-content check (the page is `https://appassets.androidplatform.net`; framing `http://127.0.0.1` depends on WebView settings not yet read) |
 
-The listener on loopback/remote binds the registry only; it has no static files, no directory
-listing, no other routes. On the http transports different tokens share one origin; each frame is
-still sandboxed with an opaque origin, so one wall document cannot read another (this is the same
-isolation the pages have today; the scheme transport on desktop gives the stronger per-document
-origin).
+**S3 pass/fail and the fallback are in section 8.** The two http transports put the token in the URL
+path; different tokens share one origin there and are separated only by the sandbox (opaque origin)
+and the unguessable token; the scheme transport on desktop is the stronger isolation.
+
+**Simplification offered by the review (3 transports to 2):** use the loopback http listener on
+desktop too and drop `ycwall:`. Decided by S3's result, not taste; Office's per-document origin is the
+stronger design, so `ycwall:` stays the desktop default if it passes.
 
 ### 4.3 What a walled document can and cannot reach
 
-Can: draw itself; run its own inline script; `postMessage` to the host; receive host messages;
-(page kind) call only what its approved connections allow, through the host. Cannot: read or write
-the app's storage, call `window.claude` or the IPC bridge, reach the Worker or any network
-(`connect-src 'none'`, `webrtc 'block'`, dns-prefetch off), navigate itself or its parents (guard),
-open windows without the existing rule, read another document's wall URL (token unguessable and
-never placed in anything the document can read), load another page's data, use camera/mic/geolocation.
+Can: draw itself; run its own inline script; `postMessage` to the host; (page kind) call only what its
+approved connections allow, through the host. Cannot: read or write the app's storage, call
+`window.claude`, reach the Worker or any network (`connect-src 'none'`, `webrtc 'block'`, dns-prefetch
+off), navigate itself or its parents (guard), open windows beyond the existing rule, read another
+document's URL, use camera/microphone/geolocation.
 
 ### 4.4 How it generalises
 
-Any future "show someone else's web content in YouCoded" (the marketplace's full open-source apps in
-a panel, a rendered document from a chat, a theme preview that runs script) adds a `kind` row to the
-policy table and, if it needs a bridge, a bridge name. It never adds a new way to serve or a new
-CSP code path. Kinds with their own native protocol today (Office) keep it; they are not folded in.
+A future "show someone else's web content" (the marketplace's open-source apps in a panel, a rendered
+document from a chat) adds a `kind` row to the policy table and, if needed, a bridge name. Kinds with
+their own native protocol (Office) keep it.
 
-### 4.5 Migration and risks
+### 4.5 Migration, tests and risks
 
-- The deck's b7 says pages and file previews move; Q-14's card text says phone users' saved look
-  settings need copying. That worry applies to moving the **main page's** origin (Android already did
-  that in audit A2, with `LegacyStorageMigration.kt`). Here the main page does not move, so **no
-  settings copy is needed** (state this to Destin: the card's caveat is obsolete).
-- Tightening the app CSP (`script-src 'self'`) is the **last** step and a separate commit: it breaks
-  anything still relying on inheritance. A test fails if any `srcDoc=` remains in `renderer/`
-  outside `dev/`.
-- Everything that renders HTML in a frame is re-tested (pages, previews, thumbnails, Tailwind/React
-  CDN previews that need eval: they keep their own kind CSP, now delivered by header, so they still
-  work).
-- Performance: one extra IPC per open and a custom-protocol round trip; thumbnails open many frames,
-  so `thumbnail` is a lighter kind (no bridge, short TTL) and shares the cap logic.
+- The #217 card's "copy phone users' saved look settings" worry belongs to moving the **main page**
+  (Android already did that in audit A2). The main page does not move here, so no settings copy is
+  needed.
+- **Order for the CSP tightening (review 18):** (1) ship the wall; (2) ship one build whose app CSP is
+  `Content-Security-Policy-Report-Only` with `script-src 'self'`, boot the desktop window, the
+  workbench (`opts.workbench`), a phone browser and the Android practice copy, run every journey and
+  `workbench-boot-check`, and list each violation (inline scripts Vite stamps, anything using
+  `eval`/`new Function`, `https:` scripts the app itself loads, blob workers); (3) fix those; (4) only
+  then enforce, as its own commit.
+- **Guard test (review 17):** scan `renderer/` (excluding `dev/`) for `<iframe`, `srcdoc`,
+  `createObjectURL` used as a frame source and `data:`/`blob:` frame sources, and compare with a named
+  allow-list: Office, wall frames, the thumbnail. (A plain `srcDoc=` scan misses `iframe.srcdoc =`.)
+- **No fallback to `srcDoc`, ever,** because a silent downgrade removes the wall. When the wall cannot
+  open, the page area shows: "This page can't be opened safely on this device right now." with Try
+  again (and Report bug if it persists), to whoever opened it. On a platform where S3 failed, see the
+  fallback in section 8.
+- Performance: one IPC and one protocol round trip per page open; previews are opened one at a time.
 
 ## 5. Android and remote web parity
 
-- **The flows run on the computer** (or in the phone's own headless backend on the Android app).
-  The UI is the shared React UI, so every drawn screen exists on both; the deck drew phone layouts
-  (listing one column, banner wraps, Add popup rows).
+- **The flows run on the computer** (or in the phone's own headless backend on the Android app). The
+  UI is the shared React UI; phone layouts were drawn.
 - **Paired phone to a computer:** Share, Add, Update and the popups work through the same channels.
-  Programs stay refused (`desktopOnly`). Publishing from a phone uses the **computer's** GitHub
-  sign-in (a phone already can start the GitHub connect and publish a theme, same pattern).
-  `pageshare:save-file` reaches the phone as a download (existing token download). Importing a file
-  from a phone's browser uploads bytes over the socket (50 MB cap, above our 20 MB).
-- **Android app (own backend):** GitHub device flow already works there. Gist publishing and link
-  import need only network. File **Open**: `<input type=file>` already exists in `AppWebView`; file
-  **Save**: not found as a phone call (the backend has no save dialog on Android; Android files
-  (#203) are explicitly not built, per the architecture follow-ups), so on Android "Save as a file" is
-  recommended to ship as "Copy link" only, with the file route hidden until #203 or a share-sheet
-  call is built (open question T-12; "we aren't finishing Android" is Destin's own 2026-10-24 line).
-- **The wall on each platform** is in 4.2. It is the largest phone risk and is unverified on a device.
-- **Needs a Destin decision, not decided here:** which of the new `pageshare:*` and `wall:*`
-  channels a paired phone may call. Facts to decide with: today a phone may call all other pages
-  channels except programs, folder picking and Plaid, may publish a theme, and may start GitHub
-  sign-in. Recommendation only (section 9.1 item 4): open all `pageshare:*` (publish, add and
-  update run on the computer under its own approvals) and `wall:open/close` (without it a phone's
-  pages cannot show at all).
+  **Programs are refused at the door in main** (3.5 rule 2), not only at run time. Publishing from a
+  phone uses the **computer's** GitHub sign-in (a phone can already start GitHub connect and publish a
+  theme). File **open** from a phone is bytes through `pageshare:upload` (50 MB socket cap, above our
+  20 MB), never a path. File **save** reaches the phone as a token download (`remote-download.ts`).
+  The computer's `showOpen`/`showSave` dialogs have no phone equivalent, so the phone path is a
+  separate channel, not the same channel with another payload.
+- **Android app (own backend):** GitHub sign-in already works; gist/PR need only network; open a file
+  via `<input type=file>`; **save a file is not available** (no save call; Android files #203 not
+  built), so on Android the file buttons are hidden and the link is the way (Needs Destin item 7).
+  The wall transport on Android is blocked as designed (4.2) and depends on spike S3.
+- **Remote browser:** no frame-guard hook; relies on sandbox + header CSP only.
+- **IPC parity work for task 15 (review 19), all required by `ipc-bridge.md`:** rows in
+  `shared/backend-contract.ts` (`IPC` names + `ChannelTypes`); `defineChannel` entries in
+  `main/ipc/page-sharing.ts` listed in `channel-table.ts`; the generated `preload.ts` block
+  (`generate-preload-channels.mjs` + its test); `remote-shim.ts` parity; `remoteOnError` per entry;
+  `desktopOnly` on the dialog channels; `pageshare:update-changed` as a push through the
+  `remote-server.ts` broadcast; no `HostJsBridge.kt` entry (nothing here is phone-only); `wall:*` must
+  work in `main/headless/` where `protocol.handle` is a no-op, so the Android app needs the http
+  transport from day one. Tests: `ipc-channels`, `channel-table-complete`, `channel-table-policy`,
+  `generate-preload-channels`, `remote-channel-parity`, `remote-shim-refusals`, a door table for every
+  `pageshare:*` and `wall:*`, and `phone-open-set` + its fixture **only after Destin decides** (Needs
+  Destin item 6).
 
 ## 6. Security and privacy threats, and the mitigation for each
 
 | # | Threat | Mitigation |
 |---|---|---|
 | T1 | **Malicious page** (script in `page.html`) | Opaque-origin sandbox + the wall's own origin and header CSP; `connect-src 'none'`; everything outward goes through approvals; navigation guard; no `allow-same-origin`; the `Not reviewed` chip; connections shown as the same "what it can do" rows before anything is allowed |
-| T2 | **Malicious program in a page** | Never runs at install or open; approval card gates the whole page; tick inside the warning; approval bound to the program **set** hash so a helper cannot change under an approval; refused on paired phones; scrubbed environment for imported pages; existing 120 s/2 MB/4-process limits. Residual risk, stated to the person: an allowed program can do whatever they can on that computer |
+| T2 | **Malicious program in a page** | Never runs at install or open; approval card gates the whole page; **the acknowledgement is enforced in `approve` in main, and program lines are refused from any remote door** (3.5); approval bound to the program **set** hash used by listing, approve and run; scrubbed environment for imported pages; existing 120 s/2 MB/4-process limits. Residual risk, stated to the person: an allowed program can do whatever they can on that computer |
 | T3 | **Malicious link** (a gist or URL that is not a page, a lookalike host, a redirect) | Strict URL parse to `gist.github.com`/`api.github.com` only; fetch hosts allow-listed; `redirect:'error'`; size caps while streaming; validation before anything touches the library; nothing is written until Add |
-| T4 | **Oversized file / decompression bomb** | 20 MB decoded cap counted during inflate; 200-file cap; per-file and per-field caps; chunk cap on gists; a 50 MB socket cap on phone uploads |
+| T4 | **Oversized file / decompression bomb** | 20 MB decoded cap counted during inflate; 200-file cap; per-file and per-field caps; inflated-JSON cap; chunk cap on gists; a 50 MB socket cap on phone uploads; `inspect` never takes a path from a request |
 | T5 | **Path traversal / zip-slip in an imported file** | The format has no archive entries; every path validated against a positive character set; `path.resolve` containment **and** `realpath` of the parent; written with `O_EXCL` into a fresh staging dir; no symlinks can be created (we write regular files only); program files re-checked with the existing `lstat` rule; `safeSlug` for the folder name |
 | T6 | **Token leakage** | Sharing code never sees the GitHub token (`client.api`); anonymous reads for recipients; no token in package, record, errors, logs or the renderer (the `github-client.ts` wall); gist/PR errors pass through the client's coded errors; the secret scanner blocks key shapes before upload; approvals and saved keys are outside the package by construction (2.2) |
 | T7 | **Sharer leaks private data** | Allow-list build (not "copy then remove"); `data.json` excluded unless the switch is on, with a plain list of what it holds; scanner for keys, home path, login; the assistant's edits re-validated by code; `device` addresses and `files` choices not carried; versions, chats, pins never packaged |
@@ -732,7 +847,10 @@ CSP code path. Kinds with their own native protocol today (Office) keep it; they
 | T11 | **Private link forwarded** | Stated plainly on the Share finish: anyone with the link can open it; nothing records who (deck b5). Ending it is the pending piece (3.9) |
 | T12 | **Registry takeover / bad CI** | Per-file SHA-256 + pinned `sourceCommit` raw URLs (themes' rule); catalog kill switch `CATALOG_ENABLED=0` falls back to `index.json`; catalog rule 4 refuses mass retire; the registry CI itself is a workflow in a repo only Destin controls |
 | T13 | **Wall bypass** (a renderer bug sends a looser CSP / a page opens the wall URL elsewhere) | The CSP and sandbox come from main's per-kind policy, not the renderer; tokens are capabilities bound to an owner and a TTL; no fallback to srcdoc; a source-scan test forbids new `srcDoc=` |
-| T14 | **Rate limiting / abuse of anonymous gist reads** | 60/hour unauthenticated: update checks use ETags and one gist per page per day; a rate-limit answer is shown as "couldn't check", never as "no update" |
+| T14 | **Rate limiting of anonymous gist reads** | 60/hour is per network: staggered checks, ETags, stop at the first rate answer until tomorrow, shown as "couldn't check", never "no update" |
+| T15 | **Registry workflow takeover** (`pull_request_target`) | The workflow never checks out or runs PR content; reads files as data through the API; merge-only token (3.2) |
+| T16 | **Crash mid-update leaves a half page** | Pending marker, temp-folder swap, recovery on start (3.9) |
+| T17 | **Wall token replay or a wall URL opened outside the frame** | One-shot fetch, `no-store`, header `sandbox`, 404s with identical headers (4.2) |
 
 ## 7. Failure states mapped to the deck's rows
 
@@ -741,6 +859,10 @@ again; unknown = non-committal + Report bug).
 
 | Deck row | When | Code and behaviour |
 |---|---|---|
+| (wall) | wall cannot open | `WALL_UNAVAILABLE`: "This page can't be opened safely on this device right now." + Try again; never a silent fallback (4.5) |
+| (inspect) | a request that carries a file path | refused as a bad request; not a user-visible state |
+| (programs) | program line from a phone, or no acknowledgement | `PROGRAMS_COMPUTER_ONLY` / `ACK_REQUIRED` (3.5) |
+| (update crash) | interrupted swap | recovery restores or finishes; the update is offered again (3.9) |
 | `c-nogithub` | Share with no GitHub sign-in | `NO_GITHUB`: popup offers **Save as a file** only and says why. Also on a **gist 401** (`GITHUB_AUTH_ERROR_CODE`, sign-in expired): same screen, "sign in again" |
 | `c-fail-publish` | any failure after prepare: PR/gist call fails, CI rejects | `PUBLISH_FAILED`: popup stays open with what went wrong and Try again; the prepared copy (`prepId`) is kept so retry does not start over; nothing half-published: gist created then chunk upload fails -> the gist is deleted in the same call; PR opened then app closes -> next open the popup state is lost but PR/CI outcome is shown from the record's `share.pending` |
 | `c-fail-link` | link gone, deleted, private, malformed, or fetch failed | `LINK_GONE` -> "This page is no longer shared" (sharer not named); `LINK_BAD` (not a recognised link) -> "That doesn't look like a shared page link"; `LINK_OFFLINE` -> Try again. Nothing is added |
@@ -753,153 +875,228 @@ again; unknown = non-committal + Report bug).
 | `c-default-tick` / `c-default-who` | defaults | `includeEntries=false`; "Who can get this?" preselects Everyone |
 | `c-later` | Later pressed | in-memory hide, dot stays |
 | `c-phone-*` | layouts | UI only |
-| (S-updates notice) | merge cannot combine | `MERGE_UNCLEAN`: says so, offers Replace / Keep mine; old version in history either way |
+| (S-updates notice) | the assistant cannot re-apply the changes, or a check will not pass | the chat says so; offers Replace / Keep mine; the pinned restore point is always there (3.8.1) |
 | (S-programs) | program on a phone | existing refusal |
 | scanner hit | a key shape / home path in a file | `SECRET_FOUND`: names the file and line; no "share anyway" |
 | rate-limited | gist/API 403 with rate headers | `RATE_LIMITED`: "Couldn't check right now", never "no update" |
 
-## 8. Build order: small tasks, each independently testable
+## 8. Build order: spikes first, then small tasks, each independently testable
 
-Each task is its own commit on `session/90-pages-finish`; tests are written first. Test files are
-under `youcoded/desktop/tests/` unless noted. `bash scripts/verify.sh` after each.
+Each task is its own commit on the one workstream branch `session/90-pages-finish` (one writer at a
+time; a parallel writer needs its own scratch worktree merged back, per the workspace rule). Tests
+first. `bash scripts/verify.sh` after each. Test files are under `youcoded/desktop/tests/` unless noted.
 
-1. **Content id** (`main/content-id.ts` + `.mjs` twin + shared fixture). Tests: golden vector; order
-   independence; CRLF vs LF differ; `data.json` and dot-files excluded; Unicode paths refused.
-2. **Package format** (`pages/sharing/package-format.ts`). Tests: round trip; every refusal in 2.6
-   (path traversal list, symlink-like names, Windows reserved, case twins, over-cap while inflating a
-   crafted bomb, `contentId` mismatch, program not in files, connection loss); canonical `page.json`
-   (`updatedAt` ignored, key order).
-3. **Prepare copy** (`prepare-copy.ts`). Tests: allow-list only (a `.env`, `.share/`, an unlisted file
-   never appear); `data.json` excluded and summarised; scanner blocks the key shapes from
-   `dev-tools.ts` and a home path; assistant-edited staging that adds a file or a key is rejected;
-   size breakdown.
-4. **Share record and version counter** (`share-record.ts`). Tests: same content -> same number;
-   change -> +1; revert -> old number; record survives sync conflict copies; no absolute paths.
-5. **Gist carrier** with a fake `GithubClient`. Tests: chunking at 8 MiB, update in place, stale
-   chunk removal, failure mid-upload deletes the gist, 401 -> `NO_GITHUB`, token never in errors
-   (extends the pattern in the github-client tests).
-6. **Registry carrier** (reuses `forkPublish`, fake). Tests: file layout, PR polling states, rejected
-   PR message, private link kept until listing confirmed.
-7. **Inspect + validate for link / file / listing** (`page-install.ts`, part 1). Tests: strict URL
-   parse table (lookalike hosts, `@`, userinfo, redirects), host allow-list, 404 -> `LINK_GONE`,
-   per-file hash mismatch, `minApp`, `c-same` detection.
-8. **Add** (staging -> library). Tests: atomic (a failure leaves no folder), `starterData` only if no
-   `data.json`, automation drafts disabled and only ticked ones, slug collision `-2`, no approvals
-   recorded, `page.md` withheld flag.
-9. **Program set hash and scrubbed env** (`page-program.ts`, `pages-store.ts`). Tests: changing only
-   a helper un-approves; own pages unchanged (no re-ask); imported program's env lacks a planted
-   secret variable; approval card tick (`renderer`, `PageApproval` test).
-10. **Update check** (`page-updates.ts`). Tests: catalog/gist/plugin sources, ETag 304, `gone`,
-    rate-limited, `dismissed`, Later in memory, file source never checked, daily schedule with a fake
-    clock.
-11. **History `full` checkpoints** (`page-versions.ts`). Tests: program file replaced by an update
-    returns on Put back; chat checkpoints unchanged; cap respected.
-12. **Update apply: Update / Replace / Keep mine** (+ banner/popup wiring, the drawn
-    `UpdateBannerR2`). Tests: new connection un-approves; atomic swap order (page.html last).
-13. **Merge** (`page-merge.ts`). Tests: the file-by-file rules, clean three-way, conflicting hunks go
-    to the (fake) assistant, connection widening rejected, shared program never edited, preview
-    never writes, `Use this` writes after a checkpoint, missing-base path, unclean -> only Replace/Keep.
-14. **Pages in a Plugin** (`page-parts.ts`). Tests: discovery in a fake plugin dir; add copies, never
-    writes to the plugin dir (a read-only fixture); update through the plugin.
-15. **`pageshare:*` channels + `backend-contract.ts` rows + shims**. Tests: `ipc-channels.test.ts`,
-    `channel-table-complete.test.ts`, `remote-channel-parity.test.ts`; the phone policy pinned in
-    `phone-open-set.test.ts` + fixture **after Destin decides**; owner binding of `prepId`.
-16. **The Share popup, Sharing row, Add popup, Import, listing, banner** wired to the channels
-    (replacing the workbench-only hooks). Tests: the screens (`shoot` names already exist under
-    `pages/library/share`), journeys, `PagesView.test.tsx`; no `workbenchPagesSharing` branch left in
-    production paths.
-17. **Wall registry and `ycwall:` protocol** (`main/wall/`). Tests: token capability (404 otherwise),
-    headers per kind, TTL/owner close, cap, `realpath`-free (no file reads at all), scheme frame guard.
-18. **Move PageHost to the wall**, then **HtmlView and ArtifactThumbnail**. Tests: page bridge still
-    answers only `e.source`; theme change by message; page-frame-guard parity; the existing
-    `page-theme.test.ts` / `PagesView.test.tsx` still pass; a scan test forbids `srcDoc=`.
-19. **Remote and Android transports** for the wall. Tests: second-port listener serves only tokens;
-    a manual phone check (marked unverified until run).
-20. **Tighten the app CSP** to `script-src 'self'` (own commit). Tests: `buildAppCsp` snapshot; every
-    frame kind still renders in the workbench boot check.
-21. **Registry repo CI + catalog source** (`wecoded-marketplace/scripts/catalog/sources/pages.mjs`,
-    CI workflow in the new repo): row-shape test, rule-3 drift test (no moving fields), content-id
-    twin vector, id ownership, mass-retire guard.
-22. **Assistant skill part**: the page-builder skill (`wecoded-pages-plugin`, bundled; ships with the
-    app) gets a "preparing a page to share" reference and the `suggestedAutomations` / `dataLabels`
-    conventions. Test: the plugin's own reference checks.
-23. **Ending sharing** (PENDING; ship only after Destin answers): `pageshare:end`, gist delete, removal
-    PR, copies-stay wording. Independently droppable.
-24. **Two-install proof** (the deck's check): one dev instance publishes privately and publicly, a
-    second adds, runs a program with the tick, gets an update, keeps changes; pictures of each step.
-    Android practice-copy run if the SDK is present that day (`ls $HOME/.android-sdk/platform-tools
-    /usr/lib/jvm`), otherwise reported as not run.
+### Spikes (before any screen is wired). A spike changes no product code and ends in a written result.
 
-Order rationale: 1-8 give a complete private/file round trip with no UI; 9-14 are updates; 15-16
-connect the drawn screens; 17-20 are #217 and can proceed in parallel with 9-14 by a second person
-because they share only the document builder; 21-22 are in other repos; 23 is optional.
+**S1. Auto-merge on a throwaway repo.** Needs Destin's yes (Needs Destin item 1) to create a
+temporary public test repo `itsdestin/wecoded-pages-spike` and delete it afterwards. Build the CI
+(2.6 rules, `pull_request_target` reading data only, owner check, merge-only token) and drive it with
+the real `forkPublish` from a dev instance: (a) a valid page PR merges by itself and the registry
+JSON lists it with the right `contentId`; (b) a PR modifying an existing id by the same author
+merges; (c) the same by another account is refused; (d) a PR with a path-traversal name, an oversize
+file, or a reserved name is refused with a readable comment; (e) a removal PR by the owner merges.
+**Pass** = all five. **Fail** = any merge needs a human or any bad PR merges: then public publishing
+is redesigned (human review, or a Worker route) before UI work, and the deck's b4 is reopened.
 
-## 9. Decisions needed from Destin, and open technical questions
+**S2. A 20 MB private share round trip.** One secret gist, chunked 8 MiB files, published, then
+fetched anonymously from a second dev instance, `contentId` matching; also an update PATCH mid-fetch.
+**Pass** = identical bytes, no manual step. **Fail** = lower the private cap (Needs Destin item 11).
 
-### 9.1 Needs Destin (money, privacy, deletion, external accounts/repos, or visible behaviour the deck does not settle)
+**S3. The wall on three platforms.** Written pass/fail, run in order, each platform recorded separately:
+- *Desktop:* a `ycwall:` frame renders a page with an inline script; the host receives its
+  `postMessage` and the frame cannot read `window.parent`, cannot navigate, has no preload bridge, and
+  a second request for the same token 404s; the frame's own CSP header is what applies (a test page
+  tries `fetch` and an https script and both fail).
+- *Remote browser:* the app page served by `remote-server.ts` frames a second-port wall document and
+  completes the same bridge round trip, with the CSP route chosen (header vs fixed port) written down.
+- *Android practice copy:* the in-app WebView frames the loopback wall document with no user gesture
+  (needs the router exemption in `WebViewUrlRouter.kt` plus a unit test) and completes the same round
+  trip; mixed-content result written down. If the SDK is not present that day, this row is recorded
+  **not run**, never passed.
+**Pass** for a platform = every line of its row. **The build must not assume a pass.**
+**Fallback if a platform fails** (the user-visible limit, Needs Destin item 3): on that platform, pages
+that came from someone else (anything with `origin != local`: imported, marketplace, plugin) **open on
+the computer only** and show "This page came from someone else. For now it can only be opened on your
+computer." The person's own pages and file previews keep working exactly as today (`srcDoc`); nothing
+else changes. The desktop wall ships regardless of the phone result. The setting is one function
+(`wallAvailable(platform)`) so it flips when the platform is fixed.
 
-1. **Create the pages registry repo** (`itsdestin/wecoded-pages`, public) and give its CI permission
-   to auto-merge passing page PRs. External repo creation; and the policy "anyone can publish, listed
-   without a human" is exactly what "Not reviewed" implies, but it is his to confirm. Alternative: a
-   `pages/` folder in `wecoded-marketplace`. (Boundary says it is Pages' call; repo creation is his.)
-2. **Ending sharing** (the pending piece): the row, the red button, or nothing. His saved answer
-   picked "nothing" with an unfinished note. Consequence of "nothing": a private link stays live
-   until the sharer deletes the gist on GitHub; a marketplace page stays listed.
-3. **Private links are unlisted, not private.** Anyone holding or guessing the URL can read the
-   page; GitHub's own description of secret gists. The deck says "anyone holding the link". Confirm
-   he accepts that this is also true if the sharer's GitHub account is later closed (the link dies
-   with it).
-4. **Phone access** to the new channels (section 5): which `pageshare:*` / `wall:*` a paired phone
-   may call. Recommendation: all `pageshare:*` and `wall:open/close`, because they run on the
-   computer under its own approvals and without `wall:open` a phone's pages cannot show.
-5. **Imported pages' notes for the assistant** are held back until "Allow / Don't use" (the
-   architecture's deferred decision). The deck lists the approval but never drew it. Visible: a one-line
-   card in the page's chat. Wording and placement need a drawing or his OK.
-6. **Android file save** (T-12): ship Android without "Save as a file" (link only) until Android files
-   (#203) exist? He said "we aren't finishing Android" (2026-10-24) but also wants phone/computer parity.
-7. **Imported-page programs get a trimmed environment** (T-9): invisible unless a program expects a
-   variable from the app's start-up. Offered as a safety default; his call if he wants none.
-8. **Moving from a private link to the marketplace.** The deck says people who added a page from the
-   old link get updates from the listing afterwards. That works only if the app recognises the two as
-   the same page, which it does by the package id (no accounts needed). Confirm that is enough: a
-   different person publishing the same id first would not be recognised as the same author.
+### Tasks
+
+1. **Content id** (`main/content-id.ts` + `.mjs` twin + shared JSON fixture). Golden vector; order
+   independence; CRLF vs LF differ; `data.json`/dot-files excluded; Unicode and trailing-dot paths refused.
+2. **Secret shapes module** (`main/secret-shapes.ts`, `findSecretShapes`; `redactLog` calls it). Test
+   pinning both users see the same shapes.
+3. **Package format** (`pages/sharing/package-format.ts`). Round trip; every refusal in 2.6 (traversal
+   list, Windows reserved, trailing dot/space, case twins, inflated-JSON bomb, file-count before
+   allocation, `starterData` depth/size, `contentId` mismatch, `programFiles` rules, connection loss);
+   canonical `page.json` (`updatedAt` ignored); exact file set.
+4. **Prepare copy**. Allow-list only; `data.json` excluded and summarised; scanner tiers on page files
+   **and `starterData`**; assistant-edited staging that adds a file/key is rejected; device address
+   always dropped; `suggestedAutomations` never copied from `jobs.json`.
+5. **Share record + version counter** (`share-record.ts`). Same content -> same number; change -> +1;
+   revert -> old number; record-last rule; conflict-copy resolution cases; no absolute paths.
+6. **Gist carrier** (fake `GithubClient`). Chunking, in-place update, stale chunk removal, partial
+   failure deletes the gist, 401 -> `NO_GITHUB`, one-revision read, error text carries no token.
+7. **Registry carrier** (reuses `forkPublish`, fake). File layout, first publish and **update
+   publish** (modifies an existing id), PR polling states, rejection message, private link kept until
+   the listing is confirmed.
+8. **Inspect/validate** for link, `fileToken`, bytes, listing. Strict URL table; host allow-list;
+   **a request carrying a path is refused**; 404 -> `LINK_GONE`; hash mismatch; `minApp`; `c-same`.
+9. **Add** (staging -> library, `create-own`). Atomic (a failure leaves no folder); `starterData` only
+   if no `data.json`; automation drafts disabled and only ticked ones; slug `-2`; no approvals recorded;
+   `page.md` withheld flag; `basedOn` and no `source` for create-own.
+10. **Program set + enforcement in main.** `programApprovalHash` used by listing, approve and run
+    (a helper-only change makes the **run refuse**); **`approve` door table** (`window|remote` x
+    `local|catalog|link|file` x acknowledgement present/absent); remote program lines always refused;
+    scrubbed env for imported pages (a planted secret variable is absent); own pages not re-asked.
+11. **Update check** (`page-updates.ts`). Catalog/gist sources; ETag 304; `gone`; rate answer stops
+    the run; `dismissed`; Later in memory; file source never checked; plugin pages not polled but
+    rescanned after a plugin update; staggered; fake clock.
+12. **Versions: pinned full checkpoints + crash-safe swap.** Program/helper comes back on Put back;
+    `data.json` never touched by restore; pinned outside the 40 cap and not evicted before acceptance;
+    byte cap message; **injected failure after each swap step** leaves a wholly old or wholly new page;
+    recovery on start.
+13. **Update apply** (Update / Replace / Keep mine) + banner/popup wiring. New connection un-approves;
+    Replace deletes dropped package files only; record written last; files/record disagreement shows
+    "Syncing...".
+14. **"Keep my changes" chat** (`page-update-chat.ts`). Restore point exists before the swap and cannot
+    be evicted until "Keep this version"; the prepared chat message carries base/mine/new; **post-turn
+    checks** block acceptance on widened connections or a changed shared program; Put back restores.
+15. **Pages in a Plugin** (`page-parts.ts`). Goes through `package-format`; a **symlink, dot-file,
+    oversize and missing-program fixture** is refused; never writes into the plugin dir; id matches a
+    standalone page.
+16. **`pageshare:*` channels + parity** (5): rows, preload generation, shim, push, door table, upload
+    channel, tokens bound to the calling door; phone policy pinned only after Destin decides.
+17. **The screens wired** (Share popup, Sharing row, Add, Import, listing, banner, update chat banner).
+    Existing `shoot` screens, journeys, `PagesView.test.tsx`; no `workbenchPagesSharing` branch left.
+18. **Wall registry + `ycwall:`** (`main/wall/`). Capability tokens (two live tokens never serve each
+    other's bytes; closed/unknown token 404 with identical headers); one-shot fetch; headers snapshot
+    **including `sandbox`**; caps/TTL/owner close; `nodeIntegrationInSubFrames` stays off; scheme guard.
+19. **Move PageHost, then HtmlView, to the wall** (thumbnails stay). Bridge still answers only
+    `e.source`; theme change by message; existing page/preview tests pass; the iframe-inventory guard
+    (4.5) with its allow-list.
+20. **Remote and Android transports** per S3's recorded design: second-port listener serves only tokens;
+    Android router exemption (exact origin) + **Kotlin unit test**; CSP route; fallback function.
+21. **App CSP: report-only build, fix violations, then enforce** (4.5), enforcement its own commit.
+22. **Registry repo + CI (from S1) + catalog source** (`wecoded-marketplace/scripts/catalog/sources/pages.mjs`,
+    new repo workflow). Row-shape test; rule-3 no-drift test; content-id twin vector; id ownership;
+    mass-retire guard; ratings/reports accept page ids (read `worker/src/ratings/routes.ts` first).
+23. **Assistant skill part** (`wecoded-pages-plugin`, bundled; ships with the app): "preparing a page to
+    share", `programFiles`, `suggestedAutomations`, `dataLabels`. Plugin reference checks.
+24. **Ending sharing** (PENDING Destin; droppable): `pageshare:end`, gist delete, removal PR.
+25. **Two-install proof** (the deck's check): publish privately and publicly, add on a second install,
+    run a program with the acknowledgement, update, keep changes, restore. The "link stopped" step runs
+    only if task 24 shipped. Android practice copy if the SDK is present that day, else "not run".
+
+Order rationale: spikes S1-S3 retire the three riskiest unknowns first. 1-10 give a complete
+private/file round trip with no UI; 11-15 are updates; 16-17 wire the drawn screens; 18-21 are #217;
+22-23 are other repos; 24 is optional.
+
+## 9. Needs Destin, and open technical questions
+
+### 9.1 Needs Destin (written in plain words)
+
+For each: what people would experience, the options with pros and cons, and my recommendation.
+
+**1. Permission to create things on GitHub.** Public pages need a public home on GitHub, and I need a
+throwaway one to test the automatic publishing before building screens on top of it.
+- *What would be created.* (a) A temporary public test repo `itsdestin/wecoded-pages-spike`, deleted
+  after the test. (b) Later, the real one: `itsdestin/wecoded-pages`, **public**, owner you. Its
+  automatic checker (GitHub Actions) reads each submitted page as plain data, never runs it, checks
+  size, file names, the author and the page's fingerprint, then lists it automatically with no human
+  review (this is what "Not reviewed" means in practice). It also lets an author remove their own
+  page. The marketplace list picks it up within the hour.
+- *Options.* **A: new repo with the automatic checker (recommended).** Pro: same shape as themes, the
+  marketplace's list format stays untouched, pages appear without waiting for you. Con: anyone can
+  publish anything with no human look, so the "Not reviewed" label is the main protection; a repo
+  to keep. **B: a folder inside the existing skills repo.** Pro: no new repo. Con: mixes pages into the
+  busiest repo and its review rules. **C: a human reviews each page first.** Pro: safest. Con: pages do
+  not appear on their own, which contradicts what you approved ("it appears in the marketplace").
+- *If the test fails* I come back with options before any screen is built.
+
+**2. Turning off a private link.** You picked "no way to end it here" with an unfinished note. What
+people would experience: without it, a private link keeps working until the sharer deletes it on GitHub
+themselves, which most people will never do. (Removing a page from the marketplace is already approved.)
+Options: **a row in the list** (recommended: it says what happens before you press), **a red button
+at the foot** (matches Delete page, explains only after pressing), **nothing** (simplest, but no way
+back for a link you sent to the wrong person). Copies people already added always stay theirs.
+
+**3. If the safer address does not work on phones.** A test comes first. If it fails on a platform, the
+visible limit would be: pages made by other people (installed from the marketplace, a link or a file)
+open **only on your computer**; on the phone they show "This page came from someone else. For now it can
+only be opened on your computer." Your own pages and file previews work as today. Options: **accept the
+limit and ship, fixing phones later** (recommended: nothing unsafe ships), or **hold the whole release
+until phones work** (pro: nothing differs by device; con: weeks later, and the computer part is
+finished). A third option, opening such pages on phones without the safer address, is not offered: it
+removes the protection you asked for.
+
+**4. What "preview" means when you keep your changes.** The deck says the assistant "shows a preview";
+only the small three-choices popup was drawn. As designed, the updated page is simply live next to its
+chat while you decide, with **Keep this version** or **Put back** (your old copy is saved and cannot
+be lost until you press Keep). Options: **that (recommended)**: nothing new to draw, always undoable.
+**A separate before/after screen**: clearer for big changes, but it needs drawing and adds a screen.
+
+**5. The sharer's GitHub name is visible, and "unlisted" is not "private".** Anyone who gets the
+private link sees the sharer's GitHub name on the confirm screen and in the link. Anyone who has or
+guesses the link can read the page; the link stops working if the sharer closes their GitHub account.
+Options: **show it with one plain line on the Share screen (recommended)**; or hide the name, which GitHub
+does not allow on a gist. Publishing publicly also makes a copy of the pages list under the sharer's
+GitHub account, as Publish theme already does.
+
+**6. What a paired phone may do.** Today a phone can do everything with Pages except run programs,
+choose folders and bank links. Options for the new sharing buttons: **allow all of them, because they
+run on the computer under its own approvals (recommended; pages cannot show on a phone otherwise)**;
+or allow only adding and updating, not publishing (pro: nobody publishes from a stolen phone; con: breaks
+the phone/computer match you asked for). Programs stay refused from phones either way.
+
+**7. Android and saving a page as a file.** The Android app cannot save files yet (that is a separate
+unbuilt item). Options: **hide Save as a file on Android and keep the link (recommended)**; or build
+Android file saving first (pro: parity; con: a separate piece of work you said not to finish).
+
+**8. Programs in other people's pages get a smaller set of computer settings.** Invisible unless a
+program expected a setting that only the app has. Pro: a stranger's program cannot read secrets the app
+was started with. Con: rare breakage. Recommendation: **yes, for other people's pages only**.
+
+**9. Two small screens that were never drawn.** (a) The Add popup would list a page's suggested
+automations, switched off, for you to tick. (b) A one-line card in a page's chat, "This page came with
+notes for the assistant. Allow / Don't use", because notes from a stranger steer your assistant.
+Options: **draw both in the next deck (recommended)** or skip them (pro: fewer screens; con: automations
+arrive unseen, or a stranger's notes reach your assistant with no say).
+
+**10. When the program warning appears.** Today the warning card shows when you **open** the page,
+before anything runs; the deck said "the first time the program runs". Practically the same for a
+page's first open. Options: **keep it at open (recommended: one gate, nothing runs earlier)** or ask
+at the first run (pro: matches the words; con: the page is already open and showing when it asks).
+
+**11. The 20 MB limit for private links.** Making private links carry up to 20 MB needs splitting
+across several GitHub files (more to build and test). Pages are normally tiny. Options: **keep 20 MB
+(recommended; you approved it)**; or 10 MB for private links and "save as a file" for bigger (pro: much
+simpler; con: two numbers to explain). The test S2 may decide this.
+
+**12. Private link then marketplace: "same page" is by its id.** People who added a page from a
+private link get updates from the listing only because both carry the same hidden id. If someone else
+publishes a page with that same id first, they would not be recognised as the same author. Very
+unlikely (ids end in random letters). Recommendation: **accept**; the alternative needs accounts (#340).
 
 ### 9.2 Open technical questions (recommendation for each)
 
-- **T-1 Registry auto-merge** (can a CI bot validate and merge a PR from a fork it does not trust?).
-  Recommend a `pull_request_target` workflow that only reads the PR's package (never runs it),
-  validates, then merges. Verify before building 21.
-- **T-2 Package file extension and name.** Recommend `.page` is too generic; use `.youcoded-page`
-  (`money-v3.youcoded-page`). Registered with the OS only if deep links are ever added.
-- **T-3 Gist chunk size and the 20 MB cap.** Recommend 8 MiB chunks of base64 (so <=~6 MB of gzip
-  each). The deck's single 20 MB number is on the decoded size; the encoded form is smaller after
-  gzip for text but not for images. Verify a 20 MB private share end to end once before release.
-- **T-4 Remote second port.** Recommend `remote port + 1`, same bind address; document it in the
-  remote-access settings text; error (never srcdoc) when unreachable. Verify Tailscale ACL behaviour.
-- **T-5 Where the document is built.** Recommend keeping `prepareHostedDocument` in the renderer
-  (needs the live theme) and sending bytes to the wall; the alternative (build in main) duplicates the
-  theme code. Cost: one extra IPC with up to 8 MB.
-- **T-6 `contentId` of a plugin-carried page.** Recommend identical to a standalone page (same file
-  set), so "Part of X" and a standalone listing of the same page match.
-- **T-7 Data summary wording** ("Your 14 bills and 3 accounts"). Recommend deterministic counts from
-  top-level keys plus optional `dataLabels` from `page.md` front matter written by the page-builder
-  skill; fall back to the key name humanised.
-- **T-8 Sync the merge base?** Recommend no (per computer); a missing base degrades to the two-way
-  assistant path, which still previews and undoes.
-- **T-9 Program environment** (see 9.1.7). Recommend scrub for imported pages only.
-- **T-10 Fork behaviour:** "Create your own" gets `basedOn`, no `source`. Recommend a later
-  "Pull in updates from the original" reuse 3.8; not in this build.
-- **T-11 Update check cost:** one anonymous gist request per page per day, ETag-conditional. Recommend
-  also a manual "Check for updates" in Page settings. Verify the 60/hour limit with many pages.
-- **T-12 Android Save-as-file** (see 9.1.6). Recommend hide the file buttons on the Android app.
-- **T-13 Ratings/comments/reports on page ids** not verified in the Worker. Recommend reading
-  `worker/src/ratings/routes.ts` id validation before task 21; add `kind:"page"` only if it refuses.
-- **T-14 `origin` values.** The boundary fixes `catalog | builtin | local`; this design needs
-  `link`/`file` to be distinguishable for the update check. Recommend `origin:"local"` plus
-  `source.kind` (above), so the marketplace session's reader needs no change. Confirm with that session.
-- **T-15 Theme gating of the walled page:** nothing in the wall depends on the theme, but
-  `prepareHostedDocument` embeds theme CSS; a theme with a very large wallpaper data URL could push the
-  document over 8 MB. Recommend measuring the largest bundled theme before fixing the cap.
+- **T-1 Registry auto-merge** is spike S1 (was a late check; now first).
+- **T-2 File extension.** Recommend `.youcoded-page`.
+- **T-3 Chunk size.** 8 MiB base64; verified end to end in S2.
+- **T-4 Remote wall: header CSP vs fixed port.** Decided by S3; recommend serving the app CSP as a
+  header on the remote transport.
+- **T-5 Where the document is built.** Recommend the renderer builds it and sends bytes (theme code
+  stays in one place); one IPC of up to 8 MB per open.
+- **T-6** A plugin-carried page has the same `contentId` as a standalone one: yes (3.6).
+- **T-7 Data summary wording.** Counts from top-level keys plus optional `dataLabels` in `page.md`.
+- **T-8 Sync the merge base?** No; per computer. With the chat-based keep-changes flow a missing base
+  only means the assistant compares "mine" with the new version directly.
+- **T-10 "Pull in updates from the original" for Create your own:** later, reusing 3.8.
+- **T-11 Update-check cost:** staggered, ETags, manual "Check for updates" in Page settings.
+- **T-13 Ratings/comments/reports on page ids:** not verified; read `worker/src/ratings/routes.ts` before task 22.
+- **T-14 `origin` values:** `local` plus `source.kind`; confirm with the marketplace session.
+- **T-15 Largest bundled theme vs the 8 MB document cap:** measure before fixing the cap.
 
 ## 10. Where the deck, the boundary document and the code disagree
 
@@ -909,11 +1106,11 @@ because they share only the document builder; 21-22 are in other repos; 23 is op
    ask again on every page edit. Recommendation: keep the code's rule; it already gives "an update
    that adds a connection or program asks again". Update the boundary text.
 2. **"Your old version stays in the page's history" (deck b10, S-updates) vs `page-versions.ts`.** It
-   stores four files only (no programs), 40 per page, per computer. Fixed by 3.9 (`full` checkpoints).
+   stores four files only (no programs), 40 per page, per computer, and chat checkpoints share the cap. Fixed by 3.9 (pinned full checkpoints outside the cap).
 3. **One 20 MB cap (deck c-size) vs GitHub gists.** The Gists API serves 1 MB inline and 10 MB per
    file by `raw_url`; larger needs a git clone. Fixed by chunking (3.3).
 4. **A program's approval covers one file (code) vs "asks again if the program changes" (deck).** A
-   helper file the program imports is not covered. Fixed by the program-set hash (3.5).
+   helper file the program imports is not covered. Fixed by the program-set hash used at listing, approve and run (3.5).
 5. **"The first time a page's program would run" (deck b8) vs the code**, which shows the approval
    card when the page is **opened**, before anything of the page runs. Equivalent in practice for a
    page's first open; differs for a page whose program is only called later. Recommendation: keep
@@ -929,3 +1126,46 @@ because they share only the document builder; 21-22 are in other repos; 23 is op
    registers the protocol on desktop or Android, so a shared link is pasted, not clicked.
 10. **`page.md` reaches the assistant with no Allow** today; the architecture and boundary both say it
     must for someone else's page.
+11. **The deck's `s-upd-review` is only a small popup of three choices, but b10 promises "a preview".**
+    No preview screen was drawn; 3.8.1 uses the live page beside its chat and lists the question
+    (Needs Destin item 4).
+12. **The tick and "programs stay refused from a phone" were renderer rules.** They are now enforced
+    in `approve` in main (3.5); before, a crafted `pages:approve` could record a program approval.
+13. **The Add popup (`s-confirm`) draws only connections and programs;** automations listed there are
+    an undrawn addition (Needs Destin item 9).
+
+## Review round 1: responses
+
+Each of the 25 findings of `docs/active/reviews/2026-12-10-pages-sharing-design-review-1.md`.
+"Verified" means I re-read the evidence myself.
+
+| # | Finding | Response |
+|---|---|---|
+| 1 | No `merge` in `diff` | **Verified** (`node_modules/diff/libesm/index.js` has no `merge`; `libesm/patch/` has apply/create/line-endings/parse/reverse). Fixed per the coordinator's decision: assistant-only, in a chat, with a pinned restore point (3.8.1, 3.9). Undrawn preview listed (Needs Destin 4). |
+| 2 | Android/remote wall will not load | **Verified** (`WebViewUrlRouter.kt:252-257` refuses a gesture-less sub-frame; `electron-headless.ts:244` stubs `protocol.handle`; the CSP is a stamped meta). Spike S3 at the start with pass/fail; router exemption, CSP route and mixed-content check named; fallback written and listed (Needs Destin 3). |
+| 3 | Tick and phone refusal not enforced in main | **Verified** (`pages-service.ts:409` refuses only typed keys remotely). `acknowledgedPrograms` and remote refusal in `approve`, with a door table test (3.5, task 10). |
+| 4 | Auto-merge unproven and last | Spike S1 first on a throwaway repo; update-publish flow added (3.2); `pull_request_target` data-only rule and merge-only token stated; repo creation listed (Needs Destin 1). |
+| 5 | Section 1 inaccuracies | **Verified** (`dev-tools.ts:18,19,24` private consts; paths of `preview-frame-guard.ts` and `page-device-address.ts`). Fixed: `main/secret-shapes.ts` (2.2, task 2); paths corrected. The 29 correct claims need no change. |
+| 6 | File set undefined | `programFiles` declared in `page.json`, checked by code, exactly that set travels, rest "Not included" (2.2a). |
+| 7 | Program hash touches three places | One `programApprovalHash` for listing, approve and run; helper-only change must make the run refuse (3.5, task 10). |
+| 8 | `inspect` takes a path | No request carries a path; `fileToken` from main's dialog, bytes from phones via `pageshare:upload`; same for save (3.6). |
+| 9 | Scanner too narrow, starterData unscanned | Two-tier scanner over all files and `starterData`; nested-string wording; device address always dropped; automations written fresh (2.2, 3.1). |
+| 10 | GitHub handle visible | One line on the finish screen; listed (Needs Destin 5); fork-under-sharer's-account stated (3.2). |
+| 11 | Merge rules inconsistent | Moot with assistant-only; deterministic checks run after every assistant turn; Replace/Update delete dropped package files only, never `data.json` (3.8.1, 3.9). |
+| 12 | "Changed" fires for edits not made | Decided: `page.md` edits do not count; helper additions count through `programFiles` (3.8). |
+| 13 | Record vs files race | Record written last; `pending` contentId accepted; conflict-copy rule; "Syncing..." wait (2.4). |
+| 14 | "Always a way back" not guaranteed | Pinned checkpoints outside the cap, changed-file storage, byte cap; temp-folder swap with pending marker and recovery; `data.json` never touched by restore (3.9, task 12). |
+| 15 | Plugin pages skip validation | They go through the same package builder (3.6, task 15). |
+| 16 | Undrawn preview / notes card / create-own / confirm | Preview: not invented, listed (Needs Destin 4). Notes card and automations-in-confirm: listed (Needs Destin 9). Create-own flow added (3.6). |
+| 17 | Wall details | Header `sandbox`; one-shot tokens, `no-store`; thumbnails dropped from the wall (**verified** `ArtifactThumbnail.tsx:238` is `sandbox=""`); `nodeIntegrationInSubFrames` test; exact error text; broader frame-inventory guard (4.2, 4.5). |
+| 18 | CSP tightening too big for one commit | Report-only build and violation list first, then enforce (4.5, task 21). |
+| 19 | IPC parity under-specified | Full list added (section 5, task 16). |
+| 20 | Gist rate limits and revisions | Staggered checks, stop on first rate answer, one-revision read, "Try again" mapping (3.3, 3.8). |
+| 21 | Ids and path details | Always-suffixed ids; trailing-dot paths; inflated-JSON, file-count and `starterData` caps (2.5, 2.6). The "client.api errors shown raw" point: all errors are mapped by code (6, T6). |
+| 22 | Build order | Spikes first; tests added as listed; one-branch/serial writers; the two-install proof no longer depends on ending sharing (section 8). |
+| 23 | Deck contradictions/uncovered | b8 timing (Needs Destin 10); preview (4); what is approved vs open for ending sharing (3.9); create-own, publish-changes, entry points covered (3.2, 3.6, task 22). b2 wording to mention in the after-walkthrough: noted here. |
+| 24 | Parity summary | Folded into section 5. |
+| 25 | Simplifications | Taken: 1 (assistant-only merge), 2 (thumbnails stay), 5 (suffixed ids), 6 (`origin:"local"` + `source.kind`, T-14), 7 (kept as one env build), 8 (no plugin polling). **Not taken:** 3 (drop `ycwall:` for one http listener) is decided by spike S3, since Office's per-document origin is the stronger design if it works; 4 (10 MB private cap, no chunking) changes the approved 20 MB number (`c-size`), so it is offered to Destin (Needs Destin 11) and decided by S2. |
+
+No finding was rejected as wrong. Findings 3 and 4 of the simplification list were not adopted for the
+reasons given above, not because the evidence was incorrect.
