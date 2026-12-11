@@ -2497,6 +2497,266 @@
      }
     }
    ]
+  },
+  {
+   "id": "P-b-r3",
+   "page": "Screens still to draw",
+   "intro": "Three screens in the sharing work were never drawn: personal details found, notes for the assistant, and suggested automations.",
+   "stage": "before"
+  },
+  {
+   "id": "Q-b-personal",
+   "words": true,
+   "surface": "Share popup, step 1",
+   "path": "Share, then Continue",
+   "headline": "What should you see when the scan finds personal details?",
+   "today": "The scan looks for emails, phone numbers, long numbers and your home folder. It only counts them. Nothing on screen shows what it found, so you cannot keep or remove anything.",
+   "checked": "From the scan's code and the Share popup as built, 2026-12-11.",
+   "problem": "Taking a detail out swaps the exact words for a stand-in like you@example.com. That always works, but a page that needs the real value can break: a contact link would point nowhere. The assistant can do smarter things, like a box the next person fills in, but only in the page's text, never its program files.",
+   "proposal": "Show each find with where it is, and let you keep or take it out of the shared copy. Your own page is never changed. The scan checks again afterwards. Pictures show the three ways.",
+   "picture": "images/pages-sharing/r3/ref/ref-submit-ticket-meadow-mist.png",
+   "caption": "Submit a ticket, whose \"Include with ticket\" rows this follows",
+   "options": [
+    {
+     "id": "a",
+     "label": "Choose each one",
+     "picture": "images/pages-sharing/r3/pa-meadow-mist.png",
+     "summary": "A list in step 1. Each find has Keep or Take out. Continue stays off until every find has an answer.",
+     "pros": [
+      "You decide each one, so nothing is swapped without you knowing.",
+      "Nothing is taken out by surprise."
+     ],
+     "cons": [
+      "More to do before Continue.",
+      "A long list makes step 1 long."
+     ],
+     "reuse": {
+      "from": [
+       "Share step 1 (the \"What the assistant did\" box)",
+       "Submit a ticket rows",
+       "the two-choice switch used in Page settings"
+      ],
+      "new": [
+       "a Keep / Take out choice on each found item"
+      ],
+      "note": "Press Take out and the found text is swapped for a stand-in in the shared copy only. Never pressing one keeps Continue off."
+     }
+    },
+    {
+     "id": "b",
+     "label": "One row, then a list",
+     "picture": "images/pages-sharing/r3/pb-meadow-mist.png",
+     "summary": "Step 1 shows one row, \"3 things look personal\". Pressing it opens a page with a switch per find. All start taken out.",
+     "pros": [
+      "Step 1 stays short.",
+      "Continue is never blocked."
+     ],
+     "cons": [
+      "The details are one press away.",
+      "Taken out by default, which can break a page that needs one."
+     ],
+     "reuse": {
+      "from": [
+       "Settings rows that open a page inside a popup",
+       "the back arrow beside a popup title",
+       "the on/off switch"
+      ],
+      "new": [
+       "the row's wording"
+      ],
+      "note": "Left alone, all finds are taken out. A switch turned off keeps that one."
+     }
+    },
+    {
+     "id": "c",
+     "label": "Already taken out, with Undo",
+     "picture": "images/pages-sharing/r3/pc-meadow-mist.png",
+     "summary": "Step 1 lists each find with its stand-in and an Undo button. Undo puts the real value back; Take out again reverses that.",
+     "pros": [
+      "Shows exactly what changed.",
+      "Nothing to answer; Continue is always on."
+     ],
+     "cons": [
+      "Details are taken out before you looked.",
+      "Undo is a new button to learn."
+     ],
+     "reuse": {
+      "from": [
+       "the \"What the assistant did\" list in Share step 1",
+       "small buttons inside rows (Automations)"
+      ],
+      "new": [
+       "an Undo button on each taken-out find"
+      ],
+      "note": "Never pressing Undo means all finds go out as stand-ins. Your own page is unchanged either way."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-b-notes",
+   "words": true,
+   "surface": "Page chat and Add popup",
+   "path": "Add a page, or open a page's chat",
+   "headline": "Where do you decide whether the assistant may read a page's notes?",
+   "today": "A shared page can come with notes written for the assistant, telling it how the page works. Nothing shows them or asks you. The page's chat never reads them today.",
+   "checked": "From the design notes for sharing, 2026-12-11.",
+   "problem": "Notes are instructions from a stranger to your assistant, so they stay unread until you say yes. Pressing Don't use leaves them unread. The only way back is an update that changes the notes, which asks again. A settings line for turning them on later was proposed but is not drawn.",
+   "proposal": "Ask once, in plain words, with the notes in full or one press away. Use a card you already know. Two ways are drawn. A third, inside the existing permission card, was not drawn because it would put two decisions in one card.",
+   "picture": "images/pages-sharing/r3/ref/ref-page-chat-meadow-mist.png",
+   "caption": "A page's chat today, where the strip would sit",
+   "options": [
+    {
+     "id": "a",
+     "label": "In the Add popup",
+     "picture": "images/pages-sharing/r3/na-meadow-mist.png",
+     "summary": "A new box in the Add popup shows the notes in full, with Allow or Don't use. It starts on Don't use.",
+     "pros": [
+      "Decided before the page is on your computer.",
+      "The notes are shown in full."
+     ],
+     "cons": [
+      "The Add popup gets longer.",
+      "People who just press Add never think about it."
+     ],
+     "reuse": {
+      "from": [
+       "Add page popup and its boxes",
+       "the two-choice switch"
+      ],
+      "new": [
+       "a \"Notes for the assistant\" box"
+      ],
+      "note": "Left alone, Don't use stays and the notes are never read. An update that changes the notes asks again in the chat."
+     }
+    },
+    {
+     "id": "b",
+     "label": "A strip in the chat",
+     "picture": "images/pages-sharing/r3/nb-meadow-mist.png",
+     "summary": "When you first open the page's chat, a slim strip says the page came with notes. Read, Don't use or Allow. Read opens them in a small popup.",
+     "pros": [
+      "Asked when it matters, with the page in front of you.",
+      "Asked again if an update changes the notes."
+     ],
+     "cons": [
+      "Another strip above the message box.",
+      "Easy to ignore, and then the notes stay off."
+     ],
+     "reuse": {
+      "from": [
+       "the strip above the chat box (Put back / Keep this version)",
+       "a small popup with a Close button"
+      ],
+      "new": [
+       "the notes strip and its Read popup"
+      ],
+      "note": "Left alone, the strip stays and the notes are never read. After an update that changes them it reads \"The notes for the assistant changed.\""
+     },
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-b-autos",
+   "words": true,
+   "surface": "Add popup",
+   "path": "Add a page",
+   "headline": "How are a page's suggested automations offered?",
+   "today": "A page can suggest automations, like a morning check. Nothing shows them when you add the page.",
+   "checked": "From the design notes for sharing, 2026-12-11.",
+   "problem": "An automation runs on its own, so none may start without you. Anything you choose arrives switched off in Automations; you turn it on there. Anything you do not choose is not added at all.",
+   "proposal": "List the suggestions in the Add popup, drawn like the Automations list. Three ways are pictured. In each, nothing is added unless you say so.",
+   "picture": "images/pages-sharing/r3/ref/ref-automations-meadow-mist.png",
+   "caption": "The Automations list these rows are drawn from",
+   "options": [
+    {
+     "id": "a",
+     "label": "Tick the ones you want",
+     "picture": "images/pages-sharing/r3/aa-meadow-mist.png",
+     "summary": "Each suggestion has a tick box, none ticked to start (the picture ticks the first to show it). Only ticked ones are added, switched off.",
+     "pros": [
+      "You pick exactly what you want.",
+      "Everything is visible in the Add popup."
+     ],
+     "cons": [
+      "A page with many suggestions makes the popup long."
+     ],
+     "reuse": {
+      "from": [
+       "Automations list rows (icon, name, chips, description)",
+       "tick boxes used in Add popups"
+      ],
+      "new": [
+       "a tick on each suggested automation"
+      ],
+      "note": "Never ticking one adds nothing."
+     },
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "A list to read",
+     "picture": "images/pages-sharing/r3/ab-meadow-mist.png",
+     "summary": "The same rows with no tick. All of them arrive switched off. You turn one on later in Automations.",
+     "pros": [
+      "Nothing to decide.",
+      "Shortest to use."
+     ],
+     "cons": [
+      "You get automations you did not want.",
+      "Must delete the ones you do not want."
+     ],
+     "reuse": {
+      "from": [
+       "Automations list rows"
+      ],
+      "new": [
+       "nothing; a note says they arrive switched off"
+      ],
+      "note": "Pressing Add adds all of them, switched off."
+     }
+    },
+    {
+     "id": "c",
+     "label": "One row, then choose",
+     "picture": "images/pages-sharing/r3/ac-meadow-mist.png",
+     "summary": "The Add popup shows one row, \"2 suggested\". Pressing it opens a page with the ticks.",
+     "pros": [
+      "The Add popup stays short.",
+      "Works for many suggestions."
+     ],
+     "cons": [
+      "The choice is one press away.",
+      "Easy to skip, so none are added."
+     ],
+     "reuse": {
+      "from": [
+       "rows that open a page inside a popup",
+       "the back arrow beside a popup title",
+       "tick boxes"
+      ],
+      "new": [
+       "the \"2 suggested\" row"
+      ],
+      "note": "Never opening the row adds none."
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-b-keep",
+   "words": true,
+   "surface": "Page chat",
+   "path": "A page's chat, after an update",
+   "headline": "After an update, the chat offers Put back or Keep this version",
+   "changed": "When an update changes a page you edited, a strip above the message box says \"This is the updated Money.\" with Put back and Keep this version.",
+   "notice": "You see this once after the update. Left alone, the updated page stays as it is until you press one.",
+   "picture": "images/pages-sharing/r3/keep-meadow-mist.png",
+   "caption": "The strip as built",
+   "yes": "Holds",
+   "no": "Fails"
   }
  ],
  "notes_handled": {}
