@@ -164,3 +164,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#834 behind | Nothing visible.
 - youcoded#835 behind | Nothing visible.
 - youcoded#838 behind | Nothing visible.
+- youcoded#839 new | Each ChatGPT and OpenRouter chat now keeps its own context size, changed any time from the Context popup in the status bar, and it applies straight away.
+- youcoded#839 new | The Context popup is redesigned: a ring showing how full the chat is, the size switch beside it, and Clear and Compact in one place.
