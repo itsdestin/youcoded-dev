@@ -2501,7 +2501,7 @@
   {
    "id": "P-b-r3",
    "page": "Screens still to draw",
-   "intro": "Three screens in the sharing work were never drawn: personal details found, notes for the assistant, and suggested automations.",
+   "intro": "Five screens in the sharing work were never drawn: personal details, assistant notes, suggested automations, pages in the marketplace and a plugin's page.",
    "stage": "before"
   },
   {
@@ -2602,16 +2602,16 @@
    "headline": "Where do you decide whether the assistant may read a page's notes?",
    "today": "A shared page can come with notes written for the assistant, telling it how the page works. Nothing shows them or asks you. The page's chat never reads them today.",
    "checked": "From the design notes for sharing, 2026-12-11.",
-   "problem": "Notes are instructions from a stranger to your assistant, so they stay unread until you say yes. Pressing Don't use leaves them unread. The only way back is an update that changes the notes, which asks again. A settings line for turning them on later was proposed but is not drawn.",
-   "proposal": "Ask once, in plain words, with the notes in full or one press away. Use a card you already know. Two ways are drawn. A third, inside the existing permission card, was not drawn because it would put two decisions in one card.",
-   "picture": "images/pages-sharing/r3/ref/ref-page-chat-meadow-mist.png",
-   "caption": "A page's chat today, where the strip would sit",
+   "problem": "Notes are instructions from a stranger to your assistant, so they stay unread until you say yes. You already approved that Don't use is never final: Page settings gains a line to turn them on or off later (the picture).",
+   "proposal": "Ask once, in plain words, with the notes in full or one press away. Both ways below also add the Page settings line, drawn once. A third way, inside the permission card, would put two decisions in one card, so it is not drawn.",
+   "picture": "images/pages-sharing/r3/nl-meadow-mist.png",
+   "caption": "Page settings with the new line, shared by both ways (you approved it on 8 Dec)",
    "options": [
     {
      "id": "a",
      "label": "In the Add popup",
      "picture": "images/pages-sharing/r3/na-meadow-mist.png",
-     "summary": "A new box in the Add popup shows the notes in full, with Allow or Don't use. It starts on Don't use.",
+     "summary": "A new box in the Add popup shows the notes in full, with Allow or Don't use. It starts on Don't use. Page settings gets the switch.",
      "pros": [
       "Decided before the page is on your computer.",
       "The notes are shown in full."
@@ -2623,19 +2623,21 @@
      "reuse": {
       "from": [
        "Add page popup and its boxes",
-       "the two-choice switch"
+       "the two-choice switch",
+       "the Automations rows in Page settings"
       ],
       "new": [
-       "a \"Notes for the assistant\" box"
+       "a \"Notes for the assistant\" box",
+       "a \"Use the page's notes\" row with Read and a switch"
       ],
-      "note": "Left alone, Don't use stays and the notes are never read. An update that changes the notes asks again in the chat."
+      "note": "Left alone, Don't use stays and the notes are never read. You can turn them on later in Page settings. An update that changes the notes asks again in the chat."
      }
     },
     {
      "id": "b",
      "label": "A strip in the chat",
      "picture": "images/pages-sharing/r3/nb-meadow-mist.png",
-     "summary": "When you first open the page's chat, a slim strip says the page came with notes. Read, Don't use or Allow. Read opens them in a small popup.",
+     "summary": "When you first open the page's chat, a slim strip says the page came with notes. Read, Don't use or Allow. Page settings gets the same switch.",
      "pros": [
       "Asked when it matters, with the page in front of you.",
       "Asked again if an update changes the notes."
@@ -2647,12 +2649,14 @@
      "reuse": {
       "from": [
        "the strip above the chat box (Put back / Keep this version)",
-       "a small popup with a Close button"
+       "a small popup with a Close button",
+       "the Automations rows in Page settings"
       ],
       "new": [
-       "the notes strip and its Read popup"
+       "the notes strip and its Read popup",
+       "a \"Use the page's notes\" row with Read and a switch"
       ],
-      "note": "Left alone, the strip stays and the notes are never read. After an update that changes them it reads \"The notes for the assistant changed.\""
+      "note": "Left alone, the strip stays and the notes are never read. Don't use can be undone any time in Page settings. After an update that changes them the strip reads \"The notes for the assistant changed.\""
      },
      "recommended": true
     }
@@ -2742,6 +2746,190 @@
       ],
       "note": "Never opening the row adds none."
      }
+    }
+   ]
+  },
+  {
+   "id": "Q-b-browse",
+   "words": true,
+   "surface": "Marketplace",
+   "path": "Add a page, then Browse the marketplace",
+   "headline": "Where should shared pages appear when you browse the marketplace?",
+   "today": "The Add a page popup's \"Browse the marketplace\" row just opens the marketplace. Shared pages are not in its grid or its type tabs, so a page can only be reached from a direct link.",
+   "checked": "From the marketplace screen and the Add a page popup as built, 2026-12-11.",
+   "problem": "Someone who wants a page made by another person has nowhere to look. The app can already list public pages, and pressing one opens the listing page you approved, so only the place they appear is undecided.",
+   "proposal": "Draw pages with the marketplace's own card, so they look like everything else. Three places are drawn. Each says where \"Browse the marketplace\" lands you. Pressing a page opens its listing page, with Install.",
+   "picture": "images/pages-sharing/r3/ref/ref-marketplace-meadow-mist.png",
+   "caption": "The marketplace today: type tabs, filters and cards, with no pages",
+   "options": [
+    {
+     "id": "a",
+     "label": "A Pages tab",
+     "picture": "images/pages-sharing/r3/mb-a-meadow-mist.png",
+     "summary": "\"Pages\" joins the type tabs (Plugins, Skills, Themes). Pressing it shows only pages, as cards. \"Browse the marketplace\" lands on that tab. On a phone the tab sits in the same sideways row.",
+     "pros": [
+      "Pages are found the same way as themes.",
+      "Nothing else on the screen changes."
+     ],
+     "cons": [
+      "Pages stay out of \"All\" and search, so they are easy to miss.",
+      "One more tab in an already long row."
+     ],
+     "reuse": {
+      "from": [
+       "Marketplace type tabs and filter bar",
+       "the Marketplace card",
+       "the results grid",
+       "the listing page"
+      ],
+      "new": [
+       "a Pages tab",
+       "a page as a kind of card"
+      ],
+      "note": "If you never press the tab, the marketplace looks as it does today and pages are only reached from Add a page."
+     }
+    },
+    {
+     "id": "b",
+     "label": "Mixed in, labelled",
+     "picture": "images/pages-sharing/r3/mb-b-meadow-mist.png",
+     "summary": "Pages sit among the plugins in the main grid, each with a small \"Page\" label where plugins show Install. \"Browse the marketplace\" lands on the marketplace as it opens.",
+     "pros": [
+      "Nothing to learn: pages turn up while browsing.",
+      "Search finds pages and plugins together."
+     ],
+     "cons": [
+      "Pages can bury plugins, or the other way round.",
+      "No way to see only pages."
+     ],
+     "reuse": {
+      "from": [
+       "the Marketplace card and its status label",
+       "the results grid"
+      ],
+      "new": [
+       "a page as a kind of card",
+       "a \"Page\" label"
+      ],
+      "note": "A page card has no Install button on it; pressing it opens the listing page, where Install is."
+     }
+    },
+    {
+     "id": "c",
+     "label": "A row of pages",
+     "picture": "images/pages-sharing/r3/mb-c-meadow-mist.png",
+     "summary": "A \"Pages\" row sits first under the filters, like the other rows, with the Pages tab as well. \"Browse the marketplace\" lands on the top of the marketplace, where the row is.",
+     "pros": [
+      "Pages are seen without looking for them.",
+      "Same row style as the existing ones."
+     ],
+     "cons": [
+      "The home screen gets longer.",
+      "Pushes the plugin list further down."
+     ],
+     "reuse": {
+      "from": [
+       "Marketplace rows (rails)",
+       "the Marketplace card",
+       "type tabs",
+       "the listing page"
+      ],
+      "new": [
+       "a Pages row",
+       "a Pages tab"
+      ],
+      "note": "If you never scroll or press See all, you still see the row's first pages."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-b-plugin",
+   "words": true,
+   "surface": "Plugins and Pages",
+   "path": "Install a plugin that comes with a page",
+   "headline": "Where should a plugin offer the page it comes with?",
+   "today": "A plugin in the marketplace can contain a page. Nothing offers it, so the page just sits unused inside the plugin. The code to find and prepare it exists but is not connected, because no screen was drawn.",
+   "checked": "From the plugin installer and the Add a page code as built, 2026-12-11.",
+   "problem": "A page can run programs and reach the internet, so it is never added by itself. You must see the same card as for any page (Not reviewed, what it connects to, programs) and press Add. Removing the plugin never deletes your page or its entries: it stays and stops getting updates.",
+   "proposal": "Offer it where you already look: on the plugin's own page, in a notice after installing, or both. Pressing Add on any of them opens the Add card (last picture shown). Never pressing it adds nothing.",
+   "picture": "images/pages-sharing/r3/ref/ref-plugin-detail-meadow-mist.png",
+   "caption": "A plugin's detail page today, with no mention of its page",
+   "options": [
+    {
+     "id": "a",
+     "label": "On the plugin's page",
+     "picture": "images/pages-sharing/r3/pg-a-meadow-mist.png",
+     "summary": "A card \"Includes a page\" on the plugin's detail page, with the page's name and Add. It shows once the plugin is installed.",
+     "pros": [
+      "Always there when you look at the plugin.",
+      "Nothing interrupts you."
+     ],
+     "cons": [
+      "Easy to miss: nobody reopens a plugin after installing it.",
+      "Nothing tells you the page exists."
+     ],
+     "reuse": {
+      "from": [
+       "a section card on the plugin detail page",
+       "a row with a button (Page settings)",
+       "the Add card"
+      ],
+      "new": [
+       "an \"Includes a page\" card"
+      ],
+      "note": "Never pressing Add leaves the card there. The page is not added."
+     }
+    },
+    {
+     "id": "b",
+     "label": "A notice after installing",
+     "picture": "images/pages-sharing/r3/pg-b-meadow-mist.png",
+     "summary": "After the plugin installs, a one-line notice at the top of Manage pages says it came with a page: Later or Add. Later hides it.",
+     "pros": [
+      "You hear about it when it matters.",
+      "Same slim notice as the update notice."
+     ],
+     "cons": [
+      "Gone after Later, with no way back.",
+      "Only seen if you open Manage pages."
+     ],
+     "reuse": {
+      "from": [
+       "the one-line notice used for page updates",
+       "the Add card"
+      ],
+      "new": [
+       "a notice for a plugin's page"
+      ],
+      "note": "Left alone, the notice stays until you press Later or Add. The page is not added."
+     }
+    },
+    {
+     "id": "c",
+     "label": "Both",
+     "picture": "images/pages-sharing/r3/pg-add-meadow-mist.png",
+     "summary": "The notice after installing, plus the card on the plugin's page, so Later is never final. Both lead to the Add card shown here, which says where the page came from.",
+     "pros": [
+      "Told once, and always findable again.",
+      "One Add card whichever way you come."
+     ],
+     "cons": [
+      "Two places to build and keep alike.",
+      "Slightly more to explain."
+     ],
+     "reuse": {
+      "from": [
+       "both of the above",
+       "the Add card (Not reviewed, Connects to, Runs programs)"
+      ],
+      "new": [
+       "a \"Comes from\" box on the Add card"
+      ],
+      "note": "If you never press Add, the page is never added. Removing the plugin later keeps any page you added."
+     },
+     "recommended": true
     }
    ]
   },
