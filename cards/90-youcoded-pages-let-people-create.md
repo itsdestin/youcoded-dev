@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Sharing: before-build walkthrough fully answered; behind-the-scenes pieces 1-16 built and backed up (packaging, private link, marketplace carrier, add, updates, restore points, plugin pages, phone connections); code review 1 answered
-Next: Wire the drawn sharing screens, build the wall for other people's pages (#217), marketplace pages folder, second code review, then the after-build walkthrough
-Blocked: Destin: yes or no to a private throwaway test repo for the marketplace auto-check; until then auto-merge stays off
+Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
+Next: Destin answers the five drawn screens; then build them, the assistant skill part, the real GitHub tests (need his yes), a phone device run for the wall, then the after-build walkthrough
+Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 
