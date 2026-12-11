@@ -33,12 +33,16 @@ if [ -n "$branch" ]; then
   # WHY (wrap-up 2026-12-10): GitHub builds what GitHub has. A push that silently went nowhere (a `cd` into the wrong
   # repo) put an OLD build on Destin's phone, reported as the new one, and he found it ("the drawer didnt update?").
   # When this computer has the branch, its newest commit must already be on GitHub.
+  # A docs-only session worktree has no youcoded/ of its own; the shared checkout holds the same branches.
   app="$(cd "$(dirname "$0")/.." && pwd)/youcoded"
+  [ -e "$app/.git" ] || app="$(cd "$(dirname "$0")/.." && pwd)/../../../youcoded"
+  [ -e "$app/.git" ] || echo "(no local youcoded checkout found: could not check that $branch is pushed)"
   if local_head=$(git -C "$app" rev-parse --verify -q "refs/heads/$branch" 2>/dev/null); then
-    remote_head=$(git -C "$app" ls-remote origin "refs/heads/$branch" | cut -f1)
+    remote_head=$(git -C "$app" ls-remote origin "refs/heads/$branch") || { echo "Can't reach GitHub to check $branch"; exit 1; }
+    remote_head=${remote_head%%[[:space:]]*}
     if [ "$local_head" != "$remote_head" ]; then
       rh=${remote_head:0:9}
-      echo "Not building: $branch here is at ${local_head:0:9}, GitHub has ${rh:-nothing}. Push first."
+      echo "Not building: $branch here is at ${local_head:0:9}, GitHub has ${rh:-nothing}. Push (or pull) first so they match."
       exit 1
     fi
   fi

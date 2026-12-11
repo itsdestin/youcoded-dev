@@ -421,7 +421,7 @@ async function main() {
     // chat that did it, and saved straight to master like every other item change. Details: release-lines.mjs.
     if (cmd === 'notice') {
       const { setLines } = await import('./release-lines.mjs');
-      const lines = [...o.lines, o.line2, o.line3].filter((l) => typeof l === 'string');
+      const lines = [...(Array.isArray(o.lines) ? o.lines : []), o.line2, o.line3].filter((l) => typeof l === 'string');
       const r = await save(o, root, `cards: what users will notice for ${id}`, (dir) => setLines(dir, id, o.nothing ? 'behind' : o.group, lines, { nothing: !!o.nothing }));
       console.log(`${r.change} (${r.group}):\n${r.lines.map((l) => '  ' + l).join('\n')}`); return;
     }
@@ -435,7 +435,7 @@ async function main() {
     '  pause <id> --reason "<why>"   (pause <id> with no --reason unpauses)',
     '  stage --ids 3,7 --to explore|planning|build|polish',
     '  close <id> --ref "<commit or PR>"',
-    '  notice <pull request, e.g. 725> --group new|fixes|behind --line "<what a user will notice>" [--line2 "…"] [--line3 "…"]',
+    '  notice <pull request, e.g. 725> --group new|fixes|behind --line "<what a user will notice>" [--line "…"] [--line "…"]',
     '  notice <pull request> --nothing        (a change nobody will see)',
   ].join('\n'));
   process.exit(2);
