@@ -1,7 +1,7 @@
 {
  "deck": "context-popup",
- "started": "2026-12-11T01:26:36.097Z",
- "submitted": null,
+ "started": "2026-12-11T01:32:26.160Z",
+ "submitted": "2026-12-11T01:49:50Z",
  "cur": 0,
  "answers": {
   "D-1": {
@@ -14,14 +14,24 @@
     "ask": true,
     "live": true
    },
-   "t": 1796952396169
+   "t": 1796953788630,
+   "v": "skip",
+   "seconds": 13,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "still much bigger than i want. and i imagined the ##/## being significantly smaller font.",
+   "t": 1796953788630,
+   "v": "skip",
+   "seconds": 13,
+   "theme": "golden-sunbreak"
   }
  },
  "built": {
-  "at": "2026-12-11T01:26:35Z",
+  "at": "2026-12-11T01:32:25Z",
   "branch": "session/context-popup-polish",
-  "commit": "ca08342cda9f7ba2058ffdaf26f6b07ade039a60",
-  "spec_sha256": "046191d8828d6b6db35a4221f73206affa6adc03dc6204c5e12570dfec11dd68",
+  "commit": "255fb0f65e0d0198889df7920a68d9fb52a421f2",
+  "spec_sha256": "bad82b9ff88b3151aed9ee57405edf8376d0ad4fb0c60c54a7d238d8140bbb57",
   "spec_dirty": true,
   "ids": [
    "S-1",
