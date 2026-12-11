@@ -30,6 +30,18 @@ done
 "$ADB" get-state >/dev/null 2>&1 || { echo "No phone connected (USB debugging on?)"; exit 1; }
 
 if [ -n "$branch" ]; then
+  # WHY (wrap-up 2026-12-10): GitHub builds what GitHub has. A push that silently went nowhere (a `cd` into the wrong
+  # repo) put an OLD build on Destin's phone, reported as the new one, and he found it ("the drawer didnt update?").
+  # When this computer has the branch, its newest commit must already be on GitHub.
+  app="$(cd "$(dirname "$0")/.." && pwd)/youcoded"
+  if local_head=$(git -C "$app" rev-parse --verify -q "refs/heads/$branch" 2>/dev/null); then
+    remote_head=$(git -C "$app" ls-remote origin "refs/heads/$branch" | cut -f1)
+    if [ "$local_head" != "$remote_head" ]; then
+      rh=${remote_head:0:9}
+      echo "Not building: $branch here is at ${local_head:0:9}, GitHub has ${rh:-nothing}. Push first."
+      exit 1
+    fi
+  fi
   gh workflow run android-test-build.yml -R "$REPO" --ref "$branch" >/dev/null
   # The run takes a moment to appear; ask until the newest one is on this branch.
   for _ in 1 2 3 4 5 6; do

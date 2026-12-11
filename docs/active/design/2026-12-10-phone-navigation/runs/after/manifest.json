@@ -1,0 +1,155 @@
+[
+  {
+    "name": "projects#phone-place",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/projects#phone-place/halftone-dimension.png",
+    "ms": 1985,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "pages#phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/pages#phone/halftone-dimension.png",
+    "ms": 2010,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 56,
+      "w": 374,
+      "h": 678
+    },
+    "parts": []
+  },
+  {
+    "name": "chat/sessions#menu-tiles",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/chat/sessions#menu-tiles/halftone-dimension.png",
+    "ms": 2467,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "settings#phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/settings#phone/halftone-dimension.png",
+    "ms": 2507,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "chat#phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/chat#phone/halftone-dimension.png",
+    "ms": 2889,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 0,
+      "w": 370,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "projects#phone-raised",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/projects#phone-raised/halftone-dimension.png",
+    "ms": 3133,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "chat/sessions#menu-drawer",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/chat/sessions#menu-drawer/halftone-dimension.png",
+    "ms": 3671,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "settings#phone-raised",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/settings#phone-raised/halftone-dimension.png",
+    "ms": 3935,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "chat/games#phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/narrow-screen-proposals/docs/active/design/2026-12-10-phone-navigation/runs/after/chat/games#phone/halftone-dimension.png",
+    "ms": 1629,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 742
+    },
+    "parts": []
+  }
+]
