@@ -245,6 +245,50 @@ def unsplit_var_offender(command: str):
     return var_command_offender(body)
 
 
+# ── guard 8b: a loop or read variable named after a zsh special array ───────────────
+# zsh ties lowercase `path` to PATH (likewise fpath, cdpath, manpath). `while read -r n path`
+# or `for path in …` therefore REPLACES the command search path, and every later command in the
+# loop fails "command not found" (39 failed GitHub calls, 2026-12-10). `status` is read-only in
+# zsh, so assigning it errors. The fix is a different name.
+_ZSH_SPECIAL = r"(?:path|fpath|cdpath|manpath|module_path|status|pipestatus)"
+# Only where the shell itself reads the word as a variable name: at a command position (line start, or after
+# ; && || | ( { do then), and never inside quotes — commit messages, `python3 -c "for path in …"`, `rg 'path='`
+# and `gh api -f path=x` are all harmless and must pass (fresh review, 2026-12-10).
+_CMD_POS = r"(?:^|[;&|({]|\b(?:do|then|else|while|until)\b)[ \t]*(?:[A-Za-z_]\w*=\S*[ \t]+){0,3}"
+_ZSH_SPECIAL_USE = re.compile(
+    _CMD_POS + r"(?:(?:local|typeset|declare|export|readonly)[ \t]+)?"
+    r"(?:(?:for|select|vared)[ \t]+" + _ZSH_SPECIAL + r"\b|" + _ZSH_SPECIAL + r"\+?=)",
+    re.M,
+)
+# `read` is checked token by token (its flags may take an argument, `-d ''`), never with a nested regex: this
+# hook runs on every command, and a backtracking pattern here would stall every Bash call.
+_READ_CMD = re.compile(_CMD_POS + r"read\b([^;&|\n]*)", re.M)
+_SPECIAL_NAME = re.compile(_ZSH_SPECIAL + r"$")
+_QUOTED = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
+
+
+def zsh_special_var_offender(command: str):
+    body = strip_heredocs(command)
+    if re.search(r"(?:^|[|&;(]\s*|\s)(?:bash|sh|dash)\s+(?:-\S+\s+)*-l?c\s", body) and not re.search(r"\bzsh\s", body):
+        return None   # `bash -c '…'` has no tied arrays
+    flat = re.sub(r"(^|[ \t])#[^\n]*", r"\1", _QUOTED.sub("''", body), flags=re.M)   # comments are not commands
+    m = _ZSH_SPECIAL_USE.search(flat)
+    if m:
+        return m.group(0).strip(" ;&|({")
+    for r in _READ_CMD.finditer(flat):
+        if any(_SPECIAL_NAME.match(tok) for tok in r.group(1).split()):
+            return r.group(0).strip(" ;&|({")
+    return None
+
+
+ZSH_SPECIAL_MESSAGE = (
+    "Blocked before it ran: `{frag}` assigns a zsh special variable. This Bash tool runs zsh, "
+    "where `path` IS your PATH (as an array) and `status` is read-only, so every command after "
+    "it fails with \"command not found\" (39 failed calls, 2026-12-10).\n"
+    "Use another name, e.g. `fpath_`→`file`, `path`→`p` or `fpath2`."
+)
+
+
 # ── guard 9: `pgrep -f` feeding a kill, unfiltered ───────────────────────────────────
 # The wrapper `zsh -c '<whole command>'` contains the pattern, so `pgrep -f X` lists the
 # calling shell too; `kill $(pgrep -f X)` (or a variable filled from it) kills the shell
@@ -620,6 +664,14 @@ def main() -> int:
     try:
         if pgrep_kill_offender(command):
             print(PGREP_KILL_MESSAGE, file=sys.stderr)
+            return 2
+    except Exception:
+        pass   # fail open, same contract as everything else in this hook
+
+    try:
+        frag = zsh_special_var_offender(command)
+        if frag:
+            print(ZSH_SPECIAL_MESSAGE.format(frag=frag), file=sys.stderr)
             return 2
     except Exception:
         pass   # fail open, same contract as everything else in this hook
