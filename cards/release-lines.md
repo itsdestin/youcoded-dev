@@ -166,3 +166,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#838 behind | Nothing visible.
 - youcoded#839 new | Each ChatGPT and OpenRouter chat now keeps its own context size, changed any time from the Context popup in the status bar, and it applies straight away.
 - youcoded#839 new | The Context popup is redesigned: a ring showing how full the chat is, the size switch beside it, and Clear and Compact in one place.
+- youcoded#840 fixes | Local models: IQ4 versions are now described as good 4-bit quality, not as the smallest, lowest-quality option.
+- youcoded#840 fixes | Laptops whose graphics chip borrows system memory now get a current memory reading, so big models no longer wrongly show "splits".
+- youcoded#840 fixes | Hover or tap a model's fit badge to see the memory it needs, what your computer has, and why it got that badge.
