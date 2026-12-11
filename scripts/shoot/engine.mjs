@@ -63,6 +63,8 @@ function fingerprint(desktop) {
   for (const f of ['vite.config.ts', 'package.json', 'package-lock.json']) {
     const p = join(desktop, f); if (existsSync(p)) { const st = statSync(p); h.update(`${p}:${st.size}:${st.mtimeMs}\n`); }
   }
+  // WHY: a copy built with the candidate policy (YC_CSP_CANDIDATE=1, task 21) must not be mistaken for the ordinary cached one.
+  h.update(`csp-candidate:${process.env.YC_CSP_CANDIDATE ?? ''}`);
   return h.digest('hex');
 }
 
