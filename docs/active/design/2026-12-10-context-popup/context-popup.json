@@ -428,6 +428,9 @@
     }
   ],
   "notes_handled": {
-    "Q-7": "Shrank the ring and set the count to 9px (you chose to break the 11px rule here only)."
+    "Q-7": {
+      "round": "Round 7",
+      "done": "Shrank the ring and set the count to 9px (you chose to break the 11px rule here only)."
+    }
   }
 }
