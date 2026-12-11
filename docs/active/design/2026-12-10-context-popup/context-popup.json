@@ -263,8 +263,8 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "The ring still looked much bigger than the size choice, and the count inside it was too large.",
-      "proposal": "The ring shrinks from 68 to 56, close to the size choice's height. The count drops to 9px, the one place below the app's 11px smallest text, as you chose in chat. The two pictures differ only in the box around \"Status bar shows\".",
+      "problem": "You wanted the count under the ring instead of inside it, and the ring a bit smaller.",
+      "proposal": "The ring shrinks to 44 and holds only \"38%\". \"310k/500k\" sits under it at the app's normal smallest text, so the 9px exception is no longer needed. The two pictures differ only in the box around \"Status bar shows\".",
       "options": [
         {
           "id": "r6-bare",
@@ -292,7 +292,7 @@
           ]
         }
       ],
-      "reopened": "Smaller ring, and the count inside it in much smaller text.",
+      "reopened": "The count moves under the ring, and the ring gets a bit smaller.",
       "trail": [
         {
           "round": "Round 2",
@@ -323,6 +323,11 @@
           "round": "Round 7",
           "built": "Your pick refined, with a ring about twice the switcher's height.",
           "said": "still much bigger than i want. and i imagined the ##/## being significantly smaller font."
+        },
+        {
+          "round": "Round 8",
+          "built": "A 56 ring with \"38%\" and a 9px \"310/500k\" inside it.",
+          "said": "i lied lets try putting it under ring. and make ring a bit smaller"
         }
       ]
     },
@@ -429,8 +434,8 @@
   ],
   "notes_handled": {
     "Q-7": {
-      "round": "Round 7",
-      "done": "Shrank the ring and set the count to 9px (you chose to break the 11px rule here only)."
+      "round": "Round 8",
+      "done": "Moved the count under the ring and shrank the ring to 44; the count is back at normal small text."
     }
   }
 }
