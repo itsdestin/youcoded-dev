@@ -932,3 +932,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-11 #300 Update the local engine to the best-tested llama.cpp (itsdestin/youcoded#828)
 - [x] 2026-12-11 #235 Phone-width and narrow-window layout: the decided screens, built for real (youcoded#829, youcoded-dev#419)
 - [x] 2026-12-11 #45 Downloads: one shared downloader, with Gemma's licence shown (youcoded#833)
+- [x] 2026-12-11 #329 Fix documents that contradict each other about what Android has (youcoded#835, wecoded-marketplace#133, youcoded-dev#421)

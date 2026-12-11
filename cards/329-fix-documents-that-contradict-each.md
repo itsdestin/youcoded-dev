@@ -1,7 +1,7 @@
 ---
 id: 329
 title: Fix documents that contradict each other about what Android has
-stage: explore
+stage: merged
 tags: dev-workspace, android, housekeeping
 branch: 329-fix-documents-that-contradict-each
 created: 2026-12-05
