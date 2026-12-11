@@ -1,0 +1,76 @@
+{
+ "deck": "mesh-sync-project-copy-2",
+ "started": "2026-12-11T02:01:21.181Z",
+ "submitted": "2026-12-11T02:04:58Z",
+ "cur": 8,
+ "answers": {
+  "I-1": {
+   "v": "yes",
+   "t": 1796954486567,
+   "seconds": 5,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "V-1": {
+   "v": "yes",
+   "t": 1796954511826,
+   "seconds": 25,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-2": {
+   "v": "pick",
+   "t": 1796954556797,
+   "note": "remove the bottom \"you can keep chatting\" line",
+   "pick": "two",
+   "seconds": 45,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "two",
+   "t": 1796954568063,
+   "seconds": 11,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "S-4": {
+   "v": "yes",
+   "t": 1796954631373,
+   "note": "change this just to \"Project name sync is complete. The assistant may now access this project's files\". with no loading bar all in one line",
+   "seconds": 63,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "S-4p": {
+   "v": "other",
+   "t": 1796954635295,
+   "seconds": 4,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1796954648590,
+   "seconds": 13,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "S-5p": {
+   "v": "yes",
+   "t": 1796954654120,
+   "seconds": 6,
+   "theme": "meadow-mist",
+   "zoom": 1
+  },
+  "S-6": {
+   "v": "yes",
+   "t": 1796954697621,
+   "seconds": 43,
+   "theme": "meadow-mist",
+   "zoom": 1,
+   "note": "i still want to make sure. this isn't just a one-time \"copy over the files\". this should actually enable sync for the project going forward, with additional files and changes and such syncing across devices."
+  }
+ }
+}
