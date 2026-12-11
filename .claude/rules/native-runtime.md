@@ -52,12 +52,12 @@ verify:
   - test: youcoded/desktop/tests/provider-registry.test.ts
   - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/permission-engine.test.ts
-  - test: youcoded/desktop/tests/harness-session-loop.test.ts
+  - test: youcoded/desktop/tests/harness-session.test.ts
   - test: youcoded/desktop/tests/harness-history-rebuild.test.ts
   - test: youcoded/desktop/tests/harness-sdk-toolcall-contract.test.ts
   - test: youcoded/desktop/tests/chat-reducer.test.ts
-  - test: youcoded/desktop/tests/prefill-watchdog.test.ts
-  - test: youcoded/desktop/tests/harness-stall-watchdog.test.ts
+  - test: youcoded/desktop/tests/harness-session-watchdogs.test.ts
+  - test: youcoded/desktop/tests/harness-session-watchdogs.test.ts
   - test: youcoded/desktop/tests/archive-boundary.test.ts
 ---
 # Multi-model native runtime (provider seam + sessions + local reliability)
@@ -90,7 +90,7 @@ verify:
 - **A local model's REAL context window is read (`/props`) + clamped, never guessed** — ONE number feeds tiering, compaction, StatusBar.
 - **Near-limit compaction: one validated summary, never pruning.** Keep tool groups and accepted history; shorten only the summarizer's copy. **One exception (Destin, 2026-11-12):** when the next request cannot be sent at all and the model ANSWERED the summary request uselessly, the app's own stand-in (`standInSummary`) is committed the same way; never after a failed request, Stop or a model switch. The `compact-summary` line is the durable record — append, then adopt. Switches are fit-checked (`native:switch-model`).
 
-## Stall watchdog & the park — guard: `harness-stall-watchdog.test.ts`
+## Stall watchdog & the park — guard: `harness-session-watchdogs.test.ts`
 - **The park is a `return` that does NOT resolve the stall race** — stage 2 emits `{stalled:true}` and returns; nothing is torn down; a late chunk still continues the turn. That `return` IS the feature.
 - **Check the park guard against the EXPRESSION, never prose.** `!isSpecialistChild && (sawFirstChunk || turnEverParked) && !willRetry`, `willRetry = !emittedAny && isFirstAttempt`. `willRetry` tests `emittedAny`, NOT `sawFirstChunk` — tool-argument fragments set only the latter, so a first-attempt tool-args stall auto-retries silently.
 - **Clock 1 stays OUT OF SCOPE** — nothing streamed this attempt and the turn never parked → still ends in the prefill `StreamStallError`. `turnEverParked` is per-TURN (cleared at `send()` entry), so a post-park retry never dies on Clock 1.

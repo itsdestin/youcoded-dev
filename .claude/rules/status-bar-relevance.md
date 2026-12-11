@@ -24,8 +24,8 @@ verify:
   - test: youcoded/desktop/tests/provider-cost-check.test.ts
   - test: youcoded/desktop/tests/statusline-context-remaining.test.ts
   - test: youcoded/desktop/tests/chat-reducer.test.ts
-  - test: youcoded/desktop/tests/abandoned-turn-usage.test.ts
-  - test: youcoded/desktop/tests/native-context-occupancy.test.ts
+  - test: youcoded/desktop/tests/harness-session.test.ts
+  - test: youcoded/desktop/tests/harness-session-compaction.test.ts
 ---
 # Status-bar numbers say what they count (shipped 2026-08-27, PR #340)
 
@@ -69,14 +69,14 @@ said "Context used" over a remaining figure, so 90% free drew red · guard:
 (`reprojectContextUsed`: subtract the ESTIMATED size of what was removed from the last
 MEASURED reading — never re-estimate the window) and ships `contextUsedAfter`;
 `selectNativeStatusChips` prefers it, `TRANSCRIPT_TURN_COMPLETE` clears it. · why: the gauge
-reads the last COMPLETED turn · guard: `native-context-occupancy.test.ts`,
+reads the last COMPLETED turn · guard: `harness-session-compaction.test.ts`,
 `context-gauge-after-rewrite.test.ts`.
 
 ## turn-complete is NOT the only thing that spends tokens
 **Invariant:** the summarize call, an abandoned turn (whole steps only), a specialist's own
 compactions, a STOPPED or failed specialist, and `subagent-usage` on page replay all reach
 `addTurnUsage` — each deduped on its event uuid (all re-deliver). · why: five
-silent undercounts · guard: `abandoned-turn-usage.test.ts`,
+silent undercounts · guard: `harness-session.test.ts`,
 `context-gauge-after-rewrite.test.ts`, `subagent-usage-event.test.ts`.
 
 ## Cached reads AND writes leave the prompt before their own rate applies

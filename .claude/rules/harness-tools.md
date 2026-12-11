@@ -37,7 +37,7 @@ verify:
   - path: youcoded/desktop/src/main/harness/injection/injection-budget.ts
     contains: "truncated"
   - test: youcoded/desktop/tests/skill-catalog.test.ts
-  - test: youcoded/desktop/tests/skill-tool-gating.test.ts
+  - test: youcoded/desktop/tests/harness-session-tools.test.ts
   - test: youcoded/desktop/tests/injection-budget.test.ts
   - test: youcoded/desktop/tests/path-triggers.test.ts
   - test: youcoded/desktop/tests/rule-injection.test.ts
@@ -67,7 +67,7 @@ verify:
   - test: youcoded/desktop/tests/mcp-client.test.ts
   - test: youcoded/desktop/tests/mcp-manager.test.ts
   - test: youcoded/desktop/tests/mcp-tools.test.ts
-  - test: youcoded/desktop/tests/mcp-gating.test.ts
+  - test: youcoded/desktop/tests/harness-session-tools.test.ts
   - test: youcoded/desktop/tests/mcp-reconciler.test.ts
   - test: youcoded/desktop/tests/mcp-startup-wiring.test.ts
 ---

@@ -106,7 +106,7 @@ the URL; only `rulesForMode('ask')` adds the WebFetch ask; a helper's WebFetch a
 turned into an allow by its launch envelope (`child-permissions.ts` 5b).
 **Why:** the question is about a website, so the remembered rule, the card and the
 chat memory (`HarnessSession.approvedSites`) must all agree on what one site is.
-**Guard:** `web-visit-ask.test.ts`, `site-key.test.ts`, `specialist-child-permissions.test.ts`.
+**Guard:** `harness-session-tools.test.ts`, `site-key.test.ts`, `specialist-child-permissions.test.ts`.
 
 ## Surfaces
 `permissions:list` / `:remove` / `:remove-project` are one table entry each (`main/ipc/permissions.ts`),
