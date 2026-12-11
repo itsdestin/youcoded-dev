@@ -1,0 +1,342 @@
+[
+  {
+    "name": "pages/focus/page-money#update-banner-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/focus/page-money#update-banner-phone/meadow-mist.png",
+    "ms": 2979,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 58,
+      "w": 370,
+      "h": 674
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-changed",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-changed/meadow-mist.png",
+    "ms": 3030,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review#phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review#phone/meadow-mist.png",
+    "ms": 3189,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 305,
+      "w": 374,
+      "h": 234
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review#phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review#phone/halftone-dimension.png",
+    "ms": 3984,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 305,
+      "w": 374,
+      "h": 234
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/focus/page-money#update-banner-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/focus/page-money#update-banner-phone/halftone-dimension.png",
+    "ms": 4142,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 56,
+      "w": 374,
+      "h": 678
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-plain",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-plain/meadow-mist.png",
+    "ms": 4374,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review/meadow-mist.png",
+    "ms": 4413,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 325,
+      "w": 420,
+      "h": 250
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-changed",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-changed/halftone-dimension.png",
+    "ms": 4537,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-plain",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-plain/halftone-dimension.png",
+    "ms": 5725,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review/halftone-dimension.png",
+    "ms": 5728,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 325,
+      "w": 420,
+      "h": 250
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-failed",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-failed/meadow-mist.png",
+    "ms": 5854,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review#failed",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review#failed/meadow-mist.png",
+    "ms": 6581,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 299,
+      "w": 420,
+      "h": 301
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#update-failed",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#update-failed/halftone-dimension.png",
+    "ms": 9061,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money/update-review#failed",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money/update-review#failed/halftone-dimension.png",
+    "ms": 9893,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 299,
+      "w": 420,
+      "h": 301
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/focus/page-money#keep-changes-phone",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/focus/page-money#keep-changes-phone/meadow-mist.png",
+    "ms": 1464,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 58,
+      "w": 370,
+      "h": 674
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/focus/page-money#keep-changes-phone",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/focus/page-money#keep-changes-phone/halftone-dimension.png",
+    "ms": 1815,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 56,
+      "w": 374,
+      "h": 678
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#keep-changes",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#keep-changes/meadow-mist.png",
+    "ms": 1882,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#keep-changes",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#keep-changes/halftone-dimension.png",
+    "ms": 2300,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#keep-changes-refused",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#keep-changes-refused/meadow-mist.png",
+    "ms": 2671,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 260,
+      "y": 40,
+      "w": 1170,
+      "h": 850
+    },
+    "parts": []
+  },
+  {
+    "name": "pages/page/page-money#keep-changes-refused",
+    "theme": "halftone-dimension",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/90-pages-finish/docs/active/design/2026-10-24-pages-finish/images/pages-sharing/built/slice5/pages/page/page-money#keep-changes-refused/halftone-dimension.png",
+    "ms": 4118,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 256,
+      "y": 54,
+      "w": 1176,
+      "h": 838
+    },
+    "parts": []
+  }
+]
