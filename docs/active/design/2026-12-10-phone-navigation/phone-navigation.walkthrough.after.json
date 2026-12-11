@@ -384,6 +384,11 @@
           "id": "f-touch",
           "call": "The setting that lets a sideways swipe in the chat open the menu also applies on wide touchscreen windows.",
           "why": "Left: there it only stops sideways panning of chat text, which has nothing to pan; code blocks and tables still scroll sideways."
+        },
+        {
+          "id": "f-second",
+          "call": "A second fresh reviewer checked the fixes above and found nothing serious.",
+          "why": "One tidy made (a leftover timer in the browser Back fix is now cleared); two tiny timing cases left, each costing at most one extra Back press."
         }
       ]
     },
