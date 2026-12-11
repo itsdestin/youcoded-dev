@@ -1428,8 +1428,7 @@
      ]
     }
    ],
-   "reopened": "You picked \"No way to end it here\", with a note that reads only \"i\".",
-   "reframed": "Asking once more because the note looks cut off, and that pick also removes \"Remove from marketplace\", which you approved earlier. Each option now says what it means for both."
+   "resolved": "No way to end sharing in the app, picked twice. The Sharing page has no Turn off or Remove row. A link stays until deleted on GitHub; a listing stays."
   },
   {
    "id": "W-b-asked",
@@ -1734,7 +1733,8 @@
       "Work for you on every page."
      ]
     }
-   ]
+   ],
+   "resolved": "No new home. Public pages go in a pages folder inside the one marketplace home, with their own automatic check, so everything can live in one place."
   },
   {
    "id": "Q-b-private",
@@ -2398,8 +2398,7 @@
       "change": "People who added it by link then get updates from the listing. A clash is very unlikely; the full fix needs accounts."
      }
     }
-   ],
-   "reopened": "The reviewed plan added eight choices, at the end of the list."
+   ]
   },
   {
    "id": "P-b-checks",
