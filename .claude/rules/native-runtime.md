@@ -19,7 +19,7 @@ verify:
   - path: youcoded/desktop/src/main/harness/native-session-host.ts
     contains: "endQuiesce"
   - test: youcoded/desktop/tests/harness-compaction.test.ts
-  - test: youcoded/desktop/tests/native-switch-model.test.ts
+  - test: youcoded/desktop/tests/native-host-session.test.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
     contains: "sawFirstChunk .. this.turnEverParked. && !willRetry"
@@ -45,7 +45,7 @@ verify:
     contains: "exposeSkillCatalog"
   - test: youcoded/desktop/tests/wire-adapter.test.ts
   - test: youcoded/desktop/tests/harness-session.test.ts
-  - test: youcoded/desktop/tests/native-session-host.test.ts
+  - test: youcoded/desktop/tests/native-host-session.test.ts
   - test: youcoded/desktop/tests/native-send.test.tsx
   - test: youcoded/desktop/tests/native-home.test.ts
   - test: youcoded/desktop/tests/session-namer.test.ts

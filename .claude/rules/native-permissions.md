@@ -38,7 +38,7 @@ verify:
   - test: youcoded/desktop/tests/bash-grant-shapes.test.ts
   - test: youcoded/desktop/tests/subject-glob.test.ts
   - test: youcoded/desktop/tests/permission-store.test.ts
-  - test: youcoded/desktop/tests/native-session-host.test.ts
+  - test: youcoded/desktop/tests/native-host-control.test.ts
   - test: youcoded/desktop/tests/permissions-section.test.tsx
   - test: youcoded/desktop/tests/describe-rule.test.ts
   - test: youcoded/desktop/tests/bridge-surface.test.ts
@@ -54,7 +54,7 @@ entry points. `PermissionStore.remove` / `removeProject` are disk-only — never
 a table entry (`main/ipc/permissions.ts`).
 **Why:** `buildDecide` unions disk with per-session `rememberedFor` on EVERY decision, so a
 disk-only delete leaves a session granting what was just revoked.
-**Guard:** `native-session-host.test.ts` → `revokeRule / revokeProject` describe.
+**Guard:** `native-host-control.test.ts` → "revoking reaches open chats".
 
 ## Key by project SLUG, never by cwd; `remember()` spreads the existing entry
 **Invariant:** removal takes a slug — live sessions match via `nativeStoreSlug(entry.cwd)
@@ -64,8 +64,8 @@ never `{ rules }`.
 share one entry and both must clear. `{ rules }` dropped the recorded `cwd` on the SECOND
 write; dedupe ignores `grantedAt` so re-approving isn't new.
 **Guard:** `permission-store.test.ts` → "legacy entry with no cwd", "preserves the recorded
-cwd", "does not refresh grantedAt"; `native-session-host.test.ts` → "differs in spelling but
-shares the slug".
+cwd", "does not refresh grantedAt"; `native-host-control.test.ts` → "revoking reaches open chats"
+(slug-sharing folders).
 
 ## Rule identity is the QUINT `(tool, pattern, action, match, specialist)`; store is v2
 **Invariant:** every comparison site — store dedupe/`remove()`, host `revokeRule`/
@@ -78,7 +78,7 @@ write stamps v2.
 **Why:** without `specialist`, a specialist grant leaks into a same-tuple root grant; without
 `match`, an exact and a wide grant on one pattern make Settings revoke the wrong one.
 **Guard:** `permission-store.test.ts` (specialist/match dedupe cases),
-`native-session-host.test.ts` ("revokes only the matching QUAD from a live session").
+`native-host-control.test.ts` ("a revoke matches the full rule identity").
 
 ## `false` means nothing matched — say so
 **Invariant:** `remove`/`revoke` returning `false` means the caller's list was stale — the
@@ -98,7 +98,7 @@ in `permissions.json`; `isCrossProjectRule` (Task + `^(read-only|read-write):fil
 `rulesFor(cwd)` always unions it; `revokeRule`/`revokeProject` on it clear EVERY live session.
 **Why:** a user's own specialist grant must fire in every project; the key holds a space,
 which `nativeStoreSlug` never emits.
-**Guard:** `permission-store.test.ts`, `native-session-host.test.ts` (cross-project cases).
+**Guard:** `permission-store.test.ts`, `native-host-control.test.ts` (cross-project cases).
 
 ## Ask first asks about each new website (2026-10-31)
 **Invariant:** WebFetch's permission subject is the site key (`shared/site-key.ts`), never
