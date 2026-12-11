@@ -929,3 +929,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-07 #334 Model downloads: helper drafter files offered as small, fast versions of big models (youcoded#815 (merged into #333's branch))
 - [x] 2026-12-09 #330 Remove the unused two-chats-editing guard (write-guard.sh) and correct what it claims (itsdestin/youcoded#817)
 - [x] 2026-12-10 #304 Claude Code workflows: live progress in chat and the status bar, like the old Plans card (itsdestin/youcoded#827)
+- [x] 2026-12-11 #300 Update the local engine to the best-tested llama.cpp (itsdestin/youcoded#828)

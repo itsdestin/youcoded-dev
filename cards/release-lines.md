@@ -151,3 +151,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
 - youcoded#827 new | A running Claude Code workflow shows its steps and helpers live in chat and in a new Workflow chip, with a Stop button.
 - youcoded#827 new | Messages between your sessions show your session titles and whether each was held, delivered or declined; a setting controls incoming ones.
+- youcoded#828 new | Local models run on a newer engine (llama.cpp b13146), which existing installs pick up automatically at launch.
+- youcoded#828 new | Long chats with local models are faster: context memory is no longer compressed by default (the switch is still in Settings).
+- youcoded#828 new | Mixture-of-experts models that carry their own guess-ahead heads now write ordinary replies faster.
