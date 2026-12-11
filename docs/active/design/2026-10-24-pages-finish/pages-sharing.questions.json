@@ -1418,15 +1418,18 @@
     {
      "id": "none",
      "label": "No way to end it here",
-     "summary": "Leave it out. A link stays live until you delete it on GitHub yourself; a marketplace page stays listed.",
+     "summary": "Leave it out. A link stays live until you delete it on GitHub yourself. A marketplace page stays listed, with no Remove button.",
      "pros": [
       "Nothing to explain."
      ],
      "cons": [
-      "Most people could never take a page back."
+      "Most people could never take a page back.",
+      "Undoes \"Remove from marketplace\", which you approved."
      ]
     }
-   ]
+   ],
+   "reopened": "You picked \"No way to end it here\", with a note that reads only \"i\".",
+   "reframed": "Asking once more because the note looks cut off, and that pick also removes \"Remove from marketplace\", which you approved earlier. Each option now says what it means for both."
   },
   {
    "id": "W-b-asked",
@@ -1675,9 +1678,136 @@
      },
      "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
     }
-   ],
-   "reopened": "You asked what the red button does and how it differs between the marketplace, private links and files. You also said the \"Runs a program\" line is not needed.",
-   "reframed": "The button is now its own question just above, with what it ends for each kind of sharing and two drawings. \"Runs a program\" is off the name card."
+   ]
+  },
+  {
+   "page": "What the plan needs from you",
+   "stage": "before",
+   "id": "P-b-plan",
+   "intro": "The plan for how sharing works underneath is written and was checked by an independent reviewer. Three things in it are yours to decide."
+  },
+  {
+   "id": "Q-b-repo",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Where public pages live",
+   "headline": "May I create an online home for public pages on your GitHub?",
+   "today": "Themes and skills each have a public home on your GitHub that the marketplace reads. Pages have none.",
+   "checked": "From the app's code and the reviewed plan, 2026-12-10.",
+   "problem": "\"Everyone, in the marketplace\" cannot work without one. Creating things on your GitHub needs your yes.",
+   "proposal": "First a throwaway test home (itsdestin/wecoded-pages-spike), deleted after the test. Then the real one (itsdestin/wecoded-pages, public). It checks each page's size, files and author without running it, then lists it with no human look.",
+   "options": [
+    {
+     "id": "new",
+     "label": "A new home with automatic checks",
+     "summary": "Pages appear in the marketplace within the hour, labelled \"Not reviewed\".",
+     "pros": [
+      "Pages appear without waiting for you.",
+      "Same setup as themes."
+     ],
+     "cons": [
+      "Anyone can publish anything; the \"Not reviewed\" label is the main protection.",
+      "One more thing on your GitHub to keep."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "skills",
+     "label": "A folder inside the skills home",
+     "summary": "No new home; pages sit beside skills.",
+     "pros": [
+      "Nothing new to create."
+     ],
+     "cons": [
+      "Pages get caught in the skills review rules and wait for a person."
+     ]
+    },
+    {
+     "id": "human",
+     "label": "A person checks each page first",
+     "summary": "Each page waits for you before it appears.",
+     "pros": [
+      "Safest."
+     ],
+     "cons": [
+      "Pages do not appear on their own, which you approved.",
+      "Work for you on every page."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-b-private",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private links",
+   "headline": "A private link is unlisted, not locked. How should the app say so?",
+   "today": "Nothing is shared today. The private link you approved lives on the sharer's own GitHub.",
+   "checked": "From the app's code and the reviewed plan, 2026-12-10.",
+   "problem": "Anyone who has the link can open the page. The link shows the sharer's GitHub name. It stops working if they close their GitHub account. GitHub does not allow hiding the name.",
+   "proposal": "One plain line on the Share screen before the link is made.",
+   "options": [
+    {
+     "id": "line",
+     "label": "Say it in one line",
+     "summary": "\"Anyone with the link can open it. It shows your GitHub name.\" under the private choice.",
+     "pros": [
+      "Nobody is surprised later."
+     ],
+     "cons": [
+      "One more line on the Share screen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "quiet",
+     "label": "Say nothing",
+     "summary": "The Share screen stays as drawn.",
+     "pros": [
+      "Shortest screen."
+     ],
+     "cons": [
+      "Someone may share something personal believing the link is locked."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-b-phone",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Paired phones",
+   "headline": "What may a paired phone do with sharing?",
+   "today": "A paired phone can do everything with Pages except run programs, choose folders and link a bank. Those stay on the computer.",
+   "checked": "From the app's code and the reviewed plan, 2026-12-10.",
+   "problem": "Sharing adds new actions: publish, make a link, import, install, update, take back. What a phone may do is your call.",
+   "proposal": "Allow all of them. They run on the computer under its own checks. Programs stay refused from phones either way.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Everything, like the computer",
+     "summary": "The phone shows the same sharing buttons and they work.",
+     "pros": [
+      "Phone and computer match.",
+      "Other people's pages can be added from the phone."
+     ],
+     "cons": [
+      "Someone holding your unlocked phone could publish a page."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "some",
+     "label": "Add and update only",
+     "summary": "A phone can import, install and update, but not publish, make links or take pages back.",
+     "pros": [
+      "Nobody publishes from a lost phone."
+     ],
+     "cons": [
+      "Share buttons are missing or greyed on the phone."
+     ]
+    }
+   ]
   },
   {
    "id": "P-b-screens",
@@ -1938,8 +2068,7 @@
      }
     }
    ],
-   "gallery": true,
-   "reopened": "The listing pictures lost the \"Runs a program\" line, and the Sharing page's foot waits on the question about ending sharing."
+   "gallery": true
   },
   {
    "id": "P-b-behind",
@@ -2196,9 +2325,81 @@
       "today": "Pages cannot be shared at all today.",
       "change": "Your copy no longer gets the original's updates unless you ask for them."
      }
+    },
+    {
+     "id": "p-keep",
+     "call": "\"Update and keep my changes\" is done by the assistant, in a chat.",
+     "why": "The updated page is live beside the chat with Keep this version and Put back. Your old copy cannot be lost until you press Keep.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The updated page is live beside the chat with Keep this version and Put back. Your old copy cannot be lost until you press Keep."
+     }
+    },
+    {
+     "id": "p-phonefail",
+     "call": "If the safer address fails its phone test, other people's pages open on the computer only at first.",
+     "why": "The phone would say \"This page came from someone else. For now it can only be opened on your computer.\" Your own pages are unaffected. I will tell you the test result.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The phone would say \"This page came from someone else. For now it can only be opened on your computer.\" Your own pages are unaffected. I will tell you the test result."
+     }
+    },
+    {
+     "id": "p-androidfile",
+     "call": "Save as a file is hidden on Android.",
+     "why": "The Android app cannot save files yet. The link still works there.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The Android app cannot save files yet. The link still works there."
+     }
+    },
+    {
+     "id": "p-warn",
+     "call": "The program warning shows when you open the page, before anything runs.",
+     "why": "The walkthrough said \"the first time the program runs\". At open is how the app already asks for your own pages, and nothing runs earlier.",
+     "more": {
+      "today": "Your own pages ask when you open them.",
+      "change": "The walkthrough said \"the first time the program runs\". At open is how the app already asks for your own pages, and nothing runs earlier."
+     }
+    },
+    {
+     "id": "p-env",
+     "call": "A program in someone else's page cannot read the app's private settings.",
+     "why": "Invisible, unless a program expected one of them. Then it fails with a message.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Invisible, unless a program expected one of them. Then it fails with a message."
+     }
+    },
+    {
+     "id": "p-size",
+     "call": "Private links keep the 20 MB limit you approved.",
+     "why": "A test comes first. If GitHub cannot carry it, I come back with 10 MB for links and the file for bigger.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A test comes first. If GitHub cannot carry it, I come back with 10 MB for links and the file for bigger."
+     }
+    },
+    {
+     "id": "p-drawn",
+     "call": "Two small screens still need drawing.",
+     "why": "A page's suggested automations in the Add popup, switched off; and a card asking before a stranger's notes steer your assistant. You will see both drawn before they are built.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A page's suggested automations in the Add popup, switched off; and a card asking before a stranger's notes steer your assistant. You will see both drawn before they are built."
+     }
+    },
+    {
+     "id": "p-sameid",
+     "call": "A private page later published publicly is matched by a hidden id.",
+     "why": "People who added it by link then get updates from the listing. A clash is very unlikely; the full fix needs accounts.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "People who added it by link then get updates from the listing. A clash is very unlikely; the full fix needs accounts."
+     }
     }
    ],
-   "reopened": "You said the wording of the include question was far too vague."
+   "reopened": "The reviewed plan added eight choices, at the end of the list."
   },
   {
    "id": "P-b-checks",
