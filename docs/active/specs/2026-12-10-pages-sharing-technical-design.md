@@ -6,7 +6,9 @@ related: docs/active/design/2026-10-24-pages-finish/pages-sharing.questions.json
 
 # Pages sharing (step 6) and the walled-off address (#217): technical design
 
-Design only. Nothing here is built. **Revised 2026-12-10 after independent review round 1**
+Design only. Nothing here is built. **Revised 2026-12-11 for Destin's plan answers** (section "Decided by Destin, 2026-12-11" below: no
+in-app way to end sharing; public pages live in a `pages/` folder of the existing marketplace repo,
+no new repo; private-link line; phones allowed everything except programs). **Revised 2026-12-10 after independent review round 1**
 (`docs/active/reviews/2026-12-10-pages-sharing-design-review-1.md`); the last section answers each of
 its 25 findings. Paths are under `youcoded/desktop/src/` unless they start with
 `wecoded-marketplace/` or `docs/`. Everything in section 1 was checked by reading the code in this
@@ -27,7 +29,7 @@ page asks for a tick, inside the warning, the first time it runs (not at install
 **Update** for an unchanged copy; for a changed copy **Update and keep my changes**, **Replace with
 the new one**, **Keep mine**; and **Later** on the banner. **Add a page** opens Create / Browse the
 marketplace / Import a shared page (link or file). A page can sit inside a Plugin. No accounts
-(item #340). 20 MB cap. How a sharer ends sharing is open (section 3.9, marked PENDING).
+(item #340). 20 MB cap. **There is no in-app way to end sharing** (decided 2026-12-11): a link stays until deleted on GitHub by hand, a listing until removed from the repo by hand.
 
 ## 1. What exists today that sharing builds on
 
@@ -244,7 +246,7 @@ bump the version on every save (the fingerprint must move only when the content 
   `sha256( "yc-content-v1\0" || for each file sorted by UTF-8 bytes of its path:
   u64be(len(path)) || path || u64be(len(bytes)) || bytes )`, written `sha256:<hex>`.
   Paths: `/` separators, ASCII `[A-Za-z0-9._-]` and `/`, no `..`. Bytes are the file's bytes
-  **unmodified** (no newline normalisation; the registry repo must carry a `.gitattributes`
+  **unmodified** (no newline normalisation; the marketplace repo must carry a `.gitattributes`
   `pages/** -text` line or Windows checkouts would change the id).
 - The file set is the package's `files` (the canonical `page.json` included, `starterData` excluded).
 - One small module: `main/content-id.ts` (main-only; the renderer never computes it) plus a
@@ -306,7 +308,7 @@ Two files, both small, both JSON:
   stored in the record. **Always suffixed, including in the marketplace** (review simplification 5:
   no bare-slug-first, which would let anyone squat `money` or `gmail`). The display name stays human.
   It is also the folder slug on install (fits `safeSlug`, <= 64). "Never reused": the registry
-  keeps a tombstone list (3.9).
+  checks the id is not already a folder in `pages/`.
 - "Create your own" copies to a new id (`<slug>-2`, then a fresh suffix) and writes `basedOn`.
 
 ### 2.6 Validation on receipt (the same code for every carrier)
@@ -378,18 +380,25 @@ Staging folders are deleted at app start and when the popup closes.
 
 1. Build the package; compute `contentId`; bump the number per 2.3.
 2. Needs GitHub: `getGithubClient().getToken()`; none -> `c-nogithub` (section 7).
-3. `carrier-registry.ts` calls `forkPublish` (reused as is) against the pages registry repo
-   (name: Needs Destin item 1; recommendation `itsdestin/wecoded-pages`) with files
-   `pages/<id>/package.page` and `pages/<id>/meta.json` (`{id, name, description, version,
-   contentId, minApp, basedOn?, abilities[]}`, derived by the app and **re-derived by CI**). The
-   registry CI (section 3.10) validates and auto-merges; the app polls the PR (`GET
-   /repos/<registry>/pulls/<n>`) up to 2 minutes for "merged", then shows "In the marketplace".
+3. `carrier-registry.ts` calls `forkPublish` against **`itsdestin/wecoded-marketplace`** (the
+   existing repo, no new repo) with exactly two files: `pages/<id>/package.page` and
+   `pages/<id>/meta.json` (`{id, name, description, version, contentId, minApp, owner, basedOn?,
+   abilities[]}`; `owner` = the sharer's GitHub login; all derived by the app and **re-derived by
+   CI**). **Two code facts to fix first:** `forkPublish` hard-codes `heads/main` and `base:'main'`
+   (`github-fork-publish.ts:86,151`) while this repo's default branch is **master**
+   (`validate-plugin-pr.yml:37`), so it needs a `baseBranch` argument (themes keep `main`); and the
+   skill publisher already calls it against this same repo (`skill-provider.ts:685`), which must be
+   checked at the same time. The checker (section 3.10) validates and auto-merges; the app polls the
+   PR (`GET /repos/itsdestin/wecoded-marketplace/pulls/<n>`) up to 2 minutes for "merged", then
+   shows "In the marketplace".
    Until merged the popup says what is happening; on timeout it says the page is submitted and will
    appear when it is merged (never claims success early; c-fail-publish covers a rejected PR with
    CI's own message).
 4. If a private link exists, the record's `share.link` is cleared and the gist is **kept** until the
-   listing is confirmed live, then deleted (b11 ends the old link; keeping it until the listing
-   exists means people who hold the old link are not stranded if the PR is rejected). Copies already
+   listing is confirmed live, then deleted. This is the deck's approved "publishing publicly ends the
+   private link" (W-b-asked `public-link`, S-e-retire); it is a side effect of publishing, not a
+   control for ending sharing, and it is the **only** place the app deletes a gist. Keeping it until
+   the listing exists means people holding the old link are not stranded if the PR is rejected. Copies already
    added from the old link keep their copy; their update source becomes the listing (3.6 reads
    `basedOn`/`packageId`; the registry id equals the package id).
 5. Result `{ ok:true, mode:"public", listingUrl, version, contentId }`.
@@ -401,17 +410,17 @@ step, then `forkPublish` with `pages/<id>/` already existing, so the PR **modifi
 (its `meta.json` gets the new `contentId`/`version`). The popup shows "Waiting to appear" until the
 PR is merged and the registry's `contentId` equals the one just built; nothing else changes for the
 sharer. The version number follows 2.3 (no change in content = "Nothing new to publish"). CI accepts
-the PR only if its author equals the id's recorded owner. Both the first publish and an update are
-what spike S1 proves on a throwaway repo before any screen is wired (section 8).
+the PR only if its author equals the `owner` recorded in that id's `meta.json`. Both the first
+publish and an update are what spike S1 proves before any screen is wired (section 8). **There is no
+removal PR from the app** (3.9).
 
-**Registry CI safety (review 4):** the workflow is `pull_request_target`, which runs with the
-repository's secrets, so it **never checks out or executes anything from the PR**. It reads the
-changed files through the GitHub API as data only, parses them with the same `package-format` rules
-(2.6), recomputes `contentId`, checks size/path/owner/reserved-name rules, and only then calls the
-merge API with a token that can do nothing but merge PRs and write that repository's files. A PR
-that fails gets one plain comment (shown by the app as the c-fail-publish reason). Also stated to the
-person on the finish screen: publishing creates a **fork of the registry under their GitHub account**
-(what Publish theme already does).
+**Checker safety (review 4, redesigned 2026-12-11):** the exact guard is in 3.10. In one line: it
+is a `pull_request_target` workflow that **never checks out or runs anything from the PR**, that acts
+only on a PR whose every changed path is `pages/<id>/package.page` or `pages/<id>/meta.json` for one
+id, and that can only add or modify, never delete or rename. A PR that fails gets one plain comment
+(shown by the app as the c-fail-publish reason). Also stated to the person on the finish screen:
+publishing creates a **fork of the marketplace repo under their GitHub account** (what Publish
+theme and Publish skill already do).
 
 ### 3.3 Publish: Only people I send it to (b5)
 
@@ -438,8 +447,8 @@ person on the finish screen: publishing creates a **fork of the registry under t
 5. Save as a file (3.4) is offered beside it and does not need GitHub.
 
 The recipient's confirm popup and the gist URL show the sharer's **GitHub handle** (the gist owner).
-The deck never said so; the Share finish screen gets one line ("People you send this to will see your
-GitHub name"), and it is listed for Destin (section 9, item 5).
+The deck never said so. **Decided 2026-12-11:** one plain line on the Share screen under the private
+choice: "Anyone with the link can open it. It shows your GitHub name." (wording pass later).
 
 Why a secret gist and not a repo: a repo has no unlisted state (public repos are browsable, private
 need an account), a new repo is an "external account/repo" creation on the sharer's account, and the
@@ -661,35 +670,112 @@ hash to `pending.contentId` finish step 5, otherwise restore the pinned checkpoi
 marker, then show the update again. Test: inject a failure after the second file and after each step;
 assert the page is either wholly old or wholly new and opens.
 
-**Ending sharing: PENDING (Destin's call), and exactly what is and is not open.** The deck marks
-`remove` ("A public page can be taken down with Remove from marketplace") as **Holds**, so removing a
-*public* page is approved. What is open is the private "turn off the link" (Q-b-end; his saved answer
-picks "no way to end it here" with an unfinished note) and how it looks. `guide` says nothing is built
-until he picks. `c-remove-words`, b11, `s-set-ask` and check `k-two` ("has its link stopped") depend
-on it. It is the separable task at the end of the build order; nothing else depends on it.
-- Data model already carries `share.link.gistId` and `share.listing.id`.
-- Private: `pageshare:end { pageId }` -> `DELETE /gists/<id>`; clear `share.link`; the confirm
-  (`FootConfirm`) says new people cannot open it and that copies stay.
-- Public: `pageshare:end` opens a removal PR; CI merges it only when the PR author equals the id's
-  recorded owner; the catalog retires the row on its next ingest (one removal is far below the
-  mass-retire guard). Copies stay and stop getting updates (`gone`).
-- A saved file cannot be recalled; the sentence says so.
+**Ending sharing: decided 2026-12-11, there is none in the app.** Destin picked "No way to end it
+here" twice, which reverses his earlier approval of "Remove from marketplace" (the option text said
+so). Removed from this design: `pageshare:end`, "Turn off the link", "Stop sharing", "Remove from
+marketplace", the confirm (`FootConfirm`) use for them, the removal PR, the author-removal path in
+the checker, the `c-remove-words` and `s-set-ask` states, and the "link stopped" step of check
+`k-two`. What remains:
+- A private link stays until its owner deletes the gist on GitHub by hand; a marketplace listing
+  stays until it is removed from the repo by hand. Copies people added always stay theirs; an
+  update check that finds the source gone treats it as `gone` (no banner, page keeps working).
+- The only in-app deletion of a gist is the side effect of publishing publicly (3.2 step 4).
+- The data model needs nothing for it. `share.link.gistId` and `share.listing.id` stay (they let the
+  Sharing page show the link and a later piece be added without migration).
+- **What Destin can still do by hand about an abusive listing:** delete `pages/<id>/` from
+  `itsdestin/wecoded-marketplace` with an ordinary commit or PR (the checker refuses deletions, so
+  such a PR waits for a human, which is correct); the hourly catalog run then retires the row (one
+  removal is far below the mass-retire guard). Already-installed copies keep working. He cannot delete someone else's private gist; the remedy
+  there is a GitHub abuse report on the gist.
 
-### 3.10 What the registry repo and Worker must provide, vs what exists
+### 3.10 What the marketplace repo and Worker must provide, vs what exists
+
+**Where public pages live (decided 2026-12-11):** a `pages/` folder in the existing
+`itsdestin/wecoded-marketplace` repo ("eventually almost all of the marketplace stuff should be hosted
+in a single marketplace repository ... skills/pages/etc can all be part of a single plugin"). No new repo.
+
+What exists in that repo today (read 2026-12-11):
+- **No auto-merge anywhere.** `rg` for merge steps in `.github/workflows/*.yml` finds only the
+  `rebuild` job pushing generated files. Plugin PRs are validated by `validate-plugin-pr.yml`
+  (`pull_request`, no path filter on purpose, line 18-36) and merged by a person.
+- **`master` has no branch protection** (README "Maintainer note", verified 2020-09-20 by that note);
+  a red check blocks nothing. Pushes to `master` auto-deploy the Worker (`worker-deploy.yml`, repo
+  `CLAUDE.md`).
+- Top level is plugin directories (a folder with `plugin.json`) plus `worker/`, `scripts/`, `docs/`,
+  `.github/`, `skills/index.json`, `themes/index.json`. A `pages/` folder without a `plugin.json` is
+  ignored by plugin validation. The push-rebuild filter is `'**'` minus listed folders, so add
+  `'!pages/**'` (a page merge is not a plugin rebuild).
+- Catalog: hourly `catalog-ingest.yml` (4 sources under `scripts/catalog/sources/`), rules 1-4 in
+  `docs/catalog.md`. `CONTRIBUTING.md` says opening a PR certifies the contribution under Apache 2.0.
+
+**Changes to make there (each small, all in that one repo):**
+1. `pages/` with a short `pages/README.md`.
+2. `.github/workflows/pages-auto-merge.yml` (new) and `scripts/pages/` (`check-pr.mjs`,
+   `validate-package.mjs` = the plain-JS twin of `package-format` with the shared test vectors,
+   `content-id.mjs`).
+3. `.github/workflows/validate-plugin-pr.yml`: add `'!pages/**'` to the push filter. Nothing else.
+4. `scripts/catalog/sources/pages.mjs` + the source list in `catalog-ingest.yml` + a row in
+   `docs/catalog.md`: rows in the existing shape (boundary: do not change it): `kind:"page"`, `id`,
+   `contentId`, `displayVersion`, `sourceCommit`, `capabilities[]` (from connections; a program =
+   `shell`), `basedOn`, `author` = CI-verified `owner`. **Rule 3 corollary applies**: no field that
+   moves on its own.
+5. `CONTRIBUTING.md`: a "Publishing a page" paragraph (the PR is made by the app; Apache 2.0 terms
+   apply to it as to plugins). `.gitattributes`: `pages/** -text`.
+6. Optional hardening (Needs Destin): branch protection with CODEOWNERS owning everything except
+   `pages/` (below).
+
+**The exact guard for automatic merging** (`pages-auto-merge.yml`, `scripts/pages/check-pr.mjs`).
+Trigger `pull_request_target` [opened, synchronize, reopened], base `master`. `permissions:
+contents: write, pull-requests: write` and nothing else. Steps:
+1. Check out **the base commit only** (`ref: ${{ github.event.pull_request.base.sha }}`,
+   `persist-credentials: false`). It never checks out the PR head, never runs a script from it, never
+   uses `${{ github.event.pull_request.* }}` text inside a shell line (values come in as `env:` and
+   are read by the script as data), and installs nothing from the PR.
+2. `check-pr.mjs` (from the base checkout) lists the PR's files with `GET /pulls/<n>/files`
+   (paginated; if the list is truncated or has more than 2 entries, refuse). Every entry must satisfy
+   **all** of: `status` is `added` or `modified` (never `removed`, `renamed`, `copied`, `changed`);
+   no `previous_filename`; `filename` matches
+   `^pages/([a-z0-9][a-z0-9-]{0,56}-[a-z0-9]{6})/(package\.page|meta\.json)$`; both entries carry the
+   **same** captured id; both files are present. Anything else under any other path (a skill, a
+   workflow, `worker/`, `scripts/`, a root file, a second id) -> **no merge**, label
+   `needs-human`, one comment. The pattern is the whole allow-list: there is no "except" list that
+   could be extended by accident.
+3. Fetch the two files' bytes by blob sha from the PR's head repo as **data** (`GET
+   /repos/<head repo>/git/blobs/<sha>`; size-checked first). Run `validate-package` (2.6 rules,
+   `contentId` recomputed, size/file-count/path caps, program-file rules, reserved and lookalike
+   names, `meta.json` equals what the package implies). New id: no `pages/<id>/` exists on the base; `owner`
+   must equal the PR author's login. Existing id: `meta.owner` in the **base** version must equal
+   the PR author's login, and `id`/`owner` may not change.
+4. On pass: merge with `PUT /pulls/<n>/merge` passing `sha: <head sha that was checked>` (GitHub
+   refuses if the head moved: the check-then-merge race), squash.
+5. After merging, call `workflow_dispatch` on `catalog-ingest.yml` with `source=pages` so the
+   listing does not wait up to an hour (events from `GITHUB_TOKEN` merges do not trigger `push`
+   workflows, but `workflow_dispatch` is allowed).
+**Why this cannot touch anything else:** the path allow-list in step 2 is evaluated on the PR's own
+file list from the API (not on a checkout), statuses other than add/modify are refused, and the only
+code that runs comes from the base branch. Tests (fixtures of PR file lists, run in `worker-ci`-style CI
+and locally): `.github/workflows/x.yml`, `worker/src/a.ts`, `skills/index.json`, `pages/../worker/a`,
+`pages/a-123456/../../x`, a rename from `worker/` into `pages/`, a delete under `pages/`, a symlink
+entry, two ids, three files, an id with uppercase or 7 chars, a 101-file PR, a PR by a non-owner on an
+existing id, a PR whose head changes between check and merge: all must end in **no merge**.
+
+**The two hard things about this repo (for the build and for the marketplace session):**
+(a) *no branch protection*: the guard above is the only thing between a bug and an automatic merge
+into a repo whose `master` auto-deploys the production Worker. Hence hardening option 6: branch
+protection requiring a code-owner review, CODEOWNERS owning every path **except** `pages/`; then a
+PR touching anything else cannot merge by this workflow even if its code were wrong (the Actions
+token cannot satisfy a required review). It changes how Destin's own merges work repo-wide (he can
+still merge as an admin), so it is his yes/no. (b) *the base branch name*: see the `forkPublish` note
+in 3.2.
 
 | Need | Exists | To build |
 |---|---|---|
-| Public store of page packages, one folder per page | Nothing for pages. Themes have `wecoded-themes` (PR in, CI validates, registry JSON regenerated on merge, files pinned by commit, 10 MB limit) | New repo (recommend `itsdestin/wecoded-pages`, themes-shaped) with CI: schema + `contentId` recompute + size + path rules (2.6) + id ownership + reserved/lookalike names + auto-merge for passing PRs authored by the id's owner + `registry/page-registry.json` (`{id, name, description, version, contentId, sourceCommit, author, abilities[], minApp, basedOn?, fileUrls, fileHashes}`). Own repo vs `wecoded-marketplace/pages/` is Destin's/Pages' call per the boundary; creating a repo is a Needs-Destin item |
-| One catalog for the marketplace screen | Worker `/catalog`, hourly ingest, 4 sources (`scripts/catalog/sources/`), rules 1-4 in `docs/catalog.md` | A fifth source `sources/pages.mjs` emitting rows with the existing row shape (boundary: do not change it): `kind:"page"`, `id`, `contentId`, `displayVersion`, `sourceCommit`, `capabilities[]` (derived from connections: reuses `shell`/`network`/`secret`/`auto` kinds; a program = `shell`), `basedOn`. **Rule 3 corollary applies**: no field that moves on its own (no stars/downloads in the row) |
-| Ratings, comments, reports | `worker/src/ratings`, `reports` (ids are strings; marketplace:rate/comment/report channels exist) | Verify they accept a page id (**not verified**: I did not read their id validation) |
-| Install counts | `worker/src/installs/routes.ts` | Optional; none needed for the deck |
-| Private link storage | Not needed: sharer's own GitHub | None. This is why no Worker route is required for sharing itself |
-| Accounts / who is the author | Not in scope (#340) | Author = GitHub login from the PR / gist owner |
+| One catalog for the marketplace screen | Worker `/catalog`, hourly ingest, 4 sources | The fifth source above; no row-shape change |
+| Ratings, comments, reports | `worker/src/ratings`, `reports` (ids are strings) | **Not verified** that they accept a page id; read their id validation before the catalog task |
+| Private link storage | Not needed: sharer's own GitHub | None |
+| Author | Accounts are out of scope (#340) | `owner` = GitHub login, verified by the checker against the PR author |
 
-The Worker needs **no new route** for sharing as designed. The one hard external dependency is the
-registry auto-merge policy (spike S1, Needs Destin item 1): the deck says publishing makes the page appear in the
-marketplace; a PR that waits for a human does not do that. (`publishTheme` opens a PR; whether
-`wecoded-themes` auto-merges could not be checked because that repo is not in this worktree.)
+The Worker needs **no new route**.
 
 ## 4. #217: the walled-off address for untrusted content
 
@@ -827,8 +913,10 @@ their own native protocol (Office) keep it.
   work in `main/headless/` where `protocol.handle` is a no-op, so the Android app needs the http
   transport from day one. Tests: `ipc-channels`, `channel-table-complete`, `channel-table-policy`,
   `generate-preload-channels`, `remote-channel-parity`, `remote-shim-refusals`, a door table for every
-  `pageshare:*` and `wall:*`, and `phone-open-set` + its fixture **only after Destin decides** (Needs
-  Destin item 6).
+  `pageshare:*` and `wall:*`. **Decided 2026-12-11 (item 6):** a paired phone may use all `pageshare:*`
+  channels and `wall:open/close`, like the computer, so `phone-open-set.test.ts` and
+  `tests/fixtures/phone-open-channels.json` are updated for exactly those channels. Program lines
+  stay refused from remote doors in main (3.5). No `pageshare:end` exists.
 
 ## 6. Security and privacy threats, and the mitigation for each
 
@@ -844,11 +932,13 @@ their own native protocol (Office) keep it.
 | T8 | **Impersonation of a listing** | Author comes from GitHub (PR author / gist owner), never from the package; registry CI binds an id to its first author and rejects others' PRs; reserved names (`youcoded`, `official`, bundled ids), ASCII-only ids, NFKC lookalike check on names; the catalog shows author + "Not reviewed"; install checks the catalog's `contentId` against the bytes. Residual: a lookalike *display name* by a different author is allowed and visible as such |
 | T9 | **Update smuggles new power** | Connections and programs are re-asked by fingerprint / program-set hash; "keep my changes" merge cannot add connections or edit shared programs (3.8.1); updates are staged and validated before any file changes; history checkpoint first |
 | T10 | **Hostile `page.md` / name steering the assistant** | `page.md` withheld from the assistant until Allow; existing framing as "notes, not requests"; name/description flattened (`page-assistant-note.ts`); the preparing/merging assistant runs on a staging folder with no access to the live page or other pages |
-| T11 | **Private link forwarded** | Stated plainly on the Share finish: anyone with the link can open it; nothing records who (deck b5). Ending it is the pending piece (3.9) |
-| T12 | **Registry takeover / bad CI** | Per-file SHA-256 + pinned `sourceCommit` raw URLs (themes' rule); catalog kill switch `CATALOG_ENABLED=0` falls back to `index.json`; catalog rule 4 refuses mass retire; the registry CI itself is a workflow in a repo only Destin controls |
+| T11 | **Private link forwarded** | Stated plainly on the Share finish: anyone with the link can open it; nothing records who (deck b5). The link stays until the sharer deletes the gist on GitHub by hand (no in-app way, decided 2026-12-11, 3.9); the sentence says so |
+| T12 | **Registry takeover / bad CI** | Per-file SHA-256 + pinned `sourceCommit` raw URLs (themes' rule); catalog kill switch `CATALOG_ENABLED=0` falls back to `index.json`; catalog rule 4 refuses mass retire; the checker is a workflow in `wecoded-marketplace`, which Destin controls; its guard is a path allow-list (3.10) |
 | T13 | **Wall bypass** (a renderer bug sends a looser CSP / a page opens the wall URL elsewhere) | The CSP and sandbox come from main's per-kind policy, not the renderer; tokens are capabilities bound to an owner and a TTL; no fallback to srcdoc; a source-scan test forbids new `srcDoc=` |
 | T14 | **Rate limiting of anonymous gist reads** | 60/hour is per network: staggered checks, ETags, stop at the first rate answer until tomorrow, shown as "couldn't check", never "no update" |
-| T15 | **Registry workflow takeover** (`pull_request_target`) | The workflow never checks out or runs PR content; reads files as data through the API; merge-only token (3.2) |
+| T15 | **Checker workflow takeover** (`pull_request_target`) | Checks out only the base commit; reads PR files as data through the API; only two allowed paths per id, add/modify only; `sha`-pinned merge (3.10) |
+| T18 | **A page PR used to change something else in the marketplace repo** (a skill, a workflow, the Worker) | Every changed path must match the page allow-list or nothing merges; optional branch protection with owners for all other paths (3.10) |
+| T19 | **Abusive listing cannot be removed in the app** | Owner removes `pages/<id>/` by hand; the catalog retires the row; installed copies keep working (3.9) |
 | T16 | **Crash mid-update leaves a half page** | Pending marker, temp-folder swap, recovery on start (3.9) |
 | T17 | **Wall token replay or a wall URL opened outside the frame** | One-shot fetch, `no-store`, header `sandbox`, 404s with identical headers (4.2) |
 
@@ -869,7 +959,6 @@ again; unknown = non-committal + Report bug).
 | `c-fail-old` | `minApp` above this app, or a connection kind it does not know | `NEEDS_NEWER_APP` message before Add, **Add disabled**, button to update the app (existing update flow) |
 | `c-same` | the package `id` matches a page in the library | popup asks: update the one you have (-> 3.8), or add a second copy (`-2`) |
 | `c-size` | decoded size over 20 MB | `TOO_BIG`: Share popup lists the large files by name and size before refusing; Import says the file is larger than a page can be. Gist chunking keeps the private link able to carry the full 20 MB |
-| `c-remove-words` | Stop sharing / Remove from marketplace | (pending, 3.9) `FootConfirm`, one sentence: other people's copies stay |
 | `c-own` | Create your own on a listing | copies into a new id with `basedOn`; no `source` so it never receives the original's updates unless the person asks (a later "Pull in updates" would reuse 3.8; not in the deck) |
 | `c-auto` | page has suggested automations | listed switched off in the Add popup; only ticked ones become drafts, still disabled |
 | `c-default-tick` / `c-default-who` | defaults | `includeEntries=false`; "Who can get this?" preselects Everyone |
@@ -888,19 +977,26 @@ first. `bash scripts/verify.sh` after each. Test files are under `youcoded/deskt
 
 ### Spikes (before any screen is wired). A spike changes no product code and ends in a written result.
 
-**S1. Auto-merge on a throwaway repo.** Needs Destin's yes (Needs Destin item 1) to create a
-temporary public test repo `itsdestin/wecoded-pages-spike` and delete it afterwards. Build the CI
-(2.6 rules, `pull_request_target` reading data only, owner check, merge-only token) and drive it with
-the real `forkPublish` from a dev instance: (a) a valid page PR merges by itself and the registry
-JSON lists it with the right `contentId`; (b) a PR modifying an existing id by the same author
-merges; (c) the same by another account is refused; (d) a PR with a path-traversal name, an oversize
-file, or a reserved name is refused with a readable comment; (e) a removal PR by the owner merges.
-**Pass** = all five. **Fail** = any merge needs a human or any bad PR merges: then public publishing
-is redesigned (human review, or a Worker route) before UI work, and the deck's b4 is reopened.
+**S1. Auto-merge, proven in two layers.**
+*Layer A, needs no repo and no yes (do first).* The guard is a pure function `checkPrFiles(files,
+author, base)`; test it offline with fixtures: every row in the 3.10 table of bad PRs ends in "no
+merge"; the package validator runs on fixture packages; `contentId` golden vector shared with the app.
+*Layer B, needs Destin's yes/no (item 1).* A temporary **private** test repo `itsdestin/wecoded-marketplace-spike`
+(a copy of the marketplace's `.github/` and `scripts/pages/` plus an empty `pages/`), deleted afterwards. Drive it with the real `forkPublish`
+(with the `baseBranch` fix) from a dev instance: (a) a valid page PR merges by itself and the catalog
+source lists it with the right `contentId`; (b) an update by the same author merges; (c) the same by
+another account is refused; (d) a PR touching `.github/workflows/x.yml` or `skills/index.json` as well
+is **not** merged; (e) a bad package (traversal name, oversize file, reserved name) is refused with a
+readable comment; (f) pushing to the PR head after the check does not merge unchecked content.
+**If he says no to the repo**, Layer A still ships the guard with tests, but (a)-(f) are first proven
+on the real repo with the first real publish, which is riskier (a bug could merge into the production
+repo); the build then keeps auto-merge **switched off** (workflow runs the check and comments only) until Destin has watched one
+real page go through. **Pass** = all of Layer A, plus Layer B (a)-(f) when run. **Fail** = any bad PR merges or a good one needs a human:
+public publishing is redesigned (human review, or a Worker route) before UI work, and the deck's b4 is reopened.
 
 **S2. A 20 MB private share round trip.** One secret gist, chunked 8 MiB files, published, then
 fetched anonymously from a second dev instance, `contentId` matching; also an update PATCH mid-fetch.
-**Pass** = identical bytes, no manual step. **Fail** = lower the private cap (Needs Destin item 11).
+**Pass** = identical bytes, no manual step. **Fail** = lower the private cap (item 11: 20 MB kept pending this test).
 
 **S3. The wall on three platforms.** Written pass/fail, run in order, each platform recorded separately:
 - *Desktop:* a `ycwall:` frame renders a page with an inline script; the host receives its
@@ -967,7 +1063,7 @@ else changes. The desktop wall ships regardless of the phone result. The setting
     oversize and missing-program fixture** is refused; never writes into the plugin dir; id matches a
     standalone page.
 16. **`pageshare:*` channels + parity** (5): rows, preload generation, shim, push, door table, upload
-    channel, tokens bound to the calling door; phone policy pinned only after Destin decides.
+    channel, tokens bound to the calling door; phone policy: all `pageshare:*` and `wall:open/close` allowed (decided), fixture updated.
 17. **The screens wired** (Share popup, Sharing row, Add, Import, listing, banner, update chat banner).
     Existing `shoot` screens, journeys, `PagesView.test.tsx`; no `workbenchPagesSharing` branch left.
 18. **Wall registry + `ycwall:`** (`main/wall/`). Capability tokens (two live tokens never serve each
@@ -979,105 +1075,81 @@ else changes. The desktop wall ships regardless of the phone result. The setting
 20. **Remote and Android transports** per S3's recorded design: second-port listener serves only tokens;
     Android router exemption (exact origin) + **Kotlin unit test**; CSP route; fallback function.
 21. **App CSP: report-only build, fix violations, then enforce** (4.5), enforcement its own commit.
-22. **Registry repo + CI (from S1) + catalog source** (`wecoded-marketplace/scripts/catalog/sources/pages.mjs`,
-    new repo workflow). Row-shape test; rule-3 no-drift test; content-id twin vector; id ownership;
+22. **Marketplace-repo changes (3.10) + catalog source:** `pages/`, `pages-auto-merge.yml`, `scripts/pages/`,
+    the `'!pages/**'` push filter, `scripts/catalog/sources/pages.mjs`, `.gitattributes`, `CONTRIBUTING.md`; the app's
+    `forkPublish` `baseBranch` argument. Guard table test (S1 layer A) is part of CI. Row-shape test; rule-3 no-drift test; content-id twin vector; id ownership;
     mass-retire guard; ratings/reports accept page ids (read `worker/src/ratings/routes.ts` first).
 23. **Assistant skill part** (`wecoded-pages-plugin`, bundled; ships with the app): "preparing a page to
     share", `programFiles`, `suggestedAutomations`, `dataLabels`. Plugin reference checks.
-24. **Ending sharing** (PENDING Destin; droppable): `pageshare:end`, gist delete, removal PR.
-25. **Two-install proof** (the deck's check): publish privately and publicly, add on a second install,
-    run a program with the acknowledgement, update, keep changes, restore. The "link stopped" step runs
-    only if task 24 shipped. Android practice copy if the SDK is present that day, else "not run".
+24. **Two-install proof** (the deck's check): publish privately and publicly, add on a second install,
+    run a program with the acknowledgement, update, keep changes, restore. There is no "link stopped"
+    step (no ending in the app). Android practice copy if the SDK is present that day, else "not run".
 
 Order rationale: spikes S1-S3 retire the three riskiest unknowns first. 1-10 give a complete
 private/file round trip with no UI; 11-15 are updates; 16-17 wire the drawn screens; 18-21 are #217;
-22-23 are other repos; 24 is optional.
+22-23 are the marketplace repo and the bundled plugin; 24 is the final proof. Nothing is optional any more: the ending-sharing task is gone.
 
 ## 9. Needs Destin, and open technical questions
 
 ### 9.1 Needs Destin (written in plain words)
 
-For each: what people would experience, the options with pros and cons, and my recommendation.
+**Decided by Destin on 2026-12-11** (items 2 to 12 below; recorded in the boundary document). Only
+items 1 and 13 still need a yes or no.
 
-**1. Permission to create things on GitHub.** Public pages need a public home on GitHub, and I need a
-throwaway one to test the automatic publishing before building screens on top of it.
-- *What would be created.* (a) A temporary public test repo `itsdestin/wecoded-pages-spike`, deleted
-  after the test. (b) Later, the real one: `itsdestin/wecoded-pages`, **public**, owner you. Its
-  automatic checker (GitHub Actions) reads each submitted page as plain data, never runs it, checks
-  size, file names, the author and the page's fingerprint, then lists it automatically with no human
-  review (this is what "Not reviewed" means in practice). It also lets an author remove their own
-  page. The marketplace list picks it up within the hour.
-- *Options.* **A: new repo with the automatic checker (recommended).** Pro: same shape as themes, the
-  marketplace's list format stays untouched, pages appear without waiting for you. Con: anyone can
-  publish anything with no human look, so the "Not reviewed" label is the main protection; a repo
-  to keep. **B: a folder inside the existing skills repo.** Pro: no new repo. Con: mixes pages into the
-  busiest repo and its review rules. **C: a human reviews each page first.** Pro: safest. Con: pages do
-  not appear on their own, which contradicts what you approved ("it appears in the marketplace").
-- *If the test fails* I come back with options before any screen is built.
+**1. A throwaway test copy on GitHub (yes/no).** Before any screen is built I want to prove, on a
+private scratch copy of the marketplace's setup, that a published page appears by itself and that a
+page submission can never change anything else (a skill, a setting, the website). *What would be
+created:* one private repo `itsdestin/wecoded-marketplace-spike` under your account, holding copies
+of the checker files, deleted when the test ends; nothing public, nothing touching the real
+marketplace. *Yes:* the safest test, finished before screens exist. *No:* I still test the checker
+offline against a list of bad submissions, but the first real page would be the live test, so
+automatic merging stays switched off until you have watched one page go through. Recommendation: **yes**.
 
-**2. Turning off a private link.** You picked "no way to end it here" with an unfinished note. What
-people would experience: without it, a private link keeps working until the sharer deletes it on GitHub
-themselves, which most people will never do. (Removing a page from the marketplace is already approved.)
-Options: **a row in the list** (recommended: it says what happens before you press), **a red button
-at the foot** (matches Delete page, explains only after pressing), **nothing** (simplest, but no way
-back for a link you sent to the wrong person). Copies people already added always stay theirs.
+**2. DECIDED: no way to end sharing in the app.** A private link stays until its owner deletes it on
+GitHub; a marketplace page stays until it is deleted from the marketplace repo by hand. This replaces
+your earlier approval of "Remove from marketplace". What this means: someone who shares a page to the
+wrong person, or publishes by mistake, cannot take it back from YouCoded. Your own takedown power:
+if a listing is abusive you delete its folder (or undo its commit) in `wecoded-marketplace`; the list
+drops it within the hour; copies people already installed keep working.
 
-**3. If the safer address does not work on phones.** A test comes first. If it fails on a platform, the
-visible limit would be: pages made by other people (installed from the marketplace, a link or a file)
-open **only on your computer**; on the phone they show "This page came from someone else. For now it can
-only be opened on your computer." Your own pages and file previews work as today. Options: **accept the
-limit and ship, fixing phones later** (recommended: nothing unsafe ships), or **hold the whole release
-until phones work** (pro: nothing differs by device; con: weeks later, and the computer part is
-finished). A third option, opening such pages on phones without the safer address, is not offered: it
-removes the protection you asked for.
+**3. DECIDED: if the safer address does not work on phones,** pages made by other people open only on
+your computer, with "This page came from someone else. For now it can only be opened on your
+computer." Your own pages and file previews are unaffected. A test comes first.
 
-**4. What "preview" means when you keep your changes.** The deck says the assistant "shows a preview";
-only the small three-choices popup was drawn. As designed, the updated page is simply live next to its
-chat while you decide, with **Keep this version** or **Put back** (your old copy is saved and cannot
-be lost until you press Keep). Options: **that (recommended)**: nothing new to draw, always undoable.
-**A separate before/after screen**: clearer for big changes, but it needs drawing and adds a screen.
+**4. DECIDED: keeping your changes happens in the page's chat** with **Keep this version** and **Put
+back** (the old copy cannot be lost until you press Keep). No separate before/after screen.
 
-**5. The sharer's GitHub name is visible, and "unlisted" is not "private".** Anyone who gets the
-private link sees the sharer's GitHub name on the confirm screen and in the link. Anyone who has or
-guesses the link can read the page; the link stops working if the sharer closes their GitHub account.
-Options: **show it with one plain line on the Share screen (recommended)**; or hide the name, which GitHub
-does not allow on a gist. Publishing publicly also makes a copy of the pages list under the sharer's
-GitHub account, as Publish theme already does.
+**5. DECIDED: private links.** One plain line under the private choice on the Share screen: "Anyone
+with the link can open it. It shows your GitHub name." (wording is polished later). Publishing
+publicly also makes a copy of the marketplace repo under the sharer's own GitHub account, as Publish
+theme and Publish skill already do.
 
-**6. What a paired phone may do.** Today a phone can do everything with Pages except run programs,
-choose folders and bank links. Options for the new sharing buttons: **allow all of them, because they
-run on the computer under its own approvals (recommended; pages cannot show on a phone otherwise)**;
-or allow only adding and updating, not publishing (pro: nobody publishes from a stolen phone; con: breaks
-the phone/computer match you asked for). Programs stay refused from phones either way.
+**6. DECIDED: paired phones may use every sharing button,** like the computer. Programs stay refused
+from phones. (This updates the list of things phones are allowed to do, which was your decision to make.)
 
-**7. Android and saving a page as a file.** The Android app cannot save files yet (that is a separate
-unbuilt item). Options: **hide Save as a file on Android and keep the link (recommended)**; or build
-Android file saving first (pro: parity; con: a separate piece of work you said not to finish).
+**7. DECIDED: "Save as a file" is hidden on Android;** the link is the way there.
 
-**8. Programs in other people's pages get a smaller set of computer settings.** Invisible unless a
-program expected a setting that only the app has. Pro: a stranger's program cannot read secrets the app
-was started with. Con: rare breakage. Recommendation: **yes, for other people's pages only**.
+**8. DECIDED: programs in other people's pages get a smaller set of computer settings.** Rarely
+visible; a stranger's program cannot read secrets the app was started with.
 
-**9. Two small screens that were never drawn.** (a) The Add popup would list a page's suggested
-automations, switched off, for you to tick. (b) A one-line card in a page's chat, "This page came with
-notes for the assistant. Allow / Don't use", because notes from a stranger steer your assistant.
-Options: **draw both in the next deck (recommended)** or skip them (pro: fewer screens; con: automations
-arrive unseen, or a stranger's notes reach your assistant with no say).
+**9. DECIDED: two small screens to be drawn in the next deck:** the suggested automations list (off
+until ticked) in the Add popup, and the one-line "notes for the assistant" card.
 
-**10. When the program warning appears.** Today the warning card shows when you **open** the page,
-before anything runs; the deck said "the first time the program runs". Practically the same for a
-page's first open. Options: **keep it at open (recommended: one gate, nothing runs earlier)** or ask
-at the first run (pro: matches the words; con: the page is already open and showing when it asks).
+**10. DECIDED: the program warning appears when you open the page,** before anything runs.
 
-**11. The 20 MB limit for private links.** Making private links carry up to 20 MB needs splitting
-across several GitHub files (more to build and test). Pages are normally tiny. Options: **keep 20 MB
-(recommended; you approved it)**; or 10 MB for private links and "save as a file" for bigger (pro: much
-simpler; con: two numbers to explain). The test S2 may decide this.
+**11. DECIDED: private links keep the 20 MB limit,** pending the size test S2; if it fails I come back
+with a lower number.
 
-**12. Private link then marketplace: "same page" is by its id.** People who added a page from a
-private link get updates from the listing only because both carry the same hidden id. If someone else
-publishes a page with that same id first, they would not be recognised as the same author. Very
-unlikely (ids end in random letters). Recommendation: **accept**; the alternative needs accounts (#340).
+**12. DECIDED: "same page" is recognised by its hidden id,** accepted risk: someone else could publish
+under the same id first (very unlikely; ids end in random letters).
+
+**13. Extra safety on the marketplace repo (yes/no).** Today anyone with write access, and any
+automation, can change anything on `master`, which also deploys the live website backend. My checker
+only merges page submissions and I will test that hard, but a second lock is cheap: turn on GitHub's
+branch protection and name you as the owner of everything except `pages/`, so even a mistake in my
+checker could not merge a change to a skill, a workflow or the backend. *Cost:* every other change to
+the marketplace repo from now on needs your approval click (you can still merge your own as admin),
+and other sessions' PRs wait for it. Recommendation: **yes, after the first real page goes through**.
 
 ### 9.2 Open technical questions (recommendation for each)
 
@@ -1115,10 +1187,11 @@ unlikely (ids end in random letters). Recommendation: **accept**; the alternativ
    card when the page is **opened**, before anything of the page runs. Equivalent in practice for a
    page's first open; differs for a page whose program is only called later. Recommendation: keep
    the card at open (one gate, fewer surprises) and say so in the deck's after-walkthrough.
-6. **"Stop sharing deletes the private copy on your GitHub" (deck b11) vs Q-b-end** whose latest
-   answer is "no way to end it here". b11 is therefore not final (3.9, pending).
+6. **RESOLVED 2026-12-11.** "Stop sharing" (deck b11) and "Remove from marketplace" (deck `remove`
+   Holds) are withdrawn: Destin picked "no way to end it here" twice. The deck's b11 and its
+   `remove` row should be marked superseded in the after-walkthrough (3.9).
 7. **"Publishing makes it appear in the marketplace" (deck b4) vs the only publisher in the code**,
-   which opens a pull request and stops (`github-fork-publish.ts`). Needs the registry auto-merge in
+   which opens a pull request and stops (`github-fork-publish.ts`). Needs the scoped auto-merge in
    3.10 or the popup cannot honestly say "In the marketplace".
 8. **#217 card text ("phone users' saved look settings would need copying across")** describes
    moving the main page. This design leaves the main page where it is, so that caveat does not apply.
@@ -1169,3 +1242,17 @@ Each of the 25 findings of `docs/active/reviews/2026-12-10-pages-sharing-design-
 
 No finding was rejected as wrong. Findings 3 and 4 of the simplification list were not adopted for the
 reasons given above, not because the evidence was incorrect.
+
+## Decided by Destin, 2026-12-11 (plan questions)
+
+1. **No in-app way to end sharing** (supersedes the earlier approval of Remove from marketplace): 3.9.
+2. **No new repo.** Public pages live in `pages/<id>/` of `itsdestin/wecoded-marketplace`; a path-scoped
+   automatic check merges them (3.2, 3.10). Remaining yes/no items: throwaway test repo (9.1 item 1),
+   extra branch protection (item 13).
+3. **Private links:** the line "Anyone with the link can open it. It shows your GitHub name." (3.3).
+4. **Paired phones may use all `pageshare:*` channels and `wall:open/close`;** programs stay refused (section 5).
+5. **Ticked choices:** keep-my-changes in chat (Keep this version / Put back); phone fallback if the wall
+   fails there; Save as a file hidden on Android; warning at open; trimmed environment; 20 MB pending
+   S2; two screens to be drawn; same hidden id.
+
+Build order was renumbered: spikes S1-S3, then tasks 1-24 (old tasks 24 "ending sharing" removed, old 25 is now 24).

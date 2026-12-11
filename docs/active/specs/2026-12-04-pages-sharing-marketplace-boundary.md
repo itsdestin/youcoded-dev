@@ -148,3 +148,34 @@ fingerprint changed (keeps "versions are never compared" true). One Update butto
 is unchanged. Install is the one big button. The program warning is read on the listing and at
 first open, not also at install. "Not reviewed" once per screen. The update banner gets Later;
 on a phone it opens a sheet. A public page needs "Remove from marketplace". None decided yet.
+
+## Decided by Destin, 2026-12-11 (plan questions)
+
+- **No in-app way to end sharing.** He picked "No way to end it here" twice. This reverses the
+  earlier "A public page needs Remove from marketplace". A private link stays until its gist is
+  deleted on GitHub by hand; a listing stays until its folder is removed from the repo by hand.
+  The owner's takedown for an abusive listing: delete `pages/<id>/` (or revert its commit) in
+  `wecoded-marketplace`; the catalog retires the row on its next ingest (within the mass-retire guard).
+- **No new repo.** "Eventually almost all of the marketplace stuff should be hosted in a single
+  marketplace repository, for simplicity of understanding, especially given that skills/pages/etc can
+  all be part of a single plugin." Public pages live in `pages/<id>/` (`package.page` + `meta.json`)
+  of `itsdestin/wecoded-marketplace`. This settles "own repo or the marketplace repo".
+- **What the marketplace session must know** (design: `2026-12-10-pages-sharing-technical-design.md`
+  3.10): (1) a new `pages/` folder and a new workflow `pages-auto-merge.yml` that merges a PR only if
+  every changed path is `pages/<id>/package.page` or `pages/<id>/meta.json` for one id, add/modify only,
+  checked from the base commit with `pull_request_target`, never running PR code; this is the repo's
+  first auto-merge, and `master` has no branch protection and auto-deploys the Worker; (2) the push
+  rebuild filter in `validate-plugin-pr.yml` gains `'!pages/**'`; (3) a fifth catalog source
+  `scripts/catalog/sources/pages.mjs`, same row shape (do not change it), rule 3 no-drift, `author` =
+  the checked owner; (4) `forkPublish` in the app hard-codes `main` while this repo's branch is
+  `master`, fixed by a `baseBranch` argument; (5) possible branch protection with owners for
+  everything except `pages/` (Destin's yes/no, not yet asked of the repo).
+- **Private links:** one plain line under the private choice: "Anyone with the link can open it. It
+  shows your GitHub name." (wording pass later).
+- **Paired phones** may use every sharing channel (`pageshare:*`, `wall:open/close`) like the
+  computer; programs stay refused from phones, enforced in main.
+- **Ticked choices:** keep-my-changes in the page's chat (Keep this version / Put back); phone
+  fallback if the wall fails there; Save as a file hidden on Android; program warning at open;
+  trimmed environment for other people's programs; 20 MB kept pending a test; two screens to be
+  drawn (suggested automations, notes-for-assistant card); same hidden id links a private copy to its
+  later listing.
