@@ -8,8 +8,8 @@ finish: Security deck question Q-14 (2026-11): file previews and YouCoded Pages 
 created: 2026-11-05
 ---
 Progress
-Done: Destin decided 2026-12-08 (sharing deck): build it now, inside the Pages sharing work (#90), as a general separate address for anything untrusted, not pages only.
-Next: Design and plan it with page sharing on session/90-pages-finish.
+Done: Trial passed on the computer and in a remote browser; phone untested on a device
+Next: Built inside #90 on session/90-pages-finish: wall on desktop, remote and Android, then an emulator round trip
 Blocked: nothing.
 
 Chats
