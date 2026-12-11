@@ -252,7 +252,7 @@
     {
       "id": "P-3",
       "page": "How it looks",
-      "intro": "Three calmer rings: each says how much is left once. Pick one.",
+      "intro": "Your pick, with your changes, two ways: with and without the box around the status bar choice.",
       "stage": "design"
     },
     {
@@ -263,50 +263,36 @@
       "headline": "Which arrangement should the Context popup use?",
       "today": "Today's popup shows the room left as a big number alone in a box, the status-bar choice in a second card, and big Compact and Clear buttons in a third.",
       "checked": "Photographed today's popup and all three designs in the real popup on the practice copy, 2026-12-10.",
-      "problem": "The last ring said \"190k left\", \"310k used\" and \"38% free\": one fact three times.",
-      "proposal": "Keep your layout and buttons exactly; only the ring changes, saying the amount once. The popup stays 340 wide.",
+      "problem": "You asked for a bigger ring with used/size under the percent, a smaller size choice and buttons, a \"Session management\" heading, and a look without the status bar choice's outer box.",
+      "proposal": "All of those are in both pictures. They differ only in the box around \"Status bar shows\".",
       "options": [
         {
-          "id": "ring-inside",
-          "label": "Share in the ring",
+          "id": "r6-bare",
+          "label": "Without the box",
           "recommended": true,
-          "picture": "design-ring-inside.png",
-          "summary": "\"38%\" inside the ring; \"190k left\" with a small \"of 500k\" beside it.",
+          "picture": "design-r6-bare.png",
+          "summary": "Percentage / Count sits right under its heading, with no card around it.",
           "pros": [
-            "The share and the amount each said once.",
-            "The amount is the biggest thing in the popup."
+            "Shorter, and one less frame inside a frame."
           ],
           "cons": [
-            "Tallest of the three by one line."
+            "The two parts of the popup look less alike."
           ]
         },
         {
-          "id": "ring-line",
-          "label": "Ring and one line",
-          "picture": "design-ring-line.png",
-          "summary": "A plain ring and one line: \"190k of 500k left\".",
+          "id": "r6-boxed",
+          "label": "With the box",
+          "picture": "design-r6-boxed.png",
+          "summary": "Percentage / Count sits inside its own card, like the main box.",
           "pros": [
-            "The calmest: one shape, one line."
+            "Matches the main box above it."
           ],
           "cons": [
-            "No percentage in the popup; the ring alone shows the share."
-          ]
-        },
-        {
-          "id": "ring-row",
-          "label": "Ring on the size line",
-          "picture": "design-ring-row.png",
-          "summary": "A small ring with \"38%\" sits left of the 250k / 500k / 1M choice.",
-          "pros": [
-            "Shortest popup.",
-            "Change the size and the ring beside it moves."
-          ],
-          "cons": [
-            "No amount in words, only the percentage; the count needs the status bar set to Count."
+            "A box inside a box for a single switch."
           ]
         }
       ],
-      "reopened": "You liked the ring but found it busy and repetitive; it said the same amount three ways. Each version here says it once.",
+      "reopened": "You picked the ring on the size line and asked for changes, plus a version without the box around the status bar choice.",
       "trail": [
         {
           "round": "Round 2",
@@ -327,6 +313,11 @@
           "round": "Round 5",
           "built": "Your combined layout with three looks for the usage: a ring, a thick bar, two boxed figures.",
           "said": "dont like the context used display in any of these. i kinda like ring more than the others, but its far too bust/repetitive"
+        },
+        {
+          "round": "Round 6",
+          "built": "Three calmer rings; you picked the ring on the size line.",
+          "said": "make the ring slightly larger, the switcher slight smaller, then add ##k/##k under the percent in the ring. make clear/compact buttons slightly smaller. add a \"Session management\" header above the main box. let me see a variant that removes the second outer container around \"status bar shows\""
         }
       ]
     },
