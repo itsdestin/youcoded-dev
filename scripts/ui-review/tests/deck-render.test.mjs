@@ -1170,7 +1170,7 @@ raw['steps'] = [{'id': 'Q-9', 'words': True, 'surface': 'Games', 'path': 'Questi
               {'id': 'sound', 'call': 'A win plays no sound.', 'why': 'Nothing else plays one.', 'result': 'pass', 'picture': 'pic.png', 'before': 'pic.png'}]},
   {'id': 'S-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the games menu', 'screen': 'menu.html'}]
 # A still copy of a screen, as \`shoot --page\` saves one: the size it was laid out at, where its panel sits.
-open(os.path.join(os.path.dirname(p), 'menu.html'), 'w').write('<!doctype html><html data-frozen-panel="10,10,200,120" data-frozen="400x300"><head><meta charset="utf-8"></head><body><h1>Pick a game</h1><button>Start</button><input placeholder="Search games"></body></html>')
+open(os.path.join(os.path.dirname(p), 'menu.html'), 'w').write('<!doctype html><html data-frozen-panel="10,10,200,120" data-frozen="400x300"><head><meta charset="utf-8"></head><body style="margin:0"><h1 style="margin:0;font-size:20px">Pick a game</h1><button>Start</button><input placeholder="Search games"><div class="input-bar-container"><div role="status"><span>Held back.</span></div><span class="quick-chip">Journal</span></div><div style="position:fixed;left:150px;top:2px;pointer-events:none">Saved.</div></body></html>')
 json.dump(raw, open(p, 'w'))
 print(p)`;
   const fx = spawnSync('python3', ['-c', py], { encoding: 'utf8' });
@@ -1202,8 +1202,16 @@ print(p)`;
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .ans').length"), 0, 'a list has no answer button');
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .calledit').length"), 2, 'one pencil per row');
       // Round 4: the words are retyped on a still copy of the real screen, not in a list of boxes.
-      for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length === 3").catch(() => false)); i++) await sleep(250);
-      assert.equal(await c.evaluate("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e=>e.matches('input')?e.value:e.textContent).join('|')"), 'Pick a game|Start|Search games', 'every piece of text, and a box hint, is editable');
+      // Waiting-notice wording pass: a screen still out of sight is not set up yet (the browser draws
+      // nothing there to judge), and is the moment it scrolls into view.
+      await c.evaluate("scrollTo(0, 0)"); await sleep(300);
+      if (await c.evaluate("document.querySelector('.screenframe').parentElement.getBoundingClientRect().top >= innerHeight"))
+        assert.equal(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length"), 0, 'out of sight: not set up yet');
+      await c.evaluate("document.querySelector('.screenframe').scrollIntoView({block: 'center'})");
+      for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length === 5").catch(() => false)); i++) await sleep(250);
+      // …and a notice is the app's wording even inside the typing area (its quick chip is not), and
+      // even when it lets clicks fall through to what is under it.
+      assert.equal(await c.evaluate("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e=>e.matches('input')?e.value:e.textContent).join('|')"), 'Pick a game|Start|Search games|Held back.|Saved.', 'every piece of text, and a box hint, is editable');
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"S-1\"] .ans, article.q[data-id=\"S-1\"] .note').length"), 0, 'a screen has no answer buttons or note box');
       await c.evaluate(`(()=>{const t=document.querySelector('.screenframe').contentDocument.querySelector('h1 [data-w]');t.textContent='Choose a game';t.dispatchEvent(new Event('input',{bubbles:true}));
         const b=document.querySelector('.screenframe').contentDocument.querySelector('button [data-w]');b.textContent='Go';b.dispatchEvent(new Event('input',{bubbles:true}));})()`);
@@ -2247,7 +2255,8 @@ json.dump(raw, open(p, 'w')); print(p)`;
         assert.equal(await q("document.querySelector('.ptitlerow .newtag.big').textContent"), 'New');
         assert.equal(await q("document.querySelectorAll('article.q .newtag').length"), 0, w + ': no tags on the cards of a wholly new page');
         assert.equal(await q("parseFloat(getComputedStyle(document.querySelector('.newtag.big')).fontSize) > 11"), true, 'the page tag is the bigger one');
-        // the mockup is an ordinary screen step: its words can be retyped
+        // the mockup is an ordinary screen step: its words can be retyped (once it is in view)
+        await q("document.querySelector('.screenframe').scrollIntoView({block: 'center'}), true");
         for (let i = 0; i < 30 && !(await q("(()=>{const f=document.querySelector('.screenframe');return !!(f && f._armed && f.contentDocument && f.contentDocument.querySelector('[data-w]'))})()")); i++) await sleep(250);
         assert.equal(await q("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e => e.dataset.k).join()"), 'Pick a game', 'the mockup frame shows its text, editable');
         assert.deepEqual(c.errors, [], w + ' console');

@@ -30,7 +30,7 @@ The app serves students, professionals and everyday AI users—not just develope
 
 Planning and versioning belong to the workspace; planned work is one card per piece in `cards/` (`node scripts/cards.mjs index` lists them). Single-repo implementation depth belongs in that repo's `docs/`.
 
-Registries are fetched at runtime. **`youcoded-core` was ARCHIVED on GitHub 2026-09-20: it is read-only, so a push, a release or a "mirror the fix into the legacy copy too" step now FAILS — hook fixes land in the app's bundled `desktop/hook-scripts/` only (the Android app runs the desktop backend and installs the same files). Its clone URL still works, so v1.2.4 installs are unaffected.** The remaining retirement work — deleting the app's dead `youcoded-core`-aware branches, shipping in 1.3.1 — is governed by `docs/active/plans/2026-04-21-deprecate-youcoded-core.md`. Release coordination belongs to `youcoded-admin`.
+Registries are fetched at runtime. **`youcoded-core` was ARCHIVED on GitHub 2026-09-20: it is read-only, so a push, a release or a "mirror the fix into the legacy copy too" step now FAILS — hook fixes land in the app's bundled `desktop/hook-scripts/` only (the Android app runs the desktop backend and installs the same files). Its clone URL still works, so v1.2.4 installs are unaffected.** App-side retirement is finished; the name survives only in launch cleanup and the themes' `source` value (`desktop/tests/no-youcoded-core-guard.test.ts`). Release coordination belongs to `youcoded-admin`.
 
 ## Working Rules
 
@@ -123,7 +123,7 @@ Use existing tools before inventing a rig: `scripts/ui-probe.mjs` for an isolate
 
 **Whether Android builds here changes from day to day, so CHECK — do not read an answer off this page.** `ls $HOME/.android-sdk/platform-tools /usr/lib/jvm` settles it in one call.
 
-When the SDK IS present, `ANDROID_HOME` is still unset, so name both: `JAVA_HOME=<a JDK 21> ANDROID_HOME=$HOME/.android-sdk ./gradlew test -x bundleWebUi` from `youcoded/` (`-x bundleWebUi` protects hardlinked dependencies). Find a JDK with `ls -d /usr/lib/jvm/* /opt/*/jbr 2>/dev/null` — the path that works has changed repeatedly, so name no favourite: that list can come back EMPTY while the SDK itself is present, and the system Java (26) fails Gradle's `jlink` step for `android-35`, which reads as a build error rather than a missing JDK. Read the count out of `app/build/test-results/` — a green BUILD SUCCESSFUL with everything up-to-date is not a test result. When it is ABSENT, Gradle stops at `SDK location not found` during configuration: say the Android half is unverified rather than implying a run happened, and do not edit this paragraph to assert absence — that is the loop.
+When the SDK IS present, `ANDROID_HOME` is still unset, so name both: `JAVA_HOME=<a JDK 21> ANDROID_HOME=$HOME/.android-sdk ./gradlew test -x bundleWebUi -x buildRuntimeDebug -x buildRuntimeRelease` from `youcoded/` (`-x bundleWebUi` protects hardlinked dependencies; the runtime tasks fail whenever Alpine moves, and tests skip them). Find a JDK with `ls -d /usr/lib/jvm/* /opt/*/jbr 2>/dev/null` — name no favourite: it can come back EMPTY with the SDK present, and the system Java (26) fails Gradle's `jlink` step for `android-35`, which reads as a build error rather than a missing JDK. Read the count out of `app/build/test-results/`: BUILD SUCCESSFUL with everything up-to-date is no result. When it is ABSENT, Gradle stops at `SDK location not found` during configuration: say the Android half is unverified rather than implying a run happened, and do not edit this paragraph to assert absence — that is the loop.
 
 ### Harness evals (native agent tools)
 
@@ -135,9 +135,7 @@ Read `docs/PITFALLS.md` before non-trivial changes. It holds cross-repo invarian
 
 ## Ending a Session
 
-On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. Respect authorization and the no-merge boundary even if a procedure says otherwise.
-
-**Wrap-up is not merge permission.** Destin decides when work is ready. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
+On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. **"Wrap up" from Destin is the instruction to land this session's own work (Destin, 2026-12-04: "you shouldnt leave anything from this session open or hanging"):** fresh review, `verify.sh` and GitHub checks, then merge, close-out and branch cleanup, with nothing of the session left open. A visible change he has not yet seen and approved is still shown, not landed. A session ending without his "wrap up" does not merge. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
 
 ## Keeping Documentation Accurate
 

@@ -202,6 +202,16 @@ for f in "${GONE_OR_DATA[@]:-}"; do
   base=$(basename "$f"); stem=${base%.*}; pats=(-e "$base"); (( ${#stem} >= 8 )) && pats+=(-e "$stem")
   while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF "${pats[@]}" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
 done
+# A source file a test READS AS TEXT (fs.readFileSync of 'src/main/bootstrap.ts', then runs or scans it) is not in the
+# test's import graph, so `vitest related` never picks the test. WHY (2026-11-30): a bootstrap.ts change passed here
+# while keychain-launch.test.ts, which reads bootstrap.ts that way, went red on CI. Matches "<dir>/<file>" (e.g.
+# "main/bootstrap.ts") or a join's "'main', 'bootstrap.ts'" in either quote style, so a bare name like "index.ts" selects nothing extra.
+for f in "${CHANGED[@]:-}"; do
+  [[ "$f" =~ ^desktop/src/.*\.(ts|tsx)$ ]] || continue
+  frag="$(basename "$(dirname "$f")")/$(basename "$f")"
+  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" \
+    -e "\"$(basename "$(dirname "$f")")\", \"$(basename "$f")\"" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
+done
 if [[ ${#DATA_TESTS[@]} -gt 0 ]]; then
   mapfile -t DATA_TESTS < <(printf '%s\n' "${DATA_TESTS[@]}" | sort -u)
   REL+=("${DATA_TESTS[@]}")
@@ -264,6 +274,16 @@ if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
   REL+=("${SCANNERS[@]:-}")
 fi
 
+# Performance traps, on every related run. WHY (perf plan 2026-11-27, Phase 4): a per-event folder walk shipped three
+# times in three different files (youcoded#803, #808 and the record's live source); each lives OUTSIDE the trap's
+# import graph often enough (ipc-handlers.ts, transcript watchers) that `vitest related` would skip the test that
+# catches it. create-runtime.test.ts counts folder listings while chats stream; main-blocking-calls.test.ts is the
+# blocking-call ratchet. Together ~1.5 s.
+PERF_TRAPS=(tests/create-runtime.test.ts tests/main-blocking-calls.test.ts)
+if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
+  for t in "${PERF_TRAPS[@]}"; do [[ -f "$DESKTOP/$t" ]] && REL+=("$t"); done
+fi
+
 # ---------- run the checks, in parallel ----------
 #
 # tsc, vitest, knip and eslint are independent and each takes tens of seconds,
@@ -319,6 +339,7 @@ if [[ $DRY -eq 1 ]]; then
   elif [[ ${#REL[@]} -gt 0 ]]; then
     printf '  npx vitest related --run%s\n' "$(printf ' %s' "${REL[@]}")"
   fi
+  [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]] && echo "  node scripts/hygiene-check.mjs (stale notes)"
   echo "  bash $ROOT/scripts/ast-grep/check.sh $DESKTOP/src"
   printf '%s\n' "${CHANGED[@]:-}" | grep '^desktop/src/renderer/' >/dev/null && echo "  node $ROOT/scripts/shoot/shoot.mjs --check (renderer changed)"
   printf '%s\n' "${CHANGED[@]:-}" | grep -E '^desktop/(src/renderer/|tests/journeys/)' >/dev/null && echo "  node $ROOT/scripts/shoot/journeys.mjs (renderer or journeys changed)"
@@ -372,6 +393,13 @@ fi
 if [[ -f "$DESKTOP/scripts/silent-catch-check.mjs" ]]; then
   start silentcatch "silent catches (R-1 frozen list)" node scripts/silent-catch-check.mjs "$DESKTOP/src"
 fi
+# Stale-notes check (hygiene audit 2026-12-09): a file path or "Pinned by <test>" named in a code comment, a dead
+# markdown link or backticked path in the app repo's docs, and a hook script that reads a ~/.claude file nothing
+# writes must each resolve. Exceptions live in desktop/scripts/hygiene-allowlist.json, each with a reason.
+# Skipped on a checkout that predates the script.
+if [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]]; then
+  start hygiene "stale notes (comment paths, md links, hook files)" node scripts/hygiene-check.mjs
+fi
 start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" "$DESKTOP/src"
 
 # Screens: open every screen in the list once, in the photo-only build, and fail
@@ -415,7 +443,7 @@ fi
 
 FAILED=0
 FAILED_KEYS=()
-for key in types testtypes tests knip lint design invariants silentcatch screens journeys; do
+for key in types testtypes tests knip lint design invariants silentcatch hygiene screens journeys; do
   [[ -n "${PID[$key]:-}" ]] || continue
   wait "${PID[$key]}"; rc=$?
   [[ -n "$KEEP" ]] && cp "$LOGDIR/$key.log" "$KEEP/$key.log" 2>/dev/null

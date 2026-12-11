@@ -1,0 +1,63 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:16:19.619Z",
+ "submitted": "2026-12-11T01:24:46Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796952285159,
+   "v": "skip",
+   "seconds": 67,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "ring-row",
+   "t": 1796952285159,
+   "note": "make the ring slightly larger, the switcher slight smaller, then add ##k/##k under the percent in the ring. make clear/compact buttons slightly smaller. add a \"Session management\" header above the main box. let me see a variant that removes the second outer container around \"status bar shows\" ",
+   "seconds": 67,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:16:18Z",
+  "branch": "session/context-popup-polish",
+  "commit": "adfce5fa698961c7f60a14de25a319c2d448248b",
+  "spec_sha256": "087a537b66fd43cd9758e3f79d8996c07bf6f2209cb4636b072b58f6a943f747",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}

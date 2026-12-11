@@ -1,0 +1,57 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-05T20:56:38.931Z",
+ "submitted": "2026-12-05T20:58:19Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "v": "yes",
+   "t": 1796504298437,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "D-2": {
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 0.7,
+     "y": 76.1,
+     "w": 99.3,
+     "h": 13.4,
+     "text": "these should both be smaller. it seems like you made new session bigger to match search, instead of making search smaller to match new session. also the session cards should scroll behind these buttons and only fade closer to the bottom divider line"
+    }
+   ],
+   "v": "other",
+   "t": 1796504298437,
+   "seconds": 20,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-05T02:42:12Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "4ee89316b42c82a96b20d8787d8788d86e050bba",
+  "spec_sha256": "d07a25fb43efc2f4d51ce56a625eacfb690e4717b1203bcbc7467ad0a7334739",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5"
+  ]
+ }
+}

@@ -15,3 +15,6 @@ Next: plan it, starting with a questions deck.
 Blocked: nothing.
 
 Chats
+
+From the market gap review (2026-12-05)
+First run should end with you building something of your own (G26). Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).

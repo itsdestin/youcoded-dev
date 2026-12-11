@@ -1,0 +1,63 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T02:08:15.013Z",
+ "submitted": "2026-12-11T02:13:37Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796955216370,
+   "v": "skip",
+   "seconds": 55,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "alright this is not working as i want. circle and switcher should be aligned side-by-side and be roughly the same height. inside the circle, we should show JUSt percent OR ##k/##k depending on whether percentage or count is selected. put the numbers above one another instead of a / between.",
+   "t": 1796955216370,
+   "v": "pick",
+   "pick": "r6-bare",
+   "seconds": 55,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T02:08:14Z",
+  "branch": "session/context-popup-polish",
+  "commit": "6b718d278b9f65483b098ebb2a21c839c5ca2c24",
+  "spec_sha256": "fd406f9b561666c4fb03a769afaab166c1b45a56fac9e74a15dfa00fb9f773f6",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}

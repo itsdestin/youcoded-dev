@@ -1,0 +1,36 @@
+{
+  "title": "Session menu — how the list appears",
+  "key": "session-menu-entrance",
+  "out": "session-menu-entrance.live.html",
+  "live": { "worktree": "sessions/perf-hitch-audit/youcoded" },
+  "steps": [
+    {
+      "id": "L-1",
+      "surface": "Chat",
+      "path": "Click the chat name at the top, or hold Shift",
+      "hint": "In each pane, click the chat name at the top centre to open the session menu. Open and close it a few times in both.",
+      "headline": "Which way should the session list appear when you open the menu?",
+      "risk": "With many chats open the difference grows: at 16 chats the last row of today's version lands about 0.4 seconds after the click.",
+      "live": { "app": "default" },
+      "variants": [
+        {
+          "id": "today",
+          "label": "Today: one by one",
+          "app": "default",
+          "summary": "Each row fades and slides in a moment after the one above it, top to bottom.",
+          "measured": "each row 0.02 s after the last; the 11 chats here finish at 0.3 s",
+          "risk": "The last rows are still moving when you go to click them, and every row animating at once is the menu's biggest drawing cost."
+        },
+        {
+          "id": "together",
+          "label": "All together",
+          "app": "default",
+          "params": { "menuRows": "together" },
+          "summary": "The whole list arrives with the menu panel in one short fade, already in place.",
+          "measured": "0.12 s for any number of chats",
+          "risk": "Loses the cascading flourish; the menu feels plainer."
+        }
+      ]
+    }
+  ]
+}

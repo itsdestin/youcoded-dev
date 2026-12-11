@@ -1,0 +1,94 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T00:14:47.147Z",
+ "submitted": "2026-12-11T00:16:41Z",
+ "cur": 1,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1796948127285,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1796948127285,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1796948127285,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "S-4": {
+   "v": "yes",
+   "t": 1796948127285,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1796948127285,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "ask",
+   "t": 1796948201041,
+   "note": "and probably offer summary/compaction if needed or if conversation wont fit",
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "row",
+   "t": 1796948201041,
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1796948201041,
+   "note": "but add a card to eventually implement for local models",
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1796948201041,
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "v": "wrote",
+   "text": "nah",
+   "t": 1796948201041,
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T00:13:42Z",
+  "branch": "session/context-popup-polish",
+  "commit": "f99f5357ceff6bfe0c0d3164dd3939c6c5f53081",
+  "spec_sha256": "e62210a06ed8868fb650a72f8ad14d8ca743be3897b0ea5eb14953a3166bd083",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5"
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 ---
 id: 235
 title: Phone-width and narrow-window layout: the decided screens, built for real
-stage: build
+stage: merged
 tags: user-interface, narrow-viewport, android, remote-access, feature
 branch: 235-phone-width-and-narrow-window
 finish: Every screen decided on the narrow-screens decks works in the real app at phone width and in a narrow desktop window, and the status page in that design folder says done for each.
@@ -15,5 +15,6 @@ Next: New single branch per repo off master; bring decided work over by cherry-p
 Blocked: Nothing; Destin parked it 2026-11-19 to pick up later
 
 Chats
+- 2026-12-09 session/narrow-screen-proposals: chat started
 - 2026-11-15 session/narrow-screen-proposals: chat started
 - 2026-11-10 session/narrow-screen-proposals: phone layout rounds 1-4 answered; build continues here (Destin 2026-11-10)

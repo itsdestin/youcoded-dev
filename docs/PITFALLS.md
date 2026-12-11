@@ -9,7 +9,7 @@ This file now holds **only cross-repo invariants** — constraints that span two
 - **Android CI stamps `versionName` from the tag or release-scoped beta resolver; `versionCode` = `100 + run_number` of `android-release.yml`.** Visible beta numbers reset after official releases; `versionCode` must keep increasing for Android upgrades. Hand-set Gradle values are local-only. *Guard:* `desktop/tests/android-shell.test.ts`, `scripts/beta-version.test.mjs` (app repo).
 - **One `vX.Y.Z` tag on youcoded master ships all platforms.** It triggers both `android-release.yml` and `desktop-release.yml` → a single GitHub Release with APK/AAB + Win/Mac/Linux installers. *Why:* coordinated cross-platform release. *Guard:* CI workflows.
 - **Desktop version comes from the git tag, not `package.json`.** CI extracts the version from the tag and patches `package.json` during build. *Guard:* `desktop-release.yml`.
-- **`youcoded-core` is archived and read-only, never a release target.** Hook fixes land in the app's bundled `desktop/hook-scripts/` (the phone installs the same files), not the old plugin. *Guard:* `youcoded/desktop/tests/write-guard-contract.test.ts` and `.claude/rules/youcoded-toolkit.md`.
+- **`youcoded-core` is archived and read-only, never a release target.** Hook fixes land in the app's bundled `desktop/hook-scripts/` (the phone installs the same files), not the old plugin. *Guard:* `.claude/rules/youcoded-toolkit.md`.
 - **App release coordination lives in the `youcoded-admin` release skill** (`youcoded-admin/skills/release/SKILL.md`). The app tag starts both platform workflows; admin owns the procedure and platform checklist, not a separate product release. See `docs/build-and-release.md`. *Guard:* `youcoded-admin/skills/release/release-skill.test.mjs` and platform CI workflows.
 
 ## IPC and cross-platform parity
@@ -21,11 +21,11 @@ This file now holds **only cross-repo invariants** — constraints that span two
 ## Registries and bundled plugins
 
 - **The bundled-plugin list is hardcoded in ONE place** — `BUNDLED_PLUGIN_IDS` in `youcoded/desktop/src/shared/bundled-plugins.ts` (the Android app runs the same backend since 2026-10-14). Changing it requires an app release. *Why:* the list is intentionally hardcoded (offline-first launch can't fetch it; a remote list would grant the marketplace force-install authority). *Guard:* none mechanical; depth in rule `.claude/rules/registries.md`.
-- **The marketplace + theme registries are fetched at runtime from `raw.githubusercontent.com`, cached ~24h.** No CI rebuild on the app side; registry entries with `sourceMarketplace: "youcoded-core"` are never overwritten by upstream sync. *Why:* apps read live registry state, so a bad registry commit reaches users without an app release. *Guard:* registry-PR CI in `wecoded-marketplace`/`wecoded-themes`; depth in `docs/registries.md`.
+- **The marketplace + theme registries are fetched at runtime from `raw.githubusercontent.com`, cached ~24h.** No CI rebuild on the app side. *Why:* apps read live registry state, so a bad registry commit reaches users without an app release. *Guard:* registry-PR CI in `wecoded-marketplace`/`wecoded-themes`; depth in `docs/registries.md`.
 
 ## Shared state: the dev instance and the built app
 
-- **The dev instance and the built app SHARE `~/.claude/` (and `~/YouCoded/`).** Every cross-process JSON write is lock-guarded (`mutateFileUnderLock` / mkdir-lock `casWrite`); `write-guard.sh` + `.sync-lock` mediate concurrency. *Why:* `run-dev.sh` runs against real state alongside Destin's live app — two writers is a normal state, not an edge case. *Guard:* `cas-write.test.ts` + the per-subsystem store tests.
+- **The dev instance and the built app SHARE `~/.claude/` (and `~/YouCoded/`).** Every cross-process JSON write is lock-guarded (`mutateFileUnderLock` / mkdir-lock `casWrite`) (the old `write-guard.sh` hook never blocked anything and was removed 2026-12-09). *Why:* `run-dev.sh` runs against real state alongside Destin's live app — two writers is a normal state, not an edge case. *Guard:* `cas-write.test.ts` + the per-subsystem store tests.
 
 - **A throwaway `HOME` does NOT isolate GitHub.** `gh`'s login lives in the OS keyring, so a smoke's theme publish opened a real pull request on Destin's account (2026-10-01). `run-dev.sh` isolates it when `HOME` is not the real home (`scripts/dev-isolation.sh`); any other launcher runs through `bash scripts/dev-isolation.sh <command>`. Never publish or report in a smoke.
 

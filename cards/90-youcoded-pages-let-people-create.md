@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built on session/90-pages-finish: runner, both engines, page button, propose from chat, real Delete page; reviewed and tried in a dev copy
-Next: When the app design kit (card 150) exists, rebuild the Pages kit from its approved examples and reusable pieces, so Page guidance is tied to the real app UI (Destin, design-guidance deck, 2026-11-18).
-Blocked: step 4 build waits on that deck.
+Done: Sharing: before-build walkthrough fully answered; behind-the-scenes pieces 1-16 built and backed up (packaging, private link, marketplace carrier, add, updates, restore points, plugin pages, phone connections); code review 1 answered
+Next: Wire the drawn sharing screens, build the wall for other people's pages (#217), marketplace pages folder, second code review, then the after-build walkthrough
+Blocked: Destin: yes or no to a private throwaway test repo for the marketplace auto-check; until then auto-merge stays off
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 

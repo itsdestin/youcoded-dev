@@ -1,0 +1,48 @@
+{
+ "deck": "phone-places",
+ "started": "2026-12-10T10:47:59.728Z",
+ "submitted": "2026-12-10T10:56:03Z",
+ "cur": 0,
+ "answers": {
+  "U-10": {
+   "v": "yes",
+   "t": 1796900162664,
+   "seconds": 97,
+   "theme": "golden-sunbreak"
+  },
+  "D-1": {
+   "v": "pick",
+   "pick": "e",
+   "t": 1796900162664,
+   "seconds": 97,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-10T10:46:27Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "36d6990c4c4eaf878e18448224f7ea7759dc3a31",
+  "spec_sha256": "459156df07b0809fa0da8564c50e0dd035988ec7260b08faba46168f533565ef",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "U-7",
+   "D-1",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-4"
+  ]
+ },
+ "pageNotes": {
+  "P-4": "stop trying to put \"new conversation\" at the bottom. those bottom bar buttons don't look like what currently exists in the built apps youcoded tab. they should use the same buttons\n"
+ }
+}
