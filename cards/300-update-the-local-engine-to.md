@@ -1,7 +1,7 @@
 ---
 id: 300
 title: Update the local engine to the best-tested llama.cpp
-stage: explore
+stage: merged
 tags: local-models, performance, desktop
 related: 299, 226
 vision: chat.converse.local

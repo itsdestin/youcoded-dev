@@ -1,7 +1,7 @@
 ---
 id: 45
 title: Downloads: one shared downloader, with Gemma's licence shown
-stage: planning
+stage: merged
 priority: P1
 tags: local-models, local-models-screen, desktop, bug
 report: docs/active/handoffs/2026-10-20-product-formalization-status.md

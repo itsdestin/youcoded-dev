@@ -151,3 +151,16 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
 - youcoded#827 new | A running Claude Code workflow shows its steps and helpers live in chat and in a new Workflow chip, with a Stop button.
 - youcoded#827 new | Messages between your sessions show your session titles and whether each was held, delivered or declined; a setting controls incoming ones.
+- youcoded#828 new | Local models run on a newer engine (llama.cpp b13146), which existing installs pick up automatically at launch.
+- youcoded#828 new | Long chats with local models are faster: context memory is no longer compressed by default (the switch is still in Settings).
+- youcoded#828 new | Mixture-of-experts models that carry their own guess-ahead heads now write ordinary replies faster.
+- youcoded#829 new | On a phone, the app opens on your last chat, with a full-screen session menu and a bottom bar; swipe the bar up for Games and pinned pages.
+- youcoded#829 new | Swipe right in a chat to open the session menu; in a phone browser, Back closes the top screen instead of leaving the app.
+- youcoded#829 new | Fixed on phones: Projects flickering as it opens, and the last message flickering as the keyboard closes.
+- youcoded#836 fixes | If a question from Claude Code opens while you have text typed in its terminal box, the chat now says it is waiting instead of staying silent.
+- youcoded#831 fixes | A local model that failed to load and then loaded fine no longer keeps showing a red 'failed to load' note in its settings.
+- youcoded#832 behind | Security updates: patched libraries, and an HTML preview built to freeze the app can no longer do so.
+- youcoded#833 behind | Nothing visible.
+- youcoded#834 behind | Nothing visible.
+- youcoded#835 behind | Nothing visible.
+- youcoded#838 behind | Nothing visible.
