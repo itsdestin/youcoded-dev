@@ -13,7 +13,7 @@
 //                                                creates cards/<n>-<slug>.md with the next number; prints its path
 //   node scripts/cards.mjs close <id> --ref "<commit or PR>"
 //                                                stage → merged, and one line in docs/shipped.md
-//   node scripts/cards.mjs notice <pull request> --group new|fixes|behind --line "<what a user will notice>"
+//   node scripts/cards.mjs notice <pull request> --group new|fixes|behind --line "<what a user will notice>" [--line …]
 //                                                written when a change lands; feeds the Work board's release list
 //                                                and changelog draft (release-lines.mjs). --nothing: nobody will see it
 //   node scripts/cards.mjs check                 every card parses, every stage is a known one, every
@@ -347,11 +347,15 @@ export function setPaused(root, id, reason) {
   return editCard(root, id, (t) => setLine(t, 'paused', reason ? String(reason).trim() : ''));
 }
 
-function args(argv) {
-  const o = { _: [] };
+export function args(argv) {
+  const o = { _: [], lines: [] };
   for (let i = 0; i < argv.length; i++) {
-    if (argv[i].startsWith('--')) o[argv[i].slice(2)] = argv[i + 1]?.startsWith('--') || argv[i + 1] === undefined ? true : argv[++i];
-    else o._.push(argv[i]);
+    if (argv[i].startsWith('--')) {
+      const k = argv[i].slice(2);
+      o[k] = argv[i + 1]?.startsWith('--') || argv[i + 1] === undefined ? true : argv[++i];
+      // WHY (wrap-ups 2026-12-07, 2026-12-11): `notice --line a --line b` silently kept only b, twice. Every --line is kept.
+      if (k === 'line' && typeof o[k] === 'string') o.lines.push(o[k]);
+    } else o._.push(argv[i]);
   }
   return o;
 }
@@ -417,7 +421,7 @@ async function main() {
     // chat that did it, and saved straight to master like every other item change. Details: release-lines.mjs.
     if (cmd === 'notice') {
       const { setLines } = await import('./release-lines.mjs');
-      const lines = [o.line, o.line2, o.line3].filter((l) => typeof l === 'string');
+      const lines = [...o.lines, o.line2, o.line3].filter((l) => typeof l === 'string');
       const r = await save(o, root, `cards: what users will notice for ${id}`, (dir) => setLines(dir, id, o.nothing ? 'behind' : o.group, lines, { nothing: !!o.nothing }));
       console.log(`${r.change} (${r.group}):\n${r.lines.map((l) => '  ' + l).join('\n')}`); return;
     }

@@ -1638,3 +1638,4 @@ recurred — the repetition is the data.
 - Full-screen Games showed the chat through it in floating-chrome themes since the places work; only the final wrap-up pictures caught it → dropped: the final picture sweep is the step that exists to catch this, and did.
 - A verify run overlapped my deliberate break-test and reported the new test as load-sensitive → dropped: my slip (break-test only while no verify runs).
 - deleted/merged: CLAUDE.md's Android paragraph tightened (net no growth); none deleted beyond that (looked: nothing read this session was obsolete).
+- RECURRED (2026-12-07, card #19): `cards.mjs notice --line a --line b --line c` kept only the last line (the header usage names `--line` alone; `--line2/--line3` were only in the help) → applied: repeated `--line` is kept (`cards.test.mjs`, red without the fix). [1 wrong release entry, 2 extra calls]
