@@ -77,7 +77,7 @@ reads the last COMPLETED turn · guard: `harness-session-compaction.test.ts`,
 compactions, a STOPPED or failed specialist, and `subagent-usage` on page replay all reach
 `addTurnUsage` — each deduped on its event uuid (all re-deliver). · why: five
 silent undercounts · guard: `harness-session.test.ts`,
-`context-gauge-after-rewrite.test.ts`, `subagent-usage-event.test.ts`.
+`context-gauge-after-rewrite.test.ts`, `native-host-helper-usage.test.ts`.
 
 ## Cached reads AND writes leave the prompt before their own rate applies
 **Invariant:** `inputTokens` is the SDK's `inputTokens.total` (noCache + cacheRead +

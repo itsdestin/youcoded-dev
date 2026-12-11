@@ -9,7 +9,7 @@ verify:
   - path: youcoded/desktop/src/renderer/hooks/useSessionAttention.ts
     contains: "useSyncExternalStore"
   - test: youcoded/desktop/tests/root-selectors-skip-token-rerenders.test.tsx
-  - test: youcoded/desktop/tests/chatview-skips-uninvolved-sessions.test.tsx
+  - test: youcoded/desktop/tests/chat-screen.test.tsx
   - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/tests/project-view-files-tab-stays-mounted.test.tsx
   - path: scripts/ast-grep/rules/filestab-mounted-with-hidden-prop.yml
@@ -116,7 +116,7 @@ main-process blocking-call ratchet** (`desktop/tests/main-blocking-calls.test.ts
 
 11. **A placeholder's height is set inline on the element, never through an inherited CSS custom property.** A custom property set on `.yc-code-block` is inherited by every syntax-colour span inside it, so each change (a streaming line count) re-styled thousands of spans. `CodeBlockFrame` sets `containIntrinsicHeight` inline (1.25rem per line + 1.5rem, `placeholderRem`); the stylesheet must never read `--yc-lines`. **Why:** typing in a 2,000-line streaming block took 61 ms per key. **Guard:** `code-block-holds-real-height.test.tsx`.
 
-12. **Reading position is held, not chased.** A reader who scrolled up is never moved by content arriving or by placeholders swapping for real rows (`captureScrollAnchor`, `releaseStick()`, "Hold the reader's place" in `ChatView`); long conversations draw the recent part first only when no scroll jump results. **Why:** pages jumped up to ~1,256 px as spacers became real heights. **Guard:** `stick-to-bottom.test.ts`, `chatview-prepend-scroll-anchor.test.tsx`, `first-draw-stability` journey.
+12. **Reading position is held, not chased.** A reader who scrolled up is never moved by content arriving or by placeholders swapping for real rows (`captureScrollAnchor`, `releaseStick()`, "Hold the reader's place" in `ChatView`); long conversations draw the recent part first only when no scroll jump results. **Why:** pages jumped up to ~1,256 px as spacers became real heights. **Guard:** `stick-to-bottom.test.ts`, `chat-screen.test.tsx`, `first-draw-stability` journey.
 
 13. **On Linux the first keychain call is made by the helper process, never by the main process.** Electron's wallet calls are synchronous, and a process's first one waits for KDE's wallet to start and answer. `RecoverableSafeStorage` asks the keychain helper first and touches native `safeStorage` only after it answers yes (then 3-4 ms); everything reads secrets through `getSecretStorage()`, never Electron's `safeStorage` directly (the GitHub token too). **Why:** 4.5-7.8 s freeze at login on the laptop (hitch log vs `desktop.log` "slow setup stage keychain-available"); 50 s on the desktop PC with a cold wallet. An earlier `busctl` ping of the wallet services did not help. **Guard:** `recoverable-safe-storage.test.ts` → "the helper takes the first, slow wallet call on Linux".
 

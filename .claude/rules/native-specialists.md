@@ -25,7 +25,7 @@ verify:
   - path: youcoded/desktop/src/main/harness/specialists/frontmatter.ts
   - path: youcoded/desktop/src/main/harness/native-session-host.ts
     contains: "isSubagentDisplayEvent"
-  - test: youcoded/desktop/tests/specialist-run.test.ts
+  - test: youcoded/desktop/tests/native-host-helper-runs.test.ts
   - test: youcoded/desktop/tests/specialist-delegation-ledger.test.ts
   - test: youcoded/desktop/tests/specialist-child-ask-router.test.ts
   - test: youcoded/desktop/tests/specialist-catalog.test.ts

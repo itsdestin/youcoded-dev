@@ -27,7 +27,7 @@ verify:
   - path: youcoded/docs/engine-dependencies.md
   - test: youcoded/desktop/tests/engine-supervisor.test.ts
   - test: youcoded/desktop/tests/engine-acquisition.test.ts
-  - test: youcoded/desktop/tests/engine-manager.test.ts
+  - test: youcoded/desktop/tests/engine-lifecycle.test.ts
   - test: youcoded/desktop/tests/model-downloader.test.ts
   - test: youcoded/desktop/tests/cache-scan.test.ts
   - test: youcoded/desktop/tests/model-presets.test.ts

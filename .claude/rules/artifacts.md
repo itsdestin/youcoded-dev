@@ -18,7 +18,7 @@ verify:
   - path: youcoded/desktop/src/main/artifacts/import-file.ts
     contains: "MOVE_SOURCE_NOT_REMOVED"
   - test: youcoded/desktop/tests/artifacts/import-file.test.ts
-  - test: youcoded/desktop/tests/SessionDrawer.test.tsx
+  - test: youcoded/desktop/tests/chat-list-drawer.test.tsx
   - test: youcoded/desktop/tests/ProjectView.test.ts
   - path: youcoded/desktop/src/main/artifacts/cas-write.ts
     contains: "mutateFileUnderLock"

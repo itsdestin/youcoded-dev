@@ -18,7 +18,7 @@ verify:
     contains: "floorStop && configured.action !== 'deny'"
   - path: youcoded/desktop/src/main/harness/native-session-host.ts
     contains: "endQuiesce"
-  - test: youcoded/desktop/tests/harness-compaction.test.ts
+  - test: youcoded/desktop/tests/conversation-summary.test.ts
   - test: youcoded/desktop/tests/native-host-session.test.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
