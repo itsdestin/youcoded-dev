@@ -35,6 +35,17 @@ Read `docs/active/design/2026-11-07-mesh-sync/DECISIONS.md` first. It beats ever
 ## Phase 3: release
 Wording pass on real screens, after-walkthrough, Destin's "merge".
 
+## Progress log
+- 2026-12-12: master merged (00742508c). GitHub-sync users now switch over: push-only backup to
+  `mesh-backup/<device>`, restore reads main + branches, self-heal after repair (ghswitch). Remote access hidden
+  when Devices is on unless it is enabled. Run 1 on two real machines: core passed (pair, list, watch, type,
+  approve, close-everywhere, offline catch-up, desktop sleep, audit match). Found and fixed: watching created an
+  empty project folder (blocked project sync); "Continue here" skipped its confirmation and sign-in check;
+  empty device needed reload; combine question with nothing to combine; watcher mode footer. Run 2 on 974df8d36.
+- Needs UI (deck): Restore from GitHub, backup status line, "last sync failed" notice, DRAFT sentences.
+- Desktop test copy has no Claude sign-in until Destin signs in there (claude auth login).
+
 ## Later (not blocking)
+- Rollback from the new system to old sync is unwired; `setOldSyncPullOff(false)` now stops the push-only engine.
 - Hostile-paired-device speed/fairness (card #305). 3 GB first-copy main-thread pause profiling.
 - Worker public "open" mode (built, parked, isolated).
