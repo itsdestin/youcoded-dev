@@ -7,7 +7,7 @@ message: >-
   uuid by design; a uuid guard swallows tools arriving in a CC line rewrite.
 note: |
   Invariant source: .claude/rules/chat-reducer.md → "Reducer state".
-  Guard: youcoded/desktop/tests/chat-reducer.test.ts
+  Guard: youcoded/desktop/tests/chat-state.test.ts
          → "chatReducer tool card duplication"
 
   SCOPING MATTERS: `seenUuids` is legitimate and load-bearing on the

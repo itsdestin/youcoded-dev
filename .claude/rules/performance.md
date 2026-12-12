@@ -10,7 +10,7 @@ verify:
     contains: "useSyncExternalStore"
   - test: youcoded/desktop/tests/root-selectors-skip-token-rerenders.test.tsx
   - test: youcoded/desktop/tests/chat-screen.test.tsx
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/project-view-files-tab-stays-mounted.test.tsx
   - path: scripts/ast-grep/rules/filestab-mounted-with-hidden-prop.yml
   - path: scripts/ast-grep/rules/filestab-memoized.yml
@@ -82,7 +82,7 @@ main-process blocking-call ratchet** (`desktop/tests/main-blocking-calls.test.ts
    `toolCalls`/`toolGroups` Map refs — don't clone them. Polls, broadcasts and watchers
    coalesce and reach only subscribed windows/sessions. **Why:** per-word `seenUuids` copies
    made the end of every reply lurch; per-file watcher messages hit every window.
-   An id check on a per-event path asks only in-memory state (`isNative`, never `isNativeSessionId`, which walks the native sessions folder). **Guard:** `chat-reducer.test.ts` → "seen-uuid dedup appends in place"; `main-blocking-calls.test.ts` (per-session polls are protected functions); the per-event trap in `create-runtime.test.ts`.
+   An id check on a per-event path asks only in-memory state (`isNative`, never `isNativeSessionId`, which walks the native sessions folder). **Guard:** `chat-state.test.ts` → "seen-uuid dedup appends in place"; `main-blocking-calls.test.ts` (per-session polls are protected functions); the per-event trap in `create-runtime.test.ts`.
 
 5. **Keystroke-frequency state stays in the component that needs it.** Draft text, a search
    query, a caret never live in App or a shared parent; parents get the value on submit or

@@ -172,7 +172,7 @@ test('two fake clients share a ceiling across a client-process restart',
     // WHY: each invocation runs the real ChatGptAuth.fetch() with fake auth and
     // transport in its own process, not just the reusable reservation helper.
     const runApp = expected => run(process.execPath, [
-      'node_modules/vitest/vitest.mjs', 'run', 'tests/chatgpt-auth.test.ts',
+      'node_modules/vitest/vitest.mjs', 'run', 'tests/chatgpt-sign-in.test.ts',
       '-t', 'cross-process Luna transport fixture',
     ], { cwd: app, env: { ...env, LUNA_FAKE_INTEGRATION: '1', LUNA_FAKE_EXPECT: expected } });
     const opencodeCode = `import { CodexAuthPlugin } from './src/plugin/openai/codex.ts';

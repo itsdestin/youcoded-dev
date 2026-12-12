@@ -14,8 +14,8 @@ verify:
     contains: "export function createBrowserHost"
   - path: youcoded/desktop/src/main/assistant-browser/claude-code-browser-mcp.ts
     contains: "BROWSER_RELAY_JS"
-  - test: youcoded/desktop/tests/assistant-browser.test.ts
-  - test: youcoded/desktop/tests/assistant-browser-live.test.ts
+  - test: youcoded/desktop/tests/assistant-web-browser.test.ts
+  - test: youcoded/desktop/tests/assistant-web-browser-live.test.ts
   - test: youcoded/desktop/tests/claude-code-browser-mcp.test.ts
 ---
 # The Browser (the assistant's own web browser)
@@ -28,7 +28,7 @@ description) and run ONCE (`browser-tool-runners.ts`, inside the worker). Native
 (`harness/tools/browser.ts`) and the Claude Code relay (`claude-code-browser-mcp.ts`) only
 transport. Never add behaviour to an adapter.
 **Why:** Destin's requirement is identical behaviour in Claude Code and native sessions; two
-implementations drift. **Guard:** `assistant-browser.test.ts` ("one set of tools for both
+implementations drift. **Guard:** `assistant-web-browser.test.ts` ("one set of tools for both
 session kinds"), `claude-code-browser-mcp.test.ts`.
 
 ## The engine never runs on the main thread
@@ -46,13 +46,13 @@ per host:port, metadata never). Every ask and every call returns within `CALL_DE
 Submitting any form asks too, until Always allow (kept in `alwaysAllowedFormSites`, separate from the
 visit list); only Full Auto skips it.
 **Why:** one policy for both kinds; Claude Code auto-backgrounds a tool call after 120 s
-(`youcoded/docs/cc-dependencies.md`). **Guard:** `assistant-browser-live.test.ts`,
-`assistant-browser-native.test.ts`, `assistant-browser.test.ts`.
+(`youcoded/docs/cc-dependencies.md`). **Guard:** `assistant-web-browser-live.test.ts`,
+`assistant-browser-native.test.ts`, `assistant-web-browser.test.ts`.
 
 ## Page text is untrusted and cannot close its frame
 **Invariant:** results go through `wrapUntrusted()` (`harness/tools/untrusted.ts`), which
 neutralises look-alike tags; the same function frames WebFetch. **Guard:**
-`assistant-browser.test.ts` ("page text is framed as untrusted"), the live `/inject` case.
+`assistant-web-browser.test.ts` ("page text is framed as untrusted"), the live `/inject` case.
 
 ## Desktop only
 **Invariant:** every `browser:*` channel is `desktopOnly`; screens gate on

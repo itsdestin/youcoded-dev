@@ -31,7 +31,7 @@ verify:
   - test: youcoded/desktop/tests/specialist-catalog.test.ts
   - test: youcoded/desktop/tests/specialist-definition-files.test.ts
   - test: youcoded/desktop/tests/specialist-frontmatter.test.ts
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/specialists-section.test.tsx
   - test: youcoded/desktop/tests/specialist-envelope.test.tsx
   - test: youcoded/desktop/tests/native-permission-broker.test.ts

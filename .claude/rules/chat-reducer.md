@@ -27,13 +27,13 @@ verify:
     contains: "hasBuffer"
   - path: youcoded/desktop/src/shared/attention-classifier.ts
     contains: "SPINNER_RE"
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.test.tsx
   - test: youcoded/desktop/tests/attention-banner.test.tsx
-  - test: youcoded/desktop/tests/transcript-watcher.test.ts
+  - test: youcoded/desktop/tests/chat-log-watcher.test.ts
   - test: youcoded/desktop/tests/transcript-page.test.ts
-  - test: youcoded/desktop/tests/chat-reducer-history.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/chat-screen.test.tsx
   - test: youcoded/desktop/tests/chat-screen.test.tsx
   - test: youcoded/desktop/tests/attention-classifier.test.ts

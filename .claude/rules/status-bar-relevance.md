@@ -23,7 +23,7 @@ verify:
   - test: youcoded/desktop/tests/usage-snapshot.test.ts
   - test: youcoded/desktop/tests/provider-cost-check.test.ts
   - test: youcoded/desktop/tests/statusline-context-remaining.test.ts
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/harness-session.test.ts
   - test: youcoded/desktop/tests/harness-session-compaction.test.ts
 ---
