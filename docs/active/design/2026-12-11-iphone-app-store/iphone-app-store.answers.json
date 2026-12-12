@@ -1,0 +1,60 @@
+{
+ "deck": "iphone-app-store-questions",
+ "started": "2026-12-12T01:26:45.491Z",
+ "submitted": "2026-12-12T01:30:29Z",
+ "cur": 1,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "testflight-first",
+   "t": 1797038939941,
+   "note": "with outside testers, we should create a way on ourr website, under the iOS download link, for people to request test/beta access. if this is allowed by apple. so i could share directly with friendly, and indirectly with strangers interested in trying it so we can use more of the 10k person cap. other limitations on outside tester access?",
+   "seconds": 45,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "comply-ship",
+   "t": 1797038939941,
+   "seconds": 45,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "argue-then-remote",
+   "t": 1797038939941,
+   "note": "but we should heavily rely on examples of similar apps that do exist in the store to make the case that this is precedented.",
+   "seconds": 45,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "keep-links",
+   "t": 1797039028842,
+   "note": "i think this is a grey area? if it gets us in trouble, we can try switching to a \"manage your account\" button/link instead so we arent really encouraging a purchase necessarily? i'd like to keep the buttons if possible tho",
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "with-report",
+   "t": 1797039028842,
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "launch-27",
+   "t": 1797039028842,
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-12T01:23:55Z",
+  "branch": "session/89-iphone-app",
+  "commit": "0e8a3f09052dcfdea6568f7fd66b1b2c91335aed",
+  "spec_sha256": "a2191edfcea0accde34a5e98161b9c441b2bce3a10f588e39ae26b1db9da3c81",
+  "spec_dirty": true
+ }
+}
