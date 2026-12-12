@@ -169,3 +169,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#840 fixes | Local models: IQ4 versions are now described as good 4-bit quality, not as the smallest, lowest-quality option.
 - youcoded#840 fixes | Laptops whose graphics chip borrows system memory now get a current memory reading, so big models no longer wrongly show "splits".
 - youcoded#840 fixes | Hover or tap a model's fit badge to see the memory it needs, what your computer has, and why it got that badge.
+- youcoded#841 fixes | A failed Claude sign-in now says "Signing in failed." right away, instead of spinning for ten minutes.
+- youcoded#841 fixes | Games now say when and why the server ended them, and the Local models engine card offers Try again when its status can't load.
+- youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
