@@ -1,0 +1,781 @@
+{
+ "title": "Overnight bug hunt: the new messages, and the fixes waiting for you",
+ "key": "overnight-bug-hunt-review",
+ "out": "overnight-bug-hunt.review.html",
+ "images": "images/overnight-bug-hunt.review",
+ "runs": {
+  "after": "runs/after"
+ },
+ "labels": {
+  "after": "Now"
+ },
+ "themes": [
+  "golden-sunbreak",
+  "meadow-mist",
+  "halftone-dimension"
+ ],
+ "steps": [
+  {
+   "id": "signin",
+   "surface": "Chat",
+   "path": "Chat → a \"sign in again\" card → Sign in, when Claude Code's sign-in stops early",
+   "crop": "chat#signin-failed-cc@560x240+0+290",
+   "new": true,
+   "headline": "When Claude's sign-in stops early, the card now says so at once instead of spinning for ten minutes.",
+   "changed": "Before, the card kept saying \"finish in your browser\" for the full ten minutes. Now it says \"Signing in didn't finish.\" with Try again; Details reads \"Claude Code ended the sign-in before it finished.\"",
+   "notice": "Only when the sign-in itself fails, for example if you close the sign-in window. A normal sign-in looks the same as before.",
+   "risk": "None known: it only appears when Claude Code's own sign-in step has already ended with an error."
+  },
+  {
+   "id": "engine",
+   "surface": "Settings",
+   "path": "Settings → Assistant → Local models",
+   "crop": "settings/assistant/local#engine-status-failed@820x260+310+100",
+   "new": true,
+   "headline": "If the local engine's status can't be read, Local models now shows an error with Try again instead of a blank space.",
+   "changed": "Before, the top of the page stayed empty with nothing to press. Now a red box says \"Couldn't load the engine status.\" with Try again, and Details holds the real error.",
+   "notice": "Mostly on a phone with a weak connection to the computer. Normally the engine card shows as before.",
+   "risk": "None known: the box replaces a blank space that only appeared when loading failed."
+  },
+  {
+   "id": "game",
+   "surface": "Games",
+   "path": "Games → Connect 4 or Chess, when the game server ends the game",
+   "crop": [
+    {
+     "crop": "chat/games/connect-four#ended-idle@420x140+1010+365",
+     "label": "Nobody played"
+    },
+    {
+     "crop": "chat/games/connect-four#ended-other-device@420x140+1010+365",
+     "label": "Another device"
+    },
+    {
+     "crop": "chat/games/connect-four#ended-signed-out@420x140+1010+365",
+     "label": "Signed out"
+    }
+   ],
+   "new": true,
+   "headline": "When the game server ends a game, the game panel now says why, with Try again and Back to games.",
+   "changed": "Before, the board stayed on screen and moves went nowhere, or the panel sat on \"Waiting\". Now the board is replaced by a short reason and two buttons.",
+   "notice": "Only when the server ends the game: 30 minutes of no moves, the 6-hour limit, opening it on another device, or not being signed in. A normal win or loss looks the same.",
+   "risk": "A finished game's win or lose screen is left alone even if the server closes it later, so you never lose a result."
+  },
+  {
+   "id": "words-signin",
+   "words": true,
+   "surface": "Chat",
+   "path": "Chat → the failed sign-in card",
+   "headline": "Change any words on the failed sign-in card by clicking them.",
+   "screen": "screens/signin-failed.html"
+  },
+  {
+   "id": "words-engine",
+   "words": true,
+   "surface": "Settings",
+   "path": "Settings → Assistant → Local models",
+   "headline": "Change any words on the engine error by clicking them.",
+   "screen": "screens/engine-failed.html"
+  },
+  {
+   "id": "words-game",
+   "words": true,
+   "surface": "Games",
+   "path": "Games → Connect 4, game ended",
+   "headline": "Change any words on the game-ended notice by clicking them.",
+   "screen": "screens/game-ended.html"
+  },
+  {
+   "id": "game-lines",
+   "words": true,
+   "surface": "Games",
+   "path": "Games → Connect 4 or Chess",
+   "headline": "Every reason the game panel can give. Tick each one, or use the pencil to change its words.",
+   "calls": [
+    {
+     "id": "4001",
+     "call": "This game was opened on another of your devices, so it ended here.",
+     "why": "You opened the same game on your phone or another computer."
+    },
+    {
+     "id": "4002",
+     "call": "This game already has two players.",
+     "why": "A third person tried to join."
+    },
+    {
+     "id": "4010",
+     "call": "This game reached its 6-hour limit and ended.",
+     "why": "A game left open for six hours."
+    },
+    {
+     "id": "4011",
+     "call": "This game ended because nobody played for 30 minutes.",
+     "why": "No moves for 30 minutes."
+    },
+    {
+     "id": "4012",
+     "call": "The game server ended this game because a message was too large.",
+     "why": "Rare: a chat message in the game far longer than normal."
+    },
+    {
+     "id": "4013",
+     "call": "The game server ended this game because too many messages were sent too quickly.",
+     "why": "Rare: dozens of moves or chat lines in a second."
+    },
+    {
+     "id": "4014",
+     "call": "This game ended because you aren't signed in to YouCoded.",
+     "why": "Your YouCoded sign-in ran out during the game."
+    },
+    {
+     "id": "other",
+     "call": "The game server ended this game.",
+     "why": "Any other reason the server gives; we don't claim to know which."
+    },
+    {
+     "id": "pass",
+     "call": "Couldn't join the game. Check that you're online and signed in to YouCoded.",
+     "why": "Joining failed three times in a row."
+    }
+   ]
+  },
+  {
+   "id": "also-approved",
+   "words": true,
+   "context": true,
+   "surface": "Whole app",
+   "path": "Already approved by you; nothing new to read on screen",
+   "headline": "Three more fixes you already approved. They add no new words.",
+   "calls": [
+    {
+     "id": "localhost",
+     "call": "Typing localhost:3000 in the assistant's browser now opens the plain, non-secure local address, like any browser does.",
+     "why": "Before, it was refused or forced to the secure address, which local test servers don't have."
+    },
+    {
+     "id": "theme",
+     "call": "Editing the colours or fonts of a theme you published now shows \"Publish update\".",
+     "why": "Each theme you published may show \"Publish update\" once, because its fingerprint is now worked out correctly."
+    },
+    {
+     "id": "preview",
+     "call": "The theme preview maker only reads files inside that theme's own folder.",
+     "why": "Nothing changes on screen."
+    }
+   ]
+  },
+  {
+   "id": "fix-visible",
+   "words": true,
+   "surface": "Whole app",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "8 waiting fixes change something small you can see. Tick each one, or use the pencil to object.",
+   "calls": [
+    {
+     "id": "fb75adc8f5",
+     "call": "After your opponent left a game, Rematch could still be clicked and start a game against nobody; now the button is greyed out.",
+     "why": "Only after the other player has left the game-over screen."
+    },
+    {
+     "id": "f010057ae7",
+     "call": "Accepting a friend's challenge for a different game than the one you had open joined the wrong room; now it switches to that game.",
+     "why": "Only when a challenge arrives for another game while you sit in a game lobby."
+    },
+    {
+     "id": "fac18906c3",
+     "call": "When creating, renaming or deleting a tag failed, such as on a dropped phone connection, nothing was shown; now the usual \"Couldn't...\" notice appears.",
+     "why": "Rare: only when the connection drops while managing tags."
+    },
+    {
+     "id": "fd0bcd2cca",
+     "call": "Spreadsheet ROUND gave different results than Excel for halves like -2.5 and values like 1.005; now it matches Excel.",
+     "why": "Only in formula cells with no saved result."
+    },
+    {
+     "id": "ff99e165bb",
+     "call": "The phone's \"needs you\" alert showed a long Windows file path in full; now it shows \"Wants to change plan.docx\".",
+     "why": "Only for approval alerts about files on Windows computers."
+    },
+    {
+     "id": "fb39957ed2",
+     "call": "The \"Extra backups are stale\" warning never appeared even when backups kept failing; now it shows after 24 hours of failures.",
+     "why": "Only if Drive or iCloud backups keep failing."
+    },
+    {
+     "id": "f4e5ddc663",
+     "call": "Editing a text file not saved in standard UTF-8 showed garbled characters and saving damaged it; now it opens read-only.",
+     "why": "Only for older text or CSV files from other programs."
+    },
+    {
+     "id": "f4c697016d",
+     "call": "Negative money in spreadsheets showed as \"$-1,234.50\"; now it shows \"-$1,234.50\", or in brackets if the format asks.",
+     "why": "Only for negative currency cells in the spreadsheet viewer."
+    }
+   ]
+  },
+  {
+   "id": "fix-1",
+   "words": true,
+   "surface": "Files: Word, Excel and CSV",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Files: Word, Excel and CSV: 16 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f642186bc4",
+     "call": "Deleting an Excel sheet's last comment also removed its header picture, so Excel called the file damaged; now the picture stays.",
+     "why": "Only on sheets that have both comments and a header or footer picture."
+    },
+    {
+     "id": "f7fa31c559",
+     "call": "Excel files saved as \"CSV UTF-8\" showed a broken first column heading and an extra cell in the first row; now they show correctly.",
+     "why": "Only for CSV files from Excel whose first heading has a comma in it."
+    },
+    {
+     "id": "f2690d27db",
+     "call": "Discarding a staged file rename left the original file deleted; now the original file comes back.",
+     "why": "Only when discarding a rename in the changes panel."
+    },
+    {
+     "id": "f2d7c4e35d",
+     "call": "Projects whose folder is a whole drive (like C:\\ or /) couldn't open or save any files; now they can.",
+     "why": "Rare: only for projects set to a drive's top folder."
+    },
+    {
+     "id": "f6006528ba",
+     "call": "Files in folders with accented names made on a Mac were listed but showed as missing; now they open and save.",
+     "why": "Only for folders with accented names that came from a Mac."
+    },
+    {
+     "id": "f67c99a2e0",
+     "call": "Word comments with several paragraphs showed as one run-together block of text; now the paragraphs and line breaks show.",
+     "why": "Only when a Word comment has several paragraphs or line breaks."
+    },
+    {
+     "id": "f6fa20341b",
+     "call": "After running git init in a folder, the git panel kept saying \"not a repository\" until restart; now it updates.",
+     "why": "Only for folders that become a repository while the app is open."
+    },
+    {
+     "id": "f41e941ee2",
+     "call": "The Commit button could save changes into the wrong repository when the file sat in a nested one; now it uses the right one.",
+     "why": "Only for files inside a repository nested in your project."
+    },
+    {
+     "id": "f727a65eb5",
+     "call": "Word comments with several paragraphs lost their resolved status and replies showed as separate comments; now they stay linked.",
+     "why": "Only when a Word comment has more than one paragraph."
+    },
+    {
+     "id": "f5e0469e28",
+     "call": "If re-reading a file failed after a save conflict, you got a hidden error and no banner; now the existing message appears.",
+     "why": "Rare: only when a file changes on disk and can't be re-read."
+    },
+    {
+     "id": "f6a2df63cc",
+     "call": "Searching inside files showed no results at all if one folder couldn't be opened; now the matches appear.",
+     "why": "Only in projects that contain a folder you can't read."
+    },
+    {
+     "id": "f7beff97e3",
+     "call": "Saving a file in the Files pane dropped its permissions, such as a script losing its ability to run; now permissions are kept.",
+     "why": "Mostly for scripts and private files on Linux or Mac."
+    },
+    {
+     "id": "f04109de2c",
+     "call": "Searching inside files could garble non-English characters, giving a wrong file path or snippet; now they stay intact.",
+     "why": "Only for non-English text that falls at a break in the results."
+    },
+    {
+     "id": "f553745840",
+     "call": "Adding a file with a very long name to a project failed with a copy error; now it imports.",
+     "why": "Rare: only for file names around 215 to 255 characters."
+    },
+    {
+     "id": "fbdbb756ae",
+     "call": "A malformed or forged comment request could write a reply outside its folder or cause an error; now it is quietly ignored.",
+     "why": "Rare: only for damaged or deliberately forged requests."
+    },
+    {
+     "id": "fc1dbdd933",
+     "call": "Excel files from tools like openpyxl showed no comments and wouldn't accept new ones; now comments show and can be added.",
+     "why": "Only for spreadsheets made by certain other programs."
+    }
+   ]
+  },
+  {
+   "id": "fix-2",
+   "words": true,
+   "surface": "Chat and the assistant",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Chat and the assistant: 26 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f59d212989",
+     "call": "On Windows, projects with capital letters in the folder name showed as a generic project and couldn't be selected; now they are recognized.",
+     "why": "Windows only, and only for folders with capital letters or a trailing slash."
+    },
+    {
+     "id": "f10ab934c7",
+     "call": "The helper chat's \"open in main\" button did nothing once the first window was closed; now it opens in a remaining window.",
+     "why": "Only if you closed your first window and kept others open."
+    },
+    {
+     "id": "f76867c2bb",
+     "call": "After closing the first window, attaching files or picking folders and sounds failed in the windows left open; now they work.",
+     "why": "Only if you closed your first window and kept another one open."
+    },
+    {
+     "id": "f3d8e5413d",
+     "call": "File cards in chat could show and open a different project's file with the same name, like package.json; now they match the right file.",
+     "why": "Only when files with the same name exist in several folders."
+    },
+    {
+     "id": "f6805c646b",
+     "call": "Stopping a chat for handoff before it fully started waited 15 seconds, then marked the chat unsafe until restart; now it stops cleanly.",
+     "why": "Rare: only when stopping a chat the instant it is starting."
+    },
+    {
+     "id": "fd40ed80f0",
+     "call": "Risky commands like force-push or delete didn't trigger the safety stop when written with extra options or a full path; now they do.",
+     "why": "Only in Full-auto mode with commands written in unusual ways."
+    },
+    {
+     "id": "f2485fa3da",
+     "call": "If the assistant gave a command a zero or negative time limit, it was sent to the background or killed; now it runs normally.",
+     "why": "Rare: only when the assistant sends an invalid time limit."
+    },
+    {
+     "id": "ff36ca5aca",
+     "call": "If the model picker was closed while loading, the model name never appeared on its button; now it shows.",
+     "why": "Only when closing the picker right as it first loads."
+    },
+    {
+     "id": "f02b48e7aa",
+     "call": "A default favorite skill that failed to save once never appeared in Favorites; now the app retries and it shows up.",
+     "why": "Rare: only on first run when saving a favorite fails."
+    },
+    {
+     "id": "f1dc3c51e3",
+     "call": "Oversized pictures with very long or non-English file names were refused; now they arrive in the chat.",
+     "why": "Rare: only for pictures with names of roughly 75 or more non-English characters."
+    },
+    {
+     "id": "f5333c7ca6",
+     "call": "Output from background commands could show stray junk like \"[3\" or extra blank lines; now it is cleaned properly.",
+     "why": "Only for background commands that print colored text or Windows line breaks."
+    },
+    {
+     "id": "fb85bc0c7a",
+     "call": "A PDF with only a little text, like \"Meeting at 3pm\", was reported as a scanned image and not read; now it is read.",
+     "why": "Only for PDFs with very short text."
+    },
+    {
+     "id": "f284dfd759",
+     "call": "A saved permission for pushing code skipped the force-push warning when the branch name contained \"-f\" or \"-d\"; now it asks.",
+     "why": "Only for branches with names like add-feature or add-docs."
+    },
+    {
+     "id": "ff1f3f68c7",
+     "call": "The Copy picker cut a code block short when the reply had a code example inside a code block; now the block stays whole.",
+     "why": "Only for replies with code blocks nested inside code blocks."
+    },
+    {
+     "id": "f20aac11e5",
+     "call": "Some chat replies were never counted in the usage numbers; now they are included.",
+     "why": "Only for replies that ended in plain text."
+    },
+    {
+     "id": "f72e1a7622",
+     "call": "Long chat names could be cut in the middle of an emoji, leaving a broken character; now names end cleanly.",
+     "why": "Only for chat names with emoji near the length limit."
+    },
+    {
+     "id": "f2c890f43e",
+     "call": "Specialist files with wrapped descriptions, blank lines or comments lost some details; now they are read fully.",
+     "why": "Only for specialist files written in those layouts."
+    },
+    {
+     "id": "f9d35b7cf7",
+     "call": "The assistant's file search hid real matches when one folder was unreadable; now the matches are returned.",
+     "why": "Only in projects that contain a folder you can't read."
+    },
+    {
+     "id": "f192ea1c2b",
+     "call": "In the Resume Browser, clicking outside a filter menu could make your next real click do nothing; now clicks work.",
+     "why": "Only after right-clicking or dragging outside an open filter menu."
+    },
+    {
+     "id": "fe79da8a3a",
+     "call": "Closing your last chat left the helper chat stuck on the closed session; now it returns to the welcome screen.",
+     "why": "Only after closing the last open chat."
+    },
+    {
+     "id": "f602eff165",
+     "call": "A tag request that was refused because of a mistyped label still left a new empty tag behind; now no tag is created.",
+     "why": "Rare: only when the assistant is asked to add a new tag and remove a mistyped one."
+    },
+    {
+     "id": "f1328af5fb",
+     "call": "Specialist files named only in non-Latin writing, like Chinese, showed in the list but couldn't be hired; now they can.",
+     "why": "Only for specialist files with fully non-Latin names."
+    },
+    {
+     "id": "f764e91348",
+     "call": "Output from background commands could turn accented, Chinese or emoji characters into garbage; now they stay intact.",
+     "why": "Only when such characters fall at a break in the output."
+    },
+    {
+     "id": "ff9a60abd5",
+     "call": "Slash commands from your project or newly added command files were missing from the command list; now the list refreshes.",
+     "why": "Only for project commands or commands added while the app is open."
+    },
+    {
+     "id": "f4018960da",
+     "call": "Chat search stopped indexing a conversation forever if one message was huge, like a big pasted image; now later messages are searchable.",
+     "why": "Only for chats containing one extremely large message."
+    },
+    {
+     "id": "fb4ff208a0",
+     "call": "One brief file-read error at start-up left later chats without Stop, model and Clear controls until restart; now it retries.",
+     "why": "Rare: only when a journal file is briefly locked."
+    }
+   ]
+  },
+  {
+   "id": "fix-3",
+   "words": true,
+   "surface": "Downloads, updates and setup",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Downloads, updates and setup: 7 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "ff1c3fc507",
+     "call": "The Restart to update question could get stuck after a window was reloaded or closed, so nothing happened; now it asks again.",
+     "why": "Only with several windows open, after the one showing the question closed."
+    },
+    {
+     "id": "f96e8d622c",
+     "call": "A network hiccup right after clicking Update now deleted the finished 150 MB download; now it is kept.",
+     "why": "Rare: only if the connection drops just as you start the update."
+    },
+    {
+     "id": "f076844f5a",
+     "call": "Installing Node or GitHub tools could create shell files that stopped your existing login settings from loading; now it avoids that.",
+     "why": "Only on Linux or Mac accounts using a profile file."
+    },
+    {
+     "id": "fae688290a",
+     "call": "After setup, the GitHub tool's folder was never added to your shell, so the command wasn't found; now it is.",
+     "why": "Only on Linux or Mac after installing Node and then the GitHub tools."
+    },
+    {
+     "id": "fd2a4e929d",
+     "call": "Cancelling the browser download showed \"The download didn't finish\" with Retry; now it returns to the normal Download button.",
+     "why": "Only when you cancel the browser download during setup."
+    },
+    {
+     "id": "fc08dbc99f",
+     "call": "When GitHub was down, the app retried the update check about every 10 seconds; now it waits at least 2 minutes.",
+     "why": "Only while GitHub is down or returning errors."
+    },
+    {
+     "id": "febdb87f9a",
+     "call": "Release notes could show garbage in place of dashes, emoji or quotes, and some downloads came back empty; now they read correctly.",
+     "why": "Only when the release notes download breaks mid-character or is redirected."
+    }
+   ]
+  },
+  {
+   "id": "fix-4",
+   "words": true,
+   "surface": "Phone and remote",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Phone and remote: 4 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f9a0c52464",
+     "call": "After reloading a phone page, a real error could be hidden and the page hung for 30 seconds; now the error shows promptly.",
+     "why": "Only after reloading a phone page that then hits an error."
+    },
+    {
+     "id": "ff2f8d2efd",
+     "call": "Uploading a file with a long non-English name from the phone failed with \"Upload failed\"; now it uploads.",
+     "why": "Only for phone uploads with very long non-English or emoji names."
+    },
+    {
+     "id": "f38c025ffe",
+     "call": "Dragging a chat started from the phone into its own window opened an empty window; now the chat moves over.",
+     "why": "Only when tearing out a chat that was started on the phone."
+    },
+    {
+     "id": "fdb78ed81a",
+     "call": "If a phone hung up while signing in, the computer could still pair it and close its new connection; now it stops quietly.",
+     "why": "Rare: only when a phone disconnects mid sign-in."
+    }
+   ]
+  },
+  {
+   "id": "fix-5",
+   "words": true,
+   "surface": "Backup, sync and saving",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Backup, sync and saving: 5 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f7fb1bb39a",
+     "call": "The cleanup of old sync links ran on every launch and could remove links it shouldn't; now it runs once and only touches old ones.",
+     "why": "Only for people who still have old sync links from earlier versions."
+    },
+    {
+     "id": "f40c5f8b84",
+     "call": "Importing a project from another drive turned shortcut links inside it into broken ones; now they keep working.",
+     "why": "Only for projects imported from another drive that contain relative links."
+    },
+    {
+     "id": "f1d4d7ff38",
+     "call": "Two copies of a project folder could swap places in your project list; now each copy is its own project.",
+     "why": "Only for project folders copied along with their hidden settings folder."
+    },
+    {
+     "id": "fe3d7dbfd2",
+     "call": "A second \"Back up now\" the same day kept the morning's older files in the iCloud backup; now newer files replace them.",
+     "why": "Only on Windows, when backing up to iCloud more than once a day."
+    },
+    {
+     "id": "f17b713864",
+     "call": "Importing a project through a linked parent folder left its past conversations behind; now they move with the project.",
+     "why": "Rare: only when the folder path goes through a linked folder."
+    }
+   ]
+  },
+  {
+   "id": "fix-6",
+   "words": true,
+   "surface": "Browser, pages and tools",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Browser, pages and tools: 7 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f4345b38e7",
+     "call": "The assistant's browser refused addresses with a port number, like localhost:3000; now it opens them.",
+     "why": "Only when the assistant is asked to open a site with a port number."
+    },
+    {
+     "id": "fbfb2e9c0e",
+     "call": "If the saved keys list couldn't load, or deleting a key failed, the Delete confirmation could stay stuck open; now it closes.",
+     "why": "Rare: only when an older or disconnected computer rejects the request."
+    },
+    {
+     "id": "ff033b53f8",
+     "call": "Long browser downloads with non-English names, like 100 Chinese characters, failed to save; now they save.",
+     "why": "Only for downloads with very long names in non-English writing or emoji."
+    },
+    {
+     "id": "fbe86b450e",
+     "call": "A page that was briefly unreadable could get its approvals and saved key deleted; now nothing is deleted until the list is complete.",
+     "why": "Rare: only when a page file is half-written or briefly missing."
+    },
+    {
+     "id": "f6c6810d06",
+     "call": "Page previews showed broken pictures and styles when file names had spaces or accents; now they load.",
+     "why": "Only for pages whose file names contain spaces or accents."
+    },
+    {
+     "id": "f850e01345",
+     "call": "A page preview stopped working and showed raw code when a linked script contained a closing script tag; now it runs.",
+     "why": "Rare: only for scripts that contain that closing tag in text."
+    },
+    {
+     "id": "f18928673b",
+     "call": "One hand-edited tool-server entry without a connection type crashed chat start-up so none of your tools were offered; now it's skipped.",
+     "why": "Only if you edited the tool-server settings by hand."
+    }
+   ]
+  },
+  {
+   "id": "fix-7",
+   "words": true,
+   "surface": "Settings and sign-in",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Settings and sign-in: 9 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "ff4dcb83b9",
+     "call": "On launch the app could delete your own Claude hooks whose names looked similar to its own; now it leaves them alone.",
+     "why": "Only if you have your own hooks with names like notify-relay.js."
+    },
+    {
+     "id": "fcd7a7beb0",
+     "call": "Pressing Enter to confirm a Japanese, Chinese or Korean word in several text boxes saved or sent half-typed text; now it waits.",
+     "why": "Only when typing with an input method in rename, feedback or key boxes."
+    },
+    {
+     "id": "fea814ca8a",
+     "call": "Pressing Cancel during the connection check of a sign-in still opened the browser afterwards; now Cancel really stops it.",
+     "why": "Only if you cancel in the first moments of signing in."
+    },
+    {
+     "id": "f590de023b",
+     "call": "The Providers card could show the old key's check result on a newly saved key; now it shows the right one.",
+     "why": "Rare: only when saving a new key while a slow check is running."
+    },
+    {
+     "id": "f0648caee0",
+     "call": "A long custom notification sound could be cut off if a standard chime played at the same time; now it plays fully.",
+     "why": "Only for custom sounds longer than about a second and a half."
+    },
+    {
+     "id": "fbd1c233d7",
+     "call": "Pressing Cancel, or a timeout, while OpenRouter sign-in was finishing could still save the key; now nothing is saved.",
+     "why": "Rare: only if you cancel at the very end of signing in."
+    },
+    {
+     "id": "fd38007f16",
+     "call": "Right after connecting or disconnecting GitHub, the app could briefly show the wrong state; now it shows the right one.",
+     "why": "Rare: only if you connect or disconnect while a check is running."
+    },
+    {
+     "id": "fee917da7c",
+     "call": "Custom notification sounds with # or ? in the file name never played; now they play.",
+     "why": "Only for custom sound files with those characters in the name."
+    },
+    {
+     "id": "f7188eac70",
+     "call": "Cancelling the GitHub connect showed a connection error, or took over 5 seconds to take effect; now it cancels immediately.",
+     "why": "Only when cancelling GitHub sign-in."
+    }
+   ]
+  },
+  {
+   "id": "fix-8",
+   "words": true,
+   "surface": "Games and friends",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Games and friends: 2 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "fec8bf5d5d",
+     "call": "Pressing Back in Games while a friend's challenge was waiting reopened the game right away; now Back takes you to the game list.",
+     "why": "Only while a friend's challenge is unanswered."
+    },
+    {
+     "id": "f1afd9a4aa",
+     "call": "Two players with the same display name could never start or play Chess or Connect 4; now they can.",
+     "why": "Only when both players use the same name."
+    }
+   ]
+  },
+  {
+   "id": "fix-9",
+   "words": true,
+   "surface": "Themes and appearance",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Themes and appearance: 5 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "fc2abefe20",
+     "call": "A theme you already published still showed as a draft with the Publish button available; now it shows as published.",
+     "why": "Only for themes whose author name differs from your GitHub name."
+    },
+    {
+     "id": "f596f8f5a9",
+     "call": "Switching to a theme without its own corner settings kept the previous theme's rounded corners until restart; now they reset.",
+     "why": "Only when switching from a rounded theme to one without corner settings."
+    },
+    {
+     "id": "f61f53d75b",
+     "call": "A theme could show another theme's review status and link, such as \"ocean\" showing \"ocean-night\"; now it shows its own.",
+     "why": "Only when your theme's name is part of another published theme's name."
+    },
+    {
+     "id": "f754a338fb",
+     "call": "A theme's like count jumped back to the old number after you liked it; now the new count stays.",
+     "why": "Every time you like or unlike a theme, until this fix."
+    },
+    {
+     "id": "f7243a7102",
+     "call": "One broken or just-deleted entry in your themes folder made the whole theme list come up empty; now only that entry is hidden.",
+     "why": "Rare: only with a broken theme folder entry."
+    }
+   ]
+  },
+  {
+   "id": "fix-10",
+   "words": true,
+   "surface": "Local models",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Local models: 4 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "fad3059ef1",
+     "call": "When long project instructions were shortened for a small model, code comments were treated as headings and cut code in half; now code stays whole.",
+     "why": "Only for long instruction files with code blocks, on small local models."
+    },
+    {
+     "id": "f0ab0b9ed7",
+     "call": "A fully downloaded model file was thrown away and re-downloaded if the app quit during its check; now it is kept.",
+     "why": "Rare: only if the app quits while checking a finished download."
+    },
+    {
+     "id": "fbb53d509e",
+     "call": "Changing context length while a speed change was still restarting the model saved the setting but never applied it; now it applies.",
+     "why": "Only when changing both settings in quick succession."
+    },
+    {
+     "id": "f660bba4e3",
+     "call": "Large Qwen 3.5 models (70B and 122B) were treated like tiny ones and got simplified tools; now they are treated as large.",
+     "why": "Only if you run those large local Qwen models."
+    }
+   ]
+  },
+  {
+   "id": "fix-11",
+   "words": true,
+   "surface": "Marketplace and plugins",
+   "path": "Fixes waiting on the overnight branch",
+   "headline": "Marketplace and plugins: 8 fixes where something broken now just works. Tick each, or use the pencil.",
+   "calls": [
+    {
+     "id": "f9e5fcbb9c",
+     "call": "A plugin turned back on could be left unregistered so it never came back; now the app finishes registering it.",
+     "why": "Rare: only when registration fails during the hourly check."
+    },
+    {
+     "id": "f9028a8b8a",
+     "call": "In the marketplace, switching between plugins kept your half-typed comment and could show old votes; now each plugin starts fresh.",
+     "why": "Only when jumping between plugin pages with a draft comment typed."
+    },
+    {
+     "id": "fbe0960296",
+     "call": "The marketplace screen could crash when a network login page answered instead of the real numbers; now it keeps what it had.",
+     "why": "Rare: only on networks that intercept connections, such as hotel Wi-Fi."
+    },
+    {
+     "id": "f2d4ab066a",
+     "call": "Skills saved with Windows line endings showed a generic \"Run the X skill\" instead of their description; now the real one shows.",
+     "why": "Only for skill files created on Windows."
+    },
+    {
+     "id": "f80583c545",
+     "call": "One plugin with a badly formed tool list stopped tool setup for all other plugins; now only that plugin is skipped.",
+     "why": "Rare: only when a community plugin has a malformed tool list."
+    },
+    {
+     "id": "ff2f9b3c32",
+     "call": "Certain hooks in your Claude settings made launch cleanup fail every time and blocked plugin removal; now they're skipped.",
+     "why": "Only if you have hooks that don't run a command."
+    },
+    {
+     "id": "f7db10b39a",
+     "call": "Updating a plugin from Git could report failure after it had worked, leaving the Update badge and blocking later updates; now it succeeds.",
+     "why": "Mostly on Windows when antivirus holds an old file open."
+    },
+    {
+     "id": "f268cb9e7d",
+     "call": "Uninstalling an integration could erase another that finished installing at the same moment; now both changes are kept.",
+     "why": "Rare: only when installing and uninstalling at the same time."
+    }
+   ]
+  }
+ ]
+}
