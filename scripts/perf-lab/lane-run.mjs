@@ -11,6 +11,8 @@
 //        [--baseline-look heavy|noparticles|noblur|reduced] [--candidate-look ...]   (one build vs itself, one theme part off)
 //        [--profile]   (save a page CPU profile per leg under <out>/profiles; sampling costs time, so compare only profiled runs)
 //        [--allow-software-gl]   (smoke only: accepts a software renderer; the leg is marked "smoke", never "ok")
+//        [--hardware gpu|light] [--cpus 4] [--cpu-budget 160]   (light = no graphics chip, a few slowed-down cores; see HARDWARE)
+//        [--theme devils-garden]   (any registry theme slug in --theme-source; every look keeps its effects settings)
 //
 // SAFETY (same model as real-scale-startup.mjs / launch.mjs, which this reuses):
 // - Every leg runs with its own HOME, its own userData (<home>/.config/youcoded) and its own ports; the history is generated
@@ -70,9 +72,37 @@ export const LOOKS = Object.freeze({
   reduced: { ...HEAVY_APPEARANCE, reducedEffects: true },
 });
 
+/** One look's settings with the run's theme in it. The looks only switch effects; which theme they apply to is --theme. Pure. */
+export const lookFor = (name, theme = 'devils-garden') => ({ ...LOOKS[name], theme });
+
+/**
+ * What machine the app is made to run on.
+ * WHY `light` (2026-12-12, card #351, owner: "i should be able to run youcoded on my raspberry pi without issues"): the
+ * owner's laptop fell back to drawing on the processor after graphics-chip resets, and the app became unusable while every
+ * other app stayed fast. `--disable-gpu` makes Chromium draw everything on the processor (software compositing), as on a
+ * machine with no usable graphics; the core limit approximates a Raspberry Pi 5 on the desktop PC (Ryzen 7 5700X3D):
+ * 4 cores, total 160% of one fast core (a Pi 5 core is roughly 40% of a desktop core in single-thread benchmarks).
+ */
+export const HARDWARE = Object.freeze({
+  gpu: { args: [], cpus: null, budgetPct: null },
+  light: { args: ['--disable-gpu'], cpus: 4, budgetPct: 160 },
+});
+
+/**
+ * Light lane: is the app REALLY drawing on the processor? The mirror of gpuVerdict: a light leg that still composited on a
+ * graphics chip would understate the cost it exists to measure. Pure.
+ */
+export function softwareVerdict(r) {
+  if (!r) return { ok: false, reason: 'renderer record missing' };
+  const comp = r.featureStatus?.gpu_compositing;
+  if (!comp) return { ok: false, reason: 'compositing status unknown' };
+  if (String(comp).startsWith('enabled')) return { ok: false, reason: `still compositing on the graphics chip (${comp})` };
+  return { ok: true, reason: null };
+}
+
 export function parseOptions(argv) {
-  const o = { out: null, display: ':0', baseline: null, candidate: null, scenarios: [...ALL_SCENARIOS], repeats: 3, idleMinutes: 10, sessions: 16, streaming: 4, historyProjects: HISTORY_DEFAULTS.projects, historySessions: HISTORY_DEFAULTS.sessions, historyMB: HISTORY_DEFAULTS.targetMB, themeSource: null, cdpPort: 9593, allowSoftwareGL: false, keep: false, baselineLabel: 'baseline', candidateLabel: 'candidate', machine: null, baselineLook: 'heavy', candidateLook: 'heavy', profile: false };
-  const names = { '--out': 'out', '--display': 'display', '--baseline': 'baseline', '--candidate': 'candidate', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--sessions': 'sessions', '--streaming': 'streaming', '--history-projects': 'historyProjects', '--history-sessions': 'historySessions', '--history-mb': 'historyMB', '--theme-source': 'themeSource', '--cdp-port': 'cdpPort', '--baseline-label': 'baselineLabel', '--candidate-label': 'candidateLabel', '--machine': 'machine', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
+  const o = { out: null, display: ':0', baseline: null, candidate: null, scenarios: [...ALL_SCENARIOS], repeats: 3, idleMinutes: 10, sessions: 16, streaming: 4, historyProjects: HISTORY_DEFAULTS.projects, historySessions: HISTORY_DEFAULTS.sessions, historyMB: HISTORY_DEFAULTS.targetMB, themeSource: null, cdpPort: 9593, allowSoftwareGL: false, keep: false, baselineLabel: 'baseline', candidateLabel: 'candidate', machine: null, baselineLook: 'heavy', candidateLook: 'heavy', profile: false, hardware: 'gpu', cpus: null, cpuBudget: null, theme: 'devils-garden' };
+  const names = { '--hardware': 'hardware', '--cpus': 'cpus', '--cpu-budget': 'cpuBudget', '--theme': 'theme', '--out': 'out', '--display': 'display', '--baseline': 'baseline', '--candidate': 'candidate', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--sessions': 'sessions', '--streaming': 'streaming', '--history-projects': 'historyProjects', '--history-sessions': 'historySessions', '--history-mb': 'historyMB', '--theme-source': 'themeSource', '--cdp-port': 'cdpPort', '--baseline-label': 'baselineLabel', '--candidate-label': 'candidateLabel', '--machine': 'machine', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
   for (let i = 0; i < argv.length; i++) {
     const k = argv[i];
     if (k === '--allow-software-gl') { o.allowSoftwareGL = true; continue; }
@@ -85,6 +115,16 @@ export function parseOptions(argv) {
   for (const k of ['repeats', 'idleMinutes', 'sessions', 'streaming', 'historyProjects', 'historySessions', 'historyMB', 'cdpPort']) {
     o[k] = Number(o[k]);
     if (!(o[k] > 0)) throw new Error(`lane-run: --${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)} must be a positive number`);
+  }
+  if (!HARDWARE[o.hardware]) throw new Error(`lane-run: unknown --hardware "${o.hardware}" (want ${Object.keys(HARDWARE).join(', ')})`);
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(o.theme)) throw new Error(`lane-run: --theme must be a theme slug (lowercase letters, digits, dashes), got "${o.theme}"`);
+  // The core limit belongs to the light lane only: a fast-machine run that silently starved its app would read as a regression.
+  if ((o.cpus !== null || o.cpuBudget !== null) && o.hardware !== 'light') throw new Error('lane-run: --cpus/--cpu-budget need --hardware light');
+  if (o.hardware === 'light') {
+    o.cpus = o.cpus === null ? HARDWARE.light.cpus : Number(o.cpus);
+    o.cpuBudget = o.cpuBudget === null ? HARDWARE.light.budgetPct : Number(o.cpuBudget);
+    if (!(Number.isInteger(o.cpus) && o.cpus >= 1)) throw new Error('lane-run: --cpus must be a whole number of 1 or more');
+    if (!(o.cpuBudget >= 10 && o.cpuBudget <= o.cpus * 100)) throw new Error(`lane-run: --cpu-budget must be 10-${o.cpus * 100} (cores x 100)`);
   }
   if (typeof o.scenarios === 'string') o.scenarios = o.scenarios === 'all' ? [...ALL_SCENARIOS] : o.scenarios.split(',').filter(Boolean);
   for (const s of o.scenarios) if (!ALL_SCENARIOS.includes(s)) throw new Error(`lane-run: unknown scenario "${s}" (want ${ALL_SCENARIOS.join(', ')})`);
@@ -204,6 +244,21 @@ export function cpuByRole(perPid, roleOf) {
 }
 
 export const enginePort = (opts) => opts.cdpPort + 1;
+
+/**
+ * CPU % of the graphics process's VizCompositor thread (card #351: on processor drawing this one thread is the ceiling).
+ * Reads the raw per-thread snapshots, not threadPercent (which drops idle threads), so an idle thread reads 0, and
+ * undefined means the thread was never seen ("not measured" in the report, never a clean 0). Pure.
+ */
+export function compositorThreadPct(before, after, seconds, roleOf, hz = 100) {
+  let seen = false, ticks = 0;
+  for (const [k, a] of after) {
+    if (roleOf.get(a.pid) !== 'gpu-process' || !/^VizComposit/.test(a.name)) continue;
+    const b = before.get(k); if (!b) continue;
+    seen = true; ticks += a.ticks - b.ticks;
+  }
+  return seen && seconds > 0 ? Math.round((ticks / hz / seconds) * 1000) / 10 : undefined;
+}
 
 /** Attach to the paused engine (--inspect-brk), start sampling, let it run. Returns the inspector connection. */
 async function startBootProfile(opts) {
@@ -352,8 +407,10 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       // Busiest threads of the app's own processes, each labelled with its process role.
       const threads = threadPercent(threads0, threadsAfter, seconds, 30)
         .filter((t) => roleOf.get(t.pid) !== 'fake-claude').slice(0, 12).map((t) => ({ role: roleOf.get(t.pid) ?? 'other', thread: t.name, pct: t.pct }));
+      // The graphics process's screen-drawing thread alone (comm names are cut to 15 characters: "VizCompositorTh").
+      const compositorCpuPct = compositorThreadPct(threads0, threadsAfter, seconds, roleOf);
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, openSlices: trace && trace.events.length ? openSlices(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, openSlices: trace && trace.events.length ? openSlices(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, compositorCpuPct, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }
@@ -556,10 +613,13 @@ async function runLeg(leg, opts, shared) {
     // Overlay the generated history at the SAME path it was generated at (the files name their folders inside).
     execFileSync('cp', ['-a', '--reflink=auto', `${shared.pristine}/.`, `${fixture.home}/`]);
     const settings = writeFixtureSettings(fixture.home);
-    installTheme(fixture, parseCell('devils-garden'), opts.themeSource);
+    installTheme(fixture, parseCell(opts.theme), opts.themeSource);
     const lookName = leg.side === 'baseline' ? opts.baselineLook : opts.candidateLook;
     res.look = lookName;
-    writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(LOOKS[lookName]));
+    writeFileSync(join(fixture.home, '.claude/youcoded-appearance.json'), JSON.stringify(lookFor(lookName, opts.theme)));
+    const hw = HARDWARE[opts.hardware];
+    const cpuLimit = opts.hardware === 'light' ? { cpus: opts.cpus, budgetPct: opts.cpuBudget } : null;
+    res.hardware = cpuLimit ? `light: no graphics chip, ${opts.cpus} cores, ${opts.cpuBudget}% total` : 'gpu';
     Object.assign(process.env, settings.env); // launchConfiguration inherits process.env
     // --profile also opens the engine's inspector (this run's own instance) so its CPU can be recorded like the page's.
     // On a profiled LAUNCH leg the engine starts paused (--inspect-brk) so its recording covers its very first line: that
@@ -569,7 +629,7 @@ async function runLeg(leg, opts, shared) {
     // typical one: files already read once and the app's compiled-code cache filled. WHY (2026-11-29): every leg gets
     // a fresh home, so without this each timed launch would be a first-ever launch, which users see once per update.
     if (leg.scenario === 'launch') {
-      const warm = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false });
+      const warm = await launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: hw.args, cpuLimit });
       try { await warm.cdp.evaluate(`new Promise((ok) => { const t0 = performance.now(); (function tick() { if (performance.getEntriesByName('yc:sessions-listed').length || performance.now() - t0 > 30000) return ok(true); setTimeout(tick, 50); })(); })`); await sleep(2000); }
       finally { await warm.kill(); }
       writeFileSync(fixture.perfLog, '');
@@ -577,7 +637,7 @@ async function runLeg(leg, opts, shared) {
       // number that did not improve comes with its reason.
       try { const out = execFileSync('bash', ['-c', `find "${fixture.home}/.cache" -path '*compile-cache*' -type f | wc -l; du -sk "${fixture.home}/.cache" 2>/dev/null | cut -f1`], { encoding: 'utf8' }).trim().split('\n'); res.notes.push(`compile cache after warm-up: ${out[0]} files, .cache ${out[1]} KB`); } catch { /* note only */ }
     }
-    const launching = launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, extraArgs: opts.profile ? [`--inspect${bootProfiled ? '-brk' : ''}=127.0.0.1:${enginePort(opts)}`] : [] });
+    const launching = launchApp({ binary, appDir, fixture, cdpPort: opts.cdpPort, display: opts.display, refuseExisting: true, protocolDebug: false, cpuLimit, extraArgs: [...hw.args, ...(opts.profile ? [`--inspect${bootProfiled ? '-brk' : ''}=127.0.0.1:${enginePort(opts)}`] : [])] });
     let bootProfile = null;
     if (bootProfiled) {
       launching.catch(() => {});
@@ -616,8 +676,9 @@ async function runLeg(leg, opts, shared) {
     }
     await sleep(1500);
     const renderer = await readRendererInfo(app.cdpPort, cdp);
-    const verdict = gpuVerdict(renderer);
-    res.renderer = { glRenderer: renderer?.glRenderer ?? null, ok: verdict.ok, reason: verdict.reason ?? null };
+    const verdict = opts.hardware === 'light' ? softwareVerdict(renderer) : gpuVerdict(renderer);
+    res.renderer = { glRenderer: renderer?.glRenderer ?? null, compositing: renderer?.featureStatus?.gpu_compositing ?? null, ok: verdict.ok, reason: verdict.reason ?? null };
+    if (opts.hardware === 'light' && !verdict.ok) { res.status = 'invalid'; res.reason = `not drawing on the processor: ${verdict.reason}`; return res; }
     if (!verdict.ok && !opts.allowSoftwareGL) { res.status = 'invalid'; res.reason = `not on the graphics card: ${verdict.reason}`; return res; }
     await cdp.send('Performance.enable').catch(() => {});
     await cdp.evaluate(`(${eventRecorder})()`);
@@ -625,7 +686,7 @@ async function runLeg(leg, opts, shared) {
     const ctx = { cdp, app, fixture, opts, leg, launch: res.launch ?? null, ids: [], picks: shared.picks, seed: `${shared.seed}:${leg.scenario}:${leg.side}:${leg.repeat}`, notes: res.notes };
     if (leg.scenario !== 'launch') await openSessions(ctx, picks, { fresh: leg.scenario === 'type' });
     res.theme = await cdp.evaluate(`({ theme: document.documentElement.dataset.theme, reduced: document.documentElement.hasAttribute('data-reduced-effects'), wallpaper: document.documentElement.hasAttribute('data-wallpaper'), canvases: [...document.querySelectorAll('canvas')].filter(c => c.width > 200).length, width: innerWidth, height: innerHeight, scale: devicePixelRatio })`);
-    if (res.theme.theme !== 'devils-garden' || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
+    if (res.theme.theme !== opts.theme || res.theme.reduced !== (lookName === 'reduced')) { res.status = 'invalid'; res.reason = `the ${lookName} look was not active (${JSON.stringify(res.theme)})`; return res; }
     res.sessionsOpen = ctx.ids.length;
     // A leg that hangs (a page that stops answering the test's calls) fails on its own instead of stalling the whole run
     // until the laptop gives up (review 2026-11-30). The limit is far above any healthy leg: idle minutes plus 15.
@@ -672,7 +733,7 @@ export async function main(argv = process.argv.slice(2)) {
   renameSync(seedFixture.home, pristine);
   const picks = pickLaneSessions(manifest, opts.sessions);
   const shared = { legRoot, pristine, picks, seed: 'lane-v1' };
-  const results = { meta: { baseline: withLook(opts.baselineLabel, opts.baselineLook), candidate: withLook(opts.candidateLabel, opts.candidateLook), machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders; ${manifest.totals.nativeFiles} app session files + ${manifest.totals.ccFiles} Claude Code transcripts, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, startedAt: new Date().toISOString() }, legs: [] };
+  const results = { meta: { baseline: withLook(opts.baselineLabel, opts.baselineLook), candidate: withLook(opts.candidateLabel, opts.candidateLook), machine: opts.machine ?? 'this computer', repeats: opts.repeats, scenarios: opts.scenarios, history: `${manifest.totals.projects} project folders; ${manifest.totals.nativeFiles} app session files + ${manifest.totals.ccFiles} Claude Code transcripts, ${Math.round(manifest.totals.bytes / 1048576)} MB (generated)`, sessions: opts.sessions, streaming: opts.streaming, idleMinutes: opts.idleMinutes, hardware: opts.hardware === 'light' ? `light: no graphics chip, ${opts.cpus} cores, ${opts.cpuBudget}% total (about a Raspberry Pi 5 on the desktop PC)` : 'gpu', theme: opts.theme, startedAt: new Date().toISOString() }, legs: [] };
   const save = () => writeFileSync(join(opts.out, 'lane-results.json'), `${JSON.stringify(results, null, 2)}\n`);
   for (const leg of legSchedule(opts)) {
     log(`leg: ${leg.scenario} / ${leg.side} / repeat ${leg.repeat}`);

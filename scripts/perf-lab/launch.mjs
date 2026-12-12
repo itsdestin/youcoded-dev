@@ -583,12 +583,44 @@ export function captureProtocolStderr(stream, sink, { drainTimeoutMs = 1200 } = 
  *
  * @param {{binary: string, appDir: string, fixture: object, cdpPort?: number, display?: string}} o
  */
+/**
+ * The command that starts the app confined to a few slowed-down cores, or the plain command when `cpuLimit` is null.
+ *
+ * WHY (2026-12-12, card #351 "run on a Raspberry Pi"): the owner wants the app usable on very light hardware, and the lab
+ * only ran on fast machines. A transient systemd scope pins the app (and every process it starts) to `cpus` cores and caps
+ * their TOTAL use at `budgetPct` percent of one core (CPUQuota). systemd-run --scope execs the command in place, so the
+ * spawned pid IS the app and the lab's family tracking and group kill work unchanged.
+ * LIMIT, said plainly: a total cap slows threads only when they compete; one busy thread alone still runs at full core
+ * speed until the total is used up. So this models "few, weak cores" well under load and is optimistic for a single thread.
+ * The app's env deliberately points D-Bus and XDG_RUNTIME_DIR at dead/private paths (launchConfiguration); systemd-run itself
+ * needs the user's real bus, so the outer `env` gives it that and the inner `env` restores the app's own values. Pure.
+ */
+export function cpuLimitedCommand(binary, args, env, cpuLimit, uid = process.getuid?.() ?? 1000) {
+  if (!cpuLimit) return { cmd: binary, args };
+  const cpus = Number(cpuLimit.cpus), budget = Number(cpuLimit.budgetPct);
+  if (!(Number.isInteger(cpus) && cpus >= 1 && cpus <= 64)) throw new Error(`perf-lab launch: cpuLimit.cpus must be a whole number 1-64, got ${cpuLimit.cpus}`);
+  if (!(Number.isFinite(budget) && budget >= 10 && budget <= cpus * 100)) throw new Error(`perf-lab launch: cpuLimit.budgetPct must be 10-${cpus * 100} (cores x 100), got ${cpuLimit.budgetPct}`);
+  const realRuntime = `/run/user/${uid}`;
+  return {
+    cmd: 'env',
+    args: [
+      `XDG_RUNTIME_DIR=${realRuntime}`, `DBUS_SESSION_BUS_ADDRESS=unix:path=${realRuntime}/bus`,
+      'systemd-run', '--user', '--scope', '--quiet', '--collect',
+      '-p', `AllowedCPUs=0-${cpus - 1}`, '-p', `CPUQuota=${Math.round(budget)}%`, '--',
+      'env', `XDG_RUNTIME_DIR=${env.XDG_RUNTIME_DIR}`, `DBUS_SESSION_BUS_ADDRESS=${env.DBUS_SESSION_BUS_ADDRESS}`,
+      binary, ...args,
+    ],
+  };
+}
+
 // `extraArgs`: appended to the app's argv — e.g. `--inspect-brk=127.0.0.1:<port>` so a
 // caller can CPU-profile the main process from its first line (real-scale-startup.mjs).
-export async function launchApp({ binary, appDir, fixture, cdpPort = 9555, display = ':99', waylandSocket, protocolLog, protocolDebug = true, extraArgs = [], refuseExisting = false, supervisedBackend }) {
+// `cpuLimit`: { cpus, budgetPct } confines the app to a few slowed-down cores (cpuLimitedCommand — why there).
+export async function launchApp({ binary, appDir, fixture, cdpPort = 9555, display = ':99', waylandSocket, protocolLog, protocolDebug = true, extraArgs = [], refuseExisting = false, supervisedBackend, cpuLimit = null }) {
   // WHY: supervised mode must bypass ALL legacy sweeps, emergency marker/group
   // handlers and raw spawn paths. It has no fallback to unsupervised ownership.
   if (supervisedBackend) {
+    if (cpuLimit) throw new Error('perf-lab launch: cpuLimit is not supported in supervised mode');
     const { launchSupervisedApp } = await import('./launch-supervised-app.mjs');
     return launchSupervisedApp({ binary, appDir, fixture, cdpPort, display, waylandSocket, protocolLog, protocolDebug, extraArgs, supervisedBackend });
   }
@@ -651,7 +683,8 @@ export async function launchApp({ binary, appDir, fixture, cdpPort = 9555, displ
   const protocolSink = protocolLog ? createProtocolSink(protocolLog) : null;
   let proc;
   try {
-    proc = spawn(binary, [`--remote-debugging-port=${cdpPort}`, '--no-sandbox', ...ozoneArgs, ...extraArgs], {
+    const launch = cpuLimitedCommand(binary, [`--remote-debugging-port=${cdpPort}`, '--no-sandbox', ...ozoneArgs, ...extraArgs], env, cpuLimit);
+    proc = spawn(launch.cmd, launch.args, {
       env, cwd: fixture.home, stdio: ['ignore', 'pipe', 'pipe'], detached: true,
     });
   } catch (e) { protocolSink?.close(); removeRuntimeDir(); throw e; }
