@@ -423,10 +423,26 @@ fi
 #   execSync, fork, require()/import() and the node: spelling (its fixture gains nine lines). 415 + 9 = 424.
 EXPECTED_VIOLATIONS=424
 
+# WHY a retry: the scanner (often run through npx) now and then prints NOTHING on a
+# busy machine. An empty answer used to be read as "no findings", which reported every
+# rule as broken (or the source as clean) when the scanner had simply not run. A real
+# answer is always a JSON list, so anything else is retried, then reported as a
+# scanner failure rather than as a verdict about the code.
+scan_json() {
+    local out try
+    for try in 1 2 3; do
+        out="$("${AG[@]}" scan -c "$HERE/sgconfig.yml" --json "$@" 2>/dev/null)"
+        if [[ "${out:0:1}" == "[" ]]; then printf '%s' "$out"; return 0; fi
+        sleep 2
+    done
+    echo "  SCANNER FAILED — ast-grep gave no answer three times running; this is the tool, not the code." >&2
+    return 1
+}
+
 count_findings() {
     # --json emits an array of matches; jq counts them. Fall back to grep if jq is absent.
     local out
-    out="$("${AG[@]}" scan -c "$HERE/sgconfig.yml" --json "$@" 2>/dev/null)"
+    out="$(scan_json "$@")" || { echo "ERR"; return; }
     if command -v jq >/dev/null 2>&1; then
         printf '%s' "$out" | jq 'length' 2>/dev/null || echo "ERR"
     else
@@ -653,7 +669,7 @@ fi
 # exactly that. Measured the day this was added: a new rule sailed through.
 rule_ids() { rg --no-filename -o '^id: \S+' "$HERE"/rules/*.yml | sed 's/^id: //' | sort -u; }
 firing_ids() {
-    "${AG[@]}" scan -c "$HERE/sgconfig.yml" --json "$HERE/fixtures" 2>/dev/null \
+    scan_json "$HERE/fixtures" \
         | { command -v jq >/dev/null 2>&1 && jq -r '.[].ruleId' || grep -o '"ruleId":"[^"]*"' | cut -d'"' -f4; } \
         | sort -u
 }
@@ -662,8 +678,13 @@ echo "== fixtures (every rule must fire) =="
 got="$(count_findings "$HERE/fixtures")"
 if [[ "$got" == "$EXPECTED_VIOLATIONS" ]]; then
     echo "  OK — $got/$EXPECTED_VIOLATIONS rules fired on the violation fixtures"
-    silent="$(comm -23 <(rule_ids) <(firing_ids))"
-    if [[ -n "$silent" ]]; then
+    firing="$(firing_ids)"
+    silent="$(comm -23 <(rule_ids) <(printf '%s\n' "$firing"))"
+    if [[ -z "$firing" ]]; then
+        # The count above succeeded and this second scan did not: the scanner failed.
+        echo "  FAIL — could not list which rules fired (scanner gave no answer). Run the check again."
+        fail=1
+    elif [[ -n "$silent" ]]; then
         echo "  FAIL — these rules fired on NO fixture, so they guard nothing:"
         echo "$silent" | sed 's/^/         /'
         echo "         Add a violation fixture, and name its path in the rule's files: globs."
