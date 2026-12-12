@@ -1,6 +1,15 @@
 ---
-status: active
+status: shipped
 ---
+> **Outcome (2026-12-11):** everything here has landed. The invisible fixes merged first
+> (youcoded#826, wecoded-marketplace#130). The rest went into the second app and marketplace pull requests
+> after Destin approved the review deck (`docs/archive/design/2026-12-09-overnight-bug-hunt/`). Decisions 1, 2, 5, 6 and 7 below were built;
+> the sign-in card says "Signing in failed." (Destin's wording). Decision 3 (Plaid) was left alone on purpose
+> ("just leave it for now"), and decision 4 (keystore) was declined. A fresh whole-branch review on 2026-12-11
+> found two regressions, both fixed before merge. Already-published themes no longer read as edited: hashes are
+> versioned `sha256v2:`. A Wi-Fi drop no longer ends a game in progress. The stash entries and leftover copies
+> listed under "Things to know" were cleaned up. "Nothing has been merged" below describes the morning of 2026-12-09.
+
 # Overnight bug hunt — 2026-12-08 night to 2026-12-09 morning
 
 **In one line:** several hundred AI agents looked through the app and the marketplace server for bugs. **177 real bugs were fixed** (167 in the app, 10 in the marketplace server), each one confirmed by a separate checker, fixed with a test that proves it, and approved by a fresh reviewer. **Nothing has been merged.** No screens, wording or settings changed.
