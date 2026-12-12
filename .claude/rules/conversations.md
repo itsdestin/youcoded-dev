@@ -7,7 +7,7 @@ paths:
   # until 2026-07-26, so editing it injected NO rule — exactly the file where
   # the wrong-transcript bug landed.
   - "**/desktop/src/main/session-id-mapping.ts"
-last_verified: 2026-10-23
+last_verified: 2026-11-19
 verify:
   - path: youcoded/desktop/src/main/conversations/transcript-mirror.ts
     contains: "shrunk"
@@ -40,7 +40,7 @@ Records at `~/YouCoded/Personal/Conversations/<provider>/<id>.json` + transcript
 - **`sessionProvider` is a REQUIRED param on every store-facing service call** — no default to `'claude'`. Materialize asserts the `${sessionProvider}/` lane prefix FIRST; a lane-mismatched record is refused, not materialized.
 - **`lastUsedModel` is a `PortableModelRef` (`{modelId, providerType, providerLabel}`) — NEVER the device-local provider ULID.** Whitelist-parsed at all 4 sites; a partial match drops the WHOLE field. `noteModelUsed` never seeds a record. **TWO writers — the store overlay beats the transcript scan, so `isPlaceholderModelId` must gate BOTH** (`readSessionTranscriptMeta`, `sanitizeModelRef`). Guard: `session-browser.test.ts`. **A helper agent's (subagent's) event never writes it** (`conversationModelOf`), and a resume naming no model is resolved in main from the transcript first (`conversations/resume-model.ts`) — never guessed by a screen. Guard: `resume-model.test.ts`.
 - **Meta writes buffer until `storePhase` leaves `'starting'`, answering HONESTLY either way**; every IPC call site `await`s the write BEFORE broadcasting `SESSION_META_CHANGED` — never optimistic.
-- **Read-side fully unlocked** (desktop IPC + remote WS); refusal sentinel survives as `META_UNSUPPORTED_FALLBACK` (Android-only).
+- **Read-side fully unlocked** (desktop IPC + remote WS); refusal sentinel survives as `META_UNSUPPORTED_FALLBACK` (fallback).
 - **Requester's hub-down-with-no-holder outcome is `'undeliverable'`, not `'timeout'`** (skips the 25s poll); dialog copy pinned verbatim.
 
 ## Conversation store (Phase 2a)
@@ -60,10 +60,10 @@ Records at `~/YouCoded/Personal/Conversations/<provider>/<id>.json` + transcript
 - **MovedGate (App.tsx):** the holder KEEPS the moved pill + destroys the CC session; `destroyedHandler` MUST read `movedSessionsRef.current`, never the STATE (stale closure).
 
 ## Resume Browser & identity (`session-browser.ts`)
-- **Topic-file mtime IS the index's `lastActive`** — rewrites MUST preserve it (`fs.utimesSync`), else a feedback loop bumps every session.
+- **The legacy index is frozen** — the Resume Browser reads the topic file first and falls back to the frozen index (`session-browser.ts:40-55`); no rewrite path remains, so there is no mtime to preserve.
 - **`sessionIdMap` remaps ONLY on a `SessionStart` whose `source` is not `startup`** — a `startup` on an already-mapped session is a FOREIGN nested `claude`. Fail-open on a missing `source`; first sighting never gated. Guard: `session-id-mapping.test.ts`.
 - **Name precedence: topic file > index topic > first-user-message > "Untitled".**
-- **Index keys are CC UUIDs — `SESSION_UUID_RE` gates topic-scan creation** (malformed entries are KEPT). **`cleanupPeriodDays` seeded 365 when absent, never overwritten.**
+- **`SESSION_UUID_RE` (`conversations/reconciler.ts`) gates record creation from malformed ids.** **`cleanupPeriodDays` seeded 365 when absent, never overwritten** (`retention-default.ts`).
 
 ## Slug→path resolution (`session-browser.ts`, `conversations/resolve-local-project.ts`)
 - **`walkSlugParts` MUST try the LONGEST leading segment first** — shortest-first descends into a shorter sibling → resume silently launched in `$HOME`.

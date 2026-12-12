@@ -11,13 +11,16 @@ created: 2026-10-15
 summary: Many error messages still state a guessed cause or offer no next step; six of seven fix batches remain.
 area: Settings
 side: both
+work: session/round4-silent-places, session/134-phone-paste
 ---
 Progress
-Done: Round-3 picks built on session/round3-look: save-failure notice inside popups (8 controls), Sync scroll-to-notice, hide New best when online best failed, marketplace refresh notice; late phone answer left; website practice pages blocked (round3-chat). Q-10: remaining ~38 silent places next round as a list with sample pictures
-Next: his pick: marketplace notice thin strip vs Details box; then land; next round the ~38
-Blocked: nothing recorded.
+Done: Phone-browser picture paste merged (PR #771, de7cbe952)
+Next: Android app picture paste is a separate piece if wanted
+Blocked: Nothing
 
 Chats
+- 2026-11-18 session/134-phone-paste: chat started
+- 2026-11-14 session/round4-silent-places: chat started
 
 From the old roadmap (user-interface, status confirmed, seen on all, last checked 2026-09-11)
 Error messages still guess at causes in many places. The app-wide re-audit is done and batch 1 of 7 (seventeen messages that stated something false) shipped 2026-09-11. Left: Android and crash plumbing, one Report/Diagnose block, "couldn't load" shown as "none", silent action failures, look and wording, guards. Destin's rule: every error state offers an action

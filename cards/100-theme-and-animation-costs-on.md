@@ -10,13 +10,15 @@ summary: Some themes' effects make the graphics chip work much harder than plain
 area: Settings
 side: both
 vision: yours.look.reduced, yours.look.themes
+work: session/perf-hitch-audit
 ---
 Progress
-Done: Destin, overnight deck 2026-11-13 C-12: keep particle and glass effects on by default.
+Done: Destin 2026-11-13: keep particle and glass effects on by default. youcoded#810: particles pause while another app has focus (desktop); idle whole app 33% -> 1.4% of a core. youcoded#809: hidden chats stop their scroll-fade animations. Lane cost split (particles -11 pts typing, blur -6) in plan docs/active/plans/2026-11-27-performance-rebuild.md.
 Next: Nothing; real-graphics-card cost still unmeasured.
 Blocked: the high-refresh smoothness check needs Destin's eyes on the real screen.
 
 Chats
+- 2026-12-04 session/perf-hitch-audit: Perf rebuild: hitch audit, lane, launch (plan 2026-11-27-performance-rebuild)
 
 From the old roadmap (perf, status confirmed, seen on all, last checked 2026-07-31)
 Theme and animation costs on screen (3 things). (a) Theme mascot companions may animate at full display refresh rate, unmeasured (report: docs/active/investigations/2026-09-26-startup-resume-real-scale.md); (b) community CSS may keep an always-visible animation running at full rate when Reduced Effects is off (report: docs/active/investigations/2026-09-01-theme-css-animation-unsanitized.md); (c) other card grids may repeat the per-tile blur cost found in the command drawer. Update 2026-10-05: `scripts/perf-lab/gpu-cost.mjs` measures per-process GPU time with no visible window (companion theme and card-grid scenes not yet built). Findings are in the theme-GPU entry below.

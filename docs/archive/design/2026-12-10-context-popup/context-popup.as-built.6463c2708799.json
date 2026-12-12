@@ -1,0 +1,253 @@
+{
+  "title": "Context size: apply right away, and a cleaner Context popup",
+  "key": "context-popup",
+  "out": "context-popup.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "retired": {},
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I understood",
+      "intro": "Mark each line Holds or Fails. A Fails with a note tells me what I got wrong.",
+      "stage": "understanding"
+    },
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "Assistant settings",
+      "path": "Assistant settings → General → Context",
+      "headline": "Changing the Context size should change chats that are already open, not only new ones.",
+      "changed": "Today a chat reads the size only when it starts or switches model. After this, saving a new size updates every open ChatGPT and OpenRouter chat right away.",
+      "notice": "You pick 1M, go back to your chat, and the status bar's context number already reflects the bigger size. No new chat or model swap needed.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-2",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "The same 250k / 500k / 1M choice should also be in the popup the context chip opens.",
+      "changed": "The popup gets a size control, so you can change it from inside the chat instead of going to Assistant settings.",
+      "notice": "Running low? Click the chip and either compact, clear, or give the chat more room, all in one place.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "The popup should be restyled to match the app's newer popups, like \"What the assistant was given\".",
+      "changed": "Same row style, headings, spacing and buttons as the newer popups. Today it has its own look: a big empty number box, a card inside a card, and two full-width buttons.",
+      "notice": "It looks like it belongs with the rest of the app, in every theme.",
+      "picture": "popup-today.png",
+      "caption": "The Context popup today",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-4",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "The size choice only works for ChatGPT and OpenRouter chats. Claude Code and on-this-computer chats don't have it.",
+      "changed": "Claude Code picks its own size. Local models already have their own Context length setting under Local models. So in those chats the popup can't offer 250k / 500k / 1M.",
+      "notice": "The size control looks different, or is missing, depending on which kind of chat you're in. The question below asks how.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "Ground rules",
+      "intro": "Four choices that decide what gets designed. Layout comes next, as drawings.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup → size choice",
+      "headline": "When you change the size in the popup, what should it change?",
+      "today": "There is one size per provider (one for OpenRouter, one for ChatGPT), set in Assistant settings. It applies to every chat on that provider.",
+      "checked": "Read the app's latest code on 2026-12-10: the setting is stored once per provider, and nothing stores a size per chat.",
+      "problem": "If the popup changes the app-wide setting, giving one chat more room also gives every other open chat on that provider more room, which can raise OpenRouter costs or use more of your ChatGPT plan.",
+      "proposal": "Pick one meaning for the popup's control.",
+      "options": [
+        {
+          "id": "global",
+          "label": "The app-wide setting",
+          "recommended": true,
+          "summary": "The popup and Assistant settings are two doors to the same setting.",
+          "pros": [
+            "One number to understand. What you see in settings is always what chats use.",
+            "Smallest change; no new kind of setting."
+          ],
+          "cons": [
+            "Changing it for one chat changes it for every open chat on that provider."
+          ]
+        },
+        {
+          "id": "chat",
+          "label": "Just this chat",
+          "summary": "The popup sets a size for this chat only; settings stays the default for new chats.",
+          "pros": [
+            "Give one big job 1M without paying for it everywhere."
+          ],
+          "cons": [
+            "Two numbers that can disagree, which gets confusing: settings says 500k but this chat is 1M.",
+            "Needs a way to show a chat has its own size, and more building."
+          ]
+        },
+        {
+          "id": "both",
+          "label": "This chat, plus a default switch",
+          "summary": "Changes this chat, with a \"Use for new chats too\" tick.",
+          "pros": [
+            "Most flexible."
+          ],
+          "cons": [
+            "Most complicated popup; the most building and the most to explain."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Open chats",
+      "path": "Any open ChatGPT or OpenRouter chat, after the size is made smaller",
+      "headline": "If you shrink the size and an open chat is already bigger than that, what should happen?",
+      "today": "If you switch a chat to a model that can't hold it, the app asks first: summarize and switch, or stay. And any chat that fills up gets summarized automatically before its next reply.",
+      "checked": "Read the model-switch and automatic summary code on 2026-12-10.",
+      "problem": "Going from 1M to 250k while three chats hold 400k each means those chats no longer fit. Something has to give, and summarizing loses detail.",
+      "proposal": "Pick how the app handles chats that no longer fit.",
+      "options": [
+        {
+          "id": "auto",
+          "label": "Summarize on next message",
+          "recommended": true,
+          "summary": "The size changes right away. A chat that's too full summarizes itself the next time you send a message, using the existing \"summarizing\" card.",
+          "pros": [
+            "Same thing that already happens when a chat fills up, so nothing new to learn.",
+            "Works the same for one chat or ten; no pile of questions."
+          ],
+          "cons": [
+            "A chat you weren't looking at loses detail without you agreeing to it first. The divider in that chat shows where it happened."
+          ]
+        },
+        {
+          "id": "ask",
+          "label": "Ask in each chat",
+          "summary": "A too-full chat shows a notice asking whether to summarize now or go back to the bigger size.",
+          "pros": [
+            "Nothing is summarized without your OK."
+          ],
+          "cons": [
+            "A notice appears in every affected chat, and the settings page can't easily say which chats are affected.",
+            "More to build."
+          ]
+        },
+        {
+          "id": "warn",
+          "label": "Warn before saving",
+          "summary": "Picking a smaller size first says \"2 open chats are bigger than this and will be summarized\", with Change anyway / Cancel.",
+          "pros": [
+            "You know exactly what will happen before it does, in one place."
+          ],
+          "cons": [
+            "An extra step every time you shrink it, even when it's what you meant."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Context popup in a Claude Code chat, or a chat on a local model",
+      "headline": "In chats where the size can't be chosen here, what should the popup show?",
+      "today": "Claude Code chats choose their own size. Local models have a separate Context length setting under Assistant settings → Local models. The \"What the assistant was given\" popup already shows a Context window row reading \"Set by Claude Code\".",
+      "checked": "Read the size code and took a screenshot of the \"What the assistant was given\" popup on 2026-12-10.",
+      "problem": "A control that's there in some chats and gone in others can feel like a bug.",
+      "proposal": "Pick what the popup shows in those chats.",
+      "options": [
+        {
+          "id": "row",
+          "label": "A plain row instead",
+          "recommended": true,
+          "summary": "Show the size as a fact (\"Set by Claude Code\", or \"128k · change in Local models\" with a link).",
+          "pros": [
+            "The popup has the same shape in every chat; you always see what size you're on.",
+            "Matches the row \"What the assistant was given\" already uses."
+          ],
+          "cons": [
+            "A row you can't change in some chats."
+          ]
+        },
+        {
+          "id": "hide",
+          "label": "Hide it",
+          "summary": "No size section in those chats.",
+          "pros": [
+            "Shortest popup; nothing you can't use."
+          ],
+          "cons": [
+            "The popup's shape changes between chats, and nothing explains why."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Can the polish move or remove anything that's in the popup today?",
+      "today": "The popup holds: how much room is left, a choice of how the status bar shows it (a percentage or an exact count), Compact (with optional instructions), Clear and start over, and an (i) explainer.",
+      "checked": "Read the popup's code and took a screenshot of it on 2026-12-10.",
+      "problem": "A cleaner popup may mean the status-bar display choice moves to settings, or the explainer gets shorter. That changes where you'd find things.",
+      "proposal": "Set how far the polish may go.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep every control",
+          "recommended": true,
+          "summary": "Everything stays in the popup; only the look, order and spacing change, plus the new size control.",
+          "pros": [
+            "Nothing you use disappears."
+          ],
+          "cons": [
+            "The popup gets a little longer with the size control added."
+          ]
+        },
+        {
+          "id": "free",
+          "label": "Free to move things",
+          "summary": "The designs may move the status-bar percentage-or-count choice into settings, or trim the explainer.",
+          "pros": [
+            "Shorter, more focused popup."
+          ],
+          "cons": [
+            "Something you're used to finding there may move."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Status bar → context chip → Context popup",
+      "headline": "Anything you already picture for the new popup, or anything that bugs you about today's? (Skip if not.)",
+      "today": "The designs will start from the app's newer popups: \"What the assistant was given\", Claude Code preferences and Assistant settings.",
+      "checked": "Took screenshots of all three on 2026-12-10.",
+      "problem": "If you already have a picture in mind, the drawings should start from it.",
+      "proposal": "Write anything that should shape the drawings.",
+      "answer": "words",
+      "prompt": "e.g. the big number box feels empty; I want a bar instead of a percentage"
+    }
+  ]
+}

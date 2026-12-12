@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Steps 1, 1b, 2 and 3 are built on the unmerged branch session/90-pages-finish and Destin has tried them. Not on master, and not in any release. Step 4 (automations): screens drawn in the workbench against a fake backend (no working code yet). The build plan is settled.
-Next: Later: a one-time override of an automation's daily run limit, or changing the limit from the greyed Run now button (Destin, step4g deck 2026-11-14)
-Blocked: step 4 build waits on that deck.
+Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
+Next: Destin answers the five drawn screens; then build them, the assistant skill part, the real GitHub tests (need his yes), a phone device run for the wall, then the after-build walkthrough
+Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 

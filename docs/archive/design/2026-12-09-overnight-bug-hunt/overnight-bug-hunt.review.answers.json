@@ -1,0 +1,274 @@
+{
+ "deck": "overnight-bug-hunt-review",
+ "started": "2026-12-11T03:19:59.185Z",
+ "submitted": "2026-12-11T03:22:10Z",
+ "cur": 16,
+ "answers": {
+  "signin": {
+   "note": "just say \"failed\" instead of didnt finish.",
+   "t": 1796959219812,
+   "v": "other",
+   "seconds": 21,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "engine": {
+   "v": "yes",
+   "t": 1796959227442,
+   "seconds": 8,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "game": {
+   "v": "yes",
+   "t": 1796959237631,
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "game-lines": {
+   "ok": {
+    "4001": true,
+    "4002": true,
+    "4010": true,
+    "4011": true,
+    "4012": true,
+    "4013": true,
+    "4014": true,
+    "signin-title": true,
+    "signin-detail": true,
+    "engine-title": true,
+    "other": true,
+    "pass": true
+   },
+   "t": 1796959247290,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "also-approved": {
+   "v": "skip",
+   "seconds": 7,
+   "theme": "golden-sunbreak",
+   "zoom": 1,
+   "t": 1796959254703
+  },
+  "fix-visible": {
+   "ok": {
+    "fb75adc8f5": true,
+    "f010057ae7": true,
+    "fd0bcd2cca": true,
+    "fac18906c3": true,
+    "ff99e165bb": true,
+    "fb39957ed2": true,
+    "f4e5ddc663": true,
+    "f4c697016d": true
+   },
+   "t": 1796959264968,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-1": {
+   "ok": {
+    "f642186bc4": true,
+    "f7fa31c559": true,
+    "f2690d27db": true,
+    "f2d7c4e35d": true,
+    "f6006528ba": true,
+    "f67c99a2e0": true,
+    "f6fa20341b": true,
+    "f41e941ee2": true,
+    "f727a65eb5": true,
+    "f5e0469e28": true,
+    "f6a2df63cc": true,
+    "f7beff97e3": true,
+    "f04109de2c": true,
+    "f553745840": true,
+    "fbdbb756ae": true,
+    "fc1dbdd933": true
+   },
+   "t": 1796959274913,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-2": {
+   "ok": {
+    "f59d212989": true,
+    "f10ab934c7": true,
+    "f76867c2bb": true,
+    "f3d8e5413d": true,
+    "f6805c646b": true,
+    "fd40ed80f0": true,
+    "f2485fa3da": true,
+    "ff36ca5aca": true,
+    "f02b48e7aa": true,
+    "f1dc3c51e3": true,
+    "fb85bc0c7a": true,
+    "f284dfd759": true,
+    "f5333c7ca6": true,
+    "ff1f3f68c7": true,
+    "f20aac11e5": true,
+    "f72e1a7622": true,
+    "f2c890f43e": true,
+    "f9d35b7cf7": true,
+    "f192ea1c2b": true,
+    "f602eff165": true,
+    "fe79da8a3a": true,
+    "f1328af5fb": true,
+    "f764e91348": true,
+    "ff9a60abd5": true,
+    "f4018960da": true,
+    "fb4ff208a0": true
+   },
+   "t": 1796959287999,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-3": {
+   "ok": {
+    "ff1c3fc507": true,
+    "f96e8d622c": true,
+    "fd2a4e929d": true,
+    "f076844f5a": true,
+    "fae688290a": true,
+    "fc08dbc99f": true,
+    "febdb87f9a": true
+   },
+   "t": 1796959292868,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-4": {
+   "ok": {
+    "f9a0c52464": true,
+    "ff2f8d2efd": true,
+    "fdb78ed81a": true,
+    "f38c025ffe": true
+   },
+   "t": 1796959299808,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-5": {
+   "ok": {
+    "f7fb1bb39a": true,
+    "f40c5f8b84": true,
+    "f1d4d7ff38": true,
+    "fe3d7dbfd2": true,
+    "f17b713864": true
+   },
+   "t": 1796959302901,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-6": {
+   "ok": {
+    "f4345b38e7": true,
+    "fbfb2e9c0e": true,
+    "ff033b53f8": true,
+    "fbe86b450e": true,
+    "f6c6810d06": true,
+    "f850e01345": true,
+    "f18928673b": true
+   },
+   "t": 1796959305743,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-7": {
+   "ok": {
+    "fcd7a7beb0": true,
+    "fea814ca8a": true,
+    "f590de023b": true,
+    "f0648caee0": true,
+    "ff4dcb83b9": true,
+    "fbd1c233d7": true,
+    "fd38007f16": true,
+    "fee917da7c": true,
+    "f7188eac70": true
+   },
+   "t": 1796959310962,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-8": {
+   "ok": {
+    "fec8bf5d5d": true,
+    "f1afd9a4aa": true
+   },
+   "t": 1796959313372,
+   "v": "yes",
+   "seconds": 2,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-9": {
+   "ok": {
+    "fc2abefe20": true,
+    "f596f8f5a9": true,
+    "f61f53d75b": true,
+    "f7243a7102": true,
+    "f754a338fb": true
+   },
+   "t": 1796959319386,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-10": {
+   "ok": {
+    "fad3059ef1": true,
+    "f0ab0b9ed7": true,
+    "fbb53d509e": true,
+    "f660bba4e3": true
+   },
+   "t": 1796959325578,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "fix-11": {
+   "ok": {
+    "f9e5fcbb9c": true,
+    "fbe0960296": true,
+    "f2d4ab066a": true,
+    "f80583c545": true,
+    "ff2f9b3c32": true,
+    "f9028a8b8a": true,
+    "f7db10b39a": true,
+    "f268cb9e7d": true
+   },
+   "t": 1796959329981,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-11T03:16:56Z",
+  "branch": "session/overnight-bug-hunt",
+  "commit": "b6f71157ce7c54bef340bd173051df4fe263bd98",
+  "spec_sha256": "5c15e409a8616723d80d394a4f71204743c70b3917a1b6df22436920dae3526b",
+  "spec_dirty": false
+ }
+}

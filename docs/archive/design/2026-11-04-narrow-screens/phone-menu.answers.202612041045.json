@@ -1,0 +1,90 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-04T10:22:56.793Z",
+ "submitted": "2026-12-04T10:45:41Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "note": "can we try scaling down the text/dots a bit? then very very very slightly increasing hte gap between 3-line menu and session name?",
+   "t": 1796381140304,
+   "v": "no",
+   "seconds": 273,
+   "theme": "devils-garden"
+  },
+  "D-2": {
+   "v": "yes",
+   "t": 1796381140304,
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 2.7,
+     "y": 2,
+     "w": 15,
+     "h": 3.6,
+     "text": "replace with \"Youcoded\". also is this header styling/font/etc consistent with other menus?"
+    },
+    {
+     "pic": "the picture",
+     "x": 2.6,
+     "y": 7.9,
+     "w": 96,
+     "h": 11.3,
+     "text": "instead of two rows at the top, i want to try pinning the new session button and search bar at the bottom floating above the chat list (chats scroll under button).  i also want the height/width of the search bar to match the new session button.  and reduce the spacing/gap between the two"
+    },
+    {
+     "pic": "the picture",
+     "x": 32.1,
+     "y": 91.1,
+     "w": 26.5,
+     "h": 7.8,
+     "text": "dont think these quite match our usual card styling? we should try to match existing styling as much as possible. i think they're missing an outline? "
+    },
+    {
+     "pic": "the picture",
+     "x": 0.6,
+     "y": 83.5,
+     "w": 97.8,
+     "h": 5.4,
+     "text": "gap seems just slightly too big for my taste? unsure how we size gaps elsewhere so i could be wrong."
+    },
+    {
+     "pic": "the picture",
+     "x": 56.1,
+     "y": 94.4,
+     "w": 20.5,
+     "h": 3.6,
+     "text": "possible want to consider shrinking text and wrapping to two lines when name is too long. cant move icon though, "
+    }
+   ],
+   "seconds": 273,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-03T10:50:38Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "bb915a51147d9bd2b861dce5e4becd35e9abfcb2",
+  "spec_sha256": "1ca0bda9fcaee27c032832cd334ae1229ba6c7f88da54c9933c11af206468852",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5"
+  ]
+ }
+}

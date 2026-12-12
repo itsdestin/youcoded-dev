@@ -15,3 +15,6 @@ Next: plan it, starting from that groundwork.
 Blocked: nothing.
 
 Chats
+
+From the market gap review (2026-12-05)
+From the gap review: each chat its own working copy (G59); undo for the assistant's edits to ordinary files (G71); a "what changed" list with Put it back after each reply (G72); a screen to browse the saved history (G73). Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).

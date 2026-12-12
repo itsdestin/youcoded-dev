@@ -1,0 +1,49 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-03T10:39:05.237Z",
+ "submitted": "2026-12-03T10:42:14Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "note": "feel like the session name + dots need to move a smidge up still (margin between text and top should batch margin between dots and bottom. also gap between 3-line menu and text is still much too big. dots should move *slightly* further rightward relative to name text.",
+   "t": 1796294533850,
+   "v": "no",
+   "seconds": 38,
+   "theme": "devils-garden"
+  },
+  "D-2": {
+   "note": "no we should keep some lines, but use the right ones for youcoded menus with tapered edges and such. also the red status dot should be on the gear icon itself, not the outer container.",
+   "t": 1796294533850,
+   "v": "no",
+   "seconds": 38,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-03T10:38:32Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "71033c88c98600ea1d8ef8e745ada70cbc8c104b",
+  "spec_sha256": "c551ae7e5df6813d000381cd511ff11ebd9c221c23b586ae0714f1d2c934c39b",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5"
+  ]
+ }
+}

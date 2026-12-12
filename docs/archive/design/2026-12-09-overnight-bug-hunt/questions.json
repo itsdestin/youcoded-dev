@@ -1,0 +1,239 @@
+{
+ "title": "Overnight bug hunt \u2014 what needs your answer",
+ "key": "overnight-bug-hunt-questions",
+ "out": "overnight-bug-hunt.questions.html",
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "steps": [
+  {
+   "id": "land",
+   "words": true,
+   "surface": "The whole overnight branch",
+   "path": "App repo and marketplace repo, branch session/overnight-bug-hunt",
+   "headline": "How should the 177 overnight fixes reach the real app?",
+   "today": "177 fixes sit on two branches, untouched by master. 67 change nothing anyone can see. About 104 make a broken thing start working, which someone could notice. The report lists every one in plain words.",
+   "checked": "Checked this morning: commit counts read from both branches; the full check, Android tests and marketplace tests all passed on the final branch.",
+   "problem": "Nothing reaches users until it lands. Landing everything at once means about 104 small behaviour changes you have not looked at.",
+   "proposal": "Pick how much lands, and when. Whatever you pick, each landing still waits for a fresh review and GitHub's own checks first.",
+   "options": [
+    {
+     "id": "invisible-first",
+     "label": "Invisible now, rest after a skim",
+     "pros": [
+      "The 67 changes no one can see land right away; the workspace rules already allow that after review and checks.",
+      "You skim the ~104 noticeable ones in the report before they land."
+     ],
+     "cons": [
+      "Two landings instead of one.",
+      "The noticeable fixes wait until you have read the list."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "Land everything",
+     "pros": [
+      "Every fix reaches the next release.",
+      "One landing, one set of checks."
+     ],
+     "cons": [
+      "About 104 behaviour changes land without you seeing the list first."
+     ]
+    },
+    {
+     "id": "hold",
+     "label": "Hold everything",
+     "pros": [
+      "Nothing changes until you have time to look."
+     ],
+     "cons": [
+      "The branches fall further behind master each day, and merging gets harder."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "localhost",
+   "words": true,
+   "surface": "The assistant's built-in browser",
+   "path": "Typing an address like localhost:3000",
+   "headline": "Typing localhost:3000 now opens https \u2014 keep that, or open plain http for local addresses?",
+   "today": "Before tonight, typing localhost:3000 was refused as 'not a web address'. A fix now accepts it and opens https://localhost:3000, the same as any other typed address.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "Most local test servers (the ones developers start on their own computer) speak plain http, so https://localhost:3000 usually still fails to load. The user has to type http:// themselves.",
+   "proposal": "Choose what a typed local address should open.",
+   "options": [
+    {
+     "id": "http-local",
+     "label": "Plain http for local addresses",
+     "pros": [
+      "localhost:3000 just works, the way people expect.",
+      "Only addresses on your own computer get this; real websites still open over https."
+     ],
+     "cons": [
+      "One more rule about addresses for me to build and test.",
+      "A typo that happens to look local could open over plain http."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep-https",
+     "label": "Keep https for everything",
+     "pros": [
+      "One simple rule: every typed address opens over https.",
+      "Already built and checked."
+     ],
+     "cons": [
+      "localhost:3000 still usually fails until you type http:// in front."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "Bugs that need a message or a policy from you",
+   "intro": "Each of these is a real bug. Fixing it means new words on screen or a choice about behaviour, so the agents left them for you. Yes starts a fix; the wording is shown to you on the real screen before anything lands."
+  },
+  {
+   "id": "signin",
+   "words": true,
+   "surface": "Signing in to Claude",
+   "path": "The sign-in card shown while you finish signing in",
+   "headline": "When a Claude sign-in fails, should the card say so right away instead of spinning for 10 minutes?",
+   "today": "When you sign in to Claude, a card waits while you finish in the browser. If the sign-in fails, the app never notices; the card keeps waiting for the full 10 minutes.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "Someone whose sign-in failed sits looking at a spinner for 10 minutes with no idea anything went wrong.",
+   "proposal": "Yes: the card notices the failure and shows a short error with Try again. No: it stays as it is."
+  },
+  {
+   "id": "theme-hash",
+   "words": true,
+   "surface": "Community themes",
+   "path": "Theme updates in the theme library",
+   "headline": "Should changing a theme's colours count as an update, even though every installed theme would show 'update available' once?",
+   "today": "Each published theme has a fingerprint the app uses to spot updates. The fingerprint ignores the theme's nested settings, which include its colours.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "A theme author can change a theme's colours, and nobody who installed it is ever told there is an update.",
+   "proposal": "Choose whether to fix the fingerprint.",
+   "options": [
+    {
+     "id": "fix",
+     "label": "Fix it",
+     "pros": [
+      "Colour changes and other nested edits reach people as updates."
+     ],
+     "cons": [
+      "The first time, every installed theme shows 'update available' at once, even ones that did not change."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "pros": [
+      "No one sees a wave of update badges."
+     ],
+     "cons": [
+      "Theme authors' colour changes keep going unnoticed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "plaid",
+   "words": true,
+   "surface": "Money pages (bank connections)",
+   "path": "Adding a bank through Plaid",
+   "headline": "If the saved bank list can't be read, should the app warn you instead of replacing it?",
+   "today": "Connected banks are kept in a small file on your computer. If that file can't be read (damaged, or written by a newer version of the app), the next bank you add replaces the whole list.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "Someone adds one bank and silently loses every other bank connection.",
+   "proposal": "Yes: the app refuses to add the bank and says the saved list couldn't be read. No: it stays as it is."
+  },
+  {
+   "id": "keystore",
+   "words": true,
+   "surface": "Android app",
+   "path": "Saved API keys on the phone",
+   "headline": "Should I design what the phone does when its secure storage has a one-time glitch?",
+   "today": "The phone keeps saved API keys in its secure storage. If that storage glitches once, the app makes a second key, and the keys already saved can no longer be read.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "Someone's saved API keys stop working on the phone after a glitch they never saw, and they have to enter them again.",
+   "proposal": "Yes: I bring you a short design of what the phone should do when this happens. Two quick attempts were rejected because they quietly changed what phones do. No: leave it."
+  },
+  {
+   "id": "engine-card",
+   "words": true,
+   "surface": "Settings \u2192 Local models",
+   "path": "The engine card at the top of the Local models page",
+   "headline": "When the engine card can't load, should it show an error with Try again instead of nothing?",
+   "today": "The Local models page shows an engine card. If its first status check fails (for example on a phone with a shaky connection), the card just doesn't appear.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "The page looks like it has no engine section at all, with no hint that something failed or that trying again would help.",
+   "proposal": "Yes: the card shows the app's usual red error box with Try again. No: it stays as it is."
+  },
+  {
+   "id": "game-room",
+   "words": true,
+   "surface": "Games (Connect 4 and chess)",
+   "path": "An online game in progress",
+   "headline": "When the server closes a game room, should the game screen say why?",
+   "today": "The server closes a game room after 30 idle minutes, after 6 hours, when the game is taken over on another device, or when too many messages are sent. The game screen doesn't notice.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "The player is left on a game that silently stopped working, with no message.",
+   "proposal": "Yes: the game screen says the game ended and why. No: it stays as it is."
+  },
+  {
+   "id": "theme-preview",
+   "words": true,
+   "surface": "Theme builder",
+   "path": "Theme preview pictures",
+   "headline": "Should the theme preview tool refuse file paths outside the theme's folder?",
+   "today": "The tool that draws theme preview pictures accepts any file path it's given.",
+   "checked": "Checked this morning (2026-12-09) by reading the code on the overnight branch and the bug report the agents wrote.",
+   "problem": "Low risk: only your own theme files can feed it a path. A badly made theme could make it read a file outside the theme's folder.",
+   "proposal": "Yes: it refuses paths outside the theme's folder; nobody would see any change. No: leave it."
+  },
+  {
+   "id": "P-3",
+   "page": "Cleanup",
+   "intro": "Leftovers from the night. None of them affects the app; they just take up space. Deleting can't be undone, so I asked."
+  },
+  {
+   "id": "cleanup",
+   "words": true,
+   "surface": "Workspace leftovers",
+   "path": "Git's temporary shelf and the shared app folder",
+   "headline": "Which leftovers should I delete?",
+   "today": "16 entries from tonight sit on git's shared shelf for unsaved changes. 22 temporary copies of the code sit in the shared app folder. They hold copies of fixes that are now committed on the branch. Separately, one shelf entry from another session (f364cd83, 'clearfix-src') disappeared overnight, most likely used by that session itself.",
+   "checked": "Checked this morning: listed the shelf and the code copies; the files they change are the files tonight's committed fixes change.",
+   "problem": "They clutter the shelf other sessions use and take up disk space. Deleting them can't be undone.",
+   "proposal": "Pick what to delete. The other session's missing entry is only mentioned, not touched: it can be brought back with git stash apply f364cd83 if anyone needs it.",
+   "options": [
+    {
+     "id": "stash",
+     "label": "The 16 shelf entries",
+     "pros": [
+      "The shelf other sessions use is clean again."
+     ],
+     "cons": [
+      "Can't be undone. The fixes they hold are already on the branch."
+     ]
+    },
+    {
+     "id": "copies",
+     "label": "The 22 code copies",
+     "pros": [
+      "Frees disk space in the shared app folder."
+     ],
+     "cons": [
+      "Can't be undone. The fixes they hold are already on the branch."
+     ]
+    }
+   ],
+   "pick": "several"
+  }
+ ]
+}

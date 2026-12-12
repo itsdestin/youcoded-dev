@@ -12,6 +12,10 @@ node scripts/shoot/shoot.mjs --all                        everything
 node scripts/shoot/shoot.mjs --check                      open every screen once (light); exit 1 on a miss
 ```
 
+**`--page`** also saves each screen as `<theme>.html` beside its picture: one still web page (the
+screen's elements and styling, pictures and fonts packed in, all code removed — `freeze.mjs`), for a
+review deck's edit-the-words-on-the-real-screen step (`scripts/ui-review/deck/AUTHORING.md`).
+
 **Which code:** `--worktree`, `--before` and `--after` take a worktree name (`ui-review-infra`),
 a branch that has a worktree, or a folder — a checkout, or a workspace worktree (`.` from its
 root). `master` means the shared checkout exactly as it sits on disk (it may be behind, or not
@@ -174,6 +178,8 @@ guide is `scripts/ui-review/tester-kit.md`.
   marker it writes (`desktop/.dev-instances/<offset>.json`, naming its own live pid). The
   installed app never runs run-dev.sh, so it can never be attached to. `back` and `save` are
   refused there (a real app cannot be reset).
+  With several dev windows from one checkout, set `YC_DEV_OFFSET=<offset>` (the number you gave `run-dev.sh --offset`) so
+  `explore` and `shoot --dev` attach to YOUR window instead of whichever marker sorts first.
 
 # journeys — the core paths, replayed on every renderer change
 

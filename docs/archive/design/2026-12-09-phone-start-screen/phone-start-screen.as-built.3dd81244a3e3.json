@@ -1,0 +1,156 @@
+{
+  "title": "Phone start screen: open into a fresh chat",
+  "key": "phone-start-screen",
+  "out": "phone-start-screen.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I understood",
+      "intro": "Mark what holds and what does not. Anything I got wrong, say so in the note.",
+      "stage": "understanding"
+    },
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "Open the phone app with no chat open, or close your last chat",
+      "headline": "On phones, the No active session page goes away and you land in what looks like an empty new chat.",
+      "changed": "Today the phone shows No active session with the mascot and New session / Resume session buttons. Instead you would see a blank chat with the message box at the bottom, ready to type, like the Claude or Gemini apps.",
+      "notice": "Opening the app with nothing open, and closing your last chat, both drop you into this fresh chat.",
+      "picture": "today-returning.png",
+      "caption": "Today: what a phone shows with no chat open",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-2",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "The fresh chat",
+      "headline": "You still pick the folder and model, but right on that screen, not in a separate form.",
+      "changed": "Folder and model become small choices sitting with the message box, already filled with what you used last. You only touch them when you want something different.",
+      "notice": "Most of the time you just type. The New session form with Start session goes away on phones.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "Wherever the phone layout shows",
+      "headline": "This is for the phone layout only; the computer's start screen stays as it is.",
+      "changed": "The phone layout shows in the Android app and on any screen narrower than a phone-sized window (a phone browser connected to your computer, or a very narrow computer window).",
+      "notice": "A normal-width computer window keeps today's start screen with its New session form.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "What it should do",
+      "intro": "A few choices about how it behaves. The look comes next, as drawings.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "The fresh chat's message box",
+      "headline": "When does the chat actually start?",
+      "today": "You press New session, fill in the form, press Start session, wait for it to start, then type.",
+      "checked": "Read the phone start screen code and photographed it in the practice app, 2026-12-09.",
+      "problem": "That is three steps and a wait before you can say anything, which is what makes it feel unlike a chat app.",
+      "proposal": "Type your first message and send it; the chat starts with that message. The app already does this when you type into a past chat to reopen it.",
+      "options": [
+        {
+          "id": "on-send",
+          "label": "Start on send",
+          "recommended": true,
+          "summary": "Type first; sending starts the chat with your message.",
+          "pros": ["Feels like Claude or Gemini: open, type, send.", "No Start button."],
+          "cons": ["Your first reply takes a few seconds longer while the assistant starts.", "If starting fails, your message must be kept so you can retry."]
+        },
+        {
+          "id": "on-button",
+          "label": "Keep a Start button",
+          "summary": "Looks like a chat, but you still press Start before typing.",
+          "pros": ["Nothing changes about how chats start."],
+          "cons": ["Still a step and a wait before you can type.", "Looks like a chat but does not act like one."]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "The Resume session button",
+      "headline": "Where does reopening a past chat go?",
+      "today": "Below New session there is a Resume session button. Past chats are also listed in the ☰ menu under Previous sessions.",
+      "checked": "Photographed the phone start screen and the ☰ menu in the practice app, 2026-12-09.",
+      "problem": "A fresh chat has no obvious place for a Resume button, and the ☰ menu already does the same job.",
+      "proposal": "Drop the Resume session button on phones. Past chats stay one tap away in the ☰ menu.",
+      "options": [
+        {
+          "id": "menu-only",
+          "label": "Menu only",
+          "recommended": true,
+          "summary": "Remove the button; use the ☰ menu.",
+          "pros": ["A cleaner screen.", "One place for past chats, the same as when a chat is open."],
+          "cons": ["Someone who never opens the ☰ menu may not find past chats."]
+        },
+        {
+          "id": "recent",
+          "label": "Show recent chats",
+          "summary": "The empty middle lists your last few chats to tap.",
+          "pros": ["Past chats are visible right away."],
+          "cons": ["The screen looks less like a fresh chat.", "Repeats what the ☰ menu shows."]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "The very first time someone opens the app",
+      "headline": "What does a brand-new user see the first time?",
+      "today": "First-timers get Start your first session, a one-line explanation of what a session is, and the form. The guided tour points at that form.",
+      "checked": "Photographed the first-time screen at phone size in the practice app, 2026-12-09.",
+      "problem": "If everyone else gets a fresh chat, a separate first-time form makes the very first impression the clunkier one.",
+      "proposal": "First-timers get the same fresh chat, with a short welcome line in the empty middle. The tour points at the folder and model choices instead.",
+      "picture": "today-first.png",
+      "caption": "Today: the first-time screen on a phone",
+      "options": [
+        {
+          "id": "same",
+          "label": "Same fresh chat",
+          "recommended": true,
+          "summary": "One screen for everyone; a welcome line the first time.",
+          "pros": ["The first thing a new user does is the thing they will always do."],
+          "cons": ["Less room to explain what a folder is the first time."]
+        },
+        {
+          "id": "keep-first",
+          "label": "Keep first-time form",
+          "summary": "The fresh chat only after the first chat exists.",
+          "pros": ["Keeps the explanation and tour exactly as they are."],
+          "cons": ["Two different start screens to learn."]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Phone start screen",
+      "path": "Anything else",
+      "headline": "How do you picture it? Anything from other apps you want copied or avoided?",
+      "answer": "words",
+      "prompt": "Optional. Skip it if the drawings can come first.",
+      "today": "Nothing is drawn yet. The next round shows two to four drawn designs to pick between.",
+      "checked": "No designs exist yet, 2026-12-09.",
+      "problem": "Drawings made without your picture of it in mind may all miss.",
+      "proposal": "Anything you write here shapes the drawings."
+    }
+  ]
+}

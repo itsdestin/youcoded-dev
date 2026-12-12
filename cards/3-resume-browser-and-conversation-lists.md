@@ -2,7 +2,7 @@
 id: 3
 title: Past conversations: browse, search and organize
 stage: planning
-priority: P3
+priority: P2
 tags: chat-data, resume-browser, feature
 branch: 3-resume-browser-and-conversation-lists
 roadmap: chat-data: Resume browser and conversation lists: eight clarity gaps.
@@ -46,3 +46,6 @@ Search gaps: three things search cannot find or answer. (a) The Resume browser s
 
 From the 2026-10-16 document sweep
 - Chat search phase 3 is unbuilt: digests, the open-conversation marker and the "open" filter (today it answers "cannot be determined yet"). Source: docs/active/specs/2026-08-05-chat-search-design.md
+
+From the market gap review (2026-12-05)
+Raise priority: finding a phrase inside a past chat comes first (G11, card it at higher priority). Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).

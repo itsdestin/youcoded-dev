@@ -11,14 +11,16 @@ area: Chat
 side: both
 platform: Desktop only
 vision: chat.steer.permissions, chat.converse.native
-work: session/66-passwordless-admin
+work: session/66-passwordless-admin, session/66-search-root, session/66-image-cache-sweep
 ---
 Progress
-Done: 2026-11-12: Edit tool quote/dash fallback and picture re-shrink after a model switch LANDED (app PR #736); both proven by tests only.
-Next: DECIDED by Destin on the wave-2 deck 2026-11-12 (docs/active/design/2026-11-12-wave-2): NO Skip Permissions option for local/OpenRouter chats; drop item (e). Other items unchanged.
-Blocked: Nothing for the admin part. Other items wait on a decision about splitting the card.
+Done: Harness review 2026-12-07 merged (app PR #816, dc756d92e): empty-old_string Edit refused, UTF-8 Bash/Grep output, cut Reads no longer remembered as served, capacity refusals no longer spend the helper budget, Glob skips venv/__pycache__; lookups in one step now run together. (c) normalisation already shipped in d8d04af8c
+Next: Remaining items: (a), (b), (d), (e), (f) leftovers, and the 2026-12-07 additions (g)-(j)
+Blocked: Nothing
 
 Chats
+- 2026-11-18 session/66-image-cache-sweep: chat started
+- 2026-11-18 session/66-search-root: chat started
 - 2026-10-19 session/66-passwordless-admin: chat started
 
 From the old roadmap (native-harness › tools, status confirmed, seen on desktop, last checked 2026-08-12)
@@ -39,3 +41,10 @@ From the 2026-10-16 document sweep
 - Bare Grep/Glob should not start from a huge non-git home folder; default to the project root (the 180-second deadline already shipped, #562). Sources: docs/active/specs/2026-08-17-search-scope-and-timeout-design.md, docs/active/plans/2026-08-17-search-scope-timeout-chunk-a.md
 - An `rm` command analyzer, and retiring the stale `PermissionOverrides` categories. Source: docs/active/investigations/2026-08-09-native-skip-permissions.md
 - Decide whether the native permission clocks (root ask: no timeout; helper ask: 5 minutes) should match the 2-hour Claude Code policy. Source: docs/archive/specs/2026-07-30-permission-ask-timeout-design.md
+
+From the 2026-12-07 harness review
+- (c) shipped: the normalisation pass (curly quotes, Unicode dashes, non-breaking and trailing spaces) landed in d8d04af8c. Still open for small models: (g) and (h) below.
+- (g) Several edits to one file in one step: today each change is a separate Edit call, each re-checked. Pi takes an array of edits matched against the original file; OpenCode offers apply_patch for GPT models.
+- (h) Catch back-and-forth stuck loops: the repeated-call check trips only when the SAME call repeats back to back, so "Read → same failing Edit → Read → same failing Edit" runs until the step limit. Wanted: trip when one failing call repeats within a short window (harness-session.ts, runOneTool's doom-loop check).
+- (i) WebFetch reads every page as UTF-8, so Latin-1 or Shift-JIS pages come back garbled (net-guard.ts readBodyCapped; the code already notes this); wanted: honour the page's declared character set.
+- (j) Web page fetches still run one at a time: reads and searches in one step now run together, but WebFetch was left out because in Ask first two fetches of one new website would show two cards. Wanted: run them together once that case asks once.

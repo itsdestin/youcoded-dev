@@ -13,8 +13,8 @@ vision: chat.converse.cloud
 work: session/11-claude-direct-controls
 ---
 Progress
-Done: Round-3: notices above message box yes; reaches phones = land; long notices put the button under the text (his note, built). He finds the settings-repair wording and button confusing
-Next: his answer on new wording
+Done: 11(b) checked 2026-12-11 (iPhone Claude Code test run, session 89): already fixed on master. A locked settings.json at launch is retried once in the background 5 s later with a 10 s wait and logged (launch-settings-chores.ts, SETTINGS_RETRY_LOCK_WAIT_MS); the launch attempt keeps its 3 s wait on purpose so the window is not held back. Pinned by tests/launch-settings-chores.test.ts. Nothing left to do for (b).
+Next: remaining faults on this card
 Blocked: Nothing blocks the shipped part. Needs a real Android, Windows and Mac run to confirm the rest.
 
 See also #15: 11(e) and 15(h) both say the recorded Claude Code screens the tests replay go stale, so a reworded prompt in a newer Claude Code breaks the app without failing a test.

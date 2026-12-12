@@ -1,0 +1,1406 @@
+{
+  "title": "Local models on an external drive",
+  "key": "external-drive-models",
+  "out": "external-drive-models.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "after",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "retired": {},
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I found",
+      "intro": "Tested on this computer with copies of a tiny model, not your drive. Mark what holds and what does not.",
+      "stage": "understanding"
+    },
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "Your two linked models on the SanDisk are missing from the app only because of the app's own list, not the engine.",
+      "changed": "The engine already follows a link to a model file or a model folder and can load it. The app's list skips links, so Qwen3.5-9B and Qwen3.8-27B never show up.",
+      "notice": "Fixing the list alone would make both appear and work, with nothing else changed.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "The engine only looks one folder deep, so split models and drafter files tucked in sub-folders are invisible to it today.",
+      "changed": "Your qwen4-35b model sits in qwen4-35b/UD-Q6_K_XL/, two folders down. The engine's own search never reaches it. But the app can name each model's exact file to the engine, and I confirmed the engine then loads it from any depth, any folder, including names with spaces.",
+      "notice": "The app would search your folders itself and hand the engine a list, instead of relying on the engine's own one-folder search.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "A folder holding several models, like your small folder, shows up today as ONE model named after the folder.",
+      "changed": "The engine treats any folder as one model and silently uses the first file in it. Your small folder has five models, so four would be hidden and the one shown would be called 'small'.",
+      "notice": "With the app naming each file itself, each of the five shows as its own model with its own name.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "Vision files would be matched to models by name, and a folder with one model and one vision file is paired automatically.",
+      "changed": "In your small folder, Qwen3.5-9B-mmproj-F16.gguf goes with Qwen3.5-9B-Q8_0.gguf, and so on. In qwen27 there is one model and one mmproj-F16.gguf, so they pair. When the app cannot tell which vision file belongs to which model, it pairs none rather than guess.",
+      "notice": "A model only offers image reading when its vision file is clearly its own.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Models list",
+      "headline": "When the drive is unplugged, its models vanish today with no explanation.",
+      "changed": "The app reads a missing drive as an empty folder. Your two linked models would also become broken links, which the engine skips quietly.",
+      "notice": "Something should say the drive is not connected instead. How it looks is decided later on drawings.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "A model that is still downloading in another tool, like flash-next (part 1 of 4 so far), is shown as incomplete and cannot be picked.",
+      "changed": "The app already refuses to offer a split model until every part is there. It would show it as incomplete with how many parts exist, and no Resume button, because the app did not start that download.",
+      "notice": "You see it is coming, and it becomes usable on its own once the last part lands.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-7",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "This is built on today's engine and checked again on the newer one, without bundling the engine upgrade.",
+      "changed": "Everything above was tested on the engine the app ships (b10665). The newer engine (card 300) is downloading here and will get the same tests before anything is built.",
+      "notice": "This work does not change which engine you run; that stays its own decision.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "What it should do",
+      "intro": "The scope: what is in this piece of work and what waits.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "How should you tell the app where your models are?",
+      "today": "There is one models folder, set by the app (a hidden folder in your home folder). No screen lets you change it. It is shown, read-only, under Advanced.",
+      "checked": "Read in the code on today's master (engine-config.ts, EngineCard.tsx), 7 Dec 2026.",
+      "problem": "Models of 30 to 110 GB often live on another drive. Today the only way in is making links by hand, which most people cannot do, and which the app does not even read.",
+      "proposal": "Let you add more folders. The app's own folder stays; your SanDisk folder is added beside it, and every model found in either is listed.",
+      "options": [
+        {
+          "id": "add-folders",
+          "label": "Add several folders",
+          "recommended": true,
+          "pros": [
+            "Your SanDisk, the card at /mnt/sdcard and the app's own folder can all be used at once.",
+            "Nothing moves; your files stay where they are.",
+            "Matches how big model libraries really get spread across drives."
+          ],
+          "cons": [
+            "A list of folders to manage instead of one setting.",
+            "The same model in two folders needs to be shown once, not twice (I would handle that)."
+          ]
+        },
+        {
+          "id": "move-one",
+          "label": "Change the one folder",
+          "summary": "Keep a single models folder but let you point it somewhere else.",
+          "pros": [
+            "Simplest screen: one folder, one Change button."
+          ],
+          "cons": [
+            "Models already in the old folder disappear from the list.",
+            "Unplugging that drive leaves you with no local models at all.",
+            "Your models are already split across two drives, so this would not cover you."
+          ]
+        },
+        {
+          "id": "links-only",
+          "label": "Only follow links",
+          "summary": "Fix the list so links work, and add nothing else.",
+          "pros": [
+            "Smallest change; your two links start working."
+          ],
+          "cons": [
+            "Anyone else has to learn to make links in a terminal.",
+            "Still blind to models two folders deep and to folders with several models."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Download",
+      "headline": "Where should models you download from the app go?",
+      "today": "Every download goes into the app's own folder on your computer's main drive.",
+      "checked": "Read in the code on today's master (model-manager.ts, downloadDirFor), 7 Dec 2026.",
+      "problem": "A 100 GB download fills the main drive even if you want it on the SanDisk, and moving it after is slow and manual.",
+      "proposal": "One of your folders is marked as where new downloads go. It starts as the app's own folder; you can switch it to the SanDisk.",
+      "options": [
+        {
+          "id": "one-target",
+          "label": "One chosen folder",
+          "recommended": true,
+          "pros": [
+            "Set once; every later download lands on the drive you want.",
+            "No extra question each time you download."
+          ],
+          "cons": [
+            "If that drive is unplugged, downloads need to fall back or stop (I would stop and say why, never quietly switch drives)."
+          ]
+        },
+        {
+          "id": "ask-each",
+          "label": "Ask each time",
+          "pros": [
+            "Every download can go to a different drive."
+          ],
+          "cons": [
+            "One more step on every download, even for people with one folder."
+          ]
+        },
+        {
+          "id": "app-only",
+          "label": "Always the app's folder",
+          "summary": "Downloads stay as today; only reading from other folders is added.",
+          "pros": [
+            "No change to downloads at all."
+          ],
+          "cons": [
+            "Big downloads still fill your main drive."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → a model's Delete button",
+      "headline": "Should Delete work on models in folders you added?",
+      "today": "Every model row has a Delete button that removes its files from disk, after you confirm.",
+      "checked": "Read in the code and seen on the Local models screen (shoot, 7 Dec 2026).",
+      "problem": "Files in your own folders may be shared with other tools you use. A Delete that only says the model's name could remove something you did not expect, on a drive you did not think of.",
+      "proposal": "Keep Delete everywhere, but for models outside the app's own folder the confirmation names the drive, the folder and the size, and lists every file it will remove.",
+      "options": [
+        {
+          "id": "delete-named",
+          "label": "Delete, clearly named",
+          "recommended": true,
+          "pros": [
+            "You can still free space on the drive from the app.",
+            "You see exactly which files go before anything happens."
+          ],
+          "cons": [
+            "One more line to read in the confirmation."
+          ]
+        },
+        {
+          "id": "hide-only",
+          "label": "Hide, never delete",
+          "summary": "Models in your folders get Hide instead of Delete; files are never touched.",
+          "pros": [
+            "The app can never remove a file it did not download."
+          ],
+          "cons": [
+            "Freeing space means using the file manager.",
+            "Two different buttons for what looks like the same kind of row."
+          ]
+        },
+        {
+          "id": "same-as-today",
+          "label": "Same as today",
+          "pros": [
+            "Nothing new to learn."
+          ],
+          "cons": [
+            "The confirmation does not say which drive the files are on."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models, and the model picker in a chat",
+      "headline": "When the drive is unplugged, should the app keep listing its models?",
+      "today": "They simply disappear from Local models and the chat model picker.",
+      "checked": "Read in the code (cache-scan.ts treats a missing folder as empty), 7 Dec 2026.",
+      "problem": "You cannot tell 'the drive is unplugged' from 'my models are gone', and a chat set to one of those models has nothing to explain why it stopped.",
+      "proposal": "The app remembers what was on each folder. While the drive is away its models stay listed but greyed out with 'SanDisk SSD is not connected', and come back by themselves when you plug it in.",
+      "options": [
+        {
+          "id": "remember",
+          "label": "Keep them, greyed out",
+          "recommended": true,
+          "pros": [
+            "You see at once what is missing and why.",
+            "A chat using one of them can say 'plug in SanDisk SSD' instead of failing vaguely."
+          ],
+          "cons": [
+            "Rows you cannot use stay on screen while the drive is away."
+          ]
+        },
+        {
+          "id": "folder-note",
+          "label": "One note, models hidden",
+          "summary": "Hide the models, but the folder itself says 'not connected'.",
+          "pros": [
+            "The list only shows what works right now."
+          ],
+          "cons": [
+            "You do not see which models went with it.",
+            "The chat picker has nothing to say about the missing model."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "Should this work also use the separate speed-up (drafter) files beside your models?",
+      "today": "Your qwen4-35b and flash-next folders hold separate mtp- files that can speed up writing. The app ignores separate files like these; it only uses the speed-up when it is built into the model file itself.",
+      "checked": "Read in the code (quant-parser.ts sets mtp- files aside; mtp-fallback.ts uses built-in heads only), and listed on your drive, 7 Dec 2026.",
+      "problem": "Those files take 2 to 4 GB and do nothing in YouCoded today.",
+      "proposal": "Leave them out of this work and file them as their own item. They change speed and memory use, which needs its own testing on several machines.",
+      "options": [
+        {
+          "id": "later",
+          "label": "Separate item, later",
+          "recommended": true,
+          "pros": [
+            "This work stays about finding and showing models, and ships sooner.",
+            "The speed-up gets its own measurements before anyone relies on it."
+          ],
+          "cons": [
+            "The drafter files keep doing nothing for a while."
+          ]
+        },
+        {
+          "id": "now",
+          "label": "Include it now",
+          "pros": [
+            "Your two big models could get faster as part of this."
+          ],
+          "cons": [
+            "More to test, more ways a model can fail to load; this work takes noticeably longer."
+          ]
+        }
+      ],
+      "resolved": "You asked whether this is underway elsewhere. It is not: I filed it as its own later item, and this work only keeps drafter files out of the model list."
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models on Windows, Mac and phone",
+      "headline": "Which devices should get this first?",
+      "today": "Local models run on Windows, Mac and Linux computers. A phone cannot run them; it can only manage a computer's models from a distance.",
+      "checked": "Read in the code and card 177 (the phone hides this page), 7 Dec 2026.",
+      "problem": "Picking a folder needs the computer's own folder chooser, which a phone managing the computer from elsewhere does not have.",
+      "proposal": "Windows, Mac and Linux all get adding folders and the unplugged state. A phone managing a computer sees the folders and their status, but adding a folder is done on the computer.",
+      "options": [
+        {
+          "id": "computers-all",
+          "label": "All computers; phone views",
+          "recommended": true,
+          "pros": [
+            "The same feature on every computer from day one.",
+            "No typing of folder paths on a phone."
+          ],
+          "cons": [
+            "From a phone you cannot add a folder; you do it at the computer.",
+            "Windows and Mac folder choosers and drive detection can only be checked on those machines; I can test Linux here."
+          ]
+        },
+        {
+          "id": "linux-first",
+          "label": "Linux first",
+          "pros": [
+            "Everything can be tested here before it ships."
+          ],
+          "cons": [
+            "Windows and Mac users wait for a second round."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "One test only you can do",
+      "intro": "I cannot safely fake a drive being pulled out, so this one needs your hands.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "Local models",
+      "path": "A chat using a model from the SanDisk",
+      "headline": "Once it is built, will you unplug the SanDisk once while a test copy of the app is using a model from it?",
+      "today": "Nobody knows what the engine does if the drive is pulled out while a model from it is loaded. It may keep working from memory, or crash and restart.",
+      "checked": "Not testable from here: faking it needs administrator access and would not behave like a real unplug. Checked 7 Dec 2026.",
+      "problem": "Without the real test, I can only guess what you would see, and the app's message for it could be wrong.",
+      "proposal": "I run a separate test copy of the app (never your everyday one), start a chat on a SanDisk model, and ask you to pull the drive. Yes adds this to the testing; No leaves it untested and says so.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Yes, I will unplug it",
+          "recommended": true,
+          "pros": [
+            "The message you see is written from what really happens.",
+            "Takes a couple of minutes, in the test copy only."
+          ],
+          "cons": [
+            "Unplugging a drive that is being read is not ideal for it; I would make sure nothing is being written to it at the time."
+          ]
+        },
+        {
+          "id": "no",
+          "label": "No, leave it",
+          "pros": [
+            "No risk to the drive at all."
+          ],
+          "cons": [
+            "What happens on an unplug mid-chat stays unknown."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-8",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "If you already picture how this should look, describe it here.",
+      "answer": "words",
+      "prompt": "Optional. Skip it and I will draw two to four designs for you to pick from.",
+      "today": "Folders are not shown anywhere except one read-only line under Advanced.",
+      "checked": "Seen on the Local models screen (shoot, 7 Dec 2026).",
+      "problem": "Layout is decided on drawings, but anything you already have in mind saves a round.",
+      "proposal": "Anything you write here shapes the designs I draw next."
+    },
+    {
+      "id": "P-4",
+      "page": "How it looks",
+      "intro": "Pick one drawing for each screen. They use the app's own rows and buttons.",
+      "stage": "design"
+    },
+    {
+      "id": "D-1",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Without a Download here button, how do you choose where downloads go?",
+      "today": "The card you picked had a Download here button on every folder except the one downloads already go to.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You asked to remove that button, so the card needs another way to choose the download folder.",
+      "proposal": "A round tick beside each folder: the ticked folder is where new downloads go.",
+      "options": [
+        {
+          "id": "radio",
+          "label": "A tick on each folder",
+          "picture": "pics/card-radio.png",
+          "recommended": true,
+          "summary": "Each folder has a round tick at its left; the ticked one gets the Downloads go here label.",
+          "pros": [
+            "One press, right on the folder you mean."
+          ],
+          "cons": [
+            "A row of ticks may not say what it is for until you read the label."
+          ],
+          "reuse": {
+            "from": [
+              "Round tick (radio)",
+              "Pill",
+              "Outlined buttons"
+            ],
+            "new": [
+              "Tick on a folder row"
+            ]
+          }
+        },
+        {
+          "id": "select",
+          "label": "One choice at the foot",
+          "picture": "pics/card-select.png",
+          "summary": "A line under the folders reads New downloads go to, with a drop-down of your folders.",
+          "pros": [
+            "Says in words exactly what it changes."
+          ],
+          "cons": [
+            "One more line, and the choice sits apart from the folders."
+          ],
+          "reuse": {
+            "from": [
+              "Drop-down (select)",
+              "Pill",
+              "Outlined buttons"
+            ],
+            "new": [
+              "Download-folder line"
+            ]
+          }
+        }
+      ],
+      "resolved": "Redrawn as you marked: Add model folder sits under the folder list, then a Default download location heading with a full-width drop-down of your folders. Shown on the next page.",
+      "past": "You picked its own card, and on the drawings asked for a full-width Add folder and no Download here button."
+    },
+    {
+      "id": "D-2",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "Settings → Local models → Installed, with the drive unplugged",
+      "headline": "How should a drive's models look while it is unplugged?",
+      "today": "Models on an unplugged drive vanish from the list with no explanation.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You chose to keep them listed, greyed out, so you know they still exist.",
+      "proposal": "Keep each one in its place, dimmed, with a small note saying the drive is not connected.",
+      "options": [
+        {
+          "id": "per-row",
+          "label": "Dimmed rows",
+          "picture": "pics/per-row.png",
+          "summary": "Each model stays where it was, dimmed, with no buttons and a note on why.",
+          "pros": [
+            "Nothing moves when you unplug; you see exactly which models are away."
+          ],
+          "cons": [
+            "Nine dimmed rows take as much room as nine working ones."
+          ],
+          "recommended": true,
+          "reuse": {
+            "from": [
+              "Model row card",
+              "Pill with a dot"
+            ],
+            "new": [
+              "Dimmed state"
+            ]
+          }
+        },
+        {
+          "id": "folded",
+          "label": "One folded row",
+          "picture": "pics/folded.png",
+          "summary": "The drive's models fold into one row saying the drive is not connected, which opens to show them.",
+          "pros": [
+            "Short list; one clear line for the whole drive."
+          ],
+          "cons": [
+            "The models move into a fold and back each time you unplug and plug in."
+          ],
+          "reuse": {
+            "from": [
+              "Fold row (opens inside itself)"
+            ],
+            "new": [
+              "Drive-away row"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-3",
+      "words": true,
+      "visual": true,
+      "surface": "Local models",
+      "path": "A model on the drive → Delete",
+      "headline": "Where should Delete ask before removing a model from a drive?",
+      "today": "Delete asks inside the model's row: a red notice with the size, then Keep or Delete model.",
+      "checked": "Drawn in the app's own parts in a test copy, 7 Dec 2026; read in LocalModelsSection.tsx and EngineCard.tsx.",
+      "problem": "You chose that Delete names the drive and lists the files, since they live outside the app's own folder.",
+      "proposal": "Keep today's ask inside the row and add the drive's name and the file list to it.",
+      "options": [
+        {
+          "id": "in-row",
+          "label": "In the row",
+          "picture": "pics/in-row.png",
+          "summary": "Today's ask, in the row, now naming the drive and each file.",
+          "pros": [
+            "Works like every other Delete in this list."
+          ],
+          "cons": [
+            "A long file list makes the row tall."
+          ],
+          "recommended": true,
+          "reuse": {
+            "from": [
+              "Delete confirm in the row",
+              "Red notice",
+              "Keep and Delete buttons"
+            ],
+            "new": [
+              "Drive name and file list"
+            ]
+          }
+        },
+        {
+          "id": "popup",
+          "label": "A popup",
+          "picture": "pics/popup.png",
+          "summary": "A popup over the list asks, with the files listed.",
+          "pros": [
+            "Harder to press by accident; room for a long list."
+          ],
+          "cons": [
+            "The only Delete on this screen that opens a popup."
+          ],
+          "reuse": {
+            "from": [
+              "Popup",
+              "Keep and Delete buttons"
+            ],
+            "new": [
+              "Delete-from-drive popup"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Local models",
+      "headline": "Defaults and smaller behaviours",
+      "calls": [
+        {
+          "id": "r1",
+          "call": "Downloads keep going to this computer until you choose another folder.",
+          "why": "Nothing changes for anyone who never adds a folder.",
+          "more": {
+            "today": "Every download goes to the app's own folder.",
+            "problem": "A new folder could quietly become the download target.",
+            "change": "The download folder only moves when you press Download here on a folder."
+          }
+        },
+        {
+          "id": "r2",
+          "call": "On the phone the folder list is shown, without its buttons.",
+          "why": "You chose that the phone only views.",
+          "more": {
+            "today": "The phone shows the computer's model list.",
+            "problem": "Adding a folder from the phone would name a folder on the computer you cannot see.",
+            "change": "Folders, sizes and the not-connected note show; Add folder, Remove and Download here do not."
+          }
+        },
+        {
+          "id": "r3",
+          "call": "Removing a folder only stops the app listing it; no file is touched.",
+          "why": "Remove and Delete must never be confused.",
+          "more": {
+            "today": "There is one folder and no Remove.",
+            "problem": "Remove sitting beside Delete could read as deleting the drive's models.",
+            "change": "Remove takes the folder off the list. Its files stay on the drive, and adding it back lists them again."
+          }
+        },
+        {
+          "id": "r4",
+          "call": "Speed-up (drafter) and vision helper files in an added folder are never listed as models.",
+          "why": "They are helpers, not models you can chat with.",
+          "more": {
+            "today": "The download list already hides them.",
+            "problem": "Your SanDisk folders hold mtp- files that would otherwise show as small fake models.",
+            "change": "The same check runs on every added folder."
+          }
+        },
+        {
+          "id": "r5",
+          "call": "This computer comes first, then added folders in the order you added them.",
+          "why": "A fixed order means nothing jumps around.",
+          "more": {
+            "today": "There is one folder.",
+            "problem": "An order by name or size would move a drive's models when it is plugged in.",
+            "change": "The list keeps the order you built it in."
+          }
+        },
+        {
+          "id": "r6",
+          "call": "A folder with no models in it shows as 0 models and changes nothing else.",
+          "why": "Adding an empty folder, or a wrong one, should be harmless.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "A wrong folder could look like an error.",
+            "change": "It reads 0 models, and you can remove it."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-5",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for, in your own words. Tick it, or press the pencil to change it.",
+      "stage": "before"
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "What you asked for",
+      "calls": [
+        {
+          "id": "ask",
+          "call": "Your SanDisk models show up and work in the app.",
+          "why": "The app lists every model in the folders you add and the engine can load them.",
+          "more": {
+            "today": "Only models in the app's own folder show; your two linked ones are missing.",
+            "problem": "Your library lives on the drive.",
+            "change": "Every model in an added folder is listed and can be picked in chat."
+          },
+          "decided": "Let YouCoded use local models stored on an external drive"
+        },
+        {
+          "id": "folders",
+          "call": "You can add several model folders.",
+          "why": "A Model folders card above Models, with Add model folder under the list.",
+          "more": {
+            "today": "There is one folder, named in small print.",
+            "problem": "You keep models in more than one place.",
+            "change": "Add as many folders as you like; each shows its drive name, path and how many models it holds."
+          },
+          "decided": "add-folders"
+        },
+        {
+          "id": "target",
+          "call": "New downloads go to one folder you choose.",
+          "why": "A Default download location drop-down under the folder list.",
+          "more": {
+            "today": "Downloads always go to the app's own folder.",
+            "problem": "You may want big downloads to land on the drive.",
+            "change": "Pick any of your folders in the drop-down; This computer until you change it."
+          },
+          "decided": "default download location"
+        },
+        {
+          "id": "unplug",
+          "call": "An unplugged drive's models stay listed, dimmed.",
+          "why": "Each keeps its place, greyed, with a SanDisk SSD not connected note and no buttons.",
+          "more": {
+            "today": "They vanish with no word.",
+            "problem": "You could think they were deleted.",
+            "change": "They come back to normal the moment the drive is plugged in."
+          },
+          "decided": "remember"
+        },
+        {
+          "id": "delete",
+          "call": "Delete names the drive and lists the files.",
+          "why": "A popup asks first, listing each file and its size.",
+          "more": {
+            "today": "Delete asks inside the row and names only the size.",
+            "problem": "Files on your drive are outside the app's folder; you should see exactly what goes.",
+            "change": "The popup names SanDisk SSD and each file, and its red button gives the total size."
+          },
+          "decided": "popup"
+        },
+        {
+          "id": "where",
+          "call": "It works on every computer; the phone only views.",
+          "why": "Desktop on Windows, Mac and Linux; the phone shows the list without folder buttons.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "A phone cannot reach a drive plugged into the computer.",
+            "change": "Same screen everywhere; the phone hides Add, Remove and the drop-down."
+          },
+          "decided": "computers-all"
+        }
+      ]
+    },
+    {
+      "id": "P-6",
+      "page": "Every screen that changed",
+      "intro": "Each screen as it will look. Open one large; drag on it to comment on a part.",
+      "stage": "before"
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "visual": false,
+      "calls": [
+        {
+          "id": "s1",
+          "call": "The Model folders card",
+          "why": "New, above Models.",
+          "more": {
+            "today": "The folder was a line of small print inside Advanced.",
+            "problem": "There was nowhere to add a folder.",
+            "change": "Folders, Add model folder, then the download drop-down."
+          },
+          "picture": "pics/folders-final.png",
+          "visual": true
+        },
+        {
+          "id": "s2",
+          "call": "Models on an unplugged drive",
+          "why": "Dimmed in place, with a note.",
+          "more": {
+            "today": "They disappeared.",
+            "problem": "You could not tell they still existed.",
+            "change": "Greyed rows with SanDisk SSD not connected."
+          },
+          "picture": "pics/per-row.png",
+          "visual": true
+        },
+        {
+          "id": "s3",
+          "call": "Delete on a drive model",
+          "why": "A popup.",
+          "more": {
+            "today": "Delete asked inside the row.",
+            "problem": "It did not say which drive or files.",
+            "change": "A popup naming the drive and each file."
+          },
+          "picture": "pics/popup.png",
+          "visual": true
+        }
+      ],
+      "context": true
+    },
+    {
+      "id": "P-7",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen, in order.",
+      "stage": "before"
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "What happens when you add a folder",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "b1",
+          "call": "You press Add model folder and pick a folder in your computer's own folder window.",
+          "why": "Nothing is copied or moved.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "Moving 100+ GB of models would take hours and fill your disk.",
+            "change": "The app only remembers where the folder is."
+          }
+        },
+        {
+          "id": "b2",
+          "call": "The app looks through the folder, including folders inside it, for model files.",
+          "why": "Helper files (speed-up drafters, vision files) are set aside, not listed.",
+          "more": {
+            "today": "The app looks only one level deep, in its own folder.",
+            "problem": "Your drive keeps models in sub-folders.",
+            "change": "Every level is searched; a vision file is matched to its model by name."
+          }
+        },
+        {
+          "id": "b3",
+          "call": "Each model found is written into the engine's settings file with its full location.",
+          "why": "The engine then loads it straight from the drive.",
+          "more": {
+            "today": "The engine only sees its own folder.",
+            "problem": "Models outside it could not be loaded.",
+            "change": "Each model gets a line telling the engine where it lives. That file is checked before it is saved, as today, so one bad line cannot stop every model."
+          }
+        },
+        {
+          "id": "b4",
+          "call": "When the drive is unplugged, the app keeps the list it saw last and marks those models away.",
+          "why": "Nothing is removed from your settings.",
+          "more": {
+            "today": "They vanish.",
+            "problem": "Plugging in again should just work.",
+            "change": "Plugging in brings them back with no action from you."
+          }
+        },
+        {
+          "id": "b5",
+          "call": "A download goes into the folder chosen as the default download location.",
+          "why": "The same checks as today: size, free space, file fingerprint.",
+          "more": {
+            "today": "Downloads always go to the app's folder.",
+            "problem": "You chose one folder for downloads.",
+            "change": "A download to the drive is checked for free space on the drive, not on this computer."
+          }
+        },
+        {
+          "id": "b6",
+          "call": "The list of folders is kept on each computer, never synced.",
+          "why": "A drive path on one computer means nothing on another.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "A synced path could point at a missing drive on your other machine.",
+            "change": "Each computer keeps its own folders."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-8",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking. Tick or change each.",
+      "stage": "before"
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "c1",
+          "call": "A model with the same name in two folders is listed once, from the first folder.",
+          "why": "Two identical rows would be confusing.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "The engine needs one name per model.",
+            "change": "The first folder in your list wins; the other copy is ignored, not deleted."
+          }
+        },
+        {
+          "id": "c2",
+          "call": "If the default download folder is unplugged, downloading asks you to plug it in or pick another.",
+          "why": "A download must never land somewhere you did not choose.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "The drive may be away when you press Download.",
+            "change": "Download shows a notice naming the drive, with a button to choose another folder."
+          }
+        },
+        {
+          "id": "c3",
+          "call": "Removing a folder needs no confirmation.",
+          "why": "It deletes nothing, and adding it back restores the list.",
+          "more": {
+            "today": "Nothing to compare.",
+            "problem": "An extra question for a harmless action slows you down.",
+            "change": "Remove takes it off the list at once."
+          }
+        },
+        {
+          "id": "c4",
+          "call": "The two linked models now missing from your list come back through your SanDisk folder, not through the links.",
+          "why": "Adding the folder covers them.",
+          "more": {
+            "today": "The app skips links.",
+            "problem": "Links can point anywhere and break silently.",
+            "change": "Links are still skipped; add the folder the link points to."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-9",
+      "page": "Checks",
+      "intro": "The checks I suggest for this build. Switch any off, or comment to add something to it.",
+      "stage": "before"
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Checks I will run",
+      "calls": [
+        {
+          "id": "k1",
+          "call": "A fresh reviewer reads the finished code.",
+          "why": "Looks for anything that would break or lose files.",
+          "result": "run",
+          "check": "code-review",
+          "more": {
+            "does": "A separate assistant that did not write the code reads every change and lists problems.",
+            "why": "This touches the engine's settings file and deletes files on a drive, both hard to undo."
+          }
+        },
+        {
+          "id": "k2",
+          "call": "Every row you approved is traced to what was built.",
+          "why": "Nothing you asked for goes missing.",
+          "result": "run",
+          "more": {
+            "does": "Each request row is matched to the built screen or behaviour, or named as dropped with why.",
+            "why": "Six requests and several marked changes on the drawings."
+          }
+        },
+        {
+          "id": "k3",
+          "call": "A fresh grader compares the built screens with the approved drawings.",
+          "why": "Catches drift between the design and the build.",
+          "result": "run",
+          "more": {
+            "does": "Another assistant sees only the drawings and screenshots of the build and lists differences.",
+            "why": "The folder card changed twice; easy to build an older version."
+          }
+        },
+        {
+          "id": "k4",
+          "call": "The done gate checks this walkthrough is complete.",
+          "why": "The work is not finished until it passes.",
+          "result": "run",
+          "more": {
+            "does": "A script checks every request has a result and you changed nothing in the after-walkthrough.",
+            "why": "Always on."
+          }
+        },
+        {
+          "id": "k5",
+          "call": "A test copy loads one of your SanDisk models, read-only.",
+          "why": "Proves the engine really loads from the drive.",
+          "result": "run",
+          "more": {
+            "does": "A test copy of the app (never your real one) adds the SanDisk folder and sends one message to a small model on it. No file on the drive is changed.",
+            "why": "The core promise of this work."
+          }
+        },
+        {
+          "id": "k6",
+          "call": "A newcomer tries the screen with no help.",
+          "why": "Finds wording or steps that confuse someone new.",
+          "result": "skip",
+          "more": {
+            "does": "An assistant with no background tries to add a folder and choose a download location.",
+            "why": "Off unless you want it: the screen is small and you have shaped it closely."
+          }
+        }
+      ]
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "v1",
+          "call": "Unplug the SanDisk once while a test copy is using a model from it.",
+          "why": "You agreed to this earlier; I cannot pull the drive myself.",
+          "result": "todo",
+          "more": {
+            "does": "You unplug the drive while a reply is being written, then plug it back in.",
+            "why": "Checks the app says the drive went away instead of freezing."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-10",
+      "page": "What you asked for, and what you got",
+      "intro": "Each thing you asked for, and what was built. Tick it, or press the pencil to change it.",
+      "stage": "after"
+    },
+    {
+      "id": "A-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {
+          "id": "ask",
+          "call": "Your SanDisk models show up and work.",
+          "why": "A test copy of the app listed 8 models from your SanDisk folder, loaded the smallest (Qwen3.5 2B) and it answered. Nothing was copied off the drive.",
+          "from": "W-1/ask"
+        },
+        {
+          "id": "folders",
+          "call": "A Model folders card above Models.",
+          "why": "Built as you drew it: folders, full-width Add model folder, then Default download location.",
+          "from": "W-1/folders"
+        },
+        {
+          "id": "target",
+          "call": "New downloads go to the folder you choose.",
+          "why": "The drop-down sets it; a download to the drive checks free space on the drive.",
+          "from": "W-1/target"
+        },
+        {
+          "id": "unplug",
+          "call": "An unplugged drive's models stay listed, dimmed.",
+          "why": "They keep their place with a not connected label. While this screen is open it checks every 4 seconds, so plugging the drive in brings them back within seconds.",
+          "from": "W-1/unplug"
+        },
+        {
+          "id": "delete",
+          "call": "Delete on a drive model opens a popup.",
+          "why": "It names the drive and lists each file and its size. In a test it removed exactly those files and nothing else.",
+          "from": "W-1/delete"
+        },
+        {
+          "id": "where",
+          "call": "It works on every computer; the phone only views.",
+          "why": "The phone shows the folder list without Add, Remove or the drop-down. Tested on Linux; Windows and Mac were not run here.",
+          "from": "W-1/where"
+        }
+      ]
+    },
+    {
+      "id": "P-11",
+      "page": "Every screen that changed",
+      "intro": "The built screens beside the drawings you approved. Open one large; drag on it to comment on a part.",
+      "stage": "after"
+    },
+    {
+      "id": "A-2",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "s1",
+          "call": "The Model folders card",
+          "why": "As drawn.",
+          "picture": "pics/built-folders.png",
+          "before": "pics/folders-final.png",
+          "visual": true,
+          "from": "W-2/s1"
+        },
+        {
+          "id": "s2",
+          "call": "Models on an unplugged drive",
+          "why": "As drawn: dimmed, with a not connected label, no buttons.",
+          "picture": "pics/built-unplugged-row.png",
+          "before": "pics/per-row.png",
+          "visual": true,
+          "from": "W-2/s2"
+        },
+        {
+          "id": "s3",
+          "call": "Delete on a drive model",
+          "why": "As drawn.",
+          "picture": "pics/built-delete-popup.png",
+          "before": "pics/popup.png",
+          "visual": true,
+          "from": "W-2/s3"
+        },
+        {
+          "id": "s4",
+          "call": "An unplugged folder in the folder list",
+          "why": "New: an amber Not connected label on the folder. Remove still works.",
+          "picture": "pics/built-unplugged-folder.png",
+          "visual": true,
+          "new": true
+        },
+        {
+          "id": "s5",
+          "call": "When the download folder's drive is unplugged",
+          "why": "New: a notice above Models with a Download to drop-down to pick another folder.",
+          "picture": "pics/built-download-notice.png",
+          "visual": true,
+          "new": true
+        }
+      ]
+    },
+    {
+      "id": "P-12",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen, in order.",
+      "stage": "after"
+    },
+    {
+      "id": "A-3",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "What happens when you add a folder",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "b1",
+          "call": "Add model folder opens your computer's own folder window; nothing is copied or moved.",
+          "why": "Only where the folder is gets remembered.",
+          "from": "W-3/b1"
+        },
+        {
+          "id": "b2",
+          "call": "The app searches the folder and folders inside it, up to 5 levels deep.",
+          "why": "A huge drive cannot freeze the app. If a folder is cut short, or a model has # or ; in its path, the folder says: Some models here couldn't be listed.",
+          "from": "W-3/b2"
+        },
+        {
+          "id": "b3",
+          "call": "Each model gets a line in the engine's settings with its full location.",
+          "why": "A bad path is skipped, never written, so it cannot stop other models.",
+          "from": "W-3/b3"
+        },
+        {
+          "id": "b4",
+          "call": "An unplugged drive's models are remembered, never removed.",
+          "why": "A drive pulled in the middle of a read no longer wipes the remembered list.",
+          "from": "W-3/b4"
+        },
+        {
+          "id": "b5",
+          "call": "Downloads go to the chosen folder, with free space checked there.",
+          "why": "A slow drive no longer freezes the app while a download writes to it.",
+          "from": "W-3/b5"
+        },
+        {
+          "id": "b6",
+          "call": "Each computer keeps its own folder list; it is never synced.",
+          "why": "A drive path on one computer means nothing on another.",
+          "from": "W-3/b6"
+        }
+      ]
+    },
+    {
+      "id": "P-13",
+      "page": "Choices I made",
+      "intro": "Things you could notice that were decided without asking. Tick or change each.",
+      "stage": "after"
+    },
+    {
+      "id": "A-4",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "c1",
+          "call": "A model in two folders is listed once, from the first folder.",
+          "why": "The other copy is left alone, not deleted.",
+          "from": "W-4/c1"
+        },
+        {
+          "id": "c2",
+          "call": "If the download folder's drive is unplugged, a notice shows straight away with a drop-down to pick another folder.",
+          "why": "Planned as a notice only when you press Download; showing it early saves a failed press.",
+          "from": "W-4/c2"
+        },
+        {
+          "id": "c3",
+          "call": "Remove asks nothing and deletes nothing.",
+          "why": "Adding the folder back restores the list.",
+          "from": "W-4/c3"
+        },
+        {
+          "id": "c4",
+          "call": "Linked models are still skipped; your SanDisk folder covers them.",
+          "why": "Links can point anywhere and break silently.",
+          "from": "W-4/c4"
+        },
+        {
+          "id": "n1",
+          "call": "An empty folder counts as not connected only on a removable drive.",
+          "why": "Anywhere else an empty folder just says 0 models."
+        },
+        {
+          "id": "n2",
+          "call": "Deleting from an unplugged drive is refused: plug it in first.",
+          "why": "Otherwise it would have said deleted and done nothing."
+        },
+        {
+          "id": "n3",
+          "call": "Add model folder refuses a whole drive's top, your home folder, or a folder inside one already listed.",
+          "why": "Those would scan everything on the disk or list models twice."
+        },
+        {
+          "id": "n4",
+          "call": "Remove waits while a model from that folder is answering or downloading.",
+          "why": "Removing it mid-answer would cut the answer off."
+        },
+        {
+          "id": "n5",
+          "call": "If the files on the drive change between opening the popup and pressing Delete, nothing is deleted and the list refreshes.",
+          "why": "You only ever delete what you were shown."
+        }
+      ]
+    },
+    {
+      "id": "P-14",
+      "page": "Checks",
+      "intro": "What each check showed, then what is left for you.",
+      "stage": "after"
+    },
+    {
+      "id": "A-5",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "k1",
+          "call": "A fresh reviewer read the finished code.",
+          "why": "Found 8 problems, none that could delete the wrong file; all fixed (next list).",
+          "result": "pass",
+          "check": "code-review",
+          "from": "W-5/k1"
+        },
+        {
+          "id": "k2",
+          "call": "Every row you approved traced to what was built.",
+          "why": "Every request on page one has a built row above.",
+          "result": "pass",
+          "from": "W-5/k2"
+        },
+        {
+          "id": "k3",
+          "call": "A fresh grader compared the build with your drawings.",
+          "why": "All built; three worked a little differently, all fixed or listed under Choices.",
+          "result": "pass",
+          "from": "W-5/k3"
+        },
+        {
+          "id": "k4",
+          "call": "The done gate.",
+          "why": "It can only run once you submit this deck; I run it straight after and tell you the result.",
+          "result": "unclear",
+          "from": "W-5/k4"
+        },
+        {
+          "id": "k5",
+          "call": "A test copy loaded a SanDisk model, read-only.",
+          "why": "Qwen3.5 2B answered \"pong\" straight from the drive. Nothing on the drive changed.",
+          "result": "pass",
+          "from": "W-5/k5"
+        }
+      ]
+    },
+    {
+      "id": "A-6",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
+      "calls": [
+        {
+          "id": "w1",
+          "call": "The folder card, unplugged rows and delete popup",
+          "why": "As drawn and approved.",
+          "built": "as planned"
+        },
+        {
+          "id": "w2",
+          "call": "Plugging a drive back in shows within seconds while Settings is open",
+          "why": "Settings now rechecks folders every 4 seconds while it is open.",
+          "built": "adjusted"
+        },
+        {
+          "id": "w3",
+          "call": "The search inside a folder stops at 5 levels",
+          "why": "A full drive could otherwise freeze the app; a note shows when it was cut short.",
+          "built": "adjusted"
+        },
+        {
+          "id": "w4",
+          "call": "The unplugged-download notice shows straight away",
+          "why": "Showing it early saves a Download press that would fail.",
+          "built": "adjusted"
+        }
+      ]
+    },
+    {
+      "id": "A-7",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Found in review",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "Every message re-read every added drive, which could pause sending.",
+          "why": "Fixed: drives are read only when a model is not already known."
+        },
+        {
+          "id": "f2",
+          "call": "A drive pulled mid-read could wipe the dimmed models.",
+          "why": "Fixed: a broken read keeps the remembered list."
+        },
+        {
+          "id": "f3",
+          "call": "A download to a stalling drive could freeze the app.",
+          "why": "Fixed: downloads no longer wait on the drive."
+        },
+        {
+          "id": "f4",
+          "call": "Opening Settings read each drive several times.",
+          "why": "Fixed: read once and shared."
+        },
+        {
+          "id": "f5",
+          "call": "A resumed download could land in the wrong folder.",
+          "why": "Fixed."
+        },
+        {
+          "id": "f6",
+          "call": "A vision file could pair with the wrong model.",
+          "why": "Fixed: it must match the model's name."
+        },
+        {
+          "id": "f7",
+          "call": "The engine's settings were rewritten for no reason after it started.",
+          "why": "Fixed."
+        },
+        {
+          "id": "f8",
+          "call": "The delete popup could list different files than were deleted.",
+          "why": "Fixed: nothing is deleted unless the files still match."
+        }
+      ]
+    },
+    {
+      "id": "A-8",
+      "words": true,
+      "surface": "Local models",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "v1",
+          "call": "Unplug the SanDisk once while a test copy is using a model from it.",
+          "why": "I cannot pull the drive myself.",
+          "result": "todo",
+          "from": "W-6/v1"
+        },
+        {
+          "id": "v2",
+          "call": "Press Add model folder and pick your SanDisk folder.",
+          "why": "It opens your computer's folder window, which I cannot click in a test.",
+          "result": "todo"
+        }
+      ]
+    }
+  ]
+}

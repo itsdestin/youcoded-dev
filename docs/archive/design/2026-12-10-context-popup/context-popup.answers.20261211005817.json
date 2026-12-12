@@ -1,0 +1,64 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T00:51:59.881Z",
+ "submitted": "2026-12-11T00:58:17Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true,
+    "explain": true
+   },
+   "t": 1796950696455,
+   "v": "skip",
+   "seconds": 14,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "these somehow all got meaningfully worse compared to your last round.",
+   "t": 1796950696455,
+   "v": "skip",
+   "seconds": 14,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T00:51:59Z",
+  "branch": "session/context-popup-polish",
+  "commit": "adf6b92e1c3570d069758e74caa5400e1124744e",
+  "spec_sha256": "392492797985a7d7ef9f3208945aee5007ce46cf1a1bdf4ed64a6c411aab748d",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live",
+   "explain"
+  ]
+ }
+}

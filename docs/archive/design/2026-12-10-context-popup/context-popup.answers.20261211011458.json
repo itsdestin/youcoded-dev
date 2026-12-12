@@ -1,0 +1,62 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:10:44.213Z",
+ "submitted": "2026-12-11T01:14:58Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796951697372,
+   "v": "skip",
+   "seconds": 34,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "dont like the context used display in any of these. i kinda like ring more than the others, but its far too bust/repetitive",
+   "t": 1796951697372,
+   "v": "other",
+   "seconds": 34,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:10:43Z",
+  "branch": "session/context-popup-polish",
+  "commit": "18cc56ff969127c40fdf164fa9cc08ba8427bdb0",
+  "spec_sha256": "d9351c4241eea6f647bdbfffd3bc66dce82b062a84c59b732dcfc917171f8bf4",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}
