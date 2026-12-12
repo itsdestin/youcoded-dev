@@ -1,0 +1,382 @@
+{
+ "title": "Chats and projects on every device: the road to switching it on",
+ "key": "mesh-sync-road-to-on",
+ "out": "mesh-sync.road-to-on.html",
+ "build": "before",
+ "runs": {
+  "today": "../../../../scratch/pc3-shots"
+ },
+ "labels": {
+  "today": "Built app"
+ },
+ "themes": [
+  "meadow-mist"
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "page": "Where we are",
+   "intro": "A person installs the app on two devices. Each row is one step. Tick it if I have it right; use the pencil if it is wrong. The grey line under each says whether it works for a normal person."
+  },
+  {
+   "id": "J-1",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "Today, a normal person cannot do any of this: every step is behind a hidden switch",
+   "calls": [
+    {
+     "id": "on",
+     "call": "Nothing shows. The Devices row in Settings stays hidden until a hidden file is added to the app's data folder. No setting creates it.",
+     "why": "Works only for us. Nobody else can turn it on.",
+     "picture": "images-road-to-on/j-list.png"
+    },
+    {
+     "id": "pair",
+     "call": "Add a device on one, join on the other (scan or type a code, check the matching number). Screens are built and approved.",
+     "why": "Built, but two devices cannot find each other in a normal app: the connection address only exists in test mode."
+    },
+    {
+     "id": "first",
+     "call": "A single device can start its own set before anything is paired.",
+     "why": "Built, test mode only. Approved by you."
+    },
+    {
+     "id": "chats",
+     "call": "One chat list shows chats from all your devices, and a chat from another device can be read.",
+     "why": "Screens built and approved. Chats only flow in test mode.",
+     "picture": "images-road-to-on/j-resume.png"
+    },
+    {
+     "id": "watch",
+     "call": "Watch a chat running on another device, see its device chip, move it here, continue when that device is off.",
+     "why": "Screens built and approved. Test mode only.",
+     "picture": "images-road-to-on/j-chip.png"
+    },
+    {
+     "id": "proj",
+     "call": "A chat whose project is not here: continue without it, or turn on sync for that project and copy it.",
+     "why": "Built and approved. Project files move only in test mode."
+    },
+    {
+     "id": "wifi",
+     "call": "Devices on the same wifi connect straight to each other.",
+     "why": "Built, test mode only. The firewall prompt and phone permission screens were never decided."
+    },
+    {
+     "id": "gh",
+     "call": "Existing GitHub chat sync switches to this system when the app updates.",
+     "why": "Written and tested alone. Not connected to the app yet."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "J-2",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "What is not built, and was never designed",
+   "calls": [
+    {
+     "id": "list",
+     "call": "Seeing which projects sync on this device, and turning sync off for one.",
+     "why": "Never designed. Drawn on the next page."
+    },
+    {
+     "id": "keep",
+     "call": "What happens to a project's files here when you turn sync off.",
+     "why": "Never decided. Losing files is the risk."
+    },
+    {
+     "id": "holder",
+     "call": "What the device that already holds a project sees when another device starts syncing it.",
+     "why": "Never designed."
+    },
+    {
+     "id": "roll",
+     "call": "How the whole thing is switched on for people.",
+     "why": "Today: a hidden file. Your earlier answer: one release, on for everyone when the app updates."
+    },
+    {
+     "id": "rehearse",
+     "call": "A real rehearsal on two real computers over the internet.",
+     "why": "Not done. Only practice copies on one machine."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "p2",
+   "page": "Questions",
+   "intro": "Four questions. The pictures come first; the questions follow."
+  },
+  {
+   "id": "D-0",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "Drawings for the questions below (not built)",
+   "calls": [
+    {
+     "id": "a",
+     "call": "Synced projects as a group at the bottom of the Devices popup",
+     "why": "Computer, then phone. Each project has Stop syncing.",
+     "picture": "images-road-to-on/a.png"
+    },
+    {
+     "id": "brow",
+     "call": "Or: its own row in Settings under Devices",
+     "why": "Computer, then phone.",
+     "picture": "images-road-to-on/b-row.png"
+    },
+    {
+     "id": "bpage",
+     "call": "The page that row opens",
+     "why": "Same list as the other drawing.",
+     "picture": "images-road-to-on/b-page.png"
+    },
+    {
+     "id": "stop",
+     "call": "Pressing Stop syncing asks what to do with the files",
+     "why": "Main button keeps them. Computer, then phone.",
+     "picture": "images-road-to-on/stop.png"
+    },
+    {
+     "id": "note",
+     "call": "The notice on a device that already holds the project",
+     "why": "Stays until you press Dismiss, like the device notices you approved.",
+     "picture": "images-road-to-on/note.png"
+    },
+    {
+     "id": "early",
+     "call": "An early-access switch in Settings, off to start",
+     "why": "Computer, then phone.",
+     "picture": "images-road-to-on/early.png"
+    }
+   ],
+   "gallery": true,
+   "context": true
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "How should this reach people?",
+   "today": "Hidden for everyone. You decided one release, on for everyone when the app updates. We have not tried it on two real computers over the internet.",
+   "problem": "Switching on for everyone at once means any loss or bug reaches all of them, and a chat or project that never comes back cannot be fixed afterwards.",
+   "proposal": "Ship it in the app but off, with an early-access switch in Settings. People who flip it join. Once it has run well, one later release turns it on for everyone, as you decided.",
+   "options": [
+    {
+     "id": "toggle",
+     "label": "Early-access switch first, then everyone",
+     "pros": [
+      "A problem reaches only people who chose it",
+      "We learn on real devices before it is automatic"
+     ],
+     "cons": [
+      "One extra step before everyone gets it",
+      "A new setting to word and draw"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "On for everyone at the update",
+     "pros": [
+      "Exactly what you decided before",
+      "Nothing to explain"
+     ],
+     "cons": [
+      "Any lost chat or project reaches everyone at once",
+      "No way for people to say no"
+     ]
+    },
+    {
+     "id": "file",
+     "label": "Keep it hidden until we say",
+     "pros": [
+      "Nothing changes for anyone"
+     ],
+     "cons": [
+      "Nobody outside us can try it",
+      "Real rehearsal stays limited to our machines"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "Where do you see which projects sync here, and turn sync off?",
+   "today": "Nowhere. The only way to start sync for a project is from a chat whose project is missing, and there is no way to stop it.",
+   "problem": "Someone who synced a project by accident, or no longer wants it on their phone, has no way out.",
+   "proposal": "A list of synced projects with Stop syncing on each. A project that is not synced would also show Start syncing there, so you can begin from the project, not only from a chat.",
+   "options": [
+    {
+     "id": "devices",
+     "label": "Inside the Devices popup",
+     "pros": [
+      "One place for everything about your devices",
+      "No new row in Settings"
+     ],
+     "cons": [
+      "Devices popup gets long with many projects"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "row",
+     "label": "Its own row in Settings",
+     "pros": [
+      "Room for a long list",
+      "Easy to find by name"
+     ],
+     "cons": [
+      "One more row in Settings",
+      "Hidden for a person who has no second device unless we hide it too"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "When you stop syncing a project, what happens to its files on this device?",
+   "today": "Not decided. Nothing can be stopped today.",
+   "problem": "Removing files is the one step here that can lose work. Keeping them wastes disk space but loses nothing.",
+   "proposal": "Ask every time, with 'keep the files here' as the main button. Other devices always keep theirs.",
+   "options": [
+    {
+     "id": "ask",
+     "label": "Ask, keep is the main button",
+     "pros": [
+      "You choose, and the safe choice is the easy one"
+     ],
+     "cons": [
+      "One more question each time"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "label": "Always keep the files",
+     "pros": [
+      "Cannot lose anything",
+      "No question"
+     ],
+     "cons": [
+      "Space is never given back",
+      "No way to clean up from the app"
+     ]
+    },
+    {
+     "id": "remove",
+     "label": "Always remove them here",
+     "pros": [
+      "Frees the space at once"
+     ],
+     "cons": [
+      "Easy to lose work by accident",
+      "Unsaved changes are gone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "When another device starts syncing a project this device holds, what do you see?",
+   "today": "Nothing is shown. The files are simply taken by the other device.",
+   "problem": "A person could wonder why the computer got busy, or why a project is being copied, with nothing to explain it.",
+   "proposal": "One notice that stays until Dismiss, in the same style as the device notices you approved.",
+   "options": [
+    {
+     "id": "notice",
+     "label": "A notice until Dismiss",
+     "pros": [
+      "No surprise",
+      "Same as other device notices"
+     ],
+     "cons": [
+      "One more notice to read"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "none",
+     "label": "Nothing",
+     "pros": [
+      "No interruption"
+     ],
+     "cons": [
+      "Unexplained activity"
+     ]
+    },
+    {
+     "id": "ask",
+     "label": "Ask first",
+     "pros": [
+      "You are in control"
+     ],
+     "cons": [
+      "Blocks the other device until you answer",
+      "Breaks the frictionless sync you asked for"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "page": "Defaults you can change",
+   "intro": "I will build these unless you change one. Nothing here needs an answer."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Chats and projects on every device",
+   "path": "From a fresh install to two synced devices",
+   "headline": "Defaults I would use",
+   "calls": [
+    {
+     "id": "d1",
+     "call": "Early-access wording: 'Early access: chats and projects on every device. Off by default.' Wording is edited last.",
+     "why": "Only matters if you pick the switch."
+    },
+    {
+     "id": "d2",
+     "call": "The connection through the internet is built into the normal app, so two devices can find each other with no setup.",
+     "why": "Needed before anyone outside us can pair."
+    },
+    {
+     "id": "d3",
+     "call": "Same-wifi direct connection stays off in the first release.",
+     "why": "It needs a firewall prompt and a phone permission nobody has designed. Internet connection covers it."
+    },
+    {
+     "id": "d4",
+     "call": "Projects and chats start flowing as soon as a second device is paired, with no extra switches.",
+     "why": "The hidden test switches go away."
+    },
+    {
+     "id": "d5",
+     "call": "The GitHub-to-new switch-over runs once, when early access is turned on, and tells you once what changed.",
+     "why": "Existing chats need no moving."
+    },
+    {
+     "id": "d6",
+     "call": "On a phone the list and the stop popup look the same, in one column.",
+     "why": "Drawn above."
+    }
+   ],
+   "context": true
+  }
+ ]
+}
