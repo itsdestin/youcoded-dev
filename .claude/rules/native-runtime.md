@@ -48,7 +48,7 @@ verify:
   - test: youcoded/desktop/tests/native-host-session.test.ts
   - test: youcoded/desktop/tests/native-send.test.tsx
   - test: youcoded/desktop/tests/native-home.test.ts
-  - test: youcoded/desktop/tests/session-namer.test.ts
+  - test: youcoded/desktop/tests/naming-a-chat.test.ts
   - test: youcoded/desktop/tests/ai-providers.test.ts
   - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/permission-engine.test.ts

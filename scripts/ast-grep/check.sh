@@ -314,7 +314,7 @@ fi
 # 2026-09-16 (u8, sound-preview.test.ts): +1 for select-preset-calls-playpreview (a select
 #   handler whose audition is separated from the save by a comment, the right sequence quoted
 #   only in a comment).
-# 2026-09-16 (u9, specialist-delegation-ledger.test.ts): +2 for ledger-single-mutatejson-call
+# 2026-09-16 (u9, specialist-work-ledger.test.ts): +2 for ledger-single-mutatejson-call
 #   (a second direct call in another method (1); a ledger with no call at all (1)).
 # 2026-09-16 (u9, status-strip-authority.test.tsx): +8 for no-hardcoded-error-fallback (a
 #   variable fallback, a template piece, JSX text (3)), no-centred-status-paragraph (a JSX

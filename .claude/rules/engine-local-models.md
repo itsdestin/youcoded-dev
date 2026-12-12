@@ -12,7 +12,7 @@ verify:
     contains: "Math.min[(]poolFree, input.availableBytes[)]"
   - test: youcoded/desktop/tests/quant-parser.test.ts
   - test: youcoded/desktop/tests/gpu-detector.test.ts
-  - test: youcoded/desktop/tests/fit-estimator.test.ts
+  - test: youcoded/desktop/tests/will-a-model-fit.test.ts
   - path: youcoded/desktop/src/main/engine/engine-supervisor.ts
     contains: "models-dir"
   - path: youcoded/desktop/src/main/engine/engine-pin.ts
@@ -26,11 +26,11 @@ verify:
   - path: youcoded/desktop/src/main/engine/rocm-prereqs.ts
   - path: youcoded/docs/engine-dependencies.md
   - test: youcoded/desktop/tests/engine-process.test.ts
-  - test: youcoded/desktop/tests/engine-acquisition.test.ts
+  - test: youcoded/desktop/tests/getting-the-model-engine.test.ts
   - test: youcoded/desktop/tests/engine-lifecycle.test.ts
-  - test: youcoded/desktop/tests/model-downloader.test.ts
+  - test: youcoded/desktop/tests/downloading-a-model.test.ts
   - test: youcoded/desktop/tests/cache-scan.test.ts
-  - test: youcoded/desktop/tests/model-presets.test.ts
+  - test: youcoded/desktop/tests/model-engine-settings-file.test.ts
   - test: youcoded/desktop/test-engine/probe-models.mjs
   - test: youcoded/desktop/test-engine/probe-download.mjs
   - test: youcoded/desktop/test-engine/probe-presets.mjs

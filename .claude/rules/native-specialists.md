@@ -26,15 +26,15 @@ verify:
   - path: youcoded/desktop/src/main/harness/native-session-host.ts
     contains: "isSubagentDisplayEvent"
   - test: youcoded/desktop/tests/native-host-helper-runs.test.ts
-  - test: youcoded/desktop/tests/specialist-delegation-ledger.test.ts
+  - test: youcoded/desktop/tests/specialist-work-ledger.test.ts
   - test: youcoded/desktop/tests/specialist-child-ask-router.test.ts
   - test: youcoded/desktop/tests/specialist-catalog.test.ts
   - test: youcoded/desktop/tests/specialist-definition-files.test.ts
   - test: youcoded/desktop/tests/specialist-frontmatter.test.ts
   - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/specialists-section.test.tsx
-  - test: youcoded/desktop/tests/specialist-envelope.test.tsx
-  - test: youcoded/desktop/tests/native-permission-broker.test.ts
+  - test: youcoded/desktop/tests/specialist-results-in-the-chat.test.tsx
+  - test: youcoded/desktop/tests/asking-permission.test.ts
   - test: youcoded/desktop/tests/handing-work-to-a-helper.test.ts
 ---
 # Native specialists (plan 1a + 1b + 1c)

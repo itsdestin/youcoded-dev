@@ -35,11 +35,11 @@ verify:
     contains: "BOUNDED_RUNG_VETO"
   - path: youcoded/desktop/src/shared/bash-grant-shapes.ts
     contains: "HOSTILE_CORPUS"
-  - test: youcoded/desktop/tests/bash-grant-shapes.test.ts
+  - test: youcoded/desktop/tests/always-allow-grant-shapes.test.ts
   - test: youcoded/desktop/tests/subject-glob.test.ts
   - test: youcoded/desktop/tests/permission-store.test.ts
   - test: youcoded/desktop/tests/native-host-control.test.ts
-  - test: youcoded/desktop/tests/permissions-section.test.tsx
+  - test: youcoded/desktop/tests/permission-settings.test.tsx
   - test: youcoded/desktop/tests/describe-rule.test.ts
   - test: youcoded/desktop/tests/bridge-surface.test.ts
 ---
@@ -84,13 +84,13 @@ write stamps v2.
 **Invariant:** `remove`/`revoke` returning `false` means the caller's list was stale — the
 renderer KEEPS the row, saying so.
 **Why:** claiming success against a stale list teaches the user to trust it.
-**Guard:** `permissions-section.test.tsx` → the two "reports nothing matched" cases.
+**Guard:** `permission-settings.test.tsx` → the two "reports nothing matched" cases.
 
 ## The screen's mode block is reference content, not a control
 **Invariant:** the three mode definitions render as prose — zero focusable elements.
 **Why:** mode is per-conversation state set from the status-bar chip; a control here would
 set nothing.
-**Guard:** `permissions-section.test.tsx` → "contains no interactive element at all".
+**Guard:** `permission-settings.test.tsx` → "contains no interactive element at all".
 
 ## One shared bucket for "every project" grants (D2)
 **Invariant:** `CROSS_PROJECT_SLUG` (`shared/permission-types.ts`) is the only non-project key
@@ -120,9 +120,9 @@ Two narrowings hit wildcard Bash GRANTS only: never cross a shell operator, neve
 `BOUNDED_RUNG_VETO` with text after the wildcard. `bashGrantOptions` offers only options
 that cover the command in hand and, if wide, admit nothing in `HOSTILE_CORPUS`.
 **Why:** a deny-list narrowing must NOT apply (`* rm *` must still catch `cd x && rm -rf y`).
-**Guard:** `subject-glob.test.ts`, `bash-grant-shapes.test.ts`.
+**Guard:** `subject-glob.test.ts`, `always-allow-grant-shapes.test.ts`.
 
 Depth: `docs/archive/specs/2026-08-11-native-permissions-management-ui.md`,
 `docs/archive/specs/2026-08-13-bash-always-allow-rule-shape.md`.
 
-- **"Commands that never ask" (2026-10-31): `shared/safe-readonly-commands.ts` is an ALLOWLIST (command -> exact flag spellings; no abbreviations; whole line must lex as plain words), wired as the pattern-less rule `{tool:Bash, match:"safe-readonly"}` right after the blanket ask in Ask first/Auto edit only (never Full auto). The deny-list and remembered rules still outrank it; the Bash floors still run beneath it. File-level checks (`tools/readonly-guard.ts`: secret/device/app-settings paths, folders holding credentials, git repo settings+hooks, PATH) must pass or it asks; missing checks = ask. Settings lists it from `READONLY_COMMAND_GROUPS`. Add a command only with a hostile-corpus entry in `tests/safe-readonly-commands.test.ts`.**
+- **"Commands that never ask" (2026-10-31): `shared/safe-readonly-commands.ts` is an ALLOWLIST (command -> exact flag spellings; no abbreviations; whole line must lex as plain words), wired as the pattern-less rule `{tool:Bash, match:"safe-readonly"}` right after the blanket ask in Ask first/Auto edit only (never Full auto). The deny-list and remembered rules still outrank it; the Bash floors still run beneath it. File-level checks (`tools/readonly-guard.ts`: secret/device/app-settings paths, folders holding credentials, git repo settings+hooks, PATH) must pass or it asks; missing checks = ask. Settings lists it from `READONLY_COMMAND_GROUPS`. Add a command only with a hostile-corpus entry in `tests/which-commands-are-safe.test.ts`.**
