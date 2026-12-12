@@ -174,6 +174,7 @@ export function legMetrics(scenario, raw) {
   if (loaf) { put('loafOver50', loaf.over50); put('loafMaxMs', loaf.max); }
   if (frames) { put('droppedFrames', frames.dropped); put('droppedPct', frames.droppedPct); if (frames.drawFps !== null && frames.drawFps !== undefined) put('drawFps', frames.drawFps); }
   if (raw.compositorCpuPct !== undefined) put('compositorCpuPct', raw.compositorCpuPct);
+  if (m.drawFps === undefined && raw.drawFps !== undefined) put('drawFps', raw.drawFps);
   if (stalls) { put('stallCount', stalls.count); put('stallMs', stalls.totalMs); put('stallMaxMs', stalls.maxMs); put('timeoutStalls', stalls.count); put('rhythmPeriodS', stalls.rhythm[0]?.periodS ?? 0); }
   if (raw.ipc) put('ipcOver100', raw.ipc.over100ms);
   if (raw.cpuPct !== undefined) put('cpuPct', raw.cpuPct);

@@ -410,7 +410,11 @@ async function startWindow(ctx, { traceFromStart = true } = {}) {
       // The graphics process's screen-drawing thread alone (comm names are cut to 15 characters: "VizCompositorTh").
       const compositorCpuPct = compositorThreadPct(threads0, threadsAfter, seconds, roleOf);
       const profile = profiling ? await stopProfile(ctx, profiling) : null;
-      return { startEpoch, endEpoch, R, ipc, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, openSlices: trace && trace.events.length ? openSlices(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, compositorCpuPct, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
+      // Redraws per second stay valid on a trace cut at its event cap: the rate is taken over the span the kept events cover
+      // (summariseFrames), unlike dropped-frame COUNTS, which a shorter window would flatter. WHY (2026-12-12, first light
+      // run): every processor-drawn leg filled the 150k cap, so the rate was lost exactly where it matters most.
+      const drawFps = trace && trace.events.length ? (summariseFrames(trace.events)?.drawFps ?? undefined) : undefined;
+      return { startEpoch, endEpoch, R, ipc, drawFps, frames: traceUsable ? summariseFrames(trace.events) : null, traceInfo: trace ? { events: trace.events.length, complete: trace.complete, truncated: trace.truncated, error: trace.error ?? null } : null, traceTop: trace && trace.events.length ? traceTop(trace.events) : null, openSlices: trace && trace.events.length ? openSlices(trace.events) : null, cpuPct: roles.app, engineCpuPct: enginePid === undefined ? undefined : cpuP.perPid.get(enginePid), pageCpuPct: roles.page, gpuCpuPct: roles.gpu, compositorCpuPct, threads, harnessCpuPct: roles.harness, profile, stallRows, loaf: R?.loaf ?? null, ev: R?.ev ?? null };
     },
   };
 }

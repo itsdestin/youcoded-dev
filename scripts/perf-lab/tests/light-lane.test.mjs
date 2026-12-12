@@ -4,7 +4,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { cpuLimitedCommand } from '../launch.mjs';
 import { parseOptions, softwareVerdict, compositorThreadPct, lookFor, HARDWARE } from '../lane-run.mjs';
-import { summariseFrames, SCENARIO_METRICS, METRICS } from '../lane-measure.mjs';
+import { summariseFrames, SCENARIO_METRICS, METRICS, legMetrics } from '../lane-measure.mjs';
 import { parseArgs, localTarCommand, startScript } from '../remote.mjs';
 
 const BASE = ['--out', '/tmp/x', '--baseline', '/a', '--candidate', '/b'];
@@ -102,4 +102,10 @@ test('desktop runner: light hardware and theme are checked on the laptop, passed
   const tar = localTarCommand('/w/wecoded-themes/themes', 'golden-sunbreak').args;
   assert.ok(tar.includes('wecoded-themes/themes/golden-sunbreak') && tar.includes('wecoded-themes/themes/devils-garden'));
   assert.equal(localTarCommand('/w/wecoded-themes/themes').args.filter((a) => a.includes('devils-garden')).length, 1);
+});
+
+test('a redraw rate read from a capped trace still reaches the report when frame counts are left out', () => {
+  assert.equal(legMetrics('idle', { frames: null, drawFps: 12.5 }).drawFps, 12.5);
+  assert.equal(legMetrics('idle', { frames: { dropped: 0, droppedPct: 0, drawFps: 3 }, drawFps: 12.5 }).drawFps, 3);
+  assert.equal(legMetrics('idle', { frames: null }).drawFps, undefined);
 });
