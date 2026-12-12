@@ -69,7 +69,7 @@ Three shapes, and the third is the one that gets missed:
    reads as *"this assistant has no tools"* — false, and false in the direction that
    makes someone trust it less than they should. Absent and empty are different values;
    keep them different all the way to the screen. Pinned by
-   `desktop/tests/claude-code-context.test.ts`.
+   `desktop/tests/what-a-claude-code-chat-is-given.test.ts`.
 
 A number nobody can check is the same failure wearing a friendlier face: the panel shows
 "Set by Claude Code" rather than a context window that depends on the user's plan as well

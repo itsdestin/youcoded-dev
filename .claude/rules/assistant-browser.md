@@ -16,7 +16,7 @@ verify:
     contains: "BROWSER_RELAY_JS"
   - test: youcoded/desktop/tests/assistant-web-browser.test.ts
   - test: youcoded/desktop/tests/assistant-web-browser-live.test.ts
-  - test: youcoded/desktop/tests/claude-code-browser-mcp.test.ts
+  - test: youcoded/desktop/tests/tools-offered-to-claude-code.test.ts
 ---
 # The Browser (the assistant's own web browser)
 
@@ -29,7 +29,7 @@ description) and run ONCE (`browser-tool-runners.ts`, inside the worker). Native
 transport. Never add behaviour to an adapter.
 **Why:** Destin's requirement is identical behaviour in Claude Code and native sessions; two
 implementations drift. **Guard:** `assistant-web-browser.test.ts` ("one set of tools for both
-session kinds"), `claude-code-browser-mcp.test.ts`.
+session kinds"), `tools-offered-to-claude-code.test.ts`.
 
 ## The engine never runs on the main thread
 **Invariant:** playwright-core lives in the utilityProcess (`browser-host.ts`, forked by
