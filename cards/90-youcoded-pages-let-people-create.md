@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Steps 1 to 4 built on session/90-pages-finish (automations = step 4, opened to phones 2026-12-02); not merged. Sharing decided in words 2026-12-08: public plus private (private = a link kept on the sharer's GitHub, no who-I-shared-with list), programs allowed behind a warning, Create your own, updates that keep changes, label Not reviewed, all built here in its final state. Boundary with the marketplace rebuild: docs/active/specs/2026-12-04-pages-sharing-marketplace-boundary.md
-Next: Sharing before-build walkthrough is with Destin (same growing deck, stage before). On his go: build sharing plus #217, then the after-build walkthrough. Claude automations carry-on is built; untried with a real Claude run.
-Blocked: Nothing. Accounts moved to its own item (#340) and is not built here.
+Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
+Next: Destin answers the five drawn screens; then build them, the assistant skill part, the real GitHub tests (need his yes), a phone device run for the wall, then the after-build walkthrough
+Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 

@@ -27,7 +27,7 @@ import json
 import os
 import re
 
-from .grows import hands_off_errors, settled_ids, spec_at_commit, spec_bytes_at_commit
+from .grows import earlier_rounds, hands_off_errors, settled_ids, spec_at_commit, spec_bytes_at_commit
 from .spec import after_build_list_errors, strip_comments, unlooked_rows, tickable
 
 # Checks he can switch (before the build) carry one of these; after the build the row carries a
@@ -201,6 +201,38 @@ def is_hands_off_file(path):
     return isinstance(spec, dict) and 'hands_off' in spec
 
 
+def _is_growing_after(path):
+    """True when the spec at `path` is a growing deck already at its `after` stage."""
+    try:
+        spec = _load(path)
+    except (OSError, ValueError):
+        return False
+    return isinstance(spec, dict) and spec.get('grows') is True and spec.get('stage') == 'after'
+
+
+def _before_stage_answers(path):
+    """Every submitted round's answers for the steps on the deck's `before` pages, merged oldest first (a later
+    round's answer to the same row wins). Only those steps: a comment from the understanding or design stage was
+    settled in its own stage, and the after-build round is judged separately as the after-walkthrough."""
+    spec = _load(path)
+    before_steps, stage = set(), None
+    for st in spec.get('steps') or []:
+        if 'page' in st:
+            stage = st.get('stage')
+        elif stage == 'before' and st.get('id'):
+            before_steps.add(st['id'])
+    merged = {}
+    meta = {**spec, '_base': os.path.dirname(os.path.abspath(path)), '_stem': os.path.basename(os.path.splitext(path)[0])}
+    for rnd in earlier_rounds(meta):
+        for sid, a in (rnd.get('answers') or {}).items():
+            if sid not in before_steps or not isinstance(a, dict):
+                continue
+            dst = merged.setdefault(sid, {})
+            for k, v in a.items():
+                dst[k] = {**dst[k], **v} if isinstance(v, dict) and isinstance(dst.get(k), dict) else v
+    return merged
+
+
 def check_hands_off(path):
     """-> (problems, notes) for a hands-off deck: the ONE after-build deck he sees when he told a session to do the work without him.
     WHY (Destin, 2026-11-18: "I just want to see it at the very end"): there is no before-build deck to compare against, so "finished" means
@@ -242,8 +274,20 @@ def check_gate(before_path, after=None):
     if after is None and is_hands_off_file(before_path):
         return check_hands_off(before_path)
     problems, notes = [], []
+    # WHY: a growing deck is ONE file holding both halves — the before pages and, once its stage is
+    # `after`, the after-build pages. With no separate `.after.json` beside it, that same file is the
+    # after-build walkthrough. Without this the gate said "no after-build walkthrough yet" for every
+    # growing deck, and sessions had to pass the file twice by hand (wrap-ups 2026-12-07, recurred 2026-12-10).
+    if after is None and not os.path.exists(after_path(before_path)) and _is_growing_after(before_path):
+        after = before_path
+    one_file = after == before_path
     after = after or after_path(before_path)
     b_ans = _read_answers(answers_file(before_path))
+    if one_file and b_ans:
+        # WHY (fresh review): in one growing file the before-walkthrough was answered in an EARLIER round, whose answers
+        # were moved aside to `<stem>.answers.<stamp>.json`. The live file holds only the after-build round, so a change he
+        # asked for on a before row, or a check he switched off, would be invisible and the gate could pass unfinished work.
+        b_ans = {**b_ans, 'answers': _before_stage_answers(before_path)}
     # WHY the before-walkthrough is read AS HE SAW IT (Destin, round 15): see as_he_saw_it. A later edit must not change what "his requests" were.
     before, note, bad = as_he_saw_it(before_path, (b_ans or {}).get('built'))
     if bad:

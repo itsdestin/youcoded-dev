@@ -1,0 +1,62 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:56:11.193Z",
+ "submitted": "2026-12-11T01:59:03Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796954341956,
+   "v": "skip",
+   "seconds": 14,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "i lied lets try putting it under ring. and make ring a bit smaller",
+   "t": 1796954341956,
+   "v": "skip",
+   "seconds": 14,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:56:10Z",
+  "branch": "session/context-popup-polish",
+  "commit": "44fe5ba10dfcbe85d37d1cf4f50270c09707698e",
+  "spec_sha256": "e270041a5bf191ec119ba04a64f8525468f02526a8fc9fc3c8061a0a95888945",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}
