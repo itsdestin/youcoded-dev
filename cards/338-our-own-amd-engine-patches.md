@@ -11,8 +11,8 @@ why: Destin: would it make sense to start using our own fork of llama.cpp in you
 work: session/338-youcoded-llama
 ---
 Progress
-Done: All knowledge for the patched llama.cpp (branch, PRs, decisions, test infra, results, backlog) is in private repo itsdestin/supadupallama — start at its README.md
-Next: Wire the patched build into the app's llama.cpp packaging (reapply.sh on each upstream bump, fall back to stock if any patch fails); optional full-clock re-measure
+Done: Finding 2026-12-12: the app runs llama.cpp's VULKAN build on AMD by default (ROCm is an opt-in labelled 'usually slower in real use', gpu-detector.ts BACKEND_LABELS); our patches only change the ROCm/CUDA builds, so a straight swap speeds up nobody by default. Older unpinned numbers: patched ROCm beats stock Vulkan on prompt reading (Qwen4 ~1176 vs ~771 t/s d0) but Vulkan writes replies faster at depth (Qwen4 d64k 35.7 vs 27.5). Linux ROCm also needs system ROCm libraries.
+Next: Destin to choose: head-to-head patched-ROCm vs stock-Vulkan in app-like conditions first (recommended), then decide whether ROCm becomes the Strix Halo default and whether we build our own ROCm archives
 Blocked: nothing.
 
 Chats
