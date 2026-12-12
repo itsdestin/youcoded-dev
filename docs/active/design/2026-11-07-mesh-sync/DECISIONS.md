@@ -1,0 +1,192 @@
+---
+status: active
+---
+# Mesh: what Destin has decided (read this first)
+
+Built 2026-12-12 from all 29 answered decks, his chat messages to the build session, and old-session notes. His own words win. Later answers beat earlier ones. If a line here and an older doc disagree, this file wins.
+
+Source key: `qN` = deck `mesh-sync.questions-N`. Other decks by name (`devices` = design-devices, `chats`, `chats-2`, `chats-3`, `watching`, `watching-2`, `review-devices`, `built` = built-screens, `talk` = talk-only-offer, `copy`, `copy-2`, `copy-3` = project-copy decks). `q1` = the first deck "questions". "Chat" = his message in the build session. "Notes" = the old session's own summaries (not his words; weaker).
+
+## 1. The goal
+- Feels like claude.ai, except your own devices are the server. Nothing in the middle is needed or trusted. [q14 U-1]
+- It is for every user and any mix of devices. His devices are only test cases. [q1 Q-2; q2 S-1]
+- The chat looks and types the same on every device. Only a chip names the device it runs on. "I should barely even be able to tell." [q1 Q-4]
+- Done means: never lose a message, pick up on any device, watch a reply live, phone works when computers are off. [q1 Q-1]
+- Bar for the build: no lost messages, no quiet wrong answers, loud failures are OK. [notes, relayed 2026-12-04]
+
+## 2. Phone parity (he has said this "a million times")
+- Phone is at full parity with the desktop: same files, tools, projects. Never say "the phone lacks X". [q1 Q-1, Q-11; q2 Q-7 "assume parity"]
+- Anything doable in a chat on its own device must work the same from another paired device. Image paste included. [watching W-13; notes 2026-12-07]
+- Where a gap is unavoidable, one central list plus a friendly line like "x is not currently supported from a remote client". [q4 Q-14]
+- The phone is an equal host, not a remote control. A phone in a pocket just shows as offline and catches up when opened. [q14 U-4; q13 S-6]
+- A chat hosted on a phone is never cleared from that phone by the "recent" setting. [q13 S-9]
+- Phone awake: stays awake per reply, plus an opt-in battery-exemption setting. Computer: awake until the reply ends, 2 hours at most. [q6 Q-3; q4 Q-5; q13 Q-7]
+- On mobile data the phone syncs everything, always. A card for later configurability. [q12 Q-8]
+- Phone shows "This phone" for the device it runs on, not "this computer". [built C-2p]
+
+## 3. Pairing and devices
+- No account. A device joins only by pairing with one already in the set: scan a QR code, or type a short code. [q14 U-5; q12 Q-10; q4 Q-4]
+- Code: 19 characters, letters and digits. Both screens show a matching number. Each device is identified by its key-made number. [q15 P-1, P-14, P-2, P-11]
+- Linux with no password safe: the feature refuses to turn on and explains. [q15 P-3]
+- Every paired device is fully trusted, even to type into chats that run commands. Settings and (i) pages must explain that risk plainly. [q14 U-11 + note]
+- "Always allow" from any device is fine. No per-chat switch. One tap on a phone. [q15 P-6, P-7, P-8]
+- Approve permission requests from any device. The request looks identical everywhere. [q12 Q-3; watching W-11]
+- Who approved: only a line inside the expanded permission card. Never a separate notice. [watching W-12]
+- "Keep a chat on one device only": NO. "Fucking miserable." [q15 P-9]
+- SUPERSEDED: device unlock (fingerprint, PIN) to add or remove devices [q12 Q-9, q13 Q-5, q15 P-5]. DROPPED entirely 2026-12-06. Do not build any unlock. [notes 2026-12-06; his original words are not in the log I read]
+- Joining two sets that both hold chats and projects: combine everything, or cancel. Both sides must confirm. Watch for data loss and duplicates. Quietly settle obvious cases, list only real differences once. [q11 Q-1; q15 P-12; q12 Q-15]
+- Same-named project on both: ask "Is this the same project?" [q11 Q-2]
+- Pairing a device already in a set joins the two sets. It does not move one device. [chat 2026-11-14, via README]
+- Removing a device frees its chats. Offer to remove a device unseen for 30 days (one-time pop-up). [q4 Q-9; q7 Q-4; devices C-9]
+- Removing a device that added others: the added devices are NOT ticked by default. Say why you might remove them too (a lost or stolen laptop). [devices C-8 note]
+- Other devices get an "added" or "removed" notice that stays until Dismiss. A removed device says so, then shows "Not paired yet". [review-devices R-13, R-14]
+- A removed device's unsent replies are lost unless it is paired again. No warning. [q15 P-13; q13 S-4]
+- Layouts: device list as rows, Add a device stacked, Join as a link. Remove asks in a short dialog. [devices C-1, C-2, C-3, C-7]
+- Wording: say "paired devices". The join button must look like a real button. The code resets itself, no "get a new code" screen. [review-devices R-2, R-3]
+- Settings: "Devices" row under Backup & sync. "On this device" sits below "Connecting your devices" and is hidden with one device. [devices D-1; chats-2 S-1; chats C-8]
+- The new system replaces today's remote access inside the apps. He still saw both cards. Do not show both. [q8 Q-3; devices D-1 note]
+- A device too old to host can read and watch but must update first. The higher "needs app version" wins. [q12 Q-12; q15 C-17; q13 S-8]
+
+## 4. Where a chat runs, watching, moving
+- Every device shows one chat list. Each chat runs on exactly one device. Others watch live and type into it. [q14 U-2]
+- The runner NEVER changes by itself. Only you change it: the chip, or "Continue here" when the runner is offline. [q14 U-3; q1 Q-5, Q-15 "we shouldn't freely switch"]
+- The chip sits directly right of the model chip, on phone and computer. [watching W-1, W-2, T-2]
+- Tapping the chip opens a menu of your devices that shows what runs where. It does NOT switch at once. Picking one gives a confirmation that explains what is lost (commands, files). [watching W-3, T-3, T-4, T-5]
+- The notice when the runner is offline is a band above the message box, in the style the app already uses. [watching W-6..W-9; chats C-3]
+- Unsent message on a watcher when the runner drops: stays in the box, marked "Not sent. X went offline", with Continue here. [q12 Q-4]
+- Open or type in the chat to see "offline, continue here". Not the moment the runner drops. [q13 S-5]
+- Opening a chat whose device is off: a normal "Resume session" button, then a pop-up explaining "phone is offline" and what differs, with Continue here or Cancel. [chats-3 O-1]
+- Not blocking: a missing model lets you resume with another model. A missing project offers fetch or continue without. A waiting move is never a hard block. [built B-9, B-11, B-12 notes; q4 Q-12]
+- Missing sign-in or missing project are the only "stop and ask" cases. Keep the chat's exact model, provider and settings otherwise. [q4 Q-12; q5 S-2 note]
+- You can always read a chat whose device is off. "Chat is still on phone" must never read as a block. [built D-2 note]
+- A reply cut off by a device change is dropped, not resumed. Replace in place with the newer chat and carry on "like nothing happened". No warning for it. [q1 Q-9; q3 S-3; watching W-10 note]
+- Do not offer a version mismatch warning for "always-allow asked again". "Nobody cares." [built B-5 note]
+- A move or "continue" is not a loading state. No spinner bar for it. [built C-4 note]
+- Moving is not instant on the old device: a chat running a reply on the old device is handled quietly. Don't invent a hard wait. [built B-12 note]
+- New chat starts only on a device that is on. Offline devices show greyed with "offline". Phone can start a chat that runs on a computer. [q12 S-3; q4 Q-15]
+- Two devices claim at once: the first heard wins, the second is told. [q9 S-4]
+- Continuing when no host, helper or internet is reachable: allowed, with a clear warning. [q5 Q-4]
+- Chats keep the terminal the same: typing in a terminal on a watching device counts like typing in the chat. [q15 C-8 note]
+
+## 5. Closing and the Resume list
+- Closing a chat on ANY device closes it on EVERY device. No "mark complete" needed. "This isn't hard to understand." It stays in Resume, not deleted. [chat 2026-12-10, approved restatement]
+- Sleep, offline or quitting the app is NOT a close. [chat 2026-12-10, notes]
+- Closing from a watching device ends a running reply on the device that runs it. [notes 2026-12-10, he said "okay that sounds better"]
+- Closing a window on a running device: show the normal close menu, then quit at once as long as every finished reply has reached other devices. Don't wait for more replies. [q4 Q-6; q5 S-1]
+- SUPERSEDED: "marks complete closes everywhere, otherwise it stays in other devices' lists" [q4 Q-6 note]. Replaced by the any-device rule above.
+- Quit while offline: say "some chats may not have synced". Show it more simply for one-device users. [q5 Q-5; q13 S-1]
+- Deleting a chat deletes it everywhere. 30 days in "Recently deleted". Stops a running reply. [q12 Q-2; q14 U-12; q13 S-7]
+- Deleting many chats at once: 24 hour hold with Undo. [q15 C-6]
+- Resume list: one row per chat, a monitor icon plus the device name (like the folder). Model hidden in the row, shown in the opened card. [chats C-1; chats-2 L-1]
+- A chat not on this device shows "(Not Available)" next to the project name. No separate warning. [talk B-1, C-1]
+
+## 6. Versions and forks
+- Deliberate forks are equals. Splits caused by network or device moves warn on the old one and offer to archive it. [q2 Q-12; q3 S-7]
+- Accidental two-copy chats should be prevented, not managed. Where unavoidable, reconcile automatically. [q1 Q-6; q15 C-3, C-11, C-16 notes]
+- One row per chat. A way to see the other versions. Most recently used opens by default. [chats C-1 note; chats-2 V-1, V-2]
+- STILL OPEN: the versions and forking screens ("need to come back to versions/forking. this is not yet final"). [chats-3 V-1]
+- The app never guesses: two truly different copies are both kept and shown. [q14 U-10]
+- A chat with the unfinished-reply notice from the old host: no warning needed. [watching W-10]
+
+## 7. Projects and file sync
+- A project is listed everywhere. It downloads to a device only when you turn sync on for it there. [q9 Q-2]
+- SUPERSEDED: "everything everywhere" [q2 Q-8; q3 S-5] and "recent complete" [q8 Q-1].
+- Turning on "continue with the project" literally enables the existing project sync, going forward, not a one-time copy. "Why are you making this so convoluted?" Git history is included. [copy E-9 note; copy-2 S-6 note; q5 N-5 note]
+- Offer: "Continue on this device" (not "talk here"). Greyed button explains itself in a hover hint (press-and-hold on phone). [talk A-1, A-2; copy P-3]
+- A confirmation card shows what is missing, why, and space needed against space free. [copy Q-4; q2 Q-11; q3 S-6]
+- Copy progress is a strip above the message box. Remove the "you can keep chatting" line. Done reads: "Project name sync is complete. The assistant may now access this project's files." One line, no bar. [copy-2 Q-2, S-4 note]
+- A copy that stops partway must not restart from scratch (phone turned off). [copy P-7 note]
+- Sync problems show as a quiet mark plus a list. [copy-3 Q-1]
+- Files over 50 MB never sync. A deleted file goes to the device's trash. A hand-made copy of a synced project does not sync. [copy-3 Q-3, Q-4, Q-6]
+- A project changed by two devices: edit beats deletion, clashes become two files, never guess-join. Diverged histories are not auto-combined. [q13 S-10, S-11; q15 F-3]
+- Two devices hosting in the same project at once: allowed silently. Git handles clashes. [q12 Q-5]
+- Files that change how the assistant behaves sync like any other file. His words: "literally the same as enabling the existing sync". [copy E-9; copy-3 Q-7 confused him]
+- A picture in a chat travels with the chat. Only the scratch copy stays. [q15 C-1]
+- Helpers' transcripts must travel with the chat. Syncing a chat without them loses real work. [q6 Q-1 note]
+- Drop images from long-term backups but keep them in sync. [chat 2026-11-12, via README]
+
+## 8. Old sync, backup, switch-over
+- One release for everyone, not staged or phased. "We only have like 5-10 users, so I don't want you to overcomplicate this." [chat 2026-11-13; q14 U-13, U-19]
+- At the update, GitHub two-way chat sync stops for good. GitHub becomes a one-way backup. Old and new never run side by side. [q13 Q-1 note; q14 U-13; chat 2026-11-12]
+- SUPERSEDED: "keep GitHub chat sync until the cloud backup exists" [q9 Q-5].
+- Every user moves to one-way backup that doesn't care which cloud. All live cross-device sync goes through the new system. [q13 Q-2 note]
+- One backup feature: Google Drive, iCloud or GitHub, same contents. Switches per kind and per project. Unlocked by default with honest warnings. As often as plausible. Any one device backs up for all. [q10 Q-3..Q-6; q11 Q-3]
+- Daily Drive and iCloud backups must keep including chats. [q14 U-18]
+- Keep GitHub's one-time "restore to a new device" working until the new backup exists. [q12 Q-14]
+- Not part of this build: cross-device alerts (card 232), syncing assistant setup, word-by-word Claude Code, backup rebuild. [q14 U-14; q8 Q-2; q5 S-6]
+- Encrypting cloud backups is a later card. [q4 Q-3; q5 S-5]
+- Cards he asked for: backup faults, hosted backups, backup storage, grouped with related ones. [q11 Q-5]
+- Release waits for the super-host (self-hosted always-on device). [q14 Q-3]
+- Must be tested somewhere real on every system before release. [q15 S-2]
+- Test devices: his Z13 (CachyOS), desktop (Linux), phone "in theory". Sleep tests on the desktop over wake-on-LAN. [q14 Q-6, Q-7; q15 S-1]
+
+## 9. Relay server, cost, privacy
+- Everything that syncs is locked so only your devices read it. Keys never leave devices, never on GitHub or our server. [q14 U-6; chat 2026-11-08]
+- Three paths, none required: same wifi directly, your own always-on device (super-host), our relay. [q14 U-7; q4 Q-2]
+- The relay is a waiting room, not a backup. Holds 30 days and 1 GB per paired set, then lets the oldest chat go. Erases after 90 days of no device connecting. [q10 Q-1; q12 Q-1; q7 Q-3; q13 Q-4]
+- No sign-in at launch. Relay is on by default when first two devices pair, with a line saying so and a switch. [q12 Q-11; q13 Q-3]
+- One-device users must cost nothing: no relay storage or use until a second device pairs. [q15 R-2 note]
+- Do not tell users about relay-full unless it blocks a chat they are trying to resume. [q15 R-3 note]
+- Self-hosting means running a super-host. No standalone user relay. Our relay stands in only while the super-host is down. [q8 Q-4; q12 Q-13]
+- Money: free for everyone at fixed limits for now. Reopen "when I begin encountering issues". "Not going to pay just yet, but will likely before we finalize/merge/launch." [q7 Q-8 note; q15 R-1 note]
+- "End-to-end encrypted" may be used from launch, short, with a few honest caveats. Not a long sentence. [q13 Q-6; q15 P-4 note]
+- Reviews: check against published standards AND do whitehat-style attack tests (intercepting messages, injecting instructions). [q14 U-17 note]
+- Never test on his live app. Deploying the real server needs his yes. [q14 Q-5 yes-reviewed, tell him afterwards; CLAUDE.md]
+
+## 10. Screens and wording rules
+- Layout is decided from drawn pictures, never words only. Every screen and sentence comes to him as pictures before it is final. [q14 U-20; chat 2026-11-14]
+- Build only from parts the app already has. No new styling, no new error bar look. "Unique styling... I have not approved." [built C-6 note; watching W-6 note]
+- Don't invent sentences. Use approved wording; list anything new for approval. [notes 2026-12-04; chats-2 S-2]
+- Explainer pages are their own page with a back arrow in the title, same as Backup & sync. (An earlier "no back button" note was replaced.) [chats-2 S-2; chats-3 S-2]
+- Loading: the standard YouCoded bar with the spinner and "MB / MB" in line. Show 100% clearly. [chats-2 D-1]
+- Resume cards stay glanceable. Not busy. [chats-2 D-2]
+- Hover tooltips beat greyed-out text blocks. [talk A-2]
+- Words he dislikes: "folder" (say project), "relay", "mesh", "host", "recovered copy", "not checked". [notes 2026-12-04; q8 Q-1]
+- Danger lines to keep: a lost message is never silent. [q14 U-9]
+
+## 11. How to work with Destin
+- Plain words, no jargon, pros and cons, what users will EXPERIENCE. Four or more questions go on a deck. [global.md; CLAUDE.md]
+- Check this file before asking anything. "Don't re-ask things he has already decided." [notes 2026-12-06]
+- When a choice is complicated, take the simplest option that never loses or corrupts messages, and tell him afterwards. Bring only what a normal user would notice. [notes 2026-12-06]
+- Be a manager. Hand side tasks to subagents. No rabbit holes. [copy-3 Q-2 note, 2026-12-12]
+- Invisible machinery: build without waiting. If a test shows something he decided can't work, stop that part and bring him the choice. Never quietly change what users get. [q14 U-20, U-21]
+- Don't change anything he hasn't explicitly approved. [chat 2026-11-07/09, via README]
+
+## 12. Still open / "come back to this"
+- Versions and forking screens. [chats-3 V-1]
+- Paying for the relay: when and how. Understand real costs first. [q15 R-1; q7 Q-8]
+- Tailscale versus tunnels versus super-host explained plainly, someday. [chat 2026-11-11, via README; q6 Q-6]
+- Backup rebuild, hosted backups, encrypted backups, alerts: later cards. [section 8]
+- Remote-device removal when two remove each other at once: he called it overcomplicated; use the simplest safe rule. [q15 P-10]
+- Pairing-code brute-force safety: he wanted it explained. [q15 P-1 note]
+
+## 13. Recurring complaints, as rules
+- Jargon: no "relay", "host", "roster", "marks", "recovered copy", "folder". Say it like a person.
+- Don't ask again. If a deck answer or this file covers it, apply it.
+- Don't build error-case machinery. Prevent the clash. "You're overengineering for error cases." [q15 C-11, C-16; q17 R-4, R-5]
+- Never block where a simple path exists: fetch, continue without, pick another model. [built B-9, B-11, B-12]
+- Don't invent styling or copy. Use shared components and approved words. [built C-6; chats-2 S-2]
+- Don't ask layout questions in words. Draw them. [q14 U-20]
+- Keep it one idea per screen. "Too busy", "wasted space". [chats-2 D-2; review-devices R-6]
+- Remember closing, parity and "the chat is the same window on every device" without being told again.
+- One-device users see nothing extra and cost nothing.
+- Explain each choice in plain words with context or he will skip the deck. [q16 C-1, C-2]
+
+## 14. Road-to-on deck check (decks "road-to-on" and "road-to-on-2", unanswered)
+road-to-on:
+- Q-1 early-access switch: CONFLICTS with "one release for everyone, not staged" [chat 2026-11-13; q14 U-13, U-19]. Not new, a re-ask of a decided thing. Plain enough, but ask only if he wants to change his mind. Default: one release.
+- Q-2 where to list synced projects, stop sync: genuinely new. Layout is his call on drawn designs (D-0 has them). He asked for "Next design round: turning sync off" [copy-3 Q-8, skipped]. Plain. Said "Devices popup" but earlier decks call it a Devices page in Settings. Fix the name.
+- Q-3 what happens to files when sync stops: genuinely new. Plain. The safe default (ask, keep is the main button) fits "never lose".
+- Q-4 notice on the device that already holds the project: new, but he already said no "ask first" and "frictionless" [built B-11 note]. The notice is consistent with his Dismiss-notices rule [review-devices R-13]. Plain.
+- F-1 defaults: d3 (same-wifi stays off) quietly drops a path he approved [q14 U-7]; d5 (switch-over at early access) contradicts "at update" [q14 U-13]. Both need telling him.
+road-to-on-2:
+- A GitHub users stay on GitHub sync: CONFLICTS with q13 Q-1 and q14 U-13 and his chat 2026-11-12 ("absolutely should NOT allow both systems"). Already answered.
+- B files that act by themselves: already answered ("literally the same as enabling the existing sync"). He was confused by exactly this twice [copy-3 Q-7; q15 F-1]. Do not ask.
+- C two copies of a chat: not a question for him. Prevent it [q1 Q-6; q15 C-3]. Versions UI is open anyway.
+- C2 reply never finishes on Continue here: partly answered [q1 Q-9 drop unfinished reply; built B-12 "this seems blocking"]. Build non-blocking. If he sees it, one popup only. Plain.
+- D first-time copy of whole history: new, but an engineering detail. Settle quietly, no rabbit hole, tell him. "Disk space doubled" is understandable.
+- E Linux-only announcement: CONFLICTS with "tested on every system before release" [q15 S-2]. Already answered.
+- F phone deleted files: answered in spirit ("Recently deleted" for chats [q12 Q-2]; files to trash [copy-3 Q-4]); phones must be at parity so "phones not in early access" is wrong [q14 U-4]. Not a question.
+- G switch on the small server for a two-computer rehearsal: partly answered ("yes once a separate reviewer has checked it; tell me afterwards" [q14 Q-5]). He must still say yes to the live Cloudflare account. Plain, but "Cloudflare" is jargon.
+- H cost and abuse protection later: consistent with his stance. Understandable. Words "preparing work" and "are you human check" are jargon.
+- W-1..W-7 wording rows: wording is edited last. Fine.
