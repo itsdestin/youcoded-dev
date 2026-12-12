@@ -2501,7 +2501,7 @@
   {
    "id": "P-b-r3",
    "page": "Screens still to draw",
-   "intro": "Five screens in the sharing work were never drawn: personal details, assistant notes, suggested automations, pages in the marketplace and a plugin's page.",
+   "intro": "Seven open screens: personal details, notes, automations, pages in the marketplace, a plugin's page, saving a file without GitHub, a newer file.",
    "stage": "before"
   },
   {
@@ -2930,6 +2930,183 @@
       "note": "If you never press Add, the page is never added. Removing the plugin later keeps any page you added."
      },
      "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-b-nogithub",
+   "words": true,
+   "surface": "Share popup, step 2",
+   "path": "Share, then Only people I send it to, with GitHub not connected",
+   "headline": "How can someone without GitHub still pass a page on as a file?",
+   "today": "Without GitHub connected, \"Only people I send it to\" shows a red notice with only Try again. Save as a file appears only on the last step, which needs a link, so nobody without GitHub can share. Page settings for a never-shared page offers only Share.",
+   "checked": "From the two-copy proof run, and a test that saving a file needs no GitHub, 2026-12-12.",
+   "problem": "A file needs no GitHub, yet there is no way to it. Try again cannot help: it fails the same way until GitHub is connected, and nothing says how. On the phone app Save as a file is hidden today, so a phone person has only the link, which also needs GitHub.",
+   "proposal": "Offer Save as a file without GitHub, and let the red notice lead to connecting GitHub. Page settings of a never-shared page gains Save as a file too (picture). Saving puts a file on your device only; nothing goes online. Pressing nothing shares nothing.",
+   "picture": "images/pages-sharing/r3/r5-nogh-settings-meadow-mist.png",
+   "caption": "Page settings of a page never shared: Save as a file under Not shared, the same in every option",
+   "options": [
+    {
+     "id": "a",
+     "label": "A third row",
+     "picture": "images/pages-sharing/r3/r5-nogh-a-meadow-mist.png",
+     "summary": "Step 2 gets a third large row, Save as a file. With GitHub you see one more row and nothing gets worse. Without it the file row works at once; the private row still ends in the red notice. On the phone app the file row stays hidden, so a phone person has two rows.",
+     "pros": [
+      "Saving a file is one press, with or without GitHub.",
+      "No new step."
+     ],
+     "cons": [
+      "The red notice still has no way to connect GitHub.",
+      "One more row for everyone, though most have GitHub."
+     ],
+     "reuse": {
+      "from": [
+       "Share step 2 rows (Everyone, in the marketplace / Only people I send it to)",
+       "Add a page rows (large icon tile)",
+       "Page settings Sharing row"
+      ],
+      "new": [
+       "a Save as a file row on step 2"
+      ],
+      "note": "Pressing it opens your Save window. Never pressing it saves nothing."
+     }
+    },
+    {
+     "id": "b",
+     "label": "A result step",
+     "picture": "images/pages-sharing/r3/r5-nogh-b-meadow-mist.png",
+     "summary": "The two rows stay. Without GitHub, the private row opens a step with the red box and a Connect GitHub… button, and Save as a file under it. With GitHub nothing changes at all. On the phone app only the red box shows, so a phone person can connect but cannot save.",
+     "pros": [
+      "Nothing changes for people with GitHub.",
+      "Shows the fix and the fallback together."
+     ],
+     "cons": [
+      "Without GitHub the file is two presses away, behind a notice.",
+      "Someone who only wants a file must pick the private row first."
+     ],
+     "reuse": {
+      "from": [
+       "the red box with Connect GitHub… (Backup & sync)",
+       "the app's Connect GitHub window",
+       "the Save as a file row on the Link ready step"
+      ],
+      "new": [
+       "a step for no GitHub"
+      ],
+      "note": "Connect GitHub… opens the window Backup & sync already uses. Never pressing it leaves the page unshared."
+     }
+    },
+    {
+     "id": "c",
+     "label": "Row and connect button",
+     "picture": "images/pages-sharing/r3/r5-nogh-c-meadow-mist.png",
+     "summary": "Both: the third row from the first design, and the red notice gains Connect GitHub… beside Try again. With GitHub: three rows, nothing worse. Without: save a file at once, or connect and try again. On the phone app the file row is hidden, so the notice is the way forward.",
+     "pros": [
+      "Both ways out are on the one step.",
+      "No extra step to reach a file."
+     ],
+     "cons": [
+      "More on one step than today.",
+      "Two buttons in the red box."
+     ],
+     "reuse": {
+      "from": [
+       "both of the above",
+       "the red box with Connect GitHub… and Try again (Backup & sync)"
+      ],
+      "new": [
+       "a Save as a file row on step 2"
+      ],
+      "note": "Never pressing anything leaves the page unshared. After connecting, press the private row again."
+     },
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-b-fileupdate",
+   "words": true,
+   "surface": "Add a page, from a file",
+   "path": "Add a page, Import, Open a file, with an older copy already added",
+   "headline": "What should happen when someone sends a newer file of a page you already added?",
+   "today": "Adding it shows \"You already have a page like this. Adding it makes a second copy.\" with Cancel and Add. Pages added from a link or the marketplace get the update notice and the \"Update Money\" choices. Pages added from a file get no updates.",
+   "checked": "From the Add a page code and the update code as built, 2026-12-12.",
+   "problem": "Each newer file leaves another row with the same name. Your entries and your own changes stay in the old copy, and you move them by hand. A file that is older than your copy would also look like an update if nothing tells them apart.",
+   "proposal": "When the file is a newer version of a page you have, show the update choices before adding. An older file is never offered as an update and keeps today's card. Entries are always kept. A restore point, Before an update, is saved first.",
+   "picture": "images/pages-sharing/r3/r5-file-a-meadow-mist.png",
+   "caption": "Today: the card for a file of a page you already have",
+   "options": [
+    {
+     "id": "a",
+     "label": "Leave as it is",
+     "picture": "images/pages-sharing/r3/r5-file-a-meadow-mist.png",
+     "summary": "A newer file only ever makes a second copy. Your entries and changes stay in the old one. Pressing Cancel adds nothing.",
+     "pros": [
+      "Nothing new to learn or build.",
+      "Both versions stay side by side."
+     ],
+     "cons": [
+      "Rows with the same name pile up.",
+      "You move entries and changes across yourself."
+     ],
+     "reuse": {
+      "from": [
+       "the Add card as built"
+      ],
+      "new": [
+       "nothing"
+      ],
+      "note": "Never pressing Add adds nothing."
+     }
+    },
+    {
+     "id": "b",
+     "label": "The three update choices",
+     "picture": "images/pages-sharing/r3/r5-file-b-meadow-mist.png",
+     "summary": "The approved Update popup opens first: Update and keep my changes, Replace with the new one, Keep mine, plus Add as a second copy. Keep mine adds nothing. Keeping changes hands the comparison to the assistant in a chat. Replace drops your changes. Your entries are always kept.",
+     "pros": [
+      "Same choices as pages from a link or the marketplace.",
+      "Your own changes can be kept."
+     ],
+     "cons": [
+      "Four buttons on one card.",
+      "It does not list what the new file connects to."
+     ],
+     "reuse": {
+      "from": [
+       "the Update popup (Update and keep my changes / Replace / Keep mine)",
+       "the stacked buttons card"
+      ],
+      "new": [
+       "Add as a second copy beside them"
+      ],
+      "note": "A restore point, Before an update, is saved first. Never pressing a button changes nothing."
+     },
+     "recommended": true
+    },
+    {
+     "id": "c",
+     "label": "Replace or copy",
+     "picture": "images/pages-sharing/r3/r5-file-c-meadow-mist.png",
+     "summary": "Only two buttons: Add as a second copy, and Replace with the new one. Replace keeps your entries but drops your own changes to the page. A restore point, Before an update, is saved first, so they can be brought back.",
+     "pros": [
+      "Two buttons, the simplest choice.",
+      "The safe choice, a copy, comes first."
+     ],
+     "cons": [
+      "No way to keep your own changes on top.",
+      "Replace can feel final, though a restore point exists."
+     ],
+     "reuse": {
+      "from": [
+       "the Update popup",
+       "the stacked buttons card"
+      ],
+      "new": [
+       "Add as a second copy beside Replace"
+      ],
+      "note": "Never pressing a button changes nothing. An older file never gets this card."
+     }
     }
    ]
   },
