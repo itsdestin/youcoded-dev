@@ -35,7 +35,7 @@ verify:
   - test: youcoded/desktop/tests/specialists-section.test.tsx
   - test: youcoded/desktop/tests/specialist-envelope.test.tsx
   - test: youcoded/desktop/tests/native-permission-broker.test.ts
-  - test: youcoded/desktop/tests/task-tool.test.ts
+  - test: youcoded/desktop/tests/handing-work-to-a-helper.test.ts
 ---
 # Native specialists (plan 1a + 1b + 1c)
 

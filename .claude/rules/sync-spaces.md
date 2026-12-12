@@ -44,8 +44,8 @@ verify:
     contains: "removeDevice"
   - test: youcoded/desktop/tests/device-identity.test.ts
   - test: youcoded/desktop/tests/sync-transport-contract.ts
-  - test: youcoded/desktop/tests/sync-spaces-git-transport.test.ts
-  - test: youcoded/desktop/tests/sync-spaces-engine.test.ts
+  - test: youcoded/desktop/tests/sync-transport.test.ts
+  - test: youcoded/desktop/tests/sync-engine.test.ts
   - path: youcoded/desktop/src/main/sync-spaces/git-transport.ts
     contains: "dropOversizeFromOutgoing"
   - path: youcoded/desktop/src/main/sync-spaces/git-transport.ts

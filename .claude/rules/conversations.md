@@ -16,7 +16,7 @@ verify:
   - path: youcoded/desktop/src/main/session-id-mapping.ts
     contains: "startup"
   - test: youcoded/desktop/tests/session-id-mapping.test.ts
-  - test: youcoded/desktop/tests/session-browser.test.ts
+  - test: youcoded/desktop/tests/past-chats-list.test.ts
   - path: youcoded/desktop/src/main/conversations/takeover.ts
   - path: youcoded/desktop/src/main/conversations/service.ts
     contains: "containedTranscriptPath"
@@ -27,7 +27,7 @@ verify:
   - test: youcoded/desktop/tests/transcript-mirror.test.ts
   - test: youcoded/desktop/tests/conversation-store-core.test.ts
   - test: youcoded/desktop/tests/conversation-reconciler.test.ts
-  - test: youcoded/desktop/tests/slug-path-resolution.test.ts
+  - test: youcoded/desktop/tests/past-chats-list.test.ts
   - test: youcoded/desktop/tests/holder-takeover.test.ts
   - test: youcoded/desktop/tests/ipc-handlers.test.ts
   - test: youcoded/desktop/tests/takeover-dialog-copy.test.ts
@@ -38,7 +38,7 @@ Records at `~/YouCoded/Personal/Conversations/<provider>/<id>.json` + transcript
 
 ## Native provider participation (M2, `conversations/service.ts`)
 - **`sessionProvider` is a REQUIRED param on every store-facing service call** — no default to `'claude'`. Materialize asserts the `${sessionProvider}/` lane prefix FIRST; a lane-mismatched record is refused, not materialized.
-- **`lastUsedModel` is a `PortableModelRef` (`{modelId, providerType, providerLabel}`) — NEVER the device-local provider ULID.** Whitelist-parsed at all 4 sites; a partial match drops the WHOLE field. `noteModelUsed` never seeds a record. **TWO writers — the store overlay beats the transcript scan, so `isPlaceholderModelId` must gate BOTH** (`readSessionTranscriptMeta`, `sanitizeModelRef`). Guard: `session-browser.test.ts`. **A helper agent's (subagent's) event never writes it** (`conversationModelOf`), and a resume naming no model is resolved in main from the transcript first (`conversations/resume-model.ts`) — never guessed by a screen. Guard: `resume-model.test.ts`.
+- **`lastUsedModel` is a `PortableModelRef` (`{modelId, providerType, providerLabel}`) — NEVER the device-local provider ULID.** Whitelist-parsed at all 4 sites; a partial match drops the WHOLE field. `noteModelUsed` never seeds a record. **TWO writers — the store overlay beats the transcript scan, so `isPlaceholderModelId` must gate BOTH** (`readSessionTranscriptMeta`, `sanitizeModelRef`). Guard: `past-chats-list.test.ts`. **A helper agent's (subagent's) event never writes it** (`conversationModelOf`), and a resume naming no model is resolved in main from the transcript first (`conversations/resume-model.ts`) — never guessed by a screen. Guard: `resume-model.test.ts`.
 - **Meta writes buffer until `storePhase` leaves `'starting'`, answering HONESTLY either way**; every IPC call site `await`s the write BEFORE broadcasting `SESSION_META_CHANGED` — never optimistic.
 - **Read-side fully unlocked** (desktop IPC + remote WS); refusal sentinel survives as `META_UNSUPPORTED_FALLBACK` (Android-only).
 - **Requester's hub-down-with-no-holder outcome is `'undeliverable'`, not `'timeout'`** (skips the 25s poll); dialog copy pinned verbatim.
