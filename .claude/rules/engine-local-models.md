@@ -25,7 +25,7 @@ verify:
   - path: youcoded/desktop/src/main/models/gguf-header.ts
   - path: youcoded/desktop/src/main/engine/rocm-prereqs.ts
   - path: youcoded/docs/engine-dependencies.md
-  - test: youcoded/desktop/tests/engine-supervisor.test.ts
+  - test: youcoded/desktop/tests/engine-process.test.ts
   - test: youcoded/desktop/tests/engine-acquisition.test.ts
   - test: youcoded/desktop/tests/engine-lifecycle.test.ts
   - test: youcoded/desktop/tests/model-downloader.test.ts
@@ -47,7 +47,7 @@ A supervised, SHA-256-verified `llama-server` in router mode, plus the model man
 - **Context length and auto-sleep live in the preset's `[*]`, never on the command line** — the router's args merge OVER every preset, so a returning `-c` silently defeats every per-model value.
 - **The engine version is pinned in CODE (`engine-pin.ts`), never `config.json`** — a synced pin would tell another machine to trust a binary it never verified. `config.json`'s `engine` section is PER-MACHINE; nothing syncs it.
 - **Atomic install: `.complete` written LAST inside a `.unpacking` sibling, then renamed in**; it freezes this build's `--list-devices` output. **Config is written only after a successful verify-boot.**
-- **`baseUrl()` is `/v1`-suffixed.** `stop()` is SINGLE-FLIGHT. **Idle shutdown never fires mid-stream** (`trackedFetch` holds `inFlight`); `stop()` ignores it. **Every `trackedFetch` caller reads or cancels its body, success too** — an unread one pinned `inFlight` (`engine-supervisor.test.ts`). Strike-out = 3 crashes / 5 min. Port 9920 built / 9970 dev.
+- **`baseUrl()` is `/v1`-suffixed.** `stop()` is SINGLE-FLIGHT. **Idle shutdown never fires mid-stream** (`trackedFetch` holds `inFlight`); `stop()` ignores it. **Every `trackedFetch` caller reads or cancels its body, success too** — an unread one pinned `inFlight` (`engine-process.test.ts`). Strike-out = 3 crashes / 5 min. Port 9920 built / 9970 dev.
 
 ## Model manager (Plan C, `src/main/models/`)
 - **Flat-basename cache naming is a probe-pinned contract, single- AND multi-part — except a vision model**, which downloads into `<cacheDir>/<id>/` beside its `mmproj*.gguf`: the router pairs `--mmproj` only inside ONE subdirectory. Two levels deep is invisible; a flat-file/folder collision has NO predictable winner. Never rename downloads or restructure split parts without re-running both probes.

@@ -29,7 +29,7 @@ verify:
   - test: youcoded/desktop/tests/bash-background.test.ts
   - path: youcoded/desktop/src/main/harness/tools/grep.ts
     contains: "path-separator"
-  - test: youcoded/desktop/tests/harness-tools-core.test.ts
+  - test: youcoded/desktop/tests/assistant-file-tools.test.ts
   - path: youcoded/desktop/src/main/harness/skills/skill-catalog.ts
   - path: youcoded/desktop/src/main/harness/tools/skill.ts
   - path: youcoded/desktop/src/main/harness/injection/path-triggers.ts
