@@ -69,6 +69,6 @@ This code runs in BOTH the Electron renderer AND a bundled Android WebView. **De
 ## Remote access state sync (`state/session-fill.ts`)
 - **Every screen is filled by `session:open`** via the live-push handlers; a phone gets only watched conversations (rest: `session:summary`). New state is a numbered event or record fact.
 - **Live facts (queue, dividers, prompt cards, "may be stuck") are the host's `session:live` events**; no screen infers them where `capabilities.sessionRecord` · `session-live-two-screens.test.ts`.
-- **Sends carry a `sendId`** (`state/submit-outgoing.ts`, never auto-resend); phone instant buttons use `state/pending-action.ts` · `send-reconcile.test.tsx`, `instant-buttons.test.tsx`.
+- **Sends carry a `sendId`** (`state/submit-outgoing.ts`, never auto-resend); phone instant buttons use `state/pending-action.ts` · `send-reconcile.test.tsx`, `buttons-respond-instantly.test.tsx`.
 
 Depth: `docs/remote-state-sync.md`.

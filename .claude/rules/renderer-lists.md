@@ -19,7 +19,7 @@ verify:
   - test: youcoded/desktop/tests/files-tab-list-view.test.tsx
   - test: youcoded/desktop/tests/session-preview-pane.test.tsx
   - test: youcoded/desktop/tests/MarketplaceScreen.test.tsx
-  - test: youcoded/desktop/tests/ModelPicker.test.tsx
+  - test: youcoded/desktop/tests/choosing-a-model.test.tsx
   - test: youcoded/desktop/tests/CsvView.test.tsx
   - test: youcoded/desktop/tests/sheet-grid-windowing.test.tsx
   - test: youcoded/desktop/tests/game-reducer.test.ts

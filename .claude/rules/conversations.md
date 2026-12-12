@@ -25,7 +25,7 @@ verify:
     contains: "walkSlugParts"
   - path: youcoded/desktop/src/main/device-identity.ts
   - test: youcoded/desktop/tests/transcript-mirror.test.ts
-  - test: youcoded/desktop/tests/conversation-store-core.test.ts
+  - test: youcoded/desktop/tests/conversation-records-on-disk.test.ts
   - test: youcoded/desktop/tests/conversation-reconciler.test.ts
   - test: youcoded/desktop/tests/past-chats-list.test.ts
   - test: youcoded/desktop/tests/holder-takeover.test.ts

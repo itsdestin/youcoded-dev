@@ -49,11 +49,11 @@ verify:
   - test: youcoded/desktop/tests/native-send.test.tsx
   - test: youcoded/desktop/tests/native-home.test.ts
   - test: youcoded/desktop/tests/session-namer.test.ts
-  - test: youcoded/desktop/tests/provider-registry.test.ts
+  - test: youcoded/desktop/tests/ai-providers.test.ts
   - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/permission-engine.test.ts
   - test: youcoded/desktop/tests/harness-session.test.ts
-  - test: youcoded/desktop/tests/harness-history-rebuild.test.ts
+  - test: youcoded/desktop/tests/reopened-chat-history.test.ts
   - test: youcoded/desktop/tests/harness-sdk-toolcall-contract.test.ts
   - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/harness-session-watchdogs.test.ts
