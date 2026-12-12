@@ -1,0 +1,280 @@
+{
+ "deck": "mesh-sync-project-copy-3",
+ "started": "2026-12-12T01:47:04.106Z",
+ "submitted": "2026-12-12T01:56:26Z",
+ "cur": 6,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "popup": true,
+    "card": true,
+    "bar": true,
+    "wait": true,
+    "done": true,
+    "switch": true,
+    "stop": true,
+    "stay": true,
+    "na": true,
+    "same": true
+   },
+   "t": 1797040047634,
+   "v": "yes",
+   "seconds": 23,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "offer": true,
+    "off": true,
+    "confirm": true,
+    "nospace": true,
+    "preparing": true,
+    "copying": true,
+    "checking": true,
+    "waiting": true,
+    "done": true,
+    "latedone": true,
+    "stopped": true,
+    "nospacefail": true,
+    "held": true,
+    "failed": true,
+    "na": true,
+    "napreview": true
+   },
+   "t": 1797040073081,
+   "v": "yes",
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1797040077919,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true
+   },
+   "t": 1797040083135,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "golden-sunbreak"
+  },
+  "W-7": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true
+   },
+   "t": 1797040098339,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 8,
+   "theme": "golden-sunbreak",
+   "t": 1797040098339
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "mark",
+   "t": 1797040327129,
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "shrink",
+   "t": 1797040327129,
+   "note": "you really need to stop going down rabbit holes. you should primarily be viewing yourself as a manager/coordinator for the broader mesh work. these smaller tasks should not slow down the main work, but should be handed off to subagents to complete while we continue getting the broader feature/workstream ready.",
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1797040327129,
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "trash",
+   "t": 1797040327129,
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "note": "confused. when would this actually happen? what is the smoothest ux for this? ",
+   "t": 1797040327129,
+   "v": "other",
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "yes",
+   "t": 1797040327129,
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "what are you talking about?",
+   "t": 1797040327129,
+   "v": "other",
+   "seconds": 25,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1p": {
+   "v": "skip",
+   "seconds": 25,
+   "theme": "golden-sunbreak",
+   "t": 1797040327129
+  },
+  "Q-8": {
+   "v": "skip",
+   "seconds": 25,
+   "theme": "golden-sunbreak",
+   "t": 1797040327129
+  },
+  "T-1": {
+   "edits": {
+    "Continue on this device": {
+     "from": "Continue on this device",
+     "to": "Continue without project files",
+     "state": "Continue here"
+    },
+    "Sync this project here first": {
+     "from": "Sync this project here first",
+     "to": "Enable sync for this project",
+     "state": "Continue here"
+    },
+    "Continue here": {
+     "from": "Continue here",
+     "to": "Continue on this device",
+     "state": "Continue here"
+    }
+   },
+   "v": "other",
+   "t": 1797040585653,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "T-2": {
+   "edits": {
+    "Sync this project here?": {
+     "from": "Sync this project here?",
+     "to": "Enable sync for this project?",
+     "state": "Sync this project here?"
+    },
+    "This chat's project is on Desktop, not on this device. To re\u2026 (124 characters)": {
+     "from": "This chat's project is on Desktop, not on this device. To read and change its files here, the project has to be copied over.",
+     "to": "This chat's project folder is on Desktop, but is not stored on this device. To read and change its files here, the project must first be copied over.",
+     "state": "Sync this project here?"
+    },
+    "Secret files, files over 50 MB and files the project can reb\u2026 (90 characters)": {
+     "from": "Secret files, files over 50 MB and files the project can rebuild stay on the other device.",
+     "to": "Secret files, files over 50 MB, and files the project can rebuild stay on the other device.",
+     "state": "Sync this project here?"
+    },
+    "After the copy, the project stays in sync between your devices.": {
+     "from": "After the copy, the project stays in sync between your devices.",
+     "to": "After the first-time download, the project and all of its files will stay in sync between your devices.",
+     "state": "Sync this project here?"
+    },
+    "Turn on sync and copy": {
+     "from": "Turn on sync and copy",
+     "to": "Enable sync and download",
+     "state": "Sync this project here?"
+    }
+   },
+   "v": "other",
+   "t": 1797040585653,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "T-9": {
+   "ok": {
+    "x1": true,
+    "x2": true,
+    "x3": true,
+    "x4": true,
+    "x4b": true,
+    "x5": true,
+    "x6": true,
+    "x7": true,
+    "x8": true
+   },
+   "t": 1797040585653,
+   "v": "yes",
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "T-3": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  },
+  "T-4": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  },
+  "T-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  },
+  "T-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  },
+  "T-7": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  },
+  "T-8": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 29,
+   "theme": "golden-sunbreak",
+   "t": 1797040585653
+  }
+ },
+ "built": {
+  "at": "2026-12-11T13:46:22Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "d913112f55c7c597fd0285a04a96967aa8e33f6f",
+  "spec_sha256": "022ddeb8ca5185916456a1759bc51ba9d934d51c22d108b122398c069aa3823a",
+  "spec_dirty": false
+ }
+}
