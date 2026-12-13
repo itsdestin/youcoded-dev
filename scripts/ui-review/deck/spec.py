@@ -638,7 +638,8 @@ def is_question(step):
 
 
 # `stage` (growing decks): which of Understanding / Design / Before build / After build this page belongs to.
-PAGE_FIELDS = ('id', 'page', 'intro', 'stage')
+# WHY `imported_from` (round 18): a page `import-earlier` made names the older deck it came from, so running it again skips that deck.
+PAGE_FIELDS = ('id', 'page', 'intro', 'stage', 'imported_from')
 
 
 def is_page(step):
