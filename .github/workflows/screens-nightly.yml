@@ -113,6 +113,11 @@ jobs:
           cd youcoded/desktop
           # No Electron download: pictures come from the photo-only web build, not the desktop shell.
           ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+      # WHY here, and loudly (first CI run, 2026-12-13): the Office screens need the app's main process compiled, and shoot does it
+      # silently, hiding the compiler's complaint when it fails. Doing it as its own step shows the real message; a type complaint
+      # does not stop the files being written, and shoot only needs the files.
+      - name: Compile the main process (Office screens)
+        run: cd youcoded/desktop && (npx tsc -p tsconfig.json || echo "::warning::tsc reported problems (files are still written)"); ls dist/main/office | head
       - name: Photograph the slice
         run: |
           set -uo pipefail
