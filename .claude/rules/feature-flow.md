@@ -28,18 +28,18 @@ verify:
 ---
 # Feature flow — the deck is the one surface
 
-No signed contract: the walkthroughs replace it. Depth: `scripts/ui-review/deck/AUTHORING.md`.
+No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
 2. **First deck.** "Here is how I understand this" (Holds / Fails), then scope and hard-rule questions, and one skippable box for how he pictures the screens.
 3. **Design.** Two to four drawn designs per screen. Steps 2-7 are ONE growing deck per feature (`"grows": true`), AT one `"stage"` you advance; never a new deck per step.
-4. **Before-build walkthrough**, ending in the checks menu.
+4. **Before build pages**, ending in the checks menu.
 5. **Build**; the checks he switched on run, then the grader, then a list "What changed while building": each row built as planned, or adjusted and why.
-6. **After-build walkthrough**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes: every request is a row (`"from"`, or `"dropped"` with why), every check left on has a result, both lists are there and answered, and he changes nothing. No merge without his word.
+6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes: every request is a row (`"from"`, or `"dropped"` with why), every check left on has a result, both lists are there and answered, and he changes nothing. No merge without his word.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Still explore, follow the design guide, run the default checks and stop for money, deletion, privacy or anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Otherwise small clear work may start at step 6; ask first. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Still explore, follow the design guide, run default checks; stop for money, deletion, privacy or anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Route:** name it in your first message, then go ahead. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
@@ -54,7 +54,7 @@ No signed contract: the walkthroughs replace it. Depth: `scripts/ui-review/deck/
 **Invariant:** per screen, adopt every existing part that could do the job and record what is reused and new behind each design's (i), never in chat.
 
 ## The walkthrough, before and after
-**Invariant:** one deck (`templates/walkthrough.json`), same pages both times: what you asked for (his words) · every changed screen · behind the scenes · choices I made · checks, then what is left for him.
+**Invariant:** the growing deck's Before and After build pages, same pages both times: what you asked for (his words) · every changed screen · behind the scenes · choices I made · checks, then what is left for him.
 **Guard:** `test_build.py`, `test_rethink.py`.
 
 ## The checks menu

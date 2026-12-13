@@ -20,25 +20,16 @@ verify:
 
 `python3 scripts/ui-review/review-cards.py <command> <spec.json>`; copy `scripts/ui-review/templates/<kind>.json`. Every field and refusal: `deck/AUTHORING.md`.
 
-## Pick the kind
-
-| You want Destin to… | Kind |
-|---|---|
-| approve a change he can see | **Approve** |
-| approve something unbuilt (`"new": true` once built) | **Brief** |
-| pick between pictures of ONE thing | **Choice** |
-| pick between written options over a picture | **Decide** |
-| judge motion | **Clip** |
-| operate a design or real screen / say it WORKS in a dev window | **Live** / **Try-it** |
-| answer in words | **Question** |
-| see a whole piece of work, before and after | **Walkthrough** |
-| retype on-screen wording AFTER the build | a **screen** step |
-
-Contract and Acceptance decks are retired. Several designs of one thing are ONE Choice slide.
+## Every feature: ONE growing deck
+A feature never gets a separate deck per question, round or step; a separate `templates/<kind>.json` deck is only for one-off questions outside any feature. Older separate decks come in with `import-earlier`. A page holds questions (Understanding: scope, rules), choices or pictured options (Design), statements, lists, and `screen` steps (wording, after the build). Contracts are retired.
 
 ## One growing deck per feature
 **Invariant:** `"grows": true`: one spec re-built each round, AT one `"stage"`; a change he asked for needs `reopened` or `resolved`; his question or confusion is never answered in chat: reopen it `reframed` (fuller today/problem, answer in the options; chat only says the round is ready); answered topics fold into "Previously answered"; reopening never resets settled rows and shows what changed; every current-stage page has a bar. A page is a heading + one line; a title, row or page line citing a round or step id is refused (use `more`). An open row's `more` is today/problem/change; `"visual": true` needs a `picture`. A page comment, general note or note on an unanswered step is never dropped: the next build is refused until `notes_handled` says what was done. After the build: lists "What changed while building", and "Found in review" once reviewed. A hands-off deck (`"hands_off": "<his words>"`, stage `after` only) adds "What you asked for" and "Choices I made for you".
 **Why:** "sticky note" (round 8). **Guard:** `test_grows.py`, `test_rethink.py`, `test_hands_off.py`, `deck-render.test.mjs`.
+
+## Few questions, never the same one twice
+**Invariant:** one card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; the stage moves only when finished (AUTHORING "Few, never twice").
+**Why:** "far too many and often duplicative questions" (2026-12-13). **Guard:** `test_round18_checks.py`, `test_import_earlier.py`.
 
 ## Lists: one kind of row per card
 **Invariant:** a words step with `calls` is ONE kind: facts (`context: true`), his to change (a tick and a pencil per row; a row neither ticked nor changed is "not looked at", never approved), or results (every row a `result`; run/skip checks carry `more`). Mixed lists are refused. `trail`, `more`, `reuse`, `picture`/`before` follow AUTHORING.md; no "Details" fold. Each page ends with a comment box.

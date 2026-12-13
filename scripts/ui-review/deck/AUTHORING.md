@@ -6,8 +6,8 @@ answers file and every command. This is the one current description; how it got 
 `docs/active/design/2026-11-09-review-deck-rethink/HISTORY.md`. The short version (which kind to
 pick) is `.claude/rules/review-deck.md`; the order of a feature is `.claude/rules/feature-flow.md`.
 
-Copy a template from `scripts/ui-review/templates/` (`approve`, `brief`, `choice`, `decide`, `clip`,
-`live`, `tryit`, `questions`, `walkthrough`, `growing`, `contract`): every field is filled and
+**A feature's questions, drawings and walkthroughs all live on ONE growing deck** (`templates/growing.json`, "A deck that grows"); the other templates (`approve`, `brief`, `choice`, `decide`, `clip`,
+`live`, `tryit`, `questions`, `walkthrough`, `hands-off`) are for one-off decks that belong to no feature. Every field is filled and
 explained in place. `_comment` keys (any depth, including `_comment_<field>`) are stripped at build.
 
 ## Start here
@@ -15,7 +15,7 @@ explained in place. `_comment` keys (any depth, including `_comment_<field>`) ar
 | Want to… | Read |
 |---|---|
 | Build and serve any deck | "Order of work" |
-| Ask Destin 4+ questions | "Question", "Page markers" |
+| Ask Destin 4+ questions | the feature's growing deck ("A deck that grows"); a one-off set only: "Question", "Page markers" |
 | Run a whole feature across rounds | "A deck that grows" |
 | Show a whole piece of work before and after building | "Walkthroughs" |
 | Get a field or refusal exactly right | "Deck-level fields", "What the builder refuses" |
@@ -208,6 +208,8 @@ One deck per feature (`templates/growing.json`, code `deck/grows.py`). `"grows":
 **Reopening never resets what he settled; the deck shows what changed.** Reopen a list when only a few rows changed: nothing else needs editing. At build time, for each `reopened` topic, the tool finds the version he answered (the newest round's answers file, its `built.spec_sha256`, the as-built copy or commit) and compares. Lists: an unchanged row he ticked starts ticked (a pressed tick, no label, written into the answers on load; one he unticks stays off); a changed row (wording, picture or `more`) gets a small "Changed" tag, "Before: <old line>" or "New picture", and "You said: “…”" if he commented; a new row gets "New"; removed rows are named at the foot; a count line sits under the title ("2 new · 3 changed · 2 unchanged"). Questions: "You picked before: …" (and his note), new or changed options tagged, his old pick marked "Your pick before" but never preselected; all options new says so. Statements: "You marked it before: Holds". If the old version cannot be found the build WARNS and shows nothing extra. Nothing to write in the spec. Guard: `test_reopen_diff.py`, `deck-render.test.mjs`.
 
 **A question back is a poorly framed topic, never a chat reply.** When his answer, a row comment or his "other" text asks something or says he is confused (a "?", or "confused", "confusing", "what is", "what's", "why", "how does", "don't understand", "unclear"; the one list is `QUESTION_PHRASES` in `grows.py`), do not answer in chat. Next round reopen that topic REFRAMED: `"reopened": "<its past>"` plus `"reframed": "<what is clearer now, 40 words>"` (only with `reopened`), and rewrite the card so the deck holds the answer: a plainer title, fuller today and problem, options that carry the explanation. The card then shows, quietly above its body, "You asked: “…”" and "Clearer now: …". Chat only says the round is ready. Example: he writes on a "Row order" question "why would sorting matter?"; chat does NOT explain. The topic returns titled "How should the rows be ordered?", today now says rows appear in the order shown, problem says a long list is hard to scan, options show each order with a picture, and `"reframed": "Added what the order changes on screen, and a picture of each choice."`. The build REFUSES a next round where a topic he asked about in the newest round is neither reopened with `reframed` nor `resolved` (when it was really a request that is now done); a page note that reads as a question cannot be closed with "Read; not acted on" in `notes_handled`: reframe a topic on that page, or say what was really done. Older rounds are not re-checked.
+
+**Few, never twice, in the right stage (round 18, Destin: "far too many and often duplicative questions/quick-check rows").** One card per decision. A typed answer (`v: wrote`) needs `resolved` or `reopened` next round, like a note. A `reopened` card identical to the one he answered (bookkeeping fields aside) is refused unless `reframed`, or a list he left rows of unlooked. Open topics by stage: no pick between drawings on Understanding; a Design question that asks him to pick has pictures (on it or each option); no new pick on Before / After build. One that truly came up later carries `"late": "<what brought it up>"`. When `stage` moves past the stage of the build he last answered, every topic open on that build's stage pages must be answered or `retired`. **An answer he gave in chat** is written on its card: `"answered": {"round": "In chat, Dec 13", "answer": "…", "notes": ["his words"]}`. **Older separate decks**: `review-cards.py import-earlier <growing.json> <old.json>…` adds one answered page per old deck (first, page id `e<n>-P`, `imported_from` names the file; running it again skips it); pictures and old kinds do not carry, his answer and notes do word for word. Guard: `test_round18_checks.py`, `test_import_earlier.py`.
 
 **`visual: true`** on an open question or row: refused without a `picture`. A change he would see is judged from a picture, never from words: any row describing something he would see sets it.
 
