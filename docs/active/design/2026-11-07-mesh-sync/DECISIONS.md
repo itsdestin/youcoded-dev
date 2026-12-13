@@ -67,6 +67,7 @@ Source key: `qN` = deck `mesh-sync.questions-N`. Other decks by name (`devices` 
 - Two devices claim at once: the first heard wins, the second is told. [q9 S-4]
 - Continuing when no host, helper or internet is reachable: allowed, with a clear warning. [q5 Q-4]
 - Chats keep the terminal the same: typing in a terminal on a watching device counts like typing in the chat. [q15 C-8 note]
+- Moving a chat gets the proper fix before release: only one device may write a chat at a time, handed over on a move, so copies can never split. Chosen over releasing with the interim repairs or without moving. [chat 2026-12-13: "okay yeah build the proper fix"]
 
 ## 5. Closing and the Resume list
 - Closing a chat on ANY device closes it on EVERY device. No "mark complete" needed. "This isn't hard to understand." It stays in Resume, not deleted. [chat 2026-12-10, approved restatement]
