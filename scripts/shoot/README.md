@@ -231,6 +231,14 @@ compares every shipping screen at the last release with the current code (`--hel
    changed picture is then taken once more per side, and differences that also appear between a side's own two
    pictures (flicker) are dropped.
 
+**The nightly comparison (Destin, 2026-12-13):** `node scripts/manage.mjs` with no `--changes` shows the Screens tab on
+`scratch/what-changed/latest` (last release vs latest master, photographed each night on GitHub). Opening the board asks
+`what-changed/latest.mjs` for a newer run in the background (at most every 30 minutes, 10 after a failure); the page never
+waits for it. The tab's first line says how old the comparison is and, when the check failed (offline, `gh` not signed in,
+no nightly yet), says it is the last one downloaded. `--no-latest` shows no run; `--changes <run>` shows that run. Code:
+`scripts/screens-latest.mjs`, tests `scripts/screens-latest.test.mjs`. The board installed in the app's Pages folder does not do
+this yet (its pictures need a route the Pages folder does not have).
+
 `--compare-only <run>` redoes just the comparison (reusing the repeat pictures). **To look at a run:**
 `node scripts/shoot/what-changed/answer.mjs [<run>]` does the next two steps for you. By hand:
 `python3 pages/work-board/renderer/make_changes.py <run>`, then `node scripts/manage.mjs --no-git --changes <run>`; the

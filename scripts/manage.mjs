@@ -10,6 +10,8 @@
 //
 // Usage:
 //   node scripts/manage.mjs [--root <dir>] [--port 0] [--no-git] [--changes <what-changed run>]
+//     (no --changes) the Screens tab follows scratch/what-changed/latest, the nightly comparison, refreshed in the background
+//               when the board is opened; --no-latest turns that off
 //     --changes the Screens tab shows that run's pictures and what changed since its release (the run is first
 //               prepared by pages/work-board/renderer/make_changes.py, which writes <run>/board/)
 //     --root    the checkout whose cards/ to show and edit; defaults to the git checkout you are IN
@@ -28,6 +30,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import { releaseFacts } from './release-view.mjs';
 import { loadLines } from './release-lines.mjs';
+import { latestRun, refreshLatest, statusFile } from './screens-latest.mjs';
 import { checkFacts, CHECK_GH_CALLS } from './check-alerts.mjs';
 import { loadCards, neededBy, setStage, deleteCards, combineCards, STAGES, STAGE_WORD, SHIPPED } from './cards.mjs';
 
@@ -42,7 +45,7 @@ const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'
 
 /** Build the full page from the cards. Cached until a card file changes. */
 let cache = { key: '', html: '' };
-export function buildPage(root, { pageMode = false, tidy = null, release, changes = null, checks } = {}) {
+export function buildPage(root, { pageMode = false, tidy = null, release, changes = null, checks, refresh = null } = {}) {
   const dir = path.join(root, 'cards');
   // WHY read here, before the cache check (Destin, 2026-11-11): "Since the last release" must be worked out every time the
   // page is drawn, so a new release tag or a newly merged change can never hide behind a cached page. `release` is passed
@@ -54,14 +57,18 @@ export function buildPage(root, { pageMode = false, tidy = null, release, change
   // WHY the drawing code is in the key too (Destin, 2026-11-12: "how can i judge your work if i cant see it"): a long-running
   // copy of the board kept serving the page it drew before a style fix, so a refresh showed nothing new.
   const code = fs.readdirSync(PAGE_DIR).filter(f => /\.(py|css|json)$/.test(f)).map(f => f + fs.statSync(path.join(PAGE_DIR, f)).mtimeMs).join('|');
-  const key = (changes ? 'changes|' + changes + '|' : '') + 'code|' + code + '|rel|' + JSON.stringify(release) + '|chk|' + JSON.stringify(checks) + '|' + (pageMode ? 'page|' : '') + 'tidy|' + JSON.stringify(tidy) + '|' + (fs.existsSync(dir) ? fs.readdirSync(dir).map(f => f + fs.statSync(path.join(dir, f)).mtimeMs).join('|') : '');
+  // WHY the run's own file time and the refresh note in the key: a newer nightly run is unpacked into the SAME folder, and the page
+  // must show it (and the "checking" / "could not check" line) without restarting the board
+  const mt = (f) => { try { return fs.statSync(f).mtimeMs; } catch { return 0; } };
+  const runStamp = changes ? mt(path.join(changes, 'changes.json')) + '|' + (refresh ? mt(refresh) : 0) : '';
+  const key = (changes ? 'changes|' + changes + '|' + runStamp + '|' : '') + 'code|' + code + '|rel|' + JSON.stringify(release) + '|chk|' + JSON.stringify(checks) + '|' + (pageMode ? 'page|' : '') + 'tidy|' + JSON.stringify(tidy) + '|' + (fs.existsSync(dir) ? fs.readdirSync(dir).map(f => f + fs.statSync(path.join(dir, f)).mtimeMs).join('|') : '');
   if (key === cache.key && cache.html) return cache.html;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'manage-page-'));
   try {
     // WHY no guessed "Working" in page mode (Destin, plan deck S-3): inside YouCoded the page asks the app which
     // chats are open right now, so a branch saved in the last day must not pass for a chat that is working
     fs.writeFileSync(path.join(tmp, 'cards.json'), JSON.stringify({ ...cardsPayload(root, { guessWorking: !pageMode }), ...(tidy ? { tidy } : {}), release, checks }));
-    execFileSync('python3', [path.join(PAGE_DIR, 'build.py'), '--cards-json', path.join(tmp, 'cards.json'), '--out', path.join(tmp, 'page.html'), ...(pageMode ? ['--page-mode'] : []), ...(changes ? ['--changes', changes] : [])], { cwd: PAGE_DIR, stdio: ['ignore', 'pipe', 'pipe'] });
+    execFileSync('python3', [path.join(PAGE_DIR, 'build.py'), '--cards-json', path.join(tmp, 'cards.json'), '--out', path.join(tmp, 'page.html'), ...(pageMode ? ['--page-mode'] : []), ...(changes ? ['--changes', changes] : []), ...(changes && refresh && fs.existsSync(refresh) ? ['--refresh-json', refresh] : [])], { cwd: PAGE_DIR, stdio: ['ignore', 'pipe', 'pipe'] });
     cache = { key, html: fs.readFileSync(path.join(tmp, 'page.html'), 'utf8') };
     return cache.html;
   } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
@@ -273,20 +280,30 @@ async function tidyNow(root) {
   try { const { tidyFacts } = await import('./work-items-program.mjs'); return tidyFacts(root, loadCards(root), { cacheScan: true }); } catch { return null; }
 }
 
-export function makeServer(root, { useGit = true, tidy = false, changes = null } = {}) {
+export function makeServer(root, { useGit = true, tidy = false, changes = null, latest = null } = {}) {
+  // WHY `latest` (Destin, 2026-12-13): with no run named, the Screens tab follows scratch/what-changed/latest, the nightly comparison.
+  // `latest` is { base?, run?, now? } for tests (where the run lives, and how a refresh is made). The run is looked up on every request, so
+  // a newer download that lands while the board is open shows on the next reload.
   // WHY a folder of its own: a run's pictures live with the run (scratch/), never copied into the page's folder
-  const board = changes ? path.resolve(changes, 'board') : null;
+  const boardNow = () => { const r = latest ? latestRun(latest.base) : changes; return r ? path.resolve(r, 'board') : null; };
+  const refreshFile = latest ? statusFile(latest.base) : null;
   return http.createServer(async (req, res) => {
     const send = (code, obj, type = 'application/json') => { res.writeHead(code, { 'content-type': type, 'cache-control': 'no-store' }); res.end(type === 'application/json' ? JSON.stringify(obj) : obj); };
     try {
       // WHY only 127.0.0.1 and same-origin posts: this server writes files; nothing else on the network or in another tab may drive it
       const origin = req.headers.origin;
       if (req.method === 'POST' && origin && origin !== `http://${req.headers.host}`) return send(403, { error: 'Refused: request came from another page.' });
-      if (req.method === 'GET' && (req.url === '/' || req.url.startsWith('/?'))) { if (useGit) pull(root); return send(200, buildPage(root, { tidy: tidy ? await tidyNow(root) : null, changes: board }), 'text/html; charset=utf-8'); }
+      if (req.method === 'GET' && (req.url === '/' || req.url.startsWith('/?'))) {
+        if (useGit) pull(root);
+        // WHY not awaited: a download takes minutes; the page is drawn now from the last downloaded run, and says how old it is
+        if (latest) refreshLatest({ base: latest.base, run: latest.run, now: latest.now });
+        return send(200, buildPage(root, { tidy: tidy ? await tidyNow(root) : null, changes: boardNow(), refresh: refreshFile }), 'text/html; charset=utf-8');
+      }
       if (req.method === 'GET' && !req.url.startsWith('/api/')) {
         // WHY the containment check: only files inside the page's own folder (or the run's board/) are served, never ../ outside it
         let rel = decodeURIComponent(req.url.split('?')[0]).replace(/^\/+/, '');
         let base = PAGE_DIR;
+        const board = boardNow();
         if (board && rel.startsWith('changes/')) { base = board; rel = rel.slice('changes/'.length); }
         const file = path.resolve(base, rel);
         if (!file.startsWith(path.resolve(base) + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return send(404, { error: 'Not found.' });
@@ -315,7 +332,9 @@ function main() {
   const argv = process.argv.slice(2);
   const opt = k => { const i = argv.indexOf(k); return i >= 0 ? argv[i + 1] : undefined; };
   const root = opt('--root') || execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim();
-  const srv = makeServer(root, { useGit: !argv.includes('--no-git'), tidy: true, changes: opt('--changes') });
+  // WHY the nightly run is the default (Destin, 2026-12-13): `--changes <run>` still shows that run; `--no-latest` shows no run at all
+  const named = opt('--changes');
+  const srv = makeServer(root, { useGit: !argv.includes('--no-git'), tidy: true, changes: named, latest: named || argv.includes('--no-latest') ? null : {} });
   srv.listen(Number(opt('--port') || 0), '127.0.0.1', () => console.log(`[manage] http://127.0.0.1:${srv.address().port}/`));
 }
 

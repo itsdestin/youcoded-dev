@@ -125,7 +125,10 @@ def change_meta(changes):
     """What the page script needs to name the two sides: the release's label and the themes photographed."""
     if not changes: return None
     lbl = changes['before']['label']
-    return dict(release=re.sub(r'^v', '', lbl), themes=changes['themes'], tile=changes.get('tileTheme'))
+    # WHY made / after / refresh (Destin, 2026-12-13: "i can see the difference between last release and latest master at any time i look"):
+    # the tab says how old the comparison it shows is, and whether the last try to fetch a newer one worked
+    return dict(release=re.sub(r'^v', '', lbl), themes=changes['themes'], tile=changes.get('tileTheme'), made=changes.get('generatedAt'),
+                after=changes.get('after', {}).get('label'), refresh=changes.get('refresh'))
 
 # ---------------------------------------------------------------------------------------- build
 def build(here, names, place_of, desc, efforts, release_pats, questions, matches, pics=None, changes=None):
@@ -790,5 +793,12 @@ if(CM&&/[?&]answer=1/.test(location.search)){S.f.add('since');
   // WHY open the Screens tab too (real run 2026-12-13): the link used to land on Today, and the filter was set on a tab nobody was
   // looking at, so he would have had to find the tab himself. The tab buttons are wired after this script, so click on the next turn.
   setTimeout(()=>{const t=document.querySelector('[role=tab][data-view=app]');if(t)t.click()},0)}
+// ---- how old this comparison is, in plain words (the nightly run keeps it current; see scripts/manage.mjs)
+function ageLine(){if(!CM||!CM.made)return '';const d=new Date(CM.made);if(isNaN(d))return '';const now=new Date(),day=x=>new Date(x.getFullYear(),x.getMonth(),x.getDate()).getTime(),days=Math.round((day(now)-day(d))/864e5);
+  const t=d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'}),when=days<=0?'today at '+t:days===1?'yesterday at '+t:'on '+d.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'})+' at '+t;
+  const aft=!CM.after||/^(current code|master|youcoded master)$/i.test(CM.after)?'the latest code':CM.after,r=CM.refresh;
+  return 'Compared '+when+' · '+aft+' vs '+CM.release+'.'+(days>=2?' That is '+days+' days old.':'')
+    +(r&&r.state==='updating'?' Checking for a newer one now; reload in a few minutes.':r&&r.ok===false?' Could not check for a newer one ('+(r.why||'no connection')+'), so this is the last one downloaded.':'')}
+if($('#sage'))$('#sage').textContent=ageLine();
 sRender();
 '''
