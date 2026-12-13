@@ -52,7 +52,8 @@ export async function getEntries(run) {
   } finally { srv.close(); rmSync(tmp, { recursive: true, force: true }); }
 }
 
-const NEW_SHOWN = 4;
+// WHY 8: the most pictures one slide can draw side by side and still be read
+const NEW_SHOWN = 8;
 const themeName = (t) => String(t).replace(/-/g, ' ').replace(/\b\w/g, (c) => c.toUpperCase());
 
 /** One approve slide per changed entry, one brief slide per area of new entries. Returns { spec, map } where map says which
@@ -87,30 +88,48 @@ export function buildSpec(entries, { runDir, specDir, themes, release, candidate
     map[id] = { kind: 'change', keys: [e.key], label: e.label };
   });
 
-  // New screens: one slide per area, in the order the areas first appear
-  const areas = [...new Set(fresh.map((e) => e.area || 'The app'))];
-  areas.forEach((area, i) => {
-    const group = fresh.filter((e) => (e.area || 'The app') === area);
+  // New screens (Destin, 2026-12-13: "every new screen still passes your eye"): a slide never covers more pictures than it
+  // shows. An area of up to NEW_SHOWN screens is one slide; a bigger area is split by the next level of the screen's path
+  // (chat/files, chat/model-picker ...), a part still too big is cut into numbered slides ("Chat · files (1 of 3)"), and small
+  // parts of one area are packed together so a handful of one-screen parts do not each need a slide.
+  const baseOf = (e) => String(e.places[0]).split('#')[0];
+  const groups = [];
+  for (const area of [...new Set(fresh.map((e) => e.area || 'The app'))]) {
+    const inArea = fresh.filter((e) => (e.area || 'The app') === area);
+    if (inArea.length <= NEW_SHOWN) { groups.push({ title: area, area, list: inArea }); continue; }
+    const bases = [...new Set(inArea.map(baseOf))].sort();
+    let pack = [], packBases = [];
+    const flush = () => { if (pack.length) groups.push({ title: `${area} · ${packBases.slice(0, 2).map((b) => (b.includes('/') ? b.split('/').pop() : 'main')).join(', ')}${packBases.length > 2 ? ' and more' : ''}`, area, list: pack }); pack = []; packBases = []; };
+    for (const b of bases) {
+      const part = inArea.filter((e) => baseOf(e) === b);
+      if (part.length > NEW_SHOWN) {
+        flush();
+        const n = Math.ceil(part.length / NEW_SHOWN), size = Math.ceil(part.length / n);
+        for (let k = 0; k < n; k++) groups.push({ title: `${b.includes('/') ? `${area} · ${b.split('/').pop()}` : area}${n > 1 ? ` (${k + 1} of ${n})` : ''}`, area, list: part.slice(k * size, (k + 1) * size) });
+      } else {
+        if (pack.length + part.length > NEW_SHOWN) flush();
+        pack.push(...part); packBases.push(b);
+      }
+    }
+    flush();
+  }
+  groups.forEach((g, i) => {
+    const { title, area, list: group } = g;
     const id = `N-${i + 1}`;
-    // WHY only a spread of them drawn (a big area, Chat, has 200+ new screens): one picture strip of that many cannot be read.
-    // Evenly spaced ones are shown and the rest are named on the slide ("Also changes"); one Keep still covers the whole area, as he chose.
-    const shown = group.length <= NEW_SHOWN ? group : Array.from({ length: NEW_SHOWN }, (_, k) => group[Math.floor((k * group.length) / NEW_SHOWN)]);
-    const rest = group.filter((e) => !shown.includes(e)).map((e) => six(e.name || e.label));
-    const pieces = shown.map((e) => ({ crop: e.places[0], label: firstWords(e.name || e.label, 4) }));
+    const pieces = group.map((e) => ({ crop: e.places[0], label: firstWords(e.name || e.label, 4) }));
     const slide = {
-      id, surface: area, path: `${group.length} new ${group.length === 1 ? 'screen' : 'screens'}`,
-      headline: `${group.length === 1 ? 'One new screen' : group.length + ' new screens'} in ${area}.`,
-      changed: group.length === 1 ? `${words(group[0].name)} is new since ${release}.`
-        : `${group.length} screens in ${area} did not exist in ${release}.${rest.length ? ` ${shown.length} are shown, spread across the area; the rest are named below, and every one is in the Screens tab under New since ${release}.` : ''}`,
-      notice: 'Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.',
+      id, surface: title, path: `${group.length} new ${group.length === 1 ? 'screen' : 'screens'}`,
+      headline: `${group.length === 1 ? 'One new screen' : group.length + ' new screens'} in ${title}.`,
+      changed: group.length === 1 ? `${words(group[0].name)} is new since ${release}.` : `${group.length} screens in ${title} did not exist in ${release}. All of them are shown.`,
+      notice: 'Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.',
       yes: 'Keep all', no: 'Not this',
       new: true, runs: ['after'],
-      ...(rest.length ? { alsoChanges: rest.slice(0, 12).concat(rest.length > 12 ? [`and ${rest.length - 12} more`] : []) } : {}),
     };
     slide.crop = pieces.length >= 2 ? pieces : pieces[0].crop;
     steps.push(slide);
-    map[id] = { kind: 'new', keys: group.map((e) => e.key), label: `${area}: ${group.length} new` };
+    map[id] = { kind: 'new', keys: group.map((e) => e.key), label: `${title}: ${group.length} new` };
   });
+  const areas = groups;
 
   const spec = {
     title: `Screens check for the ${release} release`,
@@ -195,7 +214,7 @@ export async function main(argv, out = console) {
     const run = argv.find((a, i) => !a.startsWith('--') && !valued.has(argv[i - 1]));
     if (!run) return usage(out);
     const d = await makeDeck(resolve(run), { candidate: flag('--candidate'), out: flag('--out') });
-    out.log(`Deck: ${d.specFile}\n${d.counts.changed} changed screens (one slide each), ${d.counts.fresh} new screens in ${d.counts.areas} areas (one slide each), both looks: ${d.themes.join(', ')}.`);
+    out.log(`Deck: ${d.specFile}\n${d.counts.changed} changed screens (one slide each), ${d.counts.fresh} new screens in ${d.counts.areas} slides (none covers more than it shows), both looks: ${d.themes.join(', ')}.`);
     if (!argv.includes('--no-build')) {
       const cards = join(WS, 'scripts', 'ui-review', 'review-cards.py');
       let b = spawnSync('python3', [cards, 'build', d.specFile], { encoding: 'utf8', maxBuffer: 1 << 26 });

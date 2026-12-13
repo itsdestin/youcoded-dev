@@ -246,8 +246,9 @@ The Screens tab is for looking; it has no answer buttons. The release review is 
 1. The assistant first asks "Review the changed screens, or skip the screen check?" (release skill, step 6).
 2. **Review:** after the run is made, `node scripts/shoot/what-changed/review-deck.mjs <run> --candidate <commit>` writes
    and builds `<run>/release-review/release-review.json`: one slide per changed screen (both looks, before and after,
-   Keep / Not this; a change that shows in many places is one slide naming the others) and one slide per AREA of
-   brand-new screens (Keep all / Not this, or Other with a note, flags the whole area). It is served like every deck.
+   Keep / Not this; a change that shows in many places is one slide naming the others) and brand-new screens grouped by area and
+   then by the next level of the screen's path, at most 8 per slide, every one drawn ("Chat · files (1 of 3)"); Keep all / Not this /
+   Other covers exactly the screens on that slide. It is served like every deck.
    The list of slides comes from the run (the Screens tab's own grouping), never from a client.
 3. After he submits, `review-deck.mjs --collect <the deck's answers file>` writes `<run>/decisions.json`
    (Keep = keep; Not this and Other = Not this; a slide left unanswered stays unanswered).

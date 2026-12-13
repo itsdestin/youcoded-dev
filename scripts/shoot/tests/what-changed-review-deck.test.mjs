@@ -62,13 +62,29 @@ test('new screens: one slide per area with every entry of the area behind its on
   assert.equal(counts.fresh, 3);
 });
 
-test('a big area draws a spread of pictures but its one answer still covers all of it', () => {
-  const many = Array.from({ length: 30 }, (_, i) => ({ key: `new|s/${i}`, places: [`s/${i}`], names: [`S${i}`], label: `S${i} (new)`, kind: 'new', area: 'Chat', name: `S${i}`, said: [['', '']] }));
+const fresh = (name, area = 'Chat') => ({ key: `new|${name}`, places: [name], names: [name], label: `${name} (new)`, kind: 'new', area, name, said: [['', '']] });
+
+test('a slide never covers more screens than it draws: a big area splits by path, then into numbered parts, small parts pack together', () => {
+  const entries = [
+    ...Array.from({ length: 20 }, (_, i) => fresh(`chat/files#s${i}`)),   // too big for one slide: 3 numbered parts
+    ...Array.from({ length: 5 }, (_, i) => fresh(`chat/find#s${i}`)),     // packs with the small parts below (5 + 2 + 1 = 8)
+    fresh('chat/tags#a'), fresh('chat/tags#b'), fresh('chat/voice#a'),    // small parts pack together
+  ];
+  const { spec: s, map } = spec(entries);
+  const n = s.steps.filter((x) => x.id.startsWith('N-'));
+  for (const st of n) assert.ok((Array.isArray(st.crop) ? st.crop.length : 1) <= 8, 'no slide draws more than 8');
+  // every slide draws exactly the screens its one answer covers
+  for (const st of n) assert.equal(Array.isArray(st.crop) ? st.crop.length : 1, map[st.id].keys.length);
+  assert.deepEqual(n.map((x) => x.surface), ['Chat · files (1 of 3)', 'Chat · files (2 of 3)', 'Chat · files (3 of 3)', 'Chat · find, tags and more']);
+  assert.equal(new Set(Object.values(map).flatMap((m) => m.keys)).size, 28, 'every new screen is on exactly one slide');
+});
+
+test('a big area with a part per screen is packed into slides of at most 8', () => {
+  const many = Array.from({ length: 30 }, (_, i) => fresh(`s/${i}`));
   const { spec: s, map } = spec(many);
-  assert.equal(s.steps[0].crop.length, 4);
-  assert.match(s.steps[0].changed, /30 screens in Chat/);
-  assert.equal(s.steps[0].alsoChanges.length, 13);
-  assert.equal(map['N-1'].keys.length, 30);
+  const n = s.steps.filter((x) => x.id.startsWith('N-'));
+  assert.equal(n.length, 4);
+  assert.ok(Object.values(map).every((m) => m.keys.length <= 8));
 });
 
 async function deckFor(run) {

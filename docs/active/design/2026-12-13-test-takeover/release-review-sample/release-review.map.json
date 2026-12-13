@@ -259,7 +259,13 @@
     "new|chat#control-failure-clear-detail",
     "new|chat#control-failure-compact",
     "new|chat#control-failure-compact-detail",
-    "new|chat#control-failure-compact-interrupted",
+    "new|chat#control-failure-compact-interrupted"
+   ],
+   "label": "Chat (1 of 6): 8 new"
+  },
+  "N-3": {
+   "kind": "new",
+   "keys": [
     "new|chat#control-failure-compact-summary",
     "new|chat#control-failure-phone",
     "new|chat#edit-ask",
@@ -267,7 +273,13 @@
     "new|chat#grant-chain",
     "new|chat#grant-chain-risky",
     "new|chat#grant-curl-download",
-    "new|chat#grant-curl-redirect",
+    "new|chat#grant-curl-redirect"
+   ],
+   "label": "Chat (2 of 6): 8 new"
+  },
+  "N-4": {
+   "kind": "new",
+   "keys": [
     "new|chat#grant-curl-redirect-site",
     "new|chat#grant-curl-upload",
     "new|chat#grant-npm-install",
@@ -275,7 +287,13 @@
     "new|chat#held-message-titled-cc",
     "new|chat#messages-workflow-cc-open",
     "new|chat#outside-comments",
-    "new|chat#outside-comments-cc",
+    "new|chat#outside-comments-cc"
+   ],
+   "label": "Chat (3 of 6): 8 new"
+  },
+  "N-5": {
+   "kind": "new",
+   "keys": [
     "new|chat#outside-comments-phone",
     "new|chat#outside-comments-today-cc",
     "new|chat#phone-browser-final",
@@ -283,7 +301,13 @@
     "new|chat#phone-browser-site",
     "new|chat#phone-pasted-picture",
     "new|chat#phone-pills-compact",
-    "new|chat#phone-slow",
+    "new|chat#phone-slow"
+   ],
+   "label": "Chat (4 of 6): 8 new"
+  },
+  "N-6": {
+   "kind": "new",
+   "keys": [
     "new|chat#phone-unreachable",
     "new|chat#queue-waiting-long",
     "new|chat#queue-waiting-long-phone",
@@ -291,7 +315,13 @@
     "new|chat#session-messages-cc",
     "new|chat#signin-back-cc",
     "new|chat#signin-failed-cc",
-    "new|chat#signin-offline-cc",
+    "new|chat#signin-offline-cc"
+   ],
+   "label": "Chat (5 of 6): 8 new"
+  },
+  "N-7": {
+   "kind": "new",
+   "keys": [
     "new|chat#signin-waiting-cc",
     "new|chat#top-menu",
     "new|chat#web-visit",
@@ -299,170 +329,68 @@
     "new|chat#wf-run",
     "new|chat#wf-run-phone",
     "new|chat#which-skill",
-    "new|chat#window-decided",
+    "new|chat#window-decided"
+   ],
+   "label": "Chat (6 of 6): 8 new"
+  },
+  "N-8": {
+   "kind": "new",
+   "keys": [
     "new|chat/background#cc-expired",
     "new|chat/browser#protection-off",
     "new|chat/browser#protection-off-open",
     "new|chat/commands#claude-code",
-    "new|chat/commands#native",
+    "new|chat/commands#native"
+   ],
+   "label": "Chat · background, browser and more: 5 new"
+  },
+  "N-9": {
+   "kind": "new",
+   "keys": [
     "new|chat/context#about",
     "new|chat/context#size-ask",
     "new|chat/context#size-busy",
     "new|chat/context#size-capped",
-    "new|chat/context#size-count",
+    "new|chat/context#size-count"
+   ],
+   "label": "Chat · context (1 of 2): 5 new"
+  },
+  "N-10": {
+   "kind": "new",
+   "keys": [
     "new|chat/context#size-fixed",
     "new|chat/context#size-local",
     "new|chat/context#size-medium",
     "new|chat/context#size-phone",
-    "new|chat/context#size-standard",
+    "new|chat/context#size-standard"
+   ],
+   "label": "Chat · context (2 of 2): 5 new"
+  },
+  "N-11": {
+   "kind": "new",
+   "keys": [
     "new|chat/handoff",
     "new|chat/handoff#note",
     "new|chat/lighter-offer",
     "new|chat/past-chat",
-    "new|dev/toast#action-failed",
-    "new|dev/toast#k7-plugin-turned-off",
-    "new|dev/toast#k7-saved-password-expired",
-    "new|dev/toast#k7-settings-repaired",
-    "new|dev/toast#lost",
-    "new|dev/toast#n-attach-pasted-image",
-    "new|dev/toast#n-attachments-ignored",
-    "new|dev/toast#n-change-favorites",
-    "new|dev/toast#n-claude-did-not-confirm",
-    "new|dev/toast#n-clear-busy",
-    "new|dev/toast#n-clear-error-detail",
-    "new|dev/toast#n-clear-failed",
-    "new|dev/toast#n-clear-not-confirmed",
-    "new|dev/toast#n-clear-not-live",
-    "new|dev/toast#n-clear-outcome-unknown",
-    "new|dev/toast#n-close-refused",
-    "new|dev/toast#n-close-refused-detail",
-    "new|dev/toast#n-close-unconfirmed",
-    "new|dev/toast#n-compact-busy",
-    "new|dev/toast#n-compact-busy-phone",
-    "new|dev/toast#n-compact-error-detail",
-    "new|dev/toast#n-compact-failed",
-    "new|dev/toast#n-compact-interrupted",
-    "new|dev/toast#n-compact-not-live",
-    "new|dev/toast#n-compact-nothing",
-    "new|dev/toast#n-compact-summary-failed",
-    "new|dev/toast#n-connect-integration",
-    "new|dev/toast#n-control-unconfirmed",
-    "new|dev/toast#n-copied-to-clipboard",
-    "new|dev/toast#n-copy-failed",
-    "new|dev/toast#n-copy-failed-retry",
-    "new|dev/toast#n-copy-path",
-    "new|dev/toast#n-create-tag",
-    "new|dev/toast#n-delete-tag",
-    "new|dev/toast#n-download-failed",
-    "new|dev/toast#n-download-refused",
-    "new|dev/toast#n-download-saving",
-    "new|dev/toast#n-download-unavailable",
-    "new|dev/toast#n-escape-didnt-close",
-    "new|dev/toast#n-finish-current-transfer",
-    "new|dev/toast#n-handoff-unconfirmed",
-    "new|dev/toast#n-install-integration",
-    "new|dev/toast#n-live-handoff-unavailable",
-    "new|dev/toast#n-load-whole-file",
-    "new|dev/toast#n-lost-send-restored",
-    "new|dev/toast#n-maybe-lost-send-restored",
-    "new|dev/toast#n-mode-unconfirmed",
-    "new|dev/toast#n-model-switch-failed",
-    "new|dev/toast#n-model-switch-failed-again",
-    "new|dev/toast#n-no-response-to-copy",
-    "new|dev/toast#n-not-connected-message-kept",
-    "new|dev/toast#n-not-connected-original-kept",
-    "new|dev/toast#n-not-in-native-runtime",
-    "new|dev/toast#n-not-in-terminal-session",
-    "new|dev/toast#n-not-ready-to-send",
-    "new|dev/toast#n-office-save-failed",
-    "new|dev/toast#n-open-browser",
-    "new|dev/toast#n-open-conversation-first",
-    "new|dev/toast#n-open-file",
-    "new|dev/toast#n-open-file-picker",
-    "new|dev/toast#n-open-folder",
-    "new|dev/toast#n-open-link",
-    "new|dev/toast#n-open-page",
-    "new|dev/toast#n-open-setup-session",
-    "new|dev/toast#n-picture-copy-failed",
-    "new|dev/toast#n-picture-save-failed",
-    "new|dev/toast#n-plan-tier",
-    "new|dev/toast#n-plugin-turned-off",
-    "new|dev/toast#n-queue-availability-changed",
-    "new|dev/toast#n-queue-maybe-not-sent",
-    "new|dev/toast#n-queue-not-answering",
-    "new|dev/toast#n-queue-outcome-unknown",
-    "new|dev/toast#n-queue-refused",
-    "new|dev/toast#n-refresh-integrations",
-    "new|dev/toast#n-refresh-project-list",
-    "new|dev/toast#n-reload-model",
-    "new|dev/toast#n-remote-unsupported",
-    "new|dev/toast#n-remove-from-list",
-    "new|dev/toast#n-rename-project",
-    "new|dev/toast#n-resume-failed",
-    "new|dev/toast#n-save-change",
-    "new|dev/toast#n-save-description",
-    "new|dev/toast#n-save-effort",
-    "new|dev/toast#n-save-fast-mode",
-    "new|dev/toast#n-save-note",
-    "new|dev/toast#n-save-output-style",
-    "new|dev/toast#n-save-setting",
-    "new|dev/toast#n-save-system-prompt",
-    "new|dev/toast#n-save-tag",
-    "new|dev/toast#n-save-tag-change",
-    "new|dev/toast#n-saved-password-expired",
-    "new|dev/toast#n-saved-password-none-set",
-    "new|dev/toast#n-saved-password-refused-other",
-    "new|dev/toast#n-saved-password-rejected",
-    "new|dev/toast#n-send-changed",
-    "new|dev/toast#n-send-compacting",
-    "new|dev/toast#n-send-failed-generic",
-    "new|dev/toast#n-send-not-live",
-    "new|dev/toast#n-send-queue-full",
-    "new|dev/toast#n-send-starting-full",
-    "new|dev/toast#n-send-unconfirmed",
-    "new|dev/toast#n-session-lost",
-    "new|dev/toast#n-settings-repaired",
-    "new|dev/toast#n-skill-busy",
-    "new|dev/toast#n-skill-cant-start-native",
-    "new|dev/toast#n-skill-error-detail",
-    "new|dev/toast#n-skill-failed",
-    "new|dev/toast#n-skill-not-a-skill",
-    "new|dev/toast#n-skill-not-live",
-    "new|dev/toast#n-skill-unreadable",
-    "new|dev/toast#n-stop-not-confirmed",
-    "new|dev/toast#n-stop-not-sent-offline",
-    "new|dev/toast#n-stop-outcome-unknown",
-    "new|dev/toast#n-stop-refused",
-    "new|dev/toast#n-stop-syncing",
-    "new|dev/toast#n-stop-task-failed",
-    "new|dev/toast#n-stop-unconfirmed-phone",
-    "new|dev/toast#n-tailscale-only",
-    "new|dev/toast#n-takeover-failed",
-    "new|dev/toast#n-terminal-waiting-for-answer",
-    "new|dev/toast#n-uninstall-integration",
-    "new|dev/toast#n-upload-failed",
-    "new|dev/toast#n-upload-folder-full",
-    "new|dev/toast#n-upload-too-large",
-    "new|dev/toast#n-voice-ready",
-    "new|dev/toast#none",
-    "new|dev/toast#settings-repaired",
-    "new|dev/toast#settings-repaired-terminal",
-    "new|dev/toast#signed-out",
-    "new|dev/toast#strip-cant",
-    "new|dev/toast#strip-failed",
-    "new|dev/toast#strip-failed-phone",
-    "new|dev/toast#strip-held",
-    "new|dev/toast#strip-held-phone",
-    "new|dev/toast#turned-off",
-    "new|dev/toast#turned-off-phone",
-    "new|dev/toast#two-needs-you-and-quick",
-    "new|dev/toast#two-needs-you-and-quick-phone",
     "new|chat/resume#failed",
-    "new|chat/resume#unavailable",
+    "new|chat/resume#unavailable"
+   ],
+   "label": "Chat · handoff, lighter-offer and more: 6 new"
+  },
+  "N-12": {
+   "kind": "new",
+   "keys": [
     "new|chat/session-context#claude-code-global",
     "new|chat/session-context#global",
     "new|chat/session-context#global-engine",
-    "new|chat/session-context#project",
+    "new|chat/session-context#project"
+   ],
+   "label": "Chat · session-context: 4 new"
+  },
+  "N-13": {
+   "kind": "new",
+   "keys": [
     "new|chat/sessions#failure-dot",
     "new|chat/sessions#menu-drawer",
     "new|chat/sessions#menu-new",
@@ -470,15 +398,267 @@
     "new|chat/sessions#menu-tiles",
     "new|chat/skills#native-greyed",
     "new|chat/skills#unreadable",
+    "new|chat/workflow"
+   ],
+   "label": "Chat · sessions, skills and more: 8 new"
+  },
+  "N-14": {
+   "kind": "new",
+   "keys": [
     "new|dev/overlay#voice-no-sound",
     "new|dev/overlay#voice-no-words",
     "new|dev/overlay#voice-silent",
-    "new|dev/overlay#voice-too-quiet",
-    "new|chat/workflow"
+    "new|dev/overlay#voice-too-quiet"
    ],
-   "label": "Chat: 223 new"
+   "label": "Chat · overlay: 4 new"
   },
-  "N-3": {
+  "N-15": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#action-failed",
+    "new|dev/toast#k7-plugin-turned-off",
+    "new|dev/toast#k7-saved-password-expired",
+    "new|dev/toast#k7-settings-repaired",
+    "new|dev/toast#lost",
+    "new|dev/toast#n-attach-pasted-image",
+    "new|dev/toast#n-attachments-ignored",
+    "new|dev/toast#n-change-favorites"
+   ],
+   "label": "Chat · toast (1 of 18): 8 new"
+  },
+  "N-16": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-claude-did-not-confirm",
+    "new|dev/toast#n-clear-busy",
+    "new|dev/toast#n-clear-error-detail",
+    "new|dev/toast#n-clear-failed",
+    "new|dev/toast#n-clear-not-confirmed",
+    "new|dev/toast#n-clear-not-live",
+    "new|dev/toast#n-clear-outcome-unknown",
+    "new|dev/toast#n-close-refused"
+   ],
+   "label": "Chat · toast (2 of 18): 8 new"
+  },
+  "N-17": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-close-refused-detail",
+    "new|dev/toast#n-close-unconfirmed",
+    "new|dev/toast#n-compact-busy",
+    "new|dev/toast#n-compact-busy-phone",
+    "new|dev/toast#n-compact-error-detail",
+    "new|dev/toast#n-compact-failed",
+    "new|dev/toast#n-compact-interrupted",
+    "new|dev/toast#n-compact-not-live"
+   ],
+   "label": "Chat · toast (3 of 18): 8 new"
+  },
+  "N-18": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-compact-nothing",
+    "new|dev/toast#n-compact-summary-failed",
+    "new|dev/toast#n-connect-integration",
+    "new|dev/toast#n-control-unconfirmed",
+    "new|dev/toast#n-copied-to-clipboard",
+    "new|dev/toast#n-copy-failed",
+    "new|dev/toast#n-copy-failed-retry",
+    "new|dev/toast#n-copy-path"
+   ],
+   "label": "Chat · toast (4 of 18): 8 new"
+  },
+  "N-19": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-create-tag",
+    "new|dev/toast#n-delete-tag",
+    "new|dev/toast#n-download-failed",
+    "new|dev/toast#n-download-refused",
+    "new|dev/toast#n-download-saving",
+    "new|dev/toast#n-download-unavailable",
+    "new|dev/toast#n-escape-didnt-close",
+    "new|dev/toast#n-finish-current-transfer"
+   ],
+   "label": "Chat · toast (5 of 18): 8 new"
+  },
+  "N-20": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-handoff-unconfirmed",
+    "new|dev/toast#n-install-integration",
+    "new|dev/toast#n-live-handoff-unavailable",
+    "new|dev/toast#n-load-whole-file",
+    "new|dev/toast#n-lost-send-restored",
+    "new|dev/toast#n-maybe-lost-send-restored",
+    "new|dev/toast#n-mode-unconfirmed",
+    "new|dev/toast#n-model-switch-failed"
+   ],
+   "label": "Chat · toast (6 of 18): 8 new"
+  },
+  "N-21": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-model-switch-failed-again",
+    "new|dev/toast#n-no-response-to-copy",
+    "new|dev/toast#n-not-connected-message-kept",
+    "new|dev/toast#n-not-connected-original-kept",
+    "new|dev/toast#n-not-in-native-runtime",
+    "new|dev/toast#n-not-in-terminal-session",
+    "new|dev/toast#n-not-ready-to-send",
+    "new|dev/toast#n-office-save-failed"
+   ],
+   "label": "Chat · toast (7 of 18): 8 new"
+  },
+  "N-22": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-open-browser",
+    "new|dev/toast#n-open-conversation-first",
+    "new|dev/toast#n-open-file",
+    "new|dev/toast#n-open-file-picker",
+    "new|dev/toast#n-open-folder",
+    "new|dev/toast#n-open-link",
+    "new|dev/toast#n-open-page",
+    "new|dev/toast#n-open-setup-session"
+   ],
+   "label": "Chat · toast (8 of 18): 8 new"
+  },
+  "N-23": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-picture-copy-failed",
+    "new|dev/toast#n-picture-save-failed",
+    "new|dev/toast#n-plan-tier",
+    "new|dev/toast#n-plugin-turned-off",
+    "new|dev/toast#n-queue-availability-changed",
+    "new|dev/toast#n-queue-maybe-not-sent",
+    "new|dev/toast#n-queue-not-answering",
+    "new|dev/toast#n-queue-outcome-unknown"
+   ],
+   "label": "Chat · toast (9 of 18): 8 new"
+  },
+  "N-24": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-queue-refused",
+    "new|dev/toast#n-refresh-integrations",
+    "new|dev/toast#n-refresh-project-list",
+    "new|dev/toast#n-reload-model",
+    "new|dev/toast#n-remote-unsupported",
+    "new|dev/toast#n-remove-from-list",
+    "new|dev/toast#n-rename-project",
+    "new|dev/toast#n-resume-failed"
+   ],
+   "label": "Chat · toast (10 of 18): 8 new"
+  },
+  "N-25": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-save-change",
+    "new|dev/toast#n-save-description",
+    "new|dev/toast#n-save-effort",
+    "new|dev/toast#n-save-fast-mode",
+    "new|dev/toast#n-save-note",
+    "new|dev/toast#n-save-output-style",
+    "new|dev/toast#n-save-setting",
+    "new|dev/toast#n-save-system-prompt"
+   ],
+   "label": "Chat · toast (11 of 18): 8 new"
+  },
+  "N-26": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-save-tag",
+    "new|dev/toast#n-save-tag-change",
+    "new|dev/toast#n-saved-password-expired",
+    "new|dev/toast#n-saved-password-none-set",
+    "new|dev/toast#n-saved-password-refused-other",
+    "new|dev/toast#n-saved-password-rejected",
+    "new|dev/toast#n-send-changed",
+    "new|dev/toast#n-send-compacting"
+   ],
+   "label": "Chat · toast (12 of 18): 8 new"
+  },
+  "N-27": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-send-failed-generic",
+    "new|dev/toast#n-send-not-live",
+    "new|dev/toast#n-send-queue-full",
+    "new|dev/toast#n-send-starting-full",
+    "new|dev/toast#n-send-unconfirmed",
+    "new|dev/toast#n-session-lost",
+    "new|dev/toast#n-settings-repaired",
+    "new|dev/toast#n-skill-busy"
+   ],
+   "label": "Chat · toast (13 of 18): 8 new"
+  },
+  "N-28": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-skill-cant-start-native",
+    "new|dev/toast#n-skill-error-detail",
+    "new|dev/toast#n-skill-failed",
+    "new|dev/toast#n-skill-not-a-skill",
+    "new|dev/toast#n-skill-not-live",
+    "new|dev/toast#n-skill-unreadable",
+    "new|dev/toast#n-stop-not-confirmed",
+    "new|dev/toast#n-stop-not-sent-offline"
+   ],
+   "label": "Chat · toast (14 of 18): 8 new"
+  },
+  "N-29": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-stop-outcome-unknown",
+    "new|dev/toast#n-stop-refused",
+    "new|dev/toast#n-stop-syncing",
+    "new|dev/toast#n-stop-task-failed",
+    "new|dev/toast#n-stop-unconfirmed-phone",
+    "new|dev/toast#n-tailscale-only",
+    "new|dev/toast#n-takeover-failed",
+    "new|dev/toast#n-terminal-waiting-for-answer"
+   ],
+   "label": "Chat · toast (15 of 18): 8 new"
+  },
+  "N-30": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#n-uninstall-integration",
+    "new|dev/toast#n-upload-failed",
+    "new|dev/toast#n-upload-folder-full",
+    "new|dev/toast#n-upload-too-large",
+    "new|dev/toast#n-voice-ready",
+    "new|dev/toast#none",
+    "new|dev/toast#settings-repaired",
+    "new|dev/toast#settings-repaired-terminal"
+   ],
+   "label": "Chat · toast (16 of 18): 8 new"
+  },
+  "N-31": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#signed-out",
+    "new|dev/toast#strip-cant",
+    "new|dev/toast#strip-failed",
+    "new|dev/toast#strip-failed-phone",
+    "new|dev/toast#strip-held",
+    "new|dev/toast#strip-held-phone",
+    "new|dev/toast#turned-off",
+    "new|dev/toast#turned-off-phone"
+   ],
+   "label": "Chat · toast (17 of 18): 8 new"
+  },
+  "N-32": {
+   "kind": "new",
+   "keys": [
+    "new|dev/toast#two-needs-you-and-quick",
+    "new|dev/toast#two-needs-you-and-quick-phone"
+   ],
+   "label": "Chat · toast (18 of 18): 2 new"
+  },
+  "N-33": {
    "kind": "new",
    "keys": [
     "new|projects#list-failed",
@@ -486,14 +666,14 @@
    ],
    "label": "Projects: 2 new"
   },
-  "N-4": {
+  "N-34": {
    "kind": "new",
    "keys": [
     "new|marketplace/refresh-failed"
    ],
    "label": "Marketplace & library: 1 new"
   },
-  "N-5": {
+  "N-35": {
    "kind": "new",
    "keys": [
     "new|chat/files#chip-missing",
@@ -501,7 +681,7 @@
    ],
    "label": "Files & documents: 2 new"
   },
-  "N-6": {
+  "N-36": {
    "kind": "new",
    "keys": [
     "new|chat/games/connect-four#ended-idle",
@@ -512,7 +692,7 @@
    ],
    "label": "Social: 5 new"
   },
-  "N-7": {
+  "N-37": {
    "kind": "new",
    "keys": [
     "new|settings#phone-raised",
@@ -522,12 +702,18 @@
     "new|settings/assistant/cloud#claude-offline",
     "new|settings/assistant/local#engine-status-failed",
     "new|settings/assistant/local/gemma-terms",
-    "new|settings/assistant/permissions#never-ask-open",
+    "new|settings/assistant/permissions#never-ask-open"
+   ],
+   "label": "Settings · main, about and more: 8 new"
+  },
+  "N-38": {
+   "kind": "new",
+   "keys": [
     "new|settings/theme-new-chat"
    ],
-   "label": "Settings: 9 new"
+   "label": "Settings · theme-new-chat: 1 new"
   },
-  "N-8": {
+  "N-39": {
    "kind": "new",
    "keys": [
     "new|settings/remote#save-failed",
@@ -541,14 +727,14 @@
    ],
    "label": "Devices & sync: 8 new"
   },
-  "N-9": {
+  "N-40": {
    "kind": "new",
    "keys": [
     "new|chat/update#older"
    ],
    "label": "Leaving & updating: 1 new"
   },
-  "N-10": {
+  "N-41": {
    "kind": "new",
    "keys": [
     "new|dev/buddy#chat-large",

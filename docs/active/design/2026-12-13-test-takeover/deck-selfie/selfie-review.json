@@ -1,0 +1,169 @@
+{
+  "title": "The review deck, reviewed on itself",
+  "key": "deck-selfie-review",
+  "out": "selfie-review.html",
+  "images": "images/selfie-review",
+  "theme": "fixed",
+  "runs": {
+    "before": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-12-13-test-takeover/deck-selfie/selfie-runs/before",
+    "after": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/docs/active/design/2026-12-13-test-takeover/deck-selfie/selfie-runs/after"
+  },
+  "labels": {
+    "before": "origin/master",
+    "after": "This branch"
+  },
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "crops": {
+    "selfie-p1-1440x900": [
+      "selfie",
+      "selfie-p1-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p1-1024x768": [
+      "selfie",
+      "selfie-p1-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-p2-1440x900": [
+      "selfie",
+      "selfie-p2-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p2-1024x768": [
+      "selfie",
+      "selfie-p2-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-p3-1440x900": [
+      "selfie",
+      "selfie-p3-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p3-1024x768": [
+      "selfie",
+      "selfie-p3-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-p4-1440x900": [
+      "selfie",
+      "selfie-p4-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p4-1024x768": [
+      "selfie",
+      "selfie-p4-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-p5-1440x900": [
+      "selfie",
+      "selfie-p5-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p5-1024x768": [
+      "selfie",
+      "selfie-p5-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-p6-1440x900": [
+      "selfie",
+      "selfie-p6-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-p6-1024x768": [
+      "selfie",
+      "selfie-p6-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-brief-p1-1440x900": [
+      "selfie",
+      "selfie-brief-p1-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-brief-p1-1024x768": [
+      "selfie",
+      "selfie-brief-p1-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-questions-p1-1440x900": [
+      "selfie",
+      "selfie-questions-p1-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-questions-p1-1024x768": [
+      "selfie",
+      "selfie-questions-p1-1024x768",
+      "1024x768+0+0"
+    ],
+    "selfie-questions-p2-1440x900": [
+      "selfie",
+      "selfie-questions-p2-1440x900",
+      "1440x900+0+0"
+    ],
+    "selfie-questions-p2-1024x768": [
+      "selfie",
+      "selfie-questions-p2-1024x768",
+      "1024x768+0+0"
+    ]
+  },
+  "steps": [
+    {
+      "id": "selfie-questions-p1-1440x900",
+      "surface": "Questions deck",
+      "path": "Page 1, in a 1440 by 900 window",
+      "crop": "selfie-questions-p1-1440x900",
+      "themes": [
+        "midnight",
+        "light"
+      ],
+      "highlight": "auto",
+      "headline": "The first questions page looks the same as before.",
+      "changed": "The only change is that a picture slide can now name its own answer buttons (\"Keep\" and \"Not this\"); a questions page has no such slide.",
+      "notice": "Nothing moves on this page. The new button words appear only on picture slides that ask for them, such as the release screens check."
+    },
+    {
+      "id": "selfie-questions-p1-1024x768",
+      "surface": "Questions deck",
+      "path": "Page 1, in a 1024 by 768 window",
+      "crop": "selfie-questions-p1-1024x768",
+      "themes": [
+        "midnight",
+        "light"
+      ],
+      "highlight": "auto",
+      "headline": "The first questions page looks the same as before.",
+      "changed": "The only change is that a picture slide can now name its own answer buttons (\"Keep\" and \"Not this\"); a questions page has no such slide.",
+      "notice": "Nothing moves on this page. The new button words appear only on picture slides that ask for them, such as the release screens check."
+    },
+    {
+      "id": "selfie-questions-p2-1440x900",
+      "surface": "Questions deck",
+      "path": "Page 2, in a 1440 by 900 window",
+      "crop": "selfie-questions-p2-1440x900",
+      "themes": [
+        "midnight",
+        "light"
+      ],
+      "highlight": "auto",
+      "headline": "The second questions page looks the same as before.",
+      "changed": "The only change is that a picture slide can now name its own answer buttons (\"Keep\" and \"Not this\"); a questions page has no such slide.",
+      "notice": "Nothing moves on this page. The new button words appear only on picture slides that ask for them, such as the release screens check."
+    },
+    {
+      "id": "selfie-questions-p2-1024x768",
+      "surface": "Questions deck",
+      "path": "Page 2, in a 1024 by 768 window",
+      "crop": "selfie-questions-p2-1024x768",
+      "themes": [
+        "midnight",
+        "light"
+      ],
+      "highlight": "auto",
+      "headline": "The second questions page looks the same as before.",
+      "changed": "The only change is that a picture slide can now name its own answer buttons (\"Keep\" and \"Not this\"); a questions page has no such slide.",
+      "notice": "Nothing moves on this page. The new button words appear only on picture slides that ask for them, such as the release screens check."
+    }
+  ]
+}

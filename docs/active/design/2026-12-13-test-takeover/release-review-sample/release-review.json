@@ -539,8 +539,8 @@
       "surface": "Getting started",
       "path": "2 new screens",
       "headline": "2 new screens in Getting started.",
-      "changed": "2 screens in Getting started did not exist in 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "changed": "2 screens in Getting started did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
@@ -560,31 +560,16 @@
     },
     {
       "id": "N-2",
-      "surface": "Chat",
-      "path": "223 new screens",
-      "headline": "223 new screens in Chat.",
-      "changed": "223 screens in Chat did not exist in 1.3.4. 4 are shown, spread across the area; the rest are named below, and every one is in the Screens tab under New since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "surface": "Chat (1 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (1 of 6).",
+      "changed": "8 screens in Chat (1 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
       "runs": [
         "after"
-      ],
-      "alsoChanges": [
-        "Chat · Blocked send",
-        "Chat · Browser form",
-        "Chat · Control failure clear",
-        "Chat · Control failure clear detail",
-        "Chat · Control failure compact",
-        "Chat · Control failure compact detail",
-        "Chat · Control failure compact interrupted",
-        "Chat · Control failure compact summary",
-        "Chat · Control failure phone",
-        "Chat · Edit ask",
-        "Chat · Edit choices",
-        "Chat · Grant chain",
-        "and 207 more"
       ],
       "crop": [
         {
@@ -592,26 +577,1382 @@
           "label": "Chat · Background expired …"
         },
         {
+          "crop": "chat#blocked-send",
+          "label": "Chat · Blocked send"
+        },
+        {
+          "crop": "chat#browser-form",
+          "label": "Chat · Browser form"
+        },
+        {
+          "crop": "chat#control-failure-clear",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-clear-detail",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact-detail",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact-interrupted",
+          "label": "Chat · Control failure …"
+        }
+      ]
+    },
+    {
+      "id": "N-3",
+      "surface": "Chat (2 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (2 of 6).",
+      "changed": "8 screens in Chat (2 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#control-failure-compact-summary",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-phone",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#edit-ask",
+          "label": "Chat · Edit ask"
+        },
+        {
+          "crop": "chat#edit-choices",
+          "label": "Chat · Edit choices"
+        },
+        {
+          "crop": "chat#grant-chain",
+          "label": "Chat · Grant chain"
+        },
+        {
+          "crop": "chat#grant-chain-risky",
+          "label": "Chat · Grant chain …"
+        },
+        {
+          "crop": "chat#grant-curl-download",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-curl-redirect",
+          "label": "Chat · Grant curl …"
+        }
+      ]
+    },
+    {
+      "id": "N-4",
+      "surface": "Chat (3 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (3 of 6).",
+      "changed": "8 screens in Chat (3 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#grant-curl-redirect-site",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-curl-upload",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-npm-install",
+          "label": "Chat · Grant npm …"
+        },
+        {
+          "crop": "chat#held-message-cc",
+          "label": "Chat · Held message …"
+        },
+        {
+          "crop": "chat#held-message-titled-cc",
+          "label": "Chat · Held message …"
+        },
+        {
+          "crop": "chat#messages-workflow-cc-open",
+          "label": "Chat · Messages workflow …"
+        },
+        {
+          "crop": "chat#outside-comments",
+          "label": "Chat · Outside comments"
+        },
+        {
+          "crop": "chat#outside-comments-cc",
+          "label": "Chat · Outside comments …"
+        }
+      ]
+    },
+    {
+      "id": "N-5",
+      "surface": "Chat (4 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (4 of 6).",
+      "changed": "8 screens in Chat (4 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#outside-comments-phone",
+          "label": "Chat · Outside comments …"
+        },
+        {
+          "crop": "chat#outside-comments-today-cc",
+          "label": "Chat · Outside comments …"
+        },
+        {
+          "crop": "chat#phone-browser-final",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-browser-handoff",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-browser-site",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-pasted-picture",
+          "label": "Chat · Phone pasted …"
+        },
+        {
+          "crop": "chat#phone-pills-compact",
+          "label": "Chat · Phone pills …"
+        },
+        {
+          "crop": "chat#phone-slow",
+          "label": "Chat · Phone slow"
+        }
+      ]
+    },
+    {
+      "id": "N-6",
+      "surface": "Chat (5 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (5 of 6).",
+      "changed": "8 screens in Chat (5 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#phone-unreachable",
+          "label": "Chat · Phone unreachable"
+        },
+        {
+          "crop": "chat#queue-waiting-long",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#queue-waiting-long-phone",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#queue-waiting-phone",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#session-messages-cc",
+          "label": "Chat · Session messages …"
+        },
+        {
+          "crop": "chat#signin-back-cc",
+          "label": "Chat · Signin back …"
+        },
+        {
+          "crop": "chat#signin-failed-cc",
+          "label": "Chat · Signin failed …"
+        },
+        {
+          "crop": "chat#signin-offline-cc",
+          "label": "Chat · Signin offline …"
+        }
+      ]
+    },
+    {
+      "id": "N-7",
+      "surface": "Chat (6 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (6 of 6).",
+      "changed": "8 screens in Chat (6 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#signin-waiting-cc",
+          "label": "Chat · Signin waiting …"
+        },
+        {
+          "crop": "chat#top-menu",
+          "label": "Chat · Top menu"
+        },
+        {
+          "crop": "chat#web-visit",
+          "label": "Chat · Web visit"
+        },
+        {
+          "crop": "chat#wf-approve",
+          "label": "Chat · Wf approve"
+        },
+        {
+          "crop": "chat#wf-run",
+          "label": "Chat · Wf run"
+        },
+        {
+          "crop": "chat#wf-run-phone",
+          "label": "Chat · Wf run …"
+        },
+        {
+          "crop": "chat#which-skill",
+          "label": "Chat · Which skill"
+        },
+        {
+          "crop": "chat#window-decided",
+          "label": "Chat · Window decided"
+        }
+      ]
+    },
+    {
+      "id": "N-8",
+      "surface": "Chat · background, browser and more",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · background, browser and more.",
+      "changed": "5 screens in Chat · background, browser and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/background#cc-expired",
+          "label": "Background · Claude Code …"
+        },
+        {
+          "crop": "chat/browser#protection-off",
+          "label": "Chat › Browser · …"
+        },
+        {
+          "crop": "chat/browser#protection-off-open",
+          "label": "Chat › Browser · …"
+        },
+        {
+          "crop": "chat/commands#claude-code",
+          "label": "Commands · Claude code"
+        },
+        {
+          "crop": "chat/commands#native",
+          "label": "Commands · Built-in assistant"
+        }
+      ]
+    },
+    {
+      "id": "N-9",
+      "surface": "Chat · context (1 of 2)",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · context (1 of 2).",
+      "changed": "5 screens in Chat · context (1 of 2) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/context#about",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-ask",
+          "label": "Chat › Context · …"
+        },
+        {
           "crop": "chat/context#size-busy",
           "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-capped",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-count",
+          "label": "Chat › Context · …"
+        }
+      ]
+    },
+    {
+      "id": "N-10",
+      "surface": "Chat · context (2 of 2)",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · context (2 of 2).",
+      "changed": "5 screens in Chat · context (2 of 2) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/context#size-fixed",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-local",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-medium",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-phone",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-standard",
+          "label": "Chat › Context · …"
+        }
+      ]
+    },
+    {
+      "id": "N-11",
+      "surface": "Chat · handoff, lighter-offer and more",
+      "path": "6 new screens",
+      "headline": "6 new screens in Chat · handoff, lighter-offer and more.",
+      "changed": "6 screens in Chat · handoff, lighter-offer and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/handoff",
+          "label": "Handoff"
+        },
+        {
+          "crop": "chat/handoff#note",
+          "label": "Handoff · Note"
+        },
+        {
+          "crop": "chat/lighter-offer",
+          "label": "Lighter offer"
+        },
+        {
+          "crop": "chat/past-chat",
+          "label": "Past chat"
+        },
+        {
+          "crop": "chat/resume#failed",
+          "label": "Chat › Resume · …"
+        },
+        {
+          "crop": "chat/resume#unavailable",
+          "label": "Chat › Resume · …"
+        }
+      ]
+    },
+    {
+      "id": "N-12",
+      "surface": "Chat · session-context",
+      "path": "4 new screens",
+      "headline": "4 new screens in Chat · session-context.",
+      "changed": "4 screens in Chat · session-context did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/session-context#claude-code-global",
+          "label": "Session context · Claude …"
+        },
+        {
+          "crop": "chat/session-context#global",
+          "label": "Session context · Global"
+        },
+        {
+          "crop": "chat/session-context#global-engine",
+          "label": "Session context · Global …"
+        },
+        {
+          "crop": "chat/session-context#project",
+          "label": "Session context · Project"
+        }
+      ]
+    },
+    {
+      "id": "N-13",
+      "surface": "Chat · sessions, skills and more",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · sessions, skills and more.",
+      "changed": "8 screens in Chat · sessions, skills and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/sessions#failure-dot",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-drawer",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-new",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-previous",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-tiles",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/skills#native-greyed",
+          "label": "Chat › Skills · …"
+        },
+        {
+          "crop": "chat/skills#unreadable",
+          "label": "Chat › Skills · …"
+        },
+        {
+          "crop": "chat/workflow",
+          "label": "Workflow"
+        }
+      ]
+    },
+    {
+      "id": "N-14",
+      "surface": "Chat · overlay",
+      "path": "4 new screens",
+      "headline": "4 new screens in Chat · overlay.",
+      "changed": "4 screens in Chat · overlay did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/overlay#voice-no-sound",
+          "label": "Voice · No sound"
+        },
+        {
+          "crop": "dev/overlay#voice-no-words",
+          "label": "Voice · No words"
+        },
+        {
+          "crop": "dev/overlay#voice-silent",
+          "label": "Voice · Silent"
+        },
+        {
+          "crop": "dev/overlay#voice-too-quiet",
+          "label": "Voice · Too quiet"
+        }
+      ]
+    },
+    {
+      "id": "N-15",
+      "surface": "Chat · toast (1 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (1 of 18).",
+      "changed": "8 screens in Chat · toast (1 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#action-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#k7-plugin-turned-off",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#k7-saved-password-expired",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#k7-settings-repaired",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#lost",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-attach-pasted-image",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-attachments-ignored",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-change-favorites",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-16",
+      "surface": "Chat · toast (2 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (2 of 18).",
+      "changed": "8 screens in Chat · toast (2 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-claude-did-not-confirm",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-busy",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-error-detail",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-not-confirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-not-live",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-clear-outcome-unknown",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-close-refused",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-17",
+      "surface": "Chat · toast (3 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (3 of 18).",
+      "changed": "8 screens in Chat · toast (3 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-close-refused-detail",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-close-unconfirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-busy",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-busy-phone",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-error-detail",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-interrupted",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-not-live",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-18",
+      "surface": "Chat · toast (4 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (4 of 18).",
+      "changed": "8 screens in Chat · toast (4 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-compact-nothing",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-compact-summary-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-connect-integration",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-control-unconfirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-copied-to-clipboard",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-copy-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-copy-failed-retry",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-copy-path",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-19",
+      "surface": "Chat · toast (5 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (5 of 18).",
+      "changed": "8 screens in Chat · toast (5 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-create-tag",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-delete-tag",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-download-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-download-refused",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-download-saving",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-download-unavailable",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-escape-didnt-close",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-finish-current-transfer",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-20",
+      "surface": "Chat · toast (6 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (6 of 18).",
+      "changed": "8 screens in Chat · toast (6 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-handoff-unconfirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-install-integration",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-live-handoff-unavailable",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-load-whole-file",
+          "label": "Pop up notices · …"
         },
         {
           "crop": "dev/toast#n-lost-send-restored",
           "label": "Pop up notices · …"
         },
         {
-          "crop": "dev/toast#n-send-unconfirmed",
+          "crop": "dev/toast#n-maybe-lost-send-restored",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-mode-unconfirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-model-switch-failed",
           "label": "Pop up notices · …"
         }
       ]
     },
     {
-      "id": "N-3",
+      "id": "N-21",
+      "surface": "Chat · toast (7 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (7 of 18).",
+      "changed": "8 screens in Chat · toast (7 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-model-switch-failed-again",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-no-response-to-copy",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-not-connected-message-kept",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-not-connected-original-kept",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-not-in-native-runtime",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-not-in-terminal-session",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-not-ready-to-send",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-office-save-failed",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-22",
+      "surface": "Chat · toast (8 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (8 of 18).",
+      "changed": "8 screens in Chat · toast (8 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-open-browser",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-conversation-first",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-file",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-file-picker",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-folder",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-link",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-page",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-open-setup-session",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-23",
+      "surface": "Chat · toast (9 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (9 of 18).",
+      "changed": "8 screens in Chat · toast (9 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-picture-copy-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-picture-save-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-plan-tier",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-plugin-turned-off",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-queue-availability-changed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-queue-maybe-not-sent",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-queue-not-answering",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-queue-outcome-unknown",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-24",
+      "surface": "Chat · toast (10 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (10 of 18).",
+      "changed": "8 screens in Chat · toast (10 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-queue-refused",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-refresh-integrations",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-refresh-project-list",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-reload-model",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-remote-unsupported",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-remove-from-list",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-rename-project",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-resume-failed",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-25",
+      "surface": "Chat · toast (11 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (11 of 18).",
+      "changed": "8 screens in Chat · toast (11 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-save-change",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-description",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-effort",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-fast-mode",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-note",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-output-style",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-setting",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-system-prompt",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-26",
+      "surface": "Chat · toast (12 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (12 of 18).",
+      "changed": "8 screens in Chat · toast (12 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-save-tag",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-save-tag-change",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-saved-password-expired",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-saved-password-none-set",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-saved-password-refused-other",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-saved-password-rejected",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-changed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-compacting",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-27",
+      "surface": "Chat · toast (13 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (13 of 18).",
+      "changed": "8 screens in Chat · toast (13 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-send-failed-generic",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-not-live",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-queue-full",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-starting-full",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-send-unconfirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-session-lost",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-settings-repaired",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-busy",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-28",
+      "surface": "Chat · toast (14 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (14 of 18).",
+      "changed": "8 screens in Chat · toast (14 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-skill-cant-start-native",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-error-detail",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-not-a-skill",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-not-live",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-skill-unreadable",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-not-confirmed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-not-sent-offline",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-29",
+      "surface": "Chat · toast (15 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (15 of 18).",
+      "changed": "8 screens in Chat · toast (15 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-stop-outcome-unknown",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-refused",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-syncing",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-task-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-stop-unconfirmed-phone",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-tailscale-only",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-takeover-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-terminal-waiting-for-answer",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-30",
+      "surface": "Chat · toast (16 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (16 of 18).",
+      "changed": "8 screens in Chat · toast (16 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#n-uninstall-integration",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-upload-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-upload-folder-full",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-upload-too-large",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#n-voice-ready",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#none",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#settings-repaired",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#settings-repaired-terminal",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-31",
+      "surface": "Chat · toast (17 of 18)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · toast (17 of 18).",
+      "changed": "8 screens in Chat · toast (17 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#signed-out",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#strip-cant",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#strip-failed",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#strip-failed-phone",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#strip-held",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#strip-held-phone",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#turned-off",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#turned-off-phone",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-32",
+      "surface": "Chat · toast (18 of 18)",
+      "path": "2 new screens",
+      "headline": "2 new screens in Chat · toast (18 of 18).",
+      "changed": "2 screens in Chat · toast (18 of 18) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/toast#two-needs-you-and-quick",
+          "label": "Pop up notices · …"
+        },
+        {
+          "crop": "dev/toast#two-needs-you-and-quick-phone",
+          "label": "Pop up notices · …"
+        }
+      ]
+    },
+    {
+      "id": "N-33",
       "surface": "Projects",
       "path": "2 new screens",
       "headline": "2 new screens in Projects.",
-      "changed": "2 screens in Projects did not exist in 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "changed": "2 screens in Projects did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
@@ -630,12 +1971,12 @@
       ]
     },
     {
-      "id": "N-4",
+      "id": "N-34",
       "surface": "Marketplace & library",
       "path": "1 new screen",
       "headline": "One new screen in Marketplace & library.",
       "changed": "Refresh failed is new since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
@@ -645,12 +1986,12 @@
       "crop": "marketplace/refresh-failed"
     },
     {
-      "id": "N-5",
+      "id": "N-35",
       "surface": "Files & documents",
       "path": "2 new screens",
       "headline": "2 new screens in Files & documents.",
-      "changed": "2 screens in Files & documents did not exist in 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "changed": "2 screens in Files & documents did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
@@ -669,20 +2010,17 @@
       ]
     },
     {
-      "id": "N-6",
+      "id": "N-36",
       "surface": "Social",
       "path": "5 new screens",
       "headline": "5 new screens in Social.",
-      "changed": "5 screens in Social did not exist in 1.3.4. 4 are shown, spread across the area; the rest are named below, and every one is in the Screens tab under New since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "changed": "5 screens in Social did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
       "runs": [
         "after"
-      ],
-      "alsoChanges": [
-        "Connect four · Ended unknown"
       ],
       "crop": [
         {
@@ -700,28 +2038,25 @@
         {
           "crop": "chat/games/connect-four#ended-time-limit",
           "label": "Connect four · Ended …"
+        },
+        {
+          "crop": "chat/games/connect-four#ended-unknown",
+          "label": "Connect four · Ended …"
         }
       ]
     },
     {
-      "id": "N-7",
-      "surface": "Settings",
-      "path": "9 new screens",
-      "headline": "9 new screens in Settings.",
-      "changed": "9 screens in Settings did not exist in 1.3.4. 4 are shown, spread across the area; the rest are named below, and every one is in the Screens tab under New since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "id": "N-37",
+      "surface": "Settings · main, about and more",
+      "path": "8 new screens",
+      "headline": "8 new screens in Settings · main, about and more.",
+      "changed": "8 screens in Settings · main, about and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
       "runs": [
         "after"
-      ],
-      "alsoChanges": [
-        "Settings › About · Stats read",
-        "Assistant › Browser · Form sites",
-        "Local · Engine status failed",
-        "Permissions · Never ask open",
-        "Theme new chat"
       ],
       "crop": [
         {
@@ -729,37 +2064,62 @@
           "label": "Settings · Phone raised"
         },
         {
+          "crop": "settings/about#stats-read-failed",
+          "label": "Settings › About · …"
+        },
+        {
           "crop": "settings/account#sign-out-everywhere",
           "label": "Account · Sign out …"
+        },
+        {
+          "crop": "settings/assistant/browser#form-sites",
+          "label": "Assistant › Browser · …"
         },
         {
           "crop": "settings/assistant/cloud#claude-offline",
           "label": "Cloud · Claude offline"
         },
         {
+          "crop": "settings/assistant/local#engine-status-failed",
+          "label": "Local · Engine status …"
+        },
+        {
           "crop": "settings/assistant/local/gemma-terms",
           "label": "Gemma terms"
+        },
+        {
+          "crop": "settings/assistant/permissions#never-ask-open",
+          "label": "Permissions · Never ask …"
         }
       ]
     },
     {
-      "id": "N-8",
-      "surface": "Devices & sync",
-      "path": "8 new screens",
-      "headline": "8 new screens in Devices & sync.",
-      "changed": "8 screens in Devices & sync did not exist in 1.3.4. 4 are shown, spread across the area; the rest are named below, and every one is in the Screens tab under New since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "id": "N-38",
+      "surface": "Settings · theme-new-chat",
+      "path": "1 new screen",
+      "headline": "One new screen in Settings · theme-new-chat.",
+      "changed": "Theme new chat is new since 1.3.4.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
       "runs": [
         "after"
       ],
-      "alsoChanges": [
-        "Sign in from a browser ·",
-        "Sign in from a browser ·",
-        "Sync · Phone additional open",
-        "Sync · Repo unconfirmed"
+      "crop": "settings/theme-new-chat"
+    },
+    {
+      "id": "N-39",
+      "surface": "Devices & sync",
+      "path": "8 new screens",
+      "headline": "8 new screens in Devices & sync.",
+      "changed": "8 screens in Devices & sync did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
       ],
       "crop": [
         {
@@ -767,7 +2127,15 @@
           "label": "Remote · Save failed"
         },
         {
+          "crop": "dev/gate#login-expired",
+          "label": "Sign in from a …"
+        },
+        {
           "crop": "dev/gate#login-too-many",
+          "label": "Sign in from a …"
+        },
+        {
+          "crop": "dev/gate#tailscale",
           "label": "Sign in from a …"
         },
         {
@@ -775,18 +2143,26 @@
           "label": "Sync · Folder untrusted"
         },
         {
+          "crop": "settings/sync#phone-additional-open",
+          "label": "Sync · Phone additional …"
+        },
+        {
           "crop": "settings/sync#repo-public",
           "label": "Sync · Repo public"
+        },
+        {
+          "crop": "settings/sync#repo-unconfirmed",
+          "label": "Sync · Repo unconfirmed"
         }
       ]
     },
     {
-      "id": "N-9",
+      "id": "N-40",
       "surface": "Leaving & updating",
       "path": "1 new screen",
       "headline": "One new screen in Leaving & updating.",
       "changed": "Update · Older is new since 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
@@ -796,12 +2172,12 @@
       "crop": "chat/update#older"
     },
     {
-      "id": "N-10",
+      "id": "N-41",
       "surface": "Buddy",
       "path": "3 new screens",
       "headline": "3 new screens in Buddy.",
-      "changed": "3 screens in Buddy did not exist in 1.3.4.",
-      "notice": "Keep all says yes to every screen in this area. Not this, or Other with a note, flags the whole area.",
+      "changed": "3 screens in Buddy did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
       "yes": "Keep all",
       "no": "Not this",
       "new": true,
