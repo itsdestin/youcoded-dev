@@ -20,8 +20,8 @@ verify:
   - test: youcoded/desktop/tests/session-totals.test.ts
   - test: youcoded/desktop/tests/statusbar-session-relevance.test.tsx
   - test: youcoded/desktop/tests/statusbar-widget-menu.test.tsx
-  - test: youcoded/desktop/tests/usage-snapshot.test.ts
-  - test: youcoded/desktop/tests/provider-cost-check.test.ts
+  - test: youcoded/desktop/tests/plan-usage.test.ts
+  - test: youcoded/desktop/tests/what-a-chat-costs.test.ts
   - test: youcoded/desktop/tests/statusline-context-remaining.test.ts
   - test: youcoded/desktop/tests/chat-state.test.ts
   - test: youcoded/desktop/tests/harness-session.test.ts
@@ -91,7 +91,7 @@ at the input rate AND the write premium · guard:
 compared per turn AND per session (only the sum clears the floor on a cheap model) as a DEV
 DIAGNOSTIC. A missing provider figure is an absent key, never `0`. · why: a disagreement is
 our bug, and silence must never read as "we checked and it matched" · guard:
-`provider-cost-check.test.ts`.
+`what-a-chat-costs.test.ts`.
 
 **Known gaps** are tracked as cards tagged `native-harness` (`node scripts/cards.mjs index`), not here.
 

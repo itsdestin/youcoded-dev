@@ -62,7 +62,7 @@ verify:
   - test: youcoded/desktop/tests/sync-hub-connection.test.ts
   - test: youcoded/desktop/tests/device-activity-label.test.ts
   - test: youcoded/desktop/tests/sync-warnings-lifecycle.test.ts
-  - test: youcoded/desktop/tests/github-connect.test.ts
+  - test: youcoded/desktop/tests/connecting-github.test.ts
   - test: youcoded/desktop/tests/sync-projects-and-devices.test.ts
 ---
 # Sync Spaces, SyncHub, backup & GitHub-connect

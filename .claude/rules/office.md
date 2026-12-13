@@ -19,10 +19,10 @@ verify:
     contains: "settleAllRecovery"
   - path: youcoded/desktop/office-pin.json
     contains: "sha256"
-  - test: youcoded/desktop/tests/office/office-commands.test.ts
+  - test: youcoded/desktop/tests/office/editing-a-document.test.ts
   - test: youcoded/desktop/tests/office/office-protocol.test.ts
   - test: youcoded/desktop/tests/office/office-recovery.test.ts
-  - test: youcoded/desktop/tests/office/fetch-office.test.ts
+  - test: youcoded/desktop/tests/office/office-engine-download.test.ts
 ---
 
 # Office (Word / Excel / PowerPoint in the desktop app)
