@@ -39,3 +39,8 @@ Continues `2026-11-01-real-app-testing.md`. Decisions: `docs/active/design/2026-
 - Reopened: "i dont want an always-on keep button on each screens page… this should be an entirely separate interaction surface… you never let me review decisions after that." → Screens tab restored to the approved version; release approvals move to a review deck generated at release time; he reviews that design next round.
 - Confused: the model menu without Claude Code ("seems to have separate install claude code lines? and they seem selectable already?"). The menu itself is confusing; reframe next round (redesign now vs card).
 - Board install into his Pages: he marked it fine; held until the Screens tab rework is accepted.
+
+## Before merge (must not be forgotten)
+- Remove the temporary `push:` trigger for this branch from `.github/workflows/` screens-nightly workflow (youcoded-dev); the nightly schedule only runs from master.
+- After merge: confirm the first scheduled runs on master (app nightly real-app, daily outside-services, release walk-through nightly; workspace screens nightly) go green.
+- The Claude Code first-run skip (`hasCompletedOnboarding`) also skips Claude Code's "Security notes" screen: Destin to confirm.
