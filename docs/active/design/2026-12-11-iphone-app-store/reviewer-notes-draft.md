@@ -24,7 +24,9 @@ Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to sen
 > below; it is ours, limited to a small amount of credit, and works on any iPhone. It powers the app's own chat.
 > "Claude Code" sessions need a Claude subscription of the user's own and are not covered by this key; everything
 > else in the app can be reviewed with it.
-> Key: [Destin pastes it here in App Store Connect only; never in a file or chat]
+> Key: [pasted here in App Store Connect only. Kept on Destin's computer at
+> ~/.config/youcoded-dev/app-review-anthropic.key (a throwaway key he made for the reviewer, 2026-12-13); never put
+> it in a repo]
 >
 > **The Linux environment.** To run Claude Code, the app contains a small Linux system that runs entirely inside
 > WebKit's WebAssembly engine, in the app's own sandbox, with no JIT entitlement and no private API. Its kernel and
@@ -99,7 +101,8 @@ environment, as iSH did temporarily in 2020.
    (changed from an OpenRouter key the same day), through the bare API key route only: his credits do not work with
    Claude Code, and the app never hands a pasted key to Claude Code (checked: first-run.ts saves it to the native
    providers only; nothing in main/ reads ANTHROPIC_API_KEY). Give it a spend limit; check the credits have not expired before
-   each submission, since a review can come weeks later. Apple
+   each submission, since a review can come weeks later. Saved 2026-12-13 at
+   ~/.config/youcoded-dev/app-review-anthropic.key; Anthropic accepted it that day (model list, no cost). Apple
    Intelligence as a free provider was considered and set aside for now (apps get only the small on-phone model).
    Was: no model works without an account and setup cannot be skipped, so Apple's reviewer needs
    one. Options: a capped OpenRouter key paid by the company (cheapest, works on every iPhone), a demo Claude
