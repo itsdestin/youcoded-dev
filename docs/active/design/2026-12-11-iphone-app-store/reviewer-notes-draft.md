@@ -13,7 +13,7 @@ and must be checked again before it is sent to Apple.
 
 ## 1. The text to paste into "Notes for review" (draft, re-checked against the code 2026-12-13)
 
-Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to send until each is settled.
+Three gaps found on 2026-12-13 were settled the same day (section 7).
 
 > YouCoded is an open-source AI assistant (MIT licence, source at github.com/itsdestin/youcoded). The same app
 > ships for Mac, Windows, Linux and Android.
@@ -30,12 +30,11 @@ Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to sen
 >
 > **The Linux environment.** To run Claude Code, the app contains a small Linux system that runs entirely inside
 > WebKit's WebAssembly engine, in the app's own sandbox, with no JIT entitlement and no private API. Its kernel and
-> base system are in the binary. On first start it fetches Claude Code (Anthropic's own release) and standard
-> Alpine Linux packages (Git, Python and similar) into that sandbox, the way iSH Shell, a-Shell, Pyto and Code App
+> base system are in the binary. Only when the user taps "Log in with Claude" does it fetch Claude Code (Anthropic's
+> own release) and standard Alpine Linux packages (Git, Python and similar) into that sandbox, the way iSH Shell, a-Shell, Pyto and Code App
 > install packages today. None of it can reach outside the app's container or call native iOS interfaces, and it
 > does not change the app's features or purpose: the assistant uses it the way a person uses a terminal, to run
 > commands on the user's own files, each shown and (by default) approved by the user first.
-> [DECIDE: today this fetch starts at first launch, before the person picks Claude; see section 7.]
 >
 > **Remote computers.** Pairing with the user's own computer is optional and needs that computer to run
 > YouCoded; the app is fully usable without it.
@@ -86,8 +85,8 @@ published what changed.
 
 **This touches YouCoded Pages directly**: a Page is a small app the assistant builds and the app then shows
 inside itself. That is the pattern Apple objected to, more than the Linux environment is. Not yet decided:
-whether Pages on iPhone ship as they are, open in Safari, or are limited to pages from the moderated catalogue
-for the first submission.
+whether Pages on iPhone ship as they are, open in Safari, or are limited to pages from the moderated catalogue.
+Decided 2026-12-13: the first submission leaves Pages out; bringing them back is card #90.
 
 ## 6. Fallbacks we can offer a reviewer without a new design
 
@@ -107,8 +106,10 @@ environment, as iSH did temporarily in 2020.
    Was: no model works without an account and setup cannot be skipped, so Apple's reviewer needs
    one. Options: a capped OpenRouter key paid by the company (cheapest, works on every iPhone), a demo Claude
    account (shows the main feature, costs a subscription), or both.
-2. **The first-start download.** Claude Code (about 110-200 MB) and Alpine packages are fetched at first launch,
+2. **The first-start download. DECIDED 2026-12-13 (Destin): download when the person taps "Log in with Claude".**
+   Built: claude-box.ts gates every quick question until the box has finished one start. Was: Claude Code (about 110-200 MB) and Alpine packages are fetched at first launch,
    before any choice, and again on later launches until the person signs in somewhere (first-run.ts `detectAll`,
    prerequisite-installer.ts `detectAuth`). Owner chose "Start it early" for speed. Review risk: 2.5.2 reads most
    strictly on code fetched without the user asking; a cellular user also pays for the download unasked.
-3. **Pages.** No iPhone switch hides them (section 5 is still open).
+3. **Pages. DECIDED 2026-12-13 (Destin): hidden in the first App Store version, with the clear intention to bring
+   them back** (card #90). Built: capability `pages: false` on the iPhone only.
