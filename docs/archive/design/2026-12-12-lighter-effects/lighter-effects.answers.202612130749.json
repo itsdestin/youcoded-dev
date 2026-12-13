@@ -1,0 +1,140 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T07:31:56.232Z",
+ "submitted": "2026-12-13T07:49:16Z",
+ "cur": 4,
+ "answers": {
+  "W-6": {
+   "ok": {
+    "usable": true,
+    "thirty": true,
+    "solid": true,
+    "offer": true,
+    "reuse": true,
+    "lab": true
+   },
+   "t": 1797147161875,
+   "v": "yes",
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "W-7": {
+   "ok": {
+    "window": true,
+    "golden": true,
+    "kuromi": true,
+    "meadow": true,
+    "light": true
+   },
+   "t": 1797147422718,
+   "v": "yes",
+   "seconds": 261,
+   "theme": "golden-sunbreak"
+  },
+  "W-8": {
+   "ok": {
+    "b-check": true,
+    "b-once": true,
+    "b-wait": true,
+    "b-dim": true,
+    "b-switch": true,
+    "b-glow": true,
+    "b-pieces": true
+   },
+   "t": 1797147480874,
+   "v": "yes",
+   "seconds": 58,
+   "theme": "golden-sunbreak"
+  },
+  "W-10": {
+   "ok": {
+    "f1": true,
+    "f3": true,
+    "f4": true,
+    "f7": true,
+    "f2": true,
+    "f5": true,
+    "f6": true,
+    "f8": true
+   },
+   "t": 1797147524269,
+   "v": "yes",
+   "seconds": 22,
+   "theme": "golden-sunbreak"
+  },
+  "W-9": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 22,
+   "theme": "golden-sunbreak",
+   "t": 1797147524269
+  },
+  "W-11": {
+   "edits": {
+    "YouCoded is drawing without your graphics chip, so it may fe\u2026 (104 characters)": {
+     "from": "YouCoded is drawing without your graphics chip, so it may feel slow. Reduced effects keep it responsive.",
+     "to": "GPU acceleration is unavailable, so your app may feel slow. You can enable reduced visual effects to keep things responsive. Change this any time in settings.",
+     "state": "Reduce visual effects"
+    },
+    "Reduce visual effects": {
+     "from": "Reduce visual effects",
+     "to": "Reduce visual effects?",
+     "state": "Reduce visual effects"
+    }
+   },
+   "v": "other",
+   "t": 1797148154947,
+   "seconds": 316,
+   "theme": "golden-sunbreak"
+  },
+  "W-12": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 316,
+   "theme": "golden-sunbreak",
+   "t": 1797148154947
+  }
+ },
+ "built": {
+  "at": "2026-12-13T05:58:18Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "51fe91cbc095a19a303ff7d93724f108f4dc900a",
+  "spec_sha256": "3207529b51174ea766b05654c726f9a78f0708588b212e010637ccca2596516f",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "W-7",
+   "W-8",
+   "W-9",
+   "W-10",
+   "W-11",
+   "W-12"
+  ]
+ },
+ "pageNotes": {
+  "P-15": "maybe just put the whole toggle switch from settings/appearance at the top of hte reduce effects popup? then have the buttom button be a \"dismiss\" button. changee row description to \"imrpoves performance by making panels solid and turning.... etc\""
+ }
+}
