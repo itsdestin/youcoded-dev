@@ -174,3 +174,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
 - youcoded#842 fixes | Compacting a chat no longer warns that it can't tell whether /compact went through when it worked.
 - youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
+- youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
+- youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
