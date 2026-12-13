@@ -58,8 +58,8 @@ games address are fixed (separate work, #213 and below).
    the sessions list shows 7 moved rows); the same change is sometimes classified differently in the two themes; some
    new situations show the new part small in a corner (the sentence names it). Coverage gaps a reviewer found: the
    small buddy question card, streaming replies, spreadsheet / Word / web previews.
-5. **What changed, housekeeping (each needs Destin's yes):** delete the superseded stand-alone viewer
-   (`scripts/shoot/what-changed/viewer/`, `serve.mjs`, `tests/what-changed-viewer.test.mjs`); delete old run folders
+5. **What changed, housekeeping (each needs Destin's yes):** ~~delete the superseded stand-alone viewer
+   (`scripts/shoot/what-changed/viewer/`, `serve.mjs`, `tests/what-changed-viewer.test.mjs`)~~ (done 2026-12-13); delete old run folders
    `scratch/what-changed/v1.3.3-full` … `run8` (~12 GB; run9 is current); install the updated work board into his
    real Pages folder (`scripts/install-work-board.mjs`).
 6. **Release skill:** the go/no-go now names how to produce the "What changed" list (youcoded-admin, this branch).
