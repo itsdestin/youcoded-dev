@@ -1,0 +1,637 @@
+{
+ "title": "Devices across your computers and phones: what changed today, and what needs your pick",
+ "key": "mesh-sync-walkthrough-1",
+ "out": "mesh-sync.walkthrough-1.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "before",
+ "steps": [
+  {
+   "id": "p1",
+   "page": "What you asked for",
+   "intro": "Your own words, and what today's work did about each.",
+   "stage": "before"
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Chats, copying and backup",
+   "headline": "What you asked for",
+   "calls": [
+    {
+     "id": "r1",
+     "call": "Missing sign-in is a stop-and-ask case.",
+     "why": "A device that is not signed in to Claude now stops and asks before taking over a chat.",
+     "decided": "Missing sign-in or missing project are the only stop and ask cases.",
+     "more": {
+      "today": "Before, a device with no sign-in started the move and stalled.",
+      "problem": "A stalled move looks broken.",
+      "change": "It now stops with Sign in or Cancel."
+     }
+    },
+    {
+     "id": "r2",
+     "call": "Copying a project is the same as turning on the existing sync.",
+     "why": "Enable sync and download copies the project, going forward.",
+     "decided": "literally the same as enabling the existing sync",
+     "more": {
+      "today": "The copy was tied to moving the chat.",
+      "problem": "A sign-in problem could stop the copy.",
+      "change": "The copy always runs; the chat moves only if signed in."
+     }
+    },
+    {
+     "id": "r3",
+     "call": "GitHub becomes a one-way backup.",
+     "why": "At the update, GitHub users move to the new system and GitHub keeps a backup copy.",
+     "decided": "absolutely should NOT allow both systems",
+     "more": {
+      "today": "Old and new sync could both run.",
+      "problem": "Two systems could disagree.",
+      "change": "Users move at the update; GitHub only receives a copy."
+     }
+    },
+    {
+     "id": "r4",
+     "call": "Do not show both remote access and Devices.",
+     "why": "Remote access is hidden while Devices is in use.",
+     "decided": "Do not show both.",
+     "more": {
+      "today": "Both appeared in Settings.",
+      "problem": "Two ways to do one job.",
+      "change": "Remote access hides unless it is switched on."
+     }
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "page": "Every screen that changed",
+   "intro": "Before and after, on the real screens.",
+   "stage": "before"
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings, chats and the Resume list",
+   "headline": "What changed on screen",
+   "calls": [
+    {
+     "id": "a",
+     "call": "Continue here now asks first, with a Cancel button, from the strip, the device menu and the Resume list.",
+     "why": "Before, the strip moved the chat at once.",
+     "picture": "images-walkthrough-1/a-after.png",
+     "before": "images-walkthrough-1/a-before.png",
+     "before_name": "Before (the strip)",
+     "picture_name": "After (asks first)",
+     "visual": true,
+     "more": {
+      "today": "Pressing it on the strip moved the chat at once.",
+      "problem": "No chance to back out.",
+      "change": "A small window says what will stop, with Cancel."
+     }
+    },
+    {
+     "id": "b",
+     "call": "A device not signed in to Claude stops and offers Sign in or Cancel.",
+     "why": "The sentence is a draft for your wording round.",
+     "picture": "images-walkthrough-1/b-after.png",
+     "picture_name": "After",
+     "visual": true,
+     "more": {
+      "today": "It started the move and stalled.",
+      "problem": "Looks broken.",
+      "change": "It stops and offers Sign in."
+     }
+    },
+    {
+     "id": "c",
+     "call": "Enable sync and download always copies the project, and the strip shows.",
+     "why": "The chat moves only if this device is signed in.",
+     "picture": "images-walkthrough-1/c-after.png",
+     "picture_name": "After (the strip)",
+     "visual": true,
+     "more": {
+      "today": "The copy was tied to the move.",
+      "problem": "A sign-in problem stopped it.",
+      "change": "The copy always runs and shows its strip."
+     }
+    },
+    {
+     "id": "d",
+     "call": "Combine your devices? is skipped when neither device has anything.",
+     "why": "Before, it said both held chats while both were empty.",
+     "picture": "images-walkthrough-1/d-after.png",
+     "before": "images-walkthrough-1/d-before.png",
+     "before_name": "Before (the question)",
+     "picture_name": "After (nothing to ask)",
+     "visual": true,
+     "more": {
+      "today": "The question still appeared.",
+      "problem": "It said something untrue.",
+      "change": "It is skipped when both are empty."
+     }
+    },
+    {
+     "id": "e",
+     "call": "Remote access is hidden in Settings while Devices is in use, unless Remote access is on.",
+     "why": "Nothing is deleted.",
+     "picture": "images-walkthrough-1/e-after.png",
+     "before": "images-walkthrough-1/e-before.png",
+     "before_name": "Before",
+     "picture_name": "After",
+     "visual": true,
+     "more": {
+      "today": "Both rows showed.",
+      "problem": "Two ways to do one job.",
+      "change": "Remote access hides unless it is on."
+     }
+    },
+    {
+     "id": "f1",
+     "call": "The copy window says \"This chat's project is on Desktop\" where it said \"project folder\".",
+     "why": "Wording only.",
+     "picture": "images-walkthrough-1/f1-after.png",
+     "before": "images-walkthrough-1/f1-before.png",
+     "before_name": "Before",
+     "picture_name": "After",
+     "visual": true,
+     "more": {
+      "today": "It said folder.",
+      "problem": "You dislike that word.",
+      "change": "It says project."
+     }
+    },
+    {
+     "id": "f2",
+     "call": "The Remove window says \"Chats that run on it move\" where it said \"Chats it hosts\".",
+     "why": "Wording only.",
+     "picture": "images-walkthrough-1/f2-after.png",
+     "before": "images-walkthrough-1/f2-before.png",
+     "before_name": "Before",
+     "picture_name": "After",
+     "visual": true,
+     "more": {
+      "today": "It said hosts.",
+      "problem": "You dislike that word.",
+      "change": "It says run on it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen.",
+   "stage": "before"
+  },
+  {
+   "id": "B-1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Behind the scenes",
+   "headline": "What happens behind the scenes",
+   "numbered": true,
+   "context": true,
+   "calls": [
+    {
+     "id": "s1",
+     "call": "Every fix today has a test that fails without it.",
+     "why": "Nothing here depends on someone remembering."
+    },
+    {
+     "id": "s2",
+     "call": "GitHub backup is now its own store and repairs itself.",
+     "why": "It no longer touches the old sync's history."
+    },
+    {
+     "id": "s3",
+     "call": "A project's history copies without resending its files.",
+     "why": "The first copy is smaller and quicker."
+    },
+    {
+     "id": "s4",
+     "call": "The whole thing was checked on two real computers, five times.",
+     "why": "The last runs found the sign-in and empty-combine problems."
+    },
+    {
+     "id": "s5",
+     "call": "One status dot is slightly darker amber, and one Try again button is about 2 pixels taller.",
+     "why": "Both follow the style rules. Neither could be drawn."
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "page": "Choices I made for you",
+   "intro": "Things you could notice that I decided without asking.",
+   "stage": "before"
+  },
+  {
+   "id": "K-1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Chats, copying and backup",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "m1",
+     "call": "The project copy runs even when the device is not signed in. The chat moves only if signed in.",
+     "why": "The copy is useful on its own, and nothing is lost.",
+     "more": {
+      "today": "The two were tied together.",
+      "problem": "A sign-in problem blocked the copy.",
+      "change": "They are separate."
+     }
+    },
+    {
+     "id": "m2",
+     "call": "Remote access stays visible for people who have it turned on.",
+     "why": "Hiding it would cut them off.",
+     "more": {
+      "today": "It hid whenever Devices was on.",
+      "problem": "A person with it on would lose it.",
+      "change": "It stays while on."
+     }
+    },
+    {
+     "id": "m3",
+     "call": "The combine question is skipped when neither device has anything.",
+     "why": "There is nothing to combine.",
+     "more": {
+      "today": "It asked anyway.",
+      "problem": "Untrue and pointless.",
+      "change": "It is skipped."
+     }
+    },
+    {
+     "id": "m4",
+     "call": "One sign-in check guards every way of taking over a chat.",
+     "why": "The strip, the menu and the Resume list all stop the same way.",
+     "more": {
+      "today": "Some routes skipped the check.",
+      "problem": "Behaviour differed by route.",
+      "change": "One check at the one door."
+     }
+    },
+    {
+     "id": "m5",
+     "call": "Projects created after the switch are backed up like today.",
+     "why": "They join the GitHub backup copy.",
+     "more": {
+      "today": "New projects were missed.",
+      "problem": "They would be unprotected.",
+      "change": "They are added to the backup."
+     }
+    },
+    {
+     "id": "m6",
+     "call": "Files over 50 MB and secret files never copy, and git does not show them as deleted.",
+     "why": "Matches what you decided about big files.",
+     "more": {
+      "today": "They could look deleted.",
+      "problem": "Alarming and wrong.",
+      "change": "They are left out quietly."
+     }
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "page": "New pieces that need your pick",
+   "intro": "Three new pieces, drawn on the real screens: computer left, phone right.",
+   "stage": "before"
+  },
+  {
+   "id": "g1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings",
+   "headline": "Drawings: where Restore from GitHub could live",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "q1a",
+     "call": "On the Devices screen of a device that is not paired yet, as a second button under Join your devices.",
+     "why": "Computer, then phone. Draft button wording.",
+     "picture": "images-walkthrough-1/q-restore-devices-phone.png",
+     "before": "images-walkthrough-1/q-restore-devices.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "Settings, Devices: the Join your devices button",
+       "Settings, Backup & sync: the pair of full-width buttons",
+       "The Remove Laptop window: filled and outlined buttons"
+      ],
+      "new": [
+       "the Restore from GitHub button"
+      ],
+      "note": "Both buttons are the app's own."
+     }
+    },
+    {
+     "id": "q1b",
+     "call": "Inside Backup & sync, as a row at the top with a Restore button.",
+     "why": "Computer, then phone. Draft sentence under the title.",
+     "picture": "images-walkthrough-1/q-restore-backup-phone.png",
+     "before": "images-walkthrough-1/q-restore-backup.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "Settings, Backup & sync: the Keep a second copy row",
+       "Settings, Devices: a paired device row with its button at the right"
+      ],
+      "new": [
+       "the Restore row"
+      ],
+      "note": "A normal settings row."
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings",
+   "headline": "Where should Restore from GitHub live on a new device?",
+   "today": "It is not on any screen yet. The part that does the restoring is built, but there is no button to press.",
+   "checked": "Searched the app's screens on 2026-12-12: none offers it.",
+   "problem": "Someone with a new computer or Android phone and a GitHub backup cannot bring their chats and projects back.",
+   "proposal": "One button, shown on computers and Android only. On iPhone it does not appear, because that app cannot use GitHub backup yet, so there is no dead button.",
+   "options": [
+    {
+     "id": "devices",
+     "label": "On the Devices screen",
+     "pros": [
+      "Found right where a new device is set up",
+      "Sits next to Join your devices"
+     ],
+     "cons": [
+      "Disappears once the device is paired",
+      "Easy to miss if you never open Devices"
+     ]
+    },
+    {
+     "id": "backup",
+     "label": "Inside Backup & sync",
+     "pros": [
+      "Always findable, where the GitHub backup lives",
+      "Works on a device that is already paired"
+     ],
+     "cons": [
+      "A brand new device may not think to look there"
+     ],
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "g2",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings, Backup & sync",
+   "headline": "Drawings: the backup status line",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "q2a",
+     "call": "A grey line under the title: Last uploaded 2 hours ago. After 48 hours the dot and line turn amber. A failure shows the app's red notice with Try again.",
+     "why": "All three states in one picture, computer then phone. Draft wording.",
+     "picture": "images-walkthrough-1/q-status-line-phone.png",
+     "before": "images-walkthrough-1/q-status-line.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "Settings, Backup & sync: the All synced header (dot, title, grey line)",
+       "Settings, Devices: the Online dot on each device",
+       "Backup & sync: the red notice with Try again"
+      ],
+      "new": [
+       "the Last uploaded wording"
+      ],
+      "note": "The amber is the one Backup & sync already uses."
+     }
+    },
+    {
+     "id": "q2b",
+     "call": "A tinted pill at the right of the title: 2 hours ago, then 3 days ago in amber, then Failed in red, with the same red notice under it.",
+     "why": "All three states in one picture, computer then phone. Draft wording.",
+     "picture": "images-walkthrough-1/q-status-pill-phone.png",
+     "before": "images-walkthrough-1/q-status-pill.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "The friends panel: the Online pill",
+       "Settings, Backup & sync: the red notice with Try again"
+      ],
+      "new": [
+       "a pill that shows a time"
+      ],
+      "note": "Status pills are the app's own."
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings, Backup & sync",
+   "headline": "How should the GitHub backup show when it last uploaded?",
+   "today": "Backup & sync shows All synced and a time for the old two-way sync. The new one-way backup has no status of its own yet.",
+   "checked": "Read the Backup & sync screen in the practice app on 2026-12-12.",
+   "problem": "A backup that quietly stopped weeks ago looks the same as one that works.",
+   "proposal": "Show the time of the last upload. After 48 hours it turns amber. If an upload fails, the app's usual red notice appears with Try again.",
+   "options": [
+    {
+     "id": "line",
+     "label": "A line under the title",
+     "pros": [
+      "The same look as the box above it",
+      "Quiet, one place to read it"
+     ],
+     "cons": [
+      "Easy to skim past when amber"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "pill",
+     "label": "A tinted pill",
+     "pros": [
+      "Colour stands out at a glance"
+     ],
+     "cons": [
+      "A second look beside the app's other status lines",
+      "Less room for the time on a phone"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "g3",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings, Backup & sync",
+   "headline": "Drawings: the notice when moving to the new system cannot finish yet",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "q3a",
+     "call": "A floating notice that stays until you close it. It shows over your chat, whatever you were doing.",
+     "why": "Computer, then phone. Draft sentence, no button.",
+     "picture": "images-walkthrough-1/q-notice-toast-phone.png",
+     "before": "images-walkthrough-1/q-notice-toast.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "The Laptop was added by Phone notice",
+       "The We turned off a plugin notice"
+      ],
+      "new": [
+       "the sentence"
+      ],
+      "note": "The same floating notice device changes use."
+     }
+    },
+    {
+     "id": "q3b",
+     "call": "A yellow box at the top of Backup & sync, seen when you open it.",
+     "why": "Computer, then phone. Same draft sentence, no button.",
+     "picture": "images-walkthrough-1/q-notice-box-phone.png",
+     "before": "images-walkthrough-1/q-notice-box.png",
+     "before_name": "Computer",
+     "picture_name": "Phone",
+     "reuse": {
+      "from": [
+       "Settings, Backup & sync: the warning boxes",
+       "The Remove Laptop window: boxed text"
+      ],
+      "new": [
+       "the sentence"
+      ],
+      "note": "The app's own warning box."
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Settings, Backup & sync",
+   "headline": "How should the app tell you the move to the new system could not finish yet?",
+   "today": "Nothing is built. The move would wait quietly and try again by itself.",
+   "checked": "Read the switch-over code and the Backup & sync screen on 2026-12-12.",
+   "problem": "Someone who used GitHub sync would not know their chats are still on the old system.",
+   "proposal": "Say it once in plain words, and say it tries again by itself. No button.",
+   "options": [
+    {
+     "id": "toast",
+     "label": "A floating notice",
+     "pros": [
+      "Seen straight away",
+      "Stays until you close it"
+     ],
+     "cons": [
+      "Gone for good once closed, even if it still has not finished"
+     ],
+     "recommended": true
+    },
+    {
+     "id": "box",
+     "label": "A box in Backup & sync",
+     "pros": [
+      "Stays where you would look",
+      "Disappears by itself when it finishes"
+     ],
+     "cons": [
+      "Only seen if you open Settings"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p6",
+   "page": "Checks",
+   "intro": "Checks I will run on the finished build. Switch any off with the pencil.",
+   "stage": "before"
+  },
+  {
+   "id": "C-1",
+   "words": true,
+   "surface": "Devices across your computers and phones",
+   "path": "Checks",
+   "headline": "Checks I suggest",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "A fresh reviewer reads the changed code.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has seen none of this conversation reads the changes made today and your decisions, then lists anything that breaks a rule or could surprise you.",
+      "returns": "One status row, and each finding in plain words.",
+      "why": "On: these changes touch chats and files across your devices, where a mistake could lose a message."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Every row on this deck is traced to your decisions.",
+     "why": "Checks each row against what you already decided, so nothing is asked twice.",
+     "result": "run",
+     "more": {
+      "does": "Each row and each drawn option is matched to a line in your decisions file and your earlier answers.",
+      "returns": "One status row, plus a note on any row that contradicts an earlier decision.",
+      "why": "On: you do not want to be re-asked or have decided things changed."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "A fresh grader scores the finished screens against the app's style guide.",
+     "why": "Catches invented styling and busy screens.",
+     "result": "run",
+     "more": {
+      "does": "A separate reviewer opens the finished screens and grades them against the design guide, naming the app parts each one reuses.",
+      "returns": "One status row with the grader's findings.",
+      "why": "On: the main risk here is styling or wording you never approved."
+     }
+    },
+    {
+     "id": "k4",
+     "call": "The done gate confirms every request is a row and you changed nothing.",
+     "why": "The last check before anything is called finished.",
+     "result": "run",
+     "more": {
+      "does": "Runs the walkthrough gate: every request has a row, every check on has a result, and your answers show no change asked.",
+      "returns": "Pass or a list of what is missing.",
+      "why": "On: it is how this work is finished."
+     }
+    },
+    {
+     "id": "k5",
+     "call": "A reviewer with no context tries the new screens.",
+     "why": "Not suggested for this round.",
+     "result": "skip",
+     "more": {
+      "does": "A tester who knows nothing of the project tries the three new pieces and says where they got lost.",
+      "returns": "A short note per piece.",
+      "why": "Off: you will pick the designs yourself first. Switch it on if you want fresh eyes."
+     }
+    }
+   ]
+  }
+ ]
+}

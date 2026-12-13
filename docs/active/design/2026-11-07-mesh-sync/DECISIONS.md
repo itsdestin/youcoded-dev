@@ -44,7 +44,7 @@ Source key: `qN` = deck `mesh-sync.questions-N`. Other decks by name (`devices` 
 - Layouts: device list as rows, Add a device stacked, Join as a link. Remove asks in a short dialog. [devices C-1, C-2, C-3, C-7]
 - Wording: say "paired devices". The join button must look like a real button. The code resets itself, no "get a new code" screen. [review-devices R-2, R-3]
 - Settings: "Devices" row under Backup & sync. "On this device" sits below "Connecting your devices" and is hidden with one device. [devices D-1; chats-2 S-1; chats C-8]
-- The new system replaces today's remote access inside the apps. He still saw both cards. Do not show both. [q8 Q-3; devices D-1 note]
+- Remote access (using YouCoded from any web browser, e.g. Safari) STAYS, shown as today. He wants browser access kept; how it relates to Devices is to be discussed. SUPERSEDES the earlier "do not show both". [walkthrough-1 W-1 r4, W-2 e, 2026-12-13; earlier q8 Q-3, devices D-1]
 - A device too old to host can read and watch but must update first. The higher "needs app version" wins. [q12 Q-12; q15 C-17; q13 S-8]
 
 ## 4. Where a chat runs, watching, moving
@@ -141,7 +141,7 @@ Source key: `qN` = deck `mesh-sync.questions-N`. Other decks by name (`devices` 
 - Loading: the standard YouCoded bar with the spinner and "MB / MB" in line. Show 100% clearly. [chats-2 D-1]
 - Resume cards stay glanceable. Not busy. [chats-2 D-2]
 - Hover tooltips beat greyed-out text blocks. [talk A-2]
-- Words he dislikes: "folder" (say project), "relay", "mesh", "host", "recovered copy", "not checked". [notes 2026-12-04; q8 Q-1]
+- Words he dislikes: "relay", "mesh", "host", "recovered copy", "not checked". [notes 2026-12-04; q8 Q-1]
 - Danger lines to keep: a lost message is never silent. [q14 U-9]
 
 ## 11. How to work with Destin
@@ -161,7 +161,7 @@ Source key: `qN` = deck `mesh-sync.questions-N`. Other decks by name (`devices` 
 - Pairing-code brute-force safety: he wanted it explained. [q15 P-1 note]
 
 ## 13. Recurring complaints, as rules
-- Jargon: no "relay", "host", "roster", "marks", "recovered copy", "folder". Say it like a person.
+- Jargon: no "relay", "host", "roster", "marks", "recovered copy". Say it like a person.
 - Don't ask again. If a deck answer or this file covers it, apply it.
 - Don't build error-case machinery. Prevent the clash. "You're overengineering for error cases." [q15 C-11, C-16; q17 R-4, R-5]
 - Never block where a simple path exists: fetch, continue without, pick another model. [built B-9, B-11, B-12]
@@ -190,3 +190,10 @@ road-to-on-2:
 - G switch on the small server for a two-computer rehearsal: partly answered ("yes once a separate reviewer has checked it; tell me afterwards" [q14 Q-5]). He must still say yes to the live Cloudflare account. Plain, but "Cloudflare" is jargon.
 - H cost and abuse protection later: consistent with his stance. Understandable. Words "preparing work" and "are you human check" are jargon.
 - W-1..W-7 wording rows: wording is edited last. Fine.
+
+## Walkthrough-1 answers (2026-12-13)
+- "Folder" is NOT banned: "when did i say i didnt like folder? pretty sure i was the one who typed that in?" (q8 Q-1 was confusion about WHICH folder). [walkthrough-1 W-2 f1]
+- Restore is provider-neutral: one "Restore from backup" inside Backup & sync, for Drive, iCloud and GitHub alike; hidden on iPhone. [walkthrough-1 Q-1 pick "backup" + note]
+- Backup status line: the "pill" design. [walkthrough-1 Q-2]
+- No notice while the switch-over retries by itself; only when the user must act, via the existing backup sign-in notice. "a user really shouldnt have to think about this". [walkthrough-1 Q-3]
+- Explain sign-in plainly when it matters: copying a project needs no sign-in; running a chat on a device needs that device signed in to Claude. [walkthrough-1 K-1 m1, he was confused]

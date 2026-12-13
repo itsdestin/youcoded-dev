@@ -1,0 +1,122 @@
+{
+ "deck": "mesh-sync-walkthrough-1",
+ "started": "2026-12-13T03:56:32.783Z",
+ "submitted": "2026-12-13T04:05:37Z",
+ "cur": 5,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "r1": true,
+    "r2": true,
+    "r3": true
+   },
+   "t": 1797134294474,
+   "changes": {
+    "r4": "actually i'm not entirely sure about this. to be clear, i do still want users to be able to access their youcoded from a browser/safari. i'm not sure how this would work or if we've already discussed this in earlier planning, but idk where these menus and such would go. might need to discuss further"
+   },
+   "v": "other",
+   "seconds": 102,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "a": true,
+    "b": true,
+    "c": true,
+    "d": true,
+    "f2": true
+   },
+   "t": 1797134456375,
+   "changes": {
+    "e": "idk. need to discuss/explain what were doing with old remote access",
+    "f1": "when did i say i didnt like folder? pretty sure i was the one who typed that in?"
+   },
+   "v": "other",
+   "seconds": 162,
+   "theme": "golden-sunbreak"
+  },
+  "K-1": {
+   "ok": {
+    "m3": true,
+    "m4": true,
+    "m5": true,
+    "m6": true
+   },
+   "t": 1797134505976,
+   "v": "other",
+   "changes": {
+    "m1": "i'm confused? what does sign in have to do with this? and why would chats/projects behave differently in this respect?",
+    "m2": ""
+   },
+   "seconds": 50,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "backup",
+   "t": 1797134729821,
+   "note": "i think im a bit confused about where \"restore from github\" is coming from and the decision history of this? also kinda confused as to why it would be limited to github, when the post-mesh goal is for all of google drive, github, and icloud to be treated as equals?",
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "pill",
+   "t": 1797134729821,
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "note": "this is absolutely bound to confuse the hell out of users. why would this happen? is there anything a user cna/should do, or have we made this fully self-resolving? a user really shouldnt have to think about this janky ass backend behavior...",
+   "t": 1797134729821,
+   "v": "other",
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "g1": {
+   "v": "skip",
+   "seconds": 37,
+   "theme": "golden-sunbreak",
+   "t": 1797134729821
+  },
+  "g2": {
+   "v": "skip",
+   "seconds": 37,
+   "theme": "golden-sunbreak",
+   "t": 1797134729821
+  },
+  "g3": {
+   "v": "skip",
+   "seconds": 37,
+   "theme": "golden-sunbreak",
+   "t": 1797134729821
+  },
+  "C-1": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 6,
+   "theme": "golden-sunbreak",
+   "t": 1797134736015
+  }
+ },
+ "built": {
+  "at": "2026-12-13T02:38:15Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "cad4bd4007aa6a294209f261f9150a6fab410203",
+  "spec_sha256": "c2c6dd587cfbb910b07d1652d5c7e42d226cce4d19c03c05653d4431ad1726cc",
+  "spec_dirty": true,
+  "ids": [
+   "W-1",
+   "W-2",
+   "B-1",
+   "K-1",
+   "g1",
+   "Q-1",
+   "g2",
+   "Q-2",
+   "g3",
+   "Q-3",
+   "C-1"
+  ]
+ }
+}
