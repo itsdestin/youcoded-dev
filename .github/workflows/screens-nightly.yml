@@ -22,7 +22,7 @@ on:
   # to this branch that edits this file starts it. Delete this block when the file is merged.
   push:
     branches: [session/test-suite-rethink]
-    paths: ['.github/workflows/screens-nightly.yml']
+    paths: ['.github/workflows/screens-nightly.yml', 'scripts/shoot/**']
   schedule:
     # 08:07 UTC (01:07 Arizona). Off the hour on purpose: GitHub delays cron jobs scheduled at :00 under load.
     - cron: '7 8 * * *'
