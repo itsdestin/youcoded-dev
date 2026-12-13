@@ -1,6 +1,7 @@
 ---
 status: draft
 date: 2026-12-11
+updated: 2026-12-13
 card: 89
 ---
 
@@ -10,32 +11,36 @@ Draft. Destin asked (deck answer Q-3, 2026-12-11) that the case "heavily rely on
 exist in the store". Research was done on 2026-12-11; anything marked UNVERIFIED was not confirmed from a source
 and must be checked again before it is sent to Apple.
 
-## 1. The text to paste into "Notes for review" (draft)
+## 1. The text to paste into "Notes for review" (draft, re-checked against the code 2026-12-13)
+
+Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to send until each is settled.
 
 > YouCoded is an open-source AI assistant (MIT licence, source at github.com/itsdestin/youcoded). The same app
 > ships for Mac, Windows, Linux and Android.
 >
-> **Signing in.** Nothing is needed to open the app. The free model chat works after choosing a provider in
-> Settings. "Claude Code" sessions need the tester's own Claude subscription; we do not sell or resell it, and
-> the app takes no payment of any kind.
+> **Signing in.** The app works with the user's own AI account: a Claude or ChatGPT plan they already pay for,
+> OpenRouter credit, or their own API key. We do not sell, resell or charge for any of them, and the app takes no
+> payment of any kind. [DECIDE: what we give the reviewer to sign in with. Setup cannot be skipped and no model
+> works without an account (checked: first-run.ts, SignInChoices.tsx), so Apple needs working credentials.]
 >
-> **The Linux environment.** The app contains a small Linux system that runs entirely inside WebKit's
-> WebAssembly engine, in the app's own sandbox, with no JIT entitlement and no private API. It is in the
-> binary; nothing about the app's features is downloaded. The assistant uses it the way a person uses a
-> terminal: to run commands on the user's own files, at the user's request, with each command shown and (by
-> default) approved by the user first. Packages the user asks for (for example a Python library) are fetched
-> into that sandbox, exactly as in iSH Shell, a-Shell, Pyto and Code App, which are on the App Store today.
-> They cannot reach outside the app's container, cannot call native iOS interfaces, and do not change the
-> app's features or purpose.
+> **The Linux environment.** To run Claude Code, the app contains a small Linux system that runs entirely inside
+> WebKit's WebAssembly engine, in the app's own sandbox, with no JIT entitlement and no private API. Its kernel and
+> base system are in the binary. On first start it fetches Claude Code (Anthropic's own release) and standard
+> Alpine Linux packages (Git, Python and similar) into that sandbox, the way iSH Shell, a-Shell, Pyto and Code App
+> install packages today. None of it can reach outside the app's container or call native iOS interfaces, and it
+> does not change the app's features or purpose: the assistant uses it the way a person uses a terminal, to run
+> commands on the user's own files, each shown and (by default) approved by the user first.
+> [DECIDE: today this fetch starts at first launch, before the person picks Claude; see section 7.]
 >
 > **Remote computers.** Pairing with the user's own computer is optional and needs that computer to run
 > YouCoded; the app is fully usable without it.
 >
-> **Community content.** Themes and skills come from a public, moderated catalogue. Every item and review has a
-> Report button. [true only once the marketplace Report button ships]
+> **Community content.** Themes and skills come from a public, moderated catalogue. Every item and every review has
+> a Report button, and anyone can hide everything from a maker on their device. [Reports reach the team only once
+> the marketplace server change is merged.]
 >
-> **Licences.** Settings > About > Open-source licences lists every bundled component, including the Linux
-> kernel (GPL-2.0) and where its exact source is published. [true only once that screen ships]
+> **Licences.** Settings > About > Licenses > Open-source libraries lists every bundled component, including the
+> Linux kernel inside unkernel (GPL-2.0) and Alpine Linux, with where their source is published.
 
 ## 2. Precedents (apps on the App Store that run user code or a Linux system on the phone)
 
@@ -84,3 +89,14 @@ for the first submission.
 Agreed with Destin (Q-3): argue first, then fall back to remote-only (Claude Code runs on the user's computer,
 the phone is the remote control). A smaller step to offer first: switch off package installs inside the Linux
 environment, as iSH did temporarily in 2020.
+
+## 7. Found on 2026-12-13, to settle before sending
+
+1. **Reviewer sign-in.** No model works without an account and setup cannot be skipped, so Apple's reviewer needs
+   one. Options: a capped OpenRouter key paid by the company (cheapest, works on every iPhone), a demo Claude
+   account (shows the main feature, costs a subscription), or both.
+2. **The first-start download.** Claude Code (about 110-200 MB) and Alpine packages are fetched at first launch,
+   before any choice, and again on later launches until the person signs in somewhere (first-run.ts `detectAll`,
+   prerequisite-installer.ts `detectAuth`). Owner chose "Start it early" for speed. Review risk: 2.5.2 reads most
+   strictly on code fetched without the user asking; a cellular user also pays for the download unasked.
+3. **Pages.** No iPhone switch hides them (section 5 is still open).
