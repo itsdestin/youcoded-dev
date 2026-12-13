@@ -4,7 +4,7 @@
  "tag": "feature",
  "out": "media-creation.html",
  "grows": true,
- "stage": "before",
+ "stage": "after",
  "retired": {},
  "steps": [
   {
@@ -2113,6 +2113,1123 @@
      "id": "try-record",
      "call": "Attach a recording in a chat with a model that cannot hear sound.",
      "why": "Check the written copy matches what you said.",
+     "result": "todo"
+    }
+   ]
+  },
+  {
+   "id": "PA-asked",
+   "page": "What you asked for, and what you got",
+   "intro": "One row per thing you asked for, and how it came out.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-asked",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "all-together",
+     "call": "Pictures, read-aloud and video are designed and built as one piece of work.",
+     "why": "Built as asked. They share the approval card, the spending limit and the file boxes.",
+     "from": "WB-asked/all-together"
+    },
+    {
+     "id": "any-chat",
+     "call": "Any ordinary chat can make a picture, sound or video with a service you already connected. Claude Code chats included.",
+     "why": "Built as asked. No separate screen to go to.",
+     "from": "WB-asked/any-chat"
+    },
+    {
+     "id": "ask-first",
+     "call": "The assistant offers a paid picture, sound or video only when you clearly ask, and suggests free ways where they fit (drawn with code, an SVG, Blender), with pros and cons.",
+     "why": "Built as asked. Written into the assistant's standing instructions.",
+     "from": "WB-asked/ask-first"
+    },
+    {
+     "id": "studio",
+     "call": "A separate studio for making pictures, video and sound is an idea for later, not part of this.",
+     "why": "Built as asked. Filed as its own card.",
+     "from": "WB-asked/studio"
+    },
+    {
+     "id": "full-auto",
+     "call": "In Full Auto there is no card, but the first paid request in a chat goes back to the assistant with your check-in question; it goes ahead only after checking with you.",
+     "why": "Built as asked. Your sentence, word for word, is what the assistant receives.",
+     "from": "WB-asked/full-auto"
+    },
+    {
+     "id": "allow-chat",
+     "call": "The approval card has Allow for this chat. After that, the chat's spending limit is the only check.",
+     "why": "Built as asked. So a run of pictures does not need a press each time.",
+     "from": "WB-asked/allow-chat"
+    },
+    {
+     "id": "limit",
+     "call": "Every chat starts with five dollars for pictures, sound and video together. Past it, a card offers a higher limit for that chat in five dollar steps. The limit and what was spent survive restarts.",
+     "why": "Built as asked. Spending is counted per chat and saved with it.",
+     "from": "WB-asked/limit"
+    },
+    {
+     "id": "limit-words",
+     "call": "The limit card says: This chat has reached its $5 spending limit for image, video, and audio generation.",
+     "why": "Fixed after review: the first build had left out the comma after video.",
+     "from": "WB-asked/limit-words"
+    },
+    {
+     "id": "label",
+     "call": "Every made file carries a label saying it was made by AI, by which maker and when, readable by other apps and searchable.",
+     "why": "Built as asked. Written inside the file itself, so it travels with it.",
+     "from": "WB-asked/label"
+    },
+    {
+     "id": "folder",
+     "call": "Made files go in a folder named Generated Media inside the project.",
+     "why": "Built as asked: Generated Media. Chats with no project save to Pictures, then YouCoded.",
+     "from": "WB-asked/folder"
+    },
+    {
+     "id": "chatgpt",
+     "call": "On a ChatGPT plan only, the card says the plan's pictures are on chatgpt.com and a paid picture service is needed here.",
+     "why": "Built as asked. A plan sign-in cannot pay for pictures in the app.",
+     "from": "WB-asked/chatgpt"
+    },
+    {
+     "id": "claude-code-none",
+     "call": "A chat with no picture service and not on a ChatGPT plan, Claude Code included, says a paid picture service is needed, with a button to connect one. Only one of the two messages can appear.",
+     "why": "Built as asked. The app knows what each chat runs on.",
+     "from": "WB-asked/claude-code-none"
+    },
+    {
+     "id": "native-card",
+     "call": "The approval card is the app's normal permission card: maker and price in its top line, Decline, Allow for this chat and Approve in the usual places, no orange.",
+     "why": "Built as asked. Same as every other permission card, on every theme.",
+     "from": "WB-asked/native-card"
+    },
+    {
+     "id": "full-size",
+     "call": "A finished picture always shows full size in the chat first, with a file box under it.",
+     "why": "Built as asked. Never only a small file card.",
+     "from": "WB-asked/full-size"
+    },
+    {
+     "id": "picture-menu",
+     "call": "Right-clicking a picture opens the app's menu: Copy image, Save image as, Open file, View in folder, Ask about this. A long press does the same on a phone.",
+     "why": "Built as asked. The same menu the app uses elsewhere.",
+     "from": "WB-asked/picture-menu"
+    },
+    {
+     "id": "video",
+     "call": "A video shows a one-line progress box with Stop while it is made, then a small card with its first frame that opens in your computer's video player.",
+     "why": "Built as asked. It never plays inside the chat.",
+     "from": "WB-asked/video"
+    },
+    {
+     "id": "same-buttons",
+     "call": "Pictures, sound and video all end in the same box with the same Open and View in folder buttons.",
+     "why": "Built as asked. One look for every made file.",
+     "from": "WB-asked/same-buttons"
+    },
+    {
+     "id": "sound",
+     "call": "A sound shows in its own box inside the message: play and pause, a simple wave that fills as it plays, and the time. Your own recordings look the same.",
+     "why": "Built as asked. Two tight lines, as you picked.",
+     "from": "WB-asked/sound"
+    },
+    {
+     "id": "read-menu",
+     "call": "Every message, yours and the assistant's, has Read aloud in its right-click menu.",
+     "why": "Built as asked. On a phone, a long press opens the same menu.",
+     "from": "WB-asked/read-menu"
+    },
+    {
+     "id": "voices",
+     "call": "Read aloud uses a free built-in voice; a setting beside Session naming swaps it for a cloud voice paid with your key. The built-in voice downloads the first time you use it.",
+     "why": "Built as asked. On a phone the built-in voice is the phone's own.",
+     "from": "WB-asked/voices"
+    },
+    {
+     "id": "reading-chip",
+     "call": "While a message is read, it is outlined in your theme's colour, with a small Reading chip (Pause, Stop) across its top outline at the right, 20 pixels tall.",
+     "why": "Built as asked. Refined over several rounds, never moved.",
+     "from": "WB-asked/reading-chip"
+    },
+    {
+     "id": "mic",
+     "call": "The microphone gets a small menu: Speech to text, Attach a recording, and a third item, Voice hints.",
+     "why": "Built differently from the picture you approved: Voice hints keeps the old right-click reachable. Your call is in the questions below.",
+     "from": "WB-asked/mic"
+    },
+    {
+     "id": "recording-models",
+     "call": "When a chat's model cannot hear sound, it gets a written copy of your recording; the recording still plays in your message.",
+     "why": "Built as asked. On the Android app the recording attaches but there is no written copy, and a message says so.",
+     "from": "WB-asked/recording-models"
+    },
+    {
+     "id": "services",
+     "call": "Pictures, sound and video use OpenRouter, or an OpenAI or Google key you already added; the key you chat with also pays.",
+     "why": "Built as asked. Every paid item still waits for your Approve or the limit.",
+     "from": "WB-asked/services"
+    },
+    {
+     "id": "price",
+     "call": "The card shows an estimate before (about $0.04), and the real cost under the finished item.",
+     "why": "Built as asked. If no estimate exists it says price unknown, never free.",
+     "from": "WB-asked/price"
+    },
+    {
+     "id": "no-comfy",
+     "call": "No ComfyUI connection in this version.",
+     "why": "Built as asked. Waits for the app's own free engine.",
+     "from": "WB-asked/no-comfy"
+    },
+    {
+     "id": "github",
+     "call": "The person on GitHub who asked for this still gets a reply when it ships.",
+     "why": "Not yet: this happens at release. Nothing has been posted.",
+     "from": "WB-asked/github"
+    }
+   ]
+  },
+  {
+   "id": "PA-screens",
+   "page": "Every screen that changes",
+   "intro": "Every built screen, as it really looks. Click one to open it large.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-screens",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "approval",
+     "call": "The approval card",
+     "why": "The normal permission card: maker and price in its top line, Approve, Allow for this chat, Decline.",
+     "picture": "pictures/crops/chat-media-ask-approve.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/approval"
+    },
+    {
+     "id": "approval-sound",
+     "call": "The same card for a sound",
+     "why": "Same card, \"Making a sound\", with a voice picker.",
+     "picture": "pictures/crops/chat-media-ask-approve-sound.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "edit",
+     "call": "Changing a picture you attached",
+     "why": "A small copy of your picture under the request.",
+     "picture": "pictures/crops/chat-media-ask-edit.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/edit"
+    },
+    {
+     "id": "edit-outside",
+     "call": "A picture from outside the project",
+     "why": "Always asks, names the folder it came from, and has no Allow for this chat button.",
+     "picture": "pictures/crops/chat-media-ask-edit-outside.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "chatgpt-only",
+     "call": "ChatGPT plan only",
+     "why": "Points to chatgpt.com; nothing to approve.",
+     "picture": "pictures/crops/chat-media-ask-chatgpt-only.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/chatgpt-only"
+    },
+    {
+     "id": "no-provider",
+     "call": "No picture service connected",
+     "why": "One button to connect one.",
+     "picture": "pictures/crops/chat-media-ask-no-provider.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/no-provider"
+    },
+    {
+     "id": "picture",
+     "call": "A finished picture",
+     "why": "Full width, the file box under it, with its price.",
+     "picture": "pictures/built/chat-media-picture.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/picture"
+    },
+    {
+     "id": "picture-menu",
+     "call": "The picture's right-click menu",
+     "why": "Copy image, Save image as, Open file, View in folder, Ask about this.",
+     "picture": "pictures/built/chat-menu-made-picture.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/picture-menu"
+    },
+    {
+     "id": "sound",
+     "call": "A sound in a reply",
+     "why": "Its own box: play, wave, time, Open and folder buttons.",
+     "picture": "pictures/crops/chat-media-sound-here.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/sound"
+    },
+    {
+     "id": "sent",
+     "call": "A recording you sent",
+     "why": "The same box, in your message.",
+     "picture": "pictures/built/chat-recording-sent.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/sent"
+    },
+    {
+     "id": "video-making",
+     "call": "A video being made",
+     "why": "One line with progress and Stop.",
+     "picture": "pictures/built/chat-media-video-making.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/video"
+    },
+    {
+     "id": "video-done",
+     "call": "A finished video",
+     "why": "A small card with its first frame and the same Open and folder buttons.",
+     "picture": "pictures/crops/chat-media-video-done.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/video"
+    },
+    {
+     "id": "limit",
+     "call": "The spending limit card",
+     "why": "Your sentence, with Continue, Stop and a higher limit.",
+     "picture": "pictures/crops/chat-media-ask-limit.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/limit"
+    },
+    {
+     "id": "read-menu",
+     "call": "Read aloud in the message menu",
+     "why": "In every message menu, yours and the assistant's.",
+     "picture": "pictures/built/chat-menu-assistant.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/read-menu"
+    },
+    {
+     "id": "first-voice",
+     "call": "The first Read aloud",
+     "why": "Offers the built-in voice download, then reads.",
+     "picture": "pictures/built/chat-read-aloud-first-time.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/first-voice"
+    },
+    {
+     "id": "reading",
+     "call": "A message being read",
+     "why": "Outline and the Reading chip with Pause and Stop.",
+     "picture": "pictures/built/chat-read-aloud.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/reading"
+    },
+    {
+     "id": "voice-setting",
+     "call": "The voice setting",
+     "why": "Built-in or Cloud, and Remove voice.",
+     "picture": "pictures/built/settings-assistant-general-read-aloud-voice.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/voice-setting"
+    },
+    {
+     "id": "mic-menu",
+     "call": "The microphone menu",
+     "why": "Speech to text, Attach a recording and a third item, Voice hints (built differently, see questions).",
+     "picture": "pictures/built/chat-voice-menu.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/mic-menu"
+    },
+    {
+     "id": "recording",
+     "call": "Recording a message",
+     "why": "A live bar with the time, Cancel and Stop.",
+     "picture": "pictures/built/chat-voice-recording.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "phone",
+     "call": "At phone width",
+     "why": "The maker picker moves under the request.",
+     "picture": "pictures/built/chat-media-ask-approve-phone.png",
+     "shows": "built",
+     "visual": true,
+     "from": "WB-screens/phone"
+    },
+    {
+     "id": "phone-reading",
+     "call": "Read aloud on a phone",
+     "why": "Uses the phone's own voice.",
+     "picture": "pictures/built/chat-read-aloud-phone.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "phone-paired",
+     "call": "A picture on a paired phone",
+     "why": "Shows the picture; no Open button on a paired phone.",
+     "picture": "pictures/built/chat-media-picture-phone-paired.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "not-set-up",
+     "call": "An account that isn't set up for that maker",
+     "why": "A notice with a button to that service's page.",
+     "picture": "pictures/crops/chat-media-not-set-up.png",
+     "shows": "built",
+     "visual": true,
+     "from": "L-b-failure/F-not-set-up"
+    },
+    {
+     "id": "maybe-charged",
+     "call": "A video that may have been charged",
+     "why": "Says so plainly and offers Clear.",
+     "picture": "pictures/crops/chat-media-video-failed.png",
+     "shows": "built",
+     "visual": true,
+     "from": "L-b-failure/maybe-charged"
+    },
+    {
+     "id": "busy",
+     "call": "The service is busy",
+     "why": "Nothing was charged.",
+     "picture": "pictures/crops/chat-media-busy.png",
+     "shows": "built",
+     "visual": true,
+     "from": "L-b-failure/busy"
+    },
+    {
+     "id": "refused",
+     "call": "The service refuses",
+     "why": "Nothing was charged.",
+     "picture": "pictures/crops/chat-media-refused.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "not-here",
+     "call": "A file that is not on this computer",
+     "why": "Says so instead of showing a broken picture.",
+     "picture": "pictures/crops/chat-media-not-here.png",
+     "shows": "built",
+     "visual": true,
+     "from": "L-b-failure/not-here"
+    },
+    {
+     "id": "account-on-card",
+     "call": "With several accounts on one service, the card shows the account name after the maker.",
+     "why": "Built as asked.",
+     "from": "L-b-failure/account-on-card"
+    },
+    {
+     "id": "allow-stays",
+     "call": "Allow for this chat stays on after you close the app.",
+     "why": "Built as asked.",
+     "from": "L-b-failure/allow-stays"
+    },
+    {
+     "id": "maybe-charged-text",
+     "call": "A picture that may have been charged shows the same notice with Clear.",
+     "why": "Built as asked.",
+     "from": "L-b-failure/maybe-charged"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "PA-behind",
+   "page": "Behind the scenes",
+   "intro": "What happens when something is made, as built.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-behind",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "What happens when something is made",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "You ask for a picture. The assistant checks it is what you want and mentions free ways if they fit.",
+     "why": "Nothing is paid yet.",
+     "from": "WB-behind/b1"
+    },
+    {
+     "id": "b2",
+     "call": "The approval card shows the maker, the estimate and the shape. You press Approve or Allow for this chat.",
+     "why": "In Full Auto, the first request goes back to the assistant to check with you first.",
+     "from": "WB-behind/b2"
+    },
+    {
+     "id": "b3",
+     "call": "The app sends the request to the service with your key and waits.",
+     "why": "Your key never leaves your computer except to that service.",
+     "from": "WB-behind/b3"
+    },
+    {
+     "id": "b4",
+     "call": "The file is saved in Generated Media with its AI label inside it, then shown in the chat with its real cost.",
+     "why": "A chat with no project saves to Pictures, then YouCoded.",
+     "from": "WB-behind/b4"
+    },
+    {
+     "id": "b5",
+     "call": "The cost is added to the chat's total, saved on this computer. At five dollars the limit card appears.",
+     "why": "The total survives closing the app.",
+     "from": "WB-behind/b5"
+    },
+    {
+     "id": "b6",
+     "call": "A video takes minutes. If the app closes meanwhile, it is fetched the next time you open that chat.",
+     "why": "The service has already been paid.",
+     "from": "WB-behind/b6"
+    },
+    {
+     "id": "b7",
+     "call": "Read aloud with the built-in voice runs on your computer; nothing is sent. A cloud voice sends the message's words to that service and counts toward the limit.",
+     "why": "Nothing for you to do.",
+     "from": "WB-behind/b7"
+    },
+    {
+     "id": "b8",
+     "call": "An attached recording is kept with your message. A model that cannot hear gets a written copy made on your computer, never the audio.",
+     "why": "On the Android app the recording attaches but no written copy is made, and a message says so.",
+     "from": "WB-behind/b8"
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "PA-choices",
+   "page": "Choices I made",
+   "intro": "What changed while building, and things you could notice.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-changed",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "OpenRouter pictures use its own pictures service.",
+     "why": "Its own service is the one that takes pictures; it uses the same key.",
+     "built": "as planned"
+    },
+    {
+     "id": "c2",
+     "call": "OpenAI voice is saved as a WAV file, not MP3.",
+     "why": "WAV plays everywhere in the app with no extra parts; the files are bigger.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c3",
+     "call": "Google video is now Gemini Omni; the top Veo model is left out.",
+     "why": "Google shut Veo down on its service, and the top one cost over $2 a video.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c4",
+     "call": "Prices come from each service's own live price list.",
+     "why": "Some picture makers really charge about fifteen times their list price, so fixed figures would mislead.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c5",
+     "call": "Prices that can only be approximate are marked \"about\".",
+     "why": "So an estimate never reads as exact.",
+     "built": "as planned"
+    },
+    {
+     "id": "c6",
+     "call": "A failed or stopped video counts as \"may have been charged\".",
+     "why": "The service can bill even when a video does not finish.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c7",
+     "call": "The video progress bar only appears when the service reports progress.",
+     "why": "A made-up bar would be a guess.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c8",
+     "call": "Pictures are capped at about half a screen tall.",
+     "why": "A very tall picture filled the whole chat.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c9",
+     "call": "A video's first frame needs the whole file: up to 40 MB on a computer, 10 MB on a phone.",
+     "why": "Larger videos cannot show a first frame, so the card shows without one.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c10",
+     "call": "The sound wave cannot be dragged to jump around.",
+     "why": "Kept as small as the two-line design you picked.",
+     "built": "as planned"
+    },
+    {
+     "id": "c11",
+     "call": "Sound keeps playing when you switch chats.",
+     "why": "Pausing on a switch was not asked for.",
+     "built": "as planned"
+    },
+    {
+     "id": "c12",
+     "call": "The built-in voice is English only, about 65 MB.",
+     "why": "The one that sounds good and fits under 100 MB.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c13",
+     "call": "Read aloud is on for everyone, and for your own messages.",
+     "why": "You asked for it on all messages.",
+     "built": "as planned"
+    },
+    {
+     "id": "c14",
+     "call": "Settings has a Remove voice button.",
+     "why": "So the download can be undone.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c15",
+     "call": "On Android, Pause then Play repeats the current sentence.",
+     "why": "The phone's voice cannot pick up mid-sentence.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c16",
+     "call": "Assistants get a written copy of a recording, never the audio.",
+     "why": "There is no path yet for sending audio to a model.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c17",
+     "call": "On the Android app a recording attaches with no written copy, and a message says so.",
+     "why": "The phone's speech to text cannot read a saved file.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c18",
+     "call": "Recordings are saved in a Recordings folder in the project (Music, then YouCoded with no project), and stay when the chat is deleted.",
+     "why": "Pending your decision in the questions below.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c19",
+     "call": "The phone app has Open but not View in folder.",
+     "why": "Phones hide app files from the Files app.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c20",
+     "call": "Paired phones get no Open and no voice card; on a phone, Save as downloads.",
+     "why": "The files live on the computer.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c21",
+     "call": "Several accounts on one service show the account name on the card.",
+     "why": "Otherwise two of the same maker look identical.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c22",
+     "call": "The limit is per chat, kept six months idle, with no monthly reset.",
+     "why": "There is no calendar for a chat to reset against.",
+     "built": "as planned"
+    },
+    {
+     "id": "c23",
+     "call": "A cloud reading resumed after 90 seconds is billed as a second small charge.",
+     "why": "The service drops the first one by then.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c24",
+     "call": "The money card does not name the voice.",
+     "why": "The maker sets the price.",
+     "built": "as planned"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "WA-choices",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "one-reading",
+     "call": "Only one message reads at a time; starting another stops the first.",
+     "why": "Two voices at once would be noise.",
+     "from": "WB-choices/one-reading"
+    },
+    {
+     "id": "skip-code",
+     "call": "Read aloud skips code blocks and tables, and says so briefly.",
+     "why": "Read out, code is noise.",
+     "from": "WB-choices/skip-code"
+    },
+    {
+     "id": "voice-size",
+     "call": "The built-in voice is a download of about 65 MB, English only, kept until you remove it in Settings (Remove voice).",
+     "why": "Under the 100 MB you set; the voice was picked during the build.",
+     "from": "WB-choices/voice-size"
+    },
+    {
+     "id": "no-rows-label",
+     "call": "The AI label is read by other apps; the app itself does not add a filter for it yet.",
+     "why": "A search by maker can come with the studio idea.",
+     "from": "WB-choices/no-rows-label"
+    },
+    {
+     "id": "cost-currency",
+     "call": "Costs show in US dollars, rounded to the cent.",
+     "why": "The services bill in dollars.",
+     "from": "WB-choices/cost-currency"
+    },
+    {
+     "id": "limit-scope",
+     "call": "The limit counts only pictures, sound and video, never ordinary chatting.",
+     "why": "Chatting has its own costs and settings.",
+     "from": "WB-choices/limit-scope"
+    },
+    {
+     "id": "phone-stop",
+     "call": "A video on a paired phone can be stopped from the phone.",
+     "why": "You stay in control of the money from either device."
+    },
+    {
+     "id": "phone-cap",
+     "call": "Very tall pictures are shown no taller than about half a screen.",
+     "why": "A tall picture would fill the screen and push the chat out of view."
+    },
+    {
+     "id": "phone-save",
+     "call": "On a phone, Save as downloads the file.",
+     "why": "Phones hide app files from the Files app."
+    },
+    {
+     "id": "limit-keep",
+     "call": "The five dollar limit is per chat, kept for six months of quiet, with no monthly reset.",
+     "why": "It follows the chat, not the calendar."
+    },
+    {
+     "id": "ra-everyone",
+     "call": "Read aloud is on for everyone, and for your own messages too.",
+     "why": "One simple rule; Remove voice in Settings frees the space."
+    },
+    {
+     "id": "sound-continues",
+     "call": "A sound keeps playing when you switch to another chat.",
+     "why": "Like music; press pause to stop it."
+    },
+    {
+     "id": "no-seek",
+     "call": "You cannot jump around inside the sound wave.",
+     "why": "Play and pause only, as you picked."
+    },
+    {
+     "id": "under-one",
+     "call": "Costs under a cent show as \"Under 1¢\", never $0.00.",
+     "why": "$0.00 would read as free."
+    },
+    {
+     "id": "no-voice-on-card",
+     "call": "The money card does not name the voice.",
+     "why": "It names the maker, which is what the price depends on."
+    },
+    {
+     "id": "phone-pause",
+     "call": "On Android, Pause then Play repeats the sentence it stopped in.",
+     "why": "The phone's voice cannot resume mid-sentence."
+    },
+    {
+     "id": "cloud-resume",
+     "call": "A cloud reading paused for over 90 seconds and then resumed is billed as a second small charge.",
+     "why": "The service has dropped the first one by then."
+    },
+    {
+     "id": "paired-none",
+     "call": "Paired phones get no Open button and no voice card.",
+     "why": "The files and the voice live on the computer."
+    }
+   ]
+  },
+  {
+   "id": "PA-found",
+   "page": "Found in review",
+   "intro": "What the whole-branch review found; all of it is fixed.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-found",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "Cloud voices never worked from the Reading chip.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f2",
+     "call": "Switching chats did not stop a reading.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f3",
+     "call": "Pressing Stop on the limit card could still pay for the item.",
+     "why": "Fixed: Stop now stops."
+    },
+    {
+     "id": "f4",
+     "call": "Cloud spending was not held to the amount set aside for it.",
+     "why": "Fixed: it is capped."
+    },
+    {
+     "id": "f5",
+     "call": "A recording could start while voice typing was listening.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f6",
+     "call": "The microphone could stay open after Cancel while it was starting.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f7",
+     "call": "There was no way to cancel a recording.",
+     "why": "Fixed: Cancel and Escape added."
+    },
+    {
+     "id": "f8",
+     "call": "A phone's Open could be tricked by swapping the file afterwards.",
+     "why": "Fixed: it opens a private copy."
+    },
+    {
+     "id": "f9",
+     "call": "A picture from outside the project could be uploaded with no card under Allow for this chat or Full Auto.",
+     "why": "Fixed: it now always asks, names the folder, and has no Allow button."
+    },
+    {
+     "id": "f10",
+     "call": "A paused cloud reading over 90 seconds died when you pressed Play.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f11",
+     "call": "Read aloud redrew every message in the chat.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f12",
+     "call": "A service that never answered could hold your money forever.",
+     "why": "Fixed: a five minute limit, marked \"may have been charged\"."
+    },
+    {
+     "id": "f13",
+     "call": "Large videos briefly froze the app.",
+     "why": "Fixed."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "PA-decide",
+   "page": "Four things to decide",
+   "intro": "These came up while building.",
+   "stage": "after"
+  },
+  {
+   "id": "Q-a-rec-folder",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Where should voice recordings be saved?",
+   "today": "A recording you attach is saved in a \"Recordings\" folder inside the chat's project, or Music, then YouCoded with no project. Deleting the chat does not delete it.",
+   "problem": "Your project fills with files, and deleting a chat leaves its recordings behind.",
+   "proposal": "Keep recordings in the app's own storage, removed with the chat, like other things a chat owns.",
+   "checked": "Found while building on 2026-12-13, by reading where the recording is written.",
+   "options": [
+    {
+     "id": "app-folder",
+     "label": "App's own folder",
+     "summary": "Hidden from your project; deleted with the chat.",
+     "pros": [
+      "Your project stays clean.",
+      "Nothing is left behind when a chat goes."
+     ],
+     "cons": [
+      "You cannot find the file in your own folders."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "project-recordings",
+     "label": "Project \"Recordings\" folder",
+     "summary": "As built today.",
+     "pros": [
+      "You can find and reuse the file."
+     ],
+     "cons": [
+      "Clutters the project.",
+      "Stays after the chat is deleted."
+     ]
+    },
+    {
+     "id": "generated-media",
+     "label": "\"Generated Media\" folder",
+     "summary": "Next to the pictures.",
+     "pros": [
+      "All made files in one place."
+     ],
+     "cons": [
+      "A recording is something you made, not something made for you.",
+      "Still left behind with the chat."
+     ]
+    }
+   ],
+   "late": "Building the recording save showed it follows the picture folders, which you never asked for."
+  },
+  {
+   "id": "Q-a-openai-voice",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Keep OpenAI voices until they shut down?",
+   "today": "OpenAI voices work today as a cloud voice choice. OpenAI says they shut down on 2027-01-06. The card already marks them.",
+   "problem": "They will stop working weeks after this ships.",
+   "proposal": "Keep them until the shutdown date; the app already marks them.",
+   "checked": "Found while building: confirmed from OpenAI's notice and the deck's own list of voices.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep until shutdown",
+     "summary": "Marked as ending soon.",
+     "pros": [
+      "Anyone using one keeps it for now."
+     ],
+     "cons": [
+      "Stops working on that date."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "google-only",
+     "label": "Google voices only now",
+     "summary": "Drop OpenAI voices today.",
+     "pros": [
+      "Nothing to retire later."
+     ],
+     "cons": [
+      "Takes away a working choice early."
+     ]
+    }
+   ],
+   "late": "The shutdown date was announced while the voices were being built."
+  },
+  {
+   "id": "Q-a-voice-hints",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Keep Voice hints as the microphone menu's third item?",
+   "today": "The microphone menu has Speech to text, Attach a recording and Voice hints. Right-click used to open Voice hints directly.",
+   "problem": "The picture you approved had two items. Voice hints is not anywhere in Settings; this menu is its only door.",
+   "proposal": "Keep it as the third item, so the old right-click still gets there.",
+   "checked": "Read the code on 2026-12-13: only the microphone menu opens it.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "summary": "Third item in the menu.",
+     "pros": [
+      "Voice hints stays reachable.",
+      "Nothing you used is lost."
+     ],
+     "cons": [
+      "The menu differs from the approved picture."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "remove",
+     "label": "Remove it",
+     "summary": "Two items, as approved.",
+     "pros": [
+      "Matches the picture."
+     ],
+     "cons": [
+      "Voice hints becomes unreachable until a Settings row is added, which is more work and a new screen."
+     ]
+    }
+   ],
+   "late": "The grader found a third item you did not approve."
+  },
+  {
+   "id": "Q-a-retry",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Should the \"busy\" and \"refused\" notices get a Try again button?",
+   "today": "Both notices say nothing was charged and have no buttons.",
+   "problem": "You have to ask the assistant again by typing.",
+   "proposal": "No button. Retrying a refused request just costs time; busy could use one.",
+   "checked": "Seen on the built screens on 2026-12-13.",
+   "options": [
+    {
+     "id": "none",
+     "label": "No button",
+     "summary": "As built.",
+     "pros": [
+      "Simple; refused requests are not retried by accident."
+     ],
+     "cons": [
+      "Busy needs you to type again."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "busy-only",
+     "label": "Try again on busy only",
+     "summary": "A small button on busy.",
+     "pros": [
+      "Saves typing when it is only busy."
+     ],
+     "cons": [
+      "A new button you did not draw."
+     ]
+    }
+   ],
+   "late": "The notices were built as a list item you ticked, not a question."
+  },
+  {
+   "id": "PA-checks",
+   "page": "Checks, and what is left for you",
+   "intro": "Real picture and outside tester were off, so not run.",
+   "stage": "after"
+  },
+  {
+   "id": "WA-checks",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer read the whole branch.",
+     "why": "No must-fix findings; every should-fix was fixed (listed above).",
+     "result": "pass",
+     "check": "code-review",
+     "from": "WB-checks/review"
+    },
+    {
+     "id": "trace",
+     "call": "The grader traced every request row to what was built.",
+     "why": "All 65 rows traced; the exceptions are named on the asked-for page.",
+     "result": "pass",
+     "from": "WB-checks/trace"
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compared the built screens to the approved pictures.",
+     "why": "Three built differently: the limit comma (fixed), the Voice hints item (your call below), and a pending GitHub reply.",
+     "result": "pass",
+     "from": "WB-checks/grader"
+    },
+    {
+     "id": "gate",
+     "call": "The finish line check.",
+     "why": "Runs when you submit this page; it shows pass or fail then.",
+     "result": "unclear",
+     "from": "WB-checks/gate"
+    },
+    {
+     "id": "limit-test",
+     "call": "The spending limit holds across closing and reopening the app.",
+     "why": "A test checks it; it was seen failing when the limit was broken.",
+     "result": "pass",
+     "from": "WB-checks/limit-test"
+    }
+   ]
+  },
+  {
+   "id": "WA-left",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "try-picture",
+     "call": "Try it yourself in a test copy: make one picture with your own key and look at its cost and label.",
+     "why": "I cannot spend your money or see your real projects.",
+     "result": "todo"
+    },
+    {
+     "id": "try-voice",
+     "call": "Listen to the built-in voice reading a long reply.",
+     "why": "Only you can judge if it sounds pleasant.",
+     "result": "todo"
+    },
+    {
+     "id": "try-record",
+     "call": "Attach a recording in a chat with a model that cannot hear sound.",
+     "why": "Check the written copy matches what you said.",
+     "result": "todo"
+    },
+    {
+     "id": "wording",
+     "call": "The wording pass comes next, on the real screens.",
+     "why": "Wording is edited last.",
+     "result": "todo"
+    },
+    {
+     "id": "github",
+     "call": "The GitHub reply goes out at release.",
+     "why": "Nothing is posted until then.",
      "result": "todo"
     }
    ]
