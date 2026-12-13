@@ -636,6 +636,8 @@
     const css = doc.createElement('style');
     css.textContent = '[data-w]{pointer-events:auto!important;cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
     doc.head.appendChild(css);
+    // The line boxes of one piece of text (its own words, not the whole element it sits in).
+    const textRects = t => { const rg = doc.createRange(); rg.selectNodeContents(t); return [...rg.getClientRects()]; };
     const tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); const texts = []; while (tw.nextNode()) texts.push(tw.currentNode);
     // WHY only inside the screen's own panel (round 5: "things that would be specific to a
     // session/user state shouldn't be editable in this view, like the quick chips, status bar
@@ -650,7 +652,50 @@
     // sits wholly inside the locked part is let through, so a status role wrapping a locked part
     // never unlocks it.
     const locked = el => { const u = el.closest(USER_STATE); if (!u) return false; const n = el.closest('[role=status],[role=alert]'); return !(n && u.contains(n)); };
-    const inPanel = el => { if (locked(el)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
+    // WHY what a person SEES decides, not the element's whole box (Destin, Dec 13: "often the wrong text is
+    // editable and the right text in question is inaccessible/unclickable"): three ways the old test was fooled.
+    // (1) Text a screen hides but still holds — a collapsed tab label at opacity 0 / width 0, a clipped-away
+    //     row of a scrolled list — answered "visible" because the hit test landed on its own container.
+    //     So the part of the text that survives every clipping ancestor and every fade is measured first;
+    //     nothing left = not editable, and the rest of the test is run at the middle of what IS left
+    //     (a long line cut with "…" is still editable from the part you can read).
+    // (2) A see-through layer lying over a button or message (a click-away backdrop, a hover catcher) was
+    //     judged to "cover" it. Layers with no paint of their own are looked through.
+    // (3) With no panel on record the test was skipped entirely, so hidden text there was editable too.
+    const PAINTED_TAG = /^(IMG|SVG|CANVAS|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/;
+    const ghost = h => { if (PAINTED_TAG.test(h.tagName)) return false; const c = doc.defaultView.getComputedStyle(h);
+      if (c.visibility === 'hidden' || +c.opacity < 0.05) return true;
+      if (c.backgroundImage !== 'none' || c.boxShadow !== 'none') return false;
+      if (!/^(rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)|transparent)$/.test(c.backgroundColor)) return false;
+      if (['Top', 'Right', 'Bottom', 'Left'].some(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none')) return false;
+      return ![...h.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()); };
+    // The slice of `rects` (a text's line boxes, or an element's box) that is actually drawn: cut by every
+    // ancestor that clips (overflow other than visible) and emptied by a fade or visibility:hidden anywhere above.
+    const drawn = (el, rects) => {
+      const w = doc.defaultView; let rs = rects.filter(r => r.width > 0 && r.height > 0).map(r => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
+      let alpha = 1, skip = new Set(), fixed = false;
+      for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
+        const cs = w.getComputedStyle(a);
+        if (cs.visibility === 'hidden' || cs.display === 'none') return null;
+        alpha *= +cs.opacity;
+        if (cs.position === 'fixed') fixed = true;
+        // An absolutely placed box escapes the clipping of ancestors between it and the box it is placed in.
+        if (cs.position === 'absolute' && a.offsetParent) for (let b = a.parentElement; b && b !== a.offsetParent; b = b.parentElement) skip.add(b);
+        if (a !== el && a !== doc.body && a !== doc.documentElement && !fixed && !skip.has(a) && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) {
+          const c = a.getBoundingClientRect(), cx = cs.overflowX !== 'visible', cy = cs.overflowY !== 'visible';
+          rs = rs.map(r => ({ l: cx ? Math.max(r.l, c.left) : r.l, r: cx ? Math.min(r.r, c.right) : r.r, t: cy ? Math.max(r.t, c.top) : r.t, b: cy ? Math.min(r.b, c.bottom) : r.b }));
+        }
+      }
+      if (alpha < 0.05) return null;
+      rs = rs.filter(r => r.r - r.l >= 2 && r.b - r.t >= 2);
+      return rs.length ? rs : null;
+    };
+    // `rects` is where the words are (their line boxes); the nearest the user can read decides everything below.
+    const inPanel = (el, rects) => { if (locked(el)) return false;
+      const rs = drawn(el, rects || [el.getBoundingClientRect()]); if (!rs) return false;
+      const q = pb.length === 4 ? rs.find(r => { const x = (r.l + r.r) / 2, y = (r.t + r.b) / 2; return x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3]; }) : rs[0];
+      if (!q) return false;
+      const x = (q.l + q.r) / 2, y = (q.t + q.b) / 2;
       // …and it must be what is actually SEEN there: chat text lying behind the popup has its middle
       // inside the popup's box too, but the popup covers it.
       // WHY lend it the pointer for the test (waiting-notice wording pass): a floating notice lets
@@ -659,8 +704,9 @@
       // back so a click lands on them.
       const pe = el.style.getPropertyValue('pointer-events'), pp = el.style.getPropertyPriority('pointer-events');
       el.style.setProperty('pointer-events', 'auto', 'important');
-      const top = doc.elementFromPoint(x, y);
+      const stack = doc.elementsFromPoint(x, y);
       if (pe) el.style.setProperty('pointer-events', pe, pp); else el.style.removeProperty('pointer-events');
+      const top = stack.find(h => h === el || el.contains(h) || h.contains(el) || !ghost(h));
       return !top || top === el || el.contains(top) || top.contains(el); };
     fr._state = describeState(doc, pb);
     let n = 0; const occ = {};
@@ -668,7 +714,7 @@
     const keyOf = o => { let b = o.trim().replace(/\s+/g, ' '); if (b.length > 80) b = b.slice(0, 60) + '… (' + b.length + ' characters)'; occ[b] = (occ[b] || 0) + 1; return occ[b] > 1 ? b + ' #' + occ[b] : b; };
     texts.forEach(t => {
       const p = t.parentElement;
-      if (!t.nodeValue.trim() || !p || p.closest('svg,textarea,select,option,style,script,title') || !inPanel(p)) return;
+      if (!t.nodeValue.trim() || !p || p.closest('svg,textarea,select,option,style,script,title') || !inPanel(p, textRects(t))) return;
       const s = doc.createElement('span'); s.dataset.w = String(n++); s.dataset.orig = t.nodeValue; s.spellcheck = false;
       s.dataset.k = keyOf(t.nodeValue); t.replaceWith(s); s.appendChild(t);
     });

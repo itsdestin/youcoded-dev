@@ -2402,3 +2402,47 @@ json.dump(raw, open(p, 'w')); print(p)`;
     }
   } finally { srv.kill(); }
 });
+
+// Destin, 2026-12-13, on the wording screen: "still having issue with some other scrollable type menus and some
+// forms of message/copy/buttons/warnings/etc. often the wrong text is editable and the right text in question is
+// inaccessible/unclickable." What is editable must be exactly what a person SEES in the panel: words a scrolled
+// list has pushed out of its box, a collapsed label faded to nothing, text hidden for screen readers must not
+// count as visible, while a button under a see-through layer, and the readable start of a cut-off line, must stay
+// editable. A list saved mid-scroll must open where it was (data-frozen-scroll).
+test('wording screen: editable is exactly the text a person sees (scrolled lists, hidden labels, see-through layers)', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-seen-'));
+  const py = `import sys, json, os; sys.path.insert(0, ${JSON.stringify(HERE)})
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)}); raw = json.load(open(p))
+raw['steps'] = [{'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'A menu', 'headline': 'The words on the menu', 'screen': 'seen.html'}]
+html = '<!doctype html><html data-frozen-panel="10,10,380,330" data-frozen="400x350"><head><meta charset="utf-8"></head><body style="margin:0;font:14px sans-serif">' \\
+ '<div style="position:absolute;left:10px;top:10px;width:380px;height:330px;background:#fff">' \\
+ '<h1 style="margin:0;font-size:16px">Menu title</h1>' \\
+ '<div style="height:40px;overflow:auto"><div style="height:20px">Alpha</div><div style="height:20px">Beta</div><div style="height:20px">Gamma below the fold</div></div>' \\
+ '<div data-frozen-scroll="0,40" style="height:40px;overflow:auto"><div style="height:20px">Row1</div><div style="height:20px">Row2</div><div style="height:20px">Row3</div><div style="height:20px">Row4</div><div style="height:20px">Row5</div></div>' \\
+ '<span style="display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap">Faded label</span>' \\
+ '<span style="display:block;width:70px;overflow:hidden;white-space:nowrap">A long sentence the box cuts off</span>' \\
+ '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Screen reader only</span>' \\
+ '<div style="position:relative;margin-top:8px"><button>Save</button><div style="position:absolute;left:0;top:0;right:0;bottom:0"></div></div>' \\
+ '</div></body></html>'
+open(os.path.join(os.path.dirname(p), 'seen.html'), 'w').write(html)
+json.dump(raw, open(p, 'w')); print(p)`;
+  const fx = spawnSync('python3', ['-c', py], { encoding: 'utf8' });
+  const spec = fx.stdout.trim(); assert.ok(spec.endsWith('questions.json'), fx.stderr);
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 900);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      await c.evaluate("document.querySelector('.screenframe').scrollIntoView({block: 'center'})");
+      for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length > 0").catch(() => false)); i++) await sleep(250);
+      assert.equal(await c.evaluate("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e=>e.textContent).join('|')"),
+        'Menu title|Alpha|Beta|Row3|Row4|A long sentence the box cuts off|Save',
+        'only what shows: not the row scrolled out of the menu, not the list saved mid-scroll above its position, not the faded or screen-reader-only words; the see-through layer does not lock the button');
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
