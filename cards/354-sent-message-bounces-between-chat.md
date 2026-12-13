@@ -8,6 +8,7 @@ branch: 354-sent-message-bounces-between-chat
 finish: A Claude Code send goes box → chat and stays; a waiting send goes to the queue and back with no blank gap; independent review clean; Destin approves.
 created: 2026-12-13
 why: Destin, 2026-12-13 (v1.3.4): when sending a message, it sometimes rubberbands between message box/queue/send; sometimes after sending it disappears entirely for a few seconds before showing up in the queue or sent.
+work: session/354-queue-bounce
 ---
 Progress
 Done: nothing yet.
@@ -15,3 +16,4 @@ Next: plan it.
 Blocked: nothing.
 
 Chats
+- 2026-12-13 session/354-queue-bounce: chat started
