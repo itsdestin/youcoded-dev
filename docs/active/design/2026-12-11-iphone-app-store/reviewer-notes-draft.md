@@ -20,8 +20,9 @@ Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to sen
 >
 > **Signing in.** The app works with the user's own AI account: a Claude or ChatGPT plan they already pay for,
 > OpenRouter credit, or their own API key. We do not sell, resell or charge for any of them, and the app takes no
-> payment of any kind. [DECIDE: what we give the reviewer to sign in with. Setup cannot be skipped and no model
-> works without an account (checked: first-run.ts, SignInChoices.tsx), so Apple needs working credentials.]
+> payment of any kind. To try it, choose **Use an API key** on the first screen, pick OpenRouter and paste the key
+> below; it is ours, limited to a small amount of credit, and works on any iPhone.
+> Key: [Destin pastes it here in App Store Connect only; never in a file or chat]
 >
 > **The Linux environment.** To run Claude Code, the app contains a small Linux system that runs entirely inside
 > WebKit's WebAssembly engine, in the app's own sandbox, with no JIT entitlement and no private API. Its kernel and
@@ -92,7 +93,9 @@ environment, as iSH did temporarily in 2020.
 
 ## 7. Found on 2026-12-13, to settle before sending
 
-1. **Reviewer sign-in.** No model works without an account and setup cannot be skipped, so Apple's reviewer needs
+1. **Reviewer sign-in. DECIDED 2026-12-13 (Destin): an OpenRouter key we pay for, with a spending cap.** Apple
+   Intelligence as a free provider was considered and set aside for now (apps get only the small on-phone model).
+   Was: no model works without an account and setup cannot be skipped, so Apple's reviewer needs
    one. Options: a capped OpenRouter key paid by the company (cheapest, works on every iPhone), a demo Claude
    account (shows the main feature, costs a subscription), or both.
 2. **The first-start download.** Claude Code (about 110-200 MB) and Alpine packages are fetched at first launch,
