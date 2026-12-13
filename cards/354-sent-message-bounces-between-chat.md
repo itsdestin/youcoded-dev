@@ -1,0 +1,17 @@
+---
+id: 354
+title: Sent message bounces between chat and queue, or vanishes for seconds
+stage: build
+tags: claude-code-integration, chat-data, sessions, bug
+related: 193
+branch: 354-sent-message-bounces-between-chat
+finish: A Claude Code send goes box → chat and stays; a waiting send goes to the queue and back with no blank gap; independent review clean; Destin approves.
+created: 2026-12-13
+why: Destin, 2026-12-13 (v1.3.4): when sending a message, it sometimes rubberbands between message box/queue/send; sometimes after sending it disappears entirely for a few seconds before showing up in the queue or sent.
+---
+Progress
+Done: nothing yet.
+Next: plan it.
+Blocked: nothing.
+
+Chats
