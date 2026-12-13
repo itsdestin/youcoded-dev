@@ -1,0 +1,374 @@
+{
+ "title": "Mesh: six more screens, drawn",
+ "key": "mesh-sync-design-2",
+ "out": "mesh-sync.design-2.html",
+ "images": "images-design-2/mesh-sync.design-2",
+ "runs": {
+  "today": "runs-design-2/today"
+ },
+ "themes": [
+  "light",
+  "midnight"
+ ],
+ "steps": [
+  {
+   "id": "S-1",
+   "surface": "Devices",
+   "path": "Settings, Devices, on a phone",
+   "headline": "Where should a phone offer to keep syncing when the app is closed?",
+   "notice": "Today a closed phone catches up when you open the app. The problem: a message can wait until you do. Turning this on makes Android ask you to confirm, and uses a little more battery, so it is never on by itself. Phone only. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: the device rows",
+     "Settings, Backup & sync: a row with a switch at the right",
+     "Settings: the notice box with two buttons",
+     "The Remove Laptop window: a small window with two buttons"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "Every part is one the app already has."
+   },
+   "variants": [
+    {
+     "id": "row",
+     "label": "A switch in Devices",
+     "crop": "settings/devices#d2-batt-row-phone@panel",
+     "summary": "A row under your devices, always there, off until you turn it on. Quiet, and the place to turn it off again."
+    },
+    {
+     "id": "popup",
+     "label": "Asks once after pairing",
+     "crop": "settings/devices#d2-batt-popup-phone@panel",
+     "summary": "A small window the first time this phone is paired. Turn on, or Not now.",
+     "risk": "If you press Not now you need to find the setting yourself later."
+    },
+    {
+     "id": "missed",
+     "label": "Asks when it matters",
+     "crop": "settings/devices#d2-batt-missed-phone@panel",
+     "summary": "A box at the top of Devices, only after messages arrived while the app was closed. The switch is below it.",
+     "risk": "Appears only once someone has already been behind."
+    }
+   ]
+  },
+  {
+   "id": "S-2",
+   "surface": "Devices",
+   "path": "Settings, Devices, on a phone",
+   "headline": "How should a phone tell you it must be paired again, and get you back to pairing?",
+   "notice": "Today there is no screen for this. The problem: a phone that lost its key stops syncing and you would not know why. Every design ends at the Join screen you already have (scan a code, or type one). Phone only. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: Join your devices",
+     "The Add a device window: one job and one button",
+     "Settings: the warning box"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "Pair again opens the existing Join screen."
+   },
+   "variants": [
+    {
+     "id": "banner",
+     "label": "A box on the list",
+     "crop": "settings/devices#d2-repair-banner-phone@panel",
+     "summary": "The list stays. A warning box at the top says it, and a filled Pair again button sits at the foot."
+    },
+    {
+     "id": "takeover",
+     "label": "Replaces the list",
+     "crop": "settings/devices#d2-repair-takeover-phone@panel",
+     "summary": "Opening Devices shows only the message and one Pair again button. Nothing else to tap.",
+     "risk": "The list of devices is hidden until paired again."
+    },
+    {
+     "id": "popup",
+     "label": "A window on opening the app",
+     "crop": "settings/devices#d2-repair-popup-phone@panel",
+     "summary": "A small window appears as soon as the app opens, with Pair again and Later.",
+     "risk": "Shows over whatever you were doing."
+    }
+   ]
+  },
+  {
+   "id": "S-3",
+   "surface": "Devices and Backup & sync",
+   "path": "Settings, on a phone",
+   "headline": "How should a phone get back files that sync removed?",
+   "notice": "You decided removed files go to the device's trash. Today there is no screen to get them back. The problem: a file deleted elsewhere, by mistake, would be hard to find. Each design shows where you find it, then the list. Phone only. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: the rows and the back arrow in the title",
+     "Settings, Backup & sync: the rows",
+     "The floating notice that stays until closed"
+    ],
+    "new": [
+     "the Restore buttons",
+     "the sentences"
+    ],
+    "note": "Rows and notices are the app's own."
+   },
+   "variants": [
+    {
+     "id": "devices",
+     "label": "A row in Devices, one list",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-trash-row-entry-phone@panel",
+       "label": "Where you find it"
+      },
+      {
+       "crop": "settings/devices#d2-trash-list-phone@panel",
+       "label": "The list"
+      }
+     ],
+     "summary": "A row under your devices opens one list, newest first, with Restore on each file and Restore all."
+    },
+    {
+     "id": "backup",
+     "label": "A row in Backup & sync, by project",
+     "crop": [
+      {
+       "crop": "settings/sync#d2-trash-backup-phone@panel",
+       "label": "Where you find it"
+      },
+      {
+       "crop": "settings/devices#d2-trash-grouped-phone@panel",
+       "label": "The list"
+      }
+     ],
+     "summary": "Next to the other backup settings. Files are grouped by project.",
+     "risk": "Backup & sync is already a long screen."
+    },
+    {
+     "id": "notice",
+     "label": "A notice when it happens",
+     "crop": "chat#d2-trash-toast-phone@390x330+0+514",
+     "summary": "A notice stays on screen until closed the moment files are removed, with See files. It opens the same list.",
+     "risk": "Gone once closed, so it still needs a row somewhere."
+    }
+   ]
+  },
+  {
+   "id": "S-4",
+   "surface": "Devices",
+   "path": "Settings, Devices",
+   "headline": "Where should the same-wifi switch live, and how should it show devices are talking directly?",
+   "notice": "Today there is no switch or sign. The problem: you cannot tell if your devices are talking directly at home, or turn it off. The switch is in Devices in every design; what differs is the quiet sign. Phone first, then computer. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: device rows and the Online dot",
+     "Settings: switch rows",
+     "The friends panel: the small status pill"
+    ],
+    "new": [
+     "the sentences",
+     "the word Direct"
+    ],
+    "note": "The switch is the app's own."
+   },
+   "variants": [
+    {
+     "id": "words",
+     "label": "Words on each device",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-wifi-words-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#d2-wifi-words@panel",
+       "label": "Computer"
+      }
+     ],
+     "summary": "Each device that is talking directly says same wifi on its line."
+    },
+    {
+     "id": "pill",
+     "label": "A small tag by the name",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-wifi-pill-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#d2-wifi-pill@panel",
+       "label": "Computer"
+      }
+     ],
+     "summary": "A quiet tag, Direct, next to the name of each device talking directly.",
+     "risk": "A new tag beside the Online dot."
+    },
+    {
+     "id": "line",
+     "label": "One line under the switch",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-wifi-line-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#d2-wifi-line@panel",
+       "label": "Computer"
+      }
+     ],
+     "summary": "The device rows stay as they are. The switch's own line says who you are talking to directly.",
+     "risk": "You do not see which device at a glance in the list."
+    }
+   ]
+  },
+  {
+   "id": "S-5",
+   "surface": "Devices",
+   "path": "Settings, Devices, on a computer",
+   "headline": "What should you see before Windows or Mac asks to allow network access?",
+   "notice": "Today the system asks with nothing from us first. The problem: a surprise question that people may refuse, which stops direct connections. Computers only (the Mac card says macOS). Not drawn for phones. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "The one-job small windows (Remove, Add a device)",
+     "Settings: the notice box with a button",
+     "Settings: the warning box"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "All three are the app's own boxes."
+   },
+   "variants": [
+    {
+     "id": "inline",
+     "label": "A box under the switch",
+     "crop": "settings/devices#d2-ask-inline@panel",
+     "summary": "No extra window. A box under the switch says what is coming, with a Continue button.",
+     "risk": "Easier to skim past than a window."
+    },
+    {
+     "id": "after",
+     "label": "Nothing first; explain if refused",
+     "crop": "settings/devices#d2-ask-after@panel",
+     "summary": "The system asks cold. Only if you say no, a warning under the switch says what to do.",
+     "risk": "The first question is a surprise, and some will say no."
+    },
+    {
+     "id": "popup",
+     "label": "A small window first",
+     "crop": "settings/devices#d2-ask-popup@panel",
+     "summary": "Turning the switch on shows a short window. Continue then brings up the system's question."
+    }
+   ]
+  },
+  {
+   "id": "S-6",
+   "surface": "Devices",
+   "path": "Settings, Devices",
+   "headline": "How should you be told your clock is wrong enough to stop direct connections?",
+   "notice": "Today nothing says so. The problem: with a clock more than 2 minutes off, devices cannot connect directly at home and you would see no reason. Every design shows only when it matters, and clears itself when the clock is right. Phone first, then computer. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings: the warning box",
+     "Settings, Devices: switch rows and status pills",
+     "The floating notice that stays until closed"
+    ],
+    "new": [
+     "the sentences",
+     "the word Paused"
+    ],
+    "note": "All three are the app's own parts."
+   },
+   "variants": [
+    {
+     "id": "toast",
+     "label": "A notice that stays",
+     "crop": [
+      {
+       "crop": "chat#d2-clock-toast-phone@390x330+0+514",
+       "label": "Phone"
+      },
+      {
+       "crop": "chat#d2-clock-toast@1000x90+160+715",
+       "label": "Computer"
+      }
+     ],
+     "summary": "A floating notice shows over your chat until you close it.",
+     "risk": "Gone once closed, even if the clock is still wrong."
+    },
+    {
+     "id": "banner",
+     "label": "A box at the top of Devices",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-clock-banner-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#d2-clock-banner@panel",
+       "label": "Computer"
+      }
+     ],
+     "summary": "A warning box above your devices, with what to do. Gone when the clock is right."
+    },
+    {
+     "id": "row",
+     "label": "On the switch's own row",
+     "crop": [
+      {
+       "crop": "settings/devices#d2-clock-row-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#d2-clock-row@panel",
+       "label": "Computer"
+      }
+     ],
+     "summary": "The same-wifi switch shows a Paused tag and says why under it. Nothing else changes.",
+     "risk": "Seen only if you open Devices."
+    }
+   ]
+  },
+  {
+   "id": "K-1",
+   "words": true,
+   "surface": "Mesh screens",
+   "path": "Checks",
+   "headline": "Checks I suggest once these are built",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "A fresh reviewer reads the finished screens.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has not seen this conversation reads the changes and your picks, then lists anything that breaks a rule or could surprise you.",
+      "returns": "One status row, and each finding in plain words.",
+      "why": "On: these screens touch battery, pairing and files."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Every pick is traced to what you decided.",
+     "why": "So nothing is asked twice.",
+     "result": "run",
+     "more": {
+      "does": "Each picked design is matched to your decisions list and earlier answers.",
+      "returns": "One status row.",
+      "why": "On: you do not want to be re-asked."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "A fresh tester tries the screens with no context.",
+     "why": "Catches wording a new person would not follow.",
+     "result": "skip",
+     "more": {
+      "does": "A separate tester uses the screens knowing nothing of Mesh and says where they got lost.",
+      "returns": "A short list of where they hesitated.",
+      "why": "Off unless you ask for it."
+     }
+    }
+   ]
+  }
+ ]
+}

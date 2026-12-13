@@ -1,0 +1,108 @@
+{
+ "deck": "mesh-sync-design-2",
+ "started": "2026-12-13T08:17:44.269Z",
+ "submitted": "2026-12-13T08:36:32Z",
+ "cur": 6,
+ "answers": {
+  "S-1": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1797149941505,
+   "seconds": 77,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-2": {
+   "note": "all of this from A but also the popup on opening the app.",
+   "t": 1797150135823,
+   "v": "other",
+   "marks": [
+    {
+     "pic": "banner",
+     "x": 3.7,
+     "y": 13.8,
+     "w": 94.4,
+     "h": 25.6,
+     "text": "this, but red with the \"pair again\" button inside it at the bottom."
+    },
+    {
+     "pic": "banner",
+     "x": 79.4,
+     "y": 15,
+     "w": 19.8,
+     "h": 23.6,
+     "text": "get rid of this weird extra margin."
+    },
+    {
+     "pic": "banner",
+     "x": 4.4,
+     "y": 42.9,
+     "w": 94.1,
+     "h": 13.4,
+     "text": "put the new combine warning card here, replacing \"this phone\""
+    },
+    {
+     "pic": "banner",
+     "x": 3.2,
+     "y": 57.2,
+     "w": 93.3,
+     "h": 29.1,
+     "text": "make dots red with \"Unavailable - please re-pair your device.\""
+    }
+   ],
+   "seconds": 194,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-3": {
+   "v": "pick",
+   "t": 1797150333740,
+   "pick": "backup",
+   "note": "remove the separate trash label and make this match the styling of \"sync log\" under history and have it say \"restore deleted files\"",
+   "seconds": 198,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-4": {
+   "v": "other",
+   "t": 1797150824207,
+   "note": "wait, we're keeping the same wifi thing? i thought we had removed it for some sort of security reason, but i dont remember? did we reintroduce cuz new encryption? i think this is probably cool though. we should chang the \"online\" tag on each paired card to \"connected\", then change to \"Direct local connection\", \"connected via youcoded mesh relay\", ",
+   "seconds": 490,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-5": {
+   "v": "pick",
+   "pick": "popup",
+   "t": 1797150858023,
+   "seconds": 34,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-6": {
+   "v": "other",
+   "t": 1797150958379,
+   "note": "a+b. separately thinking the warning should go at the top of backup and sync, and devices should become a \"pair devices\" row inside the backup and sync panel that opens this secondary page? idk",
+   "seconds": 100,
+   "theme": "light",
+   "zoom": 1
+  },
+  "K-1": {
+   "t": 1797150991166,
+   "changes": {
+    "k3": "doesnt let me clikc save and next if i want to just leave this on skip.. thats a bug"
+   },
+   "v": "other",
+   "seconds": 33,
+   "theme": "light",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-13T05:58:28Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "635938bd240b62a9af392e60019f6b6a387b1605",
+  "spec_sha256": "b8632c85ef71915fe0021621a8b56cc190eec235fae84afb59f979a28b29d029",
+  "spec_dirty": true
+ }
+}
