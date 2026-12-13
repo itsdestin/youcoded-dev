@@ -1575,12 +1575,37 @@
    "words": true,
    "surface": "Pictures, sound and video",
    "path": "When something goes wrong",
-   "headline": "One more thing that can go wrong",
+   "headline": "More details found while planning",
    "calls": [
     {
      "id": "F-not-set-up",
      "call": "The account isn't set up for that maker yet: a notice says \"This account isn't set up for <maker> yet\", with a button to that service's page.",
      "why": "OpenAI asks some accounts to verify first, and Google's video maker needs a paid plan."
+    },
+    {
+     "id": "account-on-card",
+     "call": "When you have more than one account that can pay (say two OpenRouter keys), the approval card names which one will pay, after the maker.",
+     "why": "So you know which account is charged before you approve."
+    },
+    {
+     "id": "allow-stays",
+     "call": "Allow for this chat stays on after you close and reopen the app, like the chat's spending total.",
+     "why": "The five dollar limit still stops it; turning it off would ask again after every restart."
+    },
+    {
+     "id": "maybe-charged",
+     "call": "If the app can't tell whether a request was charged (you pressed Stop mid-way, or the connection dropped), a line under it says it may have been charged, with a Clear button.",
+     "why": "The service may still bill; better to say so than to guess either way."
+    },
+    {
+     "id": "busy",
+     "call": "If the service is busy, a notice says so and to try again shortly.",
+     "why": "A busy service is not an empty account."
+    },
+    {
+     "id": "not-here",
+     "call": "A picture made on another computer, or deleted since, shows a box saying it isn't on this computer, instead of a broken picture.",
+     "why": "Chats sync between computers; the files don't."
     }
    ]
   },

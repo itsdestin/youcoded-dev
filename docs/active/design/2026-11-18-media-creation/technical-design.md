@@ -2,217 +2,226 @@
 status: active
 card: 267
 branch: session/267-media-creation (youcoded, youcoded-dev)
-approved-ui: media-creation.json (growing deck, stage before, submitted 2026-12-13)
-revision: 2 (after docs/active/reviews/2026-12-13-media-creation-design-review-1.md, all 23 findings triaged there)
+approved-ui: media-creation.json (growing deck, stage before)
+revision: 3 (after review rounds 1 and 2 in docs/active/reviews/2026-12-13-media-creation-design-review-{1,2}.md; every finding triaged there)
 ---
 
 # Make pictures, read-aloud and video from a chat — technical design
 
-The approved deck is the contract: every behaviour below traces to a row of its before-build walkthrough
-(`WB-asked`, `WB-behind`, `WB-choices`) or to a settled design topic. Anything here that would change what he sees
-is a reopen in the deck, never a silent change. Paths are under `youcoded/desktop/src/` unless stated.
-**Open for Destin (deck, before-build stage):** the phone's built-in voice (§8), what phones may do with made
-items (§10), and one new failure notice (§2).
+The approved deck is the contract: every behaviour traces to a before-build row (`WB-*`) or a settled design topic.
+Anything that would change what he sees is a reopen in the deck. Paths are under `youcoded/desktop/src/`.
+**Open for Destin (deck, page "Three things found while planning"):** the phone's voice (`Q-b-phone-voice`), what a
+paired phone may do (`Q-b-paired-phone`), the "account not set up" notice, the account named on the card, and
+Allow for this chat surviving a restart (`L-b-failure` rows). §8 and §10 give the design for each answer.
 
 ## 1. Shape
 
-One backend module, `main/media/`, owns making things, money and files. Both kinds of chat reach it through
-one runner, the way the browser tools do (`main/assistant-browser/`): native sessions as conditional `NativeTool`s,
-Claude Code through a stdio MCP relay. The approval card is asked **from inside the runner** (like
-`browser-service.ask`), so both chat kinds get the identical card and answer path.
+`main/media/` owns making things, money and files. One runner serves both chat kinds: native sessions through
+conditional `NativeTool`s, Claude Code through a stdio MCP relay. The money card is asked from inside the runner,
+published as a `session:live` fact, so both chat kinds, a late-attaching window and a phone all draw the same card.
 
 ```
-model calls make_picture ──► media runner (main/media/runner.ts)
-   0. who is calling: chat key (§5); specialist children have no media tools; relay calls need an open tool call (§11)
-   1. Full Auto gate: first call bounces; next passes only after a new user message (§4)
-   2. price estimate, or a conservative ceiling when unknown (§3)
-   3. ledger check against the chat's limit ──► limit ask (§5)
-   4. approval ask, serial per chat (unless allowed for this chat) ──► money ask card (§4)
-   5. pending-charge row written; provider call with the user's key (§2)
-   6. save file to Generated Media, write AI label (§6)
-   7. charge settled with the real cost; result to the chat (§5, §7)
+make_picture / make_sound / make_video (or a cloud Read aloud click, §8)
+  0. resolve the chat key (§5); refuse if unresolved. Specialist children and small-model profiles have no media tools.
+  1. Full Auto gate (§4)
+  2. estimate, or the kind's ceiling when unknown (§3)
+  3. RESERVE: in one ledger mutation, check the limit and write a pending charge (§5) ──► limit card if it would pass
+  4. money card, serial per chat, unless Allow for this chat (§4)
+  5. provider call with the paying account's key; no automatic retry (§2, §6)
+  6. save the file, write the AI label, record the file in the ledger (§7)
+  7. settle the charge with the real cost; result "Saved <name>; cost $x; media id m_…" (§8)
 ```
 
 ## 2. Providers
 
 `main/media/providers/{openrouter,openai,google}.ts`, each `{ makePicture, makeSound?, makeVideo? }`.
 
-- **Which key pays:** the chat's own provider row when its type can make the item (the key you chat with pays,
-  deck `services`); otherwise the first enabled row of an accepted type, through a new public
-  `ProviderRegistry.keyForRow(id)`/`rowsOfType(type)`. The result line names the account's label.
-- **Pictures:** OpenRouter chat completions with `modalities: ["image","text"]` (images return base64 in
-  `message.images`; `usage.cost` is the real cost); the maker list shows only models whose `/models` entry
-  advertises image output. OpenAI Images (`gpt-image-*`, generations/edits). Google Gemini image models
-  (`generateContent`, inline image parts). Editing passes the attached picture as an input image. One item per
-  approval: the tool schema has no count (deck `D-one-picture`). An aspect/size field the assistant fills from the
-  request, mapped per provider, shown on the card (deck `D-shape`).
-- **Sound:** OpenAI `audio/speech` fixed to mp3; Gemini TTS returns 24 kHz 16-bit PCM → wrapped as WAV (§6).
+- **Which account pays (deterministic):** the maker on the card decides the service; the account is that service's
+  row the chat itself runs on, else that service's first enabled row (`ProviderRegistry.rowsOfType(type)`, new
+  public `keyForRow(id)`). Claude Code chats have no provider row, so the first enabled row decides. If he accepts
+  the deck row, the card names the account after the maker when more than one account of that service exists.
+- **Pictures:** OpenRouter chat completions with `modalities: ["image","text"]` (base64 in `message.images`, real cost
+  in `usage.cost`); makers limited to models whose `/models` entry advertises image output. OpenAI Images
+  (`gpt-image-*`). Google Gemini image models (`generateContent`). Editing passes the attached picture as input.
+  The tool schema: `maker` is an enum built from the catalog at attach time (the native tool list is rebuilt per
+  turn); anything else returns "not available, pick from <list>". No count (one item per approval, `D-one-picture`).
+  An aspect/size field the assistant fills, mapped per provider, shown on the card (`D-shape`).
+- **Sound:** OpenAI `audio/speech` as mp3; Gemini TTS 24 kHz 16-bit PCM wrapped as WAV.
 - **Video:** OpenRouter `POST /api/v1/videos`, poll `GET /api/v1/videos/{id}` (completed / failed / cancelled /
-  expired), fetch `GET /api/v1/videos/{id}/content`, models from `/api/v1/videos/models`; Google Veo through the
-  Gemini API long-running operation. Duration capped by the remaining limit where the API takes a duration.
-- **Failures** (deck `L-failures`): refusal → "refused, nothing charged"; 402/quota → "out of credit" with the
-  billing link (reuse `openrouter-health.ts`); no accepted key → the no-provider or ChatGPT-only notice (exactly
-  one, from the chat's provider). **New, for the deck:** an account not set up for a maker (OpenAI organisation
-  verification, Veo needing a paid Gemini tier) → "This account isn't set up for <maker> yet", with a link to that
-  service's page. Proposed as a row on the before-build page.
+  expired), `GET /api/v1/videos/{id}/content`, models from `/api/v1/videos/models`; Google Veo via the Gemini API
+  long-running operation. Duration capped where the API takes one.
+- **Failures:** only what the service states is mapped — a refusal → "refused, nothing charged"; an explicit
+  out-of-credit (OpenRouter 402) → billing link; an account-not-set-up error code (if he accepts that row) → its
+  notice; no accepted key → the no-provider or ChatGPT-only notice. A rate limit (Google 429) is "busy, try again".
+  Anything else is the unknown-cause `<ErrorState>` with Report bug (error-message standards).
 
 ## 3. Makers and prices
 
-`main/media/catalog.ts`: the picker's makers (default Google Nano Banana 2.1, deck `D-first-maker`); last maker and
-voice remembered in `~/.youcoded/media-prefs.json`. Estimates from OpenRouter `/models` pricing (cached 24 h) or
-pinned tables for OpenAI/Google, each table dated with `verifiedAt`. OpenAI and Google report tokens, not dollars,
-so their real cost is computed from the table and marked "computed". **Unknown price:** the card says "price
-unknown" (never free) and the limit check uses a conservative per-kind ceiling (picture $0.25, sound $0.10, video
-$2.00 — tuned in task 3). A model in neither source cannot pass under Full Auto or allow-chat without a card
-(test). **Formatting:** dollars; under one cent shows "under 1¢"; totals come from the ledger, to the cent (deck
-`cost-currency`).
+`main/media/catalog.ts`: makers (default Google Nano Banana 2.1); last maker and voice in `~/.youcoded/media-prefs.json`.
+Estimates from OpenRouter `/models` (cached 24 h) or dated pinned tables (`verifiedAt`) for OpenAI/Google; their real
+cost is computed from the table and marked "computed". Unknown price: the card says "price unknown"; the limit
+check uses the kind's ceiling (picture $0.25, sound $0.10, video $2.00, tuned in task 3). Dollars; under a cent
+shows "under 1¢"; totals from the ledger to the cent.
 
 ## 4. Asking and Full Auto
 
-- **Ask:** `media/ask.ts`. One pending ask per chat; further calls queue behind it. Pushed as `media:ask`, answered
-  through `media:answer` (`approve` | `allow-chat` | `decline`, the chosen maker, the new limit for the limit card).
-  Cancelled by Stop / the call's abort signal; a 10-minute timeout returns "not done — ask the user in the chat";
-  re-sent to a window that attaches later. Drawn with the existing `ToolCardAsk` money variant in
-  `PendingAskBubble`. The ask payload carries the attached picture's path for the edit card (deck `S-edit`).
-  "Allow for this chat" is stored in the ledger entry; queued calls then skip the card but are still checked
-  against the limit.
-- **Full Auto:** mode read through `isFullAutoMode` (browser precedent), from the native permission-mode store or
-  the Claude Code session's mode; unknown → ask (fail closed). Claude Code: only `bypass` counts as Full Auto;
-  `acceptEdits`, `auto`, `plan` and normal get the card. In Full Auto the first media call returns his sentence
-  verbatim and records the chat's user-turn count; a later call passes only once a newer user message exists
-  (deck `full-auto`: "goes ahead only after checking with you"). The limit still applies.
+- **The card:** a `session:live` fact of a new kind `media-ask` (generalising the Browser's `browser-ask`, card #205),
+  held in the session record so a late window or phone receives it, with a renderer reducer fact like
+  `browser-ask-fact.ts`. Answer `media:answer {askId, choice: approve|allow-chat|decline, maker?, newLimit?}`. Main
+  matches the ask id, uses its own stored estimate and offered makers, ignores any renderer price, and rejects a
+  limit that is not a $5 step above the spend. One open ask per chat; others queue. Cancelled by Stop or the
+  call's abort; 10-minute timeout returns "not done — ask the user in the chat". The edit card's attachment path
+  rides in the fact (`S-edit`).
+- **Allow for this chat:** stored in the ledger; queued and later calls skip the card but still reserve against the
+  limit. Survives restarts if he accepts that row; otherwise cleared at spawn.
+- **No second card:** native tools declare `permissionSubject: () => undefined` and join the always-allowed set and
+  the conditional list (Browser precedent, `harness/tools/browser.ts`, `harness-session.ts:1694`); Claude Code gets
+  the relay's tools in `--allowedTools` (`session-manager.ts:429-433`).
+- **Full Auto:** native mode from `records.facts(id).permissionMode` through `isFullAutoMode`. Claude Code: Full Auto
+  only when the scraped mode is `bypass` AND the last hook event's `permission_mode` (if any) agrees; anything else
+  asks (fail closed; a stale value must not skip the card). In Full Auto the first media call returns his sentence
+  verbatim and stores the chat's current `turnUserUuid`; a later call passes only when `turnUserUuid` is defined,
+  differs from the stored one, and was seen live in this app run. `turnUserUuid` is extended to skip injected and
+  non-human messages (`session-record.ts:823-829`, `injected` from `spliceNotice`). This proves a new message from
+  him exists — the deck's "goes ahead only after checking with you" — not that he said yes. Tests: an injected
+  message does not open it; a real one does; a restart keeps it closed; leaving bypass asks on the next call.
 - **Instructions:** native — a `media` section in `prompts/shared-doctrine.ts` when the tools are present; Claude
-  Code — the relay's MCP `instructions` and tool descriptions. Offer paid making only when clearly asked; suggest
-  free ways (code, SVG, Blender) with pros and cons where they fit (deck `ask-first`).
+  Code — the relay's MCP `instructions` and descriptions. Offer paid making only when clearly asked; suggest free ways
+  with pros and cons (`ask-first`).
 
 ## 5. The ledger
 
-`main/media/ledger.ts`, file `~/.youcoded/media-spend.json`, written with `NativeHome.mutateJson` (file lock),
-the `permission-mode-store.ts` shape and reasons (per machine, outside the synced append-only transcript):
-`{v:1, chats:{[chatKey]:{spentUsd, limitUsd, allowChat, bounceTurn, pending:[…charges], jobs:[…videos]}}}`.
-Defaults `limitUsd: 5`.
+`main/media/ledger.ts`, `~/.youcoded/media-spend.json`:
+`{v:1, aliases:{[claudeId]:chatKey}, chats:{[chatKey]:{spentUsd, limitUsd, allowChat, bounceUuid,
+charges:[{id, estimate, cost?, state: pending|unconfirmed|settled|released, account}], files:{[mediaId]:{path,
+kind}}, jobs:[…]}}}`. Default limit $5. Per computer (a chat resumed elsewhere starts again; deck b5 says "on this
+computer").
 
-- **chatKey:** native → the session id (stable). Claude Code → the first Claude conversation id seen for the chat:
-  carried to the new id when Claude Code's `/clear` changes it (the adopt step in `session-id-mapping.ts`), and
-  found again on `--resume` from the resumed transcript's id — because the desktop id is new on every launch
-  (`session-manager.ts:314`). Specialist children never reach the ledger (no media tools).
-- **Before asking:** if `spentUsd + estimate (or ceiling) > limitUsd`, the limit ask shows first (his sentence; a new
-  limit in $5 steps; Stop / Continue).
-- **Charges:** a pending charge (estimate) is written before the provider call and settled with the real cost
-  after, so a crash between the two cannot lose a charge; a pending charge left by a crash counts at its estimate.
-- **Scope:** only made items count, cloud read-aloud included (deck `limit-scope`, `WB-behind` b7).
-- **Reads:** the renderer gets the one chat's entry with the ask; nothing polls (performance rule 3/4).
-- Tests: spend → fresh module on the same file → total, limit and allow-chat hold; Claude Code resume and /clear
-  keep the same entry; a child session has no media tool (deck check `limit-test`).
+- **Writes:** `NativeHome.mutateJson` (file lock), a `.bak` kept before each rewrite. **Reads:** an in-memory copy
+  loaded once asynchronously at start and updated by the same mutations (no `readFileSync` on the ask path; rule 1).
+- **Fail closed:** a read, parse or lock failure refuses the paid call with an honest notice and tries the `.bak`;
+  never reads as zero.
+- **Reserve:** the limit check and the pending charge are one mutation, so parallel calls cannot both pass.
+- **Chat key:** native → session id. Claude Code → the first Claude conversation id seen for the chat. An alias
+  `claudeId → chatKey` is written and awaited when the key is set and on an adopt whose source is `clear` only (not
+  an in-session `/resume` onto another conversation). An in-memory `desktopId → chatKey` is set at spawn (a resume
+  looks up `aliases[id] ?? id`) and at adopt. A call before the key is known (a fresh chat before its first
+  SessionStart) refuses. Accepted gap, written down: a transcript copied or forked outside the app has an unseen id
+  and starts at $5.
+- **Pruning:** an entry with nothing pending and no activity for 180 days is removed.
+- **Scope:** made items only, cloud read-aloud included.
+- **Tests (deck check `limit-test`):** spend → restart → same total, limit, allow; start, spend, `/clear`, spend, quit,
+  resume the post-clear id → one entry with both; in-session `/resume` elsewhere does not inherit; corrupt file and
+  lock failure refuse; two parallel calls near the limit cannot both pass; a child session has no media tool.
 
-## 6. Files and the AI label
+## 6. Paid-call outcomes
 
-- Folder `<project cwd>/Generated Media/`; no project → `~/Pictures/YouCoded/` (deck `folder`,
-  `D-personal-folder`). Names `<yyyy-mm-dd> <short words>.<ext>`, never overwriting, never deleted automatically.
-- Label inside the file (deck `label`): PNG `iTXt` XMP; JPEG APP1 XMP; WebP XMP chunk; MP3 ID3 `TXXX`; WAV RIFF
-  `_PMX` chunk; MP4 XMP `uuid` box appended in place with streams (no full copy). Fields: IPTC `DigitalSourceType =
-  trainedAlgorithmicMedia`, `CreatorTool = YouCoded`, maker, made-at. Byte writers in `media/label/`, tested by
-  reading back. A label that cannot be written fails soft: the file is kept and the result says "no label". No
-  in-app filter (deck `no-rows-label`).
+| Outcome | Charge | What he sees |
+|---|---|---|
+| Success | settled at real or computed cost | the result |
+| Refused before making (service says so) | released | "refused, nothing charged" |
+| Service states a refund / nothing billed | released | the failure notice |
+| Stop pressed while in flight, network drop after sending, 200 that can't be read, crash | **unconfirmed** at the estimate | a line under the result: "may have been charged — check your <service> account"; Clear removes it from the total |
+| Timeout or 5xx | no automatic retry of any paid request | the failure notice; the assistant may ask again |
+| Video job | a job record (local id, account id, estimate) written before the POST returns; settled when the poller sees completed; released on failed/cancelled only if the service says nothing was billed; expired → notice, charge kept unconfirmed | the job card |
 
-## 7. Results in the chat
+The poller uses the account id stored on the job; if that row is gone it marks the job unconfirmed.
 
-- **Payload:** `{kind, file (relative to its media root), root ("project" | "pictures"), maker, account, costUsd,
-  costComputed, width, height (required for pictures), durationS?}`. Native: on the `tool-result` event. Claude
-  Code: the relay's result holds a short model-facing line ("Saved <name>; cost $x") plus the payload in a separate
-  content item the renderer reads for `mcp__youcoded-media__*` tools; a payload that fails to parse shows the plain
-  line.
-- **Opening files:** main re-resolves `file` against the chat's media roots and checks realpath containment on
-  every read or open; a path from a transcript is never opened as given. Pictures are read through the existing
-  `artifacts:read-binary` with the two media roots added as read roots; video shows a poster frame only and opens
-  in the system player.
-- **Drawing** (approved designs): picture full width with its height reserved from width/height (performance rule
-  12), then the file box (icon, name, maker · cost, Open and View in folder); sound in the two-tight-lines box (shared
-  `AudioContext` from `utils/sounds.ts`); video: the making line with progress and Stop, then the small first-frame
-  card. Calls are pulled out of tool groups like `DeliverablesCard`'s `SENT_FILES_TOOL`.
-- **Picture menu:** Copy image (`media:copy-image`), Save image as (`media:save-as` on the computer;
-  `artifacts:download` to the device on a phone), Open file, View in folder (hidden on a phone), Ask about this.
-- **Video after closing** (deck `F-video-closed`, `WB-behind` b6): each video is a job in the ledger (provider job
-  id, chat key, file). A main-side poller runs only while jobs exist; the chat shows a job-keyed card ("still being
-  made", then the finished card) when opened, independent of the tool call (which native back-fills as interrupted
-  and Claude Code loses with the process). The model gets a one-line note on its next turn. At the service's expiry
-  the job is dropped with a notice.
+## 7. Files and the AI label
 
-## 8. Read aloud
+- Folder `<cwd>/Generated Media/`; "no project" (the working folder is the home folder) → `~/Pictures/YouCoded/`.
+  Names `<yyyy-mm-dd> <short words>.<ext>`, never overwriting, never deleted automatically. Every written file is
+  recorded in the ledger by media id and realpath.
+- Label inside the file: PNG `iTXt` XMP; JPEG APP1 XMP; WebP XMP; MP3 ID3 `TXXX`; WAV RIFF `_PMX`; MP4 XMP `uuid`
+  box appended in place with streams. IPTC `DigitalSourceType = trainedAlgorithmicMedia`, `CreatorTool = YouCoded`,
+  maker, made-at. Written by streaming byte writers (`media/label/`), tested by reading back; a failure keeps the
+  file and the result says "no label".
 
-- **Store:** the practice store becomes `read-aloud/store.ts` (one reading at a time, deck `one-reading`); chip,
-  outline and menu exactly as approved; the `?readAloud=` switch goes.
-- **Text:** words with code blocks and tables replaced by a short "code skipped" (deck `skip-code`).
-- **Built-in voice (computer):** sherpa-onnx `OfflineTts` from the pinned runtime (its TTS wrapper added to the
-  pin's required paths, pin test) plus a pinned voice model with its `espeak-ng-data` folder, downloaded on first use
-  by a generalized `VoiceAssets` that handles a folder model. Runs in **its own** utility process (the voice fork
-  helper), not the mic worker. Synthesised per sentence; chunks sent as transferred ArrayBuffers with a bounded
-  queue and scheduled gaplessly in the shared `AudioContext`. Model picked and sized in task 9; over 100 MB is
-  reported as an adjusted row (deck `voice-size`).
-- **Cloud voice:** the setting card beside Session naming (Built-in / Cloud; Service, Voice, Play a sample); priced
-  and counted in the ledger.
-- **Phone and remote browser — for Destin (deck):** the built-in voice cannot run on a phone. Options: the phone's
-  own system voice through the Android host (like its voice typing); the computer's voice streamed when the phone
-  is paired; or cloud voices only on phones. Not built until he picks.
+## 8. Results in the chat
 
-## 9. Recordings
+- **Result text** (both chat kinds): "Saved <name>; cost $x; media id m_…". The renderer recognises media tool calls
+  and asks main for the payload by id (`media:info`); nothing structured travels through the model or the
+  transcript text, and no path from a transcript is ever opened.
+- **Reading files:** `media:read {chatKey, mediaId}` resolves the path in main from the ledger record and checks
+  realpath containment; `artifacts:read-binary` is unchanged. A file that is missing or was made on another
+  computer shows a "not on this computer" box. On a phone a picture over 10 MB shows name, size and Download.
+  Video shows a poster frame and opens in the system player.
+- **Drawing** (approved designs): picture full width with height reserved from stored width/height (rule 12) and
+  the file box (icon, name, maker · cost, Open, View in folder); sound in the two-tight-lines box (shared
+  `AudioContext`); video: making line with progress and Stop, then the small first-frame card, shown from the job
+  record on chat open even when the tool call was cut off. No note is sent to the model about a finished video.
+- **Picture menu:** Copy image (`media:copy-image`), Save image as (`media:save-as`; on a phone `artifacts:download`),
+  Open file and View in folder (computer only), Ask about this.
 
-- Mic menu: Speech to text (today) / Attach a recording. Recording reuses `voice-capture.ts`'s PCM path and writes
-  WAV (accepted by audio models, unlike WebM), saved by `recording:save` into the project's attachments area
-  (outlives the temp sweep; deleted with the chat). Android's mic permission is asked through the host as voice
-  typing does.
-- The message shows the approved sound box. Models that accept audio (catalog flag) get the WAV; others — Claude
-  Code included — get the built-in speech-to-text's written copy, and the recording stays in the message.
+## 9. Read aloud
 
-## 10. Channels, and phones
+- **Store:** `read-aloud/store.ts` replaces the practice store (one reading at a time); chip, outline and menu as
+  approved; the `?readAloud=` switch goes. Text skips code blocks and tables with a short "code skipped".
+- **Built-in voice (computer):** sherpa-onnx `OfflineTts` from the pinned runtime (TTS wrapper added to the pin's
+  required paths, pin test) plus a pinned voice model with its `espeak-ng-data` folder, downloaded on first use by a
+  generalised `VoiceAssets` that handles a folder. Its own utility process. Per-sentence synthesis; chunks as
+  transferred ArrayBuffers with a bounded queue, scheduled gaplessly. Model picked in task 9; over 100 MB is an
+  adjusted row.
+- **Cloud voice:** the setting card beside Session naming. A cloud Read aloud runs runner steps 0, 2, 3, 5, 7; the
+  click is the approval (step 4 skipped on purpose). Estimate by characters; over the limit, the limit card shows;
+  Stop settles what was spoken.
+- **Phone voice, per his answer:** *phone's own voice* → Android `TextToSpeech` through a new host call
+  (`invokeAndroidHost`, `HostJsBridge.kt`, `android-host-channels.test.ts`), offline, no download; *cloud only* →
+  the cloud path above through the phone door, and the menu says to turn on a cloud voice. A remote browser uses
+  the cloud path in either case.
 
-New channels, each through the four-step rule: `media:ask` (push), `media:answer`, `media:copy-image`,
-`media:save-as`, `media:prefs-get/set`, `tts:status/download/speak/stop`, `tts:chunk` (push), `recording:save`.
-`artifacts:read-binary` gains the two media read roots.
+## 10. Recordings
 
-| Channel | Computer | Phone (Android app, local) | Paired phone / remote browser |
-|---|---|---|---|
-| media:ask, media:answer | yes | yes | **needs the phone-open set** |
-| reading made pictures (read-binary roots) | yes | yes | **needs the phone-open set** |
-| media:copy-image | yes | yes | refuse (copy is per device) |
-| media:save-as | yes | — (download) | — (artifacts:download) |
-| media:prefs-get/set | yes | yes | refuse |
-| tts:* | yes | per the voice decision | per the voice decision |
-| recording:save | yes | yes | refuse (no mic on that door) |
+Mic menu: Speech to text / Attach a recording. Recording reuses `voice-capture.ts`'s PCM path and writes WAV, saved by
+`recording:save` in the project's attachments area (deleted with the chat). Android's mic permission through the
+host as voice typing does. Audio-capable models get the WAV; others (Claude Code included) get the built-in
+speech-to-text's written copy; the recording stays in the message. A paired phone's mic menu has no Attach a
+recording (no mic on that door).
 
-**For Destin (deck):** letting a paired phone answer the money card and see made pictures adds entries to the
-phone-open set, which is his decision (ipc-bridge rule). Without it, a paired phone shows "answer on the computer".
+## 11. Channels and phones
 
-## 11. The Claude Code relay
+Each new channel is one `defineChannel` entry with its phone policy on it (preload list generated, remote-shim
+method, `channel-table-complete.test.ts`): `media:answer`, `media:info`, `media:read`, `media:copy-image`,
+`media:save-as`, `media:prefs-get/set`, `tts:status/download/speak/stop`, `tts:chunk` (push), `recording:save`; the
+card travels as the `media-ask` session-live fact.
 
-Built on a new shared relay module (stdio JSON-RPC script + socket server, parameterised by tool list and env
-names); the three existing relays are left as they are. A relay call is accepted only while that chat has an open
-MCP tool call (its request id passes through the relay), so a script or nested program in the session cannot spend
-without a visible call; every call's cost appears in the chat's result.
+| | Computer | Android app | Paired phone / remote browser: **allow** | **computer only** |
+|---|---|---|---|---|
+| money card (fact + `media:answer`) | yes | yes | yes (phone-open set) | card on the computer; phone shows "waiting for approval on the computer" |
+| `media:info`, `media:read` | yes | yes | yes (phone-open set) | refused; the box shows "on your computer" |
+| `media:copy-image` | yes | yes | refused (per device) | refused |
+| `media:save-as` / download | save dialog | download | `artifacts:download` | refused |
+| `media:prefs-*` | yes | yes | refused | refused |
+| `tts:*` built-in | yes | phone voice via host, or cloud | cloud | cloud |
+| `recording:save` | yes | yes | refused; menu item hidden | refused; menu item hidden |
 
-## 12. Performance
+## 12. The Claude Code relay
 
-Rule 1: file writes, label writes and the MP4 box append are async streams; the poller and providers never block
-main. Rule 2: the job poller lives in main and runs only while jobs exist; the sound player and reading stop when
-their message is hidden or the chat closes. Rules 3/4: one chat's ledger slice per ask, no polling. Rule 10: one
-shared `AudioContext`; TTS chunks scheduled ahead. Rule 12: pictures reserve height from width/height.
+A new shared relay module (stdio JSON-RPC script + socket server, configured by tool list and env names); the three
+existing relays stay as they are. **Task 5 starts by checking** whether Claude Code puts its tool-use id in the MCP
+request's `_meta` (recorded in `youcoded/docs/cc-dependencies.md` with the allowed-tools list, the scraped mode, the
+hook `permission_mode` and SessionStart `source`). If it does, main requires a matching tool call in the chat's
+transcript with no result yet (short wait for the watcher). If not, every relay call still passes the same per-chat
+gates and the limit and writes a visible chat notice and ledger entry, so nothing spends unseen; a script started
+by the model with the app's token is the same accepted gap the Browser relay documents.
 
-## 13. Order of work (tests first, a reviewer per task)
+## 13. Performance
 
-1. Ledger (chat key incl. Claude Code resume/clear, pending charges, jobs), prefs, provider-row lookup.
-2. Labels (byte writers incl. WAV and streamed MP4).
-3. Providers for pictures; catalog, prices, ceilings, formatter.
-4. Runner, ask queue, Full Auto gate; native tools (none for children); instructions.
-5. Shared relay module and the media relay.
-6. Renderer: money ask on real channels; picture result; picture menu; limit card; failure notices.
-7. Video jobs, poller, job-keyed card.
+Rule 1: async streams for files, labels and the MP4 append; in-memory ledger; providers and poller never block.
+Rule 2: the poller lives in main and runs only while jobs exist; players stop when hidden or closed. Rules 3/4: the
+card carries its own facts; nothing polls the ledger. Rule 10: one shared `AudioContext`; chunks scheduled ahead.
+Rule 12: reserved picture height.
+
+## 14. Order of work (tests first, a reviewer per task)
+
+1. Ledger: chat key, aliases, reserve, fail closed, `.bak`, in-memory copy, pruning; prefs; account lookup.
+2. Labels.
+3. Pictures on three providers; catalog, prices, ceilings, formatter; error mapping.
+4. Runner, `media-ask` fact, queue, Full Auto gate, `turnUserUuid` change; native tools; instructions.
+5. `_meta` check; shared relay module; media relay; cc-dependencies entry.
+6. Renderer: card on the fact; results by media id; picture box and menu; limit card; failures; unconfirmed line.
+7. Video jobs, poller, job card.
 8. Sound results and the sound box.
-9. Read aloud: real store; built-in voice process and download; cloud voice; setting card; phone voice per his pick.
+9. Read aloud: store, built-in voice process and download, cloud path, setting card, phone voice per his answer.
 10. Recordings.
-11. Remove practice switches; screens for `shoot`; journeys.
-
-## 14. Risks
-
-- Maker names and prices move; the catalog is data, OpenRouter's refreshed, pinned tables dated.
-- The built-in voice's quality and size are judged in task 9 and by him (left-for-you row).
-- No real paid call in testing (that check is off); providers are tested against recorded responses.
+11. Phone policies per his answer; remove practice switches; `shoot` screens; journeys.
