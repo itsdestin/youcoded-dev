@@ -342,3 +342,13 @@ test('a new heading barely in view at the panel\'s edge is listed as below the v
   const h = hiddenChanges({ elements: [], outOfView: [{ text: 'Offline', why: 'scrolled', area: own }] }, { elements: [], outOfView: [{ text: 'Offline · Last used Oct 11', why: 'scrolled', area: own }] }, panel, panel, 1440, 900);
   assert.deepEqual(h.map((c) => [c.kind, c.oldText, c.newText]), [['text', 'Offline', 'Offline · Last used Oct 11']]);
 });
+
+test('words that leave one button and show up on another are one moved change, not new words plus a gone button', () => {
+  // the phone header: the session name sat in its own button before, and in the "Open menu" button after
+  const b = [{ ...el('control', 'button', 'Open menu', 8, 4, 30, 30), text: '' }, { ...el('control', 'button', 'theme contrast pass', 119, 10, 98, 19) }];
+  const a = [{ ...el('control', 'button', 'Open menu', 8, 4, 167, 33), text: 'theme contrast pass' }];
+  const r = run(b, a);
+  assert.equal(r.changes.filter((c) => c.kind === 'removed').length, 0);
+  assert.equal(r.changes.filter((c) => c.kind === 'text').length, 0);
+  assert.ok(r.changes.some((c) => c.kind === 'moved' && c.name === 'theme contrast pass'));
+});

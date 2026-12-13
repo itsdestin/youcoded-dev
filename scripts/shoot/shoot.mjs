@@ -204,7 +204,7 @@ const MARK_CHECK = (name) => `(() => {
   const r = s.getBoundingClientRect();
   if (r.width < 2 || r.height < 2) return 'its panel has no size';
   if (r.right <= 0 || r.bottom <= 0 || r.left >= innerWidth || r.top >= innerHeight) return 'its panel is off screen';
-  for (let e = s; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return 'its panel is hidden'; }
+  for (let e = s; e && e !== document.body; e = e.parentElement) { const cs = getComputedStyle(e); if (cs.visibility === 'hidden' || cs.display === 'none' || +cs.opacity === 0) return 'its panel is hidden' + ' (' + e.tagName.toLowerCase() + (e.className && typeof e.className === 'string' ? '.' + e.className.split(' ').slice(0, 3).join('.') : '') + ': ' + (cs.visibility === 'hidden' ? 'visibility' : cs.display === 'none' ? 'display' : 'opacity') + ' anim=' + cs.animationName + ' trans=' + cs.transitionProperty + ' inline=' + (e.getAttribute('style') || '').slice(0, 160) + ')'; }
   const x = Math.min(Math.max(r.left + r.width / 2, 1), innerWidth - 2), y = Math.min(Math.max(r.top + Math.min(r.height / 2, 60), 1), innerHeight - 2);
   const hit = document.elementFromPoint(x, y);
   if (!hit || !s.contains(hit)) return 'its panel is covered by ' + (hit ? hit.tagName.toLowerCase() + (hit.getAttribute('aria-label') ? ' "' + hit.getAttribute('aria-label') + '"' : '') : 'nothing');
@@ -258,7 +258,11 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       // WHY also here (what-changed run 3, 2026-11-03): the evaluate below stops animation in the app's own
       // page only. A Page is drawn in its own frame, so its "now playing" bars kept moving and ~30 Pages
       // screens differed by a few pixels. A script added this way runs in every frame the tab loads.
-      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const add = () => { const st = document.createElement('style'); st.textContent = '*, *::before, *::after { animation-play-state: paused !important; animation-delay: 0s !important; animation-duration: 0s !important; transition: none !important; caret-color: transparent !important; }'; (document.head || document.documentElement).appendChild(st); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();` });
+      // WHY animations run to their end in 1 ms instead of staying paused at the start (what-changed v1.3.4 run, 2026-12-13): a paused
+      // animation with a `both`/`backwards` fill sits on its FIRST keyframe, so the session menu (it fades in with `dropdown-in ... both`)
+      // stayed at opacity 0 and 16 pictures on the chat/sessions and chat/switcher screens failed as "its panel is hidden". Ending each
+      // animation once, instantly, leaves every panel in its resting state and still stops spinners and bars (no repeats).
+      await tab.send('Page.addScriptToEvaluateOnNewDocument', { source: `(() => { const add = () => { const st = document.createElement('style'); st.textContent = '*, *::before, *::after { animation-play-state: running !important; animation-iteration-count: 1 !important; animation-fill-mode: forwards !important; animation-delay: 0s !important; animation-duration: 1ms !important; transition: none !important; caret-color: transparent !important; }'; (document.head || document.documentElement).appendChild(st); }; if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', add); else add(); })();` });
       // WHY reduced motion too (Destin, 2026-11-05, the marketplace "change" Encyclopedia → Superpowers: "this is
       // just something that naturally changes/cycles from run to run"): the featured slideshow turns every ~6 s
       // on a timer, which no animation style stops, so each version was caught on whichever card it had reached.

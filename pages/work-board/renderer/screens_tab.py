@@ -552,8 +552,8 @@ function entryRows(e,t){t=t||e.st.ch[e.th];const L=(t.changes||[]).filter(e.keep
   const ord={text:0,added:1,removed:2};
   return [...groupChanges(C).sort((x,y)=>ord[x.k]-ord[y.k]),...(K.length?[{k:'look',dy:e.type==='wide'||!t.shift?0:t.shift.y||0,items:K,solo:!C.length}]:[]),...(H.length?[{k:'hidden',items:H}]:[])]}
 function tileWords(gr){const c=gr.items[0],R=rowText(gr);
-  if(gr.k==='text'&&c.oldText&&c.newText)return [plain(R[0]),'“'+c.oldText+'” is now “'+c.newText+'”'];
-  if(gr.k==='hidden'&&c.kind==='text'&&c.oldText&&c.newText)return ['Words changed out of sight','“'+c.oldText+'” is now “'+c.newText+'”'];
+  if(gr.k==='text'&&c.oldText&&c.newText)return [plain(R[0]),swap(c.oldText,c.newText)];
+  if(gr.k==='hidden'&&c.kind==='text'&&c.oldText&&c.newText)return ['Words changed out of sight',swap(c.oldText,c.newText)];
   return [plain(R[0]),plain(R[1]||'')]}
 function cTile(e,ci){const st=e.st,full=!st.crop&&!st.ph,G=entryRows(e);
   const [first,detail]=G.length?tileWords(G[0]):['Looks different',''];
@@ -672,6 +672,15 @@ function moveWords(c){const a=c.box,b=c.beforeBox;if(!a||!b)return 'moved';const
   const size=[Math.abs(dw)>=2?(dw>0?'wider':'narrower'):'',Math.abs(dh)>=2?(dh>0?'taller':'shorter'):''].filter(Boolean),dir=[Math.abs(dx)>=2?(dx>0?'right':'left'):'',Math.abs(dy)>=2?(dy>0?'down':'up'):''].filter(Boolean);
   if(size.length)w.push('is '+size.join(' and '));if(dir.length)w.push('moved '+dir.join(' and '));
   return (w.join(', and ')||'moved')+(big?'':' slightly')}
+// WHY only the words that differ when a line is long (real v1.3.4 run, 2026-12-13): a list of skill descriptions changed one badge
+// word ("Plugin" to "YC") and the tile quoted three whole paragraphs twice. Shared first and last words are cut from both sides
+// and shown as "…", so he reads what is different, not the whole line again.
+function swap(o,n){o=String(o||'');n=String(n||'');
+  if(o.length+n.length>120){const a=o.split(' '),b=n.split(' ');let i=0;while(i<a.length&&i<b.length&&a[i]===b[i])i++;
+    let j=0;while(j<a.length-i&&j<b.length-i&&a[a.length-1-j]===b[b.length-1-j])j++;
+    const mid=x=>x.slice(i,x.length-j).join(' ');
+    o=(i?'… ':'')+mid(a)+(j?' …':'');n=(i?'… ':'')+mid(b)+(j?' …':'')}
+  return '“'+o+'” is now “'+n+'”'}
 const short=x=>{x=String(x||'');return x.length>80?x.slice(0,77)+'…':x};
 function names(items){const n=items.filter(c=>c.name).map(c=>'“'+short(c.name)+'”');return n.length<=3?n.join(', '):n.slice(0,3).join(', ')+' and '+(n.length-3)+' more'}
 // WHY the join rule: the comparer trims each piece, so a space goes between pieces except before punctuation
@@ -691,7 +700,7 @@ function rowText(gr){const c=gr.items[0],n=gr.items.length,r=roleW(c,n),one=n===
     if(gr.k==='removed')return [`Gone from below the visible part${n>1?' ('+n+')':''}`,many||'“'+esc(c.oldText||'')+'” was further down in '+esc(CM.release)+'.'];
     if(gr.k==='text')return ['New words below the visible part',wordsHTML(c)]}
   switch(gr.k){
-    case 'hidden':{const u=[...new Set(gr.items.map(x=>x.kind==='text'&&x.oldText&&x.newText?'“'+short(x.oldText)+'” is now “'+short(x.newText)+'”':(x.kind==='removed'?'gone: ':x.field==='title'?'hover hint: ':'')+'“'+short(x.newText||x.name||x.oldText)+'”'))];
+    case 'hidden':{const u=[...new Set(gr.items.map(x=>x.kind==='text'&&x.oldText&&x.newText?swap(x.oldText,x.newText):(x.kind==='removed'?'gone: ':x.field==='title'?'hover hint: ':'')+'“'+short(x.newText||x.name||x.oldText)+'”'))];
       return [`Words changed out of sight${u.length>1?' ('+u.length+')':''}`,esc(u.slice(0,4).join('; ')+(u.length>4?'; and '+(u.length-4)+' more':''))+'. They are on this screen, further down or behind what is open, where the picture does not reach.']}
     case 'look':{const q=!gr.solo||gr.items.length>14;
       return [gr.solo?'Things sit or look different':'Things also sit or look different',(gr.dy?`Most of the screen sits ${gr.dy>0?'lower':'higher'} than it did. `:'')+(gr.nobox?'It is spread across the screen; compare the two pictures.':q?'Point at this line, or tap it, to see where.':'The boxes show where.')]}
@@ -806,7 +815,10 @@ function decWire(){if(!decOn())return;const go=async verdict=>{const key=decCur(
     if(nx!=null&&!(verdict===null)){CHI!=null?openChange(nx):openNew(nx)}else drawShot()}catch(e){/* WHY the note stays (fresh review N1): a failed save used to wipe what the person had typed; the error goes in its own line */$('#derr').textContent=e.message}};
   $('#dkeep').onclick=()=>go('keep');$('#dnot').onclick=()=>go('not-this')}
 // opened from the link answer.mjs prints: start on the list of changes
-if(CM&&/[?&]answer=1/.test(location.search))S.f.add('since');
+if(CM&&/[?&]answer=1/.test(location.search)){S.f.add('since');
+  // WHY open the Screens tab too (real run 2026-12-13): the link used to land on Today, and the filter was set on a tab nobody was
+  // looking at, so he would have had to find the tab himself. The tab buttons are wired after this script, so click on the next turn.
+  setTimeout(()=>{const t=document.querySelector('[role=tab][data-view=app]');if(t)t.click()},0)}
 decLoad();
 sRender();
 '''

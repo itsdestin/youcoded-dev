@@ -199,7 +199,29 @@ export function classify({ pairs, removed, added, shift }) {
   // `key` lets scrolledNotGone find the piece in the other side's out-of-view list; it is dropped there
   for (const e of removed) changes.push({ kind: 'removed', role: e.role ?? null, name: e.name, ...(e.text ? { oldText: e.text } : {}), side: 'before', box: e.box, key: keyOf(e) });
   for (const e of added) changes.push({ kind: 'added', role: e.role ?? null, name: e.name, ...(e.text ? { newText: e.text } : {}), side: 'after', box: e.box, key: keyOf(e) });
-  return { changes, ignored, shift: shift || 0, shiftFromY: fromY.length ? Math.min(...fromY) : 0 };
+  return { changes: sameWordsMoved(changes), ignored, shift: shift || 0, shiftFromY: fromY.length ? Math.min(...fromY) : 0 };
+}
+
+// WHY (real v1.3.4 run, 2026-12-13): when the words of one button moved to another element (the phone header's session
+// name went from its own button into the "Open menu" button), the matcher paired "Open menu" with the old name's place and
+// reported the same words twice: once as new words on a button that had none, once as the old button gone. That read as two
+// changes ("Words changed on a button" and "Gone: a button") on ~34 phone screens. Words that leave one element and appear
+// in another on the same screen are one change: the words moved.
+export function sameWordsMoved(changes) {
+  const out = [...changes];
+  const same = (a, b) => norm(a) && norm(a) === norm(b);
+  for (const t of changes) {
+    if (t.kind !== 'text' || t.field || t.hidden) continue;
+    const gone = !t.newText && t.oldText ? 'removed' : !t.oldText && t.newText ? 'added' : null;
+    if (!gone) continue;
+    const words = gone === 'removed' ? t.oldText : t.newText;
+    // the element that really appeared/vanished carries the same words
+    const twin = out.find((x) => x.kind === (gone === 'removed' ? 'added' : 'removed') && same(gone === 'removed' ? x.newText ?? x.name : x.oldText ?? x.name, words));
+    if (!twin) continue;
+    out.splice(out.indexOf(t), 1);
+    out.splice(out.indexOf(twin), 1, { kind: 'moved', role: twin.role ?? t.role ?? null, name: words, side: 'after', box: gone === 'added' ? t.box : twin.box, beforeBox: gone === 'added' ? twin.box : t.beforeBox });
+  }
+  return out;
 }
 
 // ─── Pixels ──────────────────────────────────────────────────────────────────
