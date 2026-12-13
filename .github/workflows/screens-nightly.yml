@@ -18,6 +18,11 @@ name: Screens nightly
 # "Run workflow" (workflow_dispatch) on any branch.
 
 on:
+  # TEMPORARY (proving the run before merge): GitHub cannot dispatch a workflow that is not yet on the default branch, so a push
+  # to this branch that edits this file starts it. Delete this block when the file is merged.
+  push:
+    branches: [session/test-suite-rethink]
+    paths: ['.github/workflows/screens-nightly.yml']
   schedule:
     # 08:07 UTC (01:07 Arizona). Off the hour on purpose: GitHub delays cron jobs scheduled at :00 under load.
     - cron: '7 8 * * *'
