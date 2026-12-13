@@ -81,12 +81,14 @@ creates and wipes it and RETURNS its teardown. **No import-time filesystem side 
 **Invariant:** no test asserts exact user-facing copy, a CSS class or a style value — find elements by
 role/label, then assert what happened. Looks and copy are judged on the before/after screenshot review;
 whether things work, by the release walk-through. **Why:** Destin, 2026-11-01: "we should literally never pin
-exact wording. waste of code/effort." **Guard:** `tests/no-sentence-pins.test.ts` (a sentence the test
-supplies itself is allowed); CSS classes — candidate.
+exact wording. waste of code/effort." **Guard:** `tests/no-sentence-pins.test.ts`: sentences, regex
+phrases, shown-text `toContain`, visual classes and style values (own fixture text allowed; a class that alone
+shows a behaviour carries `// styling-hook: <reason>`).
 
 ## A test lives with its feature and is named for its behaviour
 **Invariant:** a new test goes in `tests/<module>.test.ts` (or `<Surface>.test.tsx`), never a new file per
-task; titles state behaviour — no dates, `§`, task ids or review rounds; shared setup in `tests/helpers/`.
+task; titles state behaviour — no dates, `§`, task ids or review rounds; shared setup in `tests/helpers/`. One larger user-path test beats many small
+ones; prove a cut with `desktop/scripts/mutation-check.mjs --versus <old tests>`.
 **Guard:** `scripts/ast-grep/rules/test-name-describes-behaviour.yml`.
 
 ## Before calling a failure "flake"
