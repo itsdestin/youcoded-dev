@@ -102,8 +102,16 @@ and, when relevant, `snapshot/` and `candidate/`. The private parent and evidenc
 owner-only mode 0700; report, diff, snapshot and candidate evidence files are mode 0600. The
 intentional exceptions are the candidate's owner-executable `git-safe.mjs` wrapper and files
 whose modes Git manages inside its standalone private repository. These private files are outside
-the checkout and remain after success or refusal; there is no mutable “latest” link and cleanup
-is deliberate. `report.guidance` directly lists every guidance path from shared/session incoming
+the checkout; there is no mutable “latest” link. **Retention is automatic** (they once filled the
+disk: 1,415 runs, 122 GB, 2026-12-09): each run, under the lock and before its own work, deletes run
+folders that are both outside the newest 10 and older than 3 days, together with their
+`refs/youcoded-sync/<run-id>` (and such refs past 3 days whose folder is already gone), and removes
+every older run's `candidate/repo/` checkout once it has gone an hour unused (made, or last worked in through `git-safe.mjs`); a candidate that fails part-way removes its own checkout at once, keeping that candidate's `candidate.json`, `inputs/`
+and `result.patch` (its merged result, conflicts included). Folders not named like a run id are
+never touched; the outcome is `report.maintenance`. The candidate checkout borrows the shared object
+store through `objects/info/alternates` instead of copying history, so it costs about the size of
+the tracked files; with under 20 GB free it is skipped (`candidate.json` status `skipped-low-disk`)
+and the report says why. `report.guidance` directly lists every guidance path from shared/session incoming
 and local commits plus working changes, with scope, rename origin where applicable, reversible
 unusual-path encoding fields, and authority exactly `committed` or `uncommitted-proposal`.
 General untracked inventory records metadata, not file contents. A

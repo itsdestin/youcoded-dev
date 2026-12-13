@@ -1,0 +1,208 @@
+{
+ "deck": "waiting-notice",
+ "started": "2026-12-01T22:01:44.467Z",
+ "submitted": "2026-12-01T22:02:54Z",
+ "cur": 0,
+ "answers": {
+  "WD-strip-held": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-send-unsure": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-busy": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-not-live": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-not-skill": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-native-cmd": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-failed": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-stop-unsure": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-needs-you": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-model": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-attach": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-card": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-resume": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-handoff": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-theme": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-which": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-greyed": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  },
+  "WD-unread": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "devils-garden",
+   "t": 1796162572938
+  }
+ },
+ "built": {
+  "at": "2026-11-30T20:59:41Z",
+  "branch": "session/waiting-notice",
+  "commit": "1ae91ce8a41cc7ebcc4817111fefa6f4137e2a59",
+  "spec_sha256": "04e093ed0e584262afce7229fbb705c776d83d2f2dfcbf6fdba38169b5b9efdb",
+  "spec_dirty": true,
+  "ids": [
+   "R-unsure",
+   "R-words",
+   "R-newchat",
+   "R-fyi",
+   "R-remote",
+   "R-screen",
+   "R-card",
+   "R-elsewhere",
+   "R-queue",
+   "R-phone",
+   "L-drawn",
+   "L-sort-failed",
+   "L-sort-cant",
+   "K-1",
+   "K-2",
+   "K-3",
+   "K-4",
+   "K-5",
+   "K-6",
+   "K-7",
+   "L-ref-held",
+   "L-ref-unsure",
+   "L-ref-cant",
+   "L-ref-chatfail",
+   "L-ref-appfail",
+   "L-ref-done",
+   "L-ref-heads",
+   "L-0",
+   "S-2",
+   "L-1",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "W-asked",
+   "W-screens",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-asked",
+   "A-screens",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-changed",
+   "A-found",
+   "A-left",
+   "WD-strip-held",
+   "WD-send-unsure",
+   "WD-busy",
+   "WD-not-live",
+   "WD-not-skill",
+   "WD-native-cmd",
+   "WD-failed",
+   "WD-stop-unsure",
+   "WD-needs-you",
+   "WD-model",
+   "WD-attach",
+   "WD-card",
+   "WD-resume",
+   "WD-handoff",
+   "WD-theme",
+   "WD-which",
+   "WD-greyed",
+   "WD-unread"
+  ]
+ }
+}

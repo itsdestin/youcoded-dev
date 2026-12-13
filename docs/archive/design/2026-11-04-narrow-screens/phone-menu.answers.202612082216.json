@@ -1,0 +1,61 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-08T22:14:21.212Z",
+ "submitted": "2026-12-08T22:16:30Z",
+ "cur": 2,
+ "answers": {
+  "R3-1": {
+   "ok": {
+    "idle": true
+   },
+   "t": 1796768189451,
+   "changes": {
+    "details": "this is a joke, right? you're fucking with me? this is beyond ugly and looks completely incongruent with our existing design. this should be iconography bruh"
+   },
+   "v": "other",
+   "seconds": 32,
+   "theme": "devils-garden"
+  },
+  "R2-2": {
+   "t": 1796768189451,
+   "note": "neither. also the dots are too close to the text now.  give me a better range of alignement options",
+   "v": "other",
+   "seconds": 32,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-08T11:55:13Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "927e5c768788ad893c7808dd7ce2f4d3adef7480",
+  "spec_sha256": "5c6b02adb9a4188900e0f8c82ebc32230fbbf3c2ea291d5215350ab6de2ed7a4",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-5",
+   "N-1",
+   "D-3",
+   "D-4",
+   "N-2",
+   "N-4",
+   "R3-1",
+   "R2-1",
+   "R2-2",
+   "N-3"
+  ]
+ }
+}

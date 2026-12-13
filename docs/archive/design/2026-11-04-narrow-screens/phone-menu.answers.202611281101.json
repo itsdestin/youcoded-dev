@@ -1,0 +1,55 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-11-28T10:49:40.236Z",
+ "submitted": "2026-11-28T11:01:19Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "note": "i think we should swap the status dot before name for an extra status dot below but with a selection ring of some sort around it, kinda like selection rings in the normal session switcher. reduce space between text and status dots by a lotttt and better center/balance the combined text/dots against the 3-line menu. remove the separate status dot from the 3-line menu, the backup/other error status dot should go on the specific settings menu/row button at the bottom, not on this 3-line menu.",
+   "t": 1795863678409,
+   "v": "other",
+   "seconds": 233,
+   "theme": "halftone-dimension"
+  },
+  "D-2": {
+   "note": "need to review design guide. no full horizontal lines, need to improve button structure/separation, etc. ui guide should help with this. the header styling and such of this screen need to be fixed to look like other screens. i want to make settings appear as a normal icon next to projects/pages/etc. and keep pinnable pages in the list as their own icons with a premium/polished scrolling effect where text/title of menu and the correct page fade in for selected page.",
+   "t": 1795863678409,
+   "v": "pick",
+   "pick": "tiles",
+   "seconds": 233,
+   "theme": "halftone-dimension"
+  },
+  "D-3": {
+   "v": "pick",
+   "pick": "read-first",
+   "t": 1795863678409,
+   "seconds": 233,
+   "theme": "halftone-dimension"
+  }
+ },
+ "built": {
+  "at": "2026-11-28T07:59:14Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "241dfe73ca08f72f6193026de30b06715d455ea8",
+  "spec_sha256": "55d9d67841b82b8a768c98992d8cc2c46dae64013bf187b741733eb2272f093e",
+  "spec_dirty": true,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3"
+  ]
+ }
+}
