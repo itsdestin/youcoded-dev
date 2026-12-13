@@ -29,6 +29,12 @@ Read `docs/active/design/2026-11-07-mesh-sync/DECISIONS.md` first. It beats ever
   The build currently refuses them: that contradicts DECISIONS.md §8.
 - Same-wifi direct and the always-on device (super-host) out of test-only: release waits for them (§8, §9).
 - Phone at full parity (§2): Android today has key storage and QR only. Largest piece.
+- iPhone (card #89 lands on master BEFORE Mesh, Destin's call): backend runs in-process, cannot start programs
+  (`canRunPrograms()` in headless/host-bridge.ts), `cloudSync` false. Gaps: mesh/files/git-run.ts runs git
+  unchecked; restore-github.ts ignores cloudSync (dead-end restore button); git-based backup; same-wifi UDP needs
+  Apple multicast entitlement; Ed25519/X25519 availability in nodejs-mobile unchecked. Expect conflicts in
+  headless-boot.ts, ipc-handlers.ts, SettingsPanel.tsx. Notes: youcoded-dev branch session/89-iphone-app,
+  docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md; rule .claude/rules/ios-runtime.md.
 - Windows/macOS checks (VMs on the Z13). Versions/forks screens (still open with Destin).
 - Production relay: needs Destin's word on cost (Cloudflare paid plan) before anything goes live.
 
@@ -42,6 +48,13 @@ Wording pass on real screens, after-walkthrough, Destin's "merge".
   approve, close-everywhere, offline catch-up, desktop sleep, audit match). Found and fixed: watching created an
   empty project folder (blocked project sync); "Continue here" skipped its confirmation and sign-in check;
   empty device needed reload; combine question with nothing to combine; watcher mode footer. Run 2 on 974df8d36.
+- 2026-12-12 later: runs 3-6. Fixed: copy independent of takeover; sign-in check at the one takeover door
+  (service.ts takeOver), checked first; old-sync repo moved aside and new system can never push; history copied
+  once (borrowed objects) and built in a temp dir; .gitignore replaced by .git/info/exclude; wait-then-move after
+  copy; draft carried; prompt/question blocks a move; 768 KiB copy pieces (receiver names size). Run 6 at
+  634308b4e: all pass; 200 MB copy 2m26s (87% of rig link). Full check clean (30,098 tests). PHASE 1 MET except
+  desktop-hosted chats (desktop has no Claude sign-in). Trust pre-answer for the placeholder folder was REVERTED
+  (it rewrote the real ~/.claude.json without a lock). Walkthrough deck 1 served, unanswered.
 - Needs UI (deck): Restore from GitHub, backup status line, "last sync failed" notice, DRAFT sentences.
 - Desktop test copy has no Claude sign-in until Destin signs in there (claude auth login).
 
