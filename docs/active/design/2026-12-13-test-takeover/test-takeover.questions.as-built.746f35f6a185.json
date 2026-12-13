@@ -1,0 +1,248 @@
+{
+  "title": "Testing work: where it stands, and how to finish it",
+  "key": "test-takeover-questions",
+  "out": "test-takeover.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "The testing work",
+      "path": "The whole testing project, started 1 November",
+      "headline": "Your goals were: simpler tests, proof the finished app works for real users, and never checking exact wording.",
+      "changed": "I read all 60 of your messages and your answers on 7 decks. Simpler: cut tests that a bigger test already covers. Proof: a real-app walk-through on three computers that blocks a bad release, plus daily and nightly checks. Wording: you judge looks by eye on pictures.",
+      "notice": "Everything below is measured against these three goals. If one is wrong or missing, tell me in the note.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-2",
+      "words": true,
+      "surface": "The testing work",
+      "path": "The whole testing project",
+      "headline": "About half is done, and none of it protects users yet, because it has not been added to the app.",
+      "changed": "Done: about 86,000 lines of tests cut (roughly a quarter), and the walk-through passed once on all three computers. Not done: the daily and nightly checks have never run on their own, some wording checks slipped past the new rule, and nine promises were dropped (listed on later pages).",
+      "notice": "The old chat said goal 3 was finished and the full check passed. Neither is quite true: about 157 wording checks remain, and the newest version has never had the full online check.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "Getting it into the app",
+      "intro": "All the work sits on its own copy of the app that has fallen far behind. These decide how it lands."
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "The testing work",
+      "path": "The separate copy (branch) holding all of it",
+      "headline": "Should I stop cutting tests and put all effort into getting the work into the app?",
+      "today": "The work lives on a separate copy of the app. The main app has moved 449 changes ahead since, and added 110 new tests in the old style.",
+      "checked": "Counted today from the online copies of both, after downloading the latest.",
+      "problem": "Combining the two now hits about 95 clashes, and it gets worse every day. Until it is combined, nothing built here protects anyone: GitHub only runs the daily and nightly checks on the main app.",
+      "proposal": "Stop cutting, catch up with the main app, recheck everything, then ask you to merge. I have already started the catch-up, since every choice needs it.",
+      "options": [
+        {
+          "id": "land-first",
+          "label": "Land it first",
+          "pros": ["Protection starts sooner: the checks begin running the day it lands.", "Stops the clashes from piling up."],
+          "cons": ["Another round of cutting waits, and the last round only saved a little (2 of 8 areas could not shrink)."],
+          "recommended": true
+        },
+        {
+          "id": "keep-cutting",
+          "label": "Keep cutting first",
+          "pros": ["A smaller test suite when it lands."],
+          "cons": ["More clashes every day.", "Each round now saves much less than the early ones did."]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "The testing work",
+      "path": "The separate copy (branch) holding all of it",
+      "headline": "Land everything as one piece, or in several smaller pieces?",
+      "today": "The copy holds three kinds of work: the rebuilt tests, the new safety checks, and real app changes (Install on Start, and about 10 small fixes you'd notice).",
+      "checked": "Read every changed file on the copy today, using a separate reviewer.",
+      "problem": "One big piece is quick but harder to trace if something breaks later. Pieces are cleaner, but the parts depend on each other, so splitting means redoing work.",
+      "proposal": "Land it as one piece after a full recheck and an independent review.",
+      "options": [
+        {
+          "id": "one",
+          "label": "One piece",
+          "pros": ["Lands days sooner.", "No redoing work to separate parts that depend on each other."],
+          "cons": ["If something breaks later, it is harder to tell which part caused it."],
+          "recommended": true
+        },
+        {
+          "id": "split",
+          "label": "Several pieces",
+          "summary": "App changes first, then the safety checks, then the rebuilt tests.",
+          "pros": ["Each piece is easier to check, and to undo."],
+          "cons": ["Several extra days.", "More clashes with the main app each time."]
+        }
+      ]
+    },
+    {
+      "id": "S-3",
+      "words": true,
+      "surface": "Starting a chat",
+      "path": "Welcome screen, Start button",
+      "headline": "The app changes you approved ride along: Install on Start, the first-chat fix, and the walk-through's findings.",
+      "changed": "You approved Install on Start on the 9 December decks, the first-chat fix on 1 December (\"fix here\"), and told me then to fix the walk-through's findings with helpers. They include: Escape closes a web preview, tips no longer cover Close session, and remote access no longer hangs when its port is taken.",
+      "notice": "After landing you'd see these in the next release. I'll list each one in the release notes. One I can't prove until a real run: Install on Start on a computer without Claude Code. I'll run that before asking you to merge.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-3",
+      "page": "Checking how screens look",
+      "intro": "You said on 8 December you didn't know what to look for in the before/after pictures. This decides who does."
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Work board",
+      "path": "Work board, Screens tab (what changed since the last release)",
+      "headline": "Who should judge the before/after pictures of every screen before a release?",
+      "today": "Before a release, a tool photographs every screen on the last release and the new version, and the work board lists the screens that changed. You approved a design where you mark each changed screen Keep or Not this, and the release waits for you.",
+      "checked": "Your 12 November deck answer and your 8 December message; the Keep / Not this buttons were never rebuilt (checked in the work board code today).",
+      "problem": "You said you can't tell what to look for in the pictures. A step you can't judge either gets rubber-stamped or blocks the release.",
+      "proposal": "Independent helpers compare every pair and bring you only real changes, one plain sentence each, with the picture.",
+      "options": [
+        {
+          "id": "helpers",
+          "label": "Helpers judge, you see real changes",
+          "pros": ["Your time goes only to changes that are real.", "Each comes with a sentence saying what changed, so you know what you're looking at."],
+          "cons": ["A helper could wave through a change you'd have cared about."],
+          "recommended": true
+        },
+        {
+          "id": "you",
+          "label": "You approve every changed screen",
+          "summary": "Your 12 November design, as approved.",
+          "pros": ["Nothing ships looking different without your eye on it."],
+          "cons": ["You said you can't judge these pictures.", "Release waits on you every time."]
+        },
+        {
+          "id": "drop",
+          "label": "Drop the step",
+          "pros": ["Nothing to maintain; releases go faster."],
+          "cons": ["A wording or look change could reach users unnoticed, since tests no longer check wording."]
+        }
+      ]
+    },
+    {
+      "id": "P-4",
+      "page": "After it lands",
+      "intro": "Things you asked for that the old chat dropped or never started. These set what's in this work."
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Nightly check",
+      "path": "GitHub, the overnight walk-through",
+      "headline": "How should I decide how often the real-app walk-through runs on its own?",
+      "today": "The walk-through installs the real app on Windows, Mac and Linux and uses it like a new user, talking to the real AI. You chose nightly, \"depending on estimated cost, may increase to once a week or every few days\".",
+      "checked": "Your 12 November deck answer. The old chat promised a cost estimate from 9 November on and never gave one.",
+      "problem": "Each run uses the real AI, which costs money. Without a measured price, there's nothing to set the schedule from.",
+      "proposal": "I measure the cost of one real run from its own record, then bring you a per-month price for nightly, every few days, and weekly.",
+      "options": [
+        {
+          "id": "measure",
+          "label": "Measure, then you pick",
+          "pros": ["You choose from a real number, not a guess."],
+          "cons": ["Nothing runs on a schedule until you've picked, roughly a day after landing."],
+          "recommended": true
+        },
+        {
+          "id": "weekly",
+          "label": "Start weekly now",
+          "pros": ["Protection from day one, at the lowest cost."],
+          "cons": ["A break could sit up to a week before anyone notices."]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "The testing work",
+      "path": "Promises from the old chat",
+      "headline": "Which of these dropped items belong in this work? Pick every one you want; the rest become cards.",
+      "pick": "several",
+      "today": "You asked for each of these between 2 and 12 November. None was started.",
+      "checked": "Matched your deck answers against the code on the copy today.",
+      "problem": "Left unsaid, these get lost again. Doing all of them makes this work much longer.",
+      "proposal": "Pick the ones you want finished here. I'd do them in the order shown.",
+      "options": [
+        {"id": "alerts", "label": "Alerts on your phone", "summary": "A failed daily or nightly check notifies you through the phone alerts you already use, and shows on the work board.", "pros": ["A red check gets seen instead of ignored."], "cons": ["About half a day."]},
+        {"id": "thin", "label": "Fill four thin spots", "summary": "Real user-path tests for reading files from a phone, the backup health check, settings screens and the theme engine.", "pros": ["These are where a bug is most likely to slip through today."], "cons": ["About a day."]},
+        {"id": "pages", "label": "Home and Money page tests", "summary": "Your personal pages' tests move next to that code and run when it changes, as you asked.", "pros": ["They run nowhere today, so a break there goes unseen."], "cons": ["A few hours."]},
+        {"id": "phone", "label": "Pretend-phone trial", "summary": "Try running the phone app on free GitHub machines, as you picked; if it can't work, a checklist for your Flip7 instead.", "pros": ["The phone is the platform that started all this, and it has no automatic check yet."], "cons": ["One to two days, and it may not work."]},
+        {"id": "security", "label": "Security testing plan", "summary": "A written plan for testing security to open-source and company standards, using the walk-through only where it fits.", "pros": ["You asked for it to be robust and standard."], "cons": ["A plan to review, then its own building work. Probably deserves its own chat."]},
+        {"id": "sync", "label": "Note for the sync rebuild", "summary": "A short how-to-test note handed to the sync rebuild session, as you asked.", "pros": ["About an hour."], "cons": ["None worth naming."]}
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "The testing work",
+      "path": "How long the app's checks take while building",
+      "headline": "Should test speed become a measured goal too?",
+      "today": "You said everyday changes must stay \"extremely quick\". Nobody has measured how long the tests take before or after this work.",
+      "checked": "Searched the old chat and the copy today: no timing was ever recorded.",
+      "problem": "94 test files still wait real seconds instead of skipping ahead. That makes every change slower to check, and some tests fail at random when the computer is busy.",
+      "proposal": "Yes: I time the full check before and after, and replace the real waits. No: speed stays as it is."
+    },
+    {
+      "id": "S-4",
+      "words": true,
+      "surface": "The testing work",
+      "path": "The automatic rule against wording checks",
+      "headline": "I'll make the wording rule catch every way a test can check exact words, and fix the ones that slipped past.",
+      "changed": "The rule only catches full sentences written one way. About 157 wording checks written differently got past it, and a few tests still check colours and spacing.",
+      "notice": "You'll see nothing in the app. It means a wording change you approve can't break a test, which was your rule.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "S-5",
+      "words": true,
+      "surface": "The testing work",
+      "path": "Guidance every chat reads",
+      "headline": "I'll write the new testing style into the guidance, so other chats stop adding old-style tests.",
+      "changed": "While this work waited, other chats added 110 tests in the old one-small-file style. Nothing tells them the new way. I'll also save the \"break the code on purpose\" tool, so future cleanups can prove nothing was lost.",
+      "notice": "Nothing visible. Future work keeps the test suite simple instead of growing it back.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-5",
+      "page": "Loose ends",
+      "intro": "Two cleanups."
+    },
+    {
+      "id": "S-6",
+      "words": true,
+      "surface": "The testing work",
+      "path": "Two possible app bugs found while rebuilding tests",
+      "headline": "I'll check and fix the two possible bugs with helpers now, instead of filing them as cards.",
+      "changed": "The old chat suggested filing them, but on 1 December you said to fix findings with helpers unless they're big. The two: the comment watcher may watch a folder it should ignore, and a settings save that fails once may never tell you.",
+      "notice": "If either is real, the fix rides along with this work and goes in the release notes.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "Storage on this computer",
+      "path": "Old photo runs from the screen-comparison tool",
+      "headline": "May I delete the old screen-photo runs and the old picture viewer?",
+      "today": "The comparison tool left four old runs of every-screen photos, about 12 GB, plus an old viewer the work board replaced. You said yes to deleting them on 12 November.",
+      "checked": "Measured the folder today: 16 GB in all. The newest run (3.6 GB) is the one the board uses and stays.",
+      "problem": "The old chat's record disagrees with itself about whether it deleted them. It didn't: they're still there.",
+      "proposal": "Yes deletes the four old runs and the old viewer, and keeps the newest run. Nothing you use reads them. No keeps them."
+    }
+  ]
+}

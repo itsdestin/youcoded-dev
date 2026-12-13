@@ -1,0 +1,102 @@
+{
+ "deck": "test-takeover-questions",
+ "started": "2026-12-13T10:34:48.216Z",
+ "submitted": "2026-12-13T10:39:54Z",
+ "cur": 4,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1797158099488,
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1797158099488,
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1": {
+   "v": "other",
+   "t": 1797158210655,
+   "note": "i still think i need a better understanding of what has been built and what remains before we try to land it. i also want the work to be more complete and better tested/revieiwed/considered before we merge.",
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "one",
+   "t": 1797158210655,
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1797158210655,
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "you",
+   "t": 1797158252583,
+   "seconds": 42,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "measure",
+   "t": 1797158383477,
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "v": "picks",
+   "picks": [
+    "alerts",
+    "thin"
+   ],
+   "t": 1797158383477,
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "yes",
+   "t": 1797158383477,
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "S-4": {
+   "v": "yes",
+   "t": 1797158383477,
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1797158383477,
+   "note": "",
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "S-6": {
+   "v": "yes",
+   "t": 1797158393613,
+   "seconds": 5,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "v": "yes",
+   "t": 1797158393613,
+   "seconds": 5,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T10:32:19Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "c5a3fe49d88efefe27e474798ba4c1c82774a01b",
+  "spec_sha256": "746f35f6a1851831a88d9215a845c967e440a531dd20df1d5a2ccd9ffb8920c3",
+  "spec_dirty": false
+ }
+}
