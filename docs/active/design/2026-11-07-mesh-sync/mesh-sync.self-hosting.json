@@ -1,0 +1,914 @@
+{
+ "title": "The computer that stays on: what I understand, and what I need you to steer",
+ "key": "mesh-self-hosting",
+ "out": "mesh-sync.self-hosting.html",
+ "stage": "design",
+ "images": "images-self-hosting/mesh-sync.self-hosting",
+ "runs": {
+  "today": "runs-self-hosting/today"
+ },
+ "themes": [
+  "light",
+  "midnight"
+ ],
+ "steps": [
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "What you have decided about the computer that stays on: tick what is right, pencil what is wrong",
+   "calls": [
+    {
+     "id": "d1",
+     "call": "The goal is owning your data. The computer that stays on is your own full copy.",
+     "why": "You wanted it to work without a middleman, in the spirit of open source.",
+     "trail": [
+      {
+       "round": "Nov 8",
+       "said": "i think the dream would be for this to be able to function entirely without a central server or host service ... full self-hosting is more in the spirit of opensource"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "call": "It is a whole YouCoded on your own device. It pairs like any device, keeps every chat and file with no limit, can run chats, and catches your other devices up.",
+     "why": "It can read your chats, because it is yours. You said Yes to this.",
+     "trail": [
+      {
+       "round": "Nov 10",
+       "said": "i'd want the self-hosted \"keeper\" or whatever to basically just be its own fully self-contained youcoded instance"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "call": "It lives at home: a computer left on, a Mac mini, or a Raspberry Pi. A rented server was offered and you did not pick it.",
+     "why": "Your choice was \"A device at home\".",
+     "trail": [
+      {
+       "round": "Nov 10",
+       "said": "they may have or buy things like a rasperry pi or have an always-on mac mini or something that could host, in which case they should be allowed to pursue that option"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "call": "Three ways to stay in step, and none is required: the same wifi, your own always-on computer, or our server.",
+     "why": "With none of them, devices catch up whenever two are on together.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "Holds (your note asked whether same-wifi syncing is like getting Tailscale for free)"
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "call": "Our server steps in only while your always-on computer cannot be reached, and you can switch that off. Otherwise it keeps nothing of yours.",
+     "why": "This is how it lowers the load on our server.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "the premise of the super-host offering is that it should allow self hosting and also reduce load/strain on our servers/relay when possible"
+      },
+      {
+       "round": "Nov 13",
+       "said": "You picked: our server holds data only while the always-on computer cannot be reached."
+      }
+     ]
+    },
+    {
+     "id": "d6",
+     "call": "There is no home-made copy of our server. Self-hosting means an always-on computer.",
+     "why": "One thing to explain and set up.",
+     "trail": [
+      {
+       "round": "Nov 12",
+       "said": "You picked: No, self-hosting means running one of your own devices."
+      }
+     ]
+    },
+    {
+     "id": "d7",
+     "call": "Away from home, your devices reach it through our server. Your own routes, like Tailscale or a tunnel, get compared before any is built.",
+     "why": "Our server only passes messages along; it keeps nothing for you.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "i think this is generally fine? though, when we get to it, i will want to better understand the different methods like tailscale vs tunnels"
+      }
+     ]
+    },
+    {
+     "id": "d8",
+     "call": "A chat never changes device by itself. A new chat can start on any device that is on, and the always-on computer is always available.",
+     "why": "You have said this many times.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "Holds."
+      }
+     ]
+    },
+    {
+     "id": "d9",
+     "call": "The release waits for the always-on computer.",
+     "why": "Question 2 below asks this again, because the plan changed after you decided it.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "You picked: the first release waits until it is ready, over the option to follow in a later release."
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "call": "People with one device see nothing extra, and it costs them nothing. Using our server is free at today's limits.",
+     "why": "You said to reopen cost when you start seeing problems.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "for the time being it's just going to be free for everyone at our current fixed limits"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "What is built today, in plain words",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "A windowless version that runs on Linux only, and only in testing.",
+     "why": "Nothing in a normal copy of the app can start it."
+    },
+    {
+     "id": "b2",
+     "call": "You pair it by typing a code into its terminal.",
+     "why": "The matching number is then approved on a device with a screen."
+    },
+    {
+     "id": "b3",
+     "call": "Other devices can send to it through our server without our server keeping anything.",
+     "why": "If it is unreachable and you left our server's help on, our server holds the data until it is back."
+    },
+    {
+     "id": "b4",
+     "call": "The device list already shows the words Always on for such a device.",
+     "why": "But nothing in the app can turn a computer into one."
+    },
+    {
+     "id": "b5",
+     "call": "Missing: any switch or screen, Windows and Mac, staying awake, where a box keeps its key, updating itself, signing in to Claude on a box.",
+     "why": "This is what the questions and drawings below are about."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "Where your words and my plan pull apart",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "You said the release waits for it. When you said that, it meant a box with no screen.",
+     "why": "My plan puts an in-app switch first and the box later. Question 2 asks this again."
+    },
+    {
+     "id": "c2",
+     "call": "You decided computers do not stay awake permanently. An always-on computer must.",
+     "why": "It would be a switch you turn on yourself. Question 3."
+    },
+    {
+     "id": "c3",
+     "call": "Your dream was no middleman. Away from home, messages still pass through our server, which keeps nothing.",
+     "why": "It removes our storage, not the pipe. Questions 5 and 8."
+    },
+    {
+     "id": "c4",
+     "call": "You named a Raspberry Pi and a Mac mini. My plan ships the app switch first.",
+     "why": "Question 1."
+    },
+    {
+     "id": "c5",
+     "call": "You have never answered whether you want several always-on computers, how it updates, or how it is switched off.",
+     "why": "Questions 4, 6 and 7."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "Which comes first: a switch in the app you already have, or a separate box with no screen?",
+   "today": "Nothing in the app turns a computer into the one that stays on. A windowless version exists for Linux, but only for testing, and you would set it up by typing commands.",
+   "problem": "A box with no screen needs commands to install and pair, and a safe place for its key. That is hard for ordinary people, and your release is waiting on this.",
+   "proposal": "Pick which comes first. The other follows.",
+   "checked": "Read from the build on 2026-12-13: the windowless version starts only in test mode and only on Linux.",
+   "options": [
+    {
+     "id": "switch",
+     "label": "A switch in the app",
+     "pros": [
+      "Anyone can do it: no commands, no extra hardware.",
+      "Your own desktop works the day it is built."
+     ],
+     "cons": [
+      "The computer must stay on with YouCoded running in the background.",
+      "Not the Raspberry Pi or Mac mini picture you described."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "box",
+     "label": "A separate box first",
+     "pros": [
+      "The cheap, screenless box you pictured.",
+      "Mostly built already."
+     ],
+     "cons": [
+      "Setup means typing commands, which most people will not do.",
+      "Its key storage, updating and Claude sign-in are still undecided."
+     ]
+    },
+    {
+     "id": "both",
+     "label": "Both before release",
+     "pros": [
+      "The full promise on day one."
+     ],
+     "cons": [
+      "The longest wait, and two things to test.",
+      "Box problems could hold up the switch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "You decided the release waits for the always-on computer. If only the app switch is ready, should it still wait for the box?",
+   "today": "On Nov 14 you chose to wait for it, when it meant a box with no screen. My plan now has the app switch first and the box later.",
+   "problem": "You decided the wait for one thing and the plan changed it to another. I will not guess which you meant.",
+   "proposal": "Say whether the app switch is enough to release.",
+   "checked": "Compared your Nov 14 answer with the plan written Dec 13.",
+   "options": [
+    {
+     "id": "enough",
+     "label": "Release once the switch works",
+     "pros": [
+      "Releases sooner, with your own desktop covering self-hosting at launch.",
+      "The box is tested after real people use the switch."
+     ],
+     "cons": [
+      "The Raspberry Pi picture arrives after launch."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "waitbox",
+     "label": "Still wait for the box",
+     "pros": [
+      "Everything you pictured is there on day one."
+     ],
+     "cons": [
+      "A much later release.",
+      "Problems with the box hold up everyone."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "When the always-on switch is on, should the computer stop itself from going to sleep?",
+   "today": "Today a computer stays awake only while a reply is running, for two hours at most. Closing a laptop lid still puts it to sleep. You decided there is no permanent stay-awake.",
+   "problem": "A sleeping computer cannot catch your phone up, so an always-on computer that sleeps is not always on.",
+   "proposal": "This switch is one you turn on yourself, so it does not undo your rule for everyone else. Pick what it does.",
+   "checked": "Read from your Nov 13 answer and the current build.",
+   "options": [
+    {
+     "id": "plugged",
+     "label": "Awake while plugged in",
+     "pros": [
+      "Works on a desktop all day.",
+      "A laptop on battery still sleeps, so it never drains in a bag."
+     ],
+     "cons": [
+      "A laptop with its lid shut may still sleep, depending on the computer."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "always",
+     "label": "Always awake",
+     "pros": [
+      "Truly always on."
+     ],
+     "cons": [
+      "A laptop could drain its battery or run hot in a bag."
+     ]
+    },
+    {
+     "id": "tell",
+     "label": "Leave sleep alone and say when it will sleep",
+     "pros": [
+      "Changes no computer settings."
+     ],
+     "cons": [
+      "Often off when your phone needs it.",
+      "Easy to turn on and still not work."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "May you have more than one always-on computer?",
+   "today": "The system can already handle several, and nothing in the app asks. Each would keep a full copy of everything.",
+   "problem": "Two copies protect you if one breaks. But each can read everything, and each needs a computer left on.",
+   "proposal": "Pick how many.",
+   "checked": "Read from the build: the device list can mark any number of devices.",
+   "options": [
+    {
+     "id": "several",
+     "label": "As many as you like",
+     "pros": [
+      "No special rules: each is another full copy.",
+      "If one breaks or is off, nothing is lost."
+     ],
+     "cons": [
+      "Each is another computer that can read everything.",
+      "More to look after."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "one",
+     "label": "Only one",
+     "pros": [
+      "Simple to explain."
+     ],
+     "cons": [
+      "Turning on a second must move or refuse.",
+      "No spare if it breaks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "How plainly should we say that away from home, messages still pass through our server?",
+   "today": "Away from home, your devices reach the always-on computer through our server. It cannot read them and does not keep them, but they do pass through it.",
+   "problem": "Calling it self-hosting without saying so would overpromise. The only way around it is a technical setup, like Tailscale or a tunnel.",
+   "proposal": "Pick where we say it. Saying it nowhere is not offered.",
+   "checked": "Read from the design and your Nov 11 and Dec 7 messages.",
+   "options": [
+    {
+     "id": "turnon",
+     "label": "When you turn it on, and on its own page",
+     "pros": [
+      "Honest at the moment you choose.",
+      "Nobody learns it later by surprise."
+     ],
+     "cons": [
+      "One more sentence in the window."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "page",
+     "label": "Only on its own page",
+     "pros": [
+      "The turn-on window stays short."
+     ],
+     "cons": [
+      "Most people will never open the page."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "How should the always-on computer update itself when nobody is looking at it?",
+   "today": "The app downloads updates and waits for you to restart it. A computer left on for days may never be restarted, so it falls behind.",
+   "problem": "Newer devices can refuse to work with an old always-on computer, and it stops catching them up.",
+   "proposal": "Pick when it restarts.",
+   "checked": "Read from the design: a minimum version is enforced between devices.",
+   "options": [
+    {
+     "id": "night",
+     "label": "Quietly at night, never mid-reply",
+     "pros": [
+      "Stays current with no one doing anything.",
+      "Never cuts off a running reply."
+     ],
+     "cons": [
+      "It restarts without being asked."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Waits until you press restart on it",
+     "pros": [
+      "You decide when."
+     ],
+     "cons": [
+      "Likely to be left old."
+     ]
+    },
+    {
+     "id": "remote",
+     "label": "A restart button in Devices, on any of your devices",
+     "pros": [
+      "Control from your phone."
+     ],
+     "cons": [
+      "A new control to build, and it still waits for you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "How do you stop a computer from being the always-on one?",
+   "today": "You can already remove any device from any other device. The device list already says Always on.",
+   "problem": "Switching it off and removing it are different: one keeps the computer paired, the other locks it out.",
+   "proposal": "Pick the controls.",
+   "checked": "Read from the Devices screens as built.",
+   "options": [
+    {
+     "id": "local",
+     "label": "Switch it off on that computer; Remove locks it out",
+     "pros": [
+      "Two clear actions that already mean different things.",
+      "No new control."
+     ],
+     "cons": [
+      "To stop it from your phone you must remove it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "both",
+     "label": "Also a button on any device",
+     "pros": [
+      "Stop it from your phone and keep it paired."
+     ],
+     "cons": [
+      "A new control, and two places to look."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "Should the first release reach it only through our server, with your own routes added later?",
+   "today": "Away from home, your devices reach it through our server. You said that is generally fine, and asked to compare Tailscale, tunnels and opening your router first.",
+   "problem": "Those routes are technical, and each needs an account or router settings. Waiting for the comparison could hold the release.",
+   "proposal": "Pick whether to release without them.",
+   "checked": "Read from your Nov 11 message and the current plan.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Our server first, your own routes later",
+     "pros": [
+      "Works with no setup.",
+      "The comparison is done with real use behind it."
+     ],
+     "cons": [
+      "Away from home, traffic still goes through our server."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "first",
+     "label": "Compare and build your own routes first",
+     "pros": [
+      "Closest to your no-middleman dream."
+     ],
+     "cons": [
+      "Needs accounts or router settings, and a later release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-1",
+   "surface": "Always-on computer",
+   "path": "Settings, Devices, on a computer",
+   "headline": "Where should the switch live?",
+   "notice": "Today there is no switch. The problem: nothing in the app can make a computer the one that stays on. Computer only, since a phone is never the always-on device. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: the device rows",
+     "Settings, Backup & sync: a row with a switch at the right",
+     "Settings: the notice box with two buttons",
+     "The phone keep-syncing window you picked"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "Every part is one the app already has."
+   },
+   "variants": [
+    {
+     "id": "row",
+     "label": "A switch in Devices",
+     "summary": "A switch under your devices. Always there, off until you turn it on.",
+     "crop": "settings/devices#sh-on-row@panel",
+     "risk": "Easy to never notice."
+    },
+    {
+     "id": "card",
+     "label": "A box once you have two devices",
+     "summary": "A box at the top of Devices offers it, with Turn on and Not now.",
+     "crop": "settings/devices#sh-on-card@panel",
+     "risk": "Sits above your devices until you answer."
+    },
+    {
+     "id": "popup",
+     "label": "A small window after pairing",
+     "summary": "The first time a second device joins, a small window asks, like the phone question you picked.",
+     "crop": "settings/devices#sh-on-popup@panel",
+     "risk": "If you press Not now you must find the switch later."
+    }
+   ]
+  },
+  {
+   "id": "S-2",
+   "surface": "Always-on computer",
+   "path": "Settings, Devices, on a computer",
+   "headline": "What should you be told when you turn it on?",
+   "notice": "Today nothing is said. The problem: it keeps a full copy and can read everything, and messages away from home still pass through our server. Three designs for where those sentences live. Computer only. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "The one-job small windows (Remove, Add a device)",
+     "Settings: the notice box",
+     "An explainer page with a back arrow, like Backup & sync"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "You asked for explainer pages with a back arrow."
+   },
+   "variants": [
+    {
+     "id": "inline",
+     "label": "Lines under the switch",
+     "summary": "The switch turns on at once and the three lines show under it.",
+     "crop": "settings/devices#sh-tell-inline@panel",
+     "risk": "Easy to skim past."
+    },
+    {
+     "id": "window",
+     "label": "A small window",
+     "summary": "Pressing the switch opens a window with three short lines, then Turn on or Cancel.",
+     "crop": "settings/devices#sh-tell-window@panel"
+    },
+    {
+     "id": "page",
+     "label": "Its own page",
+     "summary": "A row opens a page with a back arrow: what it does, what it can see, away from home, then the switch.",
+     "crop": "settings/devices#sh-tell-page@panel",
+     "risk": "One more tap to reach the switch."
+    }
+   ]
+  },
+  {
+   "id": "S-3",
+   "surface": "Always-on computer",
+   "path": "Settings, Devices, Add a device",
+   "headline": "How should you pair a box that has no screen?",
+   "notice": "Today you must type commands on the box to pair it. The problem: a box has no screen, so a device that has one must help. This comes after the app switch. Phone first, then computer. All wording is a first draft. The third design needs new building; the first two use what exists.",
+   "reuse": {
+    "from": [
+     "The Add a device window: one job, one button",
+     "Settings, Devices: device rows and buttons",
+     "The matching number check you already approved"
+    ],
+    "new": [
+     "the sentences",
+     "the list of boxes found"
+    ],
+    "note": "The matching-number check is unchanged in every design."
+   },
+   "variants": [
+    {
+     "id": "code",
+     "label": "The code is shown here",
+     "summary": "This screen shows the code. You type it on the box, then check the number matches.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-box-code-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-box-code@panel",
+       "label": "Computer"
+      }
+     ]
+    },
+    {
+     "id": "guide",
+     "label": "Steps first, then the code",
+     "summary": "A short list of what to do on the box comes first. Next shows the code.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-box-guide-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-box-guide@panel",
+       "label": "Computer"
+      }
+     ]
+    },
+    {
+     "id": "web",
+     "label": "The box is found on your network",
+     "summary": "No code to type. The box shows up here and you press Add, then check the number.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-box-web-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-box-web@panel",
+       "label": "Computer"
+      }
+     ],
+     "risk": "Needs new building; works only on the same network."
+    }
+   ]
+  },
+  {
+   "id": "S-4",
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "How should the always-on computer look in your device list?",
+   "notice": "Today its line says Online, Always on, then the kind of computer. The problem: it is easy to miss, and nothing says it is keeping your chats. Phone first, then computer. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: device rows and the status dot",
+     "The small status tag next to a name",
+     "Settings: section headings"
+    ],
+    "new": [
+     "the sentences",
+     "the Always on tag"
+    ],
+    "note": "The first design is what the app already draws."
+   },
+   "variants": [
+    {
+     "id": "plain",
+     "label": "As today",
+     "summary": "Always on sits in the grey line under the name.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-row-plain-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-row-plain@panel",
+       "label": "Computer"
+      }
+     ]
+    },
+    {
+     "id": "pill",
+     "label": "A small tag by the name",
+     "summary": "A quiet tag, Always on, next to the name.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-row-pill-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-row-pill@panel",
+       "label": "Computer"
+      }
+     ],
+     "risk": "A new tag beside the status dot."
+    },
+    {
+     "id": "section",
+     "label": "Its own section",
+     "summary": "A section above the others says it is holding a full copy and when it last caught up.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-row-section-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-row-section@panel",
+       "label": "Computer"
+      }
+     ],
+     "risk": "A heading that most people will never have."
+    }
+   ]
+  },
+  {
+   "id": "S-5",
+   "surface": "Always-on computer",
+   "path": "Settings, Devices, and over your chat",
+   "headline": "How should your other devices tell you the always-on computer cannot be reached?",
+   "notice": "Today nothing says so. The problem: if it is off, your chats still sync through our server, but you cannot tell why it is slower or what is holding them. Every design clears itself when it is back. Phone first, then computer. All wording is a first draft.",
+   "reuse": {
+    "from": [
+     "Settings, Devices: device rows",
+     "Settings: the warning box",
+     "The floating notice that stays until closed"
+    ],
+    "new": [
+     "the sentences"
+    ],
+    "note": "All three are the app's own parts."
+   },
+   "variants": [
+    {
+     "id": "notice",
+     "label": "A notice after an hour",
+     "summary": "A floating notice over your chat once it has been unreachable an hour, with See devices.",
+     "crop": [
+      {
+       "crop": "chat#sh-toast-phone@390x330+0+514",
+       "label": "Phone"
+      },
+      {
+       "crop": "chat#sh-toast@1240x90+100+715",
+       "label": "Computer"
+      }
+     ],
+     "risk": "Gone once closed, even if it is still down."
+    },
+    {
+     "id": "row",
+     "label": "Only in its row",
+     "summary": "The row says it is not reachable and that our server is holding your chats. Nothing else.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-down-row-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-down-row@panel",
+       "label": "Computer"
+      }
+     ],
+     "risk": "You only see it if you open Devices."
+    },
+    {
+     "id": "box",
+     "label": "A box at the top of Devices",
+     "summary": "A warning box above your devices, shown whenever it is unreachable.",
+     "crop": [
+      {
+       "crop": "settings/devices#sh-down-box-phone@panel",
+       "label": "Phone"
+      },
+      {
+       "crop": "settings/devices#sh-down-box@panel",
+       "label": "Computer"
+      }
+     ],
+     "risk": "Shows even when you do not care."
+    }
+   ]
+  },
+  {
+   "id": "E-1",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Settings, Devices",
+   "headline": "Everything else you might notice: tick what is fine, pencil what to change",
+   "calls": [
+    {
+     "id": "e1",
+     "call": "On a phone, Devices shows the always-on computer like any other device. The phone has no switch.",
+     "why": "A phone in a pocket is never the always-on device."
+    },
+    {
+     "id": "e2",
+     "call": "The switch is off until you turn it on, and one-device people never see it.",
+     "why": "Nothing changes for anyone who does not use it."
+    },
+    {
+     "id": "e3",
+     "call": "Our server's help while it is unreachable is on, using the switch you already have.",
+     "why": "Turning it off means devices catch up only when two are on together."
+    },
+    {
+     "id": "e4",
+     "call": "Closing the YouCoded window on the always-on computer keeps it running in the background, with a small icon. Quitting for real is in the icon's menu.",
+     "why": "Today closing the window quits the app, which would silently stop it."
+    },
+    {
+     "id": "e5",
+     "call": "It starts when you log in to the computer. If you log out, it stops.",
+     "why": "Matches how the app starts today."
+    },
+    {
+     "id": "e6",
+     "call": "Turning it on makes it catch up in the background first. The row says it is catching up, then Always on.",
+     "why": "A new copy of everything can take a while."
+    },
+    {
+     "id": "e7",
+     "call": "A warning or notice goes away by itself when the computer is back.",
+     "why": "You never have to dismiss it."
+    },
+    {
+     "id": "e8",
+     "call": "Switching it off on that computer keeps it paired and keeps its copy.",
+     "why": "Removing it is the way to lock it out."
+    },
+    {
+     "id": "e9",
+     "call": "On Linux without a password keeper, the switch refuses and says why.",
+     "why": "You already decided this for the Mesh."
+    },
+    {
+     "id": "e10",
+     "call": "A phone starting a chat while only the always-on computer is on: the chat runs there, and the picker shows it first.",
+     "why": "The chat never moves on its own."
+    }
+   ]
+  },
+  {
+   "id": "K-1",
+   "words": true,
+   "surface": "Always-on computer",
+   "path": "Checks",
+   "headline": "Checks I suggest once the screens are built",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "A fresh reviewer reads the finished screens.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has not seen this conversation reads the changes and your picks, then lists anything that breaks a rule or could surprise you.",
+      "returns": "One status row, and each finding in plain words.",
+      "why": "On: this screen holds your chats on a computer left running."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Every pick is traced to what you decided.",
+     "why": "So nothing is asked twice.",
+     "result": "run",
+     "more": {
+      "does": "Each picked design is matched to your decisions list and earlier answers.",
+      "returns": "One status row.",
+      "why": "On: you do not want to be re-asked."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "A fresh tester tries the screens with no context.",
+     "why": "Catches wording a new person would not follow.",
+     "result": "skip",
+     "more": {
+      "does": "A separate tester uses the screens knowing nothing of the Mesh and says where they got lost.",
+      "returns": "A short list of where they hesitated.",
+      "why": "Off unless you ask for it."
+     }
+    }
+   ]
+  }
+ ]
+}

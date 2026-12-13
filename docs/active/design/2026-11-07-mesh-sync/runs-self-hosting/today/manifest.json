@@ -1,0 +1,818 @@
+[
+  {
+    "name": "settings/devices#sh-box-code-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-code-phone/light.png",
+    "ms": 1581,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 293,
+      "w": 374,
+      "h": 259
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-code-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-code-phone/midnight.png",
+    "ms": 1612,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 293,
+      "w": 374,
+      "h": 259
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-code",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-code/midnight.png",
+    "ms": 1619,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 311,
+      "w": 420,
+      "h": 279
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-card",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-card/light.png",
+    "ms": 1624,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 156,
+      "w": 420,
+      "h": 588
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-row",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-row/light.png",
+    "ms": 1658,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 168,
+      "w": 420,
+      "h": 564
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-popup",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-popup/midnight.png",
+    "ms": 1678,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 550,
+      "y": 314,
+      "w": 340,
+      "h": 271
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-window",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-window/light.png",
+    "ms": 1699,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 550,
+      "y": 269,
+      "w": 340,
+      "h": 361
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-window",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-window/midnight.png",
+    "ms": 1728,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 550,
+      "y": 269,
+      "w": 340,
+      "h": 361
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-inline",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-inline/light.png",
+    "ms": 1730,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 156,
+      "w": 420,
+      "h": 588
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-row",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-row/midnight.png",
+    "ms": 1746,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 168,
+      "w": 420,
+      "h": 564
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-inline",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-inline/midnight.png",
+    "ms": 1749,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 156,
+      "w": 420,
+      "h": 588
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-page",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-page/midnight.png",
+    "ms": 1794,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 241,
+      "w": 420,
+      "h": 418
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-card",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-card/midnight.png",
+    "ms": 1803,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 156,
+      "w": 420,
+      "h": 588
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-on-popup",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-on-popup/light.png",
+    "ms": 1812,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 550,
+      "y": 314,
+      "w": 340,
+      "h": 271
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-code",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-code/light.png",
+    "ms": 1820,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 311,
+      "w": 420,
+      "h": 279
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-tell-page",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-tell-page/light.png",
+    "ms": 1828,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 241,
+      "w": 420,
+      "h": 418
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-guide",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-guide/light.png",
+    "ms": 1782,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 325,
+      "w": 420,
+      "h": 251
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-web",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-web/midnight.png",
+    "ms": 1753,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 324,
+      "w": 420,
+      "h": 253
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-guide",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-guide/midnight.png",
+    "ms": 1845,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 325,
+      "w": 420,
+      "h": 251
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-web",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-web/light.png",
+    "ms": 1826,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 324,
+      "w": 420,
+      "h": 253
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-pill",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-pill/midnight.png",
+    "ms": 1707,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 220,
+      "w": 420,
+      "h": 461
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-plain",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-plain/midnight.png",
+    "ms": 1783,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 220,
+      "w": 420,
+      "h": 460
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-pill",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-pill/light.png",
+    "ms": 1730,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 220,
+      "w": 420,
+      "h": 461
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-plain",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-plain/light.png",
+    "ms": 1849,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 220,
+      "w": 420,
+      "h": 460
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-guide-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-guide-phone/midnight.png",
+    "ms": 2015,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 297,
+      "w": 374,
+      "h": 251
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-guide-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-guide-phone/light.png",
+    "ms": 2172,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 297,
+      "w": 374,
+      "h": 251
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-web-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-web-phone/light.png",
+    "ms": 2353,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 306,
+      "w": 374,
+      "h": 233
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-pill-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-pill-phone/light.png",
+    "ms": 2258,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 193,
+      "w": 374,
+      "h": 457
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-pill-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-pill-phone/midnight.png",
+    "ms": 2309,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 193,
+      "w": 374,
+      "h": 457
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-plain-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-plain-phone/light.png",
+    "ms": 2444,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 194,
+      "w": 374,
+      "h": 456
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-box-web-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-box-web-phone/midnight.png",
+    "ms": 2475,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 306,
+      "w": 374,
+      "h": 233
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-plain-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-plain-phone/midnight.png",
+    "ms": 2495,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 194,
+      "w": 374,
+      "h": 456
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-section",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-section/light.png",
+    "ms": 1960,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 204,
+      "w": 420,
+      "h": 492
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-row",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-row/midnight.png",
+    "ms": 1866,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 212,
+      "w": 420,
+      "h": 476
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-row",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-row/light.png",
+    "ms": 1883,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 212,
+      "w": 420,
+      "h": 476
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-section",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-section/midnight.png",
+    "ms": 2121,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 204,
+      "w": 420,
+      "h": 492
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-section-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-section-phone/light.png",
+    "ms": 2297,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 178,
+      "w": 374,
+      "h": 488
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-box",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-box/light.png",
+    "ms": 2161,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 174,
+      "w": 420,
+      "h": 551
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-box",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-box/midnight.png",
+    "ms": 2051,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 510,
+      "y": 174,
+      "w": 420,
+      "h": 551
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-row-section-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-row-section-phone/midnight.png",
+    "ms": 2373,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 178,
+      "w": 374,
+      "h": 488
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-row-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-row-phone/midnight.png",
+    "ms": 2297,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 177,
+      "w": 374,
+      "h": 489
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-row-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-row-phone/light.png",
+    "ms": 2456,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 177,
+      "w": 374,
+      "h": 489
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-box-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-box-phone/light.png",
+    "ms": 1951,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 148,
+      "w": 374,
+      "h": 548
+    },
+    "parts": []
+  },
+  {
+    "name": "settings/devices#sh-down-box-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/settings/devices#sh-down-box-phone/midnight.png",
+    "ms": 1978,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 8,
+      "y": 148,
+      "w": 374,
+      "h": 548
+    },
+    "parts": []
+  },
+  {
+    "name": "chat#sh-toast",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/chat#sh-toast/midnight.png",
+    "ms": 2341,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 0,
+      "w": 1420,
+      "h": 900
+    },
+    "parts": []
+  },
+  {
+    "name": "chat#sh-toast",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/chat#sh-toast/light.png",
+    "ms": 2392,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 0,
+      "w": 1420,
+      "h": 900
+    },
+    "parts": []
+  },
+  {
+    "name": "chat#sh-toast-phone",
+    "theme": "light",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/chat#sh-toast-phone/light.png",
+    "ms": 2533,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 0,
+      "w": 370,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "chat#sh-toast-phone",
+    "theme": "midnight",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/64-mesh-sync-build/docs/active/design/2026-11-07-mesh-sync/runs-self-hosting/today/chat#sh-toast-phone/midnight.png",
+    "ms": 2489,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 10,
+      "y": 0,
+      "w": 370,
+      "h": 844
+    },
+    "parts": []
+  }
+]
