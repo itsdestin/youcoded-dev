@@ -176,3 +176,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
 - youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
 - youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
+- youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
