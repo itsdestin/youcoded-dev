@@ -1245,7 +1245,7 @@ print(p)`;
       assert.equal(await c.evaluate("document.querySelectorAll('.attcard .markable').length"), 0, 'nothing is drawn on inside the card');
       await c.evaluate("document.querySelector('.attcard .atttile').click()"); await sleep(300);
       assert.equal(await c.evaluate("document.querySelectorAll('.viewer .lbbox.markable img').length"), 1, 'a tile opens the picture window');
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'Before', 'the title is the picture\'s short name');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').firstChild.textContent"), 'Before', 'the title is the picture\'s short name');
       assert.ok((await c.evaluate("document.querySelector('.viewer .vabout').textContent")).length > 5, 'the row it belongs to is described once, in the strip');
       // Destin, 2026-12-13: "remove 'true size' and make the side panel collapsible so the image fits/scales to the whole
       // window when panel collapsed". The picture fills its area along one side, nothing scrolls, and hiding the strip widens it.
@@ -1265,7 +1265,7 @@ print(p)`;
       assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'and comes back');
       assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Before*,After');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[1].click()"); await sleep(150);
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'After', 'the switch shows the other picture in the same popup');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').firstChild.textContent"), 'After', 'the switch shows the other picture in the same popup');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[0].click()"); await sleep(150);
       assert.equal(await c.evaluate("document.querySelector('.viewer .varm').hidden"), true, 'with a mouse there is no extra button: any drag draws');
       // An area dragged on the picture in the window: its comment box sits beside the picture.
@@ -1308,7 +1308,8 @@ print(p)`;
     } finally { await c.close(); }
     const saved = JSON.parse(readFileSync(spec.replace(/\.json$/, '.answers.json'), 'utf8'));
     assert.equal(saved.answers['Q-9'].marks[0].text, 'too cramped');
-    assert.ok(saved.answers['Q-9'].marks[0].w > 30 && saved.answers['Q-9'].marks[0].h > 30, JSON.stringify(saved.answers['Q-9'].marks[0]));
+    // WHY 15 not 30: the picture now fills its card's width (Destin), so the same 160px drag covers a smaller share of it.
+    assert.ok(saved.answers['Q-9'].marks[0].w > 15 && saved.answers['Q-9'].marks[0].h > 15, JSON.stringify(saved.answers['Q-9'].marks[0]));
     assert.deepEqual(saved.answers['K-1'].changes, { sound: 'play the chime' });
     assert.equal(saved.answers['K-1'].marks[0].pic, 'row sound before', 'an area on a row picture is named for its row and which picture');
     assert.equal(saved.answers['K-1'].marks[0].text, 'the old one');
@@ -2116,8 +2117,8 @@ def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zl
 row = b'\\x00' + b'\\x40\\x60\\x80' * 400
 png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
 for n in ('a.png', 'b.png'): open(os.path.join(os.path.dirname(p), n), 'wb').write(png)
-opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'caption': 'On hover.'},
-        {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'caption': 'Always shown.'}]
+opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'shows': 'proposed', 'caption': 'On hover.'},
+        {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'shows': 'proposed', 'caption': 'Always shown.'}]
 given = {'v': 'pick', 'pick': 'b', 'marks': [{'pic': 'option a', 'x': 10, 'y': 10, 'w': 30, 'h': 30, 'text': 'too busy'}]}
 old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True, 'options': opts, 'answered': [{'round': 'Round 1', 'given': given}]}
 new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
@@ -2165,7 +2166,7 @@ def png(name, w, h):
     open(os.path.join(os.path.dirname(p), name), 'wb').write(data)
 png('strip.png', 1400, 300); png('normal.png', 400, 300)
 raw['grows'] = True; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png'}]}
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png', 'shows': 'today'}]}
 steps = []
 for i in range(1, 13):
     steps.append({'id': 'P-%d' % i, 'page': 'Page %d' % i, 'intro': 'Intro.', 'stage': 'design'})

@@ -35,7 +35,8 @@
   // is still found and is not pruned; `folded` lists the pages it holds.
   const foldDone = pages => {
     const done = pages.filter(p => !needsHim(p)), rest = pages.filter(needsHim);
-    if (!done.length) return rest;
+    // One finished page alone stays a page of its own: folding it would only rename it "Answered earlier" and hide its title. Two or more fold.
+    if (done.length < 2) return [...done, ...rest];
     const folded = { id: done[0].id, title: 'Answered earlier', intro: '', stage: done[0].stage, folded: done,
       steps: done.flatMap(p => p.steps), handled: done.flatMap(p => p.handled || []) };
     return [folded, ...rest];
