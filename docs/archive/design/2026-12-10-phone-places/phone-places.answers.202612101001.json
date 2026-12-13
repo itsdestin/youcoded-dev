@@ -1,0 +1,57 @@
+{
+ "deck": "phone-places",
+ "started": "2026-12-10T09:52:54.758Z",
+ "submitted": "2026-12-10T10:01:15Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "v": "other",
+   "t": 1796896874156,
+   "note": "dont like this. i think all of these should be styled after the youcoded/session menu page with similar buttons and top header spacing/margins/font size/etc. also want to update settings page so the header spacing/font size more closely resembles the youcoded tab",
+   "seconds": 125,
+   "theme": "golden-sunbreak"
+  },
+  "U-8": {
+   "v": "yes",
+   "t": 1796896874156,
+   "seconds": 125,
+   "theme": "golden-sunbreak"
+  },
+  "U-9": {
+   "v": "yes",
+   "t": 1796896874156,
+   "seconds": 125,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "back-only",
+   "t": 1796896874156,
+   "seconds": 125,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-10T09:22:13Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "439a6985b4b773bd66d5293099db295e57280cb3",
+  "spec_sha256": "fa4a7165d8be3e1d0595a5cbdb77c84993ff92642f205c824894c1ed393d7364",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "U-7",
+   "D-1",
+   "U-8",
+   "U-9",
+   "Q-4"
+  ]
+ }
+}

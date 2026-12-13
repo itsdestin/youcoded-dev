@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built on session/90-pages-finish: runner, both engines, page button, propose from chat, real Delete page; reviewed and tried in a dev copy
-Next: When the app design kit (card 150) exists, rebuild the Pages kit from its approved examples and reusable pieces, so Page guidance is tied to the real app UI (Destin, design-guidance deck, 2026-11-18).
-Blocked: step 4 build waits on that deck.
+Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
+Next: Destin answers the five drawn screens; then build them, the assistant skill part, the real GitHub tests (need his yes), a phone device run for the wall, then the after-build walkthrough
+Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 

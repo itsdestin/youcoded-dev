@@ -16,3 +16,6 @@ Next: plan it.
 Blocked: nothing.
 
 Chats
+
+From the market gap review (2026-12-05)
+Comes after read-aloud (G28). Later step: a fully offline loop, nothing leaving the device, as its own project (G31). Also: showing the assistant your camera or screen live (L-3). Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).

@@ -10,7 +10,7 @@ why: Destin 2026-10-24 (pages-finish-2 deck): 'want to look into other marketpla
 ---
 Progress
 Done: nothing yet.
-Next: wait until Pages steps 4-6 are settled, then plan publishing without a GitHub account, saved versions and copies, and the AI reviewer.
+Next: Scope narrowed 2026-12-03: Destin moved private sharing, forks (Create your own), updates that keep your changes and programs in shared pages INTO #90 step 6. What stays here: publishing without a GitHub account, Suggest to the author, the variants view, the AI reviewer; these overlap the marketplace rebuild (session/marketplace-update-faults), which owns them per the boundary document on session/90-pages-finish.
 Blocked: nothing; it waits on the Pages foundation (card 90).
 
 Chats

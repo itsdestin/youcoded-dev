@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: Built on session/89-iphone-app: a native iPhone shell (Swift) around the desktop's own engine and page, like Android. A cloud Mac builds it and starts it in an iPhone simulator (setup screens, taps, typing all pass). On this computer, under iPhone-like conditions, a full conversation works. iPhone-only handling: no program installs at setup, Claude Code reads 'Needs a computer', no shell tool, in-app file search, marketplace installs without git, no update notice.
-Next: Put it on a real iPhone through TestFlight (workflow ios-testflight.yml is ready): needs the app created in App Store Connect and the Apple signing credentials allowed for it. Then a phone test. Later: teach the counting service 'ios'; let Mesh accept the iPhone's Keychain; resolve three small overlaps when the automations branch lands.
+Done: 2026-12-12: phone sweep (~35 screens); fixes: Backup & sync hidden on iPhone (card #352), skills list, Permissions row; caught up with master; Mesh/Automations reviewed for iPhone (docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md on the session branch)
+Next: Install cable build 11 when the phone is plugged in; DeepSeek preselect check; deck of visible changes; public copy. Lands BEFORE Mesh (#64) and Automations (#61/#90) — Destin 2026-12-12; those branches handle the iPhone gaps listed in docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats

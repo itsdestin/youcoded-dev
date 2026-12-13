@@ -21,6 +21,7 @@ Blocked: Automatic device choice for scheduled jobs may depend on card 61 (Agent
 See also #119: Reaching your computer through a YouCoded account without Tailscale (119) is part of the same long-term Mesh and Cloud idea as 64.
 
 Chats
+- 2026-12-12 session/64-mesh-sync-build: chat started
 - 2026-11-14 session/64-mesh-sync-build: chat started
 
 From the old roadmap (native-harness › sessions, status parked, seen on all, last checked 2026-09-08)

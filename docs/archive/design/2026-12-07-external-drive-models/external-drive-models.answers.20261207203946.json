@@ -1,0 +1,161 @@
+{
+ "deck": "external-drive-models",
+ "started": "2026-12-07T20:35:50.984Z",
+ "submitted": "2026-12-07T20:39:46Z",
+ "cur": 4,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "ask": true,
+    "folders": true,
+    "target": true,
+    "unplug": true,
+    "delete": true,
+    "where": true
+   },
+   "t": 1796675767497,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "A-2": {
+   "ok": {
+    "s1": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1796675818881,
+   "marks": [
+    {
+     "pic": "row s2",
+     "x": 12.6,
+     "y": 48.7,
+     "w": 31,
+     "h": 24.5,
+     "text": "can we move this to the righthand side of the card"
+    }
+   ],
+   "v": "other",
+   "seconds": 51,
+   "theme": "devils-garden"
+  },
+  "A-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true
+   },
+   "t": 1796675836130,
+   "v": "yes",
+   "seconds": 17,
+   "theme": "devils-garden"
+  },
+  "A-4": {
+   "ok": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "n1": true,
+    "n2": true,
+    "n3": true,
+    "n4": true,
+    "n5": true
+   },
+   "t": 1796675877283,
+   "v": "yes",
+   "seconds": 41,
+   "theme": "devils-garden"
+  },
+  "A-6": {
+   "ok": {
+    "w1": true,
+    "w2": true,
+    "w4": true
+   },
+   "t": 1796675985387,
+   "v": "other",
+   "changes": {
+    "w3": "any other ways we can optimize/improve the drive search and prevent/reduce performance hits?"
+   },
+   "seconds": 27,
+   "theme": "devils-garden"
+  },
+  "A-7": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true
+   },
+   "t": 1796675985387,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "devils-garden"
+  },
+  "A-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 27,
+   "theme": "devils-garden",
+   "t": 1796675985387
+  },
+  "A-8": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 27,
+   "theme": "devils-garden",
+   "t": 1796675985387
+  }
+ },
+ "built": {
+  "at": "2026-12-07T11:21:07Z",
+  "branch": "session/333-external-drive-models",
+  "commit": "97dfc7e92b8c157bb9e8bcc79f91800773728325",
+  "spec_sha256": "e2147ab0e597320c096649e8e7b1099132fae4d09628c104613205e241d4be10",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "S-7",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7",
+   "A-8"
+  ]
+ }
+}

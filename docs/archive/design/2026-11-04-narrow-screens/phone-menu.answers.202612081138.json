@@ -1,0 +1,74 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-08T11:30:14.512Z",
+ "submitted": "2026-12-08T11:38:58Z",
+ "cur": 0,
+ "answers": {
+  "R2-1": {
+   "ok": {
+    "tiles": true,
+    "logo": true,
+    "frost": true,
+    "form": true,
+    "model": true,
+    "dots": true,
+    "name": true
+   },
+   "t": 1796729937041,
+   "v": "yes",
+   "seconds": 174,
+   "theme": "devils-garden"
+  },
+  "R2-2": {
+   "note": "all of these mess up the dot spacing. the dots were supposed to be much closer to the text, we had decided on this a few rounds ago.",
+   "t": 1796729937041,
+   "v": "other",
+   "seconds": 174,
+   "theme": "devils-garden"
+  },
+  "N-3": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1796729937041,
+   "note": "i think a different/new \"details\" button that just opens our session details menu for that session (like the one used on desktop for close session menu/session details status bar chip",
+   "seconds": 174,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-08T11:28:56Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "7c78289a31a41a50db2b495b4cae421901aa7be2",
+  "spec_sha256": "94691cca03809b50c3f631fdb1e1b71e03fe050f26eee525fba201f13e126df0",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-5",
+   "N-1",
+   "D-3",
+   "D-4",
+   "N-2",
+   "N-4",
+   "R2-1",
+   "R2-2",
+   "N-3"
+  ]
+ },
+ "pageNotes": {
+  "PD-3": "i'd like to change \"inactive\" to \"idle\" everywhere it appears. "
+ }
+}
