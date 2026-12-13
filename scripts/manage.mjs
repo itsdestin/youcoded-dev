@@ -27,7 +27,9 @@ import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import { releaseFacts } from './release-view.mjs';
+import { loadForBoard, applyUpdate } from './shoot/what-changed/decisions.mjs';
 import { loadLines } from './release-lines.mjs';
+import { checkFacts, CHECK_GH_CALLS } from './check-alerts.mjs';
 import { loadCards, neededBy, setStage, deleteCards, combineCards, STAGES, STAGE_WORD, SHIPPED } from './cards.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -41,22 +43,25 @@ const TYPES = { '.png': 'image/png', '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg'
 
 /** Build the full page from the cards. Cached until a card file changes. */
 let cache = { key: '', html: '' };
-export function buildPage(root, { pageMode = false, tidy = null, release, changes = null } = {}) {
+export function buildPage(root, { pageMode = false, tidy = null, release, changes = null, checks } = {}) {
   const dir = path.join(root, 'cards');
   // WHY read here, before the cache check (Destin, 2026-11-11): "Since the last release" must be worked out every time the
   // page is drawn, so a new release tag or a newly merged change can never hide behind a cached page. `release` is passed
   // in by the tests; otherwise it is read from the app folder (a tiny GitHub check, then git).
+  // WHY asked here too (Destin, 2026-12-13): a failed nightly or daily check shows at the top of Today. A caller that passes its own
+  // `release` (the tests) is not asking GitHub, so no check is asked either unless it passes `checks`.
+  checks ??= release === undefined ? checkFacts((cmd, args) => sh(cmd, args, root)) : { failed: [], unknown: 0 };
   release ??= releaseFacts(path.join(workspaceOf(root), 'youcoded'), loadCards(root), { lines: loadLines(root) });
   // WHY the drawing code is in the key too (Destin, 2026-11-12: "how can i judge your work if i cant see it"): a long-running
   // copy of the board kept serving the page it drew before a style fix, so a refresh showed nothing new.
   const code = fs.readdirSync(PAGE_DIR).filter(f => /\.(py|css|json)$/.test(f)).map(f => f + fs.statSync(path.join(PAGE_DIR, f)).mtimeMs).join('|');
-  const key = (changes ? 'changes|' + changes + '|' : '') + 'code|' + code + '|rel|' + JSON.stringify(release) + '|' + (pageMode ? 'page|' : '') + 'tidy|' + JSON.stringify(tidy) + '|' + (fs.existsSync(dir) ? fs.readdirSync(dir).map(f => f + fs.statSync(path.join(dir, f)).mtimeMs).join('|') : '');
+  const key = (changes ? 'changes|' + changes + '|' : '') + 'code|' + code + '|rel|' + JSON.stringify(release) + '|chk|' + JSON.stringify(checks) + '|' + (pageMode ? 'page|' : '') + 'tidy|' + JSON.stringify(tidy) + '|' + (fs.existsSync(dir) ? fs.readdirSync(dir).map(f => f + fs.statSync(path.join(dir, f)).mtimeMs).join('|') : '');
   if (key === cache.key && cache.html) return cache.html;
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'manage-page-'));
   try {
     // WHY no guessed "Working" in page mode (Destin, plan deck S-3): inside YouCoded the page asks the app which
     // chats are open right now, so a branch saved in the last day must not pass for a chat that is working
-    fs.writeFileSync(path.join(tmp, 'cards.json'), JSON.stringify({ ...cardsPayload(root, { guessWorking: !pageMode }), ...(tidy ? { tidy } : {}), release }));
+    fs.writeFileSync(path.join(tmp, 'cards.json'), JSON.stringify({ ...cardsPayload(root, { guessWorking: !pageMode }), ...(tidy ? { tidy } : {}), release, checks }));
     execFileSync('python3', [path.join(PAGE_DIR, 'build.py'), '--cards-json', path.join(tmp, 'cards.json'), '--out', path.join(tmp, 'page.html'), ...(pageMode ? ['--page-mode'] : []), ...(changes ? ['--changes', changes] : [])], { cwd: PAGE_DIR, stdio: ['ignore', 'pipe', 'pipe'] });
     cache = { key, html: fs.readFileSync(path.join(tmp, 'page.html'), 'utf8') };
     return cache.html;
@@ -127,6 +132,8 @@ export const LIVE_GH_CALLS = ['youcoded-dev', 'youcoded'].flatMap((repo) => [
   ['gh', ['pr', 'list', '-R', `itsdestin/${repo}`, '--state', 'open', '--limit', '100', '--json', 'number,headRefName,statusCheckRollup,reviewDecision']],
   ['gh', ['pr', 'list', '-R', `itsdestin/${repo}`, '--state', 'merged', '--limit', '200', '--json', 'number,headRefName,mergedAt,title']],
 ]);
+
+export { CHECK_GH_CALLS };
 
 /** The main workspace folder (where youcoded/ lives), even when root is a session worktree. */
 function workspaceOf(root) {
@@ -286,6 +293,13 @@ export function makeServer(root, { useGit = true, tidy = false, changes = null }
         if (!file.startsWith(path.resolve(base) + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return send(404, { error: 'Not found.' });
         res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'max-age=3600' });
         return fs.createReadStream(file).pipe(res);
+      }
+      // WHY here and before the cards branch (Destin, 2026-12-13: every changed screen gets Keep / Not this and the release
+      // waits): the Screens tab saves its answers into the run folder (decisions.json), never into the cards or git.
+      if (req.url === '/api/decisions') {
+        if (!changes) return send(404, { error: 'No run is open. Start the board with a what-changed run (scripts/shoot/what-changed/answer.mjs).' });
+        if (req.method === 'GET') return send(200, loadForBoard(changes));
+        if (req.method === 'POST') return send(200, applyUpdate(changes, await readBody(req)));
       }
       if (req.method === 'GET' && req.url === '/api/cards') { if (useGit) pull(root); return send(200, cardsPayload(root)); }
       if (req.method !== 'POST') return send(404, { error: 'Not found.' });

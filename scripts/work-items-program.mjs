@@ -25,7 +25,7 @@ import zlib from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setStage, deleteCards, combineCards, setPaused, loadCards, STAGE_WORD } from './cards.mjs';
 import { workspaceOf, masterHasCards, masterCopy, onMaster } from './cards-master.mjs';
-import { buildPage, PAGE_DIR, prefetch, prefetched, LIVE_GH_CALLS } from './manage.mjs';
+import { buildPage, PAGE_DIR, prefetch, prefetched, LIVE_GH_CALLS, CHECK_GH_CALLS } from './manage.mjs';
 import { execFileSync } from 'node:child_process';
 import { scan } from './prune-worktrees.mjs';
 import { tryAcquireLock } from './lib/lock.mjs';
@@ -174,7 +174,7 @@ export function handle(root, req) {
         if (waited) { try { const html = fs.readFileSync(file, 'utf8'); dropDrawLock(); return pack(html); } catch { /* the first failed: draw here */ } }
         try {
           // WHY start GitHub first: its six answers arrive while the git work below runs, not after it
-          const asked = prefetch([...LIVE_GH_CALLS, ...TIDY_GH_CALLS], workspaceOf(root));
+          const asked = prefetch([...LIVE_GH_CALLS, ...TIDY_GH_CALLS, ...CHECK_GH_CALLS], workspaceOf(root));
           const r = readRoot(root);
           await asked;
           const html = buildPage(r, { pageMode: true, tidy: tidyFacts(root, loadCards(r), { cacheScan: true }) });

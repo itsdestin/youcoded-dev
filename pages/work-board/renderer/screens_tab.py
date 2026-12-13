@@ -125,7 +125,9 @@ def change_meta(changes):
     """What the page script needs to name the two sides: the release's label and the themes photographed."""
     if not changes: return None
     lbl = changes['before']['label']
-    return dict(release=re.sub(r'^v', '', lbl), themes=changes['themes'], tile=changes.get('tileTheme'))
+    # WHY the failed count here: a picture that was not taken has no tile, so the tab cannot find it by walking its tiles
+    failed = sum(1 for by in changes.get('screens', {}).values() if any(t.get('status') == 'failed' for t in by.values()))
+    return dict(release=re.sub(r'^v', '', lbl), themes=changes['themes'], tile=changes.get('tileTheme'), failed=failed)
 
 # ---------------------------------------------------------------------------------------- build
 def build(here, names, place_of, desc, efforts, release_pats, questions, matches, pics=None, changes=None):
@@ -212,7 +214,8 @@ def head_controls(tip, changes=None, work=True):
     # idea in two different controls, one of them hard to find); pressed together they show both.
     meta = change_meta(changes)
     if meta: pills += (f'<button class="fchip" data-f="since" aria-pressed="false" data-tip="{T("scr.since")}">Changed since {E(meta["release"])}</button>'
-                       f'<button class="fchip" data-f="new" aria-pressed="false" data-tip="{T("scr.new")}">New since {E(meta["release"])}</button>')
+                       f'<button class="fchip" data-f="new" aria-pressed="false" data-tip="{T("scr.new")}">New since {E(meta["release"])}</button>'
+                       f'<button class="fchip" data-f="todo" aria-pressed="false" data-tip="{T("scr.todo")}" hidden>Not answered</button>')
     opts = '<option value="">Show me… (every screen)</option>' + ''.join(f'<option value="{i}">{E(q)}</option>' for i, q in enumerate(SHOW_ME))
     return f'''<div class="lensbar sbar">
   <input class="field" id="sq" type="search" placeholder="Find a screen" aria-label="Find a screen" data-tip="{T('scr.search')}">
@@ -323,6 +326,11 @@ button.cmpwell{cursor:zoom-in} button.cmpwell:focus-visible{outline:2px solid va
 .hl.hot{outline:2px solid var(--accent);outline-offset:2px}
 .hl.quiet{opacity:0} .hl.quiet.hot{opacity:1}
 .dialog.wide{max-width:min(1600px,96vw)}
+/* Keep / Not this: the guide's popup buttons, filled one at the right; the note field sits before them */
+.decide{display:flex;gap:8px;align-items:center;flex:1 1 320px;justify-content:flex-end}
+.decnote{flex:1 1 160px;max-width:320px;min-width:120px}
+.decide .btn[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px}
+.badge.okb{color:var(--status-ok)} .badge.nob{color:var(--status-error)}
 .sstrip.places button{width:150px} .sstrip.places button span:last-child{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;line-height:1.25;min-height:2.5em}
 .cmplist{display:flex;flex-direction:column;gap:6px}
 .cmplist .sechead{margin-bottom:2px}
@@ -361,7 +369,7 @@ const T=k=>esc(TIP[k]||'');
 function pathText(g){return g.crumbs.map(c=>c.w).join(' › ')}
 // WHY: Popups and Menus widen each other (either kind); every other pill narrows (Popups AND Phone)
 function pass(g){
-  const fam={};S.f.forEach(f=>{const k=f.startsWith('kind:')?'kind':f==='new'?'since':f;(fam[k]=fam[k]||[]).push(f)});
+  const fam={};S.f.forEach(f=>{if(f==='todo')return;const k=f.startsWith('kind:')?'kind':f==='new'?'since':f;(fam[k]=fam[k]||[]).push(f)});
   for(const k in fam){if(!fam[k].some(f=>f.startsWith('kind:')?g.kind===f.slice(5):f==='work'?g.work.length>0:f==='since'?g.since==='changed':f==='new'?g.newn>0:g.fl[f]))return false}
   if(S.ask!==null&&!g.q.includes(S.ask))return false;
   if(S.only&&!S.only.ids.has(g.id))return false;
@@ -415,15 +423,20 @@ function sRender(){const list=SG.filter(pass);VIS=list.slice().sort((a,b)=>PLACE
   const H=hunt(),nNew=list.filter(g=>g.newn===g.states.length).length;
   const lead=nv?(NVIS.length?`${NVIS.length===1?'1 thing is':NVIS.length+' things are'} new since ${CM.release}: it could not show ${NVIS.length===1?'it':'them'} at all.${NVIS.length>1?' Each tile is one of them.':''}`:`Nothing is new since ${CM.release}.`)
     :H==='new'?`${n} screens can show something ${CM.release} could not${nNew?` (${nNew} of them are whole new screens)`:': each is an older screen with new situations, listed on its tile'}.`
-    :cv?`${CVIS.length===1?'1 thing looks':CVIS.length+' things look'} different since ${CM.release}. Nothing here needs approving: open each one and check it is a change you wanted. If it is not, press "Ask the assistant about it"${(w=>w&&CVIS.length>1?`: ${w} show${w===1?'s':''} up in several places, the rest are on one screen each`:'')(CVIS.filter(ci=>CL[ci].type==='wide').length)}.${NQUIET?` Left out: ${NQUIET} situations whose only difference is too small to see or is sample data (a clock, a spinner).`:''}`
+    :cv?`${CVIS.length===1?'1 thing looks':CVIS.length+' things look'} different since ${CM.release}. ${DEC.ok?'Open each one and press Keep if it is a change you wanted, or Not this if it is not':'Open each one and check it is a change you wanted. If it is not, press "Ask the assistant about it"'}${(w=>w&&CVIS.length>1?`: ${w} show${w===1?'s':''} up in several places, the rest are on one screen each`:'')(CVIS.filter(ci=>CL[ci].type==='wide').length)}.${DEC.ok?' The release waits until every one is answered.':''}${NQUIET?` Left out: ${NQUIET} situations whose only difference is too small to see or is sample data (a clock, a spinner).`:''}`
     :H==='changed'?`${n} screens look different from ${CM.release}.`
     :(n===SG.length?'All '+n+' screens':n+' of '+SG.length+' screens')+', grouped by where they are in the app.';
-  $('#scount').textContent=lead+(nb?` ${nb} more could not be compared, because ${CM.release} cannot show them.`:'');
+  // WHY the count in the one line that already counts (Destin, 2026-12-13): it is what he is working through, and the release waits on it
+  const dp=DEC.ok&&(cv||nv||H==='changed')?decProgress():null,nf=DEC.ok?decFailed():0;
+  $('#scount').textContent=lead+(dp?` ${dp.done} of ${dp.total} answered${dp.not?` (${dp.not} marked Not this)`:''}.`:'')+(nf?` ${nf} ${nf===1?'picture was':'pictures were'} not taken, so the release waits for ${nf===1?'it':'them'} to be taken again.`:'')+(nb?` ${nb} more could not be compared, because ${CM.release} cannot show them.`:'');
   $$('.sbar [data-f]').forEach(b=>b.setAttribute('aria-pressed',S.f.has(b.dataset.f)?'true':'false'));
+  const tp=$('.sbar [data-f=todo]');if(tp)tp.hidden=!DEC.ok;
   const ec=$('#effchip');ec.hidden=!S.only;if(S.only)ec.innerHTML=`${esc(S.only.label)} <button aria-label="Show every screen again" data-tip="${T('scr.only.x')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 18L18 6M6 6l12 12"/></svg></button>`;
   if(S.only)ec.querySelector('button').onclick=()=>{S.only=null;sRender()};
   fades()}
-$$('.sbar [data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;S.f.has(f)?S.f.delete(f):S.f.add(f);sRender()});
+$$('.sbar [data-f]').forEach(b=>b.onclick=()=>{const f=b.dataset.f;S.f.has(f)?S.f.delete(f):S.f.add(f);
+  // WHY: "Not answered" only narrows the two change lists, so it opens the one that is usually wanted when neither is on
+  if(f==='todo'&&S.f.has('todo')&&!S.f.has('since')&&!S.f.has('new'))S.f.add('since');sRender()});
 $('#sshow').onchange=e=>{const v=e.target.value;S.ask=v===''?null:+v;sRender()};
 $('#sq').oninput=e=>{S.q=e.target.value.trim().toLowerCase();sRender()};
 // ---- the change-first view (Changed since <release>)
@@ -549,10 +562,10 @@ function cTile(e,ci){const st=e.st,full=!st.crop&&!st.ph,G=entryRows(e);
   const sub=e.type==='wide'||(e.type==='unseen'&&e.where)?(detail||'For example on '+sitName(e)):first+(detail?': '+detail:'');
   const badge=e.type==='wide'?[e.where.length+' places','How many pictures show this same change.']:e.type==='lay'?[e.where.length+' situations','How many situations differ only in where things sit.']:e.where?['behind '+e.where.length+' pictures','How many pictures have this change in a part they do not show.']:G.length>1?[G.length+' differences','How many separate differences are on this picture.']:null;
   const tip=e.type==='wide'?'One change that shows up in many pictures. Click to see it, and every place it appears.':e.type==='lay'?'Only where things sit changed here, the same way in each of these situations. Click to see it.':'Click to compare this with '+CM.release+'.';
-  return `<figure class="tile ctile" data-ci="${ci}" tabindex="0" data-tip="${esc(tip)}"><div class="timg${full?' full':''}"><img src="${st.img}" alt="" decoding="async" loading="lazy"><span class="tov">${badge?`<span class="badge" data-tip="${esc(badge[1])}">${badge[0]}</span>`:''}${st.ph&&!e.where?`<span class="badge" data-tip="${esc('Photographed at phone size.')}">Phone</span>`:''}${e.alt&&e.alt.length?`<span class="badge" data-tip="${esc('This theme shows a change the picture here does not. Open it to switch theme.')}">Also differs in ${esc(e.alt.map(themeName).join(', '))}</span>`:''}</span></div>
+  return `<figure class="tile ctile" data-ci="${ci}" tabindex="0" data-tip="${esc(tip)}"><div class="timg${full?' full':''}"><img src="${st.img}" alt="" decoding="async" loading="lazy"><span class="tov">${decBadge(decOf(e))}${badge?`<span class="badge" data-tip="${esc(badge[1])}">${badge[0]}</span>`:''}${st.ph&&!e.where?`<span class="badge" data-tip="${esc('Photographed at phone size.')}">Phone</span>`:''}${e.alt&&e.alt.length?`<span class="badge" data-tip="${esc('This theme shows a change the picture here does not. Open it to switch theme.')}">Also differs in ${esc(e.alt.map(themeName).join(', '))}</span>`:''}</span></div>
   <figcaption class="tcap"><span class="tn">${esc(name)}</span><span class="tp">${esc(sub)}</span></figcaption></figure>`}
 function renderChanges(){const L=buildChanges();const sec=(k,desc,ids)=>ids.length?`<section class="gsec expanded"><div class="sechead"><div class="gtext"><h2 class="gh"><span>${esc(k)}</span><span class="cnt" data-tip="${esc('How many changes are in this group.')}">${ids.length}</span></h2>${desc?`<p class="gdesc">${esc(desc)}</p>`:''}</div></div><div class="wall">${ids.map(ci=>cTile(L[ci],ci)).join('')}</div></section>`:'';
-  const idx=L.map((e,ci)=>ci),w=idx.filter(ci=>L[ci].type==='wide'&&!S.q),o=idx.filter(ci=>(L[ci].type==='one'||L[ci].type==='lay')&&pass(L[ci].g)),u=idx.filter(ci=>L[ci].type==='unseen'&&pass(L[ci].g));
+  const idx=L.map((e,ci)=>ci),todo=ci=>!S.f.has('todo')||!decOf(L[ci])||ci===CHI,w=idx.filter(ci=>L[ci].type==='wide'&&!S.q&&todo(ci)),o=idx.filter(ci=>(L[ci].type==='one'||L[ci].type==='lay')&&pass(L[ci].g)&&todo(ci)),u=idx.filter(ci=>L[ci].type==='unseen'&&pass(L[ci].g)&&todo(ci));
   const byPlace=PLACES.map(k=>[k,o.filter(ci=>L[ci].g.place===k)]);
   CVIS=[...w,...byPlace.flatMap(x=>x[1]),...u];
   return sec('Seen in several places','Each of these is one change that shows up in three or more pictures. It is listed once here and left out below.',w)
@@ -566,9 +579,9 @@ let NL=null,NI=null,NVIS=[];
 function buildNew(){if(NL)return NL;NL=[];SG.forEach(g=>g.states.forEach((st,i)=>{if(stSince(st)==='new')NL.push({g,i,st})}));
   NL.sort((a,b)=>PLACES.indexOf(a.g.place)-PLACES.indexOf(b.g.place)||byPath(a.g,b.g)||a.i-b.i);return NL}
 function nTile(e,k){const st=e.st,full=!st.crop&&!st.ph,whole=e.g.newn===e.g.states.length;
-  return `<figure class="tile ctile" data-ni="${k}" tabindex="0" data-tip="${esc('Click to see it. '+CM.release+' could not show this at all.')}"><div class="timg${full?' full':''}"><img src="${st.img}" alt="" decoding="async" loading="lazy"><span class="tov">${whole?`<span class="badge" data-tip="${T('scr.badge.new')}">New screen</span>`:''}${st.ph?`<span class="badge" data-tip="${esc('Photographed at phone size.')}">Phone</span>`:''}</span></div>
+  return `<figure class="tile ctile" data-ni="${k}" tabindex="0" data-tip="${esc('Click to see it. '+CM.release+' could not show this at all.')}"><div class="timg${full?' full':''}"><img src="${st.img}" alt="" decoding="async" loading="lazy"><span class="tov">${decBadge(decOfNew(e))}${whole?`<span class="badge" data-tip="${T('scr.badge.new')}">New screen</span>`:''}${st.ph?`<span class="badge" data-tip="${esc('Photographed at phone size.')}">Phone</span>`:''}</span></div>
   <figcaption class="tcap"><span class="tn">${esc(sitName(e))}</span><span class="tp">${esc(whatNew(st)||'No description yet.')}</span></figcaption></figure>`}
-function renderNew(){const L=buildNew(),idx=L.map((e,k)=>k).filter(k=>pass(L[k].g));NVIS=idx;
+function renderNew(){const L=buildNew(),idx=L.map((e,k)=>k).filter(k=>pass(L[k].g)&&(!S.f.has('todo')||!decOfNew(L[k])||k===NI));NVIS=idx;
   return PLACES.map(p=>{const ids=idx.filter(k=>L[k].g.place===p);return ids.length?`<section class="gsec expanded"><div class="sechead"><div class="gtext"><h2 class="gh"><span data-tip="${T('place.'+p)}">${esc(p)}</span><span class="cnt" data-tip="${esc('How many new things are in this part of the app.')}">${ids.length}</span></h2></div></div><div class="wall">${ids.map(k=>nTile(L[k],k)).join('')}</div></section>`:''}).join('')||'<div class="empty">Nothing new that matches.</div>'}
 function openNew(k){const e=buildNew()[k];if(!e)return;openShot(e.g.id,e.i);NI=k;drawShot()}
 function openChange(ci){const e=buildChanges()[ci];if(!e)return;if(!DCUR)LASTFOCUS=document.activeElement;NI=null;
@@ -623,7 +636,8 @@ function drawShot(){const g=GI[DCUR],st=g.states[DST];$('#dti').textContent=g.t+
     <dl class="factlist"><dt data-tip="${T('pop.kind')}">Kind</dt><dd>${KINDW[g.kind]}</dd><dt data-tip="${T('pop.place')}">Place</dt><dd>${esc(g.place)}</dd><dt data-tip="${T('pop.clicks')}">Clicks to reach</dt><dd>${g.depth}</dd>${flags.length?`<dt data-tip="${T('pop.also')}">Also</dt><dd>${flags.join('<br>')}</dd>`:''}</dl>
     <div><div class="eyebrow" data-tip="${T('pop.work')}">Work changing it</div>${work.length?work.map(w=>`<div class="row slim"><div class="body"><div class="t-xs">${esc(w.title)}</div><div class="hint">last worked on ${w.days===0?'today':w.days+' days ago'}</div></div></div>`).join(''):EFF.length?'<div class="t-xs muted">Nothing open.</div>':'<div class="t-xs muted">Work items do not say yet which screens they change.</div>'}</div>
   </div></div>${DPATH?pathHTML(g):''}`;
-  $('#dfoot').innerHTML=`<button class="btn" id="dpathbtn" aria-expanded="${DPATH}" data-tip="${DPATH?T('pop.path.hide'):T('pop.path')}">${DPATH?'Hide the way here':'How do I get here?'}</button>${CM&&since==='changed'?`<button class="btn" id="dcmpbtn" aria-expanded="${cmpOn}" data-tip="${cmpOn?T('pop.compare.hide'):T('pop.compare')}">${cmpOn?'Back to the screen':'Compare with '+esc(CM.release)}</button>`:''}<button class="btn primary" data-does data-tip="${T('pop.ask')}">Ask the assistant about it</button>`;  // WHY two buttons (Destin, 2026-11-14: "remove"): "What changed last time" and "Leave a note" were placeholders that did nothing; Ask is now the popup's one filled button
+  $('#dfoot').innerHTML=`<button class="btn" id="dpathbtn" aria-expanded="${DPATH}" data-tip="${DPATH?T('pop.path.hide'):T('pop.path')}">${DPATH?'Hide the way here':'How do I get here?'}</button>${CM&&since==='changed'?`<button class="btn" id="dcmpbtn" aria-expanded="${cmpOn}" data-tip="${cmpOn?T('pop.compare.hide'):T('pop.compare')}">${cmpOn?'Back to the screen':'Compare with '+esc(CM.release)}</button>`:''}${decFoot()}<button class="btn${decOn()?'':' primary'}" data-does data-tip="${T('pop.ask')}">Ask the assistant about it</button>`;
+  decWire();  // WHY two buttons (Destin, 2026-11-14: "remove"): "What changed last time" and "Leave a note" were placeholders that did nothing; Ask is now the popup's one filled button
   $$('#dbody [data-st]').forEach(b=>b.onclick=()=>{DST=+b.dataset.st;drawShot()});
   const z=$('#dzoom');if(z)z.onclick=()=>{DWIN=!DWIN;drawShot()};
   $$('#dpath .tile:not(.here)').forEach(t=>{t.onclick=()=>openShot(t.dataset.id);t.onkeydown=e=>{if(e.key==='Enter')openShot(t.dataset.id)}});
@@ -760,5 +774,39 @@ window.showScreensFor=function(effIdx){showScreens('Changed by: '+EFF[effIdx].ti
 // screens whose path starts with any of these names (the same rule the work list uses)
 window.screensMatching=function(pats){return SG.filter(g=>pats.some(p=>g.id===p||g.id.startsWith(p+'/')||g.id.startsWith(p+'#'))).map(g=>g.id)};
 window.openShot=openShot;
+
+// ---- Keep / Not this (Destin, 2026-11-01/12 and 2026-12-13: every changed screen gets an answer, in both themes, and the
+// release waits until every one is answered). The unit is what the list shows: one change (even one that appears in
+// many places) or one new situation. Answers are saved by the board's local server into the run folder (decisions.json);
+// the release check reads that file. Without the server (the page opened as a plain file) the buttons are not drawn.
+const DEC={ok:false,answers:{},req:{}};
+const hash=s=>{let h=5381;for(let i=0;i<s.length;i++)h=((h<<5)+h+s.charCodeAt(i))>>>0;return h.toString(36)};
+function decPlaces(e){return [...new Set((e.where?e.where.map(w=>w.st.n):[e.st.n]))].sort()}
+function decKey(e){const p=decPlaces(e);return e.type+'|'+(p.length===1?p[0]:hash(p.join(','))+'|'+p.length)}
+function decLabel(e){if(e.type==='wide'||(e.where&&e.type==='unseen')){const G=entryRows(e);return G.length?plain(tileWords(G[0])[0]):sitName(e)}return sitName(e)+(e.where?' and '+(e.where.length-1)+' more':'')}
+function decRequired(){const out=[];buildChanges().forEach(e=>out.push({key:decKey(e),places:decPlaces(e),label:decLabel(e),kind:'change'}));
+  buildNew().forEach(e=>out.push({key:'new|'+e.st.n,places:[e.st.n],label:sitName(e)+' (new)',kind:'new'}));return out}
+const decOf=e=>DEC.ok?DEC.answers[decKey(e)]:null,decOfNew=e=>DEC.ok?DEC.answers['new|'+e.st.n]:null;
+function decBadge(a){return a?`<span class="badge ${a.verdict==='keep'?'okb':'nob'}" data-tip="${esc(a.verdict==='keep'?'You answered Keep.':'You answered Not this'+(a.note?': '+a.note:'.'))}">${a.verdict==='keep'?'Kept':'Not this'}</span>`:''}
+function decProgress(){const k=Object.keys(DEC.req);let done=0,not=0;k.forEach(x=>{const a=DEC.answers[x];if(a){done++;if(a.verdict==='not-this')not++}});return {done,total:k.length,not}}
+// pictures that could not be taken are no answer to give; they are counted so the line says why the release still waits
+function decFailed(){return CM.failed||0}
+async function decPost(body){const r=await fetch('/api/decisions',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Not saved.');DEC.answers=j.answers||{};return j}
+async function decLoad(){if(!CM)return;try{const r=await fetch('/api/decisions',{cache:'no-store'});if(!r.ok)return;DEC.answers=(await r.json()).answers||{};
+  const req=decRequired();DEC.req=Object.fromEntries(req.map(x=>[x.key,x]));await decPost({required:req});DEC.ok=true;sRender()}catch(e){/* no board server: no buttons */}}
+const decOn=()=>DEC.ok&&(CHI!=null||NI!=null);
+const decCur=()=>CHI!=null?CL[CHI]&&decKey(CL[CHI]):NI!=null?'new|'+NL[NI].st.n:null;
+function decFoot(){if(!decOn())return '';const a=DEC.answers[decCur()];
+  return `<span class="decide" role="group" aria-label="Your answer"><input class="field decnote" id="dnote" type="text" maxlength="300" placeholder="What is wrong? (optional)" value="${esc(a&&a.verdict==='not-this'?a.note:'')}" aria-label="What is wrong with it" data-tip="${T('scr.note')}"><button class="btn" id="dnot" aria-pressed="${!!a&&a.verdict==='not-this'}" data-tip="${T('scr.notthis')}">Not this</button><button class="btn primary" id="dkeep" aria-pressed="${!!a&&a.verdict==='keep'}" data-tip="${T('scr.keep')}">Keep</button></span>`}
+function decWire(){if(!decOn())return;const go=async verdict=>{const key=decCur();try{const note=$('#dnote').value;
+    // after answering, the next one still waiting opens, so a long list is a run of presses (the arrows still go anywhere)
+    const L=CHI!=null?CVIS:NVIS,cur=CHI!=null?CHI:NI,keyOf=i=>CHI!=null?decKey(CL[i]):'new|'+NL[i].st.n;
+    let nx=null;for(let k=L.indexOf(cur)+1;k<L.length;k++)if(!DEC.answers[keyOf(L[k])]){nx=L[k];break}
+    await decPost({answer:{key,verdict,note:verdict==='not-this'?note:''}});sRender();
+    if(nx!=null&&!(verdict===null)){CHI!=null?openChange(nx):openNew(nx)}else drawShot()}catch(e){$('#dnote').value='';$('#dnote').placeholder=e.message}};
+  $('#dkeep').onclick=()=>go('keep');$('#dnot').onclick=()=>go('not-this')}
+// opened from the link answer.mjs prints: start on the list of changes
+if(CM&&/[?&]answer=1/.test(location.search))S.f.add('since');
+decLoad();
 sRender();
 '''

@@ -236,7 +236,7 @@ if LIVE_CARDS:
     _payload = json.load(open(LIVE_CARDS))
     # WHY tidy from the payload (plan deck Q-10, 2026-10-16): the Work board's program reads idle copies and
     # dependency updates live; without it (node scripts/manage.mjs) Tidy up keeps the Oct 12 snapshot
-    today = ltab.render(_payload['cards'], LEFTOVERS, DEV_ONLY, T, sechead, fold, pic, tidy=_payload.get('tidy'))
+    today = ltab.render(_payload['cards'], LEFTOVERS, DEV_ONLY, T, sechead, fold, pic, tidy=_payload.get('tidy'), checks=_payload.get('checks'))
 else:
     today = ttab.render(EFFORTS, DEV_ONLY, LEFTOVERS, SUGGEST, pic, T, sechead, fold)
 

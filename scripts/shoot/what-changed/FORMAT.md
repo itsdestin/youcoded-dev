@@ -5,7 +5,8 @@ The contract between the three parts of "What changed since last release": the *
 `changes.json` and the highlight pictures) and the **viewer**: the work board's Screens tab (`pages/work-board/renderer/make_changes.py <run>` turns a
 run into `<run>/board/`; `node scripts/manage.mjs --changes <run>` shows it — Destin, 2026-11-04: the comparison
 lives in the existing Screens tab and its picture popup, not a page of its own). The older stand-alone viewer
-(`viewer/`, `serve.mjs`, its Keep / Not this file `decisions.json`) was deleted 2026-12-13 with Destin's yes; it stays in git history.
+(`viewer/`, `serve.mjs`) was deleted 2026-12-13 with Destin's yes; it stays in git history. Keep / Not this came back in the Screens tab
+the same day (see `decisions.json` below).
 Change this file first when a part needs a new field.
 
 ## Folder
@@ -108,3 +109,20 @@ clipped or fully covered. Text inside a control belongs to the control (`text`),
 - Counts: a screen name is "changed" when any of its themes is; "changed" includes removed. The board counts screen
   names (a name such as `chat` holds many situations, `chat#…`), so its numbers are smaller than `changes.json`'s
   picture counts.
+
+## `decisions.json` (Destin's answers; written by the board's save route, read by `release-check.mjs`)
+
+```json
+{
+  "run": "v1.3.3-2026-12-13", "generatedAt": "<the run's changes.json generatedAt>", "after": "def456", "updatedAt": "…",
+  "required": { "<key>": { "places": ["settings/about", "…"], "label": "what he sees", "kind": "change | new" } },
+  "answers":  { "<key>": { "verdict": "keep | not-this", "note": "", "places": ["…"], "fingerprint": "<sha1>", "decidedAt": "…" } }
+}
+```
+
+- A key is one entry on the Screens tab: one change (it may show in many places: `places` lists them) or one new situation.
+  The tab works the list out (it alone knows which differences are too small to ask about) and sends it as `required` each
+  time it opens the run; screens that differ but are in no key are counted as "too small to see", not asked.
+- `fingerprint` hashes the "after" pictures and statuses of the key's places in every theme. A retaken, different picture
+  makes its answer count as unanswered. `required` is ignored when its `generatedAt` is not the run's (the run was compared again).
+- One answer covers both themes. A new run folder has no `decisions.json`.
