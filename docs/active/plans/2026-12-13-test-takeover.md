@@ -32,3 +32,10 @@ Continues `2026-11-01-real-app-testing.md`. Decisions: `docs/active/design/2026-
 | 12 | Stale items: walkthrough.mjs "KNOWN FAILURE" comment; old plan doc reconciled | app + workspace | todo |
 | 13 | Re-verify: verify.sh --full, CI, release walk-through on 3 OS from HEAD, Install on Start on a runner without Claude Code, fresh independent review | all | todo |
 | 14 | Before/after walkthrough deck of the whole project → Destin | workspace | todo |
+
+## Round 2 answers (13 Dec, after-build walkthrough)
+- Accepted: every "asked for / got" row, every changed screen, choices, review findings. Nightly walk-through; app answers Claude Code's first-run colour question; new screens grouped by area for release review. Spend limit on the test key: done (he marked it).
+- Reopened: "this shouldnt be a 3-hour blocking thing that happens at the time of release… the screens tab should kinda always be kept up to date… i should have the option to skip the screen check altogether." → nightly GitHub comparison (both repos public, free runners) + skip option.
+- Reopened: "i dont want an always-on keep button on each screens page… this should be an entirely separate interaction surface… you never let me review decisions after that." → Screens tab restored to the approved version; release approvals move to a review deck generated at release time; he reviews that design next round.
+- Confused: the model menu without Claude Code ("seems to have separate install claude code lines? and they seem selectable already?"). The menu itself is confusing; reframe next round (redesign now vs card).
+- Board install into his Pages: he marked it fine; held until the Screens tab rework is accepted.

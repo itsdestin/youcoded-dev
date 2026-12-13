@@ -1,0 +1,160 @@
+{
+ "deck": "test-takeover-walkthrough-after",
+ "started": "2026-12-13T21:33:53.343Z",
+ "submitted": "2026-12-13T21:46:04Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "wording": true,
+    "simpler": true,
+    "quick": true,
+    "walk": true,
+    "block": true,
+    "nightly": true,
+    "daily": true,
+    "alerts": true,
+    "looks": true,
+    "keep": true,
+    "fixfirst": true,
+    "firstchat": true,
+    "install": true,
+    "agents": true,
+    "thin": true,
+    "cards": true,
+    "deleted": true
+   },
+   "t": 1797197707838,
+   "v": "yes",
+   "seconds": 74,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "g-form": true,
+    "g-installing": true,
+    "g-progress": true,
+    "g-session": true,
+    "g-overview": true,
+    "g-popup": true,
+    "g-next": true,
+    "g-alert": true
+   },
+   "t": 1797197777242,
+   "v": "yes",
+   "seconds": 69,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s5": true,
+    "s6": true
+   },
+   "t": 1797198019099,
+   "changes": {
+    "s3": "yeah idk if this entirely makes sense. this shouldnt be a 3-hour blocking thing that happens at the time of release. i thought we had established that the screens tab should kinda always be kept up to date so i can see the difference between last release and latest master at any time i look. and i should have the option to skip the screen check altogether if i so choose.",
+    "s4": "i'm also confused about when/where these buttons appear. i never reviewed any of them. this should be an entirely separate interaction surface from my main day-to-day screens tab. we should keep the things that i built and reviewed in earlier decks, but you never let me review decisions after that. i dont want an always-on keep button on each screens page, that would be confusing."
+   },
+   "v": "other",
+   "seconds": 242,
+   "theme": "golden-sunbreak"
+  },
+  "Q-A": {
+   "v": "pick",
+   "pick": "nightly",
+   "t": 1797198319484,
+   "seconds": 60,
+   "theme": "golden-sunbreak"
+  },
+  "Q-B": {
+   "v": "other",
+   "t": 1797198319484,
+   "note": "confused/ this whole popup menu looks very confusing. it seems to have separate install claude code lines? and they seem selectable already? not sure what your questions are",
+   "seconds": 60,
+   "theme": "golden-sunbreak"
+  },
+  "Q-C": {
+   "v": "pick",
+   "pick": "auto",
+   "t": 1797198319484,
+   "seconds": 60,
+   "theme": "golden-sunbreak"
+  },
+  "Q-D": {
+   "v": "pick",
+   "pick": "group",
+   "t": 1797198319484,
+   "seconds": 60,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "c-themes": true,
+    "c-small": true,
+    "c-buttons": true,
+    "c-hooks": true,
+    "c-firststep": true,
+    "c-installstep": true,
+    "c-closetab": true,
+    "c-whatsnew": true
+   },
+   "t": 1797198319484,
+   "v": "yes",
+   "seconds": 60,
+   "theme": "golden-sunbreak"
+  },
+  "W-7": {
+   "ok": {
+    "b-model": true,
+    "b-install": true,
+    "b-themes": true,
+    "b-sleeps": true,
+    "b-keep": true,
+    "b-alerts": true
+   },
+   "t": 1797198359044,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak"
+  },
+  "W-8": {
+   "ok": {
+    "f-probes": true,
+    "f-double": true,
+    "f-note": true,
+    "f-list": true,
+    "f-closetab": true
+   },
+   "t": 1797198359044,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak"
+  },
+  "W-6": {
+   "results": {
+    "v-cap": "pass",
+    "v-board": "pass"
+   },
+   "v": "other",
+   "t": 1797198359044,
+   "seconds": 10,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "t": 1797198359044
+  }
+ },
+ "built": {
+  "at": "2026-12-13T16:53:54Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "db272fa192a0f3482a019335f61e1cde66721b16",
+  "spec_sha256": "01ece9cf53755b5806abce55a9b526c082269550df8ae106897d06aa9fb55c9f",
+  "spec_dirty": false
+ }
+}
