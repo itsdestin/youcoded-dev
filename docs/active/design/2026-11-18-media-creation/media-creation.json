@@ -1530,7 +1530,8 @@
      ]
     }
    ],
-   "late": "Planning the build found the built-in voice cannot run on a phone."
+   "late": "Planning the build found the built-in voice cannot run on a phone.",
+   "resolved": "Your pick: the phone gets its own built-in voice, so read-aloud works on the phone without a paid service."
   },
   {
    "id": "Q-b-paired-phone",
@@ -1568,7 +1569,8 @@
      ]
     }
    ],
-   "late": "Planning the build found a paired phone cannot use the card or the files unless you allow it."
+   "late": "Planning the build found a paired phone cannot use the card or the files unless you allow it.",
+   "resolved": "Your pick: a paired phone can make pictures and answer the money card."
   },
   {
    "id": "L-b-failure",
@@ -1607,7 +1609,8 @@
      "call": "A picture made on another computer, or deleted since, shows a box saying it isn't on this computer, instead of a broken picture.",
      "why": "Chats sync between computers; the files don't."
     }
-   ]
+   ],
+   "resolved": "All six approved as listed; they are built that way."
   },
   {
    "id": "PB-asked",

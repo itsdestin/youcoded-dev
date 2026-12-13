@@ -181,7 +181,7 @@ The poller uses the account id stored on the job; if that row is gone it marks t
 - **Cloud voice:** the setting card beside Session naming. A cloud Read aloud runs runner steps 0, 2, 3, 5, 7; the
   click is the approval (step 4 skipped on purpose). Estimate by characters; over the limit, the limit card shows;
   Stop settles what was spoken.
-- **Phone voice, per his answer:** *phone's own voice* → Android `TextToSpeech` through a new host call
+- **Phone voice — answered 2026-12-13: phone's own voice.** Per that answer: *phone's own voice* → Android `TextToSpeech` through a new host call
   (`invokeAndroidHost`, `HostJsBridge.kt`, `android-host-channels.test.ts`), offline, no download; *cloud only* →
   the cloud path above through the phone door, and the menu says to turn on a cloud voice. A remote browser uses
   the cloud path in either case.
@@ -201,7 +201,7 @@ method, `channel-table-complete.test.ts`): `media:answer`, `media:info`, `media:
 `media:save-as`, `media:prefs-get/set`, `tts:status/download/speak/stop`, `tts:chunk` (push), `recording:save`; the
 card travels as the `media-ask` session-live fact.
 
-| | Computer | Android app | Paired phone / remote browser: **allow** | **computer only** |
+| | Computer | Android app | Paired phone / remote browser: **allow** (answered 2026-12-13; build this column) | ~~computer only~~ (not chosen) |
 |---|---|---|---|---|
 | money card (fact + `media:answer`) | yes | yes | yes (phone-open set) | card on the computer; phone shows "waiting for approval on the computer" |
 | `media:info`, `media:read` | yes | yes | yes (phone-open set) | refused; the box shows "on your computer" |
