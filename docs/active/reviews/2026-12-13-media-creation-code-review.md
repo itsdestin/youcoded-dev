@@ -34,3 +34,9 @@ Scope: money seams (ledger, runner, jobs, read-aloud), Full Auto gate, Claude Co
 ## Not covered
 - Android Kotlin tests (gradle not run), live provider calls (none allowed), visual quality of cards, the full renderer (MediaResults/MediaVideo) for list render cost beyond the bubble seams.
 - Design disagreement: none.
+
+## Follow-ups from the fresh review of c7a025213 (fixed in 5a9f08036, youcoded repo)
+- Unknown chat folder fell back to the app's own folder for the outside-the-project check - fixed: the relay now passes cwdUnknown and the runner always shows the card for an edit_image then.
+- The 5-minute timeout was worded as a cancel - fixed: its own timedOut reason; model and read-aloud say the service did not answer within 5 minutes and it may have been charged.
+- A declined or failed Play lost the resume place - fixed: the place is kept until the resume really starts.
+- Outside-picture card offered Allow for this chat and named no folder - fixed: button and its sentence hidden, folder shown; workbench screen chat#media-ask-edit-outside added.
