@@ -1657,3 +1657,11 @@ recurred — the repetition is the data.
 - After the master merge, `verify.sh --full` failed two guards (a new silent catch in the ported code; stale-note refs, because the workspace branch was behind master when verify ran) and PR #841's Android jobs failed downloading the Kotlin Gradle plugin (Gradle files identical to master; a rerun passed) → applied: catch marked benign; dropped: the stale-note one is "merge master into the workspace branch before verify", one call, and the plugin download was transient.
 - Destin's words filed: Plaid bank-list wipe "just leave it for now" (not filed on purpose; the report keeps the finding), keystore fix declined ("no"), sign-in wording "just say failed".
 - deleted/merged: 22 leftover workflow copies and 16 stash entries from the night (approved as obsolete); the session's scratch shoot runs; the as-built deck HTML.
+
+## 2026-12-12 — false compaction warnings: "Control receipt timed out after handoff" and "Compaction may have failed" after success (youcoded#842)
+- Claude Code 2.1.34x began precomputing compaction summaries (summary line dated up to hours before its `compact_boundary`), silently breaking the host's summary-to-/compact match; found only by measuring the owner's transcripts (61/576 precomputed) → applied: parser dates summaries by their boundary, a real-shape pinning test in `session-live-facts.test.ts`, and a `cc-dependencies.md` entry so the release CC review sees it. [one session of user-visible false warnings]
+- Measuring 641 real compactions from `~/.claude/projects` settled both causes in two short scripts (median 65 s vs the 60 s limit) → dropped: one-off, the scripts are trivial to rewrite.
+- The independent proposal review caught that the summary's `parentUuid` is usually an attachment, not the boundary (my first design would have missed most cases) → no change: reviewing the proposal before building is the step that exists to catch this.
+- `per-chat-maps-guard.test.ts` failed on my new per-chat map in verify → no change: the guard did its job; fixed with a forget test.
+- Phone/remote control requests use a 30 s limit while the computer's bridge uses 60 s, for every control, not just /compact → dropped: only /compact is slow enough to matter; model and clear answer in seconds.
+- deleted/merged: none found (looked: nothing read this session was obsolete).
