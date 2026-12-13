@@ -1335,7 +1335,7 @@
     },
     {
      "id": "D-folder",
-     "call": "Made files go in a folder named \"Generated Content\" inside the project.",
+     "call": "Made files go in a folder named \"Generated Media\" inside the project.",
      "why": "A plain name says what is in it; the assistant can move files out to where they belong.",
      "more": {
       "today": "September's plan called it a scratch pictures folder, unnamed.",
@@ -1556,7 +1556,7 @@
     },
     {
      "id": "folder",
-     "call": "Made files go in a folder named Generated Content inside the project.",
+     "call": "Made files go in a folder named Generated Media inside the project.",
      "why": "Your name for it.",
      "decided": "\"Generated Content\""
     },
@@ -1662,7 +1662,8 @@
      "why": "As you picked; nothing is posted before then.",
      "decided": "picked “Reply on release”"
     }
-   ]
+   ],
+   "resolved": "Folder renamed Generated Media, as you wrote; every other row accepted as it stands."
   },
   {
    "id": "PB-screens",
@@ -1806,7 +1807,7 @@
     },
     {
      "id": "b4",
-     "call": "The file is saved in Generated Content with its AI label inside it, then shown in the chat with its real cost.",
+     "call": "The file is saved in Generated Media with its AI label inside it, then shown in the chat with its real cost.",
      "why": "A chat with no project saves to Pictures, then YouCoded."
     },
     {
