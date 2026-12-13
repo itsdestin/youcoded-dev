@@ -1,0 +1,129 @@
+{
+ "deck": "iphone-round-walkthrough",
+ "started": "2026-12-13T09:12:17.472Z",
+ "submitted": "2026-12-13T09:17:04Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "report": true,
+    "start": true,
+    "slow": true,
+    "privacy": true,
+    "editors": true
+   },
+   "t": 1797153164728,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "flag": true,
+    "hidden": true,
+    "settings": true,
+    "help": true,
+    "model": true,
+    "search": true
+   },
+   "t": 1797153272258,
+   "changes": {
+    "line": "no. maybe a separate button all the way at the very bottom of the marketplace page"
+   },
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row dialog",
+     "x": 6.9,
+     "y": 53.1,
+     "w": 86.4,
+     "h": 11.5,
+     "text": "this is super clunky, we can do better than this. "
+    }
+   ],
+   "seconds": 108,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true,
+    "s6": true
+   },
+   "t": 1797153309171,
+   "v": "yes",
+   "seconds": 37,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "noconfirm": true,
+    "byname": true,
+    "installed": true,
+    "youcoded": true,
+    "reviewflag": true,
+    "beta": true
+   },
+   "t": 1797153329499,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  },
+  "W-7": {
+   "ok": {
+    "b2": true,
+    "b3": true
+   },
+   "t": 1797153423570,
+   "v": "other",
+   "changes": {
+    "b1": "no. bottom of page"
+   },
+   "seconds": 24,
+   "theme": "golden-sunbreak"
+  },
+  "W-8": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true
+   },
+   "t": 1797153423570,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "golden-sunbreak"
+  },
+  "W-6": {
+   "results": {
+    "v1": "pass",
+    "v2": "pass"
+   },
+   "v": "other",
+   "t": 1797153423570,
+   "seconds": 24,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 24,
+   "theme": "golden-sunbreak",
+   "t": 1797153423570
+  }
+ },
+ "built": {
+  "at": "2026-12-13T09:12:01Z",
+  "branch": "session/89-iphone-app",
+  "commit": "204e997e04cfa8b57794fcbec662c05cabd9fa72",
+  "spec_sha256": "ddc2cb068be69722c4395ef053f700921963319bab796ab153f66c2a875fe803",
+  "spec_dirty": false
+ }
+}
