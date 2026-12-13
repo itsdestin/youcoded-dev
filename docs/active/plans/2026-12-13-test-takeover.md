@@ -18,20 +18,20 @@ Continues `2026-11-01-real-app-testing.md`. Decisions: `docs/active/design/2026-
 ## Work list
 | # | Item | Repo | State |
 |---|---|---|---|
-| 1 | Merge master into the branch (95 predicted conflicts) | app | in progress |
+| 1 | Merge master into the branch (95 predicted conflicts) | app | done |
 | 2 | Merge master into the branch; delete old viewer | workspace | done `efb1041af`, `179db8d6b` |
-| 3 | Walk-through: model switch is skipped, so every question runs on Opus. Fix it, log token usage per run, cap the spend | app | todo |
-| 4 | Measure real cost per run → cadence deck for Destin | — | after 3 |
-| 5 | Keep / Not this on the Screens tab + `decisions.json` + release check script (release skill step 6) | workspace + admin | todo |
-| 6 | Alerts: failed daily/nightly check → ntfy + work board | app + workspace | todo |
-| 7 | Thin spots: user-path tests for four areas | app | todo |
-| 8 | Speed: time the full check before/after; replace real-time sleeps (94 files) | app | todo |
-| 9 | Wording guard: regex matchers, toContain on shown text, class/style pins; fix ~157 escapes | app | todo |
-| 10 | Guidance: testing style in test-suite-hygiene rule + desktop/CLAUDE.md; commit the mutation ("break the code") tool | app + workspace | todo |
-| 11 | Two possible bugs: comment watcher ignored folder; settings save failure unreported | app | todo |
-| 12 | Stale items: walkthrough.mjs "KNOWN FAILURE" comment; old plan doc reconciled | app + workspace | todo |
-| 13 | Re-verify: verify.sh --full, CI, release walk-through on 3 OS from HEAD, Install on Start on a runner without Claude Code, fresh independent review | all | todo |
-| 14 | Before/after walkthrough deck of the whole project → Destin | workspace | todo |
+| 3 | Walk-through: model switch is skipped, so every question runs on Opus. Fix it, log token usage per run, cap the spend | app | done |
+| 4 | Measure real cost per run → cadence deck for Destin | — | done: ~$0.03/platform/run |
+| 5 | Keep / Not this on the Screens tab + `decisions.json` + release check script (release skill step 6) | workspace + admin | done |
+| 6 | Alerts: failed daily/nightly check → ntfy + work board | app + workspace | done |
+| 7 | Thin spots: user-path tests for four areas | app | done |
+| 8 | Speed: time the full check before/after; replace real-time sleeps (94 files) | app | done |
+| 9 | Wording guard: regex matchers, toContain on shown text, class/style pins; fix ~157 escapes | app | done |
+| 10 | Guidance: testing style in test-suite-hygiene rule + desktop/CLAUDE.md; commit the mutation ("break the code") tool | app + workspace | done |
+| 11 | Two possible bugs: comment watcher ignored folder; settings save failure unreported | app | done |
+| 12 | Stale items: walkthrough.mjs "KNOWN FAILURE" comment; old plan doc reconciled | app + workspace | done |
+| 13 | Re-verify: verify.sh --full, CI, release walk-through on 3 OS from HEAD, Install on Start on a runner without Claude Code, fresh independent review | all | done |
+| 14 | Before/after walkthrough deck of the whole project → Destin | workspace | done |
 
 ## Round 2 answers (13 Dec, after-build walkthrough)
 - Accepted: every "asked for / got" row, every changed screen, choices, review findings. Nightly walk-through; app answers Claude Code's first-run colour question; new screens grouped by area for release review. Spend limit on the test key: done (he marked it).
