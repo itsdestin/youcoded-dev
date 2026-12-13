@@ -40,8 +40,8 @@ make_picture / make_sound / make_video (or a cloud Read aloud click, §8)
   row the chat itself runs on, else that service's first enabled row (`ProviderRegistry.rowsOfType(type)`, new
   public `keyForRow(id)`). Claude Code chats have no provider row, so the first enabled row decides. If he accepts
   the deck row, the card names the account after the maker when more than one account of that service exists.
-- **Pictures:** OpenRouter chat completions with `modalities: ["image","text"]` (base64 in `message.images`, real cost
-  in `usage.cost`); makers limited to models whose `/models` entry advertises image output. OpenAI Images
+- **Pictures:** OpenRouter `POST /api/v1/images` (adjusted while building: image-only makers such as FLUX and
+  Seedream answer only there; edits via `input_references`; real cost in `usage.cost`); makers limited to models whose `/models` entry advertises image output. OpenAI Images
   (`gpt-image-*`). Google Gemini image models (`generateContent`). Editing passes the attached picture as input.
   The tool schema: `maker` is an enum built from the catalog at attach time (the native tool list is rebuilt per
   turn); anything else returns "not available, pick from <list>". No count (one item per approval, `D-one-picture`).
