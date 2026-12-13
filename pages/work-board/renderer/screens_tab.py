@@ -797,13 +797,13 @@ async function decLoad(){if(!CM)return;try{const r=await fetch('/api/decisions',
 const decOn=()=>DEC.ok&&(CHI!=null||NI!=null);
 const decCur=()=>CHI!=null?CL[CHI]&&decKey(CL[CHI]):NI!=null?'new|'+NL[NI].st.n:null;
 function decFoot(){if(!decOn())return '';const a=DEC.answers[decCur()];
-  return `<span class="decide" role="group" aria-label="Your answer"><input class="field decnote" id="dnote" type="text" maxlength="300" placeholder="What is wrong? (optional)" value="${esc(a&&a.verdict==='not-this'?a.note:'')}" aria-label="What is wrong with it" data-tip="${T('scr.note')}"><button class="btn" id="dnot" aria-pressed="${!!a&&a.verdict==='not-this'}" data-tip="${T('scr.notthis')}">Not this</button><button class="btn primary" id="dkeep" aria-pressed="${!!a&&a.verdict==='keep'}" data-tip="${T('scr.keep')}">Keep</button></span>`}
+  return `<span class="decide" role="group" aria-label="Your answer"><input class="field decnote" id="dnote" type="text" maxlength="300" placeholder="What is wrong? (optional)" value="${esc(a&&a.verdict==='not-this'?a.note:'')}" aria-label="What is wrong with it" data-tip="${T('scr.note')}"><span id="derr" role="alert" style="color:var(--bad,#c0392b);font-size:12px"></span><button class="btn" id="dnot" aria-pressed="${!!a&&a.verdict==='not-this'}" data-tip="${T('scr.notthis')}">Not this</button><button class="btn primary" id="dkeep" aria-pressed="${!!a&&a.verdict==='keep'}" data-tip="${T('scr.keep')}">Keep</button></span>`}
 function decWire(){if(!decOn())return;const go=async verdict=>{const key=decCur();try{const note=$('#dnote').value;
     // after answering, the next one still waiting opens, so a long list is a run of presses (the arrows still go anywhere)
     const L=CHI!=null?CVIS:NVIS,cur=CHI!=null?CHI:NI,keyOf=i=>CHI!=null?decKey(CL[i]):'new|'+NL[i].st.n;
     let nx=null;for(let k=L.indexOf(cur)+1;k<L.length;k++)if(!DEC.answers[keyOf(L[k])]){nx=L[k];break}
     await decPost({answer:{key,verdict,note:verdict==='not-this'?note:''}});sRender();
-    if(nx!=null&&!(verdict===null)){CHI!=null?openChange(nx):openNew(nx)}else drawShot()}catch(e){$('#dnote').value='';$('#dnote').placeholder=e.message}};
+    if(nx!=null&&!(verdict===null)){CHI!=null?openChange(nx):openNew(nx)}else drawShot()}catch(e){/* WHY the note stays (fresh review N1): a failed save used to wipe what the person had typed; the error goes in its own line */$('#derr').textContent=e.message}};
   $('#dkeep').onclick=()=>go('keep');$('#dnot').onclick=()=>go('not-this')}
 // opened from the link answer.mjs prints: start on the list of changes
 if(CM&&/[?&]answer=1/.test(location.search))S.f.add('since');

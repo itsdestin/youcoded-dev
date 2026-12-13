@@ -87,6 +87,32 @@ test('check: unanswered, Not this and not-photographed each block; all Keep with
   assert.equal(ok.counts.answered, 3);
 });
 
+// WHY (fresh review F4): a short list from the browser must never let the release through.
+function dropFailedAndGiveWords(run, wordsOn) {
+  const f = path.join(run, 'changes.json'); const c = JSON.parse(fs.readFileSync(f, 'utf8'));
+  c.screens = c.screens.filter((s) => s.status !== 'failed').map((s) => (s.name === wordsOn ? { ...s, changes: [{ kind: 'text', name: 'Save', oldText: 'Save', newText: 'Keep it' }] } : s));
+  fs.writeFileSync(f, JSON.stringify(c));
+}
+test('check: a short list from the browser cannot hide a screen whose words changed', () => {
+  const run = makeRun(); dropFailedAndGiveWords(run, 'a/two');
+  const short = REQUIRED.filter((r) => r.key !== 'one|a/two');
+  applyUpdate(run, { required: short });
+  for (const r of short) applyUpdate(run, { answer: { key: r.key, verdict: 'keep' } });
+  const r = evaluate(run);
+  assert.equal(r.ok, false);
+  assert.match(r.problems.find((p) => p.kind === 'unanswered').text, /missing from the list.*a\/two/);
+  const lines = []; assert.equal(releaseCheck([run], { log: (l) => lines.push(l), error: (l) => lines.push(l) }), 1);
+});
+test('check: a short list cannot hide a new screen, but a changed screen with nothing readable may go unasked', () => {
+  const run = makeRun(); dropFailedAndGiveWords(run, 'a/two');
+  const short = REQUIRED.filter((r) => r.key === 'one|a/two');
+  applyUpdate(run, { required: short }); applyUpdate(run, { answer: { key: 'one|a/two', verdict: 'keep' } });
+  const r = evaluate(run);
+  assert.match(r.problems.find((p) => p.kind === 'unanswered').text, /a\/new/);
+  assert.doesNotMatch(r.problems.find((p) => p.kind === 'unanswered').text, /a\/one/, 'a/one has no readable change: too small by the run data');
+  assert.equal(r.counts.tooSmall, 1);
+});
+
 test('check: a picture that was not taken blocks even when everything else is Keep', () => {
   const run = makeRun();
   applyUpdate(run, { required: REQUIRED });

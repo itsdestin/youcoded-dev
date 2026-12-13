@@ -127,6 +127,19 @@ export function loadForBoard(run) {
   return { answers, stale, total: Object.keys(state.required).length };
 }
 
+// WHY the release derives "must be answered" from the run's own data (fresh review 2026-12-13, F4): the board page sends the
+// list of what to ask, and a page bug (or any POST) with a short list used to make every uncovered screen count as
+// "too small to ask", so the check passed. A screen is only allowed to go unasked when the run data itself says nothing
+// readable changed on it: a changed screen whose differences are all moves, restyles, bare pixels or words out of sight.
+// A new or removed screen is never too small. Words are what a person reads, so a change with words (or a new/removed
+// part) keeps its screen on the must-answer list whatever the page sent.
+const hasWords = (s) => /[\p{L}\p{N}]/u.test(String(s ?? ''));
+const readable = (c) => ['text', 'added', 'removed'].includes(c.kind) && !c.hidden && (hasWords(c.newText) || hasWords(c.oldText) || hasWords(c.name));
+export function mustAnswer(rows) {
+  if (rows.some((s) => s.status === 'new' || s.status === 'removed')) return true;
+  return rows.some((s) => s.status === 'changed' && (s.changes ?? []).some(readable));
+}
+
 const upto = (list, n = 8) => list.slice(0, n).join('; ') + (list.length > n ? `; and ${list.length - n} more` : '');
 
 /** The release's verdict on a run. `ok` only when the run belongs to this candidate, every picture was taken, every
@@ -161,7 +174,12 @@ export function evaluate(run, { candidate } = {}) {
   } else {
     const { answers, stale } = currentAnswers(run, changes, state);
     const covered = new Set(keys.flatMap((k) => state.required[k].places));
-    counts.tooSmall = [...asked].filter((n) => !covered.has(n)).length;
+    // WHY (F4): every uncovered screen is judged from changes.json here, never trusted to the page's list
+    const uncovered = [...asked].filter((n) => !covered.has(n));
+    const missed = uncovered.filter((n) => mustAnswer(changes.screens.filter((s) => s.name === n)));
+    counts.tooSmall = uncovered.length - missed.length;
+    counts.unanswered += missed.length;
+    if (missed.length) problems.push({ kind: 'unanswered', text: `${missed.length} changed or new screen${missed.length === 1 ? ' is' : 's are'} missing from the list to answer (${upto(missed)}). Open the run again to refresh it: node scripts/shoot/what-changed/answer.mjs ${run}`, names: missed });
     const left = [], notThis = [];
     for (const k of keys) {
       const label = state.required[k].label || k;
@@ -172,7 +190,7 @@ export function evaluate(run, { candidate } = {}) {
     }
     counts.notThis = notThis.length;
     counts.answered += notThis.length;
-    counts.unanswered = left.length;
+    counts.unanswered += left.length;
     if (left.length) problems.push({ kind: 'unanswered', text: `${left.length} of ${keys.length} not answered yet (${upto(left)}). Answer them with: node scripts/shoot/what-changed/answer.mjs ${run}` });
     if (notThis.length) problems.push({ kind: 'not-this', text: `${notThis.length} marked Not this (${upto(notThis)}). Fix it, make a new run, and answer again.` });
   }
