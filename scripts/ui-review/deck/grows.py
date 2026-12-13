@@ -804,3 +804,67 @@ def step_data(spec):
     fresh = new_ids(spec, info)
     # WHY `new` only when true: an unchanged topic's data stays exactly as it was.
     return {sid: {**{k: v for k, v in i.items() if not k.startswith('_')}, **({'new': True} if sid in fresh else {})} for sid, i in info.items()}
+
+
+def mark_approved_before(spec, base, stem):
+    """WHY (Destin, 2026-12-13, on the media-creation after-build deck: "most of these questions are identical to questions i answered pre-build. i
+    shouldnt be wasting time re-confirming things i already confirmed. the after-build should focus primarily on things i havent yet seen/approved/
+    tested in the earlier deck rounds or things that changed mid-build"): 24 of its 27 "What you asked for" rows repeated rows he had ticked word for word.
+
+    A row on an after-stage list is `approved_before` when it is the same row he ticked before the build: its source (`"from": "<step>/<row>"`, or else
+    a row on a before-stage list with the same words) was ticked as fine in the last round that answered it, the words are unchanged, and it shows no
+    new picture (a screenshot of the built screen is something he has not seen, so it stays open). page.js folds these rows shut and carries his tick."""
+    steps = [s for s in spec.get('steps') or [] if isinstance(s, dict)]
+    stage_of, cur = {}, None
+    for s in steps:
+        if s.get('page') is not None and 'id' in s and not s.get('words'):
+            cur = s.get('stage')
+            continue
+        stage_of[s.get('id')] = cur
+    lists = lambda k: [s for s in steps if stage_of.get(s.get('id')) == k and isinstance(s.get('calls'), list) and not s.get('context')]
+    before = lists('before')
+    if not before:
+        return
+    try:
+        rounds = earlier_rounds({**spec, '_base': base, '_stem': stem})
+    except Exception:
+        return
+    from .spec import row_states
+
+    def ticked(step, rid):
+        for r in reversed(rounds):
+            a = (r.get('answers') or {}).get(step['id'])
+            if isinstance(a, dict):
+                return row_states(step, a).get(rid) == 'ok'
+        return False
+
+    by_words = {}
+    for s in before:
+        for c in s['calls']:
+            if isinstance(c, dict) and isinstance(c.get('call'), str):
+                by_words.setdefault(c['call'].strip(), (s, c))
+    by_id = {s['id']: s for s in before}
+    for s in lists('after'):
+        if any(isinstance(c, dict) and c.get('result') for c in s['calls']):
+            continue   # a list of check results is not his to tick
+        for c in s['calls']:
+            if not isinstance(c, dict) or not isinstance(c.get('call'), str):
+                continue
+            src = None
+            if isinstance(c.get('from'), str) and '/' in c['from']:
+                sid, rid = c['from'].split('/', 1)
+                src_step = by_id.get(sid)
+                row = next((r for r in (src_step or {}).get('calls') or [] if isinstance(r, dict) and r.get('id') == rid), None)
+                src = (src_step, row) if row else None
+            src = src or by_words.get(c['call'].strip())
+            if not src:
+                continue
+            ss, sc = src
+            if (sc.get('call') or '').strip() != c['call'].strip():
+                continue
+            if c.get('picture') and c.get('picture') != sc.get('picture'):
+                continue
+            if c.get('state') in ('new', 'changed') or c.get('dropped'):
+                continue
+            if ticked(ss, sc.get('id')):
+                c['approved_before'] = True

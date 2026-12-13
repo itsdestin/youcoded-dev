@@ -2630,3 +2630,44 @@ json.dump(s, open(p, 'w')); print(p)`], { encoding: 'utf8' });
     assert.equal(saved.answers['C-1'].results, undefined, 'no status was changed');
   } finally { c.close(); srv.kill(); }
 });
+
+// Destin, 2026-12-13, on an after-build deck: "i shouldnt be wasting time re-confirming things i already confirmed". Rows he ticked before the build,
+// unchanged since, sit in one closed "Built as you approved it" fold, carry his tick, and are never reported as "not looked at".
+test('after the build, rows he already approved fold shut and keep his tick', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-after-'));
+  const py = `import sys, json, os, hashlib; sys.path.insert(0, ${JSON.stringify(HERE)})
+d = ${JSON.stringify(tmp)}
+def lst(i, rows): return {'id': i, 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'What you asked for', 'calls': rows}
+def row(i, w, **kw): return {'id': i, 'call': w, 'why': 'Because.', **kw}
+def deck(steps, stage): return {'title': 'D', 'key': 'd', 'out': 'd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'f', 'stage': stage, 'steps': steps}
+before = [{'id': 'PB', 'page': 'Before', 'intro': 'x', 'stage': 'before'}, lst('WB', [row('a', 'Pictures in any chat.'), row('b', 'A spending limit.')])]
+raw = json.dumps(deck(before, 'before')).encode(); sha = hashlib.sha256(raw).hexdigest()
+open(os.path.join(d, 'd.as-built.' + sha[:12] + '.json'), 'wb').write(raw)
+json.dump({'deck': 'd', 'submitted': '2026-12-01T10:00:00Z', 'built': {'at': 'x', 'spec_sha256': sha}, 'answers': {'WB': {'v': 'yes', 'ok': {'a': True, 'b': True}}}}, open(os.path.join(d, 'd.answers.20261201.json'), 'w'))
+after = before + [{'id': 'PA', 'page': 'After', 'intro': 'x', 'stage': 'after'}, lst('WA', [row('a', 'Pictures in any chat.', **{'from': 'WB/a'}), row('b', 'A spending limit, per chat.', **{'from': 'WB/b'})]), {'id': 'WC', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'What changed while building', 'list': 'changed-while-building', 'calls': [row('x', 'The limit is per chat.', built='adjusted', why='One limit per chat was clearer to read.')]}]
+p = os.path.join(d, 'd.json'); json.dump(deck(after, 'after'), open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('d.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const c = await cdp(await freePort(), 1440, 900);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/d.html` });
+    for (let i = 0; i < 40 && !(await c.evaluate('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    await sleep(300);
+    const seen = JSON.parse(await c.evaluate(`JSON.stringify((() => { const art = document.querySelector('article[data-id="WA"]');
+      const fold = art.querySelector('.settledfold'); const body = fold && fold.querySelector('.foldbody');
+      return { title: fold && fold.querySelector('.foldtitle').textContent, n: fold && fold.querySelector('.fchip').textContent, shut: !!body && body.hidden,
+        inFold: body ? [...body.querySelectorAll('li.call')].map(l => l.dataset.call) : [], open: [...art.querySelectorAll(':scope .grp:first-child li.call')].map(l => l.dataset.call) }; })())`));
+    assert.equal(seen.title, 'Built as you approved it');
+    assert.equal(seen.n, '1');
+    assert.ok(seen.shut, 'the fold is shut by default');
+    assert.deepEqual(seen.inFold, ['a']);
+    assert.deepEqual(seen.open, ['b'], 'only the row that changed mid-build is open');
+    await sleep(400);
+    const saved = JSON.parse(readFileSync(join(tmp, 'd.answers.json'), 'utf8'));
+    assert.equal(saved.answers.WA.ok.a, true, 'his earlier tick comes with the row');
+    assert.ok(!(saved.answers.WA.ok || {}).b, 'the changed row is still his to look at');
+  } finally { c.close(); srv.kill(); }
+});

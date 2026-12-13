@@ -39,7 +39,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes: every request is a row (`"from"`, or `"dropped"` with why), every check left on has a result, both lists are there and answered, and he changes nothing. No merge without his word.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Still explore, follow the design guide, run default checks; stop for money, deletion, privacy or anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Route:** name it in your first message, then go ahead. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Explore, follow the design guide, run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Route:** name it in your first message, then go ahead. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
@@ -54,8 +54,8 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 **Invariant:** per screen, adopt every existing part that could do the job and record what is reused and new behind each design's (i), never in chat.
 
 ## The walkthrough, before and after
-**Invariant:** the growing deck's Before and After build pages, same pages both times: what you asked for (his words) · every changed screen · behind the scenes · choices I made · checks, then what is left for him.
-**Guard:** `test_build.py`, `test_rethink.py`.
+**Invariant:** the growing deck's Before and After build pages, same pages: asked for · screens · behind the scenes · choices · checks · what is left. After the build, rows he approved, unchanged, fold shut (`approved_before`).
+**Guard:** `test_build.py`, `test_rethink.py`, `test_after_repeats.py`.
 
 ## The checks menu
 **Invariant:** before the build the Checks page lists every check and reviewer (`scripts/ui-review/{code-reviewer,ux-tester}.md`) with Will run / Skip and why for THIS build. **On unless he switches them off:** code review, tracing rows to answers, the fresh grader (`grader.md`), the done gate; the UX tester is off unless asked. A comment on a check goes to that checker. After the build each chosen check is a row with status and proof; the code review's row carries `"check": "code-review"`. Never report a check not run.

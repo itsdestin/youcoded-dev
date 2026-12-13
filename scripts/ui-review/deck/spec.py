@@ -223,6 +223,10 @@ def load_spec(path):
     from .choices import fold_choices
     if isinstance(spec.get('steps'), list):
         fold_choices(spec)
+        # WHY (Destin, 2026-12-13): after-build rows he already approved before the build are marked so the page folds them (grows.mark_approved_before).
+        if spec.get('grows') and spec.get('stage') == 'after':
+            from .grows import mark_approved_before
+            mark_approved_before(spec, os.path.dirname(os.path.abspath(path)), os.path.splitext(os.path.basename(path))[0])
     for k in ('title', 'key', 'out', 'steps'):
         if k not in spec or spec[k] is None:
             raise SpecError(f'spec is missing "{k}"')

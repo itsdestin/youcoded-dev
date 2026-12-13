@@ -552,6 +552,13 @@
     const cls = `card calls${st.context ? ' context' : ''}${tickable(st) ? ' tickable' : ''}${st.numbered ? ' numbered' : ''}${st.gallery ? ' gallery' : ''}`;
     // WHY a kind line (round 9, K-1): every list says which of the three kinds it is and what, if anything, it
     // wants from him — facts, rows that are his to change, or results (and, before a build, checks to switch).
+    // WHY (Destin, 2026-12-13, on an after-build deck: "should focus primarily on things i havent yet seen/approved/tested"): rows he already ticked before
+    // the build, unchanged since, sit in ONE closed fold at the foot of the list; only what is new or changed is open. They still open, and a pencil still works.
+    const prior = st.calls.filter(c => c.approved_before);
+    if (prior.length) {
+      const open = isOpen('fold', st.id), rest = st.calls.filter(c => !c.approved_before);
+      return `<section class="${cls}">${rest.length ? `<div class="grp">${ul(rest)}</div>` : `<p class="listhelp">Nothing new here: every row is as you approved it before the build.</p>`}<div class="grp"><div class="fold settledfold${open ? ' open' : ''}"><button type="button" class="foldhead" data-kind="fold" data-sid="${esc(st.id)}" data-call="" aria-expanded="${open}"><span class="foldtitle">Built as you approved it</span><span class="foldchips"><span class="fchip">${prior.length}</span></span><span class="foldfill"></span>${CHEV}</button><div class="foldbody"${open ? '' : ' hidden'}>${ul(prior)}</div></div></div></section>`;
+    }
     if (!st.calls.some(c => c.state)) return `<section class="${cls}">${ul(st.calls)}</section>`;
     const by = k => st.calls.filter(c => c.state === k);
     const plain = st.calls.filter(c => !STATE_GROUPS.some(([k]) => k === c.state));
@@ -1391,8 +1398,10 @@
     if (!GROWS || state.submitted) return;
     let did = false;
     for (const st of DECK.steps) {
-      const d = diffOf(st); if (!d || d.kind !== 'calls' || !tickable(st)) continue;
-      const done = (state.carried || {})[st.id] || [], todo = st.calls.filter(c => (d.rows[c.id] || {}).carried && !done.includes(c.id));
+      // WHY approved_before too (Destin, 2026-12-13: "i shouldnt be wasting time re-confirming things i already confirmed"): an after-build row identical
+      // to a before-build row he ticked carries that tick, like an unchanged row of a reopened list.
+      const d = diffOf(st); if (!tickable(st) || !((d && d.kind === 'calls') || st.calls.some(c => c.approved_before))) continue;
+      const done = (state.carried || {})[st.id] || [], todo = st.calls.filter(c => (c.approved_before || (d && d.kind === 'calls' && (d.rows[c.id] || {}).carried)) && !done.includes(c.id));
       if (!todo.length) continue;
       const a = { ...(state.answers[st.id] || {}) }; a.ok = { ...(a.ok || {}) };
       for (const c of todo) if (rowState(a, c.id) === 'unlooked') a.ok[c.id] = true;

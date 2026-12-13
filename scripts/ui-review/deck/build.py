@@ -181,7 +181,7 @@ def _words_step(spec, st):
         # Small choices the assistant made itself: one line and its reason each; page.js gives
         # every line its own pencil and comment box.
         d['kind'] = 'calls'
-        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'picture', 'before', 'before_name', 'picture_name', 'shows', 'before_shows', 'decided', 'result', 'trail', 'state', 'more', 'reuse') if c.get(k)} for c in st['calls']]
+        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'picture', 'before', 'before_name', 'picture_name', 'shows', 'before_shows', 'decided', 'result', 'trail', 'state', 'more', 'reuse', 'approved_before') if c.get(k)} for c in st['calls']]
         if st.get('numbered'):
             d['numbered'] = True   # a behind-the-scenes story: the rows are steps, in order
         if st.get('context'):
