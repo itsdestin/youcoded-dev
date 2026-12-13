@@ -11,8 +11,8 @@ why: Destin, 2026-12-13 (v1.3.4): when sending a message, it sometimes rubberban
 work: session/354-queue-bounce
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Built both fixes (steady queue/chat decision; strip row → chat bubble at once); independent review: 6 findings, 4 fixed, 2 noted; verify.sh all green
+Next: Destin tries it in a dev window; then merge on his word
 Blocked: nothing.
 
 Chats
