@@ -1286,6 +1286,8 @@
       + (locked ? '' : (st.grow && st.grow.new && !(PAGES && PAGES[cur] && PAGES[cur].new)
         ? `<div class="qhrow"><h2 class="qh">${esc(st.headline)}</h2><span class="newtag">New</span></div>` : `<h2 class="qh">${esc(st.headline)}</h2>`))
       // WHY (Destin, round 10: "one summary line of its past, the full story opens on request"): on a deck that grows the story is ONE fold line under the title.
+      // WHY (Destin, round 18, "Ask here, mark it"): a question that came up after its stage says so, with what brought it up.
+      + (locked || !(st.grow && st.grow.late) ? '' : `<p class="latetag"><span class="fintag">Came up late</span> ${esc(st.grow.late)}</p>`)
       + (locked ? '' : listHelp(st) + growPast(st) + diffTop(st))
       + (listy(st) ? '' : (GROWS ? '' : storyLines(st)) + moreLines(st) + (st.reuse ? `<div class="builtfrom">Built from the app's own parts${reuseTip(st)}</div>` : ''))
       + `<div class="qbody">${cardsFor(st)}</div>` + (locked ? '' : diffFoot(st))

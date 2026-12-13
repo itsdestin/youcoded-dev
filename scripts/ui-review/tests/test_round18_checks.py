@@ -75,6 +75,14 @@ class Round18(unittest.TestCase):
         reframed = [page('P-1', 'design'), q('Q-1', late='x', reopened='You said not quite.', reframed='Clearer title.')]
         self.assertEqual([e for e in self.errors(deck(reframed)) if 'nothing on it changed' in e], [])
 
+    # ── a late question is tagged on the page ──
+    def test_a_late_question_carries_its_reason_to_the_page(self):
+        p = os.path.join(self.tmp, 'd.json')
+        with open(p, 'w') as f:
+            json.dump(deck([page('P-1', 'design'), q('Q-1', late='Came up while drawing the menu.')]), f)
+        from deck.grows import step_data
+        self.assertEqual(step_data(load_spec(p))['Q-1'].get('late'), 'Came up while drawing the menu.')
+
     # ── each stage holds its own kind of topic ──
     def test_a_words_only_pick_on_a_design_page_needs_pictures_or_late(self):
         self.has(self.errors(deck([page('P-1', 'design'), q('Q-1')])), 'is a Design question with no picture')

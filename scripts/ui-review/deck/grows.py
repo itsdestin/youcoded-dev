@@ -334,6 +334,9 @@ def step_info(spec, **kw):
             said = said or _quote(last)
             info['asked'] = said if len(said) <= 240 else said[:237] + '...'
             info['reframed'] = st['reframed']
+        # WHY (Destin picked "Ask here, mark it", round 17/18): a topic asked after its own stage carries a small "Came up late" tag and its one-line reason.
+        if isinstance(st.get('late'), str) and st['late'].strip() and not info['answered']:
+            info['late'] = st['late'].strip()
         info['_latest'] = latest
         info['_last'] = last
         out[sid] = info

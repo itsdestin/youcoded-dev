@@ -5301,7 +5301,7 @@
    "id": "PD-16",
    "page": "What I'd fix next",
    "stage": "design",
-   "intro": "Tick a fix to say build it; use the pencil to change it. Then answer the three questions below."
+   "intro": "Your fixes are being built. One question here is reworded; it is the only thing on this page that needs you."
   },
   {
    "id": "AU-5",
@@ -5493,7 +5493,7 @@
       "I don't touch other sessions."
      ],
      "cons": [
-      "Six notes for you to pass on."
+      "Six messages for you to pass on."
      ]
     },
     {
@@ -5565,6 +5565,160 @@
     }
    ],
    "resolved": "Building all of them. The screen-beside-question layout comes as drawings first."
+  },
+  {
+   "id": "PD-17",
+   "page": "Built since your last answers",
+   "intro": "Tick each one that looks right, or press the pencil to say what is off.",
+   "stage": "design"
+  },
+  {
+   "id": "B19-1",
+   "words": true,
+   "surface": "Review decks",
+   "path": "Any deck link I send you",
+   "headline": "What changed on the deck pages",
+   "list": "built",
+   "calls": [
+    {
+     "id": "fold",
+     "call": "Pages you finished fold into one \"Answered earlier\" page",
+     "why": "First in the deck; Reopen still works on every card.",
+     "picture": "pictures/r19-built-fold.png",
+     "shows": "built",
+     "more": {
+      "change": "Before, each finished page stayed a full page you had to click past."
+     }
+    },
+    {
+     "id": "footer",
+     "call": "The bottom bar stays one tidy row at any width or zoom",
+     "why": "Buttons, note box and Save & Next wrap together; Save & Next stays at the right.",
+     "picture": "pictures/r19-built-footer.png",
+     "shows": "built",
+     "more": {
+      "change": "You saw the bar break apart when the window or text size changed."
+     }
+    },
+    {
+     "id": "pick",
+     "call": "A pick between pictures can sit in this kind of deck, with a None of these button",
+     "why": "Pictures now fill the card width, and each says Today, Proposed or Built.",
+     "picture": "pictures/r19-built-pick.png",
+     "shows": "built",
+     "more": {
+      "change": "Before, picking between drawings needed a separate deck, and pictures were small."
+     }
+    },
+    {
+     "id": "tiles",
+     "call": "Pictures on rows are bigger and labelled",
+     "why": "At least about a third wider, with the label in the corner.",
+     "picture": "pictures/r19-built-tiles.png",
+     "shows": "built",
+     "more": {
+      "change": "You found the small tiles hard to read."
+     }
+    },
+    {
+     "id": "save",
+     "call": "Save & Next works on a list of checks you leave as suggested",
+     "why": "Leaving Skip or Will run as they are counts as your answer.",
+     "more": {
+      "change": "You could not move on without changing a row."
+     }
+    },
+    {
+     "id": "late",
+     "call": "A question asked after its stage says \"Came up late\" and why",
+     "why": "Shown under the question title, like the one about other sessions.",
+     "more": {
+      "change": "Your pick: ask it on the current page and mark it."
+     }
+    },
+    {
+     "id": "never",
+     "call": "The tool refuses re-asking a question with nothing changed",
+     "why": "And typed answers must get a line saying what was done with them.",
+     "more": {
+      "change": "You saw the same question come back for no clear reason."
+     }
+    }
+   ]
+  },
+  {
+   "id": "PD-18",
+   "page": "Two layouts to pick",
+   "intro": "These are drawings, not the finished look.",
+   "stage": "design"
+  },
+  {
+   "id": "RN-1",
+   "words": true,
+   "surface": "Review decks",
+   "path": "Opening a new round of a deck",
+   "headline": "When a new round opens, how should it show what needs you?",
+   "today": "A new round opens on its first page. New and changed cards are scattered through the pages, each with a small tag.",
+   "problem": "You said changed or new questions that need you are \"difficult to find\" and the rounds are \"confusing to navigate\".",
+   "proposal": "Pick one of these three ways to bring them to you.",
+   "checked": "From your round 18 note; drawn on 2026-12-13.",
+   "variants": [
+    {
+     "id": "first",
+     "label": "A \"Needs you\" page first",
+     "summary": "Every new or changed card on one page at the start; the rest folds below.",
+     "picture": "pictures/r19-nav-a.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "side",
+     "label": "A page list with counts",
+     "summary": "A list of pages down the left, each showing how many cards need you.",
+     "picture": "pictures/r19-nav-b.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "jump",
+     "label": "A \"Next card that needs you\" button",
+     "summary": "Pages stay in order; a button jumps you to each card in turn.",
+     "picture": "pictures/r19-nav-c.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "SB-1",
+   "words": true,
+   "surface": "Review decks",
+   "path": "A question about a screen",
+   "headline": "Where should the screen sit when a question is about it?",
+   "today": "The screen picture sits above the question, full width, so the options are often below the bottom of the window.",
+   "problem": "You scroll back and forth between the picture and the question.",
+   "proposal": "Pick one of these layouts for any question that has a picture.",
+   "checked": "Fix 6 from the review of recent decks; drawn on 2026-12-13.",
+   "variants": [
+    {
+     "id": "beside",
+     "label": "Big picture beside the question",
+     "summary": "Picture on the left stays in view while you answer on the right.",
+     "picture": "pictures/r19-side-a.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "above",
+     "label": "Keep it above (as today)",
+     "summary": "Biggest picture, but the options sit lower down.",
+     "picture": "pictures/r19-side-b.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "small",
+     "label": "Small picture beside, opens big",
+     "summary": "Compact cards; click the picture to see it full window.",
+     "picture": "pictures/r19-side-c.png",
+     "shows": "proposed"
+    }
+   ]
   },
   {
    "id": "PD-10",

@@ -1085,3 +1085,7 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .atttile{flex:1 0 300px;width:auto;min-width:300px} .tilepv{height:200px}
 @media (max-width:700px){.atttile{flex:1 0 240px;min-width:240px;width:auto} .tilepv{height:130px}}
 .qpic>a,.qpic>a.markable{max-width:calc(70vh * var(--ar, 100))}
+
+/* WHY: the "Came up late" line under a question's title (Destin, round 18). */
+.latetag{margin:2px 0 8px;font-size:13px;color:var(--fg-dim,inherit);opacity:.85}
+.latetag .fintag{margin-right:6px}
