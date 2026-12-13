@@ -224,8 +224,8 @@ compares every shipping screen at the last release with the current code (`--hel
    (`what-changed/photo-copy.mjs`, at `scratch/release-photo/`): the release's own app code with today's photo-only
    screen list, practice pages and sample data laid over it, so the release can be photographed on every screen today's
    list knows. A screen the release cannot open is listed as such, never pictured from the wrong code.
-2. **Pictures.** Both sides with `--freeze` (fixed clock, fixed "random", reduced motion), default themes Meadow Mist and
-   Halftone Dimension. Developer catalogues and personal sample Pages are left out. Each picture gets a
+2. **Pictures.** Both sides with `--freeze` (fixed clock, fixed "random", reduced motion), default themes YouCoded and
+   Halftone Dimension (Destin, 2026-11-12). Developer catalogues and personal sample Pages are left out. Each picture gets a
    `<theme>.elements.json` beside it (buttons, fields, words, pictures with boxes; `--no-elements` turns it off).
 3. **Compare** (`what-changed/compare.mjs`) into `<out>/changes.json` (format: `what-changed/FORMAT.md`). Every
    changed picture is then taken once more per side, and differences that also appear between a side's own two

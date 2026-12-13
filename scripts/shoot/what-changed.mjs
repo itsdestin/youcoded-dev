@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // what-changed — "what changed since the last release", in one command.
 //
-//   node scripts/shoot/what-changed.mjs [--since v1.3.3] [--after .] [--themes a,b|all] [--out <dir>] [--only 'settings/*' …]
+//   node scripts/shoot/what-changed.mjs [--since v1.3.3] [--after .] [--themes a,b|all (default youcoded,halftone-dimension)] [--out <dir>] [--only 'settings/*' …]
 //
 // Makes (or reuses) a checkout of the release tag, photographs every screen of it and of the
 // current code with `shoot` (each picture also gets its element list), then compares the two
@@ -27,7 +27,10 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
 const die = (m) => { console.error(`what-changed: ${m}`); process.exit(2); };
 
-const opt = { since: null, after: null, themes: null, out: null, only: [], compareOnly: null, retake: null, photoCopy: true };
+// WHY: Destin chose the comparison themes himself (deck 2026-11-12: "youcoded and halftone"). Without this the run fell
+// back to shoot.mjs's general default (meadow-mist), so the release review showed a theme he never picked.
+const REVIEW_THEMES = 'youcoded,halftone-dimension';
+const opt = { since: null, after: null, themes: REVIEW_THEMES, out: null, only: [], compareOnly: null, retake: null, photoCopy: true };
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   const a = args[i]; const next = () => args[++i] ?? die(`${a} needs a value`);
