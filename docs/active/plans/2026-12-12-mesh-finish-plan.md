@@ -55,6 +55,12 @@ Wording pass on real screens, after-walkthrough, Destin's "merge".
   634308b4e: all pass; 200 MB copy 2m26s (87% of rig link). Full check clean (30,098 tests). PHASE 1 MET except
   desktop-hosted chats (desktop has no Claude sign-in). Trust pre-answer for the placeholder folder was REVERTED
   (it rewrote the real ~/.claude.json without a lock). Walkthrough deck 1 served, unanswered.
+- 2026-12-13: deck-1 answers acted on (remote access back, "project folder" back, backup pill, provider-neutral
+  Restore with GitHub only wired, real back-up-now). Phase 2 invisible work: keep-awake per reply, Android git env,
+  multicast lock, iPhone options (canRunPrograms, cloudSync), crypto self-check, same-wifi re-review fixes
+  (N1 N2 N4 N5, F4 F7 tests, F21-23 hashed arbiter). Later: F24 (trade-off, needs a paired device);
+  PeerArbiter has no caller yet (wire shared value when used); N3 clock-skew notice needs words.
+  OPEN with Destin: Drive/iCloud restore now or later; always-on v1 = in-app switch vs screenless box.
 - Needs UI (deck): Restore from GitHub, backup status line, "last sync failed" notice, DRAFT sentences.
 - Desktop test copy has no Claude sign-in until Destin signs in there (claude auth login).
 
