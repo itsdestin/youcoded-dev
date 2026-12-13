@@ -1,0 +1,73 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T04:12:22.541Z",
+ "submitted": "2026-12-13T04:14:12Z",
+ "cur": 1,
+ "answers": {
+  "D-1": {
+   "v": "pick",
+   "pick": "solid",
+   "t": 1797135173803,
+   "seconds": 16,
+   "theme": "golden-sunbreak"
+  },
+  "D-2": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1797135173803,
+   "seconds": 16,
+   "theme": "golden-sunbreak"
+  },
+  "D-3": {
+   "v": "pick",
+   "pick": "dialog",
+   "t": 1797135251087,
+   "note": "\"Reduce visual effects\" for header and \"Enable reduced effects\" for button.",
+   "seconds": 39,
+   "theme": "golden-sunbreak"
+  },
+  "D-4": {
+   "ok": {
+    "when": true,
+    "dismiss": true,
+    "turn-on": true,
+    "never": true,
+    "already": true,
+    "phones": true,
+    "terminal": true,
+    "glow": true
+   },
+   "t": 1797135251087,
+   "v": "yes",
+   "seconds": 39,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T03:58:44Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "29cd28cdb9d84f0d3befd9ea4db5945cd657a723",
+  "spec_sha256": "951d4b4cf2a580896b85854a8ebdb57e16e72f7509c33626f74f5742b8604e83",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4"
+  ]
+ }
+}
