@@ -2379,6 +2379,9 @@
   // question — with the question's own words as its title and its comments beside it — and
   // never walks on to another question's picture.
   let viewA = null, armed = false;
+  // WHY remembered across pictures (Destin, 2026-12-13: "make the side panel collapsible so the image fits/scales to the
+  // whole window when panel collapsed"): once he hides the comments strip, the next picture he opens keeps it hidden.
+  let sideHidden = false;
   // A finger (or a pen on a tablet), as opposed to a mouse. `?touch=1` lets a test or a desktop preview act as one.
   const COARSE = /[?&]touch=1/.test(location.search) || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
   const picTitle = a => {
@@ -2409,7 +2412,9 @@
       // picture area scrolls; "Fit" squeezes it back to the window's width for an overview. Before/After is a
       // switch in the header instead of two separate popups, and the close is the app's ×.
       v.innerHTML = `<div class="vbar"><span class="vtitle"></span><span class="vpair seg" hidden></span>`
-        + `<span class="vzoom seg"><button type="button" class="segb on" data-zoom="true">True size</button><button type="button" class="segb" data-zoom="fit">Fit</button></span>`
+        // WHY no True size / Fit switch (Destin, 2026-12-13: "remove 'true size'"): the picture always fills the space it
+        // has, and hiding the comments strip gives it the whole window. This button replaces the switch.
+        + `<button type="button" class="btn sm vpanel" aria-expanded="true"></button>`
         + `<button type="button" class="iconbtn vclose" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`
         + `<div class="vmain"><div class="vstage"><div class="lbbox"></div></div>`
         + `<aside class="vside"><p class="vabout"></p><h3>Comments on this picture</h3><button type="button" class="btn sm varm" hidden>Comment on an area</button><div class="vcomments"></div></aside></div>`;
@@ -2417,6 +2422,18 @@
     }
     paintViewer(); drawMarks();
   }
+  // WHY sized by hand rather than by a style rule: the picture must grow to fill the space as well as shrink to it, and a
+  // drawn area is placed in percent of the picture's own box, so the box must be exactly the picture (no blank margins
+  // as "contain" scaling would leave). Small crops grow at most to twice their size, past which they turn blurry.
+  function fitPic() {
+    const v = $('.viewer'), img = v && v.querySelector('.lbbox img'); if (!img || !img.naturalWidth) return;
+    const st = v.querySelector('.vstage'), cs = getComputedStyle(st);
+    const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;   // 2: the picture's border
+    const h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
+    const s = Math.min(w / img.naturalWidth, h / img.naturalHeight, 2); if (!(s > 0)) return;
+    img.style.width = Math.floor(img.naturalWidth * s) + 'px'; img.style.height = Math.floor(img.naturalHeight * s) + 'px';
+  }
+  window.addEventListener('resize', fitPic);
   function paintViewer() {
     const v = $('.viewer'); if (!v) return;
     if (!viewA || !viewA.isConnected) { closeBig(); return; }
@@ -2424,6 +2441,7 @@
     if (box.dataset.src !== a.src) {
       box.dataset.src = a.src;
       box.innerHTML = a.video ? `<video src="${esc(a.src)}" controls preload="metadata" playsinline></video>` : `<img src="${esc(a.src)}" alt="">`;
+      const im = box.querySelector('img'); if (im) im.addEventListener('load', fitPic);
     }
     box.classList.toggle('markable', a.markable); box.dataset.sid = a.sid; box.dataset.pk = a.pk;
     // WHY (round 10, on the popup's top line: "what is this? a title? desctption?… if its a title, should be
@@ -2444,6 +2462,11 @@
     const marks = marksOf(a.sid), lk = lockedSid(a.sid) || !!state.submitted;
     // Only this picture's areas, under the numbers they carry on the picture.
     const mine = marks.map((m, i) => [m, i]).filter(x => x[0].pic === a.pk);
+    // The strip's button says what pressing it does; hidden, it counts the comments he cannot see.
+    v.classList.toggle('noside', sideHidden);
+    const pb = v.querySelector('.vpanel'); pb.setAttribute('aria-expanded', String(!sideHidden));
+    pb.textContent = sideHidden ? (mine.length ? `Show comments (${mine.length})` : 'Show comments') : 'Hide comments';
+    fitPic();
     const side = v.querySelector('.vcomments'), act = document.activeElement;
     // Never rebuilt under his caret: typing in a comment repaints the page, and would lose his place.
     if (!(act && act.closest && act.closest('.vcomments') && side.querySelectorAll('.markrow').length === mine.length))
@@ -2456,10 +2479,10 @@
     const v = e.target.closest('.viewer');
     if (v) {
       const x = e.target.closest('.markx');
-      const sib = e.target.closest('.vpair .segb'), zm = e.target.closest('.vzoom .segb');
+      const sib = e.target.closest('.vpair .segb');
       if (e.target.closest('.vclose')) { closeBig(); drawMarks(); }
       else if (sib) { viewA = [...viewA.parentElement.querySelectorAll('.atttile')][+sib.dataset.sib] || viewA; paintViewer(); drawMarks(); v.querySelector('.vstage').scrollTo(0, 0); }
-      else if (zm) { v.classList.toggle('fit', zm.dataset.zoom === 'fit'); v.querySelectorAll('.vzoom .segb').forEach(b => b.classList.toggle('on', b === zm)); }
+      else if (e.target.closest('.vpanel')) { sideHidden = !sideHidden; paintViewer(); drawMarks(); }
       else if (e.target.closest('.varm')) { armed = !armed; paintViewer(); }
       else if (x && !x.disabled) { removeMark(x.dataset.sid, +x.dataset.i); }   // WHY no early clearing (review 2026-11-10): removeMark repaints the list; clearing first emptied the view even when the removal was refused after Submit
       return;
@@ -2517,6 +2540,8 @@
     if (!a.v || a.v === 'skip') a.v = 'other';
     // On a row of a list he ticks or changes, the area is that row's comment: its tick comes off and the list's answer follows.
     if (rid) { a.ok = { ...(a.ok || {}) }; delete a.ok[rid]; settleList(st, a); }
+    // WHY open the strip (2026-12-13): an area drawn while the comments are hidden needs its box to be typed in.
+    if (sideHidden && d.box.closest('.viewer')) { sideHidden = false; paintViewer(); }
     state.answers[sid] = a; paintState(); drawMarks(); save();
     // Drawn in the viewer: it stays open and the new comment's box, beside the picture, takes the caret.
     const boxes = $$(`${$('.viewer') ? '.viewer ' : ''}.markt[data-sid="${CSS.escape(sid)}"]`); if (boxes.length) boxes[boxes.length - 1].focus();

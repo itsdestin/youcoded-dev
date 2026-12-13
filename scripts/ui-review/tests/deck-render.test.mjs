@@ -1247,8 +1247,22 @@ print(p)`;
       assert.equal(await c.evaluate("document.querySelectorAll('.viewer .lbbox.markable img').length"), 1, 'a tile opens the picture window');
       assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'Before', 'the title is the picture\'s short name');
       assert.ok((await c.evaluate("document.querySelector('.viewer .vabout').textContent")).length > 5, 'the row it belongs to is described once, in the strip');
-      // Round 9, V-1: the picture is at its true size (never shrunk to the window), and Before/After is a switch in the header.
-      assert.ok(await c.evaluate("(()=>{const i=document.querySelector('.viewer .lbbox img');return i.naturalWidth>0&&Math.abs(i.getBoundingClientRect().width-2-i.naturalWidth)<2})()"), 'true size');
+      // Destin, 2026-12-13: "remove 'true size' and make the side panel collapsible so the image fits/scales to the whole
+      // window when panel collapsed". The picture fills its area along one side, nothing scrolls, and hiding the strip widens it.
+      const FILLS = "(()=>{const i=document.querySelector('.viewer .lbbox img'),s=document.querySelector('.viewer .vstage'),r=i.getBoundingClientRect(),q=s.getBoundingClientRect();"
+        + "const fitsW=Math.abs(r.width-(q.width-28))<4, fitsH=Math.abs(r.height-(q.height-28))<4, grown2x=Math.abs(r.width-2-2*i.naturalWidth)<3;"
+        + "return i.naturalWidth>0&&(fitsW||fitsH||grown2x)&&r.right<=q.right+1&&r.bottom<=q.bottom+1&&s.scrollWidth<=s.clientWidth+1&&s.scrollHeight<=s.clientHeight+1})()";
+      assert.ok(await c.evaluate(FILLS), 'the picture fills its area, with nothing to scroll');
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer button')].some(b=>/true size|^fit$/i.test(b.textContent.trim()))"), false, 'no True size / Fit switch');
+      const w0 = await c.evaluate("document.querySelector('.viewer .lbbox img').getBoundingClientRect().width");
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vpanel').textContent"), 'Hide comments');
+      await c.evaluate("document.querySelector('.viewer .vpanel').click()"); await sleep(150);
+      assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'the comments strip folds away');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vpanel').getAttribute('aria-expanded')"), 'false');
+      assert.ok(await c.evaluate(FILLS), 'still fills the (wider) area');
+      assert.ok(await c.evaluate("document.querySelector('.viewer .lbbox img').getBoundingClientRect().width") >= w0, 'the picture is no smaller with the strip hidden');
+      await c.evaluate("document.querySelector('.viewer .vpanel').click()"); await sleep(150);
+      assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'and comes back');
       assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Before*,After');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[1].click()"); await sleep(150);
       assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'After', 'the switch shows the other picture in the same popup');

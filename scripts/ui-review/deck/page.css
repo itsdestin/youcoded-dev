@@ -633,13 +633,12 @@ body:not([data-layout="pages"]) #back{display:none}
 .vbar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--edge)}
 .vtitle{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vmain{flex:1;min-height:0;display:flex;align-items:stretch}
-/* WHY true size (round 9, V-1): the picture is no longer shrunk to fit the window's height — that made a tall
-   screenshot unreadable. It is drawn at its real size inside an area that scrolls both ways; `.fit` (the header's
-   Fit switch) squeezes it to the area's width. No centring grid: a centred box that overflows cannot be scrolled
-   to its top-left corner. */
-.vstage{flex:1;min-width:0;padding:14px;overflow:auto}
-.viewer .lbbox{position:relative;line-height:0;width:max-content;max-width:none;margin:0 auto} .viewer .lbbox img{display:block;max-width:none;border:1px solid var(--edge);border-radius:var(--radius-md)}
-.viewer.fit .lbbox{width:auto;max-width:100%} .viewer.fit .lbbox img{max-width:100%}
+/* WHY always fitted (Destin, 2026-12-13: "remove 'true size'… the image fits/scales to the whole window when panel
+   collapsed"): the picture is sized by `fitPic` in page.js to fill the area, centred; nothing scrolls. `.noside` (the
+   header's Hide comments) takes the comments strip away so the picture gets the whole window. */
+.vstage{flex:1;min-width:0;padding:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.viewer .lbbox{position:relative;line-height:0;flex:none;max-width:100%} .viewer .lbbox img{display:block;max-width:none;border:1px solid var(--edge);border-radius:var(--radius-md)}
+.viewer.noside .vside{display:none}
 .seg{flex:none;display:inline-flex;border:1px solid var(--edge);border-radius:var(--radius-md);overflow:hidden} .seg[hidden]{display:none}
 .segb{padding:5px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;font-size:12px;cursor:pointer} .segb+.segb{border-left:1px solid var(--edge)}
 .segb.on{background:var(--inset);color:var(--fg);font-weight:600}
