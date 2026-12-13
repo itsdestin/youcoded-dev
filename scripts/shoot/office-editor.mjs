@@ -52,7 +52,16 @@ function ensureMainBuild(desktop, log) {
   });
   if (!stale) return;
   log('office editor: compiling the main process (its office modules changed)');
-  execFileSync('npx', ['tsc', '-p', 'tsconfig.json'], { cwd: desktop, stdio: ['ignore', 'ignore', 'pipe'] });
+  // WHY a compiler complaint is tolerated when the files came out (nightly screens run, 2026-12-13): the release's photo copy is old
+  // code built against TODAY's packages, so `tsc` reports type errors there and exits non-zero while still writing every file
+  // (it only refuses to write with noEmitOnError). That stopped every slice holding an Office screen before one picture was taken.
+  // A missing output is still a stop, now with the compiler's own words instead of just "Command failed".
+  try { execFileSync('npx', ['tsc', '-p', 'tsconfig.json'], { cwd: desktop, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }); }
+  catch (e) {
+    const missing = names.filter((n) => !existsSync(join(desktop, 'dist/main/office', `${n}.js`)));
+    if (missing.length) throw new Error(`${e.message}\n${String(e.stdout ?? '').split('\n').slice(0, 8).join('\n')} (no output for ${missing.join(', ')})`);
+    log('office editor: the compiler reported type problems but wrote its files; going on');
+  }
 }
 
 /** Makes sure the editor answers for `checkout`. Returns { port, stop() } — `stop` is a no-op
