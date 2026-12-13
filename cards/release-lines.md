@@ -172,3 +172,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#841 fixes | A failed Claude sign-in now says "Signing in failed." right away, instead of spinning for ten minutes.
 - youcoded#841 fixes | Games now say when and why the server ended them, and the Local models engine card offers Try again when its status can't load.
 - youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
+- youcoded#842 fixes | Compacting a chat no longer warns that it can't tell whether /compact went through when it worked.
+- youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
