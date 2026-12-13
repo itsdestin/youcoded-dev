@@ -21,7 +21,9 @@ Three gaps found on 2026-12-13 are marked [DECIDE]; the text is not ready to sen
 > **Signing in.** The app works with the user's own AI account: a Claude or ChatGPT plan they already pay for,
 > OpenRouter credit, or their own API key. We do not sell, resell or charge for any of them, and the app takes no
 > payment of any kind. To try it, choose **Use an API key** on the first screen and paste the Anthropic key
-> below; it is ours, limited to a small amount of credit, and works on any iPhone.
+> below; it is ours, limited to a small amount of credit, and works on any iPhone. It powers the app's own chat.
+> "Claude Code" sessions need a Claude subscription of the user's own and are not covered by this key; everything
+> else in the app can be reviewed with it.
 > Key: [Destin pastes it here in App Store Connect only; never in a file or chat]
 >
 > **The Linux environment.** To run Claude Code, the app contains a small Linux system that runs entirely inside
@@ -94,7 +96,9 @@ environment, as iSH did temporarily in 2020.
 ## 7. Found on 2026-12-13, to settle before sending
 
 1. **Reviewer sign-in. DECIDED 2026-12-13 (Destin): an Anthropic API key from his free Anthropic Console credits**
-   (changed from an OpenRouter key the same day). Give it a spend limit; check the credits have not expired before
+   (changed from an OpenRouter key the same day), through the bare API key route only: his credits do not work with
+   Claude Code, and the app never hands a pasted key to Claude Code (checked: first-run.ts saves it to the native
+   providers only; nothing in main/ reads ANTHROPIC_API_KEY). Give it a spend limit; check the credits have not expired before
    each submission, since a review can come weeks later. Apple
    Intelligence as a free provider was considered and set aside for now (apps get only the small on-phone model).
    Was: no model works without an account and setup cannot be skipped, so Apple's reviewer needs
