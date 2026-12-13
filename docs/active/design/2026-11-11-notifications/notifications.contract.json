@@ -1,0 +1,153 @@
+{
+  "title": "Notifications and status lights \u2014 contract",
+  "key": "notifications-contract",
+  "out": "notifications.contract.html",
+  "themes": [
+    "midnight"
+  ],
+  "branch": "session/232-notifications-design",
+  "sources": {
+    "notifications-scenarios-questions": "notifications-scenarios.questions.json",
+    "notifications-rules-questions": "notifications-rules.questions.json",
+    "idle-pill-choice": "../2026-12-13-idle-pill/idle-pill.choice.json",
+    "idle-pill-review": "../2026-12-13-idle-pill/idle-pill.review.json"
+  },
+  "steps": [
+    {
+      "id": "C",
+      "surface": "Conversation lights and sounds",
+      "path": "The session list, the chat and the floating buddy",
+      "headline": "This is what done means for notifications and status lights.",
+      "rows": [
+        {
+          "id": "R1",
+          "statement": "With a cloud model, the assistant decides when to notify you, and chooses its own short label such as Draft ready or All done.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-1"
+        },
+        {
+          "id": "R2",
+          "statement": "A reply that ends with nothing running in the background and no notification from the assistant always turns blue with Response ready.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-2"
+        },
+        {
+          "id": "R3",
+          "statement": "While helpers or commands from the current reply still run, the conversation shows green, says work is in the background, and stays silent.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-3"
+        },
+        {
+          "id": "R4",
+          "statement": "With a local model, every hand-back with nothing running turns blue with Response ready, and local models never show custom labels.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-4"
+        },
+        {
+          "id": "R5",
+          "statement": "Red means only that the whole conversation is halted until you act, and it always plays the alert sound.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-5"
+        },
+        {
+          "id": "R6",
+          "statement": "A Claude Code prompt the app cannot read shows amber with May need you, and no sound.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-6"
+        },
+        {
+          "id": "R7",
+          "statement": "A failure you have not seen yet, such as a message that did not send, shows amber with no sound, not red.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-12"
+        },
+        {
+          "id": "R8",
+          "statement": "A reply is seen when its conversation is open in a window in front, and seen on one screen is seen on every screen.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-7"
+        },
+        {
+          "id": "R9",
+          "statement": "After about three minutes without mouse or keyboard activity, a reply landing in the open conversation stays blue until you next move or type.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-7"
+        },
+        {
+          "id": "R10",
+          "statement": "The ready chime plays only for things you are not looking at, and several conversations finishing together make one chime.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-8"
+        },
+        {
+          "id": "R11",
+          "statement": "A newer assistant notification replaces the older one, helpers cannot notify, and nothing glows or sounds for one raised while you are watching.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-9"
+        },
+        {
+          "id": "R12",
+          "statement": "Assistant notifications look as approved in October: a blue dot with its label in the list, an outlined reply, and a Jump button.",
+          "checkedBy": "human",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-10"
+        },
+        {
+          "id": "R13",
+          "statement": "The work arrives in three parts, each one you can try before the next starts.",
+          "checkedBy": "human",
+          "threshold": "pass/fail",
+          "source": "notifications-rules-questions#R-11"
+        },
+        {
+          "id": "R14",
+          "statement": "If a reply is the last one and nothing is running in the background, you always get a notification.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-scenarios-questions#S-2",
+          "note": "if its the last message and there's no background work, i should always get a notification. however, a short response doesnt necessarily need to give me a notification IF there's still ongoing background work and the assistant doesn't deem anything to be useful/actionable for me if that makes sense"
+        },
+        {
+          "id": "R15",
+          "statement": "A short mid-job reply you did not see stays quiet while background work continues, unless the assistant chooses to notify.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-scenarios-questions#S-3",
+          "note": "unless the assistant chooses to notify for one of these messages"
+        },
+        {
+          "id": "R16",
+          "statement": "When you are watching a conversation as its reply finishes, nothing lights, glows or sounds, and it counts as seen.",
+          "checkedBy": "live-app",
+          "threshold": "pass/fail",
+          "source": "notifications-scenarios-questions#Q-6"
+        },
+        {
+          "id": "R17",
+          "statement": "Idle pills show how long since the last message from either side, as short units: m, h or d, and plain Idle under a minute.",
+          "checkedBy": "deck",
+          "threshold": "pass/fail",
+          "source": "idle-pill-review#S-1"
+        },
+        {
+          "id": "R18",
+          "statement": "Idle pills read Idle, a small round dot, then the time in a dimmer shade, all inside the grey pill.",
+          "checkedBy": "deck",
+          "threshold": "pass/fail",
+          "source": "idle-pill-review#S-1"
+        }
+      ]
+    }
+  ]
+}
