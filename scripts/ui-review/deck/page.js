@@ -486,12 +486,7 @@
   };
   const unlooked = st => tickable(st) ? st.calls.filter(c => rowState(state.answers[st.id], c.id) === 'unlooked') : [];
   // Answered, for the counts: a "Yours to change" list only when EVERY row is ticked or changed.
-  // WHY a checks menu is answered as it stands (Destin, 2026-12-13, mesh-sync design-2, on a row left at Skip: "doesnt let me click save and next
-  // if i want to just leave this on skip.. thats a bug"): a Will run / Skip menu arrives with every row already set, so leaving it alone IS the answer.
-  // Only a row he flips is recorded (setResult); an untouched menu needs no `v` for Save & Next to light up. One step per screen only: a page deck's
-  // Next button is never disabled and its counts already treat a menu as the page tests expect.
-  const planStep = st => !!st && st.kind === 'calls' && !st.context && Array.isArray(st.calls) && st.calls.some(c => c.result === 'run' || c.result === 'skip');
-  const isAnswered = st => { const y = state.answers[st.id]; return !PAGES && planStep(st) ? true : tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && y.v !== 'skip'); };
+  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && y.v !== 'skip'); };
   // WHY (Destin, round 11, on the rows: "these descriptions frequently make references to earlier rounds, external content, etc… maybe each
   // description/subheader should also have a 'more' button to offer an expanded description"): on a deck that grows a row is its bold line and one
   // plain line, and `more` (where it came from, the detail) sits behind a small More / Less link at the end of that plain line.
@@ -1818,7 +1813,7 @@
     const done = asked.filter(isAnswered).length;
     $('#count').textContent = 'step ' + (cur + 1) + ' of ' + N + ' · ' + done + ' answered' + (state.submitted ? ' · submitted, read-only' : '');   // survives every repaint (theme clicks included)
     // browsing a submitted deck must never re-arm Save & Next
-    $('#save').disabled = !!state.submitted || !(planStep(DECK.steps[cur]) || (a.v && a.v !== 'skip'));
+    $('#save').disabled = !!state.submitted || !(a.v && a.v !== 'skip');
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === N - 1; $('#next').textContent = cur === N - 1 ? 'Last step' : 'Next ›';
     paintCalls(); paintPills();
   }
