@@ -3,7 +3,7 @@ status: active
 card: 267
 branch: session/267-media-creation (youcoded, youcoded-dev)
 approved-ui: media-creation.json (growing deck, stage before)
-revision: 3 (after review rounds 1 and 2 in docs/active/reviews/2026-12-13-media-creation-design-review-{1,2}.md; every finding triaged there)
+revision: 4 (after review rounds 1-3 in docs/active/reviews/2026-12-13-media-creation-design-review-{1,2,3}.md; every finding triaged there; round 3 was the last)
 ---
 
 # Make pictures, read-aloud and video from a chat — technical design
@@ -69,8 +69,9 @@ shows "under 1¢"; totals from the ledger to the cent.
   held in the session record so a late window or phone receives it, with a renderer reducer fact like
   `browser-ask-fact.ts`. Answer `media:answer {askId, choice: approve|allow-chat|decline, maker?, newLimit?}`. Main
   matches the ask id, uses its own stored estimate and offered makers, ignores any renderer price, and rejects a
-  limit that is not a $5 step above the spend. One open ask per chat; others queue. Cancelled by Stop or the
-  call's abort; 10-minute timeout returns "not done — ask the user in the chat". The edit card's attachment path
+  limit that is not a $5 step above the spend. One open ask per chat; others queue. The fact is cleared (published
+  empty) on answer, Stop, abort, the 10-minute timeout (which returns "not done — ask the user in the chat"),
+  `startNewTranscript` and session exit. Answers are idempotent by ask id: a second answer gets "no such ask", no effect. The edit card's attachment path
   rides in the fact (`S-edit`).
 - **Allow for this chat:** stored in the ledger; queued and later calls skip the card but still reserve against the
   limit. Survives restarts if he accepts that row; otherwise cleared at spawn.
@@ -80,11 +81,14 @@ shows "under 1¢"; totals from the ledger to the cent.
 - **Full Auto:** native mode from `records.facts(id).permissionMode` through `isFullAutoMode`. Claude Code: Full Auto
   only when the scraped mode is `bypass` AND the last hook event's `permission_mode` (if any) agrees; anything else
   asks (fail closed; a stale value must not skip the card). In Full Auto the first media call returns his sentence
-  verbatim and stores the chat's current `turnUserUuid`; a later call passes only when `turnUserUuid` is defined,
-  differs from the stored one, and was seen live in this app run. `turnUserUuid` is extended to skip injected and
-  non-human messages (`session-record.ts:823-829`, `injected` from `spliceNotice`). This proves a new message from
+  verbatim and stores the chat's current `humanUserUuid`; a later call passes only when `humanUserUuid` is defined,
+  differs from the stored one, and was set after the bounce in this run. `humanUserUuid` is a NEW session-record fact
+  (`turnUserUuid`, which Stop confirmation reads, is untouched): set only by a user message that is not sub-agent
+  stamped, not a slash command, not `data.injected`, not a Claude Code task-notification or meta row (exact test with a
+  fixture per kind), and only for events after that record's replay has finished (a live flag on the fold). This proves a new message from
   him exists — the deck's "goes ahead only after checking with you" — not that he said yes. Tests: an injected
-  message does not open it; a real one does; a restart keeps it closed; leaving bypass asks on the next call.
+  message does not open it; a real one does; a restart keeps it closed; leaving bypass asks on the next call; Stop is
+  still confirmed for a turn opened by an injected notice.
 - **Instructions:** native — a `media` section in `prompts/shared-doctrine.ts` when the tools are present; Claude
   Code — the relay's MCP `instructions` and descriptions. Offer paid making only when clearly asked; suggest free ways
   with pros and cons (`ask-first`).
@@ -93,22 +97,34 @@ shows "under 1¢"; totals from the ledger to the cent.
 
 `main/media/ledger.ts`, `~/.youcoded/media-spend.json`:
 `{v:1, aliases:{[claudeId]:chatKey}, chats:{[chatKey]:{spentUsd, limitUsd, allowChat, bounceUuid,
-charges:[{id, estimate, cost?, state: pending|unconfirmed|settled|released, account}], files:{[mediaId]:{path,
-kind}}, jobs:[…]}}}`. Default limit $5. Per computer (a chat resumed elsewhere starts again; deck b5 says "on this
+charges:[{id, estimate, cost?, state, account, owner}], jobs:[{…, owner}]}}, files:{[mediaId]:{path, kind,
+chatKey}}}`. Default limit $5. Per computer (a chat resumed elsewhere starts again; deck b5 says "on this
 computer").
 
-- **Writes:** `NativeHome.mutateJson` (file lock), a `.bak` kept before each rewrite. **Reads:** an in-memory copy
-  loaded once asynchronously at start and updated by the same mutations (no `readFileSync` on the ask path; rule 1).
-- **Fail closed:** a read, parse or lock failure refuses the paid call with an honest notice and tries the `.bak`;
-  never reads as zero.
-- **Reserve:** the limit check and the pending charge are one mutation, so parallel calls cannot both pass.
+- **Writes:** built on `mutateFileUnderLock` (`artifacts/cas-write.ts:198`), not `mutateJson` (which reads a corrupt
+  file as absent). Inside the lock: raw text that does not parse → try `.bak`, else throw (call refused, both files
+  untouched); the raw text is copied to `.bak` before each write; the reserve verdict is a per-attempt variable.
+- **Reads:** an in-memory copy loaded once asynchronously, refreshed from each mutation's result, used for display
+  only. Media calls refuse until it has loaded. Limit, allow-chat and charges are always decided from the locked
+  current file.
+- **Two instances** (dev and built share `~/.youcoded`): every charge and job carries an `owner` (instance id + pid,
+  liveness-checked); the startup sweep touches only dead owners' rows; a job is polled only by its owner and adopted
+  after the owner dies.
+- **Reserve:** the limit check and the charge row are one mutation, so parallel calls cannot both pass.
+- **Charge states:** `reserved` (at step 3) → `sent` (written in a mutation just before the request leaves) →
+  `settled` | `released` | `unconfirmed`. Decline, timeout, cancel and abort-before-send release; a dead owner's
+  `reserved` is released and its `sent` becomes unconfirmed. Only `sent` can ever show "may have been charged".
 - **Chat key:** native → session id. Claude Code → the first Claude conversation id seen for the chat. An alias
   `claudeId → chatKey` is written and awaited when the key is set and on an adopt whose source is `clear` only (not
   an in-session `/resume` onto another conversation). An in-memory `desktopId → chatKey` is set at spawn (a resume
-  looks up `aliases[id] ?? id`) and at adopt. A call before the key is known (a fresh chat before its first
-  SessionStart) refuses. Accepted gap, written down: a transcript copied or forked outside the app has an unseen id
+  looks up `aliases[id] ?? id`) and at adopt. An adopt with a missing or unknown `source` aliases when the new
+  transcript is empty (the `/clear` invariant) and logs a warning otherwise; `source` is recorded as load-bearing in
+  cc-dependencies. After an in-session `/resume` onto another conversation the live chat keeps its old key for the rest
+  of that process. A call before the key is known (a fresh chat before its first SessionStart) refuses. Accepted
+  gap: quitting between `/clear` and the alias write loses the link. Accepted gap, written down: a transcript copied or forked outside the app has an unseen id
   and starts at $5.
-- **Pruning:** an entry with nothing pending and no activity for 180 days is removed.
+- **Pruning:** spend/limit/allow entries with nothing pending and 180 days idle are removed; the file records live in a
+  separate index by media id that is never pruned (they are tiny).
 - **Scope:** made items only, cloud read-aloud included.
 - **Tests (deck check `limit-test`):** spend → restart → same total, limit, allow; start, spend, `/clear`, spend, quit,
   resume the post-clear id → one entry with both; in-session `/resume` elsewhere does not inherit; corrupt file and
@@ -121,7 +137,7 @@ computer").
 | Success | settled at real or computed cost | the result |
 | Refused before making (service says so) | released | "refused, nothing charged" |
 | Service states a refund / nothing billed | released | the failure notice |
-| Stop pressed while in flight, network drop after sending, 200 that can't be read, crash | **unconfirmed** at the estimate | a line under the result: "may have been charged — check your <service> account"; Clear removes it from the total |
+| Stop pressed after sending, network drop after sending, 200 that can't be read, crash after `sent` | **unconfirmed** at the estimate | a line under the result: "may have been charged — check your <service> account"; Clear removes it from the total |
 | Timeout or 5xx | no automatic retry of any paid request | the failure notice; the assistant may ask again |
 | Video job | a job record (local id, account id, estimate) written before the POST returns; settled when the poller sees completed; released on failed/cancelled only if the service says nothing was billed; expired → notice, charge kept unconfirmed | the job card |
 
@@ -142,7 +158,7 @@ The poller uses the account id stored on the job; if that row is gone it marks t
 - **Result text** (both chat kinds): "Saved <name>; cost $x; media id m_…". The renderer recognises media tool calls
   and asks main for the payload by id (`media:info`); nothing structured travels through the model or the
   transcript text, and no path from a transcript is ever opened.
-- **Reading files:** `media:read {chatKey, mediaId}` resolves the path in main from the ledger record and checks
+- **Reading files:** `media:read {sessionId, mediaId}` (and `media:info`) resolve the chat key in main and the path from the file index and checks
   realpath containment; `artifacts:read-binary` is unchanged. A file that is missing or was made on another
   computer shows a "not on this computer" box. On a phone a picture over 10 MB shows name, size and Download.
   Video shows a poster frame and opens in the system player.
@@ -214,10 +230,10 @@ Rule 12: reserved picture height.
 
 ## 14. Order of work (tests first, a reviewer per task)
 
-1. Ledger: chat key, aliases, reserve, fail closed, `.bak`, in-memory copy, pruning; prefs; account lookup.
+1. Ledger on mutateFileUnderLock: chat key, aliases, reserve, charge states, owners, fail closed, `.bak`, in-memory copy, file index, pruning; prefs; account lookup.
 2. Labels.
 3. Pictures on three providers; catalog, prices, ceilings, formatter; error mapping.
-4. Runner, `media-ask` fact, queue, Full Auto gate, `turnUserUuid` change; native tools; instructions.
+4. Runner, `media-ask` fact, queue, Full Auto gate, new `humanUserUuid` fact; native tools; instructions.
 5. `_meta` check; shared relay module; media relay; cc-dependencies entry.
 6. Renderer: card on the fact; results by media id; picture box and menu; limit card; failures; unconfirmed line.
 7. Video jobs, poller, job card.
