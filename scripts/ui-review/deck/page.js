@@ -486,7 +486,8 @@
   };
   const unlooked = st => tickable(st) ? st.calls.filter(c => rowState(state.answers[st.id], c.id) === 'unlooked') : [];
   // Answered, for the counts: a "Yours to change" list only when EVERY row is ticked or changed.
-  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && y.v !== 'skip'); };
+  // WHY a status list counts as answered untouched (Destin, 2026-12-13, the Save & Next report): every row already has a status, so leaving it is a choice.
+  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : (!!(y && y.v && y.v !== 'skip') || statusOnly(st)); };
   // WHY (Destin, round 11, on the rows: "these descriptions frequently make references to earlier rounds, external content, etc… maybe each
   // description/subheader should also have a 'more' button to offer an expanded description"): on a deck that grows a row is its bold line and one
   // plain line, and `more` (where it came from, the detail) sits behind a small More / Less link at the end of that plain line.
@@ -1864,7 +1865,10 @@
     const done = asked.filter(isAnswered).length;
     $('#count').textContent = 'step ' + (cur + 1) + ' of ' + N + ' · ' + done + ' answered' + (state.submitted ? ' · submitted, read-only' : '');   // survives every repaint (theme clicks included)
     // browsing a submitted deck must never re-arm Save & Next
-    $('#save').disabled = !!state.submitted || !(a.v && a.v !== 'skip');
+    // WHY a status list moves on untouched (Destin, 2026-12-13: "cant click save and next on deck sometimes if i dont want to change a
+    // review row away from skip and have no other changes"): on a list of checks every row already carries my suggested status, so
+    // leaving them as they are IS an answer; pressing Save & Next records it as accepted as suggested.
+    $('#save').disabled = !!state.submitted || !((a.v && a.v !== 'skip') || statusOnly(DECK.steps[cur]));
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === N - 1; $('#next').textContent = cur === N - 1 ? 'Last step' : 'Next ›';
     paintCalls(); paintPills();
   }
@@ -1993,7 +1997,13 @@
     const id = DECK.steps[cur].id; const a = { ...(state.answers[id] || {}), note: e.target.value };
     state.answers[id] = a; paintState(); clearTimeout(noteTimer); noteTimer = setTimeout(save, 300);
   });
+  // A list whose every row carries a status (Will run / Skip, Passed / Failed…): nothing else to answer on it.
+  function statusOnly(st) { return !!(st && Array.isArray(st.calls) && st.calls.length && st.calls.every(c => c && c.result)); }
   $('#save').onclick = () => {
+    if (!PAGES && !state.submitted) {
+      const st = DECK.steps[cur], a = state.answers[st.id] || {};
+      if (statusOnly(st) && !(a.v && a.v !== 'skip')) { state.answers[st.id] = { ...a, v: 'yes' }; paintState(); save(); }   // statuses accepted as suggested
+    }
     if (GROWS && viewStage) { if (recPage >= finPages(viewStage).length - 1) { viewStage = null; recPage = 0; render(); } else go(recPage + 1); return; }   // the last finished page leads back to the deck's own stage
     if (cur === LAST) openDialog(); else go(cur + 1);
   };

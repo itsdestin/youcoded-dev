@@ -823,6 +823,31 @@ test('one deck holds a single-picture slide, a before/after slide and a written 
     assert.deepEqual(c.errors, []);
   } finally { c.close(); srv.kill(); }
 });
+// Destin, 2026-12-13: "cant click save and next on deck sometimes if i dont want to change a reivew row away from skip and have no other
+// changes". A list whose every row already carries a status is answered by leaving it: Save & Next is live, and pressing it records "yes".
+test('a list of checks left as suggested can be saved and moved past', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-status-'));
+  const fx = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(HERE)}); from fixture import mixed_spec; p = mixed_spec(${JSON.stringify(tmp)}); s = json.load(open(p))
+s['steps'].append({'id': 'C-1', 'words': True, 'surface': 'Checks', 'path': 'Before the build', 'headline': 'Which checks run', 'calls': [
+  {'id': 'review', 'call': 'Code review', 'why': 'Reads the change.', 'result': 'skip', 'more': {'does': 'Reads it.', 'why': 'Small change.'}}]})
+json.dump(s, open(p, 'w')); print(p)`], { encoding: 'utf8' });
+  const spec = fx.stdout.trim(); assert.ok(spec.endsWith('mixed.json'), fx.stderr);
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const c = await cdp(await freePort(), 1440, 900);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/mixed.html?step=4` });
+    for (let i = 0; i < 40 && !(await c.evaluate('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    await sleep(300);
+    assert.equal(await c.evaluate("document.querySelector('#save').disabled"), false, 'Save & Next is live with the suggested statuses untouched');
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(300);
+    const saved = JSON.parse(readFileSync(spec.replace(/\.json$/, '.answers.json'), 'utf8'));
+    assert.equal(saved.answers['C-1'].v, 'yes', 'leaving the statuses is saved as accepted');
+    assert.equal(saved.answers['C-1'].results, undefined, 'no status was changed');
+  } finally { c.close(); srv.kill(); }
+});
 // The two answer shapes that are about HOW he answers, not what he is looking at. Destin,
 // 2026-09-06: "A and C, drop B" and "call it this" both had nowhere to go but the note box.
 test('a slide can take several picks, and a slide can take an answer he types', async () => {
