@@ -219,6 +219,10 @@ def load_spec(path):
         spec = json.load(f)
     # Before every rule below: a `_comment` is documentation for the author, not spec content.
     spec = strip_comments(spec)
+    # WHY (Destin: a "pick one picture" slide was refused inside a growing deck, forcing a separate deck): turn such a slide into the question the deck already draws.
+    from .choices import fold_choices
+    if isinstance(spec.get('steps'), list):
+        fold_choices(spec)
     for k in ('title', 'key', 'out', 'steps'):
         if k not in spec or spec[k] is None:
             raise SpecError(f'spec is missing "{k}"')
@@ -1061,9 +1065,12 @@ def validate(spec):
     grows.validate_fields(spec, errors)
     if grows.is_grows(spec):
         if not words_only(spec) or has_contract(spec):
-            errors.append('grows: a deck that grows is a question deck (pages of questions and lists; a question or a row may carry a picture; no contract)')
+            errors.append('grows: a deck that grows is a question deck (pages of questions and lists; a question or a row may carry a picture; no contract). A pick between pictures is a step with "words": true and "variants" (id, label, summary, picture, shows), not a crop-based Choice slide')
         else:
             errors.extend(grows.problems(spec))
+            # WHY (Destin picked "Label every picture"): an open topic's picture says whether it shows today, a proposal or the built screen.
+            from .choices import label_errors
+            errors.extend(label_errors(spec))
     return errors, warnings
 
 

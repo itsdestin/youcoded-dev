@@ -16,7 +16,7 @@ from deck.spec import load_spec                         # noqa: E402
 
 
 def row(i, call, pic='pictures/a.png', why='Because.', more=None):
-    return {'id': i, 'call': call, 'why': why, 'picture': pic, 'visual': True, **({'more': more} if more else {})}
+    return {'id': i, 'call': call, 'why': why, 'picture': pic, 'shows': 'built', 'visual': True, **({'more': more} if more else {})}
 
 
 def lst(rows, **kw):

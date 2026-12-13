@@ -71,6 +71,8 @@ def answer_view(st, a):
         answer = ', '.join(opts.get(p) or str(p) for p in a.get('picks') or [])
     elif v == 'wrote':
         answer = ''
+    elif v == 'no' and st.get('none'):
+        answer = 'None of these'   # a pick between pictures (deck/choices.py)
     elif st.get('calls') and v == 'yes':
         answer = 'Accepted as listed'
     elif st.get('calls') and v == 'other':

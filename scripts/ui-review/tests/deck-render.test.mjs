@@ -1241,7 +1241,7 @@ print(p)`;
       await c.evaluate("document.querySelector('.atthead').click()"); await sleep(100);
       // Round 8 (Destin: "a single card for each image. clicking that should open our popup image screen/comment menu").
       assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilename')].map(f=>f.textContent).join()"), 'Before,After', 'one tile per picture, each named');
-      assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width===224&&t[1].width===224&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles are the app\'s fixed width, side by side');
+      assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width>=300&&t[1].width>=300&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles sit side by side and are big enough to read (was the app\'s fixed 224px: Destin, "too small to read"; they now share the row, 300px at least)');
       assert.equal(await c.evaluate("document.querySelectorAll('.attcard .markable').length"), 0, 'nothing is drawn on inside the card');
       await c.evaluate("document.querySelector('.attcard .atttile').click()"); await sleep(300);
       assert.equal(await c.evaluate("document.querySelectorAll('.viewer .lbbox.markable img').length"), 1, 'a tile opens the picture window');
@@ -2398,6 +2398,155 @@ json.dump(raw, open(p, 'w')); print(p)`;
         await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html?step=2` }); await ready(c);
         assert.equal(await q("document.querySelectorAll('.handsoff').length"), 0, 'not repeated on the second page');
         assert.deepEqual(c.errors, [], w + ' console');
+      } finally { c.close(); }
+    }
+  } finally { srv.kill(); }
+});
+
+// ── review-deck rethink: a pick between pictures in a growing deck, one "Answered earlier" page, picture labels, the finish dialog ──
+// WHY one deck for many assertions: each build + Chrome start costs seconds. The spec: P-0 is a finished (earlier stage) page, P-1 and P-2 hold only answered
+// topics (they must fold into ONE page), P-3 holds a pick between pictures (words + variants) and a one-picture question, K-1 holds a before/after row and a row with `shows`.
+const growSpecPy = tmp => `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)})
+raw = json.load(open(p)); d = os.path.dirname(p)
+def chunk(t, x): return struct.pack('>I', len(x)) + t + x + struct.pack('>I', zlib.crc32(t + x) & 0xffffffff)
+def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
+for n, rgb in (('a.png', (200, 210, 230)), ('b.png', (210, 230, 205))): open(os.path.join(d, n), 'wb').write(png(1000, 560, rgb))
+for n in ('before.png', 'after.png'): open(os.path.join(d, n), 'wb').write(png(600, 380, (220, 220, 220)))
+def q(i, h, **kw): return {'id': i, 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': h, 'today': 'Plain today.', 'problem': 'Hard to find.', 'proposal': 'Make it clearer.', 'checked': 'read it', **kw}
+def done(i, h): return q(i, h, answered=[{'round': 'Round 1', 'given': {'v': 'yes'}}])
+raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['steps'] = [
+  {'id': 'P-0', 'page': 'Understood', 'intro': 'Facts.', 'stage': 'understanding'},
+  {'id': 'F-0', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'What exists', 'list': 'x', 'context': True, 'calls': [{'id': 'f1', 'call': 'A fact.', 'why': 'Seen.'}]},
+  {'id': 'P-1', 'page': 'First', 'intro': 'Settled.', 'stage': 'design'}, done('Q-1', 'Is the first thing right?'),
+  {'id': 'P-2', 'page': 'Menu', 'intro': 'Settled too.', 'stage': 'design'}, done('Q-2', 'Is the menu name right?'), done('Q-3', 'Should the menu close itself?'),
+  {'id': 'P-3', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'},
+  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', variants=[
+    {'id': 'a', 'label': 'Hover', 'summary': 'On hover.', 'picture': 'a.png', 'shows': 'proposed'},
+    {'id': 'b', 'label': 'Always', 'summary': 'Always.', 'picture': 'b.png', 'shows': 'proposed'}]),
+  q('Q-5', 'Is this right?', picture='after.png', shows='built'),
+  {'id': 'K-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Changes', 'list': 'x', 'calls': [
+    {'id': 'r1', 'call': 'Moved', 'why': 'Beside.', 'picture': 'after.png', 'before': 'before.png'},
+    {'id': 'r2', 'call': 'New tip', 'why': 'Once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+json.dump(raw, open(p, 'w')); print(p)`;
+
+test('rethink: finished pages fold into one page, a pick between pictures answers with None of these, every picture is labelled, the finish dialog names each page once', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink-'));
+  const spec = spawnSync('python3', ['-c', growSpecPy(tmp)], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      await ev("document.querySelectorAll('#steps span')[0].click()"); await sleep(300);   // the deck opens on the first page that needs him; go back to the folded one
+      // ITEM 4: two settled pages and one open page are TWO pages (one bar each); the first is "Answered earlier" with a section per folded page.
+      assert.equal(await ev("document.querySelectorAll('#steps span').length"), 2, 'the two settled pages share one bar');
+      assert.equal(await ev("document.querySelector('.ptitle').textContent"), 'Answered earlier');
+      assert.equal(await ev("[...document.querySelectorAll('.foldsec .foldsectitle')].map(x => x.textContent).join()"), 'First,Menu');
+      assert.equal(await ev("document.querySelectorAll('.foldsec .prevtopic').length"), 3);
+      assert.equal(await ev("[...document.querySelectorAll('.kindline')].map(x => x.parentElement.parentElement.parentElement.className + ':' + x.textContent).join()"), '', 'no near-empty "nothing needed" page');
+      // Reopen still works from inside the folded page
+      await ev("document.querySelector('.foldsec .reopenbtn').click()"); await sleep(300);
+      assert.equal(await ev("document.querySelectorAll('.foldsec article.q:not(.prev)').length"), 1, 'a reopened topic is drawn open in its own section');
+      // ITEM 1 + 8: the pick between pictures
+      await ev("document.querySelectorAll('#steps span')[1].click()"); await sleep(400);
+      assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-4\"] .ans')].map(b => b.textContent).join('|')"), 'None of these|Other');
+      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-4\"] .card.variant .qpic img').length"), 2);
+      assert.equal(await ev("[...document.querySelectorAll('article.q .qpic .picshows')].map(x => x.textContent).join()"), 'Today,Proposed,Proposed,Built', 'every picture carries its label');
+      // ITEM 3: the picture fills its card (the old fixed width left dead space beside it)
+      assert.ok(await ev("(()=>{const f=document.querySelector('article.q[data-id=\"Q-4\"] .card.variant .qpic'),i=f.querySelector('img');return i.getBoundingClientRect().width > f.getBoundingClientRect().width * 0.9})()"), 'an option picture is as wide as its card');
+      // ITEM 7: the reopened topic (page 1) and the two open ones on page 2 are unanswered: the dialog names each page ONCE, with its count
+      await ev("document.querySelector('#done').click()"); await sleep(300);
+      assert.equal(await ev("document.querySelector('#skipn').textContent"), '3 steps have no answer (Page 1, Answered earlier; Page 2, Looks (2)).');
+      await ev("document.querySelector('#cancel').click()"); await sleep(150);
+      await ev("document.querySelector('article.q[data-id=\"Q-4\"] .ans[data-v=no]').click()"); await sleep(200);
+      assert.equal(await ev("document.querySelector('article.q[data-id=\"Q-4\"] .ans[data-v=no]').classList.contains('on')"), true, '"None of these" can be chosen');
+      // the viewer carries the label too
+      await ev("document.querySelector('article.q[data-id=\"Q-5\"] .qpic > a').click()"); await sleep(400);
+      assert.equal(await ev("document.querySelector('.viewer .vtitle .picshows').textContent"), 'Built');
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      // row tiles: a before/after pair defaults to Today / Built; tiles are readable and fill the row (ITEM 3)
+      await ev("document.querySelector('article.q[data-id=\"K-1\"] .atthead').click()"); await sleep(150);
+      assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"K-1\"] li.call:first-child .atttile .picshows')].map(x => x.textContent).join()"), 'Today,Built');
+      assert.ok(await ev("(()=>{const t=[...document.querySelectorAll('article.q[data-id=\"K-1\"] li.call:first-child .atttile')].map(x=>x.getBoundingClientRect()),s=document.querySelector('article.q[data-id=\"K-1\"] li.call:first-child .attstrip').getBoundingClientRect();return t.length===2&&t[0].width>=300&&t[0].width+t[1].width>s.width*0.9})()"), 'tiles are at least 300px and fill the row');
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+test('rethink: a finished stage never promises a comment box, and the wording hint is said once per page', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink2-'));
+  const spec = spawnSync('python3', ['-c', growSpecPy(tmp) + `
+raw = json.load(open(p))
+for n in ('s1.html', 's2.html'): open(os.path.join(d, n), 'w').write('<!doctype html><html data-frozen="400x300"><head><meta charset="utf-8"></head><body><h1>Words</h1></body></html>')
+raw['steps'] = raw['steps'][:2] + [{'id': 'P-9', 'page': 'Wording', 'intro': 'Words.', 'stage': 'design'},
+  {'id': 'S-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'First screen', 'screen': 's1.html'},
+  {'id': 'S-2', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Second screen', 'screen': 's2.html'}]
+json.dump(raw, open(p, 'w'))`], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      // the current page's own background list still says where to comment (that page has the box)...
+      // ...the wording page says the editing hint on its FIRST screen only
+      assert.equal(await ev("[...document.querySelectorAll('.screenbar .hint')].map(h => getComputedStyle(h).display === 'none' ? 'hidden' : 'shown').join()"), 'shown,hidden');
+      // a finished stage: open Understanding from the stage line
+      await ev("document.querySelector('#stages .stagebtn[data-stage=understanding]').click()"); await sleep(400);
+      assert.equal(await ev("document.body.classList.contains('finview')"), true);
+      assert.equal(await ev("(() => { const m = document.querySelector('#cards').textContent.match(/.{40}comment box.{20}/); return m ? m[0] : ''; })()"), '', 'a finished page has no comment box, so it never mentions one');
+      assert.equal(await ev("document.querySelectorAll('#pnote').length"), 0);
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+test('rethink: the pick-one-picture footer is one tidy row at any width, never an empty cell', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink3-'));
+  const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import make_fixture
+p = make_fixture(${JSON.stringify(tmp)}); s = json.load(open(p))
+s['steps'] = [{'id': 'C-1', 'surface': 'Home', 'path': 'Chat', 'headline': 'Which block?', 'notice': 'You see one.', 'variants': [
+  {'id': 'A', 'label': 'Plain', 'crop': 'c', 'summary': 'No box.'}, {'id': 'B', 'label': 'Boxed', 'crop': 'c', 'summary': 'A box.'}]}]
+json.dump(s, open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('deck.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    for (const [w, h] of [[1100, 800], [700, 800], [480, 800]]) {
+      const c = await cdp(await freePort(), w, h);
+      const ev = e => c.evaluate(e);
+      try {
+        await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/fixture.html` });
+        for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+        // the footer of the narrow, one-column layout (what a zoomed browser falls into)
+        await ev("(document.querySelector('#content').className = 'content compact', document.querySelector('#step').classList.add('compact-step'), 1)"); await sleep(200);
+        assert.equal(await ev("getComputedStyle(document.querySelector('#controls')).display"), 'flex', w + ': no three-column grid');
+        // every control sits inside the bar, none on top of another, and Save & Next ends at the bar's right edge
+        const m = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#controls .ans, #controls .note, #controls #save')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }))"));
+        const bar = JSON.parse(await ev("(() => { const r = document.querySelector('#controls').getBoundingClientRect(); return JSON.stringify([r.left, r.right]); })()"));
+        assert.ok(m.length >= 4, 'None of these, Other, the note and Save & Next are all there');
+        for (let i = 0; i < m.length; i++) {
+          assert.ok(m[i][0] >= bar[0] - 1 && m[i][2] <= bar[1] + 1, w + ': inside the bar');
+          for (let j = i + 1; j < m.length; j++) assert.ok(m[i][2] <= m[j][0] + 1 || m[j][2] <= m[i][0] + 1 || m[i][3] <= m[j][1] + 1 || m[j][3] <= m[i][1] + 1, w + ': no two controls overlap');
+        }
+        assert.ok(bar[1] - m[m.length - 1][2] <= 20, w + ': Save & Next sits at the right edge');
+        if (w === 1100) assert.equal(new Set(m.map(x => x[1])).size, 1, 'one row when there is room');
+        assert.deepEqual(c.errors, [], w);
       } finally { c.close(); }
     }
   } finally { srv.kill(); }

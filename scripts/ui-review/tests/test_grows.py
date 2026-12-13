@@ -444,11 +444,11 @@ class Grows(unittest.TestCase):
         more = {'change': 'Different.'}
         st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.', 'more': more, 'visual': True}])
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'L-1/r1: this row is flagged visual but has no picture')
-        st['steps'][1]['calls'][0]['picture'] = 'p.png'
+        st['steps'][1]['calls'][0].update(picture='p.png', shows='built')
         self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
         st = base_spec(); st['steps'][1]['visual'] = True
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'is flagged visual but has no picture')
-        st['steps'][1]['picture'] = 'p.png'
+        st['steps'][1].update(picture='p.png', shows='today')
         self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
         st['steps'][1]['visual'] = 'yes'
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'visual is true or false')
@@ -461,7 +461,7 @@ class Grows(unittest.TestCase):
     def pictured(self, **kw):
         shot(os.path.join(self.tmp, 'a.png')); shot(os.path.join(self.tmp, 'b.png'))
         st = question('Q-1', 'Which look?', visual=True, **kw)
-        st['options'][0].update(picture='a.png', caption='The first look.'); st['options'][1].update(picture='b.png', caption='The second look.')
+        st['options'][0].update(picture='a.png', shows='proposed', caption='The first look.'); st['options'][1].update(picture='b.png', shows='proposed', caption='The second look.')
         return st
 
     def test_a_pick_between_pictures_builds_in_a_growing_deck(self):
