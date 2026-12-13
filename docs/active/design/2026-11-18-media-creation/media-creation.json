@@ -1488,6 +1488,103 @@
    ]
   },
   {
+   "id": "PB-found",
+   "page": "Three things found while planning",
+   "intro": "Planning the build turned up three things only you can decide.",
+   "stage": "before"
+  },
+  {
+   "id": "Q-b-phone-voice",
+   "words": true,
+   "surface": "Read aloud",
+   "path": "Read aloud on a phone",
+   "headline": "Which voice should Read aloud use on a phone?",
+   "today": "On the computer, Read aloud uses the free built-in voice you approved, downloaded the first time.",
+   "problem": "That built-in voice only runs on a computer. A phone can't run it, so phones need another voice.",
+   "proposal": "On a phone, use the phone's own reading voice, the one its accessibility settings already use. A cloud voice works the same as on the computer.",
+   "checked": "Found while planning the build on 2026-12-13, by reading the app's code and checked by a fresh reviewer.",
+   "options": [
+    {
+     "id": "phone-voice",
+     "label": "The phone's own voice",
+     "recommended": true,
+     "summary": "Free, works offline, nothing to download.",
+     "pros": [
+      "Free and offline, like the computer's voice.",
+      "Nothing extra to download on the phone."
+     ],
+     "cons": [
+      "Sounds different from the computer's voice, and the quality depends on the phone."
+     ]
+    },
+    {
+     "id": "cloud-only",
+     "label": "Cloud voices only",
+     "summary": "On a phone, Read aloud asks you to turn on a cloud voice.",
+     "pros": [
+      "Sounds the same everywhere."
+     ],
+     "cons": [
+      "Costs money on your key and counts toward the chat's limit.",
+      "Does nothing until you set up a cloud voice."
+     ]
+    }
+   ],
+   "late": "Planning the build found the built-in voice cannot run on a phone."
+  },
+  {
+   "id": "Q-b-paired-phone",
+   "words": true,
+   "surface": "Pictures, sound and video",
+   "path": "A phone paired with your computer",
+   "headline": "Can a phone paired with your computer approve and see made pictures?",
+   "today": "A paired phone can follow and type in your computer's chats, but some actions are kept to the computer for safety.",
+   "problem": "The approval card spends money and made pictures are files on your computer, so a paired phone can't use either unless allowed.",
+   "proposal": "Let a paired phone answer the approval and limit cards and see made pictures and sounds. Copy and Open stay on the computer; Save puts a copy on the phone.",
+   "checked": "Found while planning the build on 2026-12-13, by reading the app's code and checked by a fresh reviewer.",
+   "options": [
+    {
+     "id": "allow",
+     "label": "Allow on a paired phone",
+     "recommended": true,
+     "summary": "Approve, see and save from the phone.",
+     "pros": [
+      "You can keep a chat going from the couch.",
+      "The limit still protects your money."
+     ],
+     "cons": [
+      "Anyone holding your paired, unlocked phone could approve a paid picture."
+     ]
+    },
+    {
+     "id": "computer-only",
+     "label": "Computer only",
+     "summary": "The phone shows \"answer this on your computer\".",
+     "pros": [
+      "Money can only be spent from the computer itself."
+     ],
+     "cons": [
+      "A chat waiting for approval stalls until you're back at the computer."
+     ]
+    }
+   ],
+   "late": "Planning the build found a paired phone cannot use the card or the files unless you allow it."
+  },
+  {
+   "id": "L-b-failure",
+   "words": true,
+   "surface": "Pictures, sound and video",
+   "path": "When something goes wrong",
+   "headline": "One more thing that can go wrong",
+   "calls": [
+    {
+     "id": "F-not-set-up",
+     "call": "The account isn't set up for that maker yet: a notice says \"This account isn't set up for <maker> yet\", with a button to that service's page.",
+     "why": "OpenAI asks some accounts to verify first, and Google's video maker needs a paid plan."
+    }
+   ]
+  },
+  {
    "id": "PB-asked",
    "page": "What you asked for, and what you'll get",
    "intro": "One row per thing you asked for, in your own words.",
