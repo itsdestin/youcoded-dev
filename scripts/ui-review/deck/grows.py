@@ -114,6 +114,10 @@ def is_plain_acceptance(st, a):
         return False
     if v != 'wrote' and (a.get('text') or '').strip():
         return False
+    # WHY a typed answer is never "nothing asked" (Destin approved 2026-12-13: "Written answers are tracked like notes"; the Dec 3 audit found
+    # a session silently dropped his typed vision, "filterable and sortable"): what he typed must get a "resolved" or "reopened" line next round.
+    if v == 'wrote' and (a.get('text') or '').strip():
+        return False
     if tickable(st) and unlooked_rows(st, a):
         return False
     return True
@@ -507,6 +511,79 @@ def problems(spec):
     for sid, label in gone.items():
         errs.append(f'{sid}: he answered this in {label.lower()} but it is no longer in the deck; keep it, or list it under '
                     f'"retired": {{"{sid}": "why it went"}}')
+    errs.extend(placement_problems(spec, info))
+    errs.extend(stage_move_problems(spec, rounds, info))
+    from . import reopen_diff   # here, not at the top: reopen_diff imports this module
+    errs.extend(reopen_diff.unchanged_problems(spec))
+    return errs
+
+
+def _has_picture(st):
+    return bool(st.get('picture') or any(isinstance(o, dict) and o.get('picture') for o in (st.get('options') or []) + (st.get('variants') or [])))
+
+
+def _asks_pick(st):
+    """A topic that asks him to choose between written options or pictures (not a list, not a Holds/Fails statement)."""
+    return bool(st.get('variants') or st.get('options')) and not st.get('calls')
+
+
+def placement_problems(spec, info):
+    """WHY (Destin picked "Refuse misplaced items" on 2026-12-13, round 18): nothing stopped a drawing from landing on an Understanding page or a new
+    pick-between-options question on a Before or After build page, and "the line between Understanding and Design blurs". Each stage holds its own
+    kind of open topic; one that genuinely came up later carries `"late": "<what brought it up>"` and is let through."""
+    errs, stage = [], None
+    for st in spec.get('steps') or []:
+        if not isinstance(st, dict):
+            continue
+        if is_page(st):
+            stage = st.get('stage')
+            continue
+        sid = st.get('id')
+        if stage not in STAGES or info.get(sid, {}).get('answered') or st.get('context'):
+            continue
+        late = isinstance(st.get('late'), str) and st['late'].strip()
+        name = st.get('headline', sid)
+        if stage == 'understanding' and (st.get('variants') or any(isinstance(o, dict) and o.get('picture') for o in st.get('options') or [])):
+            errs.append(f'{sid}: "{name}" asks him to pick between drawings on an Understanding page; drawings of what to build belong on a Design page '
+                        f'(Understanding shows today\'s app and asks about scope and hard rules)')
+        elif stage == 'design' and _asks_pick(st) and not _has_picture(st) and not late:
+            errs.append(f'{sid}: "{name}" is a Design question with no picture; a Design choice is made on drawings. Add pictures (on the question or each option), '
+                        f'move a scope or rule question to Understanding, or, if it only came up now, add "late": "<what brought it up>"')
+        elif stage in ('before', 'after') and _asks_pick(st) and not late:
+            errs.append(f'{sid}: "{name}" is a new pick-between-options question on a {STAGE_NAMES[stage]} page; questions are settled before this stage. '
+                        f'If it really came up now, add "late": "<what brought it up>"')
+        if 'late' in st and not late:
+            errs.append(f'{sid}: late is one plain line saying what brought the question up')
+    return errs
+
+
+def stage_move_problems(spec, rounds, info):
+    """WHY (Destin picked "Refuse until finished" on 2026-12-13, round 18: "A stage is never left half answered"): when the deck moves to a later
+    stage than the build he last answered, everything that was open on that build's current-stage pages must have been answered (or retired), not
+    carried forward to the new stage's pages."""
+    cur = spec.get('stage')
+    if cur not in STAGES or not rounds:
+        return []
+    from .gate import as_he_saw_it
+    path = os.path.join(spec.get('_base') or '.', (spec.get('_stem') or '') + '.json')
+    old, _note, _bad = as_he_saw_it(path, rounds[-1].get('built'))
+    if not isinstance(old, dict) or old.get('stage') not in STAGES or STAGES.index(old['stage']) >= STAGES.index(cur):
+        return []
+    retired = spec.get('retired') if isinstance(spec.get('retired'), dict) else {}
+    errs, stage = [], None
+    for st in old.get('steps') or []:
+        if not isinstance(st, dict):
+            continue
+        if is_page(st):
+            stage = st.get('stage')
+            continue
+        sid = st.get('id')
+        if stage != old['stage'] or st.get('context') or sid in retired or sid not in info:
+            continue
+        if not info[sid]['answered']:
+            errs.append(f'{sid}: the deck moved from {STAGE_NAMES[old["stage"]]} to {STAGE_NAMES[cur]}, but "{st.get("headline", sid)}" was still open in '
+                        f'{STAGE_NAMES[old["stage"]]}; a stage is finished before the deck moves on. Keep the deck at {STAGE_NAMES[old["stage"]]} until he answers it, '
+                        f'or retire it with why')
     return errs
 
 

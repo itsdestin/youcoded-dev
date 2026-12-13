@@ -171,3 +171,43 @@ def compute(spec):
         elif not _options(st) and not st.get('calls') and not st.get('rows'):
             diffs[sid] = _statement_diff(st, old_st, a)
     return diffs, warns
+
+
+# Fields that only record a topic's story; changing them changes nothing he would read on the card.
+_BOOKKEEPING = {'reopened', 'resolved', 'past', 'reframed', 'answered', 'trail', 'checked', 'grow', 'late'}
+
+
+def _card(st):
+    return json.dumps({k: v for k, v in st.items() if k not in _BOOKKEEPING and not k.startswith('_')}, sort_keys=True)
+
+
+def unchanged_problems(spec):
+    """WHY (Destin, 2026-12-13: sessions keep "resetting questions and asking me the same thing across multiple rounds for no real reason or
+    obvious change"): a topic reopened with nothing he would see changed is the same question asked again. Refused unless it was reframed, or it
+    is a list he left rows of unlooked (looking at those rows is the reason it is back)."""
+    errs = []
+    path = os.path.join(spec.get('_base') or '.', (spec.get('_stem') or '') + '.json')
+    seen = {}
+    for st in _steps(spec):
+        sid = st.get('id')
+        if not st.get('reopened') or st.get('reframed'):
+            continue
+        rnd, a = _answered_round(spec, sid)
+        if not rnd:
+            continue
+        built = rnd.get('built') if isinstance(rnd.get('built'), dict) else {}
+        key = built.get('spec_sha256') or ''
+        if not key:
+            continue
+        if key not in seen:
+            seen[key] = as_he_saw_it(path, built)[0]
+        old = seen[key]
+        old_st = next((s for s in _steps(old) if s.get('id') == sid), None) if isinstance(old, dict) else None
+        if old_st is None or _card(old_st) != _card(st):
+            continue
+        if tickable(old_st) and any(s == 'unlooked' for s in (row_states(old_st, a) or {}).values()):
+            continue
+        errs.append(f'{sid}: "{st.get("headline", sid)}" is reopened but nothing on it changed since he answered it, so he would be asked the same thing again. '
+                    f'Change the card to answer what he said (a new proposal, options or rows), reframe it, or mark it "resolved"')
+    return errs
+

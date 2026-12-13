@@ -16,6 +16,9 @@ from deck.spec import load_spec, validate                          # noqa: E402
 
 
 def question(i, headline, **kw):
+    # WHY `late` (round 18): a words-only pick on a Design page is refused unless it says what brought it up; these fixtures test
+    # other rules on Design pages, so each carries the one line. The placement rule itself is tested on its own below.
+    kw.setdefault('late', 'A test fixture.')
     return {'id': i, 'words': True, 'surface': 'Decks', 'path': 'Rows', 'headline': headline,
             'today': 'It is one way today.', 'problem': 'That is slow.', 'proposal': 'Do it the other way.',
             'options': [{'id': 'a', 'label': 'First', 'summary': 'The first way.', 'pros': ['Quick.'], 'cons': ['Plain.']},
