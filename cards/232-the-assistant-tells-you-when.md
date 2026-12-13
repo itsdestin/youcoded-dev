@@ -16,5 +16,6 @@ Blocked: nothing.
 
 Chats
 - 2026-12-13 session/232-notifications-design: chat started
+- 2026-12-13 session/232-notifications-design: chat started
 - 2026-11-11 session/232-notifications-design: chat started
 - 2026-11-10 session/user-notify: design rounds 1-5 answered; build continues here (Destin 2026-11-10)
