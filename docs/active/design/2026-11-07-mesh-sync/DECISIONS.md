@@ -197,3 +197,11 @@ road-to-on-2:
 - Backup status line: the "pill" design. [walkthrough-1 Q-2]
 - No notice while the switch-over retries by itself; only when the user must act, via the existing backup sign-in notice. "a user really shouldnt have to think about this". [walkthrough-1 Q-3]
 - Explain sign-in plainly when it matters: copying a project needs no sign-in; running a chat on a device needs that device signed in to Claude. [walkthrough-1 K-1 m1, he was confused]
+
+## Design-2 answers (2026-12-13)
+- Phone "keep syncing when closed": asks once after pairing (popup). [design-2 S-1]
+- Re-pair after key loss: red box on the Devices list with "Pair again" inside at the bottom (no extra right margin), PLUS a window on opening the app; the phone's own device dots red with "Unavailable - please re-pair your device." Open: his "put the new combine warning card here, replacing 'this phone'" (asked back). [S-2]
+- Removed files: a row in Backup & sync, styled like "Sync log" under History, labelled "Restore deleted files"; no separate trash label. [S-3]
+- Device status words: "Online" becomes "Connected"; then "Direct local connection" / "Connected via YouCoded mesh relay" (his words; draft). [S-4]
+- Before the Windows/Mac network prompt: a small window first. [S-5]
+- Clock wrong: a notice that stays AND a box at the top of Devices. Idea (undecided, "idk"): warnings at the top of Backup & sync, Devices becomes a "Pair devices" row inside Backup & sync. [S-6]
