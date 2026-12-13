@@ -34,7 +34,7 @@ verify:
     contains: "extractStderr"
   - path: youcoded/desktop/src/main/sync-service.ts
     contains: "HEALTH_POLL_INTERVAL_MS"
-  - test: youcoded/desktop/tests/sync-service.test.ts
+  - test: youcoded/desktop/tests/backup-health-check.test.ts
   - path: youcoded/desktop/src/main/snapshot-retention.ts
   - path: youcoded/desktop/src/main/conversations/symlink-sweep.ts
   - path: youcoded/desktop/src/main/sync-spaces/gc-policy.ts
@@ -59,7 +59,7 @@ verify:
     contains: "deriveSelfLastSyncEpochSec"
   - test: youcoded/desktop/tests/sync-discovery-and-repair.test.ts
   - test: youcoded/desktop/tests/self-sync-status.test.ts
-  - test: youcoded/desktop/tests/sync-hub-socket.test.ts
+  - test: youcoded/desktop/tests/sync-hub-connection.test.ts
   - test: youcoded/desktop/tests/device-activity-label.test.ts
   - test: youcoded/desktop/tests/sync-warnings-lifecycle.test.ts
   - test: youcoded/desktop/tests/github-connect.test.ts

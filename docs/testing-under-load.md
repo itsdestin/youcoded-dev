@@ -95,7 +95,7 @@ directory behind every run; five had accumulated, keeping `git status` dirty.
 `YOUCODED_EVAL_RUNS_DIR` now redirects it; real runs are unchanged.
 
 ### 7. Wall-clock budgets (#362)
-`web-fetch-tool.test.ts` bounded 15 quadratic-blowup guards with `Date.now()` and a
+`web-fetch-tool.test.ts` (now `assistant-fetches-a-web-page.test.ts`) bounded 15 quadratic-blowup guards with `Date.now()` and a
 1,000ms budget, and read 1,339ms under load. The proposed fix (a fake clock) would have
 **defeated** those tests — their whole subject is real CPU burn, 2.8s–108s before the
 fixes they pin. `process.cpuUsage()` is immune to descheduling, so the original 1,000ms

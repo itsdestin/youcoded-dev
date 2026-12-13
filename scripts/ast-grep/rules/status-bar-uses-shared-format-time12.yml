@@ -7,7 +7,8 @@ message: >-
   reset time with the SAME function, so the two cannot drift (a local copy once
   called toLocaleTimeString and printed "18:43" beside a card saying 6:43pm).
 note: |
-  Invariant source: tests/chatgpt-oauth.test.ts › "the 5-hour sentence is
+  Invariant source: the old tests/chatgpt-oauth.test.ts (now
+  chatgpt-token-and-limit-parsing.test.ts) › "the 5-hour sentence is
   byte-identical to the approved wording, on every locale" — its source half
   `expect(bar).toMatch(/import \{[^}]*\bformatTime12\b[^}]*\} from
   '\.\.\/\.\.\/shared\/time-format'/)` and

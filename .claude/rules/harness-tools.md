@@ -25,7 +25,7 @@ verify:
     contains: "rebaseReportedCwd"
   - path: youcoded/desktop/src/main/harness/shell-registry.ts
     contains: "SIGTERM"
-  - test: youcoded/desktop/tests/shell-registry.test.ts
+  - test: youcoded/desktop/tests/background-commands.test.ts
   - test: youcoded/desktop/tests/bash-background.test.ts
   - path: youcoded/desktop/src/main/harness/tools/grep.ts
     contains: "path-separator"
@@ -40,7 +40,7 @@ verify:
   - test: youcoded/desktop/tests/harness-session-tools.test.ts
   - test: youcoded/desktop/tests/injection-budget.test.ts
   - test: youcoded/desktop/tests/path-triggers.test.ts
-  - test: youcoded/desktop/tests/rule-injection.test.ts
+  - test: youcoded/desktop/tests/project-rules-for-the-assistant.test.ts
   - test: youcoded/desktop/tests/send-user-file-tool.test.ts
   - path: youcoded/desktop/src/main/harness/tools/arg-errors.ts
     contains: "unknown parameter"
@@ -65,7 +65,7 @@ verify:
     contains: "_youcodedOwnedMcpServers"
   - test: youcoded/desktop/tests/mcp-registry.test.ts
   - test: youcoded/desktop/tests/mcp-client.test.ts
-  - test: youcoded/desktop/tests/mcp-manager.test.ts
+  - test: youcoded/desktop/tests/outside-tool-servers.test.ts
   - test: youcoded/desktop/tests/mcp-tools.test.ts
   - test: youcoded/desktop/tests/harness-session-tools.test.ts
   - test: youcoded/desktop/tests/mcp-reconciler.test.ts

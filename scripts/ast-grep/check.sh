@@ -191,7 +191,7 @@ fi
 #   now also match member-form calls (`api.lobbyChallenge(...)`,
 #   `React.useEffect(...)`), which `.includes()`-based reads never cared about.
 #   Fixture +1 each.
-# 2026-09-16 (u1, chatgpt-oauth.test.ts): +3 for limit-sentence-uses-shared-time-format (1)
+# 2026-09-16 (u1, chatgpt-oauth.test.ts, now chatgpt-token-and-limit-parsing.test.ts): +3 for limit-sentence-uses-shared-time-format (1)
 #   and status-bar-uses-shared-format-time12 (2 — its fixture lacks the import AND
 #   keeps a local formatTime12).
 # 2026-09-16 (u1, close-prompt-meta-unreadable.test.tsx): +5 for
