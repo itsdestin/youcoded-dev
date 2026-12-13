@@ -9,6 +9,7 @@
 //   --since   release tag to compare against (default: the newest v* tag of youcoded/)
 //   --after   the current code: a worktree or folder, as for shoot (default: this workspace's youcoded/)
 //   --only    screen names/globs to limit the run (default: every screen); repeatable
+//   --shard i/N  only the screens whose name hashes into slice i of N (the nightly run splits screens across machines; merge-shards.mjs joins the pieces)
 //   --out     run folder (default: scratch/what-changed/<since>-<timestamp>)
 //   --no-photo-copy  photograph the release with only its own, older screen list (default: the release's code with today's photo-only machinery, what-changed/photo-copy.mjs)
 //   --retake <run>   take again only the pictures that failed in an existing run, then redo its comparison
@@ -30,14 +31,14 @@ const die = (m) => { console.error(`what-changed: ${m}`); process.exit(2); };
 // WHY: Destin chose the comparison themes himself (deck 2026-11-12: "youcoded and halftone"). Without this the run fell
 // back to shoot.mjs's general default (meadow-mist), so the release review showed a theme he never picked.
 const REVIEW_THEMES = 'youcoded,halftone-dimension';
-const opt = { since: null, after: null, themes: REVIEW_THEMES, out: null, only: [], compareOnly: null, retake: null, photoCopy: true };
+const opt = { since: null, after: null, themes: REVIEW_THEMES, out: null, only: [], shard: null, compareOnly: null, retake: null, photoCopy: true };
 const args = process.argv.slice(2);
 for (let i = 0; i < args.length; i++) {
   const a = args[i]; const next = () => args[++i] ?? die(`${a} needs a value`);
   if (a === '--since') opt.since = next(); else if (a === '--after') opt.after = next(); else if (a === '--themes') opt.themes = next();
   else if (a === '--no-photo-copy') opt.photoCopy = false;
-  else if (a === '--out') opt.out = resolve(next()); else if (a === '--only') opt.only.push(next()); else if (a === '--compare-only') opt.compareOnly = resolve(next()); else if (a === '--retake') opt.retake = resolve(next());
-  else if (a === '-h' || a === '--help') { console.log(spawnSync('sed', ['-n', '2,16p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, '')); process.exit(0); }
+  else if (a === '--out') opt.out = resolve(next()); else if (a === '--only') opt.only.push(next()); else if (a === '--shard') opt.shard = next(); else if (a === '--compare-only') opt.compareOnly = resolve(next()); else if (a === '--retake') opt.retake = resolve(next());
+  else if (a === '-h' || a === '--help') { console.log(spawnSync('sed', ['-n', '2,17p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, '')); process.exit(0); }
   else die(`unknown option ${a}`);
 }
 
@@ -153,7 +154,7 @@ if (before.packagesDiffer?.length) console.error(`[what-changed] note: ${before.
 // comparison leaves them out. The Pages *frame* (library, focus view chrome) stays: it ships.
 // Each side photographs every screen its own list has (the release's list is shorter), minus these.
 const NOT_SHIPPED = ['pages/page/page-*', 'pages/focus/page-*', 'dev/icons*', 'dev/pills*', 'dev/open-tasks*'];
-const shootArgs = [join(HERE, 'shoot.mjs'), ...(opt.only.length ? opt.only : ['--all', ...NOT_SHIPPED.flatMap((p) => ['--except', p])]), '--before', before.dir, '--after', afterCheckout, '--out', out, '--no-montage', '--freeze', '--try-new', ...(opt.themes ? ['--themes', opt.themes] : [])];
+const shootArgs = [join(HERE, 'shoot.mjs'), ...(opt.only.length ? opt.only : ['--all', ...NOT_SHIPPED.flatMap((p) => ['--except', p])]), '--before', before.dir, '--after', afterCheckout, '--out', out, '--no-montage', '--freeze', '--try-new', ...(opt.themes ? ['--themes', opt.themes] : []), ...(opt.shard ? ['--shard', opt.shard] : [])];
 const shot = spawnSync(process.execPath, shootArgs, { stdio: 'inherit' });
 if (shot.status !== 0) die(`shoot stopped with exit code ${shot.status} — see above`);
 

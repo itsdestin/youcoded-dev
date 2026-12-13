@@ -22,6 +22,7 @@
 // panel is on screen and not covered). Anything else is listed with a reason, never shown.
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
+import { createHash } from 'node:crypto';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ensureBuild, openPool, poolSize, resolveCheckout, runQueue, serve, setShotScale, shotScale } from './engine.mjs';
@@ -79,6 +80,11 @@ for (let i = 0; i < args.length; i++) {
   // release's list is shorter) minus the ones that do not ship; naming screens instead fails on the old side.
   else if (a === '--except') opt.except.push(next());
   else if (a === '--all') opt.all = true;
+  // WHY --shard i/N (nightly screens run, 2026-12-13): one GitHub machine (4 cores) cannot take a whole release comparison inside
+  // its 6-hour limit, so the nightly run splits the screens across several machines. A screen belongs to a shard by a
+  // hash of its NAME, never its place in the list: the release's list is shorter than today's, and both sides must send
+  // the same screen to the same shard or a shard would compare a screen against nothing.
+  else if (a === '--shard') { const m = /^(\d+)\/(\d+)$/.exec(next()); if (!m || +m[1] < 1 || +m[1] > +m[2]) die('--shard wants i/N, e.g. 2/8'); opt.shard = [+m[1], +m[2]]; }
   else if (a === '--check') opt.check = true;
   else if (a === '--page') opt.page = true;
   else if (a === '-h' || a === '--help') { console.log(readHelp()); process.exit(0); }
@@ -489,7 +495,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
 const globRe = (n) => new RegExp('^' + n.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$');
 function picker(screens) {
   const keep = (list) => (opt.except.length ? list.filter((s) => !opt.except.some((e) => globRe(e).test(s.name))) : list);
-  return keep(pickNamed(screens));
+  const mine = (list) => (opt.shard ? list.filter((s) => createHash('sha1').update(s.name).digest().readUInt32BE(0) % opt.shard[1] === opt.shard[0] - 1) : list);
+  return mine(keep(pickNamed(screens)));
 }
 function pickNamed(screens) {
   if (opt.all || opt.check) return screens;
