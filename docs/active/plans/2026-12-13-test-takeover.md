@@ -1,0 +1,34 @@
+---
+status: active
+---
+# Testing work: takeover plan (2026-12-13)
+
+Continues `2026-11-01-real-app-testing.md`. Decisions: `docs/active/design/2026-12-13-test-takeover/test-takeover.questions.answers.json`.
+
+## Destin's answers (13 Dec)
+- Goals restated and status: Holds.
+- Before landing: "i still think i need a better understanding of what has been built and what remains before we try to land it. i also want the work to be more complete and better tested/reviewed/considered before we merge." → finish the items below, then a before/after walkthrough deck of the whole project, then ask about merging.
+- Land as one piece. Approved app changes ride along (Install on Start, first-chat fix, walk-through findings).
+- Looks: Destin approves every changed screen (Keep / Not this, release waits).
+- Walk-through cadence: measure the real cost, then he picks.
+- In this work: phone alerts for failed checks (ntfy + work board), real tests for four thin spots (phone file reads, backup health check, settings screens, theme engine), test speed measured and real waits removed, wording guard covers every form, testing style written into guidance and the "break the code" tool saved, two possible bugs checked and fixed.
+- Cards instead: #355 personal-page tests, #356 pretend phone, #357 security plan, #64 sync note.
+- Old photo runs (4) and the old viewer deleted (done 13 Dec).
+
+## Work list
+| # | Item | Repo | State |
+|---|---|---|---|
+| 1 | Merge master into the branch (95 predicted conflicts) | app | in progress |
+| 2 | Merge master into the branch; delete old viewer | workspace | done `efb1041af`, `179db8d6b` |
+| 3 | Walk-through: model switch is skipped, so every question runs on Opus. Fix it, log token usage per run, cap the spend | app | todo |
+| 4 | Measure real cost per run → cadence deck for Destin | — | after 3 |
+| 5 | Keep / Not this on the Screens tab + `decisions.json` + release check script (release skill step 6) | workspace + admin | todo |
+| 6 | Alerts: failed daily/nightly check → ntfy + work board | app + workspace | todo |
+| 7 | Thin spots: user-path tests for four areas | app | todo |
+| 8 | Speed: time the full check before/after; replace real-time sleeps (94 files) | app | todo |
+| 9 | Wording guard: regex matchers, toContain on shown text, class/style pins; fix ~157 escapes | app | todo |
+| 10 | Guidance: testing style in test-suite-hygiene rule + desktop/CLAUDE.md; commit the mutation ("break the code") tool | app + workspace | todo |
+| 11 | Two possible bugs: comment watcher ignored folder; settings save failure unreported | app | todo |
+| 12 | Stale items: walkthrough.mjs "KNOWN FAILURE" comment; old plan doc reconciled | app + workspace | todo |
+| 13 | Re-verify: verify.sh --full, CI, release walk-through on 3 OS from HEAD, Install on Start on a runner without Claude Code, fresh independent review | all | todo |
+| 14 | Before/after walkthrough deck of the whole project → Destin | workspace | todo |
