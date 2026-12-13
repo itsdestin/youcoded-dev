@@ -26,6 +26,10 @@
   "PD-0": {
    "round": "Round 13",
    "done": "Done in rounds 13 and 14: the deck starts on a page that needs you; saved answers are tied to the round that wrote them so old text is not carried over; a comment on a picture counts as a response."
+  },
+  "PD-14": {
+   "round": "Round 17",
+   "done": "Built: a question reopened without changes is refused, and the rules now say one card per decision, never twice. How a new round shows what needs you is a drawing question coming next."
   }
  },
  "steps": [
@@ -5119,7 +5123,8 @@
       "change": "Fix 4."
      }
     }
-   ]
+   ],
+   "resolved": "Corrected: you said old copies were not the cause; that fix is dropped. Misleading instructions are fixed in today's files, including a mock-up guide that still sent sessions to separate decks. The footer is fixed at every width."
   },
   {
    "id": "AU-2",
@@ -5289,7 +5294,8 @@
      "picture": "pictures/audit-wording-fix.png",
      "picture_name": "Before and after"
     }
-   ]
+   ],
+   "resolved": "Fixed: text that is clipped, faded, scrolled out of a menu or hidden is no longer editable, and words under a see-through layer now are. Check it on the next page."
   },
   {
    "id": "PD-16",
@@ -5472,15 +5478,15 @@
    "surface": "Review decks",
    "path": "Any deck link I send you",
    "words": true,
-   "headline": "Who should fix the mistakes individual sessions made?",
-   "today": "Six sessions made their own mistakes, listed on the \"What went wrong in recent decks\" page.",
-   "problem": "The tool fixes don't undo them. For example, design guidance still hasn't used your written vision.",
-   "proposal": "I write each session a short note naming its mistakes and your words, and you paste it in when you next open that session.",
+   "headline": "Six other sessions made their own mistakes. How should they hear about them?",
+   "today": "Six other chats made mistakes of their own: design guidance dropped your written vision, media creation asked about the Reading pill six times, phone menu kept one drawing for three rounds, and three more. Those chats do not know.",
+   "problem": "Fixing the deck tool stops new mistakes, but those chats will carry on as they were until someone tells them.",
+   "proposal": "I write one short message per chat naming its mistakes in your words. You paste each into its chat when you next open it.",
    "checked": "Found by the Dec 3 audit; I have not sent anything to any session.",
    "options": [
     {
      "id": "notes",
-     "label": "Notes you paste",
+     "label": "Messages you paste",
      "recommended": true,
      "pros": [
       "You decide when each session sees it.",
@@ -5497,20 +5503,23 @@
       "Nothing for you to do."
      ],
      "cons": [
-      "Lands mid-work in sessions you may be using."
+      "Arrives while you may be working in that chat."
      ]
     },
     {
      "id": "self",
-     "label": "You handle it",
+     "label": "Leave them",
      "pros": [
-      "Nothing new from me."
+      "No interruption."
      ],
      "cons": [
-      "You have to remember each one."
+      "Those chats keep their mistakes until you notice them."
      ]
     }
-   ]
+   ],
+   "reopened": "You were confused by who would tell the other sessions about their mistakes.",
+   "reframed": "Names the six chats and the mistakes, and says plainly that a message goes into each chat.",
+   "late": "Came up in the review of recent decks."
   },
   {
    "id": "AU-8",
@@ -5554,7 +5563,8 @@
       "Longest wait; biggest round."
      ]
     }
-   ]
+   ],
+   "resolved": "Building all of them. The screen-beside-question layout comes as drawings first."
   },
   {
    "id": "PD-10",
@@ -6223,7 +6233,8 @@
     }
    ],
    "surface": "Review decks",
-   "path": "Any deck link I send you"
+   "path": "Any deck link I send you",
+   "resolved": "Your pick on the previous question already included it: a question that comes up late is asked on the current page with a \"Came up late\" tag and one line saying why. The question about the other sessions shows one."
   },
   {
    "id": "SEAM-3",
@@ -6276,7 +6287,8 @@
    ],
    "surface": "Review decks",
    "path": "Any deck link I send you",
-   "visual": true
+   "visual": true,
+   "resolved": "Every picture gets a small label: Today, Proposed (your word, instead of Drawing) or Built."
   },
   {
    "id": "SEAM-4",
@@ -6321,7 +6333,8 @@
     }
    ],
    "surface": "Review decks",
-   "path": "Any deck link I send you"
+   "path": "Any deck link I send you",
+   "resolved": "Built the check. And when you answer a question in chat, the session now writes your answer onto its card so it is never asked again."
   },
   {
    "id": "SEAM-5",
