@@ -1,0 +1,417 @@
+{
+  "title": "Phone navigation — after the build",
+  "key": "phone-navigation-walkthrough-after",
+  "out": "phone-navigation.walkthrough.after.html",
+  "build": "after",
+  "steps": [
+    {
+      "id": "p1",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for this session, in your own words. Tick it, or use the pencil to change it."
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {
+          "id": "gap",
+          "call": "The space between each screen's header and its content is the same everywhere again.",
+          "why": "Projects, Pages, Games and Settings all leave the same gap under the header line.",
+          "decided": "the top margin between the header and the top of the page/games/etc container is broken"
+        },
+        {
+          "id": "settings-x",
+          "call": "Settings has an ✕ at the top right, like the other screens, instead of a back arrow.",
+          "why": "It takes you straight back to the chat.",
+          "decided": "i want the settings page to use the same X styling as the other tabs instead of a back arrow",
+          "picture": "pictures/settings-phone.png"
+        },
+        {
+          "id": "smooth",
+          "call": "Tapping a button in the bottom bar swaps straight to that screen, with no flash or reset first.",
+          "why": "The slide-in is kept only for opening the ☰ menu from the chat and for ✕ back to it.",
+          "decided": "clicking any of the bottom buttons (settings/games/pages/etc) seems to make the whole screen like flicker/reset breifly before the new page slides in"
+        },
+        {
+          "id": "four-tabs",
+          "call": "The bottom bar has four buttons: Sessions, Projects, Pages, Settings.",
+          "why": "Sessions is the ☰ menu's chat list.",
+          "decided": "the main 4 options would be sessions projects pages settings",
+          "picture": "pictures/chat-sessions-menu-tiles.png"
+        },
+        {
+          "id": "rise",
+          "call": "Swipe the bar up (or tap its handle) and the four buttons slide up to show Games and your pinned pages underneath.",
+          "why": "It follows your finger and settles up or down when you let go. Swipe down, tap outside, Back or Escape lowers it.",
+          "decided": "i moreso imagine the 4 visible cards would slide up and reveal the additional buttons/cards below them",
+          "picture": "pictures/chat-sessions-menu-drawer.png"
+        },
+        {
+          "id": "push",
+          "call": "As the bar rises, the page above moves up with it and slides under the header, fading out at the header line. The bar keeps its glass look.",
+          "why": "One motion moves both, so they never drift apart.",
+          "decided": "it should not be opaque as you made it. it should keep the same color/glass effect etc. when i swipe up, it should push the whole page above it upwards",
+          "picture": "pictures/projects-phone-raised.png"
+        },
+        {
+          "id": "settings-bar",
+          "call": "Settings shows the bottom bar too.",
+          "why": "Same bar as under Projects, Pages and Games.",
+          "decided": "the bottom nav should still be visible at the bottom of settings, as it is for the other pages",
+          "picture": "pictures/settings-phone-raised.png"
+        },
+        {
+          "id": "x-chat",
+          "call": "The ✕ on any of these screens takes you back to the chat.",
+          "why": "Not back to the menu.",
+          "decided": "clicking the X on any page should just drop me back to chat"
+        },
+        {
+          "id": "remote",
+          "call": "A phone web browser over remote access gets the same layout, and the browser's own Back button closes the top screen or menu.",
+          "why": "Back used to leave the app's page entirely.",
+          "decided": "i think we should also apply this new ui to browser remote access when opened on mobile"
+        },
+        {
+          "id": "swipe-right",
+          "call": "Swiping right in a chat pulls the session menu open, following your finger.",
+          "why": "Start a little in from the left edge: the very edge is the phone's own Back gesture.",
+          "decided": "swiping rightward in a chat should open the session menu, in addition to clicking the name/menu button at the top"
+        },
+        {
+          "id": "sessions-flicker",
+          "call": "Tapping Sessions no longer closes and reopens the menu.",
+          "why": "It swaps in place like the other buttons.",
+          "decided": "clicking the \"sessions\" button still causes a flicker close/reopen, but the other buttons are fine now"
+        },
+        {
+          "id": "projects-flash",
+          "call": "Opening Projects no longer flashes a half-empty layout first.",
+          "why": "The first visit stays blank for that instant; later visits keep the last list until the fresh one arrives.",
+          "decided": "there is still a flicker when switching to the project page",
+          "picture": "pictures/projects-phone-place.png"
+        },
+        {
+          "id": "keyboard",
+          "call": "Closing the keyboard no longer cuts off the bottom of the last message.",
+          "why": "The message area grows the moment the keyboard starts to close, so the messages slide down in one piece.",
+          "decided": "the message like partially disappears and flickers back in"
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "page": "Every screen that changed",
+      "intro": "Each phone screen as it is now, in the Halftone Dimension theme. Open one large, or drag on it to comment on a part."
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "chat",
+          "call": "The chat",
+          "why": "Opens on your last chat. A swipe right from here opens the menu.",
+          "picture": "pictures/chat-phone.png"
+        },
+        {
+          "id": "menu",
+          "call": "The ☰ menu",
+          "why": "Its header at the top, the four-button bar at the foot.",
+          "picture": "pictures/chat-sessions-menu-tiles.png"
+        },
+        {
+          "id": "menu-up",
+          "call": "The ☰ menu, bar raised",
+          "why": "The list slides up under the header; Games and pinned pages show under the buttons.",
+          "picture": "pictures/chat-sessions-menu-drawer.png"
+        },
+        {
+          "id": "projects",
+          "call": "Projects",
+          "why": "Header with ✕, the bar at the foot.",
+          "picture": "pictures/projects-phone-place.png"
+        },
+        {
+          "id": "projects-up",
+          "call": "Projects, bar raised",
+          "why": "The page pushed up under the header.",
+          "picture": "pictures/projects-phone-raised.png"
+        },
+        {
+          "id": "pages",
+          "call": "Pages",
+          "why": "Create a page and Manage pages stay just above the bar.",
+          "picture": "pictures/pages-phone.png"
+        },
+        {
+          "id": "games",
+          "call": "Games",
+          "why": "A full screen like the others.",
+          "picture": "pictures/chat-games-phone.png"
+        },
+        {
+          "id": "settings",
+          "call": "Settings",
+          "why": "✕ at the top right, the bar at the foot.",
+          "picture": "pictures/settings-phone.png"
+        },
+        {
+          "id": "settings-up",
+          "call": "Settings, bar raised",
+          "why": "Its list is pushed up under the header like the others.",
+          "picture": "pictures/settings-phone-raised.png"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen of its own."
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "What happens out of sight",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "b1",
+          "call": "A tab switch turns off the slide-in for that one moment, so the new screen simply replaces the old one.",
+          "why": "Opening the menu from the chat, and ✕ back to the chat, still slide."
+        },
+        {
+          "id": "b2",
+          "call": "In a phone browser, while a menu or screen is open, the app holds one step in the browser's history.",
+          "why": "So the browser's Back closes that screen instead of leaving the app. It is removed again when you close the screen another way."
+        },
+        {
+          "id": "b3",
+          "call": "Projects keeps the last project list it showed until the fresh one arrives.",
+          "why": "So a second visit does not blank and redraw."
+        },
+        {
+          "id": "b4",
+          "call": "When the keyboard starts to close, the chat's message area takes its full height at once, hidden behind the keyboard.",
+          "why": "Nothing new shows, and the last message is never cut off as it slides down."
+        },
+        {
+          "id": "b5",
+          "call": "Everything here is the phone layout only: a computer window keeps its own header and menus as before.",
+          "why": "A narrow window on a computer also gets the phone layout, as it already did."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking. Change any of them."
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "c-current",
+          "call": "The button for the screen you are on is shaded, and tapping it does nothing.",
+          "why": "So the bar says where you are, like most phone tab bars.",
+          "picture": "pictures/projects-phone-place.png"
+        },
+        {
+          "id": "c-back",
+          "call": "The phone's back gesture on a screen goes to the chat, not back to the menu.",
+          "why": "To match ✕, which you asked to go to the chat."
+        },
+        {
+          "id": "c-dot",
+          "call": "A game challenge puts a small dot on the bar's handle while the bar is down.",
+          "why": "Games is hidden under the bar, so its dot would be hidden too."
+        },
+        {
+          "id": "c-dim",
+          "call": "Nothing is dimmed behind the raised bar.",
+          "why": "The page moves out of the way instead."
+        },
+        {
+          "id": "c-short",
+          "call": "Settings is pushed up even though its list is shorter than the screen, so its top row or two go under the header while there is empty space lower down.",
+          "why": "That is the literal push you described; I can make short pages move only as far as they need.",
+          "picture": "pictures/settings-phone-raised.png"
+        },
+        {
+          "id": "c-glass",
+          "call": "Cards on the pushed page can look a little less frosted while the bar is raised.",
+          "why": "A side effect of drawing the fade at the header line; they look normal again when it lowers."
+        },
+        {
+          "id": "c-edge",
+          "call": "The swipe right only starts inside the message list, a little in from the left edge, and never over a code block or table that scrolls sideways.",
+          "why": "The edge is the phone's own Back, and sideways scrollers need their own swipe."
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "page": "Checks",
+      "intro": "What I ran, what each showed, and what is left for you."
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "k-verify",
+          "call": "The full set of computer-side checks: types, every test, dead code, lint, design lint, the app's rules, every named screen opening, and the saved click paths.",
+          "why": "All passed on the final code.",
+          "result": "pass"
+        },
+        {
+          "id": "k-android",
+          "call": "The Android app's own tests.",
+          "why": "154 run, none failed. (Its packaging step was skipped here: an outside download changed version, which has nothing to do with this work; GitHub's phone build packages it fine.)",
+          "result": "pass"
+        },
+        {
+          "id": "k-phone",
+          "call": "Each round installed on your phone's Dev copy and checked against the right version.",
+          "why": "You tried the drawer, the swipe and the keyboard on the phone.",
+          "result": "pass"
+        },
+        {
+          "id": "k-pictures",
+          "call": "Pictures of every changed phone screen in a dark and a light theme.",
+          "why": "They caught the Games screen showing the chat through it in floating-style themes; fixed (see What changed while building).",
+          "result": "pass",
+          "picture": "pictures/chat-games-phone.png"
+        },
+        {
+          "id": "k-review",
+          "call": "A fresh reviewer who had seen none of this conversation read the whole change.",
+          "why": "Nothing serious; seven small findings, five fixed (one with a new test that fails without the fix), two left as they are. The list is just below.",
+          "result": "pass",
+          "check": "code-review"
+        }
+      ]
+    },
+    {
+      "id": "W-7",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
+      "calls": [
+        {
+          "id": "w-drawer",
+          "call": "Games and pinned pages first came up as a separate sheet; it became the rising bar.",
+          "why": "You said the four buttons themselves should slide up and reveal the row below.",
+          "built": "adjusted"
+        },
+        {
+          "id": "w-solid",
+          "call": "The raised bar was made solid to stop a colour shift, then made glass again with the page pushed out of the way.",
+          "why": "You did not want it solid.",
+          "built": "adjusted"
+        },
+        {
+          "id": "w-games",
+          "call": "Games now hides the chat behind it in floating-style themes.",
+          "why": "Found in the final pictures: the chat showed through the games list.",
+          "built": "adjusted"
+        },
+        {
+          "id": "w-rest",
+          "call": "Everything else is as you asked on the phone.",
+          "why": "As tried on your phone.",
+          "built": "as planned"
+        }
+      ]
+    },
+    {
+      "id": "W-8",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "Found in review",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "f-challenge",
+          "call": "On a phone, a friend's game challenge now opens Games full screen, over whatever you were doing. It used to open a side panel.",
+          "why": "Left as it is for you to decide: keep it, or have a challenge show only a dot on the bar and a small notice."
+        },
+        {
+          "id": "f-swipe-end",
+          "call": "The swipe-right menu could finish its slide early, or get stuck half done if you let go right at the far edge.",
+          "why": "Fixed: only the menu's own slide counts, and a timer finishes it if nothing else does."
+        },
+        {
+          "id": "f-rotate",
+          "call": "Turning the phone sideways in the middle of a swipe could make the next ☰ open draw the menu off-screen.",
+          "why": "Fixed."
+        },
+        {
+          "id": "f-back",
+          "call": "In a phone browser, a Back that closed nothing meant the next Back left the app.",
+          "why": "Fixed, with a new test that fails without the fix."
+        },
+        {
+          "id": "f-hidden",
+          "call": "Switching chats while the keyboard was closing could leave the other chat's spacing wrong until the keyboard opened again.",
+          "why": "Fixed."
+        },
+        {
+          "id": "f-hang",
+          "call": "If the project list never answers (as opposed to failing), Projects stays blank with no message.",
+          "why": "Left: a failed answer still shows its error; one that never comes is very rare."
+        },
+        {
+          "id": "f-touch",
+          "call": "The setting that lets a sideways swipe in the chat open the menu also applies on wide touchscreen windows.",
+          "why": "Left: there it only stops sideways panning of chat text, which has nothing to pan; code blocks and tables still scroll sideways."
+        },
+        {
+          "id": "f-second",
+          "call": "A second fresh reviewer checked the fixes above and found nothing serious.",
+          "why": "One tidy made (a leftover timer in the browser Back fix is now cleared); two tiny timing cases left, each costing at most one extra Back press."
+        }
+      ]
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The phone app and phone browsers over remote access",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "t-browser",
+          "call": "Open remote access in your phone's web browser, open Projects, then press the browser's Back.",
+          "why": "It should close Projects and leave you in the chat, not leave the page. Your installed computer app serves the old version until this lands.",
+          "result": "todo"
+        },
+        {
+          "id": "t-games",
+          "call": "With a floating-style theme, open Games from the raised bar.",
+          "why": "The chat should not show through it.",
+          "result": "todo"
+        }
+      ]
+    }
+  ]
+}

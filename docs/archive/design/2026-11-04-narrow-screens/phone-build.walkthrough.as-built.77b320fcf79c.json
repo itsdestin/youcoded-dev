@@ -1,0 +1,358 @@
+{
+  "title": "Phone layout: the real build",
+  "key": "phone-build-walkthrough",
+  "out": "phone-build.walkthrough.html",
+  "steps": [
+    {
+      "id": "p1",
+      "page": "What you asked for, and what you got",
+      "intro": "Everything you approved across the narrow-screen and phone-menu decks, now going into the real app. Change any row with its pencil."
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "The Android app and a phone's web browser",
+      "headline": "What you asked for, and what you will get",
+      "calls": [
+        {
+          "id": "build",
+          "call": "The full-screen phone menu stops being a practice-app switch and becomes the real phone layout.",
+          "why": "You can install it on your phone and use it for real work.",
+          "decided": "lets do a real build so i can test this out on my phone"
+        },
+        {
+          "id": "bar",
+          "call": "Top bar: the menu icon and the session name are one button at the left, smaller name, status lights under it.",
+          "why": "As approved on the phone-menu deck, round 6.",
+          "decided": "can we try scaling down the text/dots a bit? then very very very slightly increasing hte gap between 3-line menu and session name?"
+        },
+        {
+          "id": "right",
+          "call": "Session files and Browser sit as icons at top right, beside the terminal switch.",
+          "why": "Files are one tap away; Browser stays next to them.",
+          "decided": "browser can stay next to session files."
+        },
+        {
+          "id": "menu",
+          "call": "Tapping the name opens the full-screen menu: YouCoded header, Active sessions, Previous sessions, search and New session floating at the bottom, then the tiles.",
+          "why": "As approved: \"a good finished first draft\".",
+          "decided": "we will probably make some additional changes later, but this is a good \"finished\" first draft"
+        },
+        {
+          "id": "float",
+          "call": "Search and New session are both 30 pixels tall; chats scroll behind them and fade only near the line above the tiles.",
+          "why": "Your round 6 note.",
+          "decided": "these should both be smaller. it seems like you made new session bigger to match search, instead of making search smaller to match new session. also the session cards should scroll behind these buttons and only fade closer to the bottom divider line"
+        },
+        {
+          "id": "tiles",
+          "call": "Tiles: Projects, Pages, Games, your pinned pages, Settings last. Long names shrink and wrap to two lines.",
+          "why": "Your round 2 to 5 notes.",
+          "decided": "i want to make settings appear as a normal icon next to projects/pages/etc. and keep pinnable pages in the list as their own icons"
+        },
+        {
+          "id": "dot",
+          "call": "A warning dot (failing backup, game challenge) shows on the Settings or Games tile icon only, not on the menu button.",
+          "why": "Your pick on round 3.",
+          "decided": "the red status dot should be on the gear icon itself, not the outer container."
+        },
+        {
+          "id": "fade",
+          "call": "Tapping a tile fades the menu away into that screen.",
+          "why": "Your pick on round 3.",
+          "decided": "a premium/polished scrolling effect where text/title of menu and the correct page fade in for selected page"
+        },
+        {
+          "id": "search",
+          "call": "The search box filters both open and past chats.",
+          "why": "Replaces the Resume page's search on a phone.",
+          "decided": "Search in menu"
+        },
+        {
+          "id": "read",
+          "call": "NEW: tapping a past chat opens it to read. It only becomes an open session, and only asks which model, when you send a message. Open chats still end with their X.",
+          "why": "Your pick; never built in the practice app, so this is the biggest new piece.",
+          "decided": "i wouldn't want a session to actually count as \"resumed\" until a user sends a new message in that chat, and i would still expect users to manually hit the X on active sessions to \"end\" them"
+        },
+        {
+          "id": "window",
+          "call": "A narrow COMPUTER window keeps the layout you approved in November: menu icon, name with lights, small session dropdown.",
+          "why": "You picked phones only for the full-screen menu.",
+          "decided": "Phones only"
+        },
+        {
+          "id": "pills",
+          "call": "Under the message box: one swipeable row of 24-pixel pills and chips, the faint computer icon first when connected remotely.",
+          "why": "Approved in November, for phones and narrow windows alike."
+        },
+        {
+          "id": "model",
+          "call": "Session rows show only the model (\"Sonnet\"), at every width, computer included.",
+          "why": "Approved in November."
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "page": "Every screen that changed",
+      "intro": "Pictures from the practice app, as you approved them. The real build should look the same."
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "Each screen below",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "s-bar",
+          "call": "Phone top bar",
+          "why": "Menu and name as one button; files and browser at right.",
+          "picture": "images/phone-build/phone-bar.png"
+        },
+        {
+          "id": "s-menu",
+          "call": "Phone menu",
+          "why": "Opened by tapping the name.",
+          "picture": "images/phone-build/phone-menu.png"
+        },
+        {
+          "id": "s-pills",
+          "call": "Pills under the message box",
+          "why": "Today above, new below.",
+          "picture": "images/phone-build/pills.png"
+        },
+        {
+          "id": "s-win",
+          "call": "Narrow computer window: top bar",
+          "why": "Today above, new below.",
+          "picture": "images/phone-build/window-bar.png"
+        },
+        {
+          "id": "s-list",
+          "call": "Narrow computer window: session list",
+          "why": "Today left, new right.",
+          "picture": "images/phone-build/window-list.png"
+        },
+        {
+          "id": "s-wide",
+          "call": "Wide window: session rows",
+          "why": "Model name only.",
+          "picture": "images/phone-build/wide-rows.png",
+          "before": "images/phone-build/wide-rows-before.png"
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "page": "Behind the scenes",
+      "intro": "What happens when you open a past chat from the menu."
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "Full-screen menu",
+      "path": "Tap a chat under Previous sessions",
+      "headline": "Reading a past chat, then continuing it",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "r1",
+          "call": "You tap a past chat. It opens full screen to read, using the same read-only view the Resume page already has, with a message box at the bottom.",
+          "why": "Nothing starts: no Claude session, no cost, nothing added to Active sessions."
+        },
+        {
+          "id": "r2",
+          "call": "You go back. The menu returns, nothing left open.",
+          "why": "Looking costs nothing."
+        },
+        {
+          "id": "r3",
+          "call": "You type and send. Only now does the chat restart, exactly as Resume does today, and your message is sent into it.",
+          "why": "If the chat needs a model picked first, that question appears at this moment."
+        },
+        {
+          "id": "r4",
+          "call": "It now appears under Active sessions and stays until you press its X.",
+          "why": "Same as any open chat today."
+        }
+      ]
+    },
+    {
+      "id": "p4",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking, plus one question."
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "Across the app",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "who",
+          "call": "\"Phone\" means the Android app at any size, and a touch-screen web browser under 640 pixels wide.",
+          "why": "A folding phone opened up is wider than 640 pixels and should still get the phone layout; a mouse laptop's browser should not."
+        },
+        {
+          "id": "tablet",
+          "call": "A tablet's browser wider than 640 pixels keeps today's full layout.",
+          "why": "There is room for it there."
+        },
+        {
+          "id": "cleanup",
+          "call": "Every rejected option (drawer, sheet, pair, hub and the others) and the practice-app switches are deleted.",
+          "why": "Keeps the code small; the hub drawings stay saved for card #222."
+        },
+        {
+          "id": "min",
+          "call": "A computer window still can't be made narrower than 340 pixels.",
+          "why": "Approved in November; I will try it in a test window, never your real app."
+        },
+        {
+          "id": "resume",
+          "call": "The separate Resume page is not removed. Anywhere that opens it today still does; only the menu stops pointing to it.",
+          "why": "Nothing that works today gets cut off."
+        },
+        {
+          "id": "keyboard",
+          "call": "The search box keeps 16-pixel text.",
+          "why": "Smaller makes iPhones zoom the whole page when you tap it."
+        }
+      ]
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Testing",
+      "path": "Getting the build onto your phone",
+      "headline": "How do you want the test copy on your phone?",
+      "today": "Your phone has the real YouCoded app. A test build must never replace it.",
+      "checked": "The Android build tools are on this computer as of today; no phone is plugged in.",
+      "problem": "There are two ways to try it, and they test different things.",
+      "proposal": "A separate test app, \"YouCoded Dev\", installed beside your real one with its own data.",
+      "options": [
+        {
+          "id": "dev-app",
+          "label": "Test app",
+          "recommended": true,
+          "summary": "I build \"YouCoded Dev\"; you plug the phone in by cable once, or download the file and allow the install.",
+          "pros": [
+            "The real phone app, exactly what users get.",
+            "Your real app and chats are untouched."
+          ],
+          "cons": [
+            "First open is a fresh setup: you sign in to Claude again in it.",
+            "Installing a file from outside the store asks for a one-time permission."
+          ]
+        },
+        {
+          "id": "browser",
+          "label": "Phone browser",
+          "summary": "A test copy runs on this computer; your phone's browser connects to it.",
+          "pros": [
+            "Nothing installed on the phone."
+          ],
+          "cons": [
+            "This computer must stay on and reachable.",
+            "Tests the browser version, not the phone app."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p5",
+      "page": "Checks",
+      "intro": "You asked in November to skip the automatic reviewers on this work. They are listed so you can switch any back on."
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "Before showing you the result",
+      "headline": "Checks I suggest",
+      "calls": [
+        {
+          "id": "verify",
+          "call": "The app's own checks: types, tests, dead code, every screen opens, saved click paths.",
+          "why": "Always run.",
+          "result": "run",
+          "more": {
+            "does": "Runs the full desktop check suite on the finished branch, plus the Android unit tests.",
+            "returns": "Pass or fail, with the failing check named.",
+            "why": "Always on; it is how I know nothing else broke."
+          }
+        },
+        {
+          "id": "phone",
+          "call": "I open the test build on a phone-sized test screen and photograph each screen above.",
+          "why": "So the after-walkthrough shows the real thing.",
+          "result": "run",
+          "more": {
+            "does": "Photographs the phone bar, menu, a past chat open to read, and the narrow window, in two themes.",
+            "returns": "The pictures on the after-walkthrough.",
+            "why": "Pictures are the only way you see it before your phone."
+          }
+        },
+        {
+          "id": "review",
+          "call": "A fresh reviewer reads the finished change.",
+          "why": "Skipped: you said to skip automatic reviewers on this work.",
+          "result": "skip",
+          "check": "code-review",
+          "more": {
+            "does": "A reviewer who has seen none of this conversation reads the changed code and lists anything that breaks a rule or could surprise you.",
+            "returns": "A status and a plain list of findings.",
+            "why": "Off per your November answer. Worth switching on here: reopening past chats is new behaviour that touches how chats start."
+          }
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader checks every row above against what was built.",
+          "why": "Skipped for the same reason.",
+          "result": "skip",
+          "more": {
+            "does": "Someone who did not build it compares each request row with the screens.",
+            "returns": "Rows that do not match.",
+            "why": "Off per your November answer."
+          }
+        },
+        {
+          "id": "ux",
+          "call": "A tester who knows nothing about the app tries the phone menu.",
+          "why": "Off unless you ask.",
+          "result": "skip",
+          "more": {
+            "does": "Uses the screens with no explanation and reports where it got stuck.",
+            "returns": "A list of confusing spots.",
+            "why": "Off by default; you will be testing it yourself on your phone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "Phone layout",
+      "path": "On your phone",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "v1",
+          "call": "Open the menu, scroll the chats behind the floating buttons, tap a tile.",
+          "why": "Feel and speed on a real phone.",
+          "result": "todo"
+        },
+        {
+          "id": "v2",
+          "call": "Open an old chat to read, go back, then open one and send a message.",
+          "why": "The new read-first behaviour.",
+          "result": "todo"
+        }
+      ]
+    }
+  ]
+}

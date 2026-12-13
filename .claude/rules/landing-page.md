@@ -83,7 +83,7 @@ the timeline only for turns nobody typed here (phone half of the sync row + `?au
 Conversation fixtures end with `turn_complete` or they render frozen mid-turn.
 Switches: `?seed=none&scenario=site` (empty chat — site scenario only), `?title=`, `?model=`, `?platform=android`,
 `?signedIn=1` (fake friend for Connect Four), `?latency=` (0 for the live embed).
-**Guard:** `mock-shim-window.test.ts` (HAND_WRITTEN); the script and fixture loaders are untested
+**Guard:** `mock-shim-window.test.ts` (HAND_WRITTEN); loaders untested
 
 ## Clips film the current code
 **Invariant:** `record.mjs` films the photo-only build (`scripts/shoot/engine.mjs`), rebuilt

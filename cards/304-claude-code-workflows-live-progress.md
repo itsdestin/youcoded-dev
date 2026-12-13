@@ -1,7 +1,7 @@
 ---
 id: 304
 title: Claude Code workflows: live progress in chat and the status bar, like the old Plans card
-stage: explore
+stage: merged
 tags: claude-code-integration, specialists, chat, feature
 related: 74, 281, 302
 branch: 304-claude-code-workflows-live-progress

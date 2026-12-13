@@ -10,7 +10,65 @@ import {
   parseRuleFrontmatter, harvestDocAnchors, harvestMapPaths, harvestScriptPaths,
   globToRegex, countBodyWords, yamlUnsafeFrontmatter, subRepoRoot, baseFor, REPOS,
   uncommittedPaths, strandedWorktrees, undocumentedWorkbenchSwitches,
+  wordBudgetRatchet, measureGuidanceWords, staleActivePlan, compareVersions, stalePlans,
+  WORD_BASELINE_FILE, CLAUDE_MD_WORDS,
 } from './audit-anchors.mjs';
+
+test('wordBudgetRatchet: a file may shrink but never grow past its baseline', () => {
+  const r = wordBudgetRatchet({ 'a.md': 500, 'b.md': 701, 'c.md': 300 }, { 'a.md': 500, 'b.md': 700, 'c.md': 400 });
+  assert.deepEqual(r.failures.map(f => f.file), ['b.md']);
+  assert.deepEqual(r.shrunk, [{ file: 'c.md', words: 300, baseline: 400 }]);
+});
+
+test('wordBudgetRatchet: an over-limit file is frozen, not failed; a NEW over-limit file fails', () => {
+  const limit = () => 600;
+  assert.deepEqual(wordBudgetRatchet({ 'old.md': 1400 }, { 'old.md': 1400 }, limit).failures, []);
+  assert.equal(wordBudgetRatchet({ 'old.md': 1401 }, { 'old.md': 1400 }, limit).failures.length, 1);
+  assert.match(wordBudgetRatchet({ 'new.md': 601 }, {}, limit).failures[0].why, /new file over/);
+  assert.deepEqual(wordBudgetRatchet({ 'new.md': 600 }, {}, limit).failures, []);
+});
+
+test('measureGuidanceWords + the committed baseline: the real tree is not above it', () => {
+  const root = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
+  const baseline = JSON.parse(fs.readFileSync(path.join(root, WORD_BASELINE_FILE), 'utf8'));
+  const now = measureGuidanceWords(root);
+  assert.ok(now['CLAUDE.md'] > 0 && CLAUDE_MD_WORDS > 0);
+  assert.deepEqual(wordBudgetRatchet(now, baseline).failures, []);
+});
+
+test('compareVersions orders dotted versions numerically', () => {
+  assert.ok(compareVersions('1.3.0', '1.10.0') < 0);
+  assert.equal(compareVersions('1.3', '1.3.0'), 0);
+  assert.ok(compareVersions('2.0.0', '1.99.9') > 0);
+});
+
+test('staleActivePlan: explicit target_release older than the app fails; prose guesses are marked as guesses', () => {
+  assert.deepEqual(staleActivePlan('---\nstatus: active\ntarget_release: 1.2.0\n---\nbody', '1.3.0'), { target: '1.2.0', explicit: true });
+  assert.equal(staleActivePlan('---\nstatus: active\ntarget_release: 1.3.0\n---\nbody', '1.3.0'), null);
+  assert.deepEqual(staleActivePlan('---\nstatus: active\n---\nRelease N = v1.2.0 and ships in v1.2.1.', '1.3.0'), { target: '1.2.1', explicit: false });
+  // newest named release counts: a two-release plan is not stale until its last release shipped
+  assert.equal(staleActivePlan('---\nstatus: active\n---\nRelease N = v1.3.0, Release N+1 = v1.3.1', '1.3.0'), null);
+});
+
+test('staleActivePlan: a plan that is not active, or names no release, is never flagged', () => {
+  assert.equal(staleActivePlan('---\nstatus: draft\ntarget_release: 1.0.0\n---\n', '1.3.0'), null);
+  assert.equal(staleActivePlan('---\nstatus: active\n---\nno version here', '1.3.0'), null);
+  assert.equal(staleActivePlan('no frontmatter targets 1.0.0', '1.3.0'), null);
+});
+
+test('stalePlans reads the app version from youcoded/desktop/package.json and the plans folder', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'stale-plans-'));
+  fs.mkdirSync(path.join(root, 'youcoded', 'desktop'), { recursive: true });
+  fs.mkdirSync(path.join(root, 'youcoded', '.git'), { recursive: true });
+  for (const r of REPOS) fs.mkdirSync(path.join(root, r, '.git'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'youcoded', 'desktop', 'package.json'), '{"version":"1.4.0"}');
+  fs.mkdirSync(path.join(root, 'docs', 'active', 'plans'), { recursive: true });
+  fs.writeFileSync(path.join(root, 'docs', 'active', 'plans', 'old.md'), '---\nstatus: active\ntarget_release: 1.3.0\n---\n');
+  fs.writeFileSync(path.join(root, 'docs', 'active', 'plans', 'new.md'), '---\nstatus: active\ntarget_release: 1.5.0\n---\n');
+  const r = stalePlans(root);
+  assert.equal(r.version, '1.4.0');
+  assert.deepEqual(r.plans.map(p => p.file), ['docs/active/plans/old.md']);
+});
 
 test('parseRuleFrontmatter: block paths, last_verified, verify with contains', () => {
   const fm = parseRuleFrontmatter(`---

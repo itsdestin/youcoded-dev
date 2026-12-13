@@ -5,6 +5,7 @@
 //   node scripts/perf-lab/remote.mjs run --build <commit> --against <commit> [--scenarios type,menus,switch,idle]
 //        [--baseline-look heavy|noparticles|noblur|reduced] [--candidate-look ...] [--profile]
 //        [--repeats 3] [--idle-minutes 10] [--host ...] [--ssh-key ~/.ssh/recovery_key] [--keep-remote] [--dry-run]
+//        [--hardware gpu|light] [--cpus 4] [--cpu-budget 160] [--theme devils-garden]   (light: no graphics chip, few weak cores)
 //
 // `--build` is the CANDIDATE (the new code), `--against` the BASELINE (what it is compared with). Commit ids are hex ids
 // (7-40 characters): resolve a branch with `git rev-parse` first.
@@ -50,8 +51,8 @@ export const LOOK_NAMES = Object.freeze(['heavy', 'noparticles', 'noblur', 'redu
 export function parseArgs(argv) {
   const [cmd, ...rest] = argv;
   if (!['run', 'doctor'].includes(cmd)) throw new Error('usage: remote.mjs run --build <commit> --against <commit> [...] | remote.mjs doctor');
-  const o = { cmd, host: DEFAULT_HOST, sshKey: DEFAULT_KEY, scenarios: [...SCENARIOS], repeats: 3, idleMinutes: 10, build: null, against: null, dryRun: false, keepRemote: false, themeDir: null, maxWaitHours: 6, pollSeconds: 30, baselineLook: 'heavy', candidateLook: 'heavy', profile: false };
-  const val = { '--build': 'build', '--against': 'against', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--host': 'host', '--ssh-key': 'sshKey', '--theme-dir': 'themeDir', '--max-wait-hours': 'maxWaitHours', '--poll-seconds': 'pollSeconds', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
+  const o = { cmd, host: DEFAULT_HOST, sshKey: DEFAULT_KEY, scenarios: [...SCENARIOS], repeats: 3, idleMinutes: 10, build: null, against: null, dryRun: false, keepRemote: false, themeDir: null, maxWaitHours: 6, pollSeconds: 30, baselineLook: 'heavy', candidateLook: 'heavy', profile: false, hardware: 'gpu', cpus: null, cpuBudget: null, theme: 'devils-garden' };
+  const val = { '--hardware': 'hardware', '--cpus': 'cpus', '--cpu-budget': 'cpuBudget', '--theme': 'theme', '--build': 'build', '--against': 'against', '--scenarios': 'scenarios', '--repeats': 'repeats', '--idle-minutes': 'idleMinutes', '--host': 'host', '--ssh-key': 'sshKey', '--theme-dir': 'themeDir', '--max-wait-hours': 'maxWaitHours', '--poll-seconds': 'pollSeconds', '--baseline-look': 'baselineLook', '--candidate-look': 'candidateLook' };
   for (let i = 0; i < rest.length; i++) {
     const k = rest[i];
     if (k === '--dry-run') { o.dryRun = true; continue; }
@@ -67,6 +68,14 @@ export function parseArgs(argv) {
     for (const s of o.scenarios) if (!SCENARIOS.includes(s)) throw new Error(`--scenarios takes ${SCENARIOS.join(',')} (got ${s})`);
     if (!o.scenarios.length) throw new Error('--scenarios is empty');
     for (const k of ['baselineLook', 'candidateLook']) if (!LOOK_NAMES.includes(o[k])) throw new Error(`--${k === 'baselineLook' ? 'baseline' : 'candidate'}-look takes ${LOOK_NAMES.join(', ')} (got ${o[k]})`);
+    // Same rules as lane-run.mjs parseOptions, checked here so a typo fails on the laptop before anything is built.
+    if (!['gpu', 'light'].includes(o.hardware)) throw new Error(`--hardware takes gpu or light (got ${o.hardware})`);
+    if (!/^[a-z0-9][a-z0-9-]*$/.test(o.theme)) throw new Error(`--theme must be a theme slug, got ${o.theme}`);
+    if ((o.cpus !== null || o.cpuBudget !== null) && o.hardware !== 'light') throw new Error('--cpus/--cpu-budget need --hardware light');
+    // WHY the same rules as lane-run.mjs, here: lane-run checks only on the desktop after upload and two builds, so a bad
+    // value failed an hour in (pre-merge review #4). 4 cores / 160% are lane-run's light defaults.
+    if (o.cpus !== null) { o.cpus = Number(o.cpus); if (!(Number.isInteger(o.cpus) && o.cpus >= 1)) throw new Error('--cpus must be a whole number of 1 or more'); }
+    if (o.cpuBudget !== null) { o.cpuBudget = Number(o.cpuBudget); const max = (o.cpus ?? 4) * 100; if (!(o.cpuBudget >= 10 && o.cpuBudget <= max)) throw new Error(`--cpu-budget must be 10-${max} (cores x 100)`); }
     for (const k of ['repeats', 'idleMinutes', 'maxWaitHours', 'pollSeconds']) { o[k] = Number(o[k]); if (!(o[k] > 0)) throw new Error(`--${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)} must be a positive number`); }
   }
   return o;
@@ -157,8 +166,10 @@ test -f ${runDir(id)}/ws/scripts/perf-lab/lane-run.mjs
 echo UPLOAD_OK
 `;
 }
-export function localTarCommand(themeDir) {
-  return { cmd: 'tar', args: ['-C', ROOT, '-cz', '--exclude=scripts/perf-lab/tests', '--exclude=scripts/perf-lab/queues', '--exclude=scripts/perf-lab/phone', 'scripts/perf-lab', ...(themeDir ? ['-C', resolve(themeDir, '..', '..'), 'wecoded-themes/themes/devils-garden'] : [])] };
+export function localTarCommand(themeDir, theme = 'devils-garden') {
+  // The run's theme travels too (public registry content); devils-garden stays the default and is never sent twice.
+  const themes = [...new Set(['devils-garden', theme])].map((t) => `wecoded-themes/themes/${t}`);
+  return { cmd: 'tar', args: ['-C', ROOT, '-cz', '--exclude=scripts/perf-lab/tests', '--exclude=scripts/perf-lab/queues', '--exclude=scripts/perf-lab/phone', 'scripts/perf-lab', ...(themeDir ? ['-C', resolve(themeDir, '..', '..'), ...themes] : [])] };
 }
 
 export function sourceScript(id, baselineCommit, candidateCommit) {
@@ -203,6 +214,8 @@ export function startScript(id, o, display) {
     `--scenarios ${q(o.scenarios.join(','))}`, `--repeats ${Number(o.repeats)}`, `--idle-minutes ${Number(o.idleMinutes)}`,
     `--baseline-label ${q(o.against.slice(0, 9))}`, `--candidate-label ${q(o.build.slice(0, 9))}`, `--machine 'desktop PC'`,
     `--baseline-look ${q(o.baselineLook ?? 'heavy')}`, `--candidate-look ${q(o.candidateLook ?? 'heavy')}`, ...(o.profile ? ['--profile'] : []),
+    ...(o.hardware && o.hardware !== 'gpu' ? [`--hardware ${q(o.hardware)}`] : []), ...(o.cpus ? [`--cpus ${Number(o.cpus)}`] : []), ...(o.cpuBudget ? [`--cpu-budget ${Number(o.cpuBudget)}`] : []),
+    ...(o.theme && o.theme !== 'devils-garden' ? [`--theme ${q(o.theme)}`] : []),
   ].join(' ');
   const xauth = display.xauthority ? ` XAUTHORITY=${q(display.xauthority)}` : '';
   // WHY a launcher file: the quoting of a nested bash -c is easy to get wrong; a quoted heredoc is written verbatim, and the
@@ -321,7 +334,7 @@ export function planRun(o, runId, { themeDir = findThemeDir(o.themeDir) } = {}) 
     { id: 'guard', title: 'Safety check: no other YouCoded running, a screen to use', script: () => guardScript(runId), guard: true },
     { id: 'sweep', title: 'Delete stale run folders older than a day (inside ~/perf-lab-runs only)', script: () => sweepScript() },
     { id: 'mkdir', title: `Make the throwaway folder ~/perf-lab-runs/${runId}`, script: () => mkdirScript(runId), created: true },
-    { id: 'upload', title: 'Send the lab scripts and one public theme (no personal data)', script: () => untarScript(runId), localPipe: localTarCommand(themeDir) },
+    { id: 'upload', title: 'Send the lab scripts and one public theme (no personal data)', script: () => untarScript(runId), localPipe: localTarCommand(themeDir, o.theme) },
     { id: 'sources', title: 'Check out both commits (read-only from the desktop\'s app clone, else GitHub)', script: () => sourceScript(runId, o.against, o.build) },
     { id: 'build-baseline', title: `Build the baseline (${o.against.slice(0, 9)})`, script: () => buildScript(runId, 'baseline') },
     { id: 'build-candidate', title: `Build the candidate (${o.build.slice(0, 9)})`, script: () => buildScript(runId, 'candidate') },
@@ -464,6 +477,7 @@ export async function main(argv = process.argv.slice(2), { exec } = {}) {
   if (o.dryRun) { console.log(`DRY RUN: nothing is executed. Run id ${runId}; host ${o.host}\n`); console.log(dryRunText(steps)); return 0; }
   const themeDir = findThemeDir(o.themeDir);
   if (!themeDir) { console.error('Cannot find the devils-garden theme (looked in wecoded-themes/themes). Pass --theme-dir <dir containing devils-garden>.'); return 2; }
+  if (o.cmd === 'run' && !existsSync(join(themeDir, o.theme, 'manifest.json'))) { console.error(`Cannot find the ${o.theme} theme in ${themeDir}.`); return 2; }
   const local = join(ROOT, 'scratch', 'perf-lab', 'lane-runs', runId);
   mkdirSync(local, { recursive: true });
   const res = await runPlan(steps, {

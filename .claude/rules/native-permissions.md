@@ -112,7 +112,7 @@ chat memory (`HarnessSession.approvedSites`) must all agree on what one site is.
 `permissions:list` / `:remove` / `:remove-project` are one table entry each (`main/ipc/permissions.ts`),
 plus `remote-shim`. NOT gated on `native.supported`
 (`remote-shim` hardcodes `false`, which would kill revoke from a phone).
-**Guard:** `bridge-surface.test.ts` (both bridges built and compared call by call).
+**Guard:** `bridge-surface.test.ts` (both bridges compared).
 
 ## What a rule covers, and what may be offered (M5 2c)
 **Invariant:** `ruleMatches` (`shared/subject-glob.ts`) is the only decision-path matcher.

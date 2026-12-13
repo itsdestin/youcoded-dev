@@ -39,7 +39,7 @@ verify:
 
 # Local llama.cpp engine + model manager (Plans B + C)
 
-A supervised, SHA-256-verified `llama-server` in router mode, plus the model manager. **READ `youcoded/docs/engine-dependencies.md` first — every fact below is verified there against b10665. On a bump re-run the NINE bump-gate probes `test-engine/README.md` names; a new one MUST pass `--models-dir`.**
+A supervised, SHA-256-verified `llama-server` in router mode, plus the model manager. **READ `youcoded/docs/engine-dependencies.md` first — every fact below is verified there against b13146. On a bump re-run the NINE bump-gate probes `test-engine/README.md` names; a new one MUST pass `--models-dir`.**
 
 ## Engine (Plan B, `src/main/engine/`)
 - **`--models-dir <cacheDir>` discovers GGUFs — NOT `LLAMA_CACHE`**. Without it `GET /models` is empty and every completion 400s. Router id = filename minus `.gguf` (== `cache-scan.ts`) — **except a vision model, named by its FOLDER**.

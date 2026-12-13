@@ -60,6 +60,9 @@ export function render(cmp) {
   o.push('REALISTIC PERFORMANCE TEST');
   o.push(`  Baseline:  ${m.baseline ?? '?'}   Candidate: ${m.candidate ?? '?'}   Machine: ${m.machine ?? '?'}${m.gpu ? ` (${m.gpu})` : ''}`);
   if (m.history) o.push(`  Chat history: ${m.history}`);
+  // Light hardware lane and non-default theme (card #351): said up front, so a slow number is never read as a fast-machine one.
+  if (m.hardware && m.hardware !== 'gpu') o.push(`  Hardware: ${m.hardware}`);
+  if (m.theme && m.theme !== 'devils-garden') o.push(`  Theme: ${m.theme}`);
   o.push(`  Runs per build per test: ${m.repeats ?? '?'}   Builds alternate baseline, candidate, baseline, candidate...`);
   o.push('');
   const HEAD_END = o.length;

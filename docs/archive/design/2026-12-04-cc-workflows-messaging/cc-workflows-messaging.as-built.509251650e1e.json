@@ -1,0 +1,407 @@
+{
+  "title": "Claude Code workflows and messages between your sessions",
+  "key": "cc-workflows-messaging",
+  "out": "cc-workflows-messaging.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I understood",
+      "intro": "Tick what holds; use the pencil on anything wrong. Found by testing Claude Code for real.",
+      "stage": "understanding"
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "Here is how I understand it today",
+      "calls": [
+        {
+          "id": "U-1",
+          "call": "Messages your other Claude sessions send this one never show up in chat.",
+          "why": "You can't see what another session told Claude, or why Claude suddenly started working.",
+          "more": {
+            "today": "When one session messages another, Claude Code hides the message from the chat record. YouCoded shows nothing, then Claude starts replying as if to no one."
+          }
+        },
+        {
+          "id": "U-2",
+          "call": "If the two sessions use different permission settings, Claude Code holds the message and asks you first.",
+          "why": "Sessions in different modes (for example one in Bypass, one asking for permission) always need your OK before a message gets through.",
+          "more": {
+            "today": "This is the pop-up in your screenshot. Until today it only appeared in terminal view, so in chat the session just looked idle while it waited. Fixed now (next page)."
+          }
+        },
+        {
+          "id": "U-3",
+          "call": "Claude Code's workflow runs several helpers from a plan Claude writes on the spot, then reports one result.",
+          "why": "Today the app shows only one spinning \"Running a workflow\" card: no steps, no helpers, and it is in neither the Subagents chip nor the Background chip.",
+          "more": {
+            "today": "It runs in the background in steps (for example: check, then review). Claude Code keeps a live log of which helper is running and which finished."
+          }
+        },
+        {
+          "id": "U-4",
+          "call": "Plans were never merged; you chose to fold them into a saved \"workflow builder\" instead.",
+          "why": "Claude Code's workflows are a different thing, made by Claude on the fly, but they could share the Plans card's look.",
+          "more": {
+            "today": "The Plans card (a list of steps, each with its helpers and a status) was built in September on a side branch. On Oct 24 you folded it into a workflow builder; that plan still waits on your answer."
+          }
+        },
+        {
+          "id": "U-5",
+          "call": "Only Claude Code sessions on the same computer can message each other today.",
+          "why": "Filed as its own card so it is not lost; it needs the chat design first.",
+          "more": {
+            "today": "Sessions on YouCoded's own engine cannot send or receive these messages at all, and a phone's sessions can only reach other sessions on that phone."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "Three fixes already made",
+      "intro": "Built and tested on this branch. Tick to keep; pencil to change or remove.",
+      "stage": "understanding"
+    },
+    {
+      "id": "L-2",
+      "words": true,
+      "surface": "Chat",
+      "path": "Claude Code sessions",
+      "headline": "Three fixes already built on this branch",
+      "calls": [
+        {
+          "id": "F-1",
+          "call": "A held message now shows as a card in chat, with Deny and Deliver.",
+          "why": "A session no longer sits silently waiting; answer it from chat or your phone.",
+          "visual": true,
+          "picture": "pictures/held-message-card.png",
+          "more": {
+            "today": "The pop-up from your screenshot only appeared in terminal view; chat looked idle.",
+            "problem": "The sender is named the way Claude Code names it (\"youcoded-dev-eb\"); see the question on names.",
+            "change": "A card: who sent it, the message, and Claude Code's two choices. Tested against a real recording of Claude Code."
+          }
+        },
+        {
+          "id": "F-2",
+          "call": "Messages to another session, and looking up sessions, are named for what they are.",
+          "why": "You can tell a message to another session apart from a note to one of this chat's helpers.",
+          "visual": true,
+          "picture": "pictures/session-message-and-workflow.png",
+          "more": {
+            "today": "It said \"Sent a note to a helper\" and showed the bare word \"ListAgents\".",
+            "problem": "For the split second before Claude Code answers, the card can still say \"a helper\".",
+            "change": "\"Looked up your other sessions\" and \"Sent a message to the session …\"."
+          }
+        },
+        {
+          "id": "F-3",
+          "call": "A finished workflow's card shows its result as a list; the script hides in a closed section.",
+          "why": "You read what the workflow found, not its code.",
+          "visual": true,
+          "picture": "pictures/session-message-and-workflow.png",
+          "more": {
+            "today": "Opening the card dumped the whole script, then an internal launch note, and never showed the result.",
+            "problem": "Live progress (which step, which helpers) is not shown yet; that is the design to come.",
+            "change": "Result first, Script folded away. While it runs, the card says its result will appear there."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "What to build next",
+      "intro": "Scope only. How it looks comes next, as drawings.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Chat",
+      "path": "A session that receives a message from another session",
+      "headline": "Should messages from your other sessions show in the chat?",
+      "today": "They are hidden. Claude reads them, but the chat shows nothing, so Claude seems to start replying on its own.",
+      "checked": "Reproduced 2026-12-04 with a throwaway Claude Code 2.1.336 session; the app's code drops every such message (transcript-watcher).",
+      "problem": "You can't see what one session asked another to do, which is exactly when sessions start changing each other's work.",
+      "proposal": "Show each one in the conversation, clearly marked as coming from another session, not from you.",
+      "options": [
+        {
+          "id": "bubble",
+          "label": "Show them",
+          "recommended": true,
+          "pros": [
+            "You see every instruction Claude acted on.",
+            "Explains why a session started working by itself."
+          ],
+          "cons": [
+            "Busy sessions that talk a lot add more rows to the chat."
+          ]
+        },
+        {
+          "id": "note",
+          "label": "One-line note only",
+          "pros": [
+            "Keeps the chat quieter."
+          ],
+          "cons": [
+            "You must open it to read what was said."
+          ]
+        },
+        {
+          "id": "hidden",
+          "label": "Keep hidden",
+          "pros": [
+            "Nothing changes."
+          ],
+          "cons": [
+            "Claude keeps appearing to reply to nothing."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Chat",
+      "path": "Anywhere a session is named in a message",
+      "headline": "Should sessions be named by your titles instead of Claude Code's codes?",
+      "today": "Claude Code calls sessions things like \"youcoded-dev-eb\": the folder plus two random letters.",
+      "checked": "Seen in this session's own session list and in the held-message pop-up, 2026-12-04.",
+      "problem": "\"youcoded-dev-eb\" tells you nothing. Your session strip calls the same session something like \"Mesh build\".",
+      "proposal": "The app knows which of its sessions is which, so it shows your title wherever a session is named.",
+      "options": [
+        {
+          "id": "titles",
+          "label": "Your titles",
+          "recommended": true,
+          "pros": [
+            "You recognise the session at a glance."
+          ],
+          "cons": [
+            "Claude itself still uses the codes in what it writes."
+          ]
+        },
+        {
+          "id": "codes",
+          "label": "Claude Code's codes",
+          "pros": [
+            "Matches what Claude writes."
+          ],
+          "cons": [
+            "Means nothing without terminal knowledge."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Settings",
+      "path": "How messages between your sessions are delivered",
+      "headline": "When two of your sessions use different permission settings, should messages wait for your OK?",
+      "today": "Claude Code holds them and asks (now as a card). Changing that is hidden in Claude Code's own settings screen.",
+      "checked": "Claude Code 2.1.336's own text: set \"crossSessionInbound\" to \"accept\", under /config, Messaging.",
+      "problem": "When you run many sessions that talk to each other, every message can stop and wait for a click.",
+      "proposal": "Keep asking by default, and add the choice to YouCoded's settings so you can change it without the terminal.",
+      "options": [
+        {
+          "id": "ask-plus-setting",
+          "label": "Ask, with a setting",
+          "recommended": true,
+          "pros": [
+            "Safe by default.",
+            "One switch if the clicks get tiring."
+          ],
+          "cons": [
+            "One more setting."
+          ]
+        },
+        {
+          "id": "always-deliver",
+          "label": "Always deliver",
+          "pros": [
+            "No clicks between your own sessions."
+          ],
+          "cons": [
+            "A session in Bypass can direct one that asks permission: a way around your approvals."
+          ]
+        },
+        {
+          "id": "ask-only",
+          "label": "Ask, no setting",
+          "pros": [
+            "Nothing new to learn."
+          ],
+          "cons": [
+            "Changing it means using Claude Code's terminal settings."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Chat",
+      "path": "A Claude Code session that messaged another one",
+      "headline": "Should the sender's card say whether the message got through?",
+      "today": "The card says \"Sent\" as soon as it leaves, even when the other session is holding it, it gets declined, or it expires.",
+      "checked": "Claude Code writes \"held by the receiving session\" and \"released after approval\" notes in the sender's record; seen 2026-12-04.",
+      "problem": "\"Sent\" can mean \"never read\", and Claude may wait on an answer that is not coming.",
+      "proposal": "The card updates: waiting for your OK there, delivered, declined, or expired.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Show delivery",
+          "recommended": true,
+          "pros": [
+            "You see a stuck message at once."
+          ],
+          "cons": [
+            "A card that changes after the fact."
+          ]
+        },
+        {
+          "id": "no",
+          "label": "Keep \"Sent\"",
+          "pros": [
+            "Nothing changes."
+          ],
+          "cons": [
+            "A held or declined message looks delivered."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Chat",
+      "path": "A running Claude Code workflow",
+      "headline": "Which of these should a running workflow let you do from its card?",
+      "today": "You can only watch it spin; stopping it means typing /workflows in the terminal.",
+      "checked": "Seen running a free practice workflow in Claude Code 2.1.336, 2026-12-04.",
+      "problem": "A workflow can run many helpers at once and use a lot of your plan's usage.",
+      "proposal": "Pick everything the card should offer.",
+      "pick": "several",
+      "options": [
+        {
+          "id": "progress",
+          "label": "See each step",
+          "recommended": true,
+          "pros": [
+            "Which step, which helpers, which finished."
+          ],
+          "cons": [
+            "A taller card while it runs."
+          ]
+        },
+        {
+          "id": "helper",
+          "label": "Open a helper",
+          "pros": [
+            "Read what one helper is doing, like a subagent card."
+          ],
+          "cons": [
+            "More to tap through."
+          ]
+        },
+        {
+          "id": "stop",
+          "label": "Stop it",
+          "pros": [
+            "Stop runaway usage from chat or phone."
+          ],
+          "cons": [
+            "Easy to tap by mistake (it would ask to confirm)."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Chat",
+      "path": "A Claude Code session not in Bypass mode",
+      "headline": "Should \"Run a dynamic workflow?\" get its own card listing the steps and helpers before you approve it?",
+      "today": "In a session that asks permission, Claude Code first shows the steps and each helper, then Yes / View raw script / No.",
+      "checked": "Seen in a practice run, 2026-12-04; you usually run Bypass, so you rarely see it.",
+      "problem": "In chat it would arrive as an ordinary permission card holding the raw script, which is hard to judge.",
+      "proposal": "A card that lists the steps and helpers in plain words, with Run, Show script and Don't run.",
+      "options": [
+        {
+          "id": "yes",
+          "label": "Build it",
+          "recommended": true,
+          "pros": [
+            "You know what you are approving."
+          ],
+          "cons": [
+            "Rarely seen in Bypass."
+          ]
+        },
+        {
+          "id": "no",
+          "label": "Leave it",
+          "pros": [
+            "Less to build."
+          ],
+          "cons": [
+            "Approving a script you can't read."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "Chat",
+      "path": "A plan of helpers",
+      "headline": "Should Claude's workflows and the planned workflow builder share one card?",
+      "today": "The builder (folding in Plans) is planned but unanswered; Claude's own workflows show a bare card.",
+      "checked": "Card #74 and the old Plans branch, read 2026-12-04.",
+      "problem": "Two cards for \"several helpers working in steps\" would look and behave differently for the same idea.",
+      "proposal": "Design the workflow card once, so the builder later reuses it.",
+      "options": [
+        {
+          "id": "shared",
+          "label": "One shared card",
+          "recommended": true,
+          "pros": [
+            "Learn it once.",
+            "The builder starts half-built."
+          ],
+          "cons": [
+            "This design must also fit the builder's needs."
+          ]
+        },
+        {
+          "id": "separate",
+          "label": "Separate cards",
+          "pros": [
+            "Each fits its own job exactly."
+          ],
+          "cons": [
+            "Two looks for one idea."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-8",
+      "words": true,
+      "surface": "Chat",
+      "path": "The workflow card and the status bar",
+      "headline": "Anything you already picture for how a running workflow looks, or where it shows besides the chat?",
+      "today": "Next round I'll draw options, including: inside the Subagents chip, its own chip, or only in the chat card.",
+      "checked": "The Subagents chip counts only Claude's Agent helpers; read in the code 2026-12-04.",
+      "problem": "Placement is decided on drawings, so this is only for anything you already have in mind.",
+      "proposal": "Optional. Leave it empty and I draw the options.",
+      "answer": "words",
+      "prompt": "How you picture it (optional)"
+    }
+  ]
+}

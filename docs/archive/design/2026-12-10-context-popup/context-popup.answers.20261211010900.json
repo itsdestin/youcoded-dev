@@ -1,0 +1,64 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:00:19.732Z",
+ "submitted": "2026-12-11T01:09:00Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true,
+    "explain": true
+   },
+   "t": 1796951339320,
+   "v": "skip",
+   "seconds": 157,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "note": "lets try b+c. the context-selector mar directly above the compact/clear buttons. restyle compact/clear to better match app design guide/principles. no \"size of this chat\" needed. fully restyled how \"context used so far\" is displayed",
+   "t": 1796951339320,
+   "v": "other",
+   "seconds": 157,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:00:19Z",
+  "branch": "session/context-popup-polish",
+  "commit": "fc1b8bf220a3cc16620daaee3ab5397d66f21ef3",
+  "spec_sha256": "26dc39937b668f2da2b67b8ec5309f62be3ef567f3f38a06877c2748faaeda0e",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live",
+   "explain"
+  ]
+ }
+}

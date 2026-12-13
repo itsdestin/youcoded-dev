@@ -202,7 +202,7 @@ jobs:
           # Node started all perf files at once; neither failed in isolation.
           node --test --test-concurrency=2 $files
 
-      # shoot's engine (docs/active/specs/2026-09-24-shoot-and-explore.md): leftover
+      # shoot's engine (docs/archive/specs/2026-09-24-shoot-and-explore.md): leftover
       # browsers are swept without touching strangers, the pool stays sane. The
       # two-tabs-two-themes case needs Chrome and the app's node_modules, and skips
       # itself here — it runs wherever `shoot` does.

@@ -1,0 +1,62 @@
+{
+ "deck": "phone-start-screen",
+ "started": "2026-12-10T00:47:05.565Z",
+ "submitted": "2026-12-10T00:48:42Z",
+ "cur": 1,
+ "answers": {
+  "S-4": {
+   "v": "yes",
+   "t": 1796863638585,
+   "seconds": 4,
+   "theme": "golden-sunbreak"
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1796863638585,
+   "seconds": 4,
+   "theme": "golden-sunbreak"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1796863638585,
+   "seconds": 4,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "on-send",
+   "t": 1796863720777,
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "next-recent",
+   "t": 1796863720777,
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "menu-only",
+   "t": 1796863720777,
+   "seconds": 27,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-10T00:45:59Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "594e11ebb32beac795e7b97cae934b46f9330cae",
+  "spec_sha256": "474713ae54c1f0c7391eaa8c8a5336403b9752a768dd2a850868c400ea735cff",
+  "spec_dirty": true,
+  "ids": [
+   "S-4",
+   "S-5",
+   "S-3",
+   "Q-5",
+   "Q-6",
+   "Q-2"
+  ]
+ }
+}

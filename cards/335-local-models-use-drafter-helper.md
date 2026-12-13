@@ -10,7 +10,7 @@ why: Destin asked whether using a model's separate drafter (MTP) file was underw
 ---
 Progress
 Done: nothing yet.
-Next: plan it.
+Next: Plan it. Lab note (Strix Halo benchmarks session, Dec 2026): the Inkling DFlash2 drafter file tested there was broken (would not work as a drafter), so check each drafter file actually works before offering it. Engine is now b13146 (#300); dense and mixture-of-experts models already use their built-in MTP heads.
 Blocked: nothing.
 
 Chats
