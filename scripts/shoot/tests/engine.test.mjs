@@ -134,6 +134,27 @@ test('a page a tab opens is closed, and the tab stays visible with frames runnin
   } finally { pool.close(); }
 });
 
+// WHY (2026-12-13, chat#tooltip-session-files "Page.navigate timed out after 15s" twice in verify, fine alone): a screen that
+// types into a file leaves a "leave this page?" guard (beforeunload) on its tab; the NEXT screen that tab took waited forever on
+// Chrome's unanswered dialog. Measured: without the engine answering it, this navigate times out at 15 s; with it, ~10 ms.
+test('a tab leaves a page that asks "leave this site?" instead of waiting on the dialog', { skip: !canChrome && 'needs Chrome' }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'youcoded-shoot-leave-'));
+  writeFileSync(join(dir, 'index.html'), '<!doctype html><body>x<script>addEventListener("beforeunload",e=>{e.preventDefault();e.returnValue=""})</script>');
+  writeFileSync(join(dir, 'next.html'), '<!doctype html><body>next');
+  const server = await serve(dir);
+  const pool = await openPool({ tabs: 1, browsers: 1, width: 800, height: 600 });
+  try {
+    const tab = pool.tabs[0];
+    await tab.navigate(`http://127.0.0.1:${server.port}/index.html`);
+    for (let i = 0; i < 100 && !(await tab.evaluate('document.readyState === "complete"').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 50));
+    // A click is the "user activation" Chrome requires before it will show the dialog at all.
+    for (const type of ['mousePressed', 'mouseReleased']) await tab.send('Input.dispatchMouseEvent', { type, x: 5, y: 5, button: 'left', clickCount: 1 });
+    await tab.navigate(`http://127.0.0.1:${server.port}/next.html`);
+    for (let i = 0; i < 100 && (await tab.evaluate('document.body.innerText').catch(() => '')) !== 'next'; i++) await new Promise((r) => setTimeout(r, 50));
+    assert.equal(await tab.evaluate('document.body.innerText'), 'next');
+  } finally { pool.close(); server.close(); rmSync(dir, { recursive: true, force: true }); }
+});
+
 // WHY (2026-10-12, verify under load): several sessions shoot from ONE checkout. When one of them
 // rebuilt the photo-only copy (its source had changed), `--emptyOutDir` emptied the folder the
 // others were serving: their next page load got index.html instead of a script, screens missed

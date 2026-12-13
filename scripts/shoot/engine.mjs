@@ -303,6 +303,14 @@ async function makeTab(b, targetId) {
     // WHY (2026-10-30 security audit F4): the app page now carries a Content-Security-Policy; a screen that needs something the policy
     // refuses logs a browser message, not an exception, so it would never reach the PAGE ERROR list. Surface it there.
     if (m.method === 'Log.entryAdded' && /Content Security Policy/i.test(m.params?.entry?.text ?? '')) errors.push(`CSP: ${m.params.entry.text}`.slice(0, 400));
+    // WHY (2026-12-13, chat#tooltip-session-files "Page.navigate timed out after 15s", twice in verify, fine alone): the Office/file
+    // editor screens that type into a file (a-chatview#edit-typed) leave an unsaved-changes guard on the page (a beforeunload handler,
+    // ActiveArtifactView). A tab is reused, so whichever screen that tab took NEXT navigated away from it, Chrome raised "Leave site?",
+    // and Page.navigate waited on a dialog nobody answers. Only the screen after an editing one failed, so it looked random. Nothing
+    // here is a person to ask and the work is thrown away anyway: accept it, only for this one kind of dialog.
+    if (m.method === 'Page.javascriptDialogOpening' && m.params?.type === 'beforeunload') {
+      b.send('Page.handleJavaScriptDialog', { accept: true }, sessionId, 5_000).catch(() => {});
+    }
     for (const f of listeners) f(m);
   });
   const send = (method, params, ms) => b.send(method, params, sessionId, ms);
