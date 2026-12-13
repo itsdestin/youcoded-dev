@@ -14,6 +14,7 @@ autonomously this way". The public App Store copy has none of this (`YOUCODED_IO
 | `step.sh <js> [name]` | Runs JS on the page, then a picture |
 | `click.sh "<label>" name` | Taps the first visible control whose label starts with the text, then a picture |
 | `batch.sh plan sheet` | Taps through a plan (`label|name` lines, `@close`, `@reload`) and builds contact sheets |
+| `realshot.sh file.png` | A true screen capture (shows blur), taken only after YouCoded answers, so never of another app |
 | `controls.js` | Lists the controls actually visible and on top |
 | `common.sh` | Settings: `CABLE_DIR` (default `~/.cache/youcoded-ios-cable`), `PMD3` |
 

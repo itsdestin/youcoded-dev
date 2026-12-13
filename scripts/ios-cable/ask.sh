@@ -12,6 +12,12 @@ for i in $(seq 1 15); do
   AFC_TIMEOUT=10 afc get /Documents/Logs/dev-done.json "$D/done.json"
   grep -q "\"id\":$ID" "$D/done.json" 2>/dev/null && break
 done
+# WHY stop here when this request got no answer: the app answers only while it is on screen, and the files from the
+# previous answer are still on the phone. Reading them anyway reported an old tap as this one (2026-12-12), and a
+# true-screen capture taken after that caught whatever other app was in front.
+if ! grep -q "\"id\":$ID" "$D/done.json" 2>/dev/null; then
+  echo "NO ANSWER: YouCoded is not on screen (another app, the lock screen, or still starting)"; exit 3
+fi
 cat "$D/done.json" 2>/dev/null; echo
 if grep -q '"js"' "$D/done.json" 2>/dev/null; then
   rm -f "$D/result.txt"; AFC_TIMEOUT=10 afc get /Documents/Logs/dev-result.txt "$D/result.txt"
