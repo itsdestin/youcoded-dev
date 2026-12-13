@@ -1424,14 +1424,19 @@
       "calls": [
         {
           "id": "r2-row",
-          "call": "The window starts with the same Reduce visual effects switch row as Settings. Flipping it turns the setting on or off at once, and the window stays open.",
+          "call": "The window ends with the same Reduce visual effects switch row as Settings, just above Don't ask again and Dismiss. Flipping it turns the setting on or off at once, and the window stays open.",
           "why": "One shared row, so the window and Settings can never disagree.",
-          "picture": "pictures/offer-round2.png",
+          "picture": "pictures/offer-round3.png",
           "trail": [
             {
               "round": "Round 4",
               "asked": "maybe just put the whole toggle switch from settings/appearance at the top of hte reduce effects popup? then have the buttom button be a \"dismiss\" button. changee row description to \"imrpoves performance by making panels solid and turning.... etc\"",
               "built": "The Settings switch row at the top of the window."
+            },
+            {
+              "round": "Round 5",
+              "said": "can u actually put it on the bottom above the dismiss button and dont ask toggle",
+              "built": "Moved under the message, just above the buttons."
             }
           ],
           "more": {
@@ -1471,7 +1476,8 @@
             "change": "Says it improves performance."
           }
         }
-      ]
+      ],
+      "reopened": "Round 5: you asked for the switch at the bottom, above Don't ask again and Dismiss; it is there now."
     }
   ],
   "notes_handled": {
