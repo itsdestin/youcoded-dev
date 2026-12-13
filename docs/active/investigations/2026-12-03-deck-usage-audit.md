@@ -27,7 +27,7 @@ status: active
 
 Most of the bad decks are **not sessions ignoring the rules. The rules and the tool sent them there.** There are four causes:
 
-1. **Out-of-date sessions never got the new system.** 23 session folders still have no growing deck at all; a session keeps the tool and rules it started with. That includes ones working this week: mesh-sync-build (Dec 3) and marketing (Dec 1). **Verified.** Marketing built seven separate decks on a two-week-old tool, so they show the old look: page counts, round numbers in the title, the "Done - Submit Feedback" button, typewriter font everywhere.
+1. ~~Out-of-date sessions never got the new system.~~ **Corrected by Destin, Dec 13:** "this was not the issue. its fine that only new sessions get the new deck. the new sessions with new decks were the source of any/all failures i mentioned." Fix 1 (refuse an out-of-date builder) is dropped.
 2. **The always-read instructions still point to the old deck.**
    - CLAUDE.md says "four or more questions → copy `questions.json`". That makes a separate, non-growing deck every time, and never mentions the growing deck.
    - The deck rules open with a menu of seven separate deck kinds (Approve, Brief, Choice, Decide, Clip, Live, Question). "One growing deck per feature" only comes after that menu.
@@ -81,6 +81,14 @@ These are the sessions' calls, not the tool's.
 - **The rejected History button.** It doesn't appear on any growing deck; it's hidden there. It is still on the old non-growing walkthrough deck, and no session used it.
 
 ---
+
+## Destin's answers (Dec 13) and what was done
+
+- **Extra problems he named:** "far too many and often duplicative questions/quick-check rows"; new rounds "confusing to navigate and poorly organized, with changed/new questions that actually need my response being difficult to find"; "resetting questions and asking me the same thing across multiple rounds for no real reason or obvious change". Built: the builder refuses a reopened card that did not change; rules say one card per decision, never twice. Finding what needs him in a new round is a design question for the next round.
+- **The always-read instructions:** the ui-mockup skill was a source too (it still sent sessions to a separate questions deck and a contract). Fixed with CLAUDE.md, the rules and workflows.
+- **Footer:** "also just kinda broke when the browser/question scales differently". In the footer fix.
+- **Wording screens:** "often the wrong text is editable and the right text in question is inaccessible/unclickable". Fixed for clipped, faded, scrolled-out and see-through-covered text.
+- **Fixes 2-7:** all approved and built (fix 6, screen beside question, comes as drawings first).
 
 ## Proposed fixes
 
