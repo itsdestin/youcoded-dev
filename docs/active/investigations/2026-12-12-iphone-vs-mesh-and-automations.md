@@ -6,10 +6,11 @@ card: 89
 
 Read-only review of `origin/session/90-pages-finish` (Pages + Automations, card #61/#90) and
 `origin/session/64-mesh-sync-build` (Mesh, card #64) against `session/89-iphone-app`, done by reading diffs only
-(nothing built or run). Both land on master before the iPhone work; the iPhone branch fixes these after merging
-them, never on their branches. Neither crashes the phone backend at boot or calls `process.exit` on its path.
+(nothing built or run). **Order: the iPhone app lands FIRST** (Destin, 2026-12-12: "automations and mesh should
+wait. those are much further from ready than the iphone app"). So each of those branches handles the items below
+when it merges onto a master that already has the iPhone app; both sessions were messaged this list the same day. Neither crashes the phone backend at boot or calls `process.exit` on its path.
 
-## Pages + Automations — to do after it lands
+## Pages + Automations — for that branch, when it merges
 
 1. **Typecheck breaks on merge:** the branch adds required `Capabilities` keys `pageFiles` and `wall`;
    `IOS_LOCAL_CAPABILITIES` needs both `false` (page files use Electron's dialog; the wall needs a listener).
@@ -24,7 +25,7 @@ them, never on their branches. Neither crashes the phone backend at boot or call
    push or iOS background tasks — a product decision for Destin.
 5. `undici` 7 is fine on iPhone only because `ios/runtime/build-backend.mjs` aliases it to `ios-undici.ts`; keep the alias.
 
-## Mesh — to do when it is switched on (off by default today)
+## Mesh — for that branch, when it merges and is switched on (off by default today)
 
 1. **Project file sharing runs `git`** (`mesh/files/git-run.ts`) with no `canRunPrograms()` check → blocks file
    sharing on iPhone (or needs git in the box).
