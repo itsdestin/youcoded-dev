@@ -508,8 +508,7 @@
   };
   const unlooked = st => tickable(st) ? st.calls.filter(c => rowState(state.answers[st.id], c.id) === 'unlooked') : [];
   // Answered, for the counts: a "Yours to change" list only when EVERY row is ticked or changed.
-  // WHY a status list counts as answered untouched (Destin, 2026-12-13, the Save & Next report): every row already has a status, so leaving it is a choice.
-  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : (!!(y && y.v && y.v !== 'skip') || statusOnly(st)); };
+  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && y.v !== 'skip'); };
   // WHY (Destin, round 11, on the rows: "these descriptions frequently make references to earlier rounds, external content, etc… maybe each
   // description/subheader should also have a 'more' button to offer an expanded description"): on a deck that grows a row is its bold line and one
   // plain line, and `more` (where it came from, the detail) sits behind a small More / Less link at the end of that plain line.

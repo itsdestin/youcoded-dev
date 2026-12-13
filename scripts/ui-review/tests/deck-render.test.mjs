@@ -1766,6 +1766,8 @@ raw['notes_handled'] = {'P-2': 'Rewrote the page line.'}   # code review F3: his
 raw['steps'] = [by['P-1'], by['Q-1'], {'id': 'P-2', 'page': 'Design page', 'intro': 'Pick between the drawings.', 'stage': 'design'}, by['Q-2'], by['Q-5'], by['Q-3'], q4,
                 {'id': 'P-3', 'page': 'Rows page', 'intro': 'Tick what is fine.', 'stage': 'design'}, rows,
                 {'id': 'P-4', 'page': 'Settled page', 'intro': 'Nothing here needs you.', 'stage': 'design'}, q6]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w'))`;
   await sleep(1200);   // the build stamp has one-second precision: round 2 must be a different build from round 1, as it always is in practice
   { const r = spawnSync('python3', ['-c', edit], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -2124,6 +2126,8 @@ old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True,
 new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
 raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
 raw['steps'] = [{'id': 'P-1', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'}, old, new]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -2172,6 +2176,8 @@ for i in range(1, 13):
     steps.append({'id': 'P-%d' % i, 'page': 'Page %d' % i, 'intro': 'Intro.', 'stage': 'design'})
     steps.append(rows if i == 1 else {**q1, 'id': 'Q-%d' % i, 'headline': 'Topic %d?' % i})
 raw['steps'] = steps
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -2250,6 +2256,8 @@ open(os.path.join(os.path.dirname(p), 'mock', 'menu.html'), 'w').write('<!doctyp
 mock = {'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'Mockup', 'headline': 'The words on the menu mockup', 'screen': 'mock/menu.html'}
 raw['steps'] = [{'id': 'P-1', 'page': 'Old page', 'intro': 'Carried on.', 'stage': 'design'}, q('Q-1', 'Answered earlier?'), q('Q-2', 'Still open?'), q('Q-3', 'Added since?'),
                 {'id': 'P-2', 'page': 'Brand new page', 'intro': 'All of it is new.', 'stage': 'design'}, q('Q-4', 'Fresh one?'), mock]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   // the last round: submitted, answered only Q-1, and its build recorded the topics it showed
@@ -2300,7 +2308,7 @@ tmp = ${JSON.stringify(tmp)}
 def row(i, call, why='Because.'): return {'id': i, 'call': call, 'why': why}
 def lst(rows, **kw): return {'id': 'L-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'The list', 'calls': rows, **kw}
 def opt(i, label): return {'id': i, 'label': label, 'summary': 'About ' + label, 'pros': ['Good.'], 'cons': ['Bad.']}
-def qn(opts, **kw): return {'id': 'Q-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'Which one?', 'today': 't', 'problem': 'p', 'proposal': 'x', 'options': opts, **kw}
+def qn(opts, **kw): return {'id': 'Q-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'Which one?', 'today': 't', 'problem': 'p', 'proposal': 'x', 'options': opts, 'late': 'A test fixture.', **kw}
 def deck(steps): return {'title': 'RD', 'key': 'rd', 'out': 'rd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'f', 'stage': 'design', 'steps': [{'id': 'P-1', 'page': 'Design', 'intro': 'Pick.', 'stage': 'design'}] + steps}
 old = deck([lst([row('keep', 'Kept row.'), row('edit', 'Old wording row.'), row('gone', 'Dropped row.')]), qn([opt('a', 'Alpha'), opt('b', 'Beta')])])
 raw = json.dumps(old).encode(); sha = hashlib.sha256(raw).hexdigest()
