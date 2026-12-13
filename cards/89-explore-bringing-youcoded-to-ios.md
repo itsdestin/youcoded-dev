@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: 2026-12-07 on a real iPhone (TestFlight builds 7-12): app recovers by itself after a pause; log visible in Files; network commands (netscan/ping/nslookup/ifconfig/nc); node; zip/unzip; python via Pyodide in the page; saved paths follow a moved data folder; press-and-hold menus; only content selectable; Package tier row removed on both phones; master merged in
-Next: Build 13 upload; confirm Python inside the simulator; Destin's phone feedback; Office on iPhone is a possible later step
+Done: 2026-12-12: phone sweep (~35 screens); fixes: Backup & sync hidden on iPhone (card #352), skills list, Permissions row; caught up with master; Mesh/Automations reviewed for iPhone (docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md on the session branch)
+Next: Install cable build 11 when the phone is plugged in; DeepSeek preselect check; after Pages/Automations and Mesh land: merge and fix the listed iPhone gaps
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
