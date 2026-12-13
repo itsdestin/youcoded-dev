@@ -579,11 +579,6 @@ export function captureProtocolStderr(stream, sink, { drainTimeoutMs = 1200 } = 
 }
 
 /**
- * Launch the packaged app against the fixture and connect CDP to its main window.
- *
- * @param {{binary: string, appDir: string, fixture: object, cdpPort?: number, display?: string}} o
- */
-/**
  * The command that starts the app confined to a few slowed-down cores, or the plain command when `cpuLimit` is null.
  *
  * WHY (2026-12-12, card #351 "run on a Raspberry Pi"): the owner wants the app usable on very light hardware, and the lab
@@ -613,6 +608,11 @@ export function cpuLimitedCommand(binary, args, env, cpuLimit, uid = process.get
   };
 }
 
+/**
+ * Launch the packaged app against the fixture and connect CDP to its main window.
+ *
+ * @param {{binary: string, appDir: string, fixture: object, cdpPort?: number, display?: string}} o
+ */
 // `extraArgs`: appended to the app's argv — e.g. `--inspect-brk=127.0.0.1:<port>` so a
 // caller can CPU-profile the main process from its first line (real-scale-startup.mjs).
 // `cpuLimit`: { cpus, budgetPct } confines the app to a few slowed-down cores (cpuLimitedCommand — why there).

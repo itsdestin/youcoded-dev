@@ -72,7 +72,10 @@ export function parseArgs(argv) {
     if (!['gpu', 'light'].includes(o.hardware)) throw new Error(`--hardware takes gpu or light (got ${o.hardware})`);
     if (!/^[a-z0-9][a-z0-9-]*$/.test(o.theme)) throw new Error(`--theme must be a theme slug, got ${o.theme}`);
     if ((o.cpus !== null || o.cpuBudget !== null) && o.hardware !== 'light') throw new Error('--cpus/--cpu-budget need --hardware light');
-    for (const k of ['cpus', 'cpuBudget']) if (o[k] !== null) { o[k] = Number(o[k]); if (!(o[k] > 0)) throw new Error(`--${k === 'cpus' ? 'cpus' : 'cpu-budget'} must be a positive number`); }
+    // WHY the same rules as lane-run.mjs, here: lane-run checks only on the desktop after upload and two builds, so a bad
+    // value failed an hour in (pre-merge review #4). 4 cores / 160% are lane-run's light defaults.
+    if (o.cpus !== null) { o.cpus = Number(o.cpus); if (!(Number.isInteger(o.cpus) && o.cpus >= 1)) throw new Error('--cpus must be a whole number of 1 or more'); }
+    if (o.cpuBudget !== null) { o.cpuBudget = Number(o.cpuBudget); const max = (o.cpus ?? 4) * 100; if (!(o.cpuBudget >= 10 && o.cpuBudget <= max)) throw new Error(`--cpu-budget must be 10-${max} (cores x 100)`); }
     for (const k of ['repeats', 'idleMinutes', 'maxWaitHours', 'pollSeconds']) { o[k] = Number(o[k]); if (!(o[k] > 0)) throw new Error(`--${k.replace(/[A-Z]/g, (c) => `-${c.toLowerCase()}`)} must be a positive number`); }
   }
   return o;
