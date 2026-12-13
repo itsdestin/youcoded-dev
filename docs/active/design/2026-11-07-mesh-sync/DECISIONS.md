@@ -200,7 +200,7 @@ road-to-on-2:
 
 ## Design-2 answers (2026-12-13)
 - Phone "keep syncing when closed": asks once after pairing (popup). [design-2 S-1]
-- Re-pair after key loss: red box on the Devices list with "Pair again" inside at the bottom (no extra right margin), PLUS a window on opening the app; the phone's own device dots red with "Unavailable - please re-pair your device." Open: his "put the new combine warning card here, replacing 'this phone'" (asked back). [S-2]
+- Re-pair after key loss: red box on the Devices list with "Pair again" inside at the bottom (no extra right margin), PLUS a window on opening the app; the phone's own device dots red with "Unavailable - please re-pair your device." The red "pair again" box sits in the "This phone" spot, replacing that row (he confirmed: "the pair again box"). [S-2]
 - Removed files: a row in Backup & sync, styled like "Sync log" under History, labelled "Restore deleted files"; no separate trash label. [S-3]
 - Device status words: "Online" becomes "Connected"; then "Direct local connection" / "Connected via YouCoded mesh relay" (his words; draft). [S-4]
 - Before the Windows/Mac network prompt: a small window first. [S-5]
