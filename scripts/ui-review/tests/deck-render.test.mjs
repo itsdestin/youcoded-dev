@@ -2376,3 +2376,36 @@ json.dump(raw, open(p, 'w')); print(p)`;
     }
   } finally { srv.kill(); }
 });
+
+// Destin, 2026-12-13, mesh-sync design-2: "doesnt let me click save and next if i want to just leave this on skip.. thats a bug".
+// A checks menu (Will run / Skip) arrives fully set, so Save & Next must be live on a deck with pictures (one step per screen)
+// before he touches a row, and a flipped row must still be the only thing recorded.
+test('a checks menu left at its defaults still lets Save & Next through', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-checks-'));
+  const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import make_fixture
+p = make_fixture(${JSON.stringify(tmp)}, clip=True)
+raw = json.load(open(p))
+MORE = {'does': 'It reads the diff.', 'why': 'It is cheap.'}
+raw['steps'].append({'id': 'K-9', 'words': True, 'surface': 'Games', 'path': 'Checks', 'headline': 'Checks before the build',
+  'calls': [{'id': 'k1', 'call': 'Run the code review.', 'why': 'Catches bugs.', 'result': 'run', 'more': MORE}, {'id': 'k3', 'call': 'Fresh tester.', 'why': 'Costs more.', 'result': 'skip', 'more': MORE}]})
+json.dump(raw, open(p, 'w'))
+print(p)`;
+  const fx = spawnSync('python3', ['-c', py], { encoding: 'utf8' });
+  const spec = fx.stdout.trim(); assert.ok(spec.endsWith('deck.json'), fx.stderr);
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 900);
+    try {
+      const n = JSON.parse(fx.stdout.length ? JSON.stringify(JSON.parse(readFileSync(spec, 'utf8')).steps.length) : '0');
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/fixture.html?step=${n}` });
+      for (let i = 0; i < 40 && !(await c.evaluate('!!window.__deckReady').catch(() => false)); i++) await sleep(250);
+      await sleep(300);
+      assert.equal(await c.evaluate("document.querySelector('#step').innerText.includes('Run the code review.')"), true, 'the checks step is the one on screen');
+      assert.equal(await c.evaluate("document.querySelector('#save').disabled"), false, 'untouched checks: Save & Next is live');
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
