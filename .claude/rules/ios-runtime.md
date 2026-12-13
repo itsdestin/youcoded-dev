@@ -2,7 +2,7 @@
 paths:
   - "**/ios/**"
   - "**/desktop/src/main/headless/ios-*.ts"
-last_verified: 2026-11-25
+last_verified: 2026-12-13
 verify:
   - path: youcoded/ios/YouCoded/BackendRunner.swift
     contains: "node_start"
@@ -32,8 +32,11 @@ desktop's own page; Swift is a thin shell. Same design as Android — `android-r
 ## An iPhone cannot start a program
 - **"Does this need a separate program?" has ONE answer:** `canRunPrograms()` in the backend
   (`headless/host-bridge.ts`), `getCapabilities().programs` on the page. Never `process.platform === 'ios'`, never
-  a new guess. A feature that needs a program is not offered there and says why (Claude Code: `not-possible` →
-  "Needs a computer"). **Guard:** `ios-shell.test.ts` → "what an iPhone can do".
+  a new guess. A feature that needs a program is not offered there and says why. **Guard:** `ios-shell.test.ts` →
+  "what an iPhone can do".
+- **Claude Code is the exception: it runs in "the box"** (a small Linux computer in a hidden page, iOS 27+). Ask
+  `canRunClaudeCode()` (`main/claude-box.ts`), `capabilities.claudeCode` on the page, never `canRunPrograms()`.
+  Depth: `youcoded/docs/ios-runtime.md` → "Claude Code in the box".
 - **Never call `process.exit` or let an error go uncaught on a path the phone runs:** the backend shares the app's
   process. `installInProcessGuards` (ios-compat.ts) turns an exit into the "close and reopen" screen. **Guard:** none — candidate.
 
@@ -51,6 +54,10 @@ desktop's own page; Swift is a thin shell. Same design as Android — `android-r
 ## Build
 - **The Xcode project is generated** from `ios/project.yml` by `ios/build-resources.sh` (xcodegen); never commit a
   `.xcodeproj`. Node for iOS is downloaded by checksum (`ios/runtime/pins.env`); bumping it is a phone test.
+- **WebKit, not Chromium, draws the page:** a backdrop-filter nested in another does not draw, and a popup drawn
+  inside a frosted panel is blurred by it; open popups through the shared `Dialog`. Depth doc → "WebKit traps".
+- **Two copies:** our copy has the cable test tools, `copy: public` in `ios/TESTFLIGHT_BUILD` drops them; outside
+  testers only ever get a public build. Depth doc → "Signing, TestFlight and the two copies".
 - **Only a Mac builds the app.** Off a Mac, CI is the compiler: `ios-ci.yml` builds, runs `ios/YouCodedTests` and
   starts the app in a simulator, uploading screenshots and `backend.log`. The backend bundle itself runs on any
   Node 18 (`--jitless`) — recipe in the depth doc.
