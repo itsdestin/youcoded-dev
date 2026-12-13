@@ -4,100 +4,355 @@
   "out": "iphone-round.walkthrough.after.html",
   "build": "after",
   "steps": [
-    {"id": "p1", "page": "What you asked for, and what you got", "intro": "One row per thing you asked for, in your own words. Every picture is the real iPhone, build 17."},
     {
-      "id": "W-1", "words": true, "surface": "iPhone app", "path": "Marketplace, Settings, setup, privacy page",
+      "id": "p1",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for, in your own words. Every picture is the real iPhone, build 17."
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Marketplace, Settings, setup, privacy page",
       "headline": "What you asked for, and what you got",
       "calls": [
-        {"id": "report", "call": "A flag on every marketplace item's page opens Report, with a second choice: Hide everything from that maker.", "why": "Apple asks every app that shows other people's work for both. Reporting needs a YouCoded account; hiding does not.", "decided": "Build first, show after (Recommended)", "picture": "report-dialog.png"},
-        {"id": "start", "call": "Claude Code's download starts quietly the moment setup opens, even on cellular, and setup does not wait for it.", "why": "By the time you press Log in with Claude it is usually finished; if not, the card says Installing Claude Code… until it is.", "decided": "Start it early (Recommended)"},
-        {"id": "slow", "call": "Why the first start is slow: the iPhone downloads Claude Code (about 110 MB) and a few standard programs into its built-in Linux, 15 to 90 seconds. Later starts take under a second.", "why": "Making it faster means building those programs into the app itself. Not done yet; it is the next speed step.", "decided": "slow first start? why slow? we should probably optimize that"},
-        {"id": "privacy", "call": "The privacy page gained the iPhone's differences: no usage counts are sent, only Apple updates it, its first start downloads Claude Code, there is no sync or backup, and reports of items are stored with your account.", "why": "Written from what the code does. It goes live on youcoded.ai when this branch merges.", "decided": "i'm pretty sure we already have the privacy policy page?"},
-        {"id": "editors", "call": "\"Destin's picks\" in the marketplace is now \"Editor's Choice\".", "why": "The line under it still reads \"What I'm using this week.\" Change it below if you want.", "decided": "can u also change \"destin's picks\" in the marketplace to \"Editor's Choice\""}
+        {
+          "id": "report",
+          "call": "A flag on every marketplace item's page opens Report, with a second choice: Hide everything from that maker.",
+          "why": "Apple asks every app that shows other people's work for both. Reporting needs a YouCoded account; hiding does not.",
+          "decided": "Build first, show after (Recommended)",
+          "picture": "report-dialog.png"
+        },
+        {
+          "id": "start",
+          "call": "Claude Code's download starts quietly the moment setup opens, even on cellular, and setup does not wait for it.",
+          "why": "By the time you press Log in with Claude it is usually finished; if not, the card says Installing Claude Code… until it is.",
+          "decided": "Start it early (Recommended)"
+        },
+        {
+          "id": "slow",
+          "call": "Why the first start is slow: the iPhone downloads Claude Code (about 110 MB) and a few standard programs into its built-in Linux, 15 to 90 seconds. Later starts take under a second.",
+          "why": "Making it faster means building those programs into the app itself. Not done yet; it is the next speed step.",
+          "decided": "slow first start? why slow? we should probably optimize that"
+        },
+        {
+          "id": "privacy",
+          "call": "The privacy page gained the iPhone's differences: no usage counts are sent, only Apple updates it, its first start downloads Claude Code, there is no sync or backup, and reports of items are stored with your account.",
+          "why": "Written from what the code does. It goes live on youcoded.ai when this branch merges.",
+          "decided": "i'm pretty sure we already have the privacy policy page?"
+        },
+        {
+          "id": "editors",
+          "call": "\"Destin's picks\" in the marketplace is now \"Editor's Choice\".",
+          "why": "The line under it still reads \"What I'm using this week.\" Change it below if you want.",
+          "decided": "can u also change \"destin's picks\" in the marketplace to \"Editor's Choice\""
+        }
       ]
     },
-    {"id": "p2", "page": "Every screen that changed", "intro": "All real iPhone captures. Click one to open it large; drag on it to comment on a part."},
     {
-      "id": "W-2", "words": true, "surface": "iPhone app", "path": "Marketplace and Settings",
-      "headline": "Every screen that changed", "gallery": true,
+      "id": "p2",
+      "page": "Every screen that changed",
+      "intro": "All real iPhone captures. Click one to open it large; drag on it to comment on a part."
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Marketplace and Settings",
+      "headline": "Every screen that changed",
+      "gallery": true,
       "calls": [
-        {"id": "flag", "call": "An item's page", "why": "A flag joins the star and share at the top right.", "picture": "item-flag.png"},
-        {"id": "dialog", "call": "Report dialog", "why": "Report needs you signed in; Hide everything works for anyone.", "picture": "report-dialog.png"},
-        {"id": "hidden", "call": "After Hide everything", "why": "Shows for two seconds, then the item page closes and you are back on the list without that maker.", "picture": "hidden-confirm.png"},
-        {"id": "line", "call": "Hidden makers line", "why": "Under the search bar while anyone is hidden; each name has Show again.", "picture": "hidden-line.png"},
-        {"id": "settings", "call": "Settings", "why": "No Backup & sync row on the iPhone.", "picture": "settings.png"},
-        {"id": "help", "call": "Help & feedback", "why": "No empty Updates heading at the bottom (Apple updates the app).", "picture": "help.png"},
-        {"id": "model", "call": "Default model", "why": "Shows what new chats really open on, here DeepSeek through OpenRouter, instead of Sonnet.", "picture": "default-model.png"},
-        {"id": "search", "call": "Session menu search", "why": "The search box is frosted like the rest of the menu.", "picture": "menu-search.png"}
-      ]
+        {
+          "id": "flag",
+          "call": "An item's page",
+          "why": "A flag joins the star and share at the top right.",
+          "picture": "item-flag.png"
+        },
+        {
+          "id": "dialog",
+          "call": "Report dialog",
+          "why": "Two choices: Report this skill, or Hide everything from the maker. Report opens its own page.",
+          "picture": "report-dialog.png"
+        },
+        {
+          "id": "hidden",
+          "call": "After Hide everything",
+          "why": "Shows for two seconds, then the item page closes and you are back on the list without that maker.",
+          "picture": "hidden-confirm.png"
+        },
+        {
+          "id": "line",
+          "call": "Hidden makers button",
+          "why": "At the very bottom of the marketplace while anyone is hidden; opens the list with Show again.",
+          "picture": "hidden-line.png"
+        },
+        {
+          "id": "settings",
+          "call": "Settings",
+          "why": "No Backup & sync row on the iPhone.",
+          "picture": "settings.png"
+        },
+        {
+          "id": "help",
+          "call": "Help & feedback",
+          "why": "No empty Updates heading at the bottom (Apple updates the app).",
+          "picture": "help.png"
+        },
+        {
+          "id": "model",
+          "call": "Default model",
+          "why": "Shows what new chats really open on, here DeepSeek through OpenRouter, instead of Sonnet.",
+          "picture": "default-model.png"
+        },
+        {
+          "id": "search",
+          "call": "Session menu search",
+          "why": "The search box is frosted like the rest of the menu.",
+          "picture": "menu-search.png"
+        }
+      ],
+      "resolved": "Report dialog redrawn as two choices (your pick), signed out one Sign in to report button; hidden makers moved to a button at the very bottom (your pick, 'fine for now'). Both checked on the iPhone, build 18."
     },
-    {"id": "p3", "page": "Behind the scenes", "intro": "What happens that has no screen, in order."},
     {
-      "id": "W-3", "words": true, "surface": "iPhone app", "path": "Setup and the marketplace server",
-      "headline": "What happens behind the screens", "numbered": true,
+      "id": "p3",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen, in order."
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Setup and the marketplace server",
+      "headline": "What happens behind the screens",
+      "numbered": true,
       "calls": [
-        {"id": "s1", "call": "First open on a new iPhone: setup starts the download of Claude Code in the background and carries on.", "why": "Nothing to tap. You notice only that setup no longer sits on its first check."},
-        {"id": "s2", "call": "Once the download finishes, setup asks Claude Code whether you are already signed in, and finishes setup by itself if so.", "why": "So a setup interrupted by closing the app no longer asks you to log in again."},
-        {"id": "s3", "call": "A report goes to the YouCoded server with the item, your reason and your account. The admin queue lists open reports.", "why": "Sending a report from the current builds says Couldn't send the report until the server change goes live, which happens when this branch merges."},
-        {"id": "s4", "call": "Reporting the same item twice updates your first report instead of adding a second.", "why": "The server's per-hour limit does not actually work on our host, so this keeps the queue from filling with copies."},
-        {"id": "s5", "call": "Deleting your account deletes the reports you filed; Download my data includes them.", "why": "The privacy page already promised both."},
-        {"id": "s6", "call": "The list of hidden makers lives only on that device.", "why": "Nothing about it is sent anywhere."}
+        {
+          "id": "s1",
+          "call": "First open on a new iPhone: setup starts the download of Claude Code in the background and carries on.",
+          "why": "Nothing to tap. You notice only that setup no longer sits on its first check."
+        },
+        {
+          "id": "s2",
+          "call": "Once the download finishes, setup asks Claude Code whether you are already signed in, and finishes setup by itself if so.",
+          "why": "So a setup interrupted by closing the app no longer asks you to log in again."
+        },
+        {
+          "id": "s3",
+          "call": "A report goes to the YouCoded server with the item, your reason and your account. The admin queue lists open reports.",
+          "why": "Sending a report from the current builds says Couldn't send the report until the server change goes live, which happens when this branch merges."
+        },
+        {
+          "id": "s4",
+          "call": "Reporting the same item twice updates your first report instead of adding a second.",
+          "why": "The server's per-hour limit does not actually work on our host, so this keeps the queue from filling with copies."
+        },
+        {
+          "id": "s5",
+          "call": "Deleting your account deletes the reports you filed; Download my data includes them.",
+          "why": "The privacy page already promised both."
+        },
+        {
+          "id": "s6",
+          "call": "The list of hidden makers lives only on that device.",
+          "why": "Nothing about it is sent anywhere."
+        }
       ]
     },
-    {"id": "p4", "page": "Choices I made", "intro": "Things you could notice that I decided without asking."},
     {
-      "id": "W-4", "words": true, "surface": "iPhone app", "path": "Marketplace",
+      "id": "p4",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking."
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Marketplace",
       "headline": "Choices I made",
       "calls": [
-        {"id": "noconfirm", "call": "Hide everything happens in one tap, with no Are you sure.", "why": "Show again under the search bar undoes it in one tap."},
-        {"id": "byname", "call": "Makers are matched by the name shown on their items, ignoring capitals and spaces.", "why": "Items carry no account for their maker. Two makers with exactly the same name would be hidden together."},
-        {"id": "installed", "call": "Things you already installed from a hidden maker stay in your Library.", "why": "Hiding is about what the marketplace offers, not about removing what you chose."},
-        {"id": "youcoded", "call": "YouCoded's own items have a Report flag but no Hide everything.", "why": "Hiding YouCoded would hide the app's own built-in tools."},
-        {"id": "reviewflag", "call": "The older Report flag on reviews got the same new flag icon and the same popup.", "why": "On the iPhone its old icon looked like a play button and its popup came out blurred."},
-        {"id": "beta", "call": "Get beta builds is hidden on the iPhone; Donate stays; Mac-only marketplace items are left as they are.", "why": "Apple alone updates the app; Donate was your answer on the App Store deck."}
+        {
+          "id": "noconfirm",
+          "call": "Hide everything happens in one tap, with no Are you sure.",
+          "why": "Show again under the search bar undoes it in one tap."
+        },
+        {
+          "id": "byname",
+          "call": "Makers are matched by the name shown on their items, ignoring capitals and spaces.",
+          "why": "Items carry no account for their maker. Two makers with exactly the same name would be hidden together."
+        },
+        {
+          "id": "installed",
+          "call": "Things you already installed from a hidden maker stay in your Library.",
+          "why": "Hiding is about what the marketplace offers, not about removing what you chose."
+        },
+        {
+          "id": "youcoded",
+          "call": "YouCoded's own items have a Report flag but no Hide everything.",
+          "why": "Hiding YouCoded would hide the app's own built-in tools."
+        },
+        {
+          "id": "reviewflag",
+          "call": "The older Report flag on reviews got the same new flag icon and the same popup.",
+          "why": "On the iPhone its old icon looked like a play button and its popup came out blurred."
+        },
+        {
+          "id": "beta",
+          "call": "Get beta builds is hidden on the iPhone; Donate stays; Mac-only marketplace items are left as they are.",
+          "why": "Apple alone updates the app; Donate was your answer on the App Store deck."
+        }
       ]
     },
-    {"id": "p5", "page": "Checks", "intro": "What each check showed."},
     {
-      "id": "W-5", "words": true, "surface": "iPhone app", "path": "All of the above",
+      "id": "p5",
+      "page": "Checks",
+      "intro": "What each check showed."
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "All of the above",
       "headline": "Checks I ran, and what they showed",
       "calls": [
-        {"id": "c1", "call": "Every automated check on the app: types, all 15,679 tests, dead code, lint, design lint, screens and click paths.", "why": "All passed on the last full run.", "result": "pass"},
-        {"id": "c2", "call": "The marketplace server's 522 tests.", "why": "All passed, including new ones for reports, repeats and account deletion.", "result": "pass"},
-        {"id": "c3", "call": "Each new test was broken on purpose and seen to fail, then restored.", "why": "Proves the tests actually guard what they claim.", "result": "pass"},
-        {"id": "c4", "call": "Report, Hide everything, Show again and the hidden-makers line, tapped through on the real iPhone.", "why": "Builds 15 to 17. Build 15 found the play-button icon and the blurred popup; 16 fixed them; 17 moved the line up.", "result": "pass"},
-        {"id": "c5", "call": "A fresh reviewer who had not seen this work read every change.", "why": "It found eight things; each is a row below.", "result": "pass", "check": "code-review"}
+        {
+          "id": "c1",
+          "call": "Every automated check on the app: types, all 15,679 tests, dead code, lint, design lint, screens and click paths.",
+          "why": "All passed on the last full run.",
+          "result": "pass"
+        },
+        {
+          "id": "c2",
+          "call": "The marketplace server's 522 tests.",
+          "why": "All passed, including new ones for reports, repeats and account deletion.",
+          "result": "pass"
+        },
+        {
+          "id": "c3",
+          "call": "Each new test was broken on purpose and seen to fail, then restored.",
+          "why": "Proves the tests actually guard what they claim.",
+          "result": "pass"
+        },
+        {
+          "id": "c4",
+          "call": "Report, Hide everything, Show again and the hidden-makers line, tapped through on the real iPhone.",
+          "why": "Builds 15 to 17. Build 15 found the play-button icon and the blurred popup; 16 fixed them; 17 moved the line up.",
+          "result": "pass"
+        },
+        {
+          "id": "c5",
+          "call": "A fresh reviewer who had not seen this work read every change.",
+          "why": "It found eight things; each is a row below.",
+          "result": "pass",
+          "check": "code-review"
+        }
       ]
     },
     {
-      "id": "W-7", "words": true, "surface": "iPhone app", "path": "All of the above",
-      "headline": "What changed while building", "list": "changed-while-building",
+      "id": "W-7",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "All of the above",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
       "calls": [
-        {"id": "b1", "call": "The hidden-makers list sits under the search bar.", "why": "At the foot of the marketplace it came after about 2,900 items and could not be reached.", "built": "adjusted"},
-        {"id": "b2", "call": "Both report popups use the app's standard popup.", "why": "Drawn inside the item page, the iPhone blurred their text.", "built": "adjusted"},
-        {"id": "b3", "call": "Hiding takes effect when the confirmation closes, and closes the item page with it.", "why": "Hiding at once swapped the item page to Not found under the popup.", "built": "adjusted"}
-      ]
+        {
+          "id": "b1",
+          "call": "Hidden makers is a button at the very bottom of the marketplace.",
+          "why": "It shows only once the list has finished loading, so it never jumps down as more items arrive.",
+          "built": "adjusted"
+        },
+        {
+          "id": "b2",
+          "call": "Both report popups use the app's standard popup.",
+          "why": "Drawn inside the item page, the iPhone blurred their text.",
+          "built": "adjusted"
+        },
+        {
+          "id": "b3",
+          "call": "Hiding takes effect when the confirmation closes, and closes the item page with it.",
+          "why": "Hiding at once swapped the item page to Not found under the popup.",
+          "built": "adjusted"
+        }
+      ],
+      "resolved": "Moved to a Hidden makers button at the very bottom, as you asked. It appears after the last of about 2,100 items; you said that is fine for now."
     },
     {
-      "id": "W-8", "words": true, "surface": "iPhone app", "path": "All of the above",
-      "headline": "Found in review", "list": "found-in-review",
+      "id": "W-8",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "All of the above",
+      "headline": "Found in review",
+      "list": "found-in-review",
       "calls": [
-        {"id": "f1", "call": "Reports of items would have survived Delete my account and been missing from Download my data.", "why": "Fixed: deleted with the account, included in the download.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F1"},
-        {"id": "f2", "call": "Hiding a maker from their own item's page left you on a Not found screen.", "why": "Fixed: you land back on the list.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F2"},
-        {"id": "f3", "call": "A setup resumed after closing the app could ask a signed-in iPhone to log in again.", "why": "Fixed: setup asks Claude Code once it is ready.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F3"},
-        {"id": "f4", "call": "On computers, Help's Updates group may appear a beat after Help opens.", "why": "Left: it is the last group, nothing below it moves, and its rows already did this before.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F4"},
-        {"id": "f5", "call": "The privacy page did not mention reports of items.", "why": "Fixed: it names them and says hidden makers stay on the device.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F5"},
-        {"id": "f6", "call": "One person could fill the report queue with copies.", "why": "Fixed: one open report per person per item.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F6"},
-        {"id": "f7", "call": "Hide everything has no Are you sure, and two makers with the same name hide together.", "why": "Left for you: see Choices I made.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F7"},
-        {"id": "f8", "call": "A behind-the-scenes type label was missing one field.", "why": "Fixed. Nothing you could see.", "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F8"}
+        {
+          "id": "f1",
+          "call": "Reports of items would have survived Delete my account and been missing from Download my data.",
+          "why": "Fixed: deleted with the account, included in the download.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F1"
+        },
+        {
+          "id": "f2",
+          "call": "Hiding a maker from their own item's page left you on a Not found screen.",
+          "why": "Fixed: you land back on the list.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F2"
+        },
+        {
+          "id": "f3",
+          "call": "A setup resumed after closing the app could ask a signed-in iPhone to log in again.",
+          "why": "Fixed: setup asks Claude Code once it is ready.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F3"
+        },
+        {
+          "id": "f4",
+          "call": "On computers, Help's Updates group may appear a beat after Help opens.",
+          "why": "Left: it is the last group, nothing below it moves, and its rows already did this before.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F4"
+        },
+        {
+          "id": "f5",
+          "call": "The privacy page did not mention reports of items.",
+          "why": "Fixed: it names them and says hidden makers stay on the device.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F5"
+        },
+        {
+          "id": "f6",
+          "call": "One person could fill the report queue with copies.",
+          "why": "Fixed: one open report per person per item.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F6"
+        },
+        {
+          "id": "f7",
+          "call": "Hide everything has no Are you sure, and two makers with the same name hide together.",
+          "why": "Left for you: see Choices I made.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F7"
+        },
+        {
+          "id": "f8",
+          "call": "A behind-the-scenes type label was missing one field.",
+          "why": "Fixed. Nothing you could see.",
+          "from": "docs/active/reviews/2026-12-12-iphone-round-code-review.md#F8"
+        }
       ]
     },
     {
-      "id": "W-6", "words": true, "surface": "iPhone app", "path": "Your iPhone",
+      "id": "W-6",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Your iPhone",
       "headline": "Left for you to try",
       "calls": [
-        {"id": "v1", "call": "On the iPhone: open any community item, tap the flag, then Hide everything. You should see the confirmation, then land on the marketplace without that maker, with Show again under the search bar.", "why": "I tapped it through, but you may notice feel I cannot.", "result": "todo"},
-        {"id": "v2", "call": "Sign out of Claude and back in on the iPhone.", "why": "A phone-inspection sweep earlier printed your Claude sign-in. Signing out and in replaces it. Still open from before.", "result": "todo"}
+        {
+          "id": "v1",
+          "call": "On the iPhone: open any community item, tap the flag, then Hide everything. You should see the confirmation, then land on the marketplace without that maker, with Show again under the search bar.",
+          "why": "I tapped it through, but you may notice feel I cannot.",
+          "result": "todo"
+        },
+        {
+          "id": "v2",
+          "call": "Sign out of Claude and back in on the iPhone.",
+          "why": "A phone-inspection sweep earlier printed your Claude sign-in. Signing out and in replaces it. Still open from before.",
+          "result": "todo"
+        }
       ]
     }
   ]
