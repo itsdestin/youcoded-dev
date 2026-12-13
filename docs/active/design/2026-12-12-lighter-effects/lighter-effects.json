@@ -1404,7 +1404,8 @@
       "surface": "The Reduce visual effects window",
       "path": "Appears once when the app is drawing without its graphics chip",
       "headline": "The window's words",
-      "screen": "screen-offer.html"
+      "screen": "screen-offer.html",
+      "resolved": "Your words are in the window: title Reduce visual effects?, and the GPU acceleration message. The screen below is the updated window."
     },
     {
       "id": "W-12",
@@ -1413,6 +1414,67 @@
       "path": "Settings, then Appearance, Effects and chat",
       "headline": "The switch's description",
       "screen": "screen-appearance.html"
+    },
+    {
+      "id": "W-13",
+      "words": true,
+      "surface": "The Reduce visual effects window",
+      "path": "Appears once when the app is drawing without its graphics chip",
+      "headline": "Your changes to the window",
+      "calls": [
+        {
+          "id": "r2-row",
+          "call": "The window starts with the same Reduce visual effects switch row as Settings. Flipping it turns the setting on or off at once, and the window stays open.",
+          "why": "One shared row, so the window and Settings can never disagree.",
+          "picture": "pictures/offer-round2.png",
+          "trail": [
+            {
+              "round": "Round 4",
+              "asked": "maybe just put the whole toggle switch from settings/appearance at the top of hte reduce effects popup? then have the buttom button be a \"dismiss\" button. changee row description to \"imrpoves performance by making panels solid and turning.... etc\"",
+              "built": "The Settings switch row at the top of the window."
+            }
+          ],
+          "more": {
+            "today": "An Enable reduced effects button.",
+            "problem": "You wanted the real switch.",
+            "change": "The Settings row itself."
+          }
+        },
+        {
+          "id": "r2-dismiss",
+          "call": "The bottom button is Dismiss; Don't ask again stays beside it.",
+          "why": "Dismiss closes the window whether or not you flipped the switch.",
+          "picture": "pictures/offer-round2-light.png",
+          "more": {
+            "today": "Enable reduced effects.",
+            "problem": "Redundant next to the switch.",
+            "change": "Dismiss."
+          }
+        },
+        {
+          "id": "r2-words",
+          "call": "Your words: the title Reduce visual effects?, and the message beginning GPU acceleration is unavailable.",
+          "why": "Exactly as you typed them on the screen.",
+          "more": {
+            "today": "My draft words.",
+            "problem": "Yours read better.",
+            "change": "Yours."
+          }
+        },
+        {
+          "id": "r2-desc",
+          "call": "The switch's description, in Settings and in the window: Improves performance by making panels solid and turning off particles, blur and animations.",
+          "why": "Finished from your note's start.",
+          "more": {
+            "today": "Makes panels solid and turns off particles, blur and animations.",
+            "problem": "Did not say why.",
+            "change": "Says it improves performance."
+          }
+        }
+      ]
     }
-  ]
+  ],
+  "notes_handled": {
+    "P-15": "Done: the Settings switch row is at the top of the window, the button is Dismiss, and the description reads Improves performance by making panels solid and turning off particles, blur and animations. See Your changes to the window."
+  }
 }

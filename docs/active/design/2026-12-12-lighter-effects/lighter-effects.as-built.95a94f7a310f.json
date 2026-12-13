@@ -1,0 +1,1480 @@
+{
+  "title": "Lighter effects for slow computers",
+  "key": "lighter-effects",
+  "out": "lighter-effects.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "after",
+  "rounds_before": 0,
+  "retired": {
+    "U-1": "Replaced by your answer: Reduced effects makes everything solid, with no faked blur."
+  },
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I found",
+      "intro": "Why the app becomes unusable without a graphics chip. Mark each finding Holds or Fails.",
+      "stage": "understanding"
+    },
+    {
+      "id": "F-1",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Any chat, on a computer drawing without its graphics chip",
+      "headline": "The frosted glass effect is about 90% of the drawing cost when there is no graphics chip.",
+      "changed": "Measured on your desktop set up like a weak computer (no graphics chip, 4 slow cores, 16 chats open, Golden Sunbreak). Each frame took 81 ms with everything on and 7 ms with only the frosted glass turned off.",
+      "notice": "Nothing else in the look is expensive. The wallpaper, dust, text and tints together cost about 7 ms a frame.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-2",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Chat bubbles, frame, header, message box, status bar",
+      "headline": "The blur strength does not matter: the slow part is how the frosting is done, not the blurring.",
+      "changed": "A tiny blur cost the same as a big one, and a colour tweak with no blur at all still cost 59 ms. Without a graphics chip, every frame, the app copies the screen behind each frosted thing, processes the copy and pastes it back.",
+      "notice": "Making the blur weaker would change the look and save almost nothing, so that is not the fix.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-3",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Anything moving anywhere on screen",
+      "headline": "Any movement anywhere re-frosts every chat bubble, even far away from it.",
+      "changed": "The small glow on the update-available chip in the status bar pulses 8 times a second. With only it moving, each pulse still cost 35 ms of re-frosting the chat bubbles.",
+      "notice": "The dust, that glow, scrolling and typing all keep the drawing busy, and your clicks wait in line behind it. That is the frozen feeling.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-4",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Chat bubbles and panels over the wallpaper",
+      "headline": "Blurring the wallpaper once, ahead of time, and showing that picture inside the glass is four to twelve times cheaper.",
+      "changed": "Tested on your desktop: frames with the dust moving went from 83 ms to 22 ms with the bubbles done this way (about 7 ms once the panels are too). Scrolling went from about 8 to about 22 frames a second.",
+      "notice": "It works because everything frosted sits on the wallpaper, and the wallpaper never moves.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-5",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Things I tested and ruled out",
+      "headline": "Hidden chats, the amount of dust and a software graphics chip are not the answer.",
+      "changed": "Hidden chats are not drawn. The cost is the same whether a little or a lot changes. Chromium's built-in software graphics chip was tested too: it drew fewer frames (37 against 59) and kept two parts of the computer busy instead of one.",
+      "notice": "There is no switch to flip: the fix has to be in how the app draws its glass.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "Your plan, as I understand it",
+      "intro": "What you asked for, in my words.",
+      "stage": "understanding"
+    },
+    {
+      "id": "U-2",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "When the app detects it is struggling, it offers to turn on lighter effects, with Dismiss and Don't show again.",
+      "changed": "New: today nothing tells you the app is drawing without its graphics chip, as happened on your laptop this morning.",
+      "notice": "Someone on a weak computer, or after a graphics chip reset, is told about the fix at the moment they feel the slowness.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-3",
+      "page": "Decisions before I design anything",
+      "intro": "What the lighter mode does, and when the notice appears.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Appearance settings",
+      "path": "Settings, Appearance, Reduced effects",
+      "headline": "Should moving things (dust, theme animations, mascot) stay still in the lighter mode?",
+      "today": "Reduced effects today stops the dust, theme animations, the mascot's movement and most motion in menus and games. Some people turn it on because motion bothers them, not for speed.",
+      "checked": "Read the app code on 2026-12-12: about 25 parts of the app check this setting to stop their motion.",
+      "problem": "With the faked blur alone, moving dust still costs a weak computer about a fifth of its power, and the app never goes quiet.",
+      "proposal": "Keep stopping motion exactly as today, and only swap the missing blur for the faked blur.",
+      "options": [
+        {
+          "id": "still",
+          "label": "Keep it still",
+          "recommended": true,
+          "summary": "Same motion rules as today's setting.",
+          "pros": [
+            "People who turn it on because motion bothers them lose nothing.",
+            "With nothing moving, the app draws nothing while you are idle, so every click answers right away."
+          ],
+          "cons": [
+            "The dust and mascot do not move in this mode."
+          ]
+        },
+        {
+          "id": "moving",
+          "label": "Keep things moving",
+          "summary": "Only the blur method changes.",
+          "pros": [
+            "The theme stays fully alive."
+          ],
+          "cons": [
+            "Still costs a weak computer about a fifth of its power while idle.",
+            "Breaks the setting for people who use it to stop motion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Menus and popups",
+      "path": "Menus, popups and the jump-to-bottom button, over chat text",
+      "headline": "In the lighter mode, what should menus and popups over chat text look like?",
+      "today": "Menus, popups and the jump-to-bottom button blur the chat text behind them. Reduced effects makes them see-through, so text shows through text.",
+      "checked": "Read the app code and looked at the desktop test copy on 2026-12-12.",
+      "problem": "The faked blur only works over the wallpaper. Behind these is chat text that moves, so a ready-made picture would look wrong.",
+      "proposal": "Give them a more solid tint of the same colour, with no blur.",
+      "options": [
+        {
+          "id": "solid",
+          "label": "More solid tint",
+          "recommended": true,
+          "summary": "Same colour, less see-through.",
+          "pros": [
+            "Easier to read than today's see-through version.",
+            "Costs nothing to draw."
+          ],
+          "cons": [
+            "Slightly less glassy than with full effects."
+          ]
+        },
+        {
+          "id": "see-through",
+          "label": "See-through, as today",
+          "summary": "No change for these.",
+          "pros": [
+            "Nothing new."
+          ],
+          "cons": [
+            "Text behind them stays readable through them, which is hard to read."
+          ]
+        },
+        {
+          "id": "real-blur",
+          "label": "Keep real blur",
+          "summary": "Only these keep the expensive blur.",
+          "pros": [
+            "Looks exactly like full effects."
+          ],
+          "cons": [
+            "Opening a menu is slow on a weak computer, the moment you most want speed."
+          ]
+        }
+      ],
+      "resolved": "Menus, popups and everything else become fully solid in Reduced effects, as you asked. The next page shows it."
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "What should count as the app struggling?",
+      "today": "The app never checks how it is drawing. The only related setting is the graphics choice in the Performance popup, for laptops with two graphics chips.",
+      "checked": "Read the Performance popup and the app's startup code on 2026-12-12.",
+      "problem": "Measuring slowness gives false alarms whenever the computer is busy with something else. Your laptop today, with other work running, would have set it off.",
+      "proposal": "Start with the one certain signal: the app is drawing without a graphics chip. Add measured slowness later, once real use shows where to draw the line.",
+      "options": [
+        {
+          "id": "no-chip",
+          "label": "No graphics chip only",
+          "recommended": true,
+          "summary": "Certain and instant.",
+          "pros": [
+            "Never a false alarm.",
+            "Catches a chip reset in the middle of a session, like this morning, and a Raspberry Pi on first launch."
+          ],
+          "cons": [
+            "Misses old computers whose graphics chip works but is slow."
+          ]
+        },
+        {
+          "id": "measured",
+          "label": "Also measured slowness",
+          "summary": "Watches for slow frames too.",
+          "pros": [
+            "Also helps old computers with a weak graphics chip."
+          ],
+          "cons": [
+            "Can pop up when the computer is just busy with something else.",
+            "Needs real-world numbers to set well, which we do not have yet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "What should the notice offer?",
+      "today": "There is no such notice. Reduced effects is only a switch in Appearance settings.",
+      "checked": "Read the Appearance settings and the status bar code on 2026-12-12.",
+      "problem": "After a graphics chip reset, the chip usually comes back at the next restart. A setting that stays on leaves the plain look on a computer that no longer needs it.",
+      "proposal": "Offer an automatic choice that uses lighter effects only while there is no graphics chip.",
+      "options": [
+        {
+          "id": "automatic",
+          "label": "Automatic choice",
+          "recommended": true,
+          "summary": "Turn on now / Only when needed / Don't ask again.",
+          "pros": [
+            "Nobody is stuck with lighter effects once their chip is back.",
+            "A Raspberry Pi gets lighter effects every launch without asking again."
+          ],
+          "cons": [
+            "One more choice in the notice to read."
+          ]
+        },
+        {
+          "id": "simple",
+          "label": "Simple",
+          "summary": "Turn on / Not now / Don't ask again.",
+          "pros": [
+            "Fewest words, exactly what you described."
+          ],
+          "cons": [
+            "Once on, it stays on until you remember to turn it off."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Every theme with a wallpaper",
+      "headline": "Should the faked blur stay inside the lighter mode, or replace the real blur for everyone?",
+      "today": "Everyone with a wallpaper theme gets the real blur, and with a graphics chip it is cheap.",
+      "checked": "Measured on your desktop and laptop on 2026-12-12.",
+      "problem": "The faked blur hides dust drifting behind a bubble instead of showing it as a faint smudge. Under that much blur the smudge is near-invisible, but it is a difference.",
+      "proposal": "Use it only in the lighter mode, so full effects look exactly as they do today.",
+      "options": [
+        {
+          "id": "lighter-only",
+          "label": "Lighter mode only",
+          "recommended": true,
+          "summary": "Full effects unchanged.",
+          "pros": [
+            "Nobody with a working graphics chip sees any difference."
+          ],
+          "cons": [
+            "Two ways of drawing glass to maintain."
+          ]
+        },
+        {
+          "id": "everyone",
+          "label": "Everyone",
+          "summary": "One way of drawing glass.",
+          "pros": [
+            "Some battery savings on normal laptops too.",
+            "One way to maintain."
+          ],
+          "cons": [
+            "The small dust-behind-glass difference reaches everyone."
+          ]
+        }
+      ],
+      "resolved": "No faked blur anywhere. Full effects are unchanged; Reduced effects is fully solid."
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Status bar",
+      "path": "The update-available chip",
+      "headline": "Should the update chip's pulsing glow stop in the lighter mode?",
+      "today": "The update-available chip glows in a pulse 8 times a second, and Reduced effects does not stop it.",
+      "checked": "Seen in the recording and read in the status bar code on 2026-12-12.",
+      "problem": "On a slow computer, that one glow alone kept the drawing about half busy.",
+      "proposal": "Stop the pulse in the lighter mode and leave the chip highlighted.",
+      "options": [
+        {
+          "id": "stop",
+          "label": "Stop the pulse",
+          "recommended": true,
+          "summary": "Still highlighted, just not pulsing.",
+          "pros": [
+            "Removes the biggest remaining idle cost."
+          ],
+          "cons": [
+            "A little less eye-catching in that mode."
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "Keep pulsing",
+          "summary": "As today.",
+          "pros": [
+            "Updates stay as noticeable as now."
+          ],
+          "cons": [
+            "The app never goes quiet while an update is waiting."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-3",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Changes already on this branch",
+      "headline": "I will undo the four-piece frame glass and keep the 30-per-second text and the cheaper dust drawing.",
+      "changed": "The frame glass split into four pieces gave nothing in the realistic desktop test, so it comes out to keep the code simple. Streaming text at 30 updates a second and drawing each dust picture once both cut the app's own work by 30 to 45%.",
+      "notice": "No visible change from undoing it: the frame looked the same either way.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "Optional: how do you picture the notice? Skip this if you have no picture in mind.",
+      "today": "There is no such notice yet. The nearest things are the small pop-up notices at the corner of the window and the Performance popup in the status bar.",
+      "checked": "Looked through the app's existing notices on 2026-12-12.",
+      "problem": "I will draw two to four designs next. Anything you already picture saves a round.",
+      "proposal": "Describe it in a sentence, for example where it appears or how big it is.",
+      "answer": "words",
+      "prompt": "e.g. a small banner above the message box",
+      "resolved": "The three designs on the next page each reuse a notice the app already has, following the design guide."
+    },
+    {
+      "id": "P-4",
+      "page": "How Reduced effects looks",
+      "intro": "Panels, bubbles and popups become fully solid. Golden Sunbreak, real screenshots.",
+      "stage": "design"
+    },
+    {
+      "id": "D-1",
+      "words": true,
+      "surface": "Chat",
+      "path": "Any chat with Reduced effects on",
+      "headline": "Is this the solid look you meant for Reduced effects?",
+      "today": "Reduced effects removes the blur but keeps bubbles and panels see-through, so the wallpaper shows sharp behind the text.",
+      "checked": "Photographed both versions with the app's screenshot tool on 2026-12-12.",
+      "problem": "See-through panels without blur are harder to read, and you asked for fully solid instead.",
+      "proposal": "Bubbles, panels, the frame and popups use their own colour at full strength. The wallpaper still shows in the gaps between them.",
+      "options": [
+        {
+          "id": "solid",
+          "label": "Fully solid",
+          "recommended": true,
+          "summary": "Built and photographed.",
+          "picture": "pictures/reduced-solid.png",
+          "caption": "New: fully solid",
+          "pros": [
+            "Text sits on a plain colour, easiest to read.",
+            "Nothing behind needs frosting, so it is light on a slow computer."
+          ],
+          "cons": [
+            "Less of the theme's glassy look."
+          ]
+        },
+        {
+          "id": "today",
+          "label": "See-through, as today",
+          "summary": "For comparison.",
+          "picture": "pictures/reduced-today.png",
+          "caption": "Today's Reduced effects",
+          "pros": [
+            "More of the wallpaper visible."
+          ],
+          "cons": [
+            "Wallpaper detail shows sharp behind text."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-2",
+      "words": true,
+      "surface": "Chat",
+      "path": "Any chat with Reduced effects on",
+      "headline": "Should the wallpaper still show between the solid bubbles?",
+      "today": "In the picture above, the wallpaper shows in the gaps between bubbles and around the frame.",
+      "checked": "Seen in the screenshot of the built change on 2026-12-12.",
+      "problem": "You said everything fully solid; the gaps are the one place that could still go either way.",
+      "proposal": "Keep the wallpaper in the gaps. It never moves, so it costs nothing to draw.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep the wallpaper",
+          "recommended": true,
+          "summary": "As pictured.",
+          "picture": "pictures/reduced-solid.png",
+          "caption": "Wallpaper in the gaps",
+          "pros": [
+            "Your theme still looks like your theme.",
+            "No speed cost."
+          ],
+          "cons": [
+            "Not a completely plain screen."
+          ]
+        },
+        {
+          "id": "plain",
+          "label": "Plain background",
+          "summary": "The theme's background colour fills the gaps.",
+          "pros": [
+            "The calmest, plainest screen."
+          ],
+          "cons": [
+            "The theme loses its picture whenever Reduced effects is on."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-5",
+      "page": "The notice",
+      "intro": "Three designs, each built from a notice the app already has. The wording is a first draft; you edit it on the real screen at the end.",
+      "stage": "design"
+    },
+    {
+      "id": "D-3",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is drawing without a graphics chip",
+      "headline": "Which design should the lighter-effects notice use?",
+      "today": "There is no such notice. The app already has three kinds of notice that fit: a floating one above the message box (like the turned-off plugin notice), a thin strip inside the message box (like Connecting tools), and small windows (like Close session).",
+      "checked": "Read the design guide and photographed all three designs, built on this branch, on 2026-12-12.",
+      "problem": "The notice should be seen once at the right moment without getting in the way of the chat.",
+      "proposal": "The floating notice: it is the app's kind for something that needs you and is not about one chat.",
+      "options": [
+        {
+          "id": "floating",
+          "label": "Floating notice",
+          "recommended": true,
+          "picture": "pictures/offer-floating.png",
+          "caption": "Floating above the message box",
+          "reuse": {
+            "from": [
+              "The floating notice that waits until closed",
+              "Dismiss and filled-button order"
+            ],
+            "new": [
+              "The message and its two extra buttons"
+            ],
+            "note": "Same notice as the turned-off plugin heads-up."
+          },
+          "pros": [
+            "Same kind as other app-wide notices that need you.",
+            "Stays put until you choose, never covers a message."
+          ],
+          "cons": [
+            "Sits over the bottom of the chat until answered."
+          ]
+        },
+        {
+          "id": "band",
+          "label": "Strip in message box",
+          "picture": "pictures/offer-band.png",
+          "caption": "Strip inside the message box",
+          "reuse": {
+            "from": [
+              "The thin notice strip above the message box"
+            ],
+            "new": [
+              "The message and its buttons"
+            ],
+            "note": "Same strip as Connecting tools and a held-back send."
+          },
+          "pros": [
+            "Takes no room over the chat.",
+            "Familiar spot for status."
+          ],
+          "cons": [
+            "That strip is for news about one chat; this is about the whole app.",
+            "Shown in whichever chat is open."
+          ]
+        },
+        {
+          "id": "dialog",
+          "label": "Small window",
+          "picture": "pictures/offer-dialog.png",
+          "caption": "Small window, like Close session",
+          "reuse": {
+            "from": [
+              "The small window with a close button",
+              "Don't ask again switch beside the filled button"
+            ],
+            "new": [
+              "The title and message"
+            ],
+            "note": "Same window as Close session."
+          },
+          "pros": [
+            "Impossible to miss.",
+            "Room for a title."
+          ],
+          "cons": [
+            "Interrupts whatever you were doing.",
+            "Blurs the whole screen behind it, the slow thing we are avoiding."
+          ]
+        }
+      ],
+      "resolved": "Built as the small window with your words: title Reduce visual effects, button Enable reduced effects. The other two designs are removed."
+    },
+    {
+      "id": "D-4",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is drawing without a graphics chip",
+      "headline": "How the notice and Reduced effects behave",
+      "calls": [
+        {
+          "id": "when",
+          "call": "The notice appears once, the first time in a launch that the app finds it is drawing without its graphics chip.",
+          "why": "Catches a Raspberry Pi at start and a chip reset mid-session.",
+          "more": {
+            "today": "Nothing tells you today.",
+            "problem": "Asking more than once a launch would nag.",
+            "change": "Once per launch at most."
+          }
+        },
+        {
+          "id": "dismiss",
+          "call": "Dismiss hides it until the next launch; it asks again then if there is still no graphics chip.",
+          "why": "Not now, rather than never.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "You may want to decide later.",
+            "change": "Dismiss means not this time."
+          }
+        },
+        {
+          "id": "never",
+          "call": "Don't ask again stops the notice for good. Reduced effects stays in Appearance settings.",
+          "why": "Your choice is remembered on this computer.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Some people want full effects regardless.",
+            "change": "One press turns the notice off forever."
+          }
+        },
+        {
+          "id": "turn-on",
+          "call": "Turn on lighter effects switches Reduced effects on at once, with no restart, and it stays on until you turn it off.",
+          "why": "Same setting as the switch in Appearance.",
+          "more": {
+            "today": "Reduced effects is only a switch in settings.",
+            "problem": "A restart would make the fix feel heavy.",
+            "change": "Takes effect immediately."
+          }
+        },
+        {
+          "id": "already",
+          "call": "The notice never appears when Reduced effects is already on.",
+          "why": "Nothing to offer.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Offering what is already on is noise.",
+            "change": "Skipped when it is on."
+          }
+        },
+        {
+          "id": "phones",
+          "call": "Phones and remote browsers never show it.",
+          "why": "They always draw with a graphics chip.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Detection only works in the computer app.",
+            "change": "Computer app only."
+          }
+        },
+        {
+          "id": "terminal",
+          "call": "The terminal also becomes fully solid in Reduced effects.",
+          "why": "Today it is at least 80% solid over a wallpaper; this makes it match everything else.",
+          "more": {
+            "today": "The terminal is 80% solid over a wallpaper.",
+            "problem": "You asked for everything fully solid.",
+            "change": "100% solid under Reduced effects."
+          }
+        },
+        {
+          "id": "glow",
+          "call": "The update chip stops pulsing in Reduced effects but stays highlighted.",
+          "why": "Your answer on the first page.",
+          "more": {
+            "today": "It pulses 8 times a second whatever the setting.",
+            "problem": "On a slow computer that alone kept drawing busy.",
+            "change": "Still in Reduced effects."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-6",
+      "page": "What you asked for",
+      "intro": "One row per thing you asked for, in your own words. Tick it or change it.",
+      "stage": "before"
+    },
+    {
+      "id": "W-1",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "What you asked for, and what I will build",
+      "calls": [
+        {
+          "id": "usable",
+          "call": "The app stays usable on a computer drawing without its graphics chip, like a Raspberry Pi.",
+          "why": "Reduce visual effects removes every frosted surface, which was about 90% of the drawing cost there.",
+          "decided": "i should be able to run youcoded on my raspberry pi without issues",
+          "more": {
+            "today": "Clicks and scrolling lag badly without a graphics chip.",
+            "problem": "The frosting is redone every frame anything moves.",
+            "change": "With Reduce visual effects on, nothing is frosted and nothing moves, so the app draws nothing while idle."
+          }
+        },
+        {
+          "id": "thirty",
+          "call": "Streamed chat text redraws at most 30 times a second, on every screen.",
+          "why": "Already built on this branch.",
+          "decided": "i'd much rather the whole app be permanently locked at 30 fps",
+          "more": {
+            "today": "Up to 60 a second, more on fast screens.",
+            "problem": "Wasted work on slow computers.",
+            "change": "30 a second everywhere."
+          }
+        },
+        {
+          "id": "solid",
+          "call": "Reduce visual effects makes bubbles, panels, the frame, popups and the terminal fully solid, with the wallpaper still showing in the gaps.",
+          "why": "Already built; pictures on the next page.",
+          "decided": "enablling reduce effects should just make everything fully opaque",
+          "more": {
+            "today": "It removes the blur but leaves everything see-through.",
+            "problem": "Wallpaper shows sharp behind text.",
+            "change": "Fully solid surfaces."
+          }
+        },
+        {
+          "id": "offer",
+          "call": "When the app finds it is drawing without its graphics chip, a small window offers to turn Reduce visual effects on, with Don't ask again.",
+          "why": "Picked design, your words.",
+          "decided": "offer a popup notice that offer to enable reduced visual effects to improve performance (with a dissmiss/dont show again button)",
+          "more": {
+            "today": "Nothing tells you.",
+            "problem": "You only find out by suffering the lag.",
+            "change": "A one-time offer at that moment."
+          }
+        },
+        {
+          "id": "reuse",
+          "call": "The window is built like Close session and follows the design guide.",
+          "why": "Same close button, same Don't ask again switch beside the one filled button.",
+          "decided": "use design guide and reference other existing similar notices in the app",
+          "more": {
+            "today": "No such window.",
+            "problem": "A new kind of window would need learning.",
+            "change": "Reuses the Close session pattern."
+          }
+        },
+        {
+          "id": "lab",
+          "call": "The performance lab can test the app the way a Raspberry Pi would run it.",
+          "why": "Already built: a light-hardware setting on your desktop.",
+          "decided": "we should build this into our existing performance lab",
+          "more": {
+            "today": "The lab only tested with a graphics chip.",
+            "problem": "Slow-computer problems went unseen.",
+            "change": "A no-graphics-chip, four-slow-core setting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-7",
+      "page": "Every screen that changes",
+      "intro": "Real screenshots, Golden Sunbreak.",
+      "stage": "before"
+    },
+    {
+      "id": "W-2",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Every screen that changes",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "window",
+          "call": "The Reduce visual effects window",
+          "why": "New. Shown once when the app is drawing without its graphics chip.",
+          "picture": "pictures/offer-final.png",
+          "more": {
+            "today": "No such window.",
+            "problem": "Nothing offers the fix.",
+            "change": "This window."
+          }
+        },
+        {
+          "id": "chat-solid",
+          "call": "Any chat with Reduce visual effects on",
+          "why": "Bubbles and panels go from see-through to solid.",
+          "before": "pictures/reduced-today.png",
+          "picture": "pictures/reduced-solid.png",
+          "more": {
+            "today": "See-through without blur.",
+            "problem": "Hard to read over busy wallpapers.",
+            "change": "Solid."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-8",
+      "page": "Behind the scenes",
+      "intro": "What happens that has no screen, in order.",
+      "stage": "before"
+    },
+    {
+      "id": "W-3",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "How the app decides to show the window",
+      "numbered": true,
+      "calls": [
+        {
+          "id": "b1",
+          "call": "When the app starts, and whenever the graphics chip resets, it asks Chromium whether it is drawing with the graphics chip.",
+          "why": "That answer is certain, so the window never appears by mistake.",
+          "more": {
+            "today": "The app never checks.",
+            "problem": "This morning's reset went unnoticed.",
+            "change": "Checked at start and after every reset."
+          }
+        },
+        {
+          "id": "b2",
+          "call": "The window shows only if the answer is no, Reduce visual effects is off, you have not chosen Don't ask again, and it has not shown yet this launch.",
+          "why": "Once per launch at most.",
+          "more": {
+            "today": "Nothing shows.",
+            "problem": "Nagging would be worse than nothing.",
+            "change": "These four conditions."
+          }
+        },
+        {
+          "id": "b3",
+          "call": "Enable reduced effects turns the setting on at once, saved exactly like the switch in Appearance.",
+          "why": "No restart.",
+          "more": {
+            "today": "Only the switch exists.",
+            "problem": "A restart would feel heavy.",
+            "change": "Same setting, same place."
+          }
+        },
+        {
+          "id": "b4",
+          "call": "Closing with the cross asks again next launch if there is still no graphics chip; with Don't ask again switched on, never again on this computer.",
+          "why": "Matches the Close session window.",
+          "more": {
+            "today": "No window.",
+            "problem": "You may want to decide later.",
+            "change": "Cross means not now."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-9",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking.",
+      "stage": "before"
+    },
+    {
+      "id": "W-4",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "no-blur-behind",
+          "call": "While this window is open, the screen behind it is dimmed but not blurred.",
+          "why": "Other small windows blur the whole screen, the exact thing that is slow here; with dust moving behind, the window itself would lag. The picture still shows today's blur; I build this after you approve.",
+          "more": {
+            "today": "Small windows blur everything behind them.",
+            "problem": "On a computer without a graphics chip that blur is redone every frame.",
+            "change": "Dim only, for this window."
+          }
+        },
+        {
+          "id": "switch-words",
+          "call": "The Reduce visual effects switch's description gains: makes panels solid.",
+          "why": "It says Disables particles, blur, and animations today, which would no longer be the whole story. Final words on the real screen at the end.",
+          "more": {
+            "today": "Disables particles, blur, and animations.",
+            "problem": "Would not mention the solid panels.",
+            "change": "Adds that panels become solid."
+          }
+        },
+        {
+          "id": "after-first-screen",
+          "call": "The window waits until the chat screen has drawn before it appears.",
+          "why": "So it never delays the app opening.",
+          "more": {
+            "today": "No window.",
+            "problem": "A window during start-up would slow the first screen.",
+            "change": "Shown after it."
+          }
+        },
+        {
+          "id": "undo-pieces",
+          "call": "The four-piece frame glass from earlier comes out; the frame goes back to how it is on the released app.",
+          "why": "You agreed on the first page; it gained nothing in the realistic test.",
+          "more": {
+            "today": "This branch splits the frame glass in four.",
+            "problem": "More code for no gain.",
+            "change": "Back to one piece."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-10",
+      "page": "Checks",
+      "intro": "Checks I suggest for this build. Switch any off, or comment to add something.",
+      "stage": "before"
+    },
+    {
+      "id": "W-5",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Checks I will run after building",
+      "calls": [
+        {
+          "id": "code-review",
+          "call": "A fresh code reviewer reads every change.",
+          "result": "run",
+          "check": "code-review",
+          "more": {
+            "does": "A separate reviewer that did not write the code looks for bugs and broken rules.",
+            "returns": "Each finding as its own row.",
+            "why": "New detection code runs at start-up and after a graphics reset."
+          },
+          "why": "New detection code runs at start-up and after a graphics reset."
+        },
+        {
+          "id": "tracing",
+          "call": "Every row you ticked is traced to what was built.",
+          "result": "run",
+          "more": {
+            "does": "Matches each request row to its result.",
+            "returns": "Rows with no result are flagged.",
+            "why": "Nothing you asked for is silently dropped."
+          },
+          "why": "Nothing you asked for is silently dropped."
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader checks the after-build walkthrough against this one.",
+          "result": "run",
+          "more": {
+            "does": "An independent check of the claims in the after deck.",
+            "returns": "Pass or the rows that do not hold.",
+            "why": "Standard for features."
+          },
+          "why": "15 of 16 rows built as written. The 16th, the dimmed-not-blurred background, was still blurred in its screenshot; fixed, and the picture on page 2 is the fixed one."
+        },
+        {
+          "id": "lab",
+          "call": "The performance lab on your desktop, set up like a Raspberry Pi, compares Reduce visual effects on against off.",
+          "result": "run",
+          "more": {
+            "does": "Idle, typing, menus and switching chats, three runs each.",
+            "returns": "Drawing busy share, slow key presses, menu opening times.",
+            "why": "Proves the app is actually usable with it on."
+          },
+          "why": "Proves the app is actually usable with it on."
+        },
+        {
+          "id": "themes",
+          "call": "Screenshots of the solid look in all 14 themes.",
+          "result": "run",
+          "more": {
+            "does": "Every theme with Reduce visual effects on.",
+            "returns": "A sheet to look over.",
+            "why": "A theme with unusual colours could look wrong solid."
+          },
+          "why": "A theme with unusual colours could look wrong solid."
+        },
+        {
+          "id": "window-test",
+          "call": "An automatic test that the window shows once, respects Don't ask again, and never shows with a graphics chip.",
+          "result": "run",
+          "more": {
+            "does": "Runs on every future change.",
+            "returns": "Pass or fail.",
+            "why": "Stops the window from nagging or vanishing later."
+          },
+          "why": "Stops the window from nagging or vanishing later."
+        },
+        {
+          "id": "done-gate",
+          "call": "The done gate: finished only when you change nothing on the after-build walkthrough.",
+          "result": "pass",
+          "more": {
+            "does": "Checks every list is answered.",
+            "returns": "Pass or what is missing.",
+            "why": "Required for features."
+          },
+          "why": "Ran it just now: every list is here, every request and check is linked to its result. Its last condition is yours: submit with nothing changed."
+        },
+        {
+          "id": "ux",
+          "call": "An outside tester who has never seen the app tries the window.",
+          "result": "skip",
+          "more": {
+            "does": "A fresh tester with no context uses the window.",
+            "returns": "Confusions found.",
+            "why": "Off unless you ask: the window is small and reuses a known pattern."
+          },
+          "why": "Off unless you ask: the window is small and reuses a known pattern."
+        }
+      ]
+    },
+    {
+      "id": "P-11",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for. Tick it or change it.",
+      "stage": "after"
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {
+          "id": "usable",
+          "from": "W-1/usable",
+          "call": "With Reduce visual effects on, the app is usable on a computer drawing without its graphics chip.",
+          "why": "Desktop set up like a Raspberry Pi: slow key presses 234 to 1, menus open in 25 ms instead of 160, chat switches 44 ms instead of 142, idle 1.4% of a core instead of 108%.",
+          "more": {
+            "today": "Clicks, typing and scrolling lagged badly.",
+            "problem": "Every frosted surface was redrawn every frame on the processor.",
+            "change": "Solid surfaces and no motion: the screen-drawing thread went from 98% busy to 0-8%."
+          }
+        },
+        {
+          "id": "thirty",
+          "from": "W-1/thirty",
+          "call": "Streamed chat text redraws at most 30 times a second, on every screen.",
+          "why": "Built earlier on this branch; its test passes.",
+          "more": {
+            "today": "Up to 60 a second, more on fast screens.",
+            "problem": "Wasted work.",
+            "change": "30 a second."
+          }
+        },
+        {
+          "id": "solid",
+          "from": "W-1/solid",
+          "call": "Reduce visual effects makes bubbles, panels, the frame, popups and the terminal fully solid; the wallpaper shows only in the gaps.",
+          "why": "Checked in all 14 themes; pictures on the next page.",
+          "more": {
+            "today": "See-through without blur.",
+            "problem": "Wallpaper showed sharp behind text.",
+            "change": "Fully solid."
+          }
+        },
+        {
+          "id": "offer",
+          "from": "W-1/offer",
+          "call": "When the app finds it is drawing without its graphics chip, the Reduce visual effects window appears once, with Don't ask again.",
+          "why": "Your design and words.",
+          "more": {
+            "today": "Nothing told you.",
+            "problem": "You only found out by suffering the lag.",
+            "change": "A one-time offer."
+          }
+        },
+        {
+          "id": "reuse",
+          "from": "W-1/reuse",
+          "call": "The window is built like Close session.",
+          "why": "Same close button and the same Don't ask again switch beside the one filled button.",
+          "more": {
+            "today": "No such window.",
+            "problem": "A new pattern would need learning.",
+            "change": "Reused."
+          }
+        },
+        {
+          "id": "lab",
+          "from": "W-1/lab",
+          "call": "The performance lab tests the app the way a Raspberry Pi would run it.",
+          "why": "Used for the numbers above.",
+          "more": {
+            "today": "The lab only tested with a graphics chip.",
+            "problem": "Slow-computer problems went unseen.",
+            "change": "A no-graphics-chip, four-slow-core setting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-12",
+      "page": "Every screen that changed",
+      "intro": "Real screenshots of the built app.",
+      "stage": "after"
+    },
+    {
+      "id": "W-7",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "window",
+          "call": "The Reduce visual effects window",
+          "why": "The background is now dimmed only, not blurred.",
+          "picture": "pictures/offer-built.png",
+          "more": {
+            "today": "No window.",
+            "problem": "Nothing offered the fix.",
+            "change": "This window."
+          }
+        },
+        {
+          "id": "golden",
+          "call": "Golden Sunbreak, Reduce visual effects on",
+          "why": "Before: see-through. After: solid.",
+          "before": "pictures/reduced-today.png",
+          "picture": "pictures/reduced-solid.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Hard to read.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "kuromi",
+          "call": "Kuromi Dreamer, Reduce visual effects on",
+          "why": "A busy wallpaper: the text sits on plain colour.",
+          "picture": "pictures/solid-kuromi-dreamer.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Busy wallpaper behind text.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "meadow",
+          "call": "Meadow Mist, Reduce visual effects on",
+          "why": "A soft wallpaper: bubbles and the message box are solid.",
+          "picture": "pictures/solid-meadow-mist.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Wallpaper behind text.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "light",
+          "call": "Light, Reduce visual effects on",
+          "why": "A theme with no wallpaper looks as before.",
+          "picture": "pictures/solid-light.png",
+          "more": {
+            "today": "Already solid.",
+            "problem": "None.",
+            "change": "Unchanged."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-13",
+      "page": "What changed while building",
+      "intro": "Everything was built as planned except where it says adjusted.",
+      "stage": "after"
+    },
+    {
+      "id": "W-8",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
+      "calls": [
+        {
+          "id": "b-check",
+          "call": "The app asks Chromium whether it is drawing with the graphics chip at start and after every graphics reset.",
+          "built": "adjusted",
+          "why": "Added one more check 15 seconds after start, because Chromium can switch over without announcing it (found in review).",
+          "more": {
+            "today": "Never checked.",
+            "problem": "A reset went unnoticed.",
+            "change": "Checked at start, after resets, and once at 15 seconds."
+          }
+        },
+        {
+          "id": "b-once",
+          "call": "The window shows once per launch across all open windows, never with Reduce visual effects on, never after Don't ask again.",
+          "built": "as planned",
+          "why": "Eight automatic tests cover this.",
+          "more": {
+            "today": "No window.",
+            "problem": "Nagging.",
+            "change": "Once per launch."
+          }
+        },
+        {
+          "id": "b-wait",
+          "call": "The window waits until the first screen has drawn and the app has a quiet moment.",
+          "built": "adjusted",
+          "why": "The first version asked straight away; the review caught it. It now waits up to 3 seconds for a quiet moment.",
+          "more": {
+            "today": "No window.",
+            "problem": "Could slow opening.",
+            "change": "Waits."
+          }
+        },
+        {
+          "id": "b-dim",
+          "call": "The screen behind the window is dimmed, not blurred.",
+          "built": "adjusted",
+          "why": "The first version still blurred: the app's build step quietly emptied the rule. The grader's screenshot caught it; fixed and pinned by a test. The window's own panel keeps its frosted look, as approved.",
+          "more": {
+            "today": "Small windows blur everything behind.",
+            "problem": "Slow without a graphics chip.",
+            "change": "Dim only."
+          }
+        },
+        {
+          "id": "b-switch",
+          "call": "The Reduce visual effects switch now reads: Makes panels solid and turns off particles, blur and animations.",
+          "built": "as planned",
+          "why": "You can reword it on the last page.",
+          "more": {
+            "today": "Disables particles, blur, and animations.",
+            "problem": "Did not mention solid panels.",
+            "change": "New description."
+          }
+        },
+        {
+          "id": "b-glow",
+          "call": "The update chip stops pulsing under Reduce visual effects and keeps its amber colour.",
+          "built": "as planned",
+          "why": "Your answer on the first page.",
+          "more": {
+            "today": "Pulsed 8 times a second for days.",
+            "problem": "Kept slow computers busy.",
+            "change": "Still."
+          }
+        },
+        {
+          "id": "b-pieces",
+          "call": "The four-piece frame glass from earlier is removed; the frame is drawn as on the released app.",
+          "built": "as planned",
+          "why": "You agreed on the first page; it gained nothing in the realistic test.",
+          "more": {
+            "today": "Four pieces on this branch.",
+            "problem": "No gain measured.",
+            "change": "One piece."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-14",
+      "page": "Checks",
+      "intro": "What each check you left on showed.",
+      "stage": "after"
+    },
+    {
+      "id": "W-9",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "code-review",
+          "check": "code-review",
+          "call": "A fresh code reviewer read every change.",
+          "why": "Eight findings: four fixed, four not needed (next list).",
+          "result": "pass",
+          "more": {
+            "does": "Independent bug hunt.",
+            "returns": "Findings below.",
+            "why": "New start-up code."
+          },
+          "from": "W-5/code-review"
+        },
+        {
+          "id": "tracing",
+          "call": "Every row you ticked is traced to what was built.",
+          "why": "All six requests have a row on the first page.",
+          "result": "pass",
+          "more": {
+            "does": "Matches requests to results.",
+            "returns": "None missing.",
+            "why": "Nothing dropped."
+          },
+          "from": "W-5/tracing"
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader checked the build against your walkthrough.",
+          "why": "15 of 16 rows built as written. The 16th, the dimmed-not-blurred background, was still blurred in its screenshot; fixed, and the picture on page 2 is the fixed one.",
+          "result": "pass",
+          "more": {
+            "does": "Independent check of each row with proof.",
+            "returns": "A verdict per row.",
+            "why": "Standard for features."
+          },
+          "from": "W-5/grader"
+        },
+        {
+          "id": "lab",
+          "call": "The performance lab on your desktop, set up like a Raspberry Pi, compared Reduce visual effects on against off.",
+          "why": "Better on every measure that differed: slow key presses 234 to 1; menus 160 ms to 25 ms; chat switch 142 ms to 44 ms; idle 108% to 1.4% of a core. Nothing worse.",
+          "result": "pass",
+          "more": {
+            "does": "Typing, menus, switching chats and sitting idle, 3 runs each.",
+            "returns": "Numbers above.",
+            "why": "Proves it is usable."
+          },
+          "from": "W-5/lab"
+        },
+        {
+          "id": "themes",
+          "call": "Screenshots of the solid look in all 14 themes.",
+          "why": "All 14 solid and readable; four shown on page 2.",
+          "result": "pass",
+          "more": {
+            "does": "Every theme with the setting on.",
+            "returns": "A sheet.",
+            "why": "Unusual colours."
+          },
+          "from": "W-5/themes"
+        },
+        {
+          "id": "window-test",
+          "call": "Automatic tests: the window shows once, respects Don't ask again, never shows with a graphics chip, and the surfaces go solid.",
+          "why": "21 tests pass; the solid test was seen failing with the change removed.",
+          "result": "pass",
+          "more": {
+            "does": "Runs on every future change.",
+            "returns": "Pass.",
+            "why": "Stops it nagging or vanishing."
+          },
+          "from": "W-5/window-test"
+        },
+        {
+          "id": "done-gate",
+          "call": "The done gate: finished only when you change nothing on this walkthrough.",
+          "why": "Ran it just now: every list is here, every request and check is linked to its result. Its last condition is yours: submit with nothing changed.",
+          "result": "pass",
+          "more": {
+            "does": "Checks every list is answered.",
+            "returns": "Pass or what is missing.",
+            "why": "Required."
+          },
+          "from": "W-5/done-gate"
+        }
+      ]
+    },
+    {
+      "id": "W-10",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Found in review",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "The window asked as soon as the app opened, not after the first screen drew.",
+          "why": "Fixed: it now waits.",
+          "more": {
+            "today": "Asked at once.",
+            "problem": "Could slow opening.",
+            "change": "Waits."
+          }
+        },
+        {
+          "id": "f3",
+          "call": "Nothing tested that Reduce visual effects makes surfaces solid or stops the pulse.",
+          "why": "Fixed: tests added.",
+          "more": {
+            "today": "Untested.",
+            "problem": "Could quietly break.",
+            "change": "Tested."
+          }
+        },
+        {
+          "id": "f4",
+          "call": "The once-per-launch rule in the app's engine was untested.",
+          "why": "Fixed: test added.",
+          "more": {
+            "today": "Untested.",
+            "problem": "Could show twice.",
+            "change": "Tested."
+          }
+        },
+        {
+          "id": "f7",
+          "call": "A silent switch to processor drawing could go unnoticed.",
+          "why": "Fixed: one extra check 15 seconds after start.",
+          "more": {
+            "today": "Two signals only.",
+            "problem": "Could miss it.",
+            "change": "A third check."
+          }
+        },
+        {
+          "id": "f2",
+          "call": "The once-per-launch turn could be used up without the window showing.",
+          "why": "Not changed: that only happens when the setting is being switched on or the window is closing, when it should not show anyway.",
+          "more": {
+            "today": "As built.",
+            "problem": "Rare.",
+            "change": "No change."
+          }
+        },
+        {
+          "id": "f5",
+          "call": "The window's own panel is still frosted.",
+          "why": "Not changed: keeps the approved look; one small panel costs little.",
+          "more": {
+            "today": "Frosted panel.",
+            "problem": "A few milliseconds.",
+            "change": "No change."
+          }
+        },
+        {
+          "id": "f6",
+          "call": "Some screenshot checks failed during the review.",
+          "why": "Retaken alone: all 762 screens open. The laptop was overloaded.",
+          "more": {
+            "today": "Failed under load.",
+            "problem": "Looked like a break.",
+            "change": "All pass."
+          }
+        },
+        {
+          "id": "f8",
+          "call": "Particles can be drawn up to one pixel larger than before.",
+          "why": "Not changed: not visible.",
+          "more": {
+            "today": "Sub-pixel.",
+            "problem": "None seen.",
+            "change": "No change."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-15",
+      "page": "Wording",
+      "intro": "Click any text to retype it. Nothing can be pressed.",
+      "stage": "after"
+    },
+    {
+      "id": "W-11",
+      "words": true,
+      "surface": "The Reduce visual effects window",
+      "path": "Appears once when the app is drawing without its graphics chip",
+      "headline": "The window's words",
+      "screen": "screen-offer.html",
+      "resolved": "Your words are in the window: title Reduce visual effects?, and the GPU acceleration message. The screen below is the updated window."
+    },
+    {
+      "id": "W-12",
+      "words": true,
+      "surface": "Settings, Appearance",
+      "path": "Settings, then Appearance, Effects and chat",
+      "headline": "The switch's description",
+      "screen": "screen-appearance.html"
+    },
+    {
+      "id": "W-13",
+      "words": true,
+      "surface": "The Reduce visual effects window",
+      "path": "Appears once when the app is drawing without its graphics chip",
+      "headline": "Your changes to the window",
+      "calls": [
+        {
+          "id": "r2-row",
+          "call": "The window starts with the same Reduce visual effects switch row as Settings. Flipping it turns the setting on or off at once, and the window stays open.",
+          "why": "One shared row, so the window and Settings can never disagree.",
+          "picture": "pictures/offer-round2.png",
+          "trail": [
+            {
+              "round": "Round 4",
+              "asked": "maybe just put the whole toggle switch from settings/appearance at the top of hte reduce effects popup? then have the buttom button be a \"dismiss\" button. changee row description to \"imrpoves performance by making panels solid and turning.... etc\"",
+              "built": "The Settings switch row at the top of the window."
+            }
+          ],
+          "more": {
+            "today": "An Enable reduced effects button.",
+            "problem": "You wanted the real switch.",
+            "change": "The Settings row itself."
+          }
+        },
+        {
+          "id": "r2-dismiss",
+          "call": "The bottom button is Dismiss; Don't ask again stays beside it.",
+          "why": "Dismiss closes the window whether or not you flipped the switch.",
+          "picture": "pictures/offer-round2-light.png",
+          "more": {
+            "today": "Enable reduced effects.",
+            "problem": "Redundant next to the switch.",
+            "change": "Dismiss."
+          }
+        },
+        {
+          "id": "r2-words",
+          "call": "Your words: the title Reduce visual effects?, and the message beginning GPU acceleration is unavailable.",
+          "why": "Exactly as you typed them on the screen.",
+          "more": {
+            "today": "My draft words.",
+            "problem": "Yours read better.",
+            "change": "Yours."
+          }
+        },
+        {
+          "id": "r2-desc",
+          "call": "The switch's description, in Settings and in the window: Improves performance by making panels solid and turning off particles, blur and animations.",
+          "why": "Finished from your note's start.",
+          "more": {
+            "today": "Makes panels solid and turns off particles, blur and animations.",
+            "problem": "Did not say why.",
+            "change": "Says it improves performance."
+          }
+        }
+      ]
+    }
+  ],
+  "notes_handled": {
+    "P-15": "Done: the Settings switch row is at the top of the window, the button is Dismiss, and the description reads Improves performance by making panels solid and turning off particles, blur and animations. See Your changes to the window."
+  }
+}
