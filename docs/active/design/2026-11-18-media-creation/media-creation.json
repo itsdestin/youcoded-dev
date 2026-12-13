@@ -1113,7 +1113,8 @@
     }
    ],
    "reopened": "You picked the middle depth and asked for tighter spacing above and below inside the chip.",
-   "reframed": "The chip you picked, at three heights, photographed in the real chat."
+   "reframed": "The chip you picked, at three heights, photographed in the real chat.",
+   "resolved": "Settled: the chip sits across the reply's top outline at the right, the outline through its upper third, 20 pixels tall (Shorter)."
   },
   {
    "id": "Q-d-voice",
