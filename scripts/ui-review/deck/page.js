@@ -29,7 +29,19 @@
   const CURPAGES = DECK.grows && ALLPAGES ? ALLPAGES.filter(p => !p.record) : ALLPAGES;
   const openTopic = id => { const x = DECK.steps.find(s => s.id === id); return !!x && !x.context && !(x.grow && x.grow.answered); };
   const needsHim = p => p.steps.some(openTopic);
-  const PAGES = DECK.grows && CURPAGES ? [...CURPAGES.filter(p => !needsHim(p)), ...CURPAGES.filter(needsHim)] : CURPAGES, LAST = PAGES ? PAGES.length - 1 : N - 1;
+  // WHY the finished pages fold into ONE page (Destin: pages with nothing left "lengthen the deck and make the progress bar look mostly done"): every page of
+  // the stage with no open topic becomes a section of a single "Answered earlier" page, first in the deck, with one bar. Each section keeps its own title and
+  // its answered cards (still openable, Reopen still works). The folded page takes the id of the first page it holds, so a comment saved against that page
+  // is still found and is not pruned; `folded` lists the pages it holds.
+  const foldDone = pages => {
+    const done = pages.filter(p => !needsHim(p)), rest = pages.filter(needsHim);
+    // One finished page alone stays a page of its own: folding it would only rename it "Answered earlier" and hide its title. Two or more fold.
+    if (done.length < 2) return [...done, ...rest];
+    const folded = { id: done[0].id, title: 'Answered earlier', intro: '', stage: done[0].stage, folded: done,
+      steps: done.flatMap(p => p.steps), handled: done.flatMap(p => p.handled || []) };
+    return [folded, ...rest];
+  };
+  const PAGES = DECK.grows && CURPAGES ? foldDone(CURPAGES) : CURPAGES, LAST = PAGES ? PAGES.length - 1 : N - 1;
   const FIRSTNEED = DECK.grows && PAGES ? Math.max(0, PAGES.findIndex(needsHim)) : 0;
 
   const stepById = id => DECK.steps.find(x => x.id === id);
@@ -237,7 +249,10 @@
   // WHY (Destin, 2026-11-04: "i want to visualize some of these options better"): a written
   // question about how something LOOKS drew "Other — need to see it" seven times out of ten.
   // A question, and each of its options, may now carry a picture; a click opens it full size.
-  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Open larger"><img src="${esc(x.picture)}" alt=""></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  // WHY a small label in every picture's corner (Destin picked "Label every picture"): Today = the app as it is, Proposed = not built yet, Built = the finished screen.
+  const SHOWS_NAME = { today: 'Today', proposed: 'Proposed', built: 'Built' };
+  const shownTag = v => SHOWS_NAME[v] ? `<span class="picshows ${v}">${SHOWS_NAME[v]}</span>` : '';
+  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Open larger"${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt="">${shownTag(x.shows)}</a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
   // The three parts of a question, one card each.
   // WHY the little (i) (Destin, 2026-11-09, rethink Q-7): stale "Today" facts were the worst
   // fault in past decks. A question may say how and when its Today was checked (`checked`);
@@ -433,8 +448,15 @@
     const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.tilepv'))) return;
     im.closest('.tilepv').classList.toggle('wide', im.naturalHeight > 0 && im.naturalWidth / im.naturalHeight > WIDE_RATIO);
   }, true);
-  const attTile = (st, c, src, pk, name) => `<button type="button" class="atttile" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(name)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(name)}">`
-    + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span></span>`
+  // WHY a height cap that keeps the picture's shape (Destin: pictures fill the card's width, "keep a sensible max height"): once loaded, the picture's own
+  // width-to-height ratio is stored on its link, and the CSS stops the link getting wider than 70% of the window's height allows. A wide picture therefore
+  // fills the card; a tall one stops short of the full width instead of being cropped or stretched (areas drawn on it stay where he put them).
+  document.addEventListener('load', e => {
+    const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.qpic > a')) || !im.naturalHeight) return;
+    im.closest('.qpic > a').style.setProperty('--ar', String(im.naturalWidth / im.naturalHeight));
+  }, true);
+  const attTile = (st, c, src, pk, name, shows) => `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(name)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(name)}">`
+    + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span>${shownTag(shows)}</span>`
     + `<span class="tilefoot"><span class="tiletext"><span class="tilename">${esc(name)}</span></span><span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></button>`;
   // WHY 'Open larger', not the file's name (2026-11-23): a tile captioned "blocked-send-waiting.png" was file jargon on a page he could not make sense of.
   const attCard = (st, c) => {
@@ -442,8 +464,8 @@
     const open = attIsOpen(st, c), n = (c.before ? 1 : 0) + (c.picture ? 1 : 0);
     return `<div class="attcard${open ? ' open' : ''}" data-sid="${esc(st.id)}" data-call="${esc(c.id)}"><button type="button" class="atthead" aria-expanded="${open}">${ATT_GLYPH}<span class="attbar" aria-hidden="true">|</span><span class="attlabel">Attachments</span><span class="attn">${n}</span><span class="attfill"></span>${CHEV}</button>`
       + `<div class="attbody"${open ? '' : ' hidden'}><div class="attstrip scroll-mask-x">`
-      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before') : '')
-      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger')) : '')
+      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before', c.before_shows || 'today') : '')
+      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger'), c.shows || (c.before ? 'built' : '')) : '')
       + `</div></div></div>`;
   };
   // WHY marks on an answered card (Destin, round 12: "why are the pictures missing?... we've lost some of our earlier design/feedback work"): the areas he drew on a
@@ -522,7 +544,9 @@
   // ... no guidance for what the checkmarks mean in this context"): the kind label alone ("Yours to change") never said what a tick or the pencil means.
   const listHelp = st => st.kind !== 'calls' ? '' : tickable(st)
     ? `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`
-    : st.context ? `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>` : '';
+    // WHY no comment-box sentence on a finished stage (Destin: a finished page must never promise a comment box it does not have): renderFinished draws no
+    // "Anything else about this page" box and no answering, so the line is dropped there, whichever list asks for it.
+    : st.context ? (document.body.classList.contains('finview') ? `<p class="listhelp">Nothing to answer here.</p>` : `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>`) : '';
   const groupHead = (label, n) => `<h4 class="grph">${label}<span class="grpn">${n}</span></h4>`;
   const callsCard = st => {
     const ul = rows => `<ul>${rows.map(c => callLi(st, c)).join('')}</ul>`;
@@ -942,7 +966,7 @@
     return st.kind === 'question'
       ? `<button class="btn ans" data-v="yes"><span>${esc(yesLabel(st))}</span></button><button class="btn ans" data-v="no"><span>${esc(noLabel(st))}</span></button><button class="btn ans" data-v="other"><span>Other</span></button>`
       : picks || st.kind === 'decide'
-      ? (picks ? `<button class="btn ans" data-v="no"><span>None of these</span></button>` : '')
+      ? (picks || st.none ? `<button class="btn ans" data-v="no"><span>None of these</span></button>` : '')
         + `<button class="btn ans" data-v="other"><span>Other</span></button>`
       : `<button class="btn ans" data-v="yes"><span>${esc(yesLabel(st))}</span></button><button class="btn ans" data-v="no"><span>${esc(noLabel(st))}</span></button><button class="btn ans" data-v="other"><span>Other</span></button>`;
   };
@@ -1294,6 +1318,7 @@
     // WHY a finished page shows its answered cards directly, not folded (Destin, round 13): nothing on it needs him, so there is no "new" content for
     // the fold to get out of the way of. A page with BOTH keeps the one folded "Previously answered" row at its foot.
     const finished = GROWS && sunk.length && !steps.some(st => !st.context);
+    if (pg.folded) { renderFolded(pg); return; }
     $('#cards').innerHTML = (named ? pageHead(pg, finished) : '')
       // WHY (Destin, 2026-11-18): a hands-off deck opens with his own words, quoted, so he sees what he asked for before anything else.
       + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
@@ -1306,10 +1331,29 @@
     { const pn = $('#pnote'); pn.value = (state.pageNotes || {})[pg.id] || ''; pn.disabled = !!state.submitted; }
     afterPageDrawn();
   }
+  // The one "Answered earlier" page (see foldDone): a section per folded page, each with its own title, then its answered cards. A topic he has reopened is
+  // drawn open inside its own section, exactly as it would be on a page of its own.
+  function renderFolded(pg) {
+    const section = sub => {
+      const ss = sub.steps.map(stepById).filter(Boolean), open = ss.filter(st => !settled(st)), sunk = ss.filter(settled);
+      return `<section class="foldsec" data-page="${esc(sub.id)}"><h2 class="foldsectitle">${esc(sub.title)}</h2>${sub.intro ? `<p class="intro">${esc(sub.intro)}</p>` : ''}`
+        + open.map(st => qArticle(st, false)).join('') + (sunk.length ? `<div class="prevlist">${sunk.map(st => prevTopic(st, true)).join('')}</div>` : '') + handledGroup(sub) + `</section>`;
+    };
+    $('#cards').innerHTML = pageHead(pg, false)
+      + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
+      + (cur === 0 ? topNotes() : '')
+      + pg.folded.map(section).join('')
+      + `<section class="pagenote"><label for="pnote">Anything else about this page</label><div class="pnotebox"><textarea class="pnote" id="pnote" rows="2" data-page="${esc(pg.id)}" placeholder="A comment on the page as a whole, or anything no row or question covers"></textarea></div></section>`;
+    { const pn = $('#pnote'); pn.value = (state.pageNotes || {})[pg.id] || ''; pn.disabled = !!state.submitted; }
+    afterPageDrawn();
+  }
   // Every control carries the id of the question it belongs to, so one click handler on the column can answer any of them.
   function afterPageDrawn() {
     $$('#cards article.q').forEach(art => art.querySelectorAll('.ans').forEach(b => b.dataset.id = art.dataset.id));
     if (state.submitted) $$('#cards .ans,#cards .note,#cards .ans-write').forEach(e => e.disabled = true);   // WHY .ans-write too (review 2026-11-10): the typed-answer box stayed live after Submit and looked saved
+    // WHY said once (Destin: the wording page repeated "Click any words… retype them" three times): the sentence is drawn on the page's FIRST screen card
+    // only, and not at all when the page's own intro line already says it. Later cards keep the element (the mode switch rewrites its text) but hide it.
+    { const said = /retype/i.test((PAGES[cur] || {}).intro || ''); $$('#cards .screenbar .hint').forEach((h, i) => h.classList.toggle('said', said || i > 0)); }
     layout(); paintState(); paintLocked(); addMics(); wireMarks();
   }
   // ── growing decks: a topic's past, the Answered list, Reopen ───────────────────────────────
@@ -1838,7 +1882,7 @@
     if (Object.keys(all).length) state.pageNotes = all; else delete state.pageNotes;
     grow(pn); clearTimeout(noteTimer); noteTimer = setTimeout(save, 300);
   });
-  const pageNoteList = () => (PAGES || []).map(p => [p.title, ((state.pageNotes || {})[p.id] || '').trim()]).filter(x => x[1]);
+  const pageNoteList = () => (PAGES || []).flatMap(p => p.folded || [p]).map(p => [p.title, ((state.pageNotes || {})[p.id] || '').trim()]).filter(x => x[1]);
   const gnote = $('#gnote');
   $('#notesbtn').onclick = () => {
     const p = $('#notespanel'); p.hidden = !p.hidden;
@@ -2027,14 +2071,14 @@
       if (st.context) continue;   // a background-only list asks nothing: no answer, no line
       if (GROWS && st.grow && st.grow.answered && !reopenedIn[st.id]) continue;   // answered in an earlier round: nothing is asked, so nothing is summed
       const a = (S.answers || {})[st.id] || {}; const v = a.v || 'skip'; counts[v] = (counts[v] || 0) + 1;
-      const what = v === 'pick' ? 'pick ' + (a.pick || '?') : v === 'picks' ? 'picks ' + (a.picks || []).join(', ') : v === 'wrote' ? 'wrote "' + String(a.text || '').trim() + '"' : (v === 'no' && st.variants ? 'none' : (v === 'other' && a.dk ? "don't know" : v));
+      const what = v === 'pick' ? 'pick ' + (a.pick || '?') : v === 'picks' ? 'picks ' + (a.picks || []).join(', ') : v === 'wrote' ? 'wrote "' + String(a.text || '').trim() + '"' : (v === 'no' && (st.variants || st.none) ? 'none' : (v === 'other' && a.dk ? "don't know" : v));
       lines.push(st.id + ' ' + what + (a.note && a.note.trim() ? ' — "' + a.note.trim() + '"' : '') + extras(a, st) + tickWords(st, a));
     }
     const when = (S.submitted || '').slice(0, 16).replace('T', ' ');
     const head = DECK.key + ' · ' + (when ? 'submitted ' + when : 'not submitted') + ' · ' + counts.yes + ' yes · ' + counts.no + ' no · ' + counts.other + ' other · '
       + (counts.pick ? counts.pick + ' picked · ' : '') + (counts.picks ? counts.picks + ' multi-picked · ' : '') + (counts.wrote ? counts.wrote + ' written · ' : '') + counts.skip + ' skipped';
     // Page order, then any key the deck no longer has a page for (as serve.py does).
-    const ids = (PAGES || []).map(pg => pg.id), titleOf = k => { const pg = (PAGES || []).find(x => x.id === k); return pg ? pg.title : k; };
+    const ids = (PAGES || []).flatMap(x => x.folded || [x]).map(pg => pg.id), titleOf = k => { const pg = (PAGES || []).flatMap(x => x.folded || [x]).find(x => x.id === k); return pg ? pg.title : k; };
     const keysOf = o => ids.filter(k => k in (o || {})).concat(Object.keys(o || {}).filter(k => !ids.includes(k)));
     let paged = keysOf(S.pageNotes).filter(k => String((S.pageNotes || {})[k] || '').trim()).map(k => 'about the page "' + titleOf(k) + '" — "' + String(S.pageNotes[k]).trim() + '"\n').join('');
     paged += keysOf(S.pageAttach).map(k => ((S.pageAttach || {})[k] || []).map(x => 'about the page "' + titleOf(k) + '" attached — ' + pillWords(x) + '\n').join('')).join('');
@@ -2102,7 +2146,11 @@
       $('#unlookedn').textContent = nU + (nU === 1 ? ' row' : ' rows') + ' not looked at. They are sent as "not looked at", never as approved.';
       $('#unlookedl').innerHTML = lists.map(st => `<li><b>${esc(pt(st) ? pt(st) + ' · ' + st.headline : st.headline)}</b><ul>${unlooked(st).map(c => `<li>${esc(c.call)}</li>`).join('')}</ul></li>`).join(''); }
     $('#skipped').style.display = missing.length ? 'flex' : 'none';
-    $('#skipn').textContent = missing.length + (missing.length === 1 ? ' step has' : ' steps have') + ' no answer (' + missing.map(whereOf).join('; ') + ').';
+    // WHY each page named once, with its count (Destin: the message "repeats the page name once per question (~15 times)"): on a paged deck the
+    // unanswered questions are grouped by page, "Page 3, Wording (4)", instead of one "Page 3, Wording" per question.
+    const whereList = list => { const seen = new Map(); list.forEach(st => { const w = whereOf(st); seen.set(w, (seen.get(w) || 0) + 1); });
+      return [...seen].map(([w, n]) => PAGES && n > 1 ? w + ' (' + n + ')' : w).join('; '); };
+    $('#skipn').textContent = missing.length + (missing.length === 1 ? ' step has' : ' steps have') + ' no answer (' + whereList(missing) + ').';
     // The list names steps ("2 steps have no answer") because a question is what he answers;
     // going there means opening the PAGE that question sits on.
     const pageOf = st => PAGES ? Math.max(0, PAGES.findIndex(p => p.steps.includes(st.id))) : DECK.steps.indexOf(st);
@@ -2160,7 +2208,7 @@
     if (listy(st) && v === 'other') { const n = openRows(a) + (a.marks || []).length + Object.keys(a.results || {}).length; return n + (n === 1 ? ' change' : ' changes'); }
     if (v === 'other' && (a.changes || a.asks)) return openRows(a) + ' flagged';
     if (v === 'other') return a.dk ? "Don't know" : 'Something else';
-    if (v === 'no') return pickList(st) ? 'None of these' : noLabel(st);
+    if (v === 'no') return pickList(st) || st.none ? 'None of these' : noLabel(st);
     // WHY (UX review 2026-11-10): a list he moved past untouched was printed as "Yes, build it".
     if (listy(st)) return 'Left as listed';
     return yesLabel(st);
@@ -2454,8 +2502,8 @@
     ? { sid: el.dataset.sid, pk: el.dataset.pk, src: el.dataset.src, video: el.dataset.video === '1',
         // A clip cannot be pointed at (the area would point at nothing), and a background-only list is never answered.
         markable: el.dataset.video !== '1' && !el.closest('.card.calls.context'),
-        what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name }
-    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: el.classList.contains('markable') }, picTitle(el));
+        what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name, shows: el.dataset.shows || '' }
+    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: el.classList.contains('markable'), shows: el.dataset.shows || '' }, picTitle(el));
   function openBig(a) {
     viewA = a;
     let v = $('.viewer');
@@ -2503,7 +2551,7 @@
     // WHY (round 10, on the popup's top line: "what is this? a title? desctption?… if its a title, should be
     // shorter. if description, should be in its own spot"): the title is the picture's short name; the row or
     // question it belongs to is said once, in its own box at the head of the comments strip.
-    v.querySelector('.vtitle').textContent = a.cap || 'Picture';
+    v.querySelector('.vtitle').innerHTML = esc(a.cap || 'Picture') + shownTag(a.shows);
     v.querySelector('.vabout').textContent = a.what;
     // The row's other picture (Before beside After) is one press away, in the same popup.
     const sibs = viewA.classList.contains('atttile') ? [...viewA.parentElement.querySelectorAll('.atttile')] : [];

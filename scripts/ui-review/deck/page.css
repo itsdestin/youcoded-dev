@@ -284,7 +284,16 @@ body.thumbs-inline .thumbs{position:static;flex-direction:row;justify-content:fl
    say more was below. A fade sits on top of the answer row while there is more to scroll. */
 .col-right .decide.more .controls::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(to bottom,transparent,var(--panel));pointer-events:none}
 .col-right .info{padding-bottom:6px}
-.compact .controls{display:grid;grid-template-columns:1fr 1fr 1fr;position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 20px rgba(0,0,0,.35)} .compact .controls .ans{max-width:none} .compact .controls .note{grid-column:1/3} .compact .controls #save{grid-column:3}
+/* WHY one wrapping row, not a three-column grid (Destin: on the pick-one-picture slide "the footer also just kinda broke when the browser/question
+   scales differently"): the grid dated from before the microphone, so "None of these" and "Other" took two cells, the third sat empty and Save & Next
+   dropped to a row of its own. Now the buttons, the note box (with its microphone) and Save & Next are one flex row: the note takes what is left, and
+   when the window or browser zoom leaves too little room the pieces wrap onto a second line, Save & Next staying at the right edge. No empty cell. */
+.compact .controls{display:flex;flex-wrap:wrap;align-items:center;position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 20px rgba(0,0,0,.35)}
+.compact .controls .ans{max-width:none;flex:0 1 auto;min-width:max-content;padding:0 clamp(12px,1.2vw,22px)}
+.compact .controls .note{flex:1 1 200px;min-width:0}
+.compact .controls #save{flex:0 0 auto}
+/* WHY: Save & Next stays at the right edge even when it wraps onto a line of its own (a narrow window or a zoomed browser), in every layout. */
+.controls #save{margin-left:auto}
 .stage{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius-lg);overflow:auto;min-height:0;line-height:0;font-size:0}
 .stage .inner{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 14px;min-width:100%;min-height:100%}
 .content.stacked .stage .inner{flex-direction:column;align-items:center}
@@ -471,8 +480,6 @@ body[data-served] .note,body[data-served] .ans-write{padding-right:44px}
 /* A note on a question page grows with what is said into it instead of scrolling sideways. */
 .pages .qrow textarea.note{height:auto;min-height:clamp(34px,4.4vh,52px);padding:9px 12px;line-height:1.4;resize:none;overflow:hidden}
 body[data-served] .pages .qrow textarea.note{padding-right:44px}
-/* The narrow one-step layout is a three-column grid; the microphone shares the note's cell. */
-.compact .controls .mic{grid-column:2;justify-self:end;margin:0 8px 0 0}
 /* ── rethink, 2026-11-09 ─────────────────────────────────────────────────────────────── */
 /* The (i) beside "Today": how and when that claim was checked, on hover or keyboard focus. */
 .how{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1px solid var(--fg-faint);border-radius:50%;vertical-align:-2px;cursor:help;text-transform:none;letter-spacing:0}
@@ -1060,3 +1067,21 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .calltext .difline{margin:0 0 2px;font-size:12px;line-height:1.5;color:var(--fg-muted)}
 .callhead .newtag,.callhead .fintag,.ohead .newtag,.ohead .fintag{margin-left:6px;vertical-align:middle}
 .pastline.diff{margin:0 0 8px} p.pasttext.diff{margin:8px 0 0}
+
+/* ── review-deck-rethink: the one "Answered earlier" page, one "said once" hint ─────────────────────────────── */
+/* WHY (Destin: pages with nothing left "lengthen the deck"): each folded page is a section of the one page, drawn like the group cards beside it. */
+.pages .foldsec{display:flex;flex-direction:column;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius-lg)}
+.pages .foldsec .foldsectitle{margin:0;font-size:15px;font-weight:500;line-height:1.35}
+/* WHY (Destin: the wording page said "Click any words… retype them" three times): a repeat of the hint is kept in the page but not drawn. */
+.screenbar .hint.said{display:none}
+/* WHY (Destin picked "Label every picture"): a small label in the corner of every picture says what it shows. Quiet, never over the middle of the picture. */
+.picshows{position:absolute;left:8px;top:8px;z-index:2;padding:2px 8px;border-radius:999px;font:600 11px/1.5 var(--font);letter-spacing:.02em;color:var(--fg);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--edge);pointer-events:none;white-space:nowrap}
+.picshows.proposed{border-color:var(--accent)} .picshows.built{border-color:var(--yes)}
+.viewer .vtitle .picshows{position:static;margin-left:10px;display:inline-block;vertical-align:middle}
+.qpic>a{position:relative}
+/* WHY (Destin: pictures drawn at a fixed ~585px with dead space beside them): a question's or option's picture fills the card's width. */
+.qpic{align-items:stretch} .qpic>a,.qpic>a.markable{display:block;width:100%} .qpic img{width:100%}
+/* WHY (Destin: attachment tiles "too small to read"): tiles share the row, at least 300px each, with a taller preview. */
+.atttile{flex:1 0 300px;width:auto;min-width:300px} .tilepv{height:200px}
+@media (max-width:700px){.atttile{flex:1 0 240px;min-width:240px;width:auto} .tilepv{height:130px}}
+.qpic>a,.qpic>a.markable{max-width:calc(70vh * var(--ar, 100))}
