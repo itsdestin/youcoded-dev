@@ -1,7 +1,7 @@
 ---
 id: 354
 title: Sent message bounces between chat and queue, or vanishes for seconds
-stage: build
+stage: merged
 tags: claude-code-integration, chat-data, sessions, bug
 related: 193
 branch: 354-sent-message-bounces-between-chat
