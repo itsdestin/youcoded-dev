@@ -71,6 +71,17 @@
       "no": "Not right"
     },
     {
+      "id": "R-12",
+      "words": true,
+      "surface": "Amber light",
+      "path": "Something failed and you have not seen it yet",
+      "headline": "A failure you have not seen yet (for example a message that did not send) shows amber, not red, and plays no sound.",
+      "changed": "Today, since a change made on November 25, an unseen failure turns the dot red. Under this rule it turns amber instead, and goes away by the same seen rule as everything else. The failure notice itself still appears in that conversation, in the same words as today.",
+      "notice": "Red keeps its one meaning: this conversation is halted until you act. A failed send is quieter than it is today, with no alert sound, but it still shows in the list.",
+      "yes": "Agreed",
+      "no": "Not right"
+    },
+    {
       "id": "R-7",
       "words": true,
       "surface": "Seen",
