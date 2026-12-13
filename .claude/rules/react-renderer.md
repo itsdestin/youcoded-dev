@@ -37,9 +37,9 @@ This code runs in BOTH the Electron renderer AND a bundled Android WebView. **De
 - **Performance** (subscriptions, hidden tabs, per-event cost, layout/paint): `performance.md`; lists and timelines: `renderer-lists.md`.
 
 ## Framed shell & chrome-glass (`globals.css`, `App.tsx`)
-- **The frame glass is one `.chrome-glass` with four colourless blur pieces and one tint layer** (`globals.css` `.chrome-glass__piece`) — never per-element backdrop-filters on header/edges/drawer (separately sized, they seam at non-100% zoom), and never back to one window-sized blurred sheet: any motion under the chat re-blurs a whole-window box (~150-230 ms per redraw drawing on the processor, card #351). Piece joins sit on whole screen pixels (`--device-px`), each piece blurs `--glass-reach` past its edge, and the colour is on the tint, not the pieces (a blur sees earlier siblings: tinted pieces darkened every join).
+- **ONE backdrop-filter, ever** — the frame chrome is a single `<div class="chrome-glass">` clipped via `clip-path: polygon()`; per-element backdrop-filters seam at non-100% zoom.
 - **`destination-out` is NOT a valid `mix-blend-mode`** — silently ignored (black chat area). Cut shapes with `clip-path`.
-- **`chrome-glass` is `display:none` in floating-chrome modes** (`'float'` instead hides its pieces and tint but keeps the container, which owns layout variables — depth doc); `.chrome-wrapper` stays `background: transparent !important`; drawer-pane sits ABOVE chrome-glass (`z-index:11`).
+- **`chrome-glass` is `display:none` in floating-chrome modes** (`'float'` instead collapses its clip-path — depth doc); `.chrome-wrapper` stays `background: transparent !important`; drawer-pane sits ABOVE chrome-glass (`z-index:11`).
 - **Blur only through theme-engine's glass sheet**, never a static `backdrop-filter` — else Reduced effects can't remove it · guard: `float-chrome-pops.test.ts`.
 - **Compound attribute selectors must be same-element:** `data-wallpaper` is on `<html>`, `data-chrome-style` on `<body>` — descendant combinator, never `[a][b]`.
 - **The right slot holds EITHER the artifact drawer OR the games panel** — both read `var(--right-pane-width)`; `chrome-glass--drawer-open` gates on `activeDrawerOpen || gameState.panelOpen`. Don't hardcode the width.
