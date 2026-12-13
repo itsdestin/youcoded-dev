@@ -74,6 +74,7 @@ Two runs; the rig boxes the pixels that differ. Answers: **Yes keep it / No reve
 | `risk` | no | the *Risk* card; one sentence (warning over 40 words) |
 | `measured` | no | a number that proves it (warning with no digit) |
 | `highlight` | no | `"auto"` (default on two runs), `"panel"` (the screen's own panel in every run, for whole-page changes), `{"text"}`, `{"selector"}`, or `{"box": [l, t, w, h]}` in **percent of the crop**; a box leaving the picture is refused, a hand box warns. On a one-run `shoot` screen write none |
+| `yes`, `no` | no | the button words (under five words each), e.g. `Keep` / `Not this`; default *Yes, keep it / No, revert it* |
 | `alsoChanges` | no | `["Session details", …]`: other screens a shared change reaches, an "Also changes" card; a yes is a yes to all |
 
 **A crop's SHAPE decides the layout.** A wide crop puts What changed / You'll notice / Risk in a row under the pictures; a tall one puts them in a side column about two cards deep, and the third is cut off mid-sentence. Crop to the part that carries the point (a 420x580 dialog crop clipped Risk at every width; 420x275 fixed it). Cropping the whole window is the opposite failure. Two tall pictures stay side by side (shrunk to fit; he can zoom with +); three or more tall designs open at the width that fills the row and the stage scrolls.

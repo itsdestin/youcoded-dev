@@ -318,7 +318,10 @@ def _still_step(spec, st, boxes):
         # WHY `st.get(...) or`: a step's own yes/no (already validated for length and banned
         # words) used to be silently replaced here — a judging deck asking "Good first try /
         # Needs work" showed "Yes, keep it" instead (guide test, 2026-10-15).
-        **({'yes': st.get('yes') or 'Yes, keep it', 'no': st.get('no') or 'No, remove it'} if st.get('new') is True else {}),
+        **({'yes': st.get('yes') or 'Yes, keep it', 'no': st.get('no') or 'No, remove it'} if st.get('new') is True
+           # WHY (release review, 2026-12-13): the screens check asks "Keep / Not this" over a before/after pair, which the
+           # default "Yes, keep it / No, revert it" does not say. A picture slide may now carry its own button words like a words step.
+           else {k: st[k] for k in ('yes', 'no') if st.get(k)}),
     }
 
 

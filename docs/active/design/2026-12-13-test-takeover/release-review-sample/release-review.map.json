@@ -1,0 +1,2931 @@
+{
+ "run": "/home/destin/youcoded-dev/worktrees/sessions/test-suite-rethink/scratch/what-changed/v1.3.4-trackG",
+ "commit": "1d6fb32c7",
+ "candidate": "1d6fb32c7",
+ "slides": {
+  "C-1": {
+   "kind": "change",
+   "keys": [
+    "wide|ope5dd|19"
+   ],
+   "label": "Words changed on a button"
+  },
+  "C-2": {
+   "kind": "change",
+   "keys": [
+    "wide|1wiyr3h|7"
+   ],
+   "label": "Gone: 3 buttons"
+  },
+  "C-3": {
+   "kind": "change",
+   "keys": [
+    "wide|1p2k4s|6"
+   ],
+   "label": "New button “Browser”"
+  },
+  "C-4": {
+   "kind": "change",
+   "keys": [
+    "wide|3ztj3c|6"
+   ],
+   "label": "New button “Why: Runs fast — fits on your GPU”"
+  },
+  "C-5": {
+   "kind": "change",
+   "keys": [
+    "wide|1m9ghi5|6"
+   ],
+   "label": "New button “Show games and pinned pages”"
+  },
+  "C-6": {
+   "kind": "change",
+   "keys": [
+    "wide|d3h98q|5"
+   ],
+   "label": "New text “This computer”"
+  },
+  "C-7": {
+   "kind": "change",
+   "keys": [
+    "wide|n6nhw7|4"
+   ],
+   "label": "New button “Session files”"
+  },
+  "C-8": {
+   "kind": "change",
+   "keys": [
+    "wide|8a83hn|3"
+   ],
+   "label": "Words changed on a button"
+  },
+  "C-9": {
+   "kind": "change",
+   "keys": [
+    "one|first-run#local-model-setup-tight"
+   ],
+   "label": "First run · Local model setup tight"
+  },
+  "C-10": {
+   "kind": "change",
+   "keys": [
+    "one|chat#install-claude-code-tab-failed"
+   ],
+   "label": "Chat · Install claude code tab failed"
+  },
+  "C-11": {
+   "kind": "change",
+   "keys": [
+    "one|chat#install-claude-code-tab-failed-phone"
+   ],
+   "label": "Chat · Install claude code tab failed phone"
+  },
+  "C-12": {
+   "kind": "change",
+   "keys": [
+    "one|chat#installing-claude-code-tab"
+   ],
+   "label": "Chat · Installing claude code tab"
+  },
+  "C-13": {
+   "kind": "change",
+   "keys": [
+    "one|chat#installing-claude-code-tab-phone"
+   ],
+   "label": "Chat · Installing claude code tab phone"
+  },
+  "C-14": {
+   "kind": "change",
+   "keys": [
+    "one|chat#messages-workflow-cc"
+   ],
+   "label": "Chat · Messages workflow Claude Code"
+  },
+  "C-15": {
+   "kind": "change",
+   "keys": [
+    "one|chat/context"
+   ],
+   "label": "Chat › Context"
+  },
+  "C-16": {
+   "kind": "change",
+   "keys": [
+    "lay|mf469k|3"
+   ],
+   "label": "Model picker · Phone and 2 more"
+  },
+  "C-17": {
+   "kind": "change",
+   "keys": [
+    "one|chat/terminal#phone-float"
+   ],
+   "label": "Terminal · Phone float"
+  },
+  "C-18": {
+   "kind": "change",
+   "keys": [
+    "one|library#phone"
+   ],
+   "label": "Library · Phone"
+  },
+  "C-19": {
+   "kind": "change",
+   "keys": [
+    "one|library#plugin-turned-off-phone"
+   ],
+   "label": "Library · Plugin turned off phone"
+  },
+  "C-20": {
+   "kind": "change",
+   "keys": [
+    "one|marketplace/skills#phone"
+   ],
+   "label": "Marketplace › Skills · Phone"
+  },
+  "C-21": {
+   "kind": "change",
+   "keys": [
+    "one|settings/appearance#finetune-open"
+   ],
+   "label": "Appearance · Finetune open"
+  },
+  "C-22": {
+   "kind": "change",
+   "keys": [
+    "one|settings/appearance#phone"
+   ],
+   "label": "Appearance · Phone"
+  },
+  "C-23": {
+   "kind": "change",
+   "keys": [
+    "one|settings/assistant/cloud#android-chatgpt"
+   ],
+   "label": "Cloud · Android chatgpt"
+  },
+  "C-24": {
+   "kind": "change",
+   "keys": [
+    "one|settings/assistant/permissions"
+   ],
+   "label": "Permissions"
+  },
+  "C-25": {
+   "kind": "change",
+   "keys": [
+    "one|settings/assistant/permissions#phone"
+   ],
+   "label": "Permissions · Phone"
+  },
+  "C-26": {
+   "kind": "change",
+   "keys": [
+    "one|chat/update#up-to-date"
+   ],
+   "label": "Update · Up to date"
+  },
+  "C-27": {
+   "kind": "change",
+   "keys": [
+    "unseen|1nvk849|194"
+   ],
+   "label": "Words changed out of sight"
+  },
+  "C-28": {
+   "kind": "change",
+   "keys": [
+    "unseen|9g6ppp|52"
+   ],
+   "label": "Words changed out of sight"
+  },
+  "C-29": {
+   "kind": "change",
+   "keys": [
+    "unseen|fah3dg|32"
+   ],
+   "label": "Words changed out of sight"
+  },
+  "C-30": {
+   "kind": "change",
+   "keys": [
+    "unseen|196vb0v|8"
+   ],
+   "label": "Words changed out of sight"
+  },
+  "C-31": {
+   "kind": "change",
+   "keys": [
+    "unseen|16pujuz|4"
+   ],
+   "label": "Words changed out of sight"
+  },
+  "C-32": {
+   "kind": "change",
+   "keys": [
+    "unseen|1ju0r1c|3"
+   ],
+   "label": "Words changed out of sight (36)"
+  },
+  "C-33": {
+   "kind": "change",
+   "keys": [
+    "unseen|6cujla|2"
+   ],
+   "label": "Words changed out of sight (2)"
+  },
+  "C-34": {
+   "kind": "change",
+   "keys": [
+    "unseen|settings/about#stats-open"
+   ],
+   "label": "Settings › About · Stats open"
+  },
+  "N-1": {
+   "kind": "new",
+   "keys": [
+    "new|first-run#authenticate-offline",
+    "new|first-run#authenticate-phone"
+   ],
+   "label": "Getting started: 2 new"
+  },
+  "N-2": {
+   "kind": "new",
+   "keys": [
+    "new|chat#background-expired-cc",
+    "new|chat#blocked-send",
+    "new|chat#browser-form",
+    "new|chat#control-failure-clear",
+    "new|chat#control-failure-clear-detail",
+    "new|chat#control-failure-compact",
+    "new|chat#control-failure-compact-detail",
+    "new|chat#control-failure-compact-interrupted",
+    "new|chat#control-failure-compact-summary",
+    "new|chat#control-failure-phone",
+    "new|chat#edit-ask",
+    "new|chat#edit-choices",
+    "new|chat#grant-chain",
+    "new|chat#grant-chain-risky",
+    "new|chat#grant-curl-download",
+    "new|chat#grant-curl-redirect",
+    "new|chat#grant-curl-redirect-site",
+    "new|chat#grant-curl-upload",
+    "new|chat#grant-npm-install",
+    "new|chat#held-message-cc",
+    "new|chat#held-message-titled-cc",
+    "new|chat#messages-workflow-cc-open",
+    "new|chat#outside-comments",
+    "new|chat#outside-comments-cc",
+    "new|chat#outside-comments-phone",
+    "new|chat#outside-comments-today-cc",
+    "new|chat#phone-browser-final",
+    "new|chat#phone-browser-handoff",
+    "new|chat#phone-browser-site",
+    "new|chat#phone-pasted-picture",
+    "new|chat#phone-pills-compact",
+    "new|chat#phone-slow",
+    "new|chat#phone-unreachable",
+    "new|chat#queue-waiting-long",
+    "new|chat#queue-waiting-long-phone",
+    "new|chat#queue-waiting-phone",
+    "new|chat#session-messages-cc",
+    "new|chat#signin-back-cc",
+    "new|chat#signin-failed-cc",
+    "new|chat#signin-offline-cc",
+    "new|chat#signin-waiting-cc",
+    "new|chat#top-menu",
+    "new|chat#web-visit",
+    "new|chat#wf-approve",
+    "new|chat#wf-run",
+    "new|chat#wf-run-phone",
+    "new|chat#which-skill",
+    "new|chat#window-decided",
+    "new|chat/background#cc-expired",
+    "new|chat/browser#protection-off",
+    "new|chat/browser#protection-off-open",
+    "new|chat/commands#claude-code",
+    "new|chat/commands#native",
+    "new|chat/context#about",
+    "new|chat/context#size-ask",
+    "new|chat/context#size-busy",
+    "new|chat/context#size-capped",
+    "new|chat/context#size-count",
+    "new|chat/context#size-fixed",
+    "new|chat/context#size-local",
+    "new|chat/context#size-medium",
+    "new|chat/context#size-phone",
+    "new|chat/context#size-standard",
+    "new|chat/handoff",
+    "new|chat/handoff#note",
+    "new|chat/lighter-offer",
+    "new|chat/past-chat",
+    "new|dev/toast#action-failed",
+    "new|dev/toast#k7-plugin-turned-off",
+    "new|dev/toast#k7-saved-password-expired",
+    "new|dev/toast#k7-settings-repaired",
+    "new|dev/toast#lost",
+    "new|dev/toast#n-attach-pasted-image",
+    "new|dev/toast#n-attachments-ignored",
+    "new|dev/toast#n-change-favorites",
+    "new|dev/toast#n-claude-did-not-confirm",
+    "new|dev/toast#n-clear-busy",
+    "new|dev/toast#n-clear-error-detail",
+    "new|dev/toast#n-clear-failed",
+    "new|dev/toast#n-clear-not-confirmed",
+    "new|dev/toast#n-clear-not-live",
+    "new|dev/toast#n-clear-outcome-unknown",
+    "new|dev/toast#n-close-refused",
+    "new|dev/toast#n-close-refused-detail",
+    "new|dev/toast#n-close-unconfirmed",
+    "new|dev/toast#n-compact-busy",
+    "new|dev/toast#n-compact-busy-phone",
+    "new|dev/toast#n-compact-error-detail",
+    "new|dev/toast#n-compact-failed",
+    "new|dev/toast#n-compact-interrupted",
+    "new|dev/toast#n-compact-not-live",
+    "new|dev/toast#n-compact-nothing",
+    "new|dev/toast#n-compact-summary-failed",
+    "new|dev/toast#n-connect-integration",
+    "new|dev/toast#n-control-unconfirmed",
+    "new|dev/toast#n-copied-to-clipboard",
+    "new|dev/toast#n-copy-failed",
+    "new|dev/toast#n-copy-failed-retry",
+    "new|dev/toast#n-copy-path",
+    "new|dev/toast#n-create-tag",
+    "new|dev/toast#n-delete-tag",
+    "new|dev/toast#n-download-failed",
+    "new|dev/toast#n-download-refused",
+    "new|dev/toast#n-download-saving",
+    "new|dev/toast#n-download-unavailable",
+    "new|dev/toast#n-escape-didnt-close",
+    "new|dev/toast#n-finish-current-transfer",
+    "new|dev/toast#n-handoff-unconfirmed",
+    "new|dev/toast#n-install-integration",
+    "new|dev/toast#n-live-handoff-unavailable",
+    "new|dev/toast#n-load-whole-file",
+    "new|dev/toast#n-lost-send-restored",
+    "new|dev/toast#n-maybe-lost-send-restored",
+    "new|dev/toast#n-mode-unconfirmed",
+    "new|dev/toast#n-model-switch-failed",
+    "new|dev/toast#n-model-switch-failed-again",
+    "new|dev/toast#n-no-response-to-copy",
+    "new|dev/toast#n-not-connected-message-kept",
+    "new|dev/toast#n-not-connected-original-kept",
+    "new|dev/toast#n-not-in-native-runtime",
+    "new|dev/toast#n-not-in-terminal-session",
+    "new|dev/toast#n-not-ready-to-send",
+    "new|dev/toast#n-office-save-failed",
+    "new|dev/toast#n-open-browser",
+    "new|dev/toast#n-open-conversation-first",
+    "new|dev/toast#n-open-file",
+    "new|dev/toast#n-open-file-picker",
+    "new|dev/toast#n-open-folder",
+    "new|dev/toast#n-open-link",
+    "new|dev/toast#n-open-page",
+    "new|dev/toast#n-open-setup-session",
+    "new|dev/toast#n-picture-copy-failed",
+    "new|dev/toast#n-picture-save-failed",
+    "new|dev/toast#n-plan-tier",
+    "new|dev/toast#n-plugin-turned-off",
+    "new|dev/toast#n-queue-availability-changed",
+    "new|dev/toast#n-queue-maybe-not-sent",
+    "new|dev/toast#n-queue-not-answering",
+    "new|dev/toast#n-queue-outcome-unknown",
+    "new|dev/toast#n-queue-refused",
+    "new|dev/toast#n-refresh-integrations",
+    "new|dev/toast#n-refresh-project-list",
+    "new|dev/toast#n-reload-model",
+    "new|dev/toast#n-remote-unsupported",
+    "new|dev/toast#n-remove-from-list",
+    "new|dev/toast#n-rename-project",
+    "new|dev/toast#n-resume-failed",
+    "new|dev/toast#n-save-change",
+    "new|dev/toast#n-save-description",
+    "new|dev/toast#n-save-effort",
+    "new|dev/toast#n-save-fast-mode",
+    "new|dev/toast#n-save-note",
+    "new|dev/toast#n-save-output-style",
+    "new|dev/toast#n-save-setting",
+    "new|dev/toast#n-save-system-prompt",
+    "new|dev/toast#n-save-tag",
+    "new|dev/toast#n-save-tag-change",
+    "new|dev/toast#n-saved-password-expired",
+    "new|dev/toast#n-saved-password-none-set",
+    "new|dev/toast#n-saved-password-refused-other",
+    "new|dev/toast#n-saved-password-rejected",
+    "new|dev/toast#n-send-changed",
+    "new|dev/toast#n-send-compacting",
+    "new|dev/toast#n-send-failed-generic",
+    "new|dev/toast#n-send-not-live",
+    "new|dev/toast#n-send-queue-full",
+    "new|dev/toast#n-send-starting-full",
+    "new|dev/toast#n-send-unconfirmed",
+    "new|dev/toast#n-session-lost",
+    "new|dev/toast#n-settings-repaired",
+    "new|dev/toast#n-skill-busy",
+    "new|dev/toast#n-skill-cant-start-native",
+    "new|dev/toast#n-skill-error-detail",
+    "new|dev/toast#n-skill-failed",
+    "new|dev/toast#n-skill-not-a-skill",
+    "new|dev/toast#n-skill-not-live",
+    "new|dev/toast#n-skill-unreadable",
+    "new|dev/toast#n-stop-not-confirmed",
+    "new|dev/toast#n-stop-not-sent-offline",
+    "new|dev/toast#n-stop-outcome-unknown",
+    "new|dev/toast#n-stop-refused",
+    "new|dev/toast#n-stop-syncing",
+    "new|dev/toast#n-stop-task-failed",
+    "new|dev/toast#n-stop-unconfirmed-phone",
+    "new|dev/toast#n-tailscale-only",
+    "new|dev/toast#n-takeover-failed",
+    "new|dev/toast#n-terminal-waiting-for-answer",
+    "new|dev/toast#n-uninstall-integration",
+    "new|dev/toast#n-upload-failed",
+    "new|dev/toast#n-upload-folder-full",
+    "new|dev/toast#n-upload-too-large",
+    "new|dev/toast#n-voice-ready",
+    "new|dev/toast#none",
+    "new|dev/toast#settings-repaired",
+    "new|dev/toast#settings-repaired-terminal",
+    "new|dev/toast#signed-out",
+    "new|dev/toast#strip-cant",
+    "new|dev/toast#strip-failed",
+    "new|dev/toast#strip-failed-phone",
+    "new|dev/toast#strip-held",
+    "new|dev/toast#strip-held-phone",
+    "new|dev/toast#turned-off",
+    "new|dev/toast#turned-off-phone",
+    "new|dev/toast#two-needs-you-and-quick",
+    "new|dev/toast#two-needs-you-and-quick-phone",
+    "new|chat/resume#failed",
+    "new|chat/resume#unavailable",
+    "new|chat/session-context#claude-code-global",
+    "new|chat/session-context#global",
+    "new|chat/session-context#global-engine",
+    "new|chat/session-context#project",
+    "new|chat/sessions#failure-dot",
+    "new|chat/sessions#menu-drawer",
+    "new|chat/sessions#menu-new",
+    "new|chat/sessions#menu-previous",
+    "new|chat/sessions#menu-tiles",
+    "new|chat/skills#native-greyed",
+    "new|chat/skills#unreadable",
+    "new|dev/overlay#voice-no-sound",
+    "new|dev/overlay#voice-no-words",
+    "new|dev/overlay#voice-silent",
+    "new|dev/overlay#voice-too-quiet",
+    "new|chat/workflow"
+   ],
+   "label": "Chat: 223 new"
+  },
+  "N-3": {
+   "kind": "new",
+   "keys": [
+    "new|projects#list-failed",
+    "new|projects#phone-raised"
+   ],
+   "label": "Projects: 2 new"
+  },
+  "N-4": {
+   "kind": "new",
+   "keys": [
+    "new|marketplace/refresh-failed"
+   ],
+   "label": "Marketplace & library: 1 new"
+  },
+  "N-5": {
+   "kind": "new",
+   "keys": [
+    "new|chat/files#chip-missing",
+    "new|chat/files#chip-two-folders"
+   ],
+   "label": "Files & documents: 2 new"
+  },
+  "N-6": {
+   "kind": "new",
+   "keys": [
+    "new|chat/games/connect-four#ended-idle",
+    "new|chat/games/connect-four#ended-other-device",
+    "new|chat/games/connect-four#ended-signed-out",
+    "new|chat/games/connect-four#ended-time-limit",
+    "new|chat/games/connect-four#ended-unknown"
+   ],
+   "label": "Social: 5 new"
+  },
+  "N-7": {
+   "kind": "new",
+   "keys": [
+    "new|settings#phone-raised",
+    "new|settings/about#stats-read-failed",
+    "new|settings/account#sign-out-everywhere",
+    "new|settings/assistant/browser#form-sites",
+    "new|settings/assistant/cloud#claude-offline",
+    "new|settings/assistant/local#engine-status-failed",
+    "new|settings/assistant/local/gemma-terms",
+    "new|settings/assistant/permissions#never-ask-open",
+    "new|settings/theme-new-chat"
+   ],
+   "label": "Settings: 9 new"
+  },
+  "N-8": {
+   "kind": "new",
+   "keys": [
+    "new|settings/remote#save-failed",
+    "new|dev/gate#login-expired",
+    "new|dev/gate#login-too-many",
+    "new|dev/gate#tailscale",
+    "new|settings/sync#folder-untrusted",
+    "new|settings/sync#phone-additional-open",
+    "new|settings/sync#repo-public",
+    "new|settings/sync#repo-unconfirmed"
+   ],
+   "label": "Devices & sync: 8 new"
+  },
+  "N-9": {
+   "kind": "new",
+   "keys": [
+    "new|chat/update#older"
+   ],
+   "label": "Leaving & updating: 1 new"
+  },
+  "N-10": {
+   "kind": "new",
+   "keys": [
+    "new|dev/buddy#chat-large",
+    "new|dev/buddy#chat-question-large",
+    "new|dev/buddy#moods"
+   ],
+   "label": "Buddy: 3 new"
+  }
+ },
+ "entries": {
+  "wide|ope5dd|19": {
+   "places": [
+    "chat#admin-choices-phone",
+    "chat#attachments-phone",
+    "chat#background-native-phone",
+    "chat#install-claude-code-tab-failed-phone",
+    "chat#installing-claude-code-tab-phone",
+    "chat#native-startup-ready-narrow",
+    "chat#permission-phone",
+    "chat#phone",
+    "chat#phone-catching-up",
+    "chat#phone-out-of-date",
+    "chat#phone-reconnecting",
+    "chat#queue-stack-phone",
+    "chat#queue-uncertain-phone",
+    "chat#signin-expired-cc-phone",
+    "chat#trust-phone",
+    "chat/terminal#phone",
+    "chat/terminal#phone-browser",
+    "chat/terminal#phone-float",
+    "chat/terminal#phone-floating"
+   ],
+   "label": "Words changed on a button",
+   "kind": "change"
+  },
+  "wide|1wiyr3h|7": {
+   "places": [
+    "chat#install-claude-code-tab-failed",
+    "chat#install-claude-code-tab-failed-phone",
+    "chat#installing-claude-code-tab",
+    "chat#installing-claude-code-tab-phone",
+    "chat#phone",
+    "chat/terminal#phone",
+    "chat/terminal#phone-floating"
+   ],
+   "label": "Gone: 3 buttons",
+   "kind": "change"
+  },
+  "wide|1p2k4s|6": {
+   "places": [
+    "chat#admin-choices-phone",
+    "chat#attachments-phone",
+    "chat#background-native-phone",
+    "chat#native-startup-ready-narrow",
+    "chat#queue-stack-phone",
+    "chat#queue-uncertain-phone"
+   ],
+   "label": "New button “Browser”",
+   "kind": "change"
+  },
+  "wide|3ztj3c|6": {
+   "places": [
+    "first-run#local-model-setup",
+    "first-run#local-model-setup-phone",
+    "settings/assistant/local#bottom",
+    "settings/assistant/local#download-failed",
+    "settings/assistant/local#list-failed",
+    "settings/assistant/local#middle"
+   ],
+   "label": "New button “Why: Runs fast — fits on your GPU”",
+   "kind": "change"
+  },
+  "wide|1m9ghi5|6": {
+   "places": [
+    "library#phone",
+    "library#plugin-turned-off-phone",
+    "marketplace/skills#phone",
+    "projects#phone",
+    "projects#phone-place",
+    "settings#phone"
+   ],
+   "label": "New button “Show games and pinned pages”",
+   "kind": "change"
+  },
+  "wide|d3h98q|5": {
+   "places": [
+    "settings/assistant/local",
+    "settings/assistant/local#list-failed",
+    "settings/assistant/local#phone",
+    "settings/assistant/local/engine-advanced",
+    "settings/assistant/local/engine-advanced#check-failed"
+   ],
+   "label": "New text “This computer”",
+   "kind": "change"
+  },
+  "wide|n6nhw7|4": {
+   "places": [
+    "chat#phone-catching-up",
+    "chat#phone-out-of-date",
+    "chat#phone-reconnecting",
+    "chat/terminal#phone-browser"
+   ],
+   "label": "New button “Session files”",
+   "kind": "change"
+  },
+  "wide|8a83hn|3": {
+   "places": [
+    "chat/sessions",
+    "chat/sessions#close-hover",
+    "chat/switcher"
+   ],
+   "label": "Words changed on a button",
+   "kind": "change"
+  },
+  "one|first-run#local-model-setup-tight": {
+   "places": [
+    "first-run#local-model-setup-tight"
+   ],
+   "label": "First run · Local model setup tight",
+   "kind": "change"
+  },
+  "one|chat#install-claude-code-tab-failed": {
+   "places": [
+    "chat#install-claude-code-tab-failed"
+   ],
+   "label": "Chat · Install claude code tab failed",
+   "kind": "change"
+  },
+  "one|chat#install-claude-code-tab-failed-phone": {
+   "places": [
+    "chat#install-claude-code-tab-failed-phone"
+   ],
+   "label": "Chat · Install claude code tab failed phone",
+   "kind": "change"
+  },
+  "one|chat#installing-claude-code-tab": {
+   "places": [
+    "chat#installing-claude-code-tab"
+   ],
+   "label": "Chat · Installing claude code tab",
+   "kind": "change"
+  },
+  "one|chat#installing-claude-code-tab-phone": {
+   "places": [
+    "chat#installing-claude-code-tab-phone"
+   ],
+   "label": "Chat · Installing claude code tab phone",
+   "kind": "change"
+  },
+  "one|chat#messages-workflow-cc": {
+   "places": [
+    "chat#messages-workflow-cc"
+   ],
+   "label": "Chat · Messages workflow Claude Code",
+   "kind": "change"
+  },
+  "one|chat/context": {
+   "places": [
+    "chat/context"
+   ],
+   "label": "Chat › Context",
+   "kind": "change"
+  },
+  "lay|mf469k|3": {
+   "places": [
+    "chat/model-picker#phone",
+    "chat/resume#filter-sheet-phone",
+    "chat/resume#phone"
+   ],
+   "label": "Model picker · Phone and 2 more",
+   "kind": "change"
+  },
+  "one|chat/terminal#phone-float": {
+   "places": [
+    "chat/terminal#phone-float"
+   ],
+   "label": "Terminal · Phone float",
+   "kind": "change"
+  },
+  "one|library#phone": {
+   "places": [
+    "library#phone"
+   ],
+   "label": "Library · Phone",
+   "kind": "change"
+  },
+  "one|library#plugin-turned-off-phone": {
+   "places": [
+    "library#plugin-turned-off-phone"
+   ],
+   "label": "Library · Plugin turned off phone",
+   "kind": "change"
+  },
+  "one|marketplace/skills#phone": {
+   "places": [
+    "marketplace/skills#phone"
+   ],
+   "label": "Marketplace › Skills · Phone",
+   "kind": "change"
+  },
+  "one|settings/appearance#finetune-open": {
+   "places": [
+    "settings/appearance#finetune-open"
+   ],
+   "label": "Appearance · Finetune open",
+   "kind": "change"
+  },
+  "one|settings/appearance#phone": {
+   "places": [
+    "settings/appearance#phone"
+   ],
+   "label": "Appearance · Phone",
+   "kind": "change"
+  },
+  "one|settings/assistant/cloud#android-chatgpt": {
+   "places": [
+    "settings/assistant/cloud#android-chatgpt"
+   ],
+   "label": "Cloud · Android chatgpt",
+   "kind": "change"
+  },
+  "one|settings/assistant/permissions": {
+   "places": [
+    "settings/assistant/permissions"
+   ],
+   "label": "Permissions",
+   "kind": "change"
+  },
+  "one|settings/assistant/permissions#phone": {
+   "places": [
+    "settings/assistant/permissions#phone"
+   ],
+   "label": "Permissions · Phone",
+   "kind": "change"
+  },
+  "one|chat/update#up-to-date": {
+   "places": [
+    "chat/update#up-to-date"
+   ],
+   "label": "Update · Up to date",
+   "kind": "change"
+  },
+  "unseen|1nvk849|194": {
+   "places": [
+    "chat",
+    "chat#admin-approval",
+    "chat#admin-choices",
+    "chat#admin-choices-phone",
+    "chat#anthropic-key-rejected",
+    "chat#anthropic-overloaded",
+    "chat#anthropic-spend-limit",
+    "chat#anthropic-too-long",
+    "chat#anthropic-unknown",
+    "chat#attachments",
+    "chat#attachments-phone",
+    "chat#attention-session-died",
+    "chat#attention-stuck",
+    "chat#background-cc",
+    "chat#background-native",
+    "chat#background-native-phone",
+    "chat#browser-downloading",
+    "chat#browser-final",
+    "chat#browser-handoff",
+    "chat#browser-local",
+    "chat#browser-no-browser",
+    "chat#browser-site",
+    "chat#bubbles-approval",
+    "chat#bubbles-deliverables",
+    "chat#bubbles-handoff",
+    "chat#bubbles-mix",
+    "chat#bubbles-reasoning-stop",
+    "chat#bubbles-silent-steps",
+    "chat#bubbles-skill-first",
+    "chat#bubbles-skills-chain",
+    "chat#bubbles-skills-spread",
+    "chat#chatgpt",
+    "chat#chatgpt-app-limit",
+    "chat#chatgpt-plan-limit",
+    "chat#gear-tooltip",
+    "chat#install-claude-code-tab-failed",
+    "chat#install-claude-code-tab-failed-phone",
+    "chat#installing-claude-code-tab",
+    "chat#installing-claude-code-tab-phone",
+    "chat#manage-cc",
+    "chat#manage-native",
+    "chat#markers",
+    "chat#markers-summary",
+    "chat#menu-link",
+    "chat#messages-workflow-cc",
+    "chat#model-switch-before-cc",
+    "chat#model-switch-before-native",
+    "chat#model-switch-cc",
+    "chat#model-switch-native",
+    "chat#native",
+    "chat#native-startup-ready",
+    "chat#native-startup-ready-narrow",
+    "chat#offline-cc",
+    "chat#offline-native",
+    "chat#openrouter-credit-short",
+    "chat#openrouter-key-expired",
+    "chat#openrouter-key-rejected",
+    "chat#openrouter-request-refused",
+    "chat#permission-mode-accept",
+    "chat#permission-mode-auto-edit",
+    "chat#permission-mode-plan",
+    "chat#permission-phone",
+    "chat#phone",
+    "chat#phone-catching-up",
+    "chat#phone-out-of-date",
+    "chat#phone-reconnecting",
+    "chat#plan-approval",
+    "chat#push-choices",
+    "chat#questions-cc",
+    "chat#questions-native",
+    "chat#queue-idle-after",
+    "chat#queue-idle-before",
+    "chat#queue-stack",
+    "chat#queue-stack-phone",
+    "chat#queue-uncertain-after",
+    "chat#queue-uncertain-before",
+    "chat#queue-uncertain-phone",
+    "chat#queue-waiting-after",
+    "chat#reduced-effects",
+    "chat#remote-reconnecting-wide",
+    "chat#signin-expired-cc",
+    "chat#signin-expired-cc-phone",
+    "chat#signin-expired-chatgpt",
+    "chat#signin-expired-openrouter",
+    "chat#signin-remote-cc",
+    "chat#stalled",
+    "chat#statusbar-cc",
+    "chat#statusbar-delegated",
+    "chat#statusbar-local",
+    "chat#statusbar-metered",
+    "chat#statusbar-unpriced",
+    "chat#step-limit",
+    "chat#student",
+    "chat#tags-chip-tooltip",
+    "chat#tooltip-model",
+    "chat#tooltip-open-pages",
+    "chat#tooltip-permission",
+    "chat#tooltip-session-files",
+    "chat#trust-phone",
+    "chat#update-available",
+    "chat#update-ready",
+    "chat#voice-downloading",
+    "chat#voice-live-words",
+    "chat#voice-needs-download",
+    "chat#voice-recording",
+    "chat#voice-unavailable",
+    "chat#working",
+    "chat/close-session#phone",
+    "chat/files#phone",
+    "chat/files/open/a-onboarding-plan#detached",
+    "chat/files/open/a-q3-sales-comments#comment-failed",
+    "chat/files/open/a-q3-sales-comments#comments-open",
+    "chat/games#small",
+    "chat/session-context#phone",
+    "chat/status-bar#phone",
+    "dev/buddy",
+    "dev/buddy#chat",
+    "dev/buddy#chat-approval",
+    "dev/buddy#chat-question",
+    "dev/buddy#group",
+    "dev/buddy#welcome",
+    "dev/buddy#welcome-new",
+    "dev/buddy#welcome-resume",
+    "dev/buddy#welcome-resume-error",
+    "dev/gate#connecting",
+    "dev/gate#login",
+    "dev/gate#login-refused",
+    "dev/gate#tab",
+    "dev/gate#unreachable",
+    "dev/overlay",
+    "dev/overlay#compacting",
+    "dev/overlay#copy-picker",
+    "dev/overlay#crash-panel",
+    "dev/overlay#crash-root",
+    "dev/overlay#handoff-incomplete",
+    "dev/overlay#handoff-waiting",
+    "dev/overlay#initializing",
+    "dev/overlay#model-loading",
+    "dev/overlay#model-reload",
+    "dev/overlay#specialist-failed",
+    "dev/overlay#specialist-report",
+    "dev/overlay#thinking-prefill",
+    "dev/overlay#thinking-stalled",
+    "dev/overlay#usage",
+    "dev/overlay#usage-chatgpt",
+    "dev/toast#download-failed",
+    "dev/toast#mode-unconfirmed",
+    "dev/toast#model-switch-failed",
+    "dev/toast#password",
+    "dev/toast#resume-failed",
+    "dev/toast#slash-unavailable",
+    "dev/toast#stop-offline",
+    "dev/tools",
+    "dev/tools#admin-password",
+    "dev/tools#agents-specialists",
+    "dev/tools#chatsearch-cards",
+    "dev/tools#deliverable-cards",
+    "dev/tools#failures-status-variants",
+    "dev/tools#grouped-tool-cards",
+    "dev/tools#skill-cards",
+    "office/document",
+    "office/document-comments",
+    "office/home",
+    "office/home#hover",
+    "office/home#menu",
+    "office/home#search",
+    "office/home#show-all",
+    "office/presentation",
+    "office/spreadsheet",
+    "office/spreadsheet-comments",
+    "pages",
+    "pages/library",
+    "pages/library#load-failed",
+    "projects",
+    "projects#none",
+    "projects#student",
+    "projects/context/editor",
+    "projects/conversations/preview",
+    "settings#phone",
+    "settings/about#phone",
+    "settings/assistant/browser#phone",
+    "settings/assistant/cloud#phone",
+    "settings/assistant/general#phone",
+    "settings/assistant/local#phone",
+    "settings/assistant/permissions#phone",
+    "settings/assistant/specialists#phone",
+    "settings/development/bug-report#phone",
+    "settings/development/bug-report#phone-review",
+    "settings/development/bug-report#small",
+    "settings/development/bug-report#small-review",
+    "settings/help#phone",
+    "settings/remote#phone",
+    "settings/shortcuts#phone",
+    "settings/sound#phone"
+   ],
+   "label": "Words changed out of sight",
+   "kind": "change"
+  },
+  "unseen|9g6ppp|52": {
+   "places": [
+    "chat#admin-choices-phone",
+    "chat#attachments-phone",
+    "chat#background-native-phone",
+    "chat#install-claude-code-tab-failed-phone",
+    "chat#installing-claude-code-tab-phone",
+    "chat#native-startup-ready-narrow",
+    "chat#permission-phone",
+    "chat#phone",
+    "chat#queue-stack-phone",
+    "chat#queue-uncertain-phone",
+    "chat#signin-expired-cc-phone",
+    "chat#trust-phone",
+    "chat/browser#narrow",
+    "chat/close-session#phone",
+    "chat/files#phone",
+    "chat/games#phone",
+    "chat/games#signed-out-phone",
+    "chat/games/chess/lobby#phone",
+    "chat/session-context#phone",
+    "chat/status-bar#phone",
+    "chat/terminal#phone",
+    "chat/terminal#phone-float",
+    "chat/terminal#phone-floating",
+    "dev/buddy",
+    "dev/buddy#chat",
+    "dev/buddy#chat-approval",
+    "dev/buddy#chat-question",
+    "dev/buddy#welcome",
+    "dev/buddy#welcome-new",
+    "dev/buddy#welcome-resume",
+    "dev/buddy#welcome-resume-error",
+    "dev/gate#connecting",
+    "dev/gate#login",
+    "dev/gate#login-refused",
+    "dev/gate#tab",
+    "dev/gate#unreachable",
+    "dev/toast#password",
+    "library#phone",
+    "library#plugin-turned-off-phone",
+    "marketplace/detail#phone",
+    "marketplace/detail/turned-off#phone",
+    "marketplace/skills#phone",
+    "marketplace/theme-detail#phone",
+    "marketplace/theme-detail/not-installed#phone",
+    "office/document#phone",
+    "office/home#phone",
+    "pages#phone",
+    "pages/library#phone",
+    "projects#phone",
+    "projects#phone-place",
+    "welcome#phone",
+    "welcome#phone-first"
+   ],
+   "label": "Words changed out of sight",
+   "kind": "change"
+  },
+  "unseen|fah3dg|32": {
+   "places": [
+    "chat/games#phone",
+    "chat/games#signed-out-phone",
+    "chat/games/chess/lobby#phone",
+    "library#phone",
+    "library#plugin-turned-off-phone",
+    "marketplace/detail#phone",
+    "marketplace/detail/turned-off#phone",
+    "marketplace/skills#phone",
+    "marketplace/theme-detail#phone",
+    "marketplace/theme-detail/not-installed#phone",
+    "office/document#phone",
+    "office/home#phone",
+    "pages#phone",
+    "pages/library#phone",
+    "projects#phone",
+    "projects#phone-place",
+    "settings#phone",
+    "settings/about#phone",
+    "settings/appearance#phone",
+    "settings/appearance/about#phone",
+    "settings/assistant/browser#phone",
+    "settings/assistant/cloud#phone",
+    "settings/assistant/general#phone",
+    "settings/assistant/local#phone",
+    "settings/assistant/permissions#phone",
+    "settings/assistant/specialists#phone",
+    "settings/development/bug-report#phone",
+    "settings/development/bug-report#phone-review",
+    "settings/help#phone",
+    "settings/remote#phone",
+    "settings/shortcuts#phone",
+    "settings/sound#phone"
+   ],
+   "label": "Words changed out of sight",
+   "kind": "change"
+  },
+  "unseen|196vb0v|8": {
+   "places": [
+    "dev/buddy",
+    "dev/buddy#chat",
+    "dev/buddy#chat-approval",
+    "dev/buddy#chat-question",
+    "dev/buddy#welcome",
+    "dev/buddy#welcome-new",
+    "dev/buddy#welcome-resume",
+    "dev/buddy#welcome-resume-error"
+   ],
+   "label": "Words changed out of sight",
+   "kind": "change"
+  },
+  "unseen|16pujuz|4": {
+   "places": [
+    "settings/assistant/permissions#bottom",
+    "settings/assistant/permissions#folder-open-hover",
+    "settings/assistant/permissions#load-failed",
+    "settings/assistant/permissions#middle"
+   ],
+   "label": "Words changed out of sight",
+   "kind": "change"
+  },
+  "unseen|1ju0r1c|3": {
+   "places": [
+    "chat/games#phone",
+    "chat/games#signed-out-phone",
+    "chat/games/chess/lobby#phone"
+   ],
+   "label": "Words changed out of sight (36)",
+   "kind": "change"
+  },
+  "unseen|6cujla|2": {
+   "places": [
+    "settings/appearance",
+    "settings/appearance#custom-open"
+   ],
+   "label": "Words changed out of sight (2)",
+   "kind": "change"
+  },
+  "unseen|settings/about#stats-open": {
+   "places": [
+    "settings/about#stats-open"
+   ],
+   "label": "Settings › About · Stats open",
+   "kind": "change"
+  },
+  "new|first-run#authenticate-offline": {
+   "places": [
+    "first-run#authenticate-offline"
+   ],
+   "label": "First run · Authenticate offline (new)",
+   "kind": "new"
+  },
+  "new|first-run#authenticate-phone": {
+   "places": [
+    "first-run#authenticate-phone"
+   ],
+   "label": "First run · Authenticate phone (new)",
+   "kind": "new"
+  },
+  "new|chat#background-expired-cc": {
+   "places": [
+    "chat#background-expired-cc"
+   ],
+   "label": "Chat · Background expired Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#blocked-send": {
+   "places": [
+    "chat#blocked-send"
+   ],
+   "label": "Chat · Blocked send (new)",
+   "kind": "new"
+  },
+  "new|chat#browser-form": {
+   "places": [
+    "chat#browser-form"
+   ],
+   "label": "Chat · Browser form (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-clear": {
+   "places": [
+    "chat#control-failure-clear"
+   ],
+   "label": "Chat · Control failure clear (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-clear-detail": {
+   "places": [
+    "chat#control-failure-clear-detail"
+   ],
+   "label": "Chat · Control failure clear detail (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-compact": {
+   "places": [
+    "chat#control-failure-compact"
+   ],
+   "label": "Chat · Control failure compact (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-compact-detail": {
+   "places": [
+    "chat#control-failure-compact-detail"
+   ],
+   "label": "Chat · Control failure compact detail (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-compact-interrupted": {
+   "places": [
+    "chat#control-failure-compact-interrupted"
+   ],
+   "label": "Chat · Control failure compact interrupted (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-compact-summary": {
+   "places": [
+    "chat#control-failure-compact-summary"
+   ],
+   "label": "Chat · Control failure compact summary (new)",
+   "kind": "new"
+  },
+  "new|chat#control-failure-phone": {
+   "places": [
+    "chat#control-failure-phone"
+   ],
+   "label": "Chat · Control failure phone (new)",
+   "kind": "new"
+  },
+  "new|chat#edit-ask": {
+   "places": [
+    "chat#edit-ask"
+   ],
+   "label": "Chat · Edit ask (new)",
+   "kind": "new"
+  },
+  "new|chat#edit-choices": {
+   "places": [
+    "chat#edit-choices"
+   ],
+   "label": "Chat · Edit choices (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-chain": {
+   "places": [
+    "chat#grant-chain"
+   ],
+   "label": "Chat · Grant chain (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-chain-risky": {
+   "places": [
+    "chat#grant-chain-risky"
+   ],
+   "label": "Chat · Grant chain risky (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-curl-download": {
+   "places": [
+    "chat#grant-curl-download"
+   ],
+   "label": "Chat · Grant curl download (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-curl-redirect": {
+   "places": [
+    "chat#grant-curl-redirect"
+   ],
+   "label": "Chat · Grant curl redirect (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-curl-redirect-site": {
+   "places": [
+    "chat#grant-curl-redirect-site"
+   ],
+   "label": "Chat · Grant curl redirect site (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-curl-upload": {
+   "places": [
+    "chat#grant-curl-upload"
+   ],
+   "label": "Chat · Grant curl upload (new)",
+   "kind": "new"
+  },
+  "new|chat#grant-npm-install": {
+   "places": [
+    "chat#grant-npm-install"
+   ],
+   "label": "Chat · Grant npm install (new)",
+   "kind": "new"
+  },
+  "new|chat#held-message-cc": {
+   "places": [
+    "chat#held-message-cc"
+   ],
+   "label": "Chat · Held message Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#held-message-titled-cc": {
+   "places": [
+    "chat#held-message-titled-cc"
+   ],
+   "label": "Chat · Held message titled Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#messages-workflow-cc-open": {
+   "places": [
+    "chat#messages-workflow-cc-open"
+   ],
+   "label": "Chat · Messages workflow Claude Code open (new)",
+   "kind": "new"
+  },
+  "new|chat#outside-comments": {
+   "places": [
+    "chat#outside-comments"
+   ],
+   "label": "Chat · Outside comments (new)",
+   "kind": "new"
+  },
+  "new|chat#outside-comments-cc": {
+   "places": [
+    "chat#outside-comments-cc"
+   ],
+   "label": "Chat · Outside comments Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#outside-comments-phone": {
+   "places": [
+    "chat#outside-comments-phone"
+   ],
+   "label": "Chat · Outside comments phone (new)",
+   "kind": "new"
+  },
+  "new|chat#outside-comments-today-cc": {
+   "places": [
+    "chat#outside-comments-today-cc"
+   ],
+   "label": "Chat · Outside comments today Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-browser-final": {
+   "places": [
+    "chat#phone-browser-final"
+   ],
+   "label": "Chat · Phone browser final (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-browser-handoff": {
+   "places": [
+    "chat#phone-browser-handoff"
+   ],
+   "label": "Chat · Phone browser handoff (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-browser-site": {
+   "places": [
+    "chat#phone-browser-site"
+   ],
+   "label": "Chat · Phone browser site (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-pasted-picture": {
+   "places": [
+    "chat#phone-pasted-picture"
+   ],
+   "label": "Chat · Phone pasted picture (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-pills-compact": {
+   "places": [
+    "chat#phone-pills-compact"
+   ],
+   "label": "Chat · Phone pills compact (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-slow": {
+   "places": [
+    "chat#phone-slow"
+   ],
+   "label": "Chat · Phone slow (new)",
+   "kind": "new"
+  },
+  "new|chat#phone-unreachable": {
+   "places": [
+    "chat#phone-unreachable"
+   ],
+   "label": "Chat · Phone unreachable (new)",
+   "kind": "new"
+  },
+  "new|chat#queue-waiting-long": {
+   "places": [
+    "chat#queue-waiting-long"
+   ],
+   "label": "Chat · Queue waiting long (new)",
+   "kind": "new"
+  },
+  "new|chat#queue-waiting-long-phone": {
+   "places": [
+    "chat#queue-waiting-long-phone"
+   ],
+   "label": "Chat · Queue waiting long phone (new)",
+   "kind": "new"
+  },
+  "new|chat#queue-waiting-phone": {
+   "places": [
+    "chat#queue-waiting-phone"
+   ],
+   "label": "Chat · Queue waiting phone (new)",
+   "kind": "new"
+  },
+  "new|chat#session-messages-cc": {
+   "places": [
+    "chat#session-messages-cc"
+   ],
+   "label": "Chat · Session messages Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#signin-back-cc": {
+   "places": [
+    "chat#signin-back-cc"
+   ],
+   "label": "Chat · Signin back Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#signin-failed-cc": {
+   "places": [
+    "chat#signin-failed-cc"
+   ],
+   "label": "Chat · Signin failed Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#signin-offline-cc": {
+   "places": [
+    "chat#signin-offline-cc"
+   ],
+   "label": "Chat · Signin offline Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#signin-waiting-cc": {
+   "places": [
+    "chat#signin-waiting-cc"
+   ],
+   "label": "Chat · Signin waiting Claude Code (new)",
+   "kind": "new"
+  },
+  "new|chat#top-menu": {
+   "places": [
+    "chat#top-menu"
+   ],
+   "label": "Chat · Top menu (new)",
+   "kind": "new"
+  },
+  "new|chat#web-visit": {
+   "places": [
+    "chat#web-visit"
+   ],
+   "label": "Chat · Web visit (new)",
+   "kind": "new"
+  },
+  "new|chat#wf-approve": {
+   "places": [
+    "chat#wf-approve"
+   ],
+   "label": "Chat · Wf approve (new)",
+   "kind": "new"
+  },
+  "new|chat#wf-run": {
+   "places": [
+    "chat#wf-run"
+   ],
+   "label": "Chat · Wf run (new)",
+   "kind": "new"
+  },
+  "new|chat#wf-run-phone": {
+   "places": [
+    "chat#wf-run-phone"
+   ],
+   "label": "Chat · Wf run phone (new)",
+   "kind": "new"
+  },
+  "new|chat#which-skill": {
+   "places": [
+    "chat#which-skill"
+   ],
+   "label": "Chat · Which skill (new)",
+   "kind": "new"
+  },
+  "new|chat#window-decided": {
+   "places": [
+    "chat#window-decided"
+   ],
+   "label": "Chat · Window decided (new)",
+   "kind": "new"
+  },
+  "new|chat/background#cc-expired": {
+   "places": [
+    "chat/background#cc-expired"
+   ],
+   "label": "Background · Claude Code expired (new)",
+   "kind": "new"
+  },
+  "new|chat/browser#protection-off": {
+   "places": [
+    "chat/browser#protection-off"
+   ],
+   "label": "Chat › Browser · Protection off (new)",
+   "kind": "new"
+  },
+  "new|chat/browser#protection-off-open": {
+   "places": [
+    "chat/browser#protection-off-open"
+   ],
+   "label": "Chat › Browser · Protection off open (new)",
+   "kind": "new"
+  },
+  "new|chat/commands#claude-code": {
+   "places": [
+    "chat/commands#claude-code"
+   ],
+   "label": "Commands · Claude code (new)",
+   "kind": "new"
+  },
+  "new|chat/commands#native": {
+   "places": [
+    "chat/commands#native"
+   ],
+   "label": "Commands · Built-in assistant (new)",
+   "kind": "new"
+  },
+  "new|chat/context#about": {
+   "places": [
+    "chat/context#about"
+   ],
+   "label": "Chat › Context · About (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-ask": {
+   "places": [
+    "chat/context#size-ask"
+   ],
+   "label": "Chat › Context · Size ask (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-busy": {
+   "places": [
+    "chat/context#size-busy"
+   ],
+   "label": "Chat › Context · Size busy (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-capped": {
+   "places": [
+    "chat/context#size-capped"
+   ],
+   "label": "Chat › Context · Size capped (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-count": {
+   "places": [
+    "chat/context#size-count"
+   ],
+   "label": "Chat › Context · Size count (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-fixed": {
+   "places": [
+    "chat/context#size-fixed"
+   ],
+   "label": "Chat › Context · Size fixed (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-local": {
+   "places": [
+    "chat/context#size-local"
+   ],
+   "label": "Chat › Context · Size local (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-medium": {
+   "places": [
+    "chat/context#size-medium"
+   ],
+   "label": "Chat › Context · Size medium (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-phone": {
+   "places": [
+    "chat/context#size-phone"
+   ],
+   "label": "Chat › Context · Size phone (new)",
+   "kind": "new"
+  },
+  "new|chat/context#size-standard": {
+   "places": [
+    "chat/context#size-standard"
+   ],
+   "label": "Chat › Context · Size standard (new)",
+   "kind": "new"
+  },
+  "new|chat/handoff": {
+   "places": [
+    "chat/handoff"
+   ],
+   "label": "Handoff (new)",
+   "kind": "new"
+  },
+  "new|chat/handoff#note": {
+   "places": [
+    "chat/handoff#note"
+   ],
+   "label": "Handoff · Note (new)",
+   "kind": "new"
+  },
+  "new|chat/lighter-offer": {
+   "places": [
+    "chat/lighter-offer"
+   ],
+   "label": "Lighter offer (new)",
+   "kind": "new"
+  },
+  "new|chat/past-chat": {
+   "places": [
+    "chat/past-chat"
+   ],
+   "label": "Past chat (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#action-failed": {
+   "places": [
+    "dev/toast#action-failed"
+   ],
+   "label": "Pop up notices · Action failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#k7-plugin-turned-off": {
+   "places": [
+    "dev/toast#k7-plugin-turned-off"
+   ],
+   "label": "Pop up notices · K7 plugin turned off (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#k7-saved-password-expired": {
+   "places": [
+    "dev/toast#k7-saved-password-expired"
+   ],
+   "label": "Pop up notices · K7 saved password expired (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#k7-settings-repaired": {
+   "places": [
+    "dev/toast#k7-settings-repaired"
+   ],
+   "label": "Pop up notices · K7 settings repaired (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#lost": {
+   "places": [
+    "dev/toast#lost"
+   ],
+   "label": "Pop up notices · Lost (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-attach-pasted-image": {
+   "places": [
+    "dev/toast#n-attach-pasted-image"
+   ],
+   "label": "Pop up notices · N attach pasted image (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-attachments-ignored": {
+   "places": [
+    "dev/toast#n-attachments-ignored"
+   ],
+   "label": "Pop up notices · N attachments ignored (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-change-favorites": {
+   "places": [
+    "dev/toast#n-change-favorites"
+   ],
+   "label": "Pop up notices · N change favorites (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-claude-did-not-confirm": {
+   "places": [
+    "dev/toast#n-claude-did-not-confirm"
+   ],
+   "label": "Pop up notices · N claude did not confirm (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-busy": {
+   "places": [
+    "dev/toast#n-clear-busy"
+   ],
+   "label": "Pop up notices · N clear busy (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-error-detail": {
+   "places": [
+    "dev/toast#n-clear-error-detail"
+   ],
+   "label": "Pop up notices · N clear error detail (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-failed": {
+   "places": [
+    "dev/toast#n-clear-failed"
+   ],
+   "label": "Pop up notices · N clear failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-not-confirmed": {
+   "places": [
+    "dev/toast#n-clear-not-confirmed"
+   ],
+   "label": "Pop up notices · N clear not confirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-not-live": {
+   "places": [
+    "dev/toast#n-clear-not-live"
+   ],
+   "label": "Pop up notices · N clear not live (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-clear-outcome-unknown": {
+   "places": [
+    "dev/toast#n-clear-outcome-unknown"
+   ],
+   "label": "Pop up notices · N clear outcome unknown (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-close-refused": {
+   "places": [
+    "dev/toast#n-close-refused"
+   ],
+   "label": "Pop up notices · N close refused (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-close-refused-detail": {
+   "places": [
+    "dev/toast#n-close-refused-detail"
+   ],
+   "label": "Pop up notices · N close refused detail (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-close-unconfirmed": {
+   "places": [
+    "dev/toast#n-close-unconfirmed"
+   ],
+   "label": "Pop up notices · N close unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-busy": {
+   "places": [
+    "dev/toast#n-compact-busy"
+   ],
+   "label": "Pop up notices · N compact busy (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-busy-phone": {
+   "places": [
+    "dev/toast#n-compact-busy-phone"
+   ],
+   "label": "Pop up notices · N compact busy phone (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-error-detail": {
+   "places": [
+    "dev/toast#n-compact-error-detail"
+   ],
+   "label": "Pop up notices · N compact error detail (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-failed": {
+   "places": [
+    "dev/toast#n-compact-failed"
+   ],
+   "label": "Pop up notices · N compact failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-interrupted": {
+   "places": [
+    "dev/toast#n-compact-interrupted"
+   ],
+   "label": "Pop up notices · N compact interrupted (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-not-live": {
+   "places": [
+    "dev/toast#n-compact-not-live"
+   ],
+   "label": "Pop up notices · N compact not live (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-nothing": {
+   "places": [
+    "dev/toast#n-compact-nothing"
+   ],
+   "label": "Pop up notices · N compact nothing (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-compact-summary-failed": {
+   "places": [
+    "dev/toast#n-compact-summary-failed"
+   ],
+   "label": "Pop up notices · N compact summary failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-connect-integration": {
+   "places": [
+    "dev/toast#n-connect-integration"
+   ],
+   "label": "Pop up notices · N connect integration (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-control-unconfirmed": {
+   "places": [
+    "dev/toast#n-control-unconfirmed"
+   ],
+   "label": "Pop up notices · N control unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-copied-to-clipboard": {
+   "places": [
+    "dev/toast#n-copied-to-clipboard"
+   ],
+   "label": "Pop up notices · N copied to clipboard (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-copy-failed": {
+   "places": [
+    "dev/toast#n-copy-failed"
+   ],
+   "label": "Pop up notices · N copy failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-copy-failed-retry": {
+   "places": [
+    "dev/toast#n-copy-failed-retry"
+   ],
+   "label": "Pop up notices · N copy failed retry (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-copy-path": {
+   "places": [
+    "dev/toast#n-copy-path"
+   ],
+   "label": "Pop up notices · N copy path (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-create-tag": {
+   "places": [
+    "dev/toast#n-create-tag"
+   ],
+   "label": "Pop up notices · N create tag (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-delete-tag": {
+   "places": [
+    "dev/toast#n-delete-tag"
+   ],
+   "label": "Pop up notices · N delete tag (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-download-failed": {
+   "places": [
+    "dev/toast#n-download-failed"
+   ],
+   "label": "Pop up notices · N download failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-download-refused": {
+   "places": [
+    "dev/toast#n-download-refused"
+   ],
+   "label": "Pop up notices · N download refused (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-download-saving": {
+   "places": [
+    "dev/toast#n-download-saving"
+   ],
+   "label": "Pop up notices · N download saving (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-download-unavailable": {
+   "places": [
+    "dev/toast#n-download-unavailable"
+   ],
+   "label": "Pop up notices · N download unavailable (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-escape-didnt-close": {
+   "places": [
+    "dev/toast#n-escape-didnt-close"
+   ],
+   "label": "Pop up notices · N escape didnt close (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-finish-current-transfer": {
+   "places": [
+    "dev/toast#n-finish-current-transfer"
+   ],
+   "label": "Pop up notices · N finish current transfer (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-handoff-unconfirmed": {
+   "places": [
+    "dev/toast#n-handoff-unconfirmed"
+   ],
+   "label": "Pop up notices · N handoff unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-install-integration": {
+   "places": [
+    "dev/toast#n-install-integration"
+   ],
+   "label": "Pop up notices · N install integration (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-live-handoff-unavailable": {
+   "places": [
+    "dev/toast#n-live-handoff-unavailable"
+   ],
+   "label": "Pop up notices · N live handoff unavailable (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-load-whole-file": {
+   "places": [
+    "dev/toast#n-load-whole-file"
+   ],
+   "label": "Pop up notices · N load whole file (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-lost-send-restored": {
+   "places": [
+    "dev/toast#n-lost-send-restored"
+   ],
+   "label": "Pop up notices · N lost send restored (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-maybe-lost-send-restored": {
+   "places": [
+    "dev/toast#n-maybe-lost-send-restored"
+   ],
+   "label": "Pop up notices · N maybe lost send restored (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-mode-unconfirmed": {
+   "places": [
+    "dev/toast#n-mode-unconfirmed"
+   ],
+   "label": "Pop up notices · N mode unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-model-switch-failed": {
+   "places": [
+    "dev/toast#n-model-switch-failed"
+   ],
+   "label": "Pop up notices · N model switch failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-model-switch-failed-again": {
+   "places": [
+    "dev/toast#n-model-switch-failed-again"
+   ],
+   "label": "Pop up notices · N model switch failed again (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-no-response-to-copy": {
+   "places": [
+    "dev/toast#n-no-response-to-copy"
+   ],
+   "label": "Pop up notices · N no response to copy (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-not-connected-message-kept": {
+   "places": [
+    "dev/toast#n-not-connected-message-kept"
+   ],
+   "label": "Pop up notices · N not connected message kept (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-not-connected-original-kept": {
+   "places": [
+    "dev/toast#n-not-connected-original-kept"
+   ],
+   "label": "Pop up notices · N not connected original kept (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-not-in-native-runtime": {
+   "places": [
+    "dev/toast#n-not-in-native-runtime"
+   ],
+   "label": "Pop up notices · N not in built-in assistant runtime (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-not-in-terminal-session": {
+   "places": [
+    "dev/toast#n-not-in-terminal-session"
+   ],
+   "label": "Pop up notices · N not in terminal session (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-not-ready-to-send": {
+   "places": [
+    "dev/toast#n-not-ready-to-send"
+   ],
+   "label": "Pop up notices · N not ready to send (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-office-save-failed": {
+   "places": [
+    "dev/toast#n-office-save-failed"
+   ],
+   "label": "Pop up notices · N office save failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-browser": {
+   "places": [
+    "dev/toast#n-open-browser"
+   ],
+   "label": "Pop up notices · N open browser (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-conversation-first": {
+   "places": [
+    "dev/toast#n-open-conversation-first"
+   ],
+   "label": "Pop up notices · N open conversation first (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-file": {
+   "places": [
+    "dev/toast#n-open-file"
+   ],
+   "label": "Pop up notices · N open file (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-file-picker": {
+   "places": [
+    "dev/toast#n-open-file-picker"
+   ],
+   "label": "Pop up notices · N open file picker (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-folder": {
+   "places": [
+    "dev/toast#n-open-folder"
+   ],
+   "label": "Pop up notices · N open folder (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-link": {
+   "places": [
+    "dev/toast#n-open-link"
+   ],
+   "label": "Pop up notices · N open link (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-page": {
+   "places": [
+    "dev/toast#n-open-page"
+   ],
+   "label": "Pop up notices · N open page (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-open-setup-session": {
+   "places": [
+    "dev/toast#n-open-setup-session"
+   ],
+   "label": "Pop up notices · N open setup session (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-picture-copy-failed": {
+   "places": [
+    "dev/toast#n-picture-copy-failed"
+   ],
+   "label": "Pop up notices · N picture copy failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-picture-save-failed": {
+   "places": [
+    "dev/toast#n-picture-save-failed"
+   ],
+   "label": "Pop up notices · N picture save failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-plan-tier": {
+   "places": [
+    "dev/toast#n-plan-tier"
+   ],
+   "label": "Pop up notices · N plan tier (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-plugin-turned-off": {
+   "places": [
+    "dev/toast#n-plugin-turned-off"
+   ],
+   "label": "Pop up notices · N plugin turned off (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-queue-availability-changed": {
+   "places": [
+    "dev/toast#n-queue-availability-changed"
+   ],
+   "label": "Pop up notices · N queue availability changed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-queue-maybe-not-sent": {
+   "places": [
+    "dev/toast#n-queue-maybe-not-sent"
+   ],
+   "label": "Pop up notices · N queue maybe not sent (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-queue-not-answering": {
+   "places": [
+    "dev/toast#n-queue-not-answering"
+   ],
+   "label": "Pop up notices · N queue not answering (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-queue-outcome-unknown": {
+   "places": [
+    "dev/toast#n-queue-outcome-unknown"
+   ],
+   "label": "Pop up notices · N queue outcome unknown (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-queue-refused": {
+   "places": [
+    "dev/toast#n-queue-refused"
+   ],
+   "label": "Pop up notices · N queue refused (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-refresh-integrations": {
+   "places": [
+    "dev/toast#n-refresh-integrations"
+   ],
+   "label": "Pop up notices · N refresh integrations (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-refresh-project-list": {
+   "places": [
+    "dev/toast#n-refresh-project-list"
+   ],
+   "label": "Pop up notices · N refresh project list (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-reload-model": {
+   "places": [
+    "dev/toast#n-reload-model"
+   ],
+   "label": "Pop up notices · N reload model (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-remote-unsupported": {
+   "places": [
+    "dev/toast#n-remote-unsupported"
+   ],
+   "label": "Pop up notices · N remote unsupported (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-remove-from-list": {
+   "places": [
+    "dev/toast#n-remove-from-list"
+   ],
+   "label": "Pop up notices · N remove from list (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-rename-project": {
+   "places": [
+    "dev/toast#n-rename-project"
+   ],
+   "label": "Pop up notices · N rename project (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-resume-failed": {
+   "places": [
+    "dev/toast#n-resume-failed"
+   ],
+   "label": "Pop up notices · N resume failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-change": {
+   "places": [
+    "dev/toast#n-save-change"
+   ],
+   "label": "Pop up notices · N save change (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-description": {
+   "places": [
+    "dev/toast#n-save-description"
+   ],
+   "label": "Pop up notices · N save description (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-effort": {
+   "places": [
+    "dev/toast#n-save-effort"
+   ],
+   "label": "Pop up notices · N save effort (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-fast-mode": {
+   "places": [
+    "dev/toast#n-save-fast-mode"
+   ],
+   "label": "Pop up notices · N save fast mode (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-note": {
+   "places": [
+    "dev/toast#n-save-note"
+   ],
+   "label": "Pop up notices · N save note (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-output-style": {
+   "places": [
+    "dev/toast#n-save-output-style"
+   ],
+   "label": "Pop up notices · N save output style (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-setting": {
+   "places": [
+    "dev/toast#n-save-setting"
+   ],
+   "label": "Pop up notices · N save setting (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-system-prompt": {
+   "places": [
+    "dev/toast#n-save-system-prompt"
+   ],
+   "label": "Pop up notices · N save system prompt (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-tag": {
+   "places": [
+    "dev/toast#n-save-tag"
+   ],
+   "label": "Pop up notices · N save tag (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-save-tag-change": {
+   "places": [
+    "dev/toast#n-save-tag-change"
+   ],
+   "label": "Pop up notices · N save tag change (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-saved-password-expired": {
+   "places": [
+    "dev/toast#n-saved-password-expired"
+   ],
+   "label": "Pop up notices · N saved password expired (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-saved-password-none-set": {
+   "places": [
+    "dev/toast#n-saved-password-none-set"
+   ],
+   "label": "Pop up notices · N saved password none set (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-saved-password-refused-other": {
+   "places": [
+    "dev/toast#n-saved-password-refused-other"
+   ],
+   "label": "Pop up notices · N saved password refused other (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-saved-password-rejected": {
+   "places": [
+    "dev/toast#n-saved-password-rejected"
+   ],
+   "label": "Pop up notices · N saved password rejected (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-changed": {
+   "places": [
+    "dev/toast#n-send-changed"
+   ],
+   "label": "Pop up notices · N send changed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-compacting": {
+   "places": [
+    "dev/toast#n-send-compacting"
+   ],
+   "label": "Pop up notices · N send compacting (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-failed-generic": {
+   "places": [
+    "dev/toast#n-send-failed-generic"
+   ],
+   "label": "Pop up notices · N send failed generic (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-not-live": {
+   "places": [
+    "dev/toast#n-send-not-live"
+   ],
+   "label": "Pop up notices · N send not live (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-queue-full": {
+   "places": [
+    "dev/toast#n-send-queue-full"
+   ],
+   "label": "Pop up notices · N send queue full (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-starting-full": {
+   "places": [
+    "dev/toast#n-send-starting-full"
+   ],
+   "label": "Pop up notices · N send starting full (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-send-unconfirmed": {
+   "places": [
+    "dev/toast#n-send-unconfirmed"
+   ],
+   "label": "Pop up notices · N send unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-session-lost": {
+   "places": [
+    "dev/toast#n-session-lost"
+   ],
+   "label": "Pop up notices · N session lost (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-settings-repaired": {
+   "places": [
+    "dev/toast#n-settings-repaired"
+   ],
+   "label": "Pop up notices · N settings repaired (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-busy": {
+   "places": [
+    "dev/toast#n-skill-busy"
+   ],
+   "label": "Pop up notices · N skill busy (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-cant-start-native": {
+   "places": [
+    "dev/toast#n-skill-cant-start-native"
+   ],
+   "label": "Pop up notices · N skill cant start built-in assistant (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-error-detail": {
+   "places": [
+    "dev/toast#n-skill-error-detail"
+   ],
+   "label": "Pop up notices · N skill error detail (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-failed": {
+   "places": [
+    "dev/toast#n-skill-failed"
+   ],
+   "label": "Pop up notices · N skill failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-not-a-skill": {
+   "places": [
+    "dev/toast#n-skill-not-a-skill"
+   ],
+   "label": "Pop up notices · N skill not a skill (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-not-live": {
+   "places": [
+    "dev/toast#n-skill-not-live"
+   ],
+   "label": "Pop up notices · N skill not live (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-skill-unreadable": {
+   "places": [
+    "dev/toast#n-skill-unreadable"
+   ],
+   "label": "Pop up notices · N skill unreadable (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-not-confirmed": {
+   "places": [
+    "dev/toast#n-stop-not-confirmed"
+   ],
+   "label": "Pop up notices · N stop not confirmed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-not-sent-offline": {
+   "places": [
+    "dev/toast#n-stop-not-sent-offline"
+   ],
+   "label": "Pop up notices · N stop not sent offline (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-outcome-unknown": {
+   "places": [
+    "dev/toast#n-stop-outcome-unknown"
+   ],
+   "label": "Pop up notices · N stop outcome unknown (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-refused": {
+   "places": [
+    "dev/toast#n-stop-refused"
+   ],
+   "label": "Pop up notices · N stop refused (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-syncing": {
+   "places": [
+    "dev/toast#n-stop-syncing"
+   ],
+   "label": "Pop up notices · N stop syncing (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-task-failed": {
+   "places": [
+    "dev/toast#n-stop-task-failed"
+   ],
+   "label": "Pop up notices · N stop task failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-stop-unconfirmed-phone": {
+   "places": [
+    "dev/toast#n-stop-unconfirmed-phone"
+   ],
+   "label": "Pop up notices · N stop unconfirmed phone (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-tailscale-only": {
+   "places": [
+    "dev/toast#n-tailscale-only"
+   ],
+   "label": "Pop up notices · N tailscale only (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-takeover-failed": {
+   "places": [
+    "dev/toast#n-takeover-failed"
+   ],
+   "label": "Pop up notices · N takeover failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-terminal-waiting-for-answer": {
+   "places": [
+    "dev/toast#n-terminal-waiting-for-answer"
+   ],
+   "label": "Pop up notices · N terminal waiting for answer (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-uninstall-integration": {
+   "places": [
+    "dev/toast#n-uninstall-integration"
+   ],
+   "label": "Pop up notices · N uninstall integration (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-upload-failed": {
+   "places": [
+    "dev/toast#n-upload-failed"
+   ],
+   "label": "Pop up notices · N upload failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-upload-folder-full": {
+   "places": [
+    "dev/toast#n-upload-folder-full"
+   ],
+   "label": "Pop up notices · N upload folder full (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-upload-too-large": {
+   "places": [
+    "dev/toast#n-upload-too-large"
+   ],
+   "label": "Pop up notices · N upload too large (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#n-voice-ready": {
+   "places": [
+    "dev/toast#n-voice-ready"
+   ],
+   "label": "Pop up notices · N voice ready (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#none": {
+   "places": [
+    "dev/toast#none"
+   ],
+   "label": "Pop up notices · None (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#settings-repaired": {
+   "places": [
+    "dev/toast#settings-repaired"
+   ],
+   "label": "Pop up notices · Settings repaired (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#settings-repaired-terminal": {
+   "places": [
+    "dev/toast#settings-repaired-terminal"
+   ],
+   "label": "Pop up notices · Settings repaired terminal (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#signed-out": {
+   "places": [
+    "dev/toast#signed-out"
+   ],
+   "label": "Pop up notices · Signed out (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#strip-cant": {
+   "places": [
+    "dev/toast#strip-cant"
+   ],
+   "label": "Pop up notices · Strip cant (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#strip-failed": {
+   "places": [
+    "dev/toast#strip-failed"
+   ],
+   "label": "Pop up notices · Strip failed (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#strip-failed-phone": {
+   "places": [
+    "dev/toast#strip-failed-phone"
+   ],
+   "label": "Pop up notices · Strip failed phone (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#strip-held": {
+   "places": [
+    "dev/toast#strip-held"
+   ],
+   "label": "Pop up notices · Strip held (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#strip-held-phone": {
+   "places": [
+    "dev/toast#strip-held-phone"
+   ],
+   "label": "Pop up notices · Strip held phone (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#turned-off": {
+   "places": [
+    "dev/toast#turned-off"
+   ],
+   "label": "Pop up notices · Turned off (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#turned-off-phone": {
+   "places": [
+    "dev/toast#turned-off-phone"
+   ],
+   "label": "Pop up notices · Turned off phone (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#two-needs-you-and-quick": {
+   "places": [
+    "dev/toast#two-needs-you-and-quick"
+   ],
+   "label": "Pop up notices · Two needs you and quick (new)",
+   "kind": "new"
+  },
+  "new|dev/toast#two-needs-you-and-quick-phone": {
+   "places": [
+    "dev/toast#two-needs-you-and-quick-phone"
+   ],
+   "label": "Pop up notices · Two needs you and quick phone (new)",
+   "kind": "new"
+  },
+  "new|chat/resume#failed": {
+   "places": [
+    "chat/resume#failed"
+   ],
+   "label": "Chat › Resume · Failed (new)",
+   "kind": "new"
+  },
+  "new|chat/resume#unavailable": {
+   "places": [
+    "chat/resume#unavailable"
+   ],
+   "label": "Chat › Resume · Unavailable (new)",
+   "kind": "new"
+  },
+  "new|chat/session-context#claude-code-global": {
+   "places": [
+    "chat/session-context#claude-code-global"
+   ],
+   "label": "Session context · Claude code global (new)",
+   "kind": "new"
+  },
+  "new|chat/session-context#global": {
+   "places": [
+    "chat/session-context#global"
+   ],
+   "label": "Session context · Global (new)",
+   "kind": "new"
+  },
+  "new|chat/session-context#global-engine": {
+   "places": [
+    "chat/session-context#global-engine"
+   ],
+   "label": "Session context · Global engine (new)",
+   "kind": "new"
+  },
+  "new|chat/session-context#project": {
+   "places": [
+    "chat/session-context#project"
+   ],
+   "label": "Session context · Project (new)",
+   "kind": "new"
+  },
+  "new|chat/sessions#failure-dot": {
+   "places": [
+    "chat/sessions#failure-dot"
+   ],
+   "label": "Chat › Sessions · Failure dot (new)",
+   "kind": "new"
+  },
+  "new|chat/sessions#menu-drawer": {
+   "places": [
+    "chat/sessions#menu-drawer"
+   ],
+   "label": "Chat › Sessions · Menu drawer (new)",
+   "kind": "new"
+  },
+  "new|chat/sessions#menu-new": {
+   "places": [
+    "chat/sessions#menu-new"
+   ],
+   "label": "Chat › Sessions · Menu new (new)",
+   "kind": "new"
+  },
+  "new|chat/sessions#menu-previous": {
+   "places": [
+    "chat/sessions#menu-previous"
+   ],
+   "label": "Chat › Sessions · Menu previous (new)",
+   "kind": "new"
+  },
+  "new|chat/sessions#menu-tiles": {
+   "places": [
+    "chat/sessions#menu-tiles"
+   ],
+   "label": "Chat › Sessions · Menu tiles (new)",
+   "kind": "new"
+  },
+  "new|chat/skills#native-greyed": {
+   "places": [
+    "chat/skills#native-greyed"
+   ],
+   "label": "Chat › Skills · Built-in assistant greyed (new)",
+   "kind": "new"
+  },
+  "new|chat/skills#unreadable": {
+   "places": [
+    "chat/skills#unreadable"
+   ],
+   "label": "Chat › Skills · Unreadable (new)",
+   "kind": "new"
+  },
+  "new|dev/overlay#voice-no-sound": {
+   "places": [
+    "dev/overlay#voice-no-sound"
+   ],
+   "label": "Voice · No sound (new)",
+   "kind": "new"
+  },
+  "new|dev/overlay#voice-no-words": {
+   "places": [
+    "dev/overlay#voice-no-words"
+   ],
+   "label": "Voice · No words (new)",
+   "kind": "new"
+  },
+  "new|dev/overlay#voice-silent": {
+   "places": [
+    "dev/overlay#voice-silent"
+   ],
+   "label": "Voice · Silent (new)",
+   "kind": "new"
+  },
+  "new|dev/overlay#voice-too-quiet": {
+   "places": [
+    "dev/overlay#voice-too-quiet"
+   ],
+   "label": "Voice · Too quiet (new)",
+   "kind": "new"
+  },
+  "new|chat/workflow": {
+   "places": [
+    "chat/workflow"
+   ],
+   "label": "Workflow (new)",
+   "kind": "new"
+  },
+  "new|projects#list-failed": {
+   "places": [
+    "projects#list-failed"
+   ],
+   "label": "Projects · List failed (new)",
+   "kind": "new"
+  },
+  "new|projects#phone-raised": {
+   "places": [
+    "projects#phone-raised"
+   ],
+   "label": "Projects · Phone raised (new)",
+   "kind": "new"
+  },
+  "new|marketplace/refresh-failed": {
+   "places": [
+    "marketplace/refresh-failed"
+   ],
+   "label": "Refresh failed (new)",
+   "kind": "new"
+  },
+  "new|chat/files#chip-missing": {
+   "places": [
+    "chat/files#chip-missing"
+   ],
+   "label": "Chat › Files · Chip missing (new)",
+   "kind": "new"
+  },
+  "new|chat/files#chip-two-folders": {
+   "places": [
+    "chat/files#chip-two-folders"
+   ],
+   "label": "Chat › Files · Chip two folders (new)",
+   "kind": "new"
+  },
+  "new|chat/games/connect-four#ended-idle": {
+   "places": [
+    "chat/games/connect-four#ended-idle"
+   ],
+   "label": "Connect four · Ended idle (new)",
+   "kind": "new"
+  },
+  "new|chat/games/connect-four#ended-other-device": {
+   "places": [
+    "chat/games/connect-four#ended-other-device"
+   ],
+   "label": "Connect four · Ended other device (new)",
+   "kind": "new"
+  },
+  "new|chat/games/connect-four#ended-signed-out": {
+   "places": [
+    "chat/games/connect-four#ended-signed-out"
+   ],
+   "label": "Connect four · Ended signed out (new)",
+   "kind": "new"
+  },
+  "new|chat/games/connect-four#ended-time-limit": {
+   "places": [
+    "chat/games/connect-four#ended-time-limit"
+   ],
+   "label": "Connect four · Ended time limit (new)",
+   "kind": "new"
+  },
+  "new|chat/games/connect-four#ended-unknown": {
+   "places": [
+    "chat/games/connect-four#ended-unknown"
+   ],
+   "label": "Connect four · Ended unknown (new)",
+   "kind": "new"
+  },
+  "new|settings#phone-raised": {
+   "places": [
+    "settings#phone-raised"
+   ],
+   "label": "Settings · Phone raised (new)",
+   "kind": "new"
+  },
+  "new|settings/about#stats-read-failed": {
+   "places": [
+    "settings/about#stats-read-failed"
+   ],
+   "label": "Settings › About · Stats read failed (new)",
+   "kind": "new"
+  },
+  "new|settings/account#sign-out-everywhere": {
+   "places": [
+    "settings/account#sign-out-everywhere"
+   ],
+   "label": "Account · Sign out everywhere (new)",
+   "kind": "new"
+  },
+  "new|settings/assistant/browser#form-sites": {
+   "places": [
+    "settings/assistant/browser#form-sites"
+   ],
+   "label": "Assistant › Browser · Form sites (new)",
+   "kind": "new"
+  },
+  "new|settings/assistant/cloud#claude-offline": {
+   "places": [
+    "settings/assistant/cloud#claude-offline"
+   ],
+   "label": "Cloud · Claude offline (new)",
+   "kind": "new"
+  },
+  "new|settings/assistant/local#engine-status-failed": {
+   "places": [
+    "settings/assistant/local#engine-status-failed"
+   ],
+   "label": "Local · Engine status failed (new)",
+   "kind": "new"
+  },
+  "new|settings/assistant/local/gemma-terms": {
+   "places": [
+    "settings/assistant/local/gemma-terms"
+   ],
+   "label": "Gemma terms (new)",
+   "kind": "new"
+  },
+  "new|settings/assistant/permissions#never-ask-open": {
+   "places": [
+    "settings/assistant/permissions#never-ask-open"
+   ],
+   "label": "Permissions · Never ask open (new)",
+   "kind": "new"
+  },
+  "new|settings/theme-new-chat": {
+   "places": [
+    "settings/theme-new-chat"
+   ],
+   "label": "Theme new chat (new)",
+   "kind": "new"
+  },
+  "new|settings/remote#save-failed": {
+   "places": [
+    "settings/remote#save-failed"
+   ],
+   "label": "Remote · Save failed (new)",
+   "kind": "new"
+  },
+  "new|dev/gate#login-expired": {
+   "places": [
+    "dev/gate#login-expired"
+   ],
+   "label": "Sign in from a browser · Login expired (new)",
+   "kind": "new"
+  },
+  "new|dev/gate#login-too-many": {
+   "places": [
+    "dev/gate#login-too-many"
+   ],
+   "label": "Sign in from a browser · Login too many (new)",
+   "kind": "new"
+  },
+  "new|dev/gate#tailscale": {
+   "places": [
+    "dev/gate#tailscale"
+   ],
+   "label": "Sign in from a browser · Tailscale (new)",
+   "kind": "new"
+  },
+  "new|settings/sync#folder-untrusted": {
+   "places": [
+    "settings/sync#folder-untrusted"
+   ],
+   "label": "Sync · Folder untrusted (new)",
+   "kind": "new"
+  },
+  "new|settings/sync#phone-additional-open": {
+   "places": [
+    "settings/sync#phone-additional-open"
+   ],
+   "label": "Sync · Phone additional open (new)",
+   "kind": "new"
+  },
+  "new|settings/sync#repo-public": {
+   "places": [
+    "settings/sync#repo-public"
+   ],
+   "label": "Sync · Repo public (new)",
+   "kind": "new"
+  },
+  "new|settings/sync#repo-unconfirmed": {
+   "places": [
+    "settings/sync#repo-unconfirmed"
+   ],
+   "label": "Sync · Repo unconfirmed (new)",
+   "kind": "new"
+  },
+  "new|chat/update#older": {
+   "places": [
+    "chat/update#older"
+   ],
+   "label": "Update · Older (new)",
+   "kind": "new"
+  },
+  "new|dev/buddy#chat-large": {
+   "places": [
+    "dev/buddy#chat-large"
+   ],
+   "label": "Buddy · Chat large (new)",
+   "kind": "new"
+  },
+  "new|dev/buddy#chat-question-large": {
+   "places": [
+    "dev/buddy#chat-question-large"
+   ],
+   "label": "Buddy · Chat question large (new)",
+   "kind": "new"
+  },
+  "new|dev/buddy#moods": {
+   "places": [
+    "dev/buddy#moods"
+   ],
+   "label": "Buddy · Moods (new)",
+   "kind": "new"
+  }
+ }
+}

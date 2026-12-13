@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Makes a small, pretend what-changed run (a handful of real screens, invented differences) so the Screens tab's
-Keep / Not this buttons can be built, tested and photographed without a 100-minute photo run.
-WHY (Destin, 2026-12-13): the tab's new buttons are UI he will see; a real run needs both releases photographed. The
+"""Makes a small, pretend what-changed run (a handful of real screens, invented differences) so the Screens tab and the
+release review deck can be built, tested and photographed without a 100-minute photo run.
+WHY (Destin, 2026-12-13): a real run needs both releases photographed. The
 pictures come from thumbs/ (real pictures of the screens); the "before" side is an altered copy, and the listed
 differences are invented. Never use it as evidence about the app.
 Usage: python3 sample_run.py <out folder>

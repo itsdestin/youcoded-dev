@@ -14,7 +14,7 @@
 // - `fingerprint` is a hash of the "after" pictures of the entry's places. If a picture is retaken and differs, the old
 //   answer stops counting: he answered a different picture.
 import { createHash } from 'node:crypto';
-import { existsSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 export const DECISIONS_FILE = 'decisions.json';
@@ -195,4 +195,32 @@ export function evaluate(run, { candidate } = {}) {
     if (notThis.length) problems.push({ kind: 'not-this', text: `${notThis.length} marked Not this (${upto(notThis)}). Fix it, make a new run, and answer again.` });
   }
   return { ok: problems.length === 0, problems, counts, run: ran };
+}
+
+// ---- Skipping the screen check (Destin, 2026-12-13: "i should have the option to skip the screen check altogether if i so choose")
+// A skip is HIS choice for one release, with his reason, written beside the run. It is not an override of a failure: nothing was
+// reviewed, and the check says so every time it passes this way.
+export const SKIP_FILE = 'screen-check-skipped.json';
+
+/** Record that Destin chose to skip the screen check for this run. `reason` is his, in his words, and is required. */
+export function recordSkip(run, { reason, candidate } = {}) {
+  const why = String(reason ?? '').replace(/[\u0000-\u001f]/g, ' ').trim().slice(0, 500);
+  if (!why) throw new Error('A skip needs his reason, in his words. Ask him why he is skipping the screen check.');
+  // WHY no run needed: he can choose to skip BEFORE the long photo run is made, which is the point of skipping
+  let ran = null;
+  try { ran = readRunInfo(run)?.after?.commit ?? readChanges(run).after?.commit ?? null; } catch { /* no run yet */ }
+  mkdirSync(run, { recursive: true });
+  const out = { skipped: true, reason: why, candidate: candidate ?? null, run: ran, skippedAt: new Date().toISOString() };
+  writeFileSync(join(run, SKIP_FILE), JSON.stringify(out, null, 1));
+  return out;
+}
+
+/** The recorded skip for this run, or null. With a candidate given, a skip recorded for a different one does not count. */
+export function readSkip(run, { candidate } = {}) {
+  try {
+    const d = JSON.parse(readFileSync(join(run, SKIP_FILE), 'utf8'));
+    if (!d.skipped || !d.reason) return null;
+    if (candidate && d.candidate && !(candidate.startsWith(d.candidate) || d.candidate.startsWith(candidate))) return null;
+    return d;
+  } catch { return null; }
 }

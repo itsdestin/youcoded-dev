@@ -1,0 +1,151 @@
+// The release review deck (review-deck.mjs): the slides it makes, how his answers become decisions.json, and the skip.
+// Run: node --test scripts/shoot/tests/what-changed-review-deck.test.mjs
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { buildSpec, collect, makeDeck, main as deckMain } from '../what-changed/review-deck.mjs';
+import { evaluate, readSkip } from '../what-changed/decisions.mjs';
+import { main as releaseCheck } from '../what-changed/release-check.mjs';
+
+// A pretend run: two changed screens, three new ones in one area. Entries are given by hand (the real ones come from the
+// Screens tab's page in a headless browser).
+function makeRun(commit = 'abc1234') {
+  const run = fs.mkdtempSync(path.join(os.tmpdir(), 'rd-run-'));
+  const screens = [];
+  for (const [name, status] of [['a/one', 'changed'], ['a/two', 'changed'], ['a/n1', 'new'], ['a/n2', 'new'], ['b/n3', 'new']]) {
+    for (const theme of ['meadow-mist', 'halftone-dimension']) {
+      const rel = `after/${name}/${theme}.png`;
+      fs.mkdirSync(path.dirname(path.join(run, rel)), { recursive: true });
+      fs.writeFileSync(path.join(run, rel), `${name}-${theme}`);
+      screens.push({ name, theme, status, after: rel, changes: status === 'changed' ? [{ kind: 'text', name: 'Save', oldText: 'Save', newText: 'Save now' }] : [] });
+    }
+  }
+  fs.writeFileSync(path.join(run, 'changes.json'), JSON.stringify({ before: { label: 'v1.3.4', commit: 'old' }, after: { label: 'b', commit }, generatedAt: 'g1', themes: ['meadow-mist', 'halftone-dimension'], screens }));
+  fs.writeFileSync(path.join(run, 'run.json'), JSON.stringify({ before: { commit: 'old' }, after: { commit } }));
+  return run;
+}
+const ENTRIES = [
+  { key: 'one|a/one', places: ['a/one'], names: ['One'], label: 'One', kind: 'change', area: 'Chat', name: 'One', rep: 'a/one', said: [['Words changed on a button', '“Save” is now “Save now”']] },
+  { key: 'wide|x|2', places: ['a/one', 'a/two'], names: ['One', 'A very long screen name that goes on and on'], label: 'New button', kind: 'change', area: 'Chat', name: 'One', rep: 'a/two', said: [['New button “Go”', 'Not there in 1.3.4.'], ['New text “Hi”', 'Not there in 1.3.4.']] },
+  { key: 'new|a/n1', places: ['a/n1'], names: ['N1'], label: 'N1 (new)', kind: 'new', area: 'Settings', name: 'N1', said: [['x', '']] },
+  { key: 'new|a/n2', places: ['a/n2'], names: ['N2'], label: 'N2 (new)', kind: 'new', area: 'Settings', name: 'N2', said: [['x', '']] },
+  { key: 'new|b/n3', places: ['b/n3'], names: ['N3'], label: 'N3 (new)', kind: 'new', area: 'Social', name: 'N3', said: [['x', '']] },
+];
+const spec = (entries = ENTRIES, run = '/r') => buildSpec(entries, { runDir: run, specDir: path.join(run, 'release-review'), themes: ['meadow-mist', 'halftone-dimension'], release: '1.3.4', runName: 'r' });
+
+test('one slide per changed entry, Keep / Not this, the tab\'s own picture, other places named in six words at most', () => {
+  const { spec: s, map } = spec();
+  const c = s.steps.filter((x) => x.id.startsWith('C-'));
+  assert.equal(c.length, 2);
+  assert.equal(c[0].yes, 'Keep'); assert.equal(c[0].no, 'Not this');
+  assert.equal(c[1].crop, 'a/two', 'uses the picture the Screens tab shows for the change');
+  assert.deepEqual(c[1].alsoChanges, ['A very long screen name that']);
+  assert.ok(c[1].alsoChanges.every((n) => n.split(' ').length <= 6));
+  assert.doesNotMatch(c[1].changed, /Not there in/, 'the same tail is not repeated for every part');
+  assert.deepEqual(map['C-1'].keys, ['one|a/one']);
+  assert.deepEqual(s.themes, ['meadow-mist', 'halftone-dimension']);
+  assert.match(s.runs.after, /after$/);
+});
+
+test('new screens: one slide per area with every entry of the area behind its one answer', () => {
+  const { spec: s, map, counts } = spec();
+  const n = s.steps.filter((x) => x.id.startsWith('N-'));
+  assert.equal(n.length, 2);
+  assert.equal(n[0].yes, 'Keep all');
+  assert.equal(n[0].new, true);
+  assert.deepEqual(n[0].runs, ['after']);
+  assert.equal(n[0].crop.length, 2, 'both new Settings screens in one picture');
+  assert.equal(typeof n[1].crop, 'string', 'a single new screen is a single picture');
+  assert.deepEqual(map['N-1'].keys, ['new|a/n1', 'new|a/n2']);
+  assert.equal(counts.fresh, 3);
+});
+
+test('a big area draws a spread of pictures but its one answer still covers all of it', () => {
+  const many = Array.from({ length: 30 }, (_, i) => ({ key: `new|s/${i}`, places: [`s/${i}`], names: [`S${i}`], label: `S${i} (new)`, kind: 'new', area: 'Chat', name: `S${i}`, said: [['', '']] }));
+  const { spec: s, map } = spec(many);
+  assert.equal(s.steps[0].crop.length, 4);
+  assert.match(s.steps[0].changed, /30 screens in Chat/);
+  assert.equal(s.steps[0].alsoChanges.length, 13);
+  assert.equal(map['N-1'].keys.length, 30);
+});
+
+async function deckFor(run) {
+  const out = path.join(run, 'release-review');
+  const d = await makeDeck(run, { entries: ENTRIES, out });
+  return { out, specFile: d.specFile };
+}
+const answers = (a, submitted = true) => ({ deck: 'k', submitted: submitted ? 'now' : undefined, answers: a });
+
+test('his answers become decisions.json and the release check passes only when every slide is Keep', async () => {
+  const run = makeRun();
+  const { out } = await deckFor(run);
+  const f = path.join(out, 'release-review.answers.json');
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-1': { v: 'yes' }, 'C-2': { v: 'yes' }, 'N-1': { v: 'yes' } })));
+  const r = collect(f);
+  assert.equal(r.kept, 4); // one + wide + the two Settings screens
+  assert.equal(r.unanswered.length, 1); // Social not answered
+  const log = []; const o = { log: (x) => log.push(x), error: (x) => log.push(x) };
+  assert.equal(releaseCheck([run], o), 1, 'an unanswered slide still blocks');
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-1': { v: 'yes' }, 'C-2': { v: 'yes' }, 'N-1': { v: 'yes' }, 'N-2': { v: 'yes', note: 'looks right' } })));
+  collect(f);
+  assert.equal(releaseCheck([run, '--candidate', 'abc1234'], o), 0, log.join('\n'));
+});
+
+test('No and Other mark the whole slide Not this, a note rides along, and the check blocks', async () => {
+  const run = makeRun();
+  const { out } = await deckFor(run);
+  const f = path.join(out, 'release-review.answers.json');
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-1': { v: 'yes' }, 'C-2': { v: 'other', note: 'wrong colour' }, 'N-1': { v: 'no', note: 'half of these are broken' }, 'N-2': { v: 'yes' } })));
+  const r = collect(f);
+  assert.equal(r.notThis, 3);
+  const e = evaluate(run);
+  assert.equal(e.counts.notThis, 3);
+  assert.ok(e.problems.some((p) => p.kind === 'not-this' && /wrong colour/.test(p.text)));
+});
+
+test('answers that are not submitted, or belong to another run, are refused', async () => {
+  const run = makeRun();
+  const { out } = await deckFor(run);
+  const f = path.join(out, 'release-review.answers.json');
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-1': { v: 'yes' } }, false)));
+  assert.throws(() => collect(f), /not pressed Submit/);
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-1': { v: 'yes' } })));
+  assert.throws(() => collect(f, { run: makeRun() }), /belong to the run/);
+  assert.throws(() => collect(path.join(os.tmpdir(), 'nope.answers.json')), /ENOENT|no such file/i);
+});
+
+test('the deck refuses a run made for other code, and a slide id the deck never had files nothing', async () => {
+  const run = makeRun('abc1234');
+  await assert.rejects(makeDeck(run, { entries: ENTRIES, candidate: 'ffff000', out: path.join(run, 'x') }), /not this release's code/);
+  const { out } = await deckFor(run);
+  const f = path.join(out, 'release-review.answers.json');
+  fs.writeFileSync(f, JSON.stringify(answers({ 'C-99': { v: 'yes' } })));
+  const r = collect(f);
+  assert.equal(r.kept, 0);
+  assert.equal(evaluate(run).ok, false);
+});
+
+test('skip: needs his reason, passes, is remembered, and does not cover another release', () => {
+  const run = makeRun();
+  const log = []; const o = { log: (x) => log.push(x), error: (x) => log.push(x) };
+  assert.equal(releaseCheck([run, '--candidate', 'abc1234'], o), 1, 'unreviewed blocks');
+  assert.equal(releaseCheck([run, '--skip', '   '], o), 2, 'no reason, no skip');
+  assert.equal(releaseCheck([run, '--candidate', 'abc1234', '--skip', 'small fix, no screens touched'], o), 0);
+  assert.match(log.join('\n'), /SKIPPED by Destin's choice[\s\S]*small fix, no screens touched/);
+  assert.equal(readSkip(run).reason, 'small fix, no screens touched');
+  assert.equal(releaseCheck([run, '--candidate', 'abc1234'], o), 0, 'a later check passes the same way');
+  assert.equal(releaseCheck([run, '--candidate', 'zzz9999'], o), 1, 'another candidate is not covered');
+});
+
+test('skip works before any run exists', () => {
+  const run = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'rd-none-')), 'not-yet');
+  const o = { log() {}, error() {} };
+  assert.equal(releaseCheck([run, '--skip', 'no time'], o), 0);
+  assert.equal(releaseCheck([run], o), 0);
+});
+
+test('command line: no arguments is a usage error', async () => {
+  assert.equal(await deckMain([], { log() {}, error() {} }), 2);
+});

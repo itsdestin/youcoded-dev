@@ -1,5 +1,6 @@
 #!/usr/bin/env node
-// answer.mjs — open the Screens tab on a what-changed run so Destin can answer Keep / Not this. One command.
+// answer.mjs — open the Screens tab on a what-changed run so Destin can LOOK at the changes. One command.
+// (Answering Keep / Not this is a separate surface: review-deck.mjs makes the release review deck.)
 //
 //   node scripts/shoot/what-changed/answer.mjs [<run folder>] [--port 0]
 //
@@ -12,7 +13,6 @@ import { existsSync, readdirSync, statSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeServer } from '../../manage.mjs';
-import { loadForBoard } from './decisions.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WS = resolve(HERE, '..', '..', '..');
@@ -43,12 +43,10 @@ function main() {
   const run = given ? resolve(given) : newestRun();
   if (!run || !existsSync(join(run, 'changes.json'))) { console.error('No what-changed run found. Make one first: node scripts/shoot/what-changed.mjs --since <last release tag> --after <candidate checkout>'); process.exit(2); }
   try { if (prepareBoard(run)) console.log('[answer] prepared the board for this run'); } catch (e) { console.error(String(e.message || e)); process.exit(2); }
-  // WHY no git: this server only reads the run and writes <run>/decisions.json; it must not touch cards or master
+  // WHY no git: this server only reads the run; it must not touch cards or master
   const srv = makeServer(WS, { useGit: false, tidy: false, changes: run });
   srv.listen(port, '127.0.0.1', () => {
-    let line = '';
-    try { const d = loadForBoard(run); line = d.total ? ` (${Object.keys(d.answers).length} of ${d.total} already answered)` : ''; } catch { /* first look: nothing yet */ }
-    console.log(`[answer] run ${run}${line}\n[answer] Open this link, then press Keep or Not this on each change. Stop with Ctrl+C.\nhttp://127.0.0.1:${srv.address().port}/?answer=1`);
+    console.log(`[answer] run ${run}\n[answer] Open this link to look at what changed (no answer buttons here; the release review deck takes his answers). Stop with Ctrl+C.\nhttp://127.0.0.1:${srv.address().port}/?answer=1`);
   });
 }
 

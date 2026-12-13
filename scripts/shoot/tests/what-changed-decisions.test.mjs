@@ -1,4 +1,4 @@
-// Keep / Not this: the save path (decisions.mjs + the board's /api/decisions route) and the release check.
+// Keep / Not this: the saved answers (decisions.mjs) and the release check; the Screens tab must NOT carry the buttons.
 // Run: node --test scripts/shoot/tests/what-changed-decisions.test.mjs
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -7,7 +7,6 @@ import os from 'node:os';
 import path from 'node:path';
 import { applyUpdate, evaluate, loadForBoard } from '../what-changed/decisions.mjs';
 import { main as releaseCheck } from '../what-changed/release-check.mjs';
-import { makeServer } from '../../manage.mjs';
 
 // A pretend run: two changed screens, one new, one not photographed, one the same. Pictures are plain bytes: only their
 // hash matters here.
@@ -146,27 +145,7 @@ test('the command exits 0 only when passing, 1 when blocked, 2 when it cannot re
   assert.equal(releaseCheck([], out), 2);
 });
 
-test('the board saves through POST /api/decisions, refuses other pages, and has nothing to save without a run', async () => {
-  const run = makeRun();
-  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'dec-root-'));
-  const srv = makeServer(root, { useGit: false, changes: run });
-  await new Promise((r) => srv.listen(0, '127.0.0.1', r));
-  const base = `http://127.0.0.1:${srv.address().port}`;
-  try {
-    const post = (body, headers = {}) => fetch(base + '/api/decisions', { method: 'POST', headers: { 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
-    assert.equal((await post({ required: REQUIRED })).status, 200);
-    const saved = await (await post({ answer: { key: 'new|a/new', verdict: 'not-this', note: 'wrong list' } })).json();
-    assert.equal(saved.answers['new|a/new'].note, 'wrong list');
-    assert.equal((await (await fetch(base + '/api/decisions')).json()).total, 3);
-    assert.equal((await post({ answer: { key: 'zzz', verdict: 'keep' } })).status, 400);
-    assert.equal((await post({ answer: { key: 'new|a/new', verdict: 'keep' } }, { origin: 'http://evil.example' })).status, 403);
-  } finally { srv.close(); }
-  const bare = makeServer(root, { useGit: false });
-  await new Promise((r) => bare.listen(0, '127.0.0.1', r));
-  try { assert.equal((await fetch(`http://127.0.0.1:${bare.address().port}/api/decisions`)).status, 404); } finally { bare.close(); }
-});
-
-test('the Screens tab built from a run carries the buttons, the count and the "Not answered" pill', async () => {
+test('the Screens tab carries no answer buttons, count or "Not answered" pill (his day-to-day screen stays a place to look)', async () => {
   const { execFileSync } = await import('node:child_process');
   const { buildPage } = await import('../../manage.mjs');
   const ws = path.resolve(import.meta.dirname, '..', '..', '..');
@@ -174,10 +153,8 @@ test('the Screens tab built from a run carries the buttons, the count and the "N
   execFileSync('python3', [path.join(ws, 'pages/work-board/renderer/sample_run.py'), run], { stdio: 'pipe' });
   execFileSync('python3', [path.join(ws, 'pages/work-board/renderer/make_changes.py'), run], { stdio: 'pipe' });
   const page = buildPage(ws, { release: { ok: false, reason: 'test' }, checks: { failed: [], unknown: 0 }, changes: path.join(run, 'board') });
-  assert.match(page, /id="dkeep"/);
-  assert.match(page, />Keep<\/button>/);
-  assert.match(page, />Not this<\/button>/);
-  assert.match(page, /answered\$\{dp\.not/); // "N of M answered"
-  assert.match(page, /data-f="todo"[^>]*hidden>Not answered/);
-  assert.match(page, /\/api\/decisions/);
+  // WHY (Destin, 2026-12-13: "i dont want an always-on keep button on each screens page"): answering lives in the release review deck
+  assert.doesNotMatch(page, /id="dkeep"|id="dnot"|>Keep<\/button>|>Not this<\/button>/);
+  assert.doesNotMatch(page, /answered\$\{|data-f="todo"|Not answered|\/api\/decisions/);
+  assert.match(page, /id="release-entries"|release-entries/); // the list the deck is made from
 });

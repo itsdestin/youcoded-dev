@@ -232,33 +232,32 @@ compares every shipping screen at the last release with the current code (`--hel
    pictures (flicker) are dropped.
 
 `--compare-only <run>` redoes just the comparison (reusing the repeat pictures). **To look at a run:**
-`node scripts/shoot/what-changed/answer.mjs [<run>]` (below) does the next two steps for you. By hand:
+`node scripts/shoot/what-changed/answer.mjs [<run>]` does the next two steps for you. By hand:
 `python3 pages/work-board/renderer/make_changes.py <run>`, then `node scripts/manage.mjs --no-git --changes <run>`; the
 work board's Screens tab then has "Changed since <release>" and "New since <release>" filters, and each picture's
 popup compares both sides. Restart `manage.mjs` after rebuilding, or it keeps serving the old page. A state marked
 `newIn: 'after'` in the screen list needs a one-sentence "what to look for" in `screens/whats-new.ts` (a test enforces
 it); the board shows it. Remove the release checkout with `git -C youcoded worktree remove --force scratch/release-<tag>`.
 
-### Answering Keep / Not this (Destin, 2026-11-02, 2026-11-12, 2026-12-13)
+### The release review: Keep / Not this, or skip (Destin, 2026-11-02, 2026-11-12, 2026-12-13)
 
-Before each release, every screen that changed since the last release needs an answer from Destin, in both themes,
-and the release waits until every one is answered. In plain words:
+The Screens tab is for looking; it has no answer buttons. The release review is its own review deck. In plain words:
 
-1. Someone (the assistant, in the release steps) makes the run, then runs `node scripts/shoot/what-changed/answer.mjs`.
-   With no folder it takes the newest run in `scratch/what-changed/`. It prepares the run for the board when needed
-   and prints one link (`http://127.0.0.1:<port>/?answer=1`). It opens nothing by itself; paste the link in a browser.
-   (The installed work board inside the app cannot show a run yet, so this link is the way.)
-2. The page opens on the Screens tab, already on "Changed since <release>". Each tile is one change, said once in
-   words, even when it shows in many places; "New since" holds the new screens. Open a tile, compare the two
-   pictures, press **Keep** or **Not this** (optionally say what is wrong first). The next change still waiting opens by itself.
-3. The line at the top says "N of M answered" and how many pictures were not taken. "Not answered" shows only what is left.
-   Close the page whenever; answers are saved as you press, and opening the link again resumes.
-4. The release step runs `node scripts/shoot/what-changed/release-check.mjs <run> --candidate <commit>`. It exits
-   non-zero, naming what is left, when: the run is for other code, a picture was not taken, any change is unanswered
-   or its picture changed since it was answered, or anything is marked Not this. "Not this" means fix, make a new run,
-   answer again. Only Destin's written override in the release skill's `release-overrides.md` lets a failure through.
+1. The assistant first asks "Review the changed screens, or skip the screen check?" (release skill, step 6).
+2. **Review:** after the run is made, `node scripts/shoot/what-changed/review-deck.mjs <run> --candidate <commit>` writes
+   and builds `<run>/release-review/release-review.json`: one slide per changed screen (both looks, before and after,
+   Keep / Not this; a change that shows in many places is one slide naming the others) and one slide per AREA of
+   brand-new screens (Keep all / Not this, or Other with a note, flags the whole area). It is served like every deck.
+   The list of slides comes from the run (the Screens tab's own grouping), never from a client.
+3. After he submits, `review-deck.mjs --collect <the deck's answers file>` writes `<run>/decisions.json`
+   (Keep = keep; Not this and Other = Not this; a slide left unanswered stays unanswered).
+4. `node scripts/shoot/what-changed/release-check.mjs <run> --candidate <commit>` exits non-zero, naming what is left, when:
+   the run is for other code, a picture was not taken, anything is unanswered or its picture changed since, or anything is
+   marked Not this. Only Destin's written override in the release skill's `release-overrides.md` lets a failure through.
+5. **Skip:** `release-check.mjs <run> --candidate <commit> --skip "<his reason>"` records his choice and reason in
+   `<run>/screen-check-skipped.json` and exits 0; later checks of the same run pass the same way and say so.
 
 Answers live in `<run>/decisions.json` (format: `what-changed/FORMAT.md`); a new run starts with none. Code:
-`what-changed/decisions.mjs` (shared by the board's save route in `scripts/manage.mjs` and the check); tests:
-`tests/what-changed-decisions.test.mjs`. `pages/work-board/renderer/sample_run.py <folder>` makes a pretend run (real
-pictures, invented differences) for building or photographing this page; never evidence about the app.
+`what-changed/review-deck.mjs` and `what-changed/decisions.mjs` (shared with the check); tests:
+`tests/what-changed-review-deck.test.mjs`, `tests/what-changed-decisions.test.mjs`. `pages/work-board/renderer/sample_run.py
+<folder>` makes a pretend run (real pictures, invented differences) for building or photographing; never evidence about the app.

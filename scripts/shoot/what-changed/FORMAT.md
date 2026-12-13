@@ -5,8 +5,8 @@ The contract between the three parts of "What changed since last release": the *
 `changes.json` and the highlight pictures) and the **viewer**: the work board's Screens tab (`pages/work-board/renderer/make_changes.py <run>` turns a
 run into `<run>/board/`; `node scripts/manage.mjs --changes <run>` shows it — Destin, 2026-11-04: the comparison
 lives in the existing Screens tab and its picture popup, not a page of its own). The older stand-alone viewer
-(`viewer/`, `serve.mjs`) was deleted 2026-12-13 with Destin's yes; it stays in git history. Keep / Not this came back in the Screens tab
-the same day (see `decisions.json` below).
+(`viewer/`, `serve.mjs`) was deleted 2026-12-13 with Destin's yes; it stays in git history. Keep / Not this is answered on the release review deck
+(`review-deck.mjs`), not on the Screens tab (see `decisions.json` below).
 Change this file first when a part needs a new field.
 
 ## Folder
@@ -110,7 +110,7 @@ clipped or fully covered. Text inside a control belongs to the control (`text`),
   names (a name such as `chat` holds many situations, `chat#…`), so its numbers are smaller than `changes.json`'s
   picture counts.
 
-## `decisions.json` (Destin's answers; written by the board's save route, read by `release-check.mjs`)
+## `decisions.json` (Destin's answers; written by `review-deck.mjs --collect`, read by `release-check.mjs`)
 
 ```json
 {
@@ -120,9 +120,10 @@ clipped or fully covered. Text inside a control belongs to the control (`text`),
 }
 ```
 
-- A key is one entry on the Screens tab: one change (it may show in many places: `places` lists them) or one new situation.
-  The tab works the list out (it alone knows which differences are too small to ask about) and sends it as `required` each
-  time it opens the run; screens that differ but are in no key are counted as "too small to see", not asked.
+- A key is one entry on the Screens tab's list: one change (it may show in many places: `places` lists them) or one new
+  situation. `review-deck.mjs` reads the list from that page (`?entries=1`; it alone knows which differences are too small to
+  ask about) and `--collect` writes it as `required`; screens that differ but are in no key are counted as "too small to see", not asked.
 - `fingerprint` hashes the "after" pictures and statuses of the key's places in every theme. A retaken, different picture
   makes its answer count as unanswered. `required` is ignored when its `generatedAt` is not the run's (the run was compared again).
-- One answer covers both themes. A new run folder has no `decisions.json`.
+- One answer covers both themes. A new run folder has no `decisions.json`. A slide for a whole area of new screens answers every key in it.
+- `screen-check-skipped.json` (`{skipped, reason, candidate, run, skippedAt}`) is his choice to skip the check for this release, written by `release-check.mjs --skip "<reason>"`.

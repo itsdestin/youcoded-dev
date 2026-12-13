@@ -27,7 +27,6 @@ import { execFile, execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import os from 'node:os';
 import { releaseFacts } from './release-view.mjs';
-import { loadForBoard, applyUpdate } from './shoot/what-changed/decisions.mjs';
 import { loadLines } from './release-lines.mjs';
 import { checkFacts, CHECK_GH_CALLS } from './check-alerts.mjs';
 import { loadCards, neededBy, setStage, deleteCards, combineCards, STAGES, STAGE_WORD, SHIPPED } from './cards.mjs';
@@ -293,13 +292,6 @@ export function makeServer(root, { useGit = true, tidy = false, changes = null }
         if (!file.startsWith(path.resolve(base) + path.sep) || !fs.existsSync(file) || !fs.statSync(file).isFile()) return send(404, { error: 'Not found.' });
         res.writeHead(200, { 'content-type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'cache-control': 'max-age=3600' });
         return fs.createReadStream(file).pipe(res);
-      }
-      // WHY here and before the cards branch (Destin, 2026-12-13: every changed screen gets Keep / Not this and the release
-      // waits): the Screens tab saves its answers into the run folder (decisions.json), never into the cards or git.
-      if (req.url === '/api/decisions') {
-        if (!changes) return send(404, { error: 'No run is open. Start the board with a what-changed run (scripts/shoot/what-changed/answer.mjs).' });
-        if (req.method === 'GET') return send(200, loadForBoard(changes));
-        if (req.method === 'POST') return send(200, applyUpdate(changes, await readBody(req)));
       }
       if (req.method === 'GET' && req.url === '/api/cards') { if (useGit) pull(root); return send(200, cardsPayload(root)); }
       if (req.method !== 'POST') return send(404, { error: 'Not found.' });
