@@ -4,7 +4,7 @@
  "tag": "feature",
  "out": "media-creation.html",
  "grows": true,
- "stage": "design",
+ "stage": "before",
  "retired": {},
  "steps": [
   {
@@ -1112,8 +1112,6 @@
      }
     }
    ],
-   "reopened": "You picked the middle depth and asked for tighter spacing above and below inside the chip.",
-   "reframed": "The chip you picked, at three heights, photographed in the real chat.",
    "resolved": "Settled: the chip sits across the reply's top outline at the right, the outline through its upper third, 20 pixels tall (Shorter)."
   },
   {
@@ -1486,6 +1484,510 @@
       "problem": "None found.",
       "change": "Nothing."
      }
+    }
+   ]
+  },
+  {
+   "id": "PB-asked",
+   "page": "What you asked for, and what you'll get",
+   "intro": "One row per thing you asked for, in your own words.",
+   "stage": "before"
+  },
+  {
+   "id": "WB-asked",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "What you asked for, and what you'll get",
+   "calls": [
+    {
+     "id": "all-together",
+     "call": "Pictures, read-aloud and video are designed and built as one piece of work.",
+     "why": "They share the approval card, the spending limit and the file boxes.",
+     "decided": "part of me feels it may make more sense to plan/build all of these things together"
+    },
+    {
+     "id": "any-chat",
+     "call": "Any ordinary chat can make a picture, sound or video with a service you already connected. Claude Code chats included.",
+     "why": "No separate screen to go to.",
+     "decided": "a normal model/session should have the capacity to create images/video/audio snippets using the openrouter/claude/openai/other api keys/accounts connected by user"
+    },
+    {
+     "id": "ask-first",
+     "call": "The assistant offers a paid picture, sound or video only when you clearly ask, and suggests free ways where they fit (drawn with code, an SVG, Blender), with pros and cons.",
+     "why": "Written into the assistant's standing instructions.",
+     "decided": "intruct never to use these generation tools without cle.ar/direct confirmation from user and also offer alternatives like programmatic generation, svgs, blender"
+    },
+    {
+     "id": "studio",
+     "call": "A separate studio for making pictures, video and sound is an idea for later, not part of this.",
+     "why": "Filed as its own card.",
+     "decided": "i also think it could eventually be very useful to have a separate image/video studio mode of some sort? but that can just be an idea/card for now"
+    },
+    {
+     "id": "full-auto",
+     "call": "In Full Auto there is no card, but the first paid request in a chat goes back to the assistant with your check-in question; it goes ahead only after checking with you.",
+     "why": "Your sentence, word for word, is what the assistant receives.",
+     "decided": "i think the first image call in full auto should bounce back to the model with \"Has the user explicitly approved the use of image/video/audio generation tools…\""
+    },
+    {
+     "id": "allow-chat",
+     "call": "The approval card has Allow for this chat. After that, the chat's spending limit is the only check.",
+     "why": "So a run of pictures does not need a press each time.",
+     "decided": "i definitely wnat to have an \"allow for this session\" option for images. our 5$ limit should cover everything else."
+    },
+    {
+     "id": "limit",
+     "call": "Every chat starts with five dollars for pictures, sound and video together. Past it, a card offers a higher limit for that chat in five dollar steps. The limit and what was spent survive restarts.",
+     "why": "Spending is counted per chat and saved with it.",
+     "decided": "i think every session should start with a 5$ total expenditure limit across image/video/voice (\"generative tools\")…this limit (and amount expended so far) should persist across restarts"
+    },
+    {
+     "id": "limit-words",
+     "call": "The limit card says: This chat has reached its $5 spending limit for image, video, and audio generation.",
+     "why": "Your sentence.",
+     "decided": "This chat has reached it's 5$ spending limit for image, video, and audio generation."
+    },
+    {
+     "id": "label",
+     "call": "Every made file carries a label saying it was made by AI, by which maker and when, readable by other apps and searchable.",
+     "why": "Written inside the file itself, so it travels with it.",
+     "decided": "include a readable tag of some sort that stays attached to each photo indicating it was generated (and with what model)"
+    },
+    {
+     "id": "folder",
+     "call": "Made files go in a folder named Generated Content inside the project.",
+     "why": "Your name for it.",
+     "decided": "\"Generated Content\""
+    },
+    {
+     "id": "chatgpt",
+     "call": "On a ChatGPT plan only, the card says the plan's pictures are on chatgpt.com and a paid picture service is needed here.",
+     "why": "A plan sign-in cannot pay for pictures in the app.",
+     "decided": "the card should also probably let them know they can use chatgpt web for images using their plan"
+    },
+    {
+     "id": "claude-code-none",
+     "call": "A chat with no picture service and not on a ChatGPT plan, Claude Code included, says a paid picture service is needed, with a button to connect one. Only one of the two messages can appear.",
+     "why": "The app knows what each chat runs on.",
+     "decided": "what do we show in claude code sessions that try to generate images without a provider connected?"
+    },
+    {
+     "id": "native-card",
+     "call": "The approval card is the app's normal permission card: maker and price in its top line, Decline, Allow for this chat and Approve in the usual places, no orange.",
+     "why": "Same as every other permission card, on every theme.",
+     "decided": "i dont like it. just use normal approval card styling."
+    },
+    {
+     "id": "full-size",
+     "call": "A finished picture always shows full size in the chat first, with a file box under it.",
+     "why": "Never only a small file card.",
+     "decided": "generated images should always default to fully rendering in the chat window instead of showing as a file chip"
+    },
+    {
+     "id": "picture-menu",
+     "call": "Right-clicking a picture opens the app's menu: Copy image, Save image as, Open file, View in folder, Ask about this. A long press does the same on a phone.",
+     "why": "The same menu the app uses elsewhere.",
+     "decided": "we'll definitely need a right-click menu on images that offers copy/save/etc."
+    },
+    {
+     "id": "video",
+     "call": "A video shows a one-line progress box with Stop while it is made, then a small card with its first frame that opens in your computer's video player.",
+     "why": "It never plays inside the chat.",
+     "decided": "i like the in-progress card from option A, but prefer the completion card from b"
+    },
+    {
+     "id": "same-buttons",
+     "call": "Pictures, sound and video all end in the same box with the same Open and View in folder buttons.",
+     "why": "One look for every made file.",
+     "decided": "don't love the inconsistency of offering folder/other buttons for some cards like image/sound but not others."
+    },
+    {
+     "id": "sound",
+     "call": "A sound shows in its own box inside the message: play and pause, a simple wave that fills as it plays, and the time. Your own recordings look the same.",
+     "why": "Two tight lines, as you picked.",
+     "decided": "i was envisioning the sound card in its own distinct container within the chat bubble instead of being bare in the bubble."
+    },
+    {
+     "id": "read-menu",
+     "call": "Every message, yours and the assistant's, has Read aloud in its right-click menu.",
+     "why": "On a phone, a long press opens the same menu.",
+     "decided": "I want that to show up in a like right click menu. on all messages."
+    },
+    {
+     "id": "voices",
+     "call": "Read aloud uses a free built-in voice; a setting card beside Session naming swaps it for a cloud voice paid with your key. The built-in voice downloads the first time you use it.",
+     "why": "Like how session naming offers a plain way and an AI way.",
+     "decided": "we should also add a \"dumb\" (but still modern and pleasant) tts engine built into the app, with a setting that lets users swap for a fancier cloud voice"
+    },
+    {
+     "id": "reading-chip",
+     "call": "While a message is read, it is outlined in your theme's colour, with a small Reading chip (Pause, Stop) across its top outline at the right, 20 pixels tall.",
+     "why": "Refined over several rounds, never moved.",
+     "decided": "more like b with tighter pill spacing vertically"
+    },
+    {
+     "id": "mic",
+     "call": "The microphone gets a small menu: Speech to text (as today) or Attach a recording.",
+     "why": "Your two names for them.",
+     "decided": "speech to text or attach a recording"
+    },
+    {
+     "id": "recording-models",
+     "call": "When a chat's model cannot hear sound, it gets a written copy of your recording; the recording still plays in your message.",
+     "why": "Most models take only text.",
+     "decided": "we will need to be quite thoughtful about ux here, especially when utilizing models that may not accept native audio input"
+    },
+    {
+     "id": "services",
+     "call": "Pictures, sound and video use OpenRouter, or an OpenAI or Google key you already added; the key you chat with also pays.",
+     "why": "Every paid item still waits for your Approve or the limit.",
+     "decided": "picked “OpenRouter plus keys” and “Same key”"
+    },
+    {
+     "id": "price",
+     "call": "The card shows an estimate before (about $0.04), and the real cost under the finished item.",
+     "why": "If no estimate exists it says price unknown, never free.",
+     "decided": "picked “Estimate, then real cost”"
+    },
+    {
+     "id": "no-comfy",
+     "call": "No ComfyUI connection in this version.",
+     "why": "Waits for the app's own free engine.",
+     "decided": "part of me almost feels like we should just skip it"
+    },
+    {
+     "id": "github",
+     "call": "The person on GitHub who asked for this gets a reply when it ships.",
+     "why": "As you picked; nothing is posted before then.",
+     "decided": "picked “Reply on release”"
+    }
+   ]
+  },
+  {
+   "id": "PB-screens",
+   "page": "Every screen that changes",
+   "intro": "Every approved design in one place. Click one to open it large.",
+   "stage": "before"
+  },
+  {
+   "id": "WB-screens",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Every screen that changes",
+   "calls": [
+    {
+     "id": "approval",
+     "call": "The approval card",
+     "why": "The normal permission card, maker and price in its top line.",
+     "picture": "pictures/design3-media-approval-b-header-light.png"
+    },
+    {
+     "id": "edit",
+     "call": "Changing a picture you attached",
+     "why": "A small copy of your picture under the request.",
+     "picture": "pictures/design3-media-approval-b-header-edit.png"
+    },
+    {
+     "id": "chatgpt-only",
+     "call": "ChatGPT plan only",
+     "why": "Points to chatgpt.com; nothing to approve.",
+     "picture": "pictures/design3-media-approval-b-header-chatgpt-only.png"
+    },
+    {
+     "id": "no-provider",
+     "call": "No picture service connected",
+     "why": "One button to connect one.",
+     "picture": "pictures/design3-media-approval-b-header-no-provider.png"
+    },
+    {
+     "id": "picture",
+     "call": "A finished picture",
+     "why": "Full width, the file box under it.",
+     "picture": "pictures/design2-media-picture-result-row.png"
+    },
+    {
+     "id": "picture-menu",
+     "call": "The picture's right-click menu",
+     "why": "Unchanged from what you approved.",
+     "picture": "pictures/design2-media-picture-result-menu.png"
+    },
+    {
+     "id": "sound",
+     "call": "A sound in a reply",
+     "why": "Its own box: play, wave, time.",
+     "picture": "pictures/design3-media-sound-card-a-two-lines.png"
+    },
+    {
+     "id": "sent",
+     "call": "A recording you sent",
+     "why": "The same box, in your message.",
+     "picture": "pictures/design-media-sound-card-sent.png"
+    },
+    {
+     "id": "video",
+     "call": "A video, being made and finished",
+     "why": "Progress with Stop, then the small card.",
+     "picture": "pictures/design4-media-video-card-making-then-small.png"
+    },
+    {
+     "id": "limit",
+     "call": "The spending limit card",
+     "why": "Your sentence, one line of choices.",
+     "picture": "pictures/design3-media-limit-card-ask-slim.png"
+    },
+    {
+     "id": "read-menu",
+     "call": "Read aloud in the message menu",
+     "why": "Unchanged from what you approved.",
+     "picture": "pictures/design5-media-read-aloud-menu.png"
+    },
+    {
+     "id": "first-voice",
+     "call": "The first Read aloud",
+     "why": "Downloads the built-in voice, then reads.",
+     "picture": "pictures/design5-media-read-aloud-first-time.png"
+    },
+    {
+     "id": "reading",
+     "call": "A message being read",
+     "why": "Outline and the Reading chip.",
+     "picture": "pictures/design15-media-read-aloud-h20.png"
+    },
+    {
+     "id": "voice-setting",
+     "call": "The voice setting",
+     "why": "A card beside Session naming.",
+     "picture": "pictures/design5-media-voice-setting-card.png"
+    },
+    {
+     "id": "mic-menu",
+     "call": "The microphone menu",
+     "why": "Speech to text or Attach a recording.",
+     "picture": "pictures/design5-media-send-recording-mic-menu.png"
+    },
+    {
+     "id": "phone",
+     "call": "At phone width",
+     "why": "The maker picker moves under the request.",
+     "picture": "pictures/design5-media-phone-adjusted.png"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "PB-behind",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen, in order.",
+   "stage": "before"
+  },
+  {
+   "id": "WB-behind",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "What happens when something is made",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "You ask for a picture. The assistant checks it is what you want and mentions free ways if they fit.",
+     "why": "Nothing is paid yet."
+    },
+    {
+     "id": "b2",
+     "call": "The approval card shows the maker, the estimate and the shape. You press Approve or Allow for this chat.",
+     "why": "In Full Auto, the first request goes back to the assistant to check with you first."
+    },
+    {
+     "id": "b3",
+     "call": "The app sends the request to the service with your key and waits.",
+     "why": "Your key never leaves your computer except to that service."
+    },
+    {
+     "id": "b4",
+     "call": "The file is saved in Generated Content with its AI label inside it, then shown in the chat with its real cost.",
+     "why": "A chat with no project saves to Pictures, then YouCoded."
+    },
+    {
+     "id": "b5",
+     "call": "The cost is added to the chat's total, saved on this computer. At five dollars the limit card appears.",
+     "why": "The total survives closing the app."
+    },
+    {
+     "id": "b6",
+     "call": "A video takes minutes. If the app closes meanwhile, it is fetched the next time you open that chat.",
+     "why": "The service has already been paid."
+    },
+    {
+     "id": "b7",
+     "call": "Read aloud with the built-in voice runs on your computer; nothing is sent. A cloud voice sends the message's words to that service and counts toward the limit.",
+     "why": "Nothing for you to do."
+    },
+    {
+     "id": "b8",
+     "call": "An attached recording is kept with your message. For a model that cannot hear sound, the built-in speech to text writes it out and the words go to the model.",
+     "why": "Nothing for you to do."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "PB-choices",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking.",
+   "stage": "before"
+  },
+  {
+   "id": "WB-choices",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "one-reading",
+     "call": "Only one message reads at a time; starting another stops the first.",
+     "why": "Two voices at once would be noise."
+    },
+    {
+     "id": "skip-code",
+     "call": "Read aloud skips code blocks and tables, and says so briefly.",
+     "why": "Read out, code is noise."
+    },
+    {
+     "id": "voice-size",
+     "call": "The built-in voice is a download of under 100 MB, kept until you remove it in Settings.",
+     "why": "Small enough to fetch in about a minute on most connections; the exact voice is picked during the build."
+    },
+    {
+     "id": "no-rows-label",
+     "call": "The AI label is read by other apps; the app itself does not add a filter for it yet.",
+     "why": "A search by maker can come with the studio idea."
+    },
+    {
+     "id": "cost-currency",
+     "call": "Costs show in US dollars, rounded to the cent.",
+     "why": "The services bill in dollars."
+    },
+    {
+     "id": "limit-scope",
+     "call": "The limit counts only pictures, sound and video, never ordinary chatting.",
+     "why": "Chatting has its own costs and settings."
+    }
+   ]
+  },
+  {
+   "id": "PB-checks",
+   "page": "Checks",
+   "intro": "Checks I suggest for the build. Switch any on or off.",
+   "stage": "before"
+  },
+  {
+   "id": "WB-checks",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Checks I suggest",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer reads the finished change.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "more": {
+      "does": "A reviewer who saw none of this conversation reads the changed files and this design, and lists what breaks a rule or could surprise you.",
+      "why": "Suggested on: this spends your money and saves files, so a mistake costs real money or clutters your project.",
+      "returns": "A status row and a plain list of what it found."
+     },
+     "check": "code-review"
+    },
+    {
+     "id": "trace",
+     "call": "Every row on the first page is traced to what was built.",
+     "why": "So nothing you asked for is quietly missing.",
+     "result": "run",
+     "more": {
+      "does": "After the build, each request row is matched to the screen or behaviour that delivers it, or marked dropped with why.",
+      "why": "Suggested on: this feature has over twenty requests across a month of rounds."
+     }
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compares the built screens to the approved pictures.",
+     "why": "Catches drift between design and build.",
+     "result": "run",
+     "more": {
+      "does": "A separate checker who did not build it looks at each approved picture and the built screen side by side.",
+      "why": "Suggested on: many small details were refined, like the chip's height."
+     }
+    },
+    {
+     "id": "gate",
+     "call": "The done gate.",
+     "why": "Confirms the finish line before anything is called done.",
+     "result": "run",
+     "more": {
+      "does": "An automatic check that you saw both walkthroughs, every request has a result, and you changed nothing in the last one.",
+      "why": "Always on; it is the finish line."
+     }
+    },
+    {
+     "id": "limit-test",
+     "call": "The spending limit holds across closing and reopening the app.",
+     "why": "Proof that the five dollars cannot be exceeded by a restart.",
+     "result": "run",
+     "more": {
+      "does": "An automatic test spends fake money in a chat, restarts, and checks the total and the limit card.",
+      "why": "Suggested on: the limit is what protects your money in Full Auto."
+     }
+    },
+    {
+     "id": "real-call",
+     "call": "One real picture made with a paid key.",
+     "why": "Proves the services actually answer.",
+     "result": "skip",
+     "more": {
+      "does": "Makes one real picture through OpenRouter on your key, about three cents.",
+      "why": "Off: it spends your money; I would ask you first. The fake services cover everything else."
+     }
+    },
+    {
+     "id": "ux",
+     "call": "An outside tester tries the feature with no help.",
+     "why": "Finds what confuses a newcomer.",
+     "result": "skip",
+     "more": {
+      "does": "A tester with no knowledge of the app tries to make a picture and read a message aloud, and reports where they got stuck.",
+      "why": "Off unless you want it; your design rounds already covered most of this."
+     }
+    }
+   ]
+  },
+  {
+   "id": "WB-left",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat where you ask for a picture, a sound or a video",
+   "headline": "Left for you to try after the build",
+   "calls": [
+    {
+     "id": "try-picture",
+     "call": "Make one picture with your own OpenRouter key and look at its cost and label.",
+     "why": "I cannot spend your money or see your real projects.",
+     "result": "todo"
+    },
+    {
+     "id": "try-voice",
+     "call": "Listen to the built-in voice reading a long reply.",
+     "why": "Only you can judge if it sounds pleasant.",
+     "result": "todo"
+    },
+    {
+     "id": "try-record",
+     "call": "Attach a recording in a chat with a model that cannot hear sound.",
+     "why": "Check the written copy matches what you said.",
+     "result": "todo"
     }
    ]
   }
