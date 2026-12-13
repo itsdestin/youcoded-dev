@@ -4,9 +4,11 @@
   "out": "lighter-effects.html",
   "grows": true,
   "tag": "feature",
-  "stage": "understanding",
+  "stage": "design",
   "rounds_before": 0,
-  "retired": {},
+  "retired": {
+    "U-1": "Replaced by your answer: Reduced effects makes everything solid, with no faked blur."
+  },
   "steps": [
     {
       "id": "P-1",
@@ -74,17 +76,6 @@
       "page": "Your plan, as I understand it",
       "intro": "What you asked for, in my words.",
       "stage": "understanding"
-    },
-    {
-      "id": "U-1",
-      "words": true,
-      "surface": "Appearance settings",
-      "path": "Settings, Appearance, Reduced effects",
-      "headline": "Reduced effects keeps a frosted look made the cheap way, instead of removing the blur.",
-      "changed": "Today Reduced effects removes the blur, so panels and bubbles turn see-through and the wallpaper shows sharp behind text. It would instead show the ready-made frosted picture with the usual tint.",
-      "notice": "Turning it on would barely change how the app looks, but it would be much lighter on a slow computer.",
-      "yes": "Holds",
-      "no": "Fails"
     },
     {
       "id": "U-2",
@@ -187,7 +178,8 @@
             "Opening a menu is slow on a weak computer, the moment you most want speed."
           ]
         }
-      ]
+      ],
+      "resolved": "Menus, popups and everything else become fully solid in Reduced effects, as you asked. The next page shows it."
     },
     {
       "id": "Q-3",
@@ -299,7 +291,8 @@
             "The small dust-behind-glass difference reaches everyone."
           ]
         }
-      ]
+      ],
+      "resolved": "No faked blur anywhere. Full effects are unchanged; Reduced effects is fully solid."
     },
     {
       "id": "Q-6",
@@ -359,7 +352,273 @@
       "problem": "I will draw two to four designs next. Anything you already picture saves a round.",
       "proposal": "Describe it in a sentence, for example where it appears or how big it is.",
       "answer": "words",
-      "prompt": "e.g. a small banner above the message box"
+      "prompt": "e.g. a small banner above the message box",
+      "resolved": "The three designs on the next page each reuse a notice the app already has, following the design guide."
+    },
+    {
+      "id": "P-4",
+      "page": "How Reduced effects looks",
+      "intro": "Panels, bubbles and popups become fully solid. Golden Sunbreak, real screenshots.",
+      "stage": "design"
+    },
+    {
+      "id": "D-1",
+      "words": true,
+      "surface": "Chat",
+      "path": "Any chat with Reduced effects on",
+      "headline": "Is this the solid look you meant for Reduced effects?",
+      "today": "Reduced effects removes the blur but keeps bubbles and panels see-through, so the wallpaper shows sharp behind the text.",
+      "checked": "Photographed both versions with the app's screenshot tool on 2026-12-12.",
+      "problem": "See-through panels without blur are harder to read, and you asked for fully solid instead.",
+      "proposal": "Bubbles, panels, the frame and popups use their own colour at full strength. The wallpaper still shows in the gaps between them.",
+      "options": [
+        {
+          "id": "solid",
+          "label": "Fully solid",
+          "recommended": true,
+          "summary": "Built and photographed.",
+          "picture": "pictures/reduced-solid.png",
+          "caption": "New: fully solid",
+          "pros": [
+            "Text sits on a plain colour, easiest to read.",
+            "Nothing behind needs frosting, so it is light on a slow computer."
+          ],
+          "cons": [
+            "Less of the theme's glassy look."
+          ]
+        },
+        {
+          "id": "today",
+          "label": "See-through, as today",
+          "summary": "For comparison.",
+          "picture": "pictures/reduced-today.png",
+          "caption": "Today's Reduced effects",
+          "pros": [
+            "More of the wallpaper visible."
+          ],
+          "cons": [
+            "Wallpaper detail shows sharp behind text."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-2",
+      "words": true,
+      "surface": "Chat",
+      "path": "Any chat with Reduced effects on",
+      "headline": "Should the wallpaper still show between the solid bubbles?",
+      "today": "In the picture above, the wallpaper shows in the gaps between bubbles and around the frame.",
+      "checked": "Seen in the screenshot of the built change on 2026-12-12.",
+      "problem": "You said everything fully solid; the gaps are the one place that could still go either way.",
+      "proposal": "Keep the wallpaper in the gaps. It never moves, so it costs nothing to draw.",
+      "options": [
+        {
+          "id": "keep",
+          "label": "Keep the wallpaper",
+          "recommended": true,
+          "summary": "As pictured.",
+          "picture": "pictures/reduced-solid.png",
+          "caption": "Wallpaper in the gaps",
+          "pros": [
+            "Your theme still looks like your theme.",
+            "No speed cost."
+          ],
+          "cons": [
+            "Not a completely plain screen."
+          ]
+        },
+        {
+          "id": "plain",
+          "label": "Plain background",
+          "summary": "The theme's background colour fills the gaps.",
+          "pros": [
+            "The calmest, plainest screen."
+          ],
+          "cons": [
+            "The theme loses its picture whenever Reduced effects is on."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-5",
+      "page": "The notice",
+      "intro": "Three designs, each built from a notice the app already has. The wording is a first draft; you edit it on the real screen at the end.",
+      "stage": "design"
+    },
+    {
+      "id": "D-3",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is drawing without a graphics chip",
+      "headline": "Which design should the lighter-effects notice use?",
+      "today": "There is no such notice. The app already has three kinds of notice that fit: a floating one above the message box (like the turned-off plugin notice), a thin strip inside the message box (like Connecting tools), and small windows (like Close session).",
+      "checked": "Read the design guide and photographed all three designs, built on this branch, on 2026-12-12.",
+      "problem": "The notice should be seen once at the right moment without getting in the way of the chat.",
+      "proposal": "The floating notice: it is the app's kind for something that needs you and is not about one chat.",
+      "options": [
+        {
+          "id": "floating",
+          "label": "Floating notice",
+          "recommended": true,
+          "picture": "pictures/offer-floating.png",
+          "caption": "Floating above the message box",
+          "reuse": {
+            "from": [
+              "The floating notice that waits until closed",
+              "Dismiss and filled-button order"
+            ],
+            "new": [
+              "The message and its two extra buttons"
+            ],
+            "note": "Same notice as the turned-off plugin heads-up."
+          },
+          "pros": [
+            "Same kind as other app-wide notices that need you.",
+            "Stays put until you choose, never covers a message."
+          ],
+          "cons": [
+            "Sits over the bottom of the chat until answered."
+          ]
+        },
+        {
+          "id": "band",
+          "label": "Strip in message box",
+          "picture": "pictures/offer-band.png",
+          "caption": "Strip inside the message box",
+          "reuse": {
+            "from": [
+              "The thin notice strip above the message box"
+            ],
+            "new": [
+              "The message and its buttons"
+            ],
+            "note": "Same strip as Connecting tools and a held-back send."
+          },
+          "pros": [
+            "Takes no room over the chat.",
+            "Familiar spot for status."
+          ],
+          "cons": [
+            "That strip is for news about one chat; this is about the whole app.",
+            "Shown in whichever chat is open."
+          ]
+        },
+        {
+          "id": "dialog",
+          "label": "Small window",
+          "picture": "pictures/offer-dialog.png",
+          "caption": "Small window, like Close session",
+          "reuse": {
+            "from": [
+              "The small window with a close button",
+              "Don't ask again switch beside the filled button"
+            ],
+            "new": [
+              "The title and message"
+            ],
+            "note": "Same window as Close session."
+          },
+          "pros": [
+            "Impossible to miss.",
+            "Room for a title."
+          ],
+          "cons": [
+            "Interrupts whatever you were doing.",
+            "Blurs the whole screen behind it, the slow thing we are avoiding."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "D-4",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is drawing without a graphics chip",
+      "headline": "How the notice and Reduced effects behave",
+      "calls": [
+        {
+          "id": "when",
+          "call": "The notice appears once, the first time in a launch that the app finds it is drawing without its graphics chip.",
+          "why": "Catches a Raspberry Pi at start and a chip reset mid-session.",
+          "more": {
+            "today": "Nothing tells you today.",
+            "problem": "Asking more than once a launch would nag.",
+            "change": "Once per launch at most."
+          }
+        },
+        {
+          "id": "dismiss",
+          "call": "Dismiss hides it until the next launch; it asks again then if there is still no graphics chip.",
+          "why": "Not now, rather than never.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "You may want to decide later.",
+            "change": "Dismiss means not this time."
+          }
+        },
+        {
+          "id": "never",
+          "call": "Don't ask again stops the notice for good. Reduced effects stays in Appearance settings.",
+          "why": "Your choice is remembered on this computer.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Some people want full effects regardless.",
+            "change": "One press turns the notice off forever."
+          }
+        },
+        {
+          "id": "turn-on",
+          "call": "Turn on lighter effects switches Reduced effects on at once, with no restart, and it stays on until you turn it off.",
+          "why": "Same setting as the switch in Appearance.",
+          "more": {
+            "today": "Reduced effects is only a switch in settings.",
+            "problem": "A restart would make the fix feel heavy.",
+            "change": "Takes effect immediately."
+          }
+        },
+        {
+          "id": "already",
+          "call": "The notice never appears when Reduced effects is already on.",
+          "why": "Nothing to offer.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Offering what is already on is noise.",
+            "change": "Skipped when it is on."
+          }
+        },
+        {
+          "id": "phones",
+          "call": "Phones and remote browsers never show it.",
+          "why": "They always draw with a graphics chip.",
+          "more": {
+            "today": "No notice exists.",
+            "problem": "Detection only works in the computer app.",
+            "change": "Computer app only."
+          }
+        },
+        {
+          "id": "terminal",
+          "call": "The terminal also becomes fully solid in Reduced effects.",
+          "why": "Today it is at least 80% solid over a wallpaper; this makes it match everything else.",
+          "more": {
+            "today": "The terminal is 80% solid over a wallpaper.",
+            "problem": "You asked for everything fully solid.",
+            "change": "100% solid under Reduced effects."
+          }
+        },
+        {
+          "id": "glow",
+          "call": "The update chip stops pulsing in Reduced effects but stays highlighted.",
+          "why": "Your answer on the first page.",
+          "more": {
+            "today": "It pulses 8 times a second whatever the setting.",
+            "problem": "On a slow computer that alone kept drawing busy.",
+            "change": "Still in Reduced effects."
+          }
+        }
+      ]
     }
   ]
 }
