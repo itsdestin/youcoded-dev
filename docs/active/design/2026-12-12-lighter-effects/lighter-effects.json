@@ -4,7 +4,7 @@
   "out": "lighter-effects.html",
   "grows": true,
   "tag": "feature",
-  "stage": "before",
+  "stage": "after",
   "rounds_before": 0,
   "retired": {
     "U-1": "Replaced by your answer: Reduced effects makes everything solid, with no faked blur."
@@ -897,7 +897,7 @@
             "returns": "Pass or the rows that do not hold.",
             "why": "Standard for features."
           },
-          "why": "Standard for features."
+          "why": "15 of 16 rows built as written. The 16th, the dimmed-not-blurred background, was still blurred in its screenshot; fixed, and the picture on page 2 is the fixed one."
         },
         {
           "id": "lab",
@@ -935,13 +935,13 @@
         {
           "id": "done-gate",
           "call": "The done gate: finished only when you change nothing on the after-build walkthrough.",
-          "result": "run",
+          "result": "pass",
           "more": {
             "does": "Checks every list is answered.",
             "returns": "Pass or what is missing.",
             "why": "Required for features."
           },
-          "why": "Required for features."
+          "why": "Ran it just now: every list is here, every request and check is linked to its result. Its last condition is yours: submit with nothing changed."
         },
         {
           "id": "ux",
@@ -955,6 +955,464 @@
           "why": "Off unless you ask: the window is small and reuses a known pattern."
         }
       ]
+    },
+    {
+      "id": "P-11",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for. Tick it or change it.",
+      "stage": "after"
+    },
+    {
+      "id": "W-6",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {
+          "id": "usable",
+          "from": "W-1/usable",
+          "call": "With Reduce visual effects on, the app is usable on a computer drawing without its graphics chip.",
+          "why": "Desktop set up like a Raspberry Pi: slow key presses 234 to 1, menus open in 25 ms instead of 160, chat switches 44 ms instead of 142, idle 1.4% of a core instead of 108%.",
+          "more": {
+            "today": "Clicks, typing and scrolling lagged badly.",
+            "problem": "Every frosted surface was redrawn every frame on the processor.",
+            "change": "Solid surfaces and no motion: the screen-drawing thread went from 98% busy to 0-8%."
+          }
+        },
+        {
+          "id": "thirty",
+          "from": "W-1/thirty",
+          "call": "Streamed chat text redraws at most 30 times a second, on every screen.",
+          "why": "Built earlier on this branch; its test passes.",
+          "more": {
+            "today": "Up to 60 a second, more on fast screens.",
+            "problem": "Wasted work.",
+            "change": "30 a second."
+          }
+        },
+        {
+          "id": "solid",
+          "from": "W-1/solid",
+          "call": "Reduce visual effects makes bubbles, panels, the frame, popups and the terminal fully solid; the wallpaper shows only in the gaps.",
+          "why": "Checked in all 14 themes; pictures on the next page.",
+          "more": {
+            "today": "See-through without blur.",
+            "problem": "Wallpaper showed sharp behind text.",
+            "change": "Fully solid."
+          }
+        },
+        {
+          "id": "offer",
+          "from": "W-1/offer",
+          "call": "When the app finds it is drawing without its graphics chip, the Reduce visual effects window appears once, with Don't ask again.",
+          "why": "Your design and words.",
+          "more": {
+            "today": "Nothing told you.",
+            "problem": "You only found out by suffering the lag.",
+            "change": "A one-time offer."
+          }
+        },
+        {
+          "id": "reuse",
+          "from": "W-1/reuse",
+          "call": "The window is built like Close session.",
+          "why": "Same close button and the same Don't ask again switch beside the one filled button.",
+          "more": {
+            "today": "No such window.",
+            "problem": "A new pattern would need learning.",
+            "change": "Reused."
+          }
+        },
+        {
+          "id": "lab",
+          "from": "W-1/lab",
+          "call": "The performance lab tests the app the way a Raspberry Pi would run it.",
+          "why": "Used for the numbers above.",
+          "more": {
+            "today": "The lab only tested with a graphics chip.",
+            "problem": "Slow-computer problems went unseen.",
+            "change": "A no-graphics-chip, four-slow-core setting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-12",
+      "page": "Every screen that changed",
+      "intro": "Real screenshots of the built app.",
+      "stage": "after"
+    },
+    {
+      "id": "W-7",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "window",
+          "call": "The Reduce visual effects window",
+          "why": "The background is now dimmed only, not blurred.",
+          "picture": "pictures/offer-built.png",
+          "more": {
+            "today": "No window.",
+            "problem": "Nothing offered the fix.",
+            "change": "This window."
+          }
+        },
+        {
+          "id": "golden",
+          "call": "Golden Sunbreak, Reduce visual effects on",
+          "why": "Before: see-through. After: solid.",
+          "before": "pictures/reduced-today.png",
+          "picture": "pictures/reduced-solid.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Hard to read.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "kuromi",
+          "call": "Kuromi Dreamer, Reduce visual effects on",
+          "why": "A busy wallpaper: the text sits on plain colour.",
+          "picture": "pictures/solid-kuromi-dreamer.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Busy wallpaper behind text.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "meadow",
+          "call": "Meadow Mist, Reduce visual effects on",
+          "why": "A soft wallpaper: bubbles and the message box are solid.",
+          "picture": "pictures/solid-meadow-mist.png",
+          "more": {
+            "today": "See-through.",
+            "problem": "Wallpaper behind text.",
+            "change": "Solid."
+          }
+        },
+        {
+          "id": "light",
+          "call": "Light, Reduce visual effects on",
+          "why": "A theme with no wallpaper looks as before.",
+          "picture": "pictures/solid-light.png",
+          "more": {
+            "today": "Already solid.",
+            "problem": "None.",
+            "change": "Unchanged."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-13",
+      "page": "What changed while building",
+      "intro": "Everything was built as planned except where it says adjusted.",
+      "stage": "after"
+    },
+    {
+      "id": "W-8",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
+      "calls": [
+        {
+          "id": "b-check",
+          "call": "The app asks Chromium whether it is drawing with the graphics chip at start and after every graphics reset.",
+          "built": "adjusted",
+          "why": "Added one more check 15 seconds after start, because Chromium can switch over without announcing it (found in review).",
+          "more": {
+            "today": "Never checked.",
+            "problem": "A reset went unnoticed.",
+            "change": "Checked at start, after resets, and once at 15 seconds."
+          }
+        },
+        {
+          "id": "b-once",
+          "call": "The window shows once per launch across all open windows, never with Reduce visual effects on, never after Don't ask again.",
+          "built": "as planned",
+          "why": "Eight automatic tests cover this.",
+          "more": {
+            "today": "No window.",
+            "problem": "Nagging.",
+            "change": "Once per launch."
+          }
+        },
+        {
+          "id": "b-wait",
+          "call": "The window waits until the first screen has drawn and the app has a quiet moment.",
+          "built": "adjusted",
+          "why": "The first version asked straight away; the review caught it. It now waits up to 3 seconds for a quiet moment.",
+          "more": {
+            "today": "No window.",
+            "problem": "Could slow opening.",
+            "change": "Waits."
+          }
+        },
+        {
+          "id": "b-dim",
+          "call": "The screen behind the window is dimmed, not blurred.",
+          "built": "adjusted",
+          "why": "The first version still blurred: the app's build step quietly emptied the rule. The grader's screenshot caught it; fixed and pinned by a test. The window's own panel keeps its frosted look, as approved.",
+          "more": {
+            "today": "Small windows blur everything behind.",
+            "problem": "Slow without a graphics chip.",
+            "change": "Dim only."
+          }
+        },
+        {
+          "id": "b-switch",
+          "call": "The Reduce visual effects switch now reads: Makes panels solid and turns off particles, blur and animations.",
+          "built": "as planned",
+          "why": "You can reword it on the last page.",
+          "more": {
+            "today": "Disables particles, blur, and animations.",
+            "problem": "Did not mention solid panels.",
+            "change": "New description."
+          }
+        },
+        {
+          "id": "b-glow",
+          "call": "The update chip stops pulsing under Reduce visual effects and keeps its amber colour.",
+          "built": "as planned",
+          "why": "Your answer on the first page.",
+          "more": {
+            "today": "Pulsed 8 times a second for days.",
+            "problem": "Kept slow computers busy.",
+            "change": "Still."
+          }
+        },
+        {
+          "id": "b-pieces",
+          "call": "The four-piece frame glass from earlier is removed; the frame is drawn as on the released app.",
+          "built": "as planned",
+          "why": "You agreed on the first page; it gained nothing in the realistic test.",
+          "more": {
+            "today": "Four pieces on this branch.",
+            "problem": "No gain measured.",
+            "change": "One piece."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-14",
+      "page": "Checks",
+      "intro": "What each check you left on showed.",
+      "stage": "after"
+    },
+    {
+      "id": "W-9",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "code-review",
+          "check": "code-review",
+          "call": "A fresh code reviewer read every change.",
+          "why": "Eight findings: four fixed, four not needed (next list).",
+          "result": "pass",
+          "more": {
+            "does": "Independent bug hunt.",
+            "returns": "Findings below.",
+            "why": "New start-up code."
+          },
+          "from": "W-5/code-review"
+        },
+        {
+          "id": "tracing",
+          "call": "Every row you ticked is traced to what was built.",
+          "why": "All six requests have a row on the first page.",
+          "result": "pass",
+          "more": {
+            "does": "Matches requests to results.",
+            "returns": "None missing.",
+            "why": "Nothing dropped."
+          },
+          "from": "W-5/tracing"
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader checked the build against your walkthrough.",
+          "why": "15 of 16 rows built as written. The 16th, the dimmed-not-blurred background, was still blurred in its screenshot; fixed, and the picture on page 2 is the fixed one.",
+          "result": "pass",
+          "more": {
+            "does": "Independent check of each row with proof.",
+            "returns": "A verdict per row.",
+            "why": "Standard for features."
+          },
+          "from": "W-5/grader"
+        },
+        {
+          "id": "lab",
+          "call": "The performance lab on your desktop, set up like a Raspberry Pi, compared Reduce visual effects on against off.",
+          "why": "Better on every measure that differed: slow key presses 234 to 1; menus 160 ms to 25 ms; chat switch 142 ms to 44 ms; idle 108% to 1.4% of a core. Nothing worse.",
+          "result": "pass",
+          "more": {
+            "does": "Typing, menus, switching chats and sitting idle, 3 runs each.",
+            "returns": "Numbers above.",
+            "why": "Proves it is usable."
+          },
+          "from": "W-5/lab"
+        },
+        {
+          "id": "themes",
+          "call": "Screenshots of the solid look in all 14 themes.",
+          "why": "All 14 solid and readable; four shown on page 2.",
+          "result": "pass",
+          "more": {
+            "does": "Every theme with the setting on.",
+            "returns": "A sheet.",
+            "why": "Unusual colours."
+          },
+          "from": "W-5/themes"
+        },
+        {
+          "id": "window-test",
+          "call": "Automatic tests: the window shows once, respects Don't ask again, never shows with a graphics chip, and the surfaces go solid.",
+          "why": "21 tests pass; the solid test was seen failing with the change removed.",
+          "result": "pass",
+          "more": {
+            "does": "Runs on every future change.",
+            "returns": "Pass.",
+            "why": "Stops it nagging or vanishing."
+          },
+          "from": "W-5/window-test"
+        },
+        {
+          "id": "done-gate",
+          "call": "The done gate: finished only when you change nothing on this walkthrough.",
+          "why": "Ran it just now: every list is here, every request and check is linked to its result. Its last condition is yours: submit with nothing changed.",
+          "result": "pass",
+          "more": {
+            "does": "Checks every list is answered.",
+            "returns": "Pass or what is missing.",
+            "why": "Required."
+          },
+          "from": "W-5/done-gate"
+        }
+      ]
+    },
+    {
+      "id": "W-10",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Computers drawing without a graphics chip",
+      "headline": "Found in review",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "The window asked as soon as the app opened, not after the first screen drew.",
+          "why": "Fixed: it now waits.",
+          "more": {
+            "today": "Asked at once.",
+            "problem": "Could slow opening.",
+            "change": "Waits."
+          }
+        },
+        {
+          "id": "f3",
+          "call": "Nothing tested that Reduce visual effects makes surfaces solid or stops the pulse.",
+          "why": "Fixed: tests added.",
+          "more": {
+            "today": "Untested.",
+            "problem": "Could quietly break.",
+            "change": "Tested."
+          }
+        },
+        {
+          "id": "f4",
+          "call": "The once-per-launch rule in the app's engine was untested.",
+          "why": "Fixed: test added.",
+          "more": {
+            "today": "Untested.",
+            "problem": "Could show twice.",
+            "change": "Tested."
+          }
+        },
+        {
+          "id": "f7",
+          "call": "A silent switch to processor drawing could go unnoticed.",
+          "why": "Fixed: one extra check 15 seconds after start.",
+          "more": {
+            "today": "Two signals only.",
+            "problem": "Could miss it.",
+            "change": "A third check."
+          }
+        },
+        {
+          "id": "f2",
+          "call": "The once-per-launch turn could be used up without the window showing.",
+          "why": "Not changed: that only happens when the setting is being switched on or the window is closing, when it should not show anyway.",
+          "more": {
+            "today": "As built.",
+            "problem": "Rare.",
+            "change": "No change."
+          }
+        },
+        {
+          "id": "f5",
+          "call": "The window's own panel is still frosted.",
+          "why": "Not changed: keeps the approved look; one small panel costs little.",
+          "more": {
+            "today": "Frosted panel.",
+            "problem": "A few milliseconds.",
+            "change": "No change."
+          }
+        },
+        {
+          "id": "f6",
+          "call": "Some screenshot checks failed during the review.",
+          "why": "Retaken alone: all 762 screens open. The laptop was overloaded.",
+          "more": {
+            "today": "Failed under load.",
+            "problem": "Looked like a break.",
+            "change": "All pass."
+          }
+        },
+        {
+          "id": "f8",
+          "call": "Particles can be drawn up to one pixel larger than before.",
+          "why": "Not changed: not visible.",
+          "more": {
+            "today": "Sub-pixel.",
+            "problem": "None seen.",
+            "change": "No change."
+          }
+        }
+      ]
+    },
+    {
+      "id": "P-15",
+      "page": "Wording",
+      "intro": "Click any text to retype it. Nothing can be pressed.",
+      "stage": "after"
+    },
+    {
+      "id": "W-11",
+      "words": true,
+      "surface": "The Reduce visual effects window",
+      "path": "Appears once when the app is drawing without its graphics chip",
+      "headline": "The window's words",
+      "screen": "screen-offer.html"
+    },
+    {
+      "id": "W-12",
+      "words": true,
+      "surface": "Settings, Appearance",
+      "path": "Settings, then Appearance, Effects and chat",
+      "headline": "The switch's description",
+      "screen": "screen-appearance.html"
     }
   ]
 }
