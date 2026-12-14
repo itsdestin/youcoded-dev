@@ -1,7 +1,7 @@
 ---
 id: 335
 title: Local models: use drafter helper files to make big models answer faster
-stage: explore
+stage: merged
 tags: local-models, performance, desktop
 related: 334, 300
 branch: 335-local-models-use-drafter-helper
