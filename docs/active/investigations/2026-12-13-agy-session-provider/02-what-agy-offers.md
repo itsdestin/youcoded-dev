@@ -7,7 +7,7 @@ parent: README.md
 
 # Part 2 — What `agy` offers
 
-Everything here is from Google's and ACP's published pages, fetched 2026-12-13. Nothing was run. "Doc" = a Google page; "ACP" = agentclientprotocol.com/protocol/v1; "third-party probe" = harnessnotes.com/acp (an independent site that records its own `initialize` probes of `agy`; useful, not authoritative).
+Everything here is from Google's and ACP's published pages, fetched 2026-12-13. Nothing in this file was run; the first unauthenticated probe is in `05-answers-and-phase0.md`. "Doc" = a Google page; "ACP" = agentclientprotocol.com/protocol/v1; "third-party probe" = harnessnotes.com/acp (an independent site that records its own `initialize` probes of `agy`; useful, not authoritative).
 
 Versions in the wild: docs mention features up to CLI **v1.5.23–1.5.30**; the third-party probe checked 1.5.14 (2026-11-22) and 1.5.23 (2026-12-04) over stdio. The CLI ships weekly-ish; expect drift (see Phase 0).
 
@@ -106,7 +106,7 @@ Other terms that matter to the UI: Interactions are collected and reviewers "may
 - No remote-callable status line. `statusLine` in `settings.json` is a *display* script the TUI runs.
 - No documented ACP extension for terminal embedding that matches our xterm view; ACP's `terminal/*` methods are the **client** running the agent's commands, which is an option (see map, "commands in our terminal").
 - No documented way to read rate limits during a turn; `agy usage` is a separate call.
-- No Android build found in the pages read.
+- ~~No Android build found~~ **Corrected 2026-12-13:** Google's install script has an `android` (Termux, Bionic, arm64) platform. Whether it runs inside our Android runtime is unverified (`05-answers-and-phase0.md` §2).
 - The CLI is **Go** (blog post), distributed by installer script, auto-updates (`agy update`); we have no way to pin a version except by not updating — compare Android's `PINNED_CLAUDE_CODE_VERSION`.
 
 ## 6. Questions this part leaves open (answered only by Phase 0)

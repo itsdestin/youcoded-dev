@@ -1,0 +1,103 @@
+---
+status: draft
+date: 2026-12-13
+type: investigation
+parent: README.md
+---
+
+# Destin's answers (2026-12-14 00:53 UTC) and the first Phase 0 probe
+
+Source of truth for the answers: `docs/active/design/2026-12-13-agy-session-provider/agy-session-provider.questions.answers.json`.
+
+## 1. The answers, and what each changed
+
+| # | Answer | Effect on the map |
+|---|---|---|
+| Q-1 | **Yes** — "u can use my real google account if needed for testing" | Phase 0 is authorised. Install and an unauthenticated handshake are done (§2). **Sign-in is not done**: see §4 |
+| Q-2 | **Yes** | Rule recorded: wrap another company's agent only when it is the sole path to capacity the user already pays for. Antigravity passes |
+| Q-3 | **Other** — "you're oversimplifying how Claude works. It still sends mid-reply, but just waits for a safe boundary… Antigravity probably works similarly" | **He is right; my table was wrong.** See §3 |
+| Q-4 | Antigravity remembers "Always allow" | As recommended |
+| Q-5 | Antigravity's own mode words | As recommended |
+| Q-6 | Data notice once, then in info | As recommended |
+| Q-7 | **No** — Claude Code does not support our syncing either; we copy the transcript. Antigravity chats "should sync and be resumable elsewhere like any other provider" | **Cross-device resume is in scope.** See §3 |
+| Q-8 | Connections only first, "but we will need installed skills included before this is shippable" | **Skills are a ship-blocker, not a later phase.** Found a supported route: §2 |
+| Q-9 | **No** to the API key; "sign in should work much like Claude Code using the native Antigravity browser flow" | Already the design (ACP `authenticate` → `oauth-personal`, the CLI opens the browser). Wording in the deck read as if I were proposing something else |
+| Q-10 | **Yes** — leave Android out | **But one premise was wrong**: §2 |
+| Q-11 | Yes — neutral client, one agent | As recommended |
+| Q-12 | "Antigravity" | As recommended |
+
+## 2. What the first probe found (all unauthenticated)
+
+Done under a private `HOME=/tmp/agy-phase0/home`; the real home, shell profiles and keyring were not touched (checked: `~/.gemini`, `~/.config/antigravity` still do not exist; shell-profile mtimes unchanged). Binary: `/tmp/agy-phase0/bin/agy`, **version 1.5.30**, **345 MB**, installed by Google's public script (`curl … install.sh | bash`; I read the script first: it downloads a manifest, checks a SHA-512, copies one file and runs `agy install`, which is what edits shell profiles).
+
+### `initialize` reply (recorded; I sent `fs:false, terminal:false, auth.terminal:false`)
+
+| Field | Value | Meaning |
+|---|---|---|
+| `protocolVersion` | 1 | ACP v1 |
+| `agentInfo` | "Antigravity ACP Server" 1.5.30 | |
+| `loadSession` | true | history replay |
+| `sessionCapabilities` | `resume`, `close`, `load`, `list`, `additionalDirectories`, `fork` | all documented ones confirmed |
+| `promptCapabilities` | `image`, `audio`, `embeddedContext` all true | attachments can ride in the prompt |
+| `mcpCapabilities` | `http: true` (stdio is baseline) | per-session MCP servers work; **no SSE** |
+| `auth` | `logout` only — **no `auth/status`** | signed-out detection = the `-32000` error on `session/new` |
+| `_meta.antigravity` | `tier`, `systemPrompt.append`, `autoReview`, `turnUsage` | **`turnUsage` suggests per-turn token usage is reported** (to confirm); `systemPrompt.append` means we can add instructions without touching its files |
+| `authMethods` | `oauth-personal`, `gemini-api-key`, `agent-platform` | `terminal-login` was **not** offered because we declared no terminal auth (as documented) |
+
+Flags confirmed by `agy acp --help`: `--add-dir`, `--agent`, `--app-data-dir` and `--gemini-dir` (**where it keeps its files is overridable per process** — see §4), `--log-file`, `--login`, `--process-per-session`, `--sandbox`, `--dangerously-skip-permissions`, `--disable-telemetry`, `--ide-mcp-port`.
+
+### Two corrections to what I told you
+
+1. **Android build exists.** The installer has an `android` platform ("Termux needs the Bionic build: Android's linker rejects glibc/musl ones"), arm64. I wrote "no Android build found" in `02` §5 and the deck's Q-10. That was wrong. Whether a Bionic binary can run inside our Android app's runtime (we bundle a musl Claude Code with its own loader) is **unverified**; Q-10 ("leave Android out of the first version") still stands as your answer but now rests on effort, not impossibility.
+2. **A supported route for skills exists.** Google documents `agy plugin import claude` ("Import all enabled user-scope Claude Code plugins"; also `agy plugin import /path`, `--force`), which reads `~/.claude/plugins/installed_plugins.json`, converts `.claude-plugin/plugin.json`, copies `skills/`, turns `commands/*.md` into skills, migrates `.mcp.json` resolving `${CLAUDE_PLUGIN_ROOT}`, and translates supported hooks into `hooks.json`, writing to `~/.gemini/config/plugins/<name>/`. Skills in `~/.claude/skills`, `~/.claude/agents`, `CLAUDE.md` and `~/.claude.json` MCP servers come in through the App's built-in migration skill. So **we would run Google's own importer, not write into Google's folders ourselves** — a named supported interface (plugins, skills, CLI), which makes it **P** rather than the **G** I gave "write skills". Costs and limits in §3.
+
+## 3. Rethinking the three answers that changed the plan
+
+### Q-3 — messages while it works
+
+What I wrote: "Claude Code holds messages until the reply ends." What the code does (`claude-queue-plugin.ts:78-91`, `cc-dependencies.md`): the queue offers the next message at **`PostToolBatch`** — a safe boundary inside the running turn — and Claude Code records it as a `queued_command` attachment that reaches **the running turn** ("often alongside the next tool result… Address the message above as you continue this turn", the wrapper text at `claude-queue-plugin.ts:333`). So Claude Code **steers at a boundary**, not after the turn. Google's page says the same for `agy` ("sending a prompt while a turn runs steers that turn") and the CLI has a setting for it: **`queuedMessages`: `"queue"` (held until the turn ends) or `"send-immediately"` (read after its current step)**.
+
+Revised design: **the same behaviour as Claude Code is "send into the running turn"**; our queue strip stays for the *visual* contract (a message shown as waiting until the agent picks it up). Whether `agy`'s boundary is as safe as Claude's, and what ACP `session/prompt` during a turn returns, is a **Phase 0 test** — it decides if the strip shows "waiting" until an update confirms pickup. I withdraw the "wait vs steer" framing and the "Send now" button as a default.
+
+### Q-7 — cross-device resume
+
+What I wrote: "cannot be continued on another computer." What is true: Claude Code is the same shape — its live state is also in `~/.claude`, and we move it by **copying the transcript file** (`handoff-transcript.ts`: fingerprint, receipt, prefix-only import) and then `claude --resume` reads the copy. The honest difference for `agy`:
+
+| | Claude Code | `agy` |
+|---|---|---|
+| What we copy | The JSONL file Claude itself reads on resume | **Our** event copy (renders history) — but `agy`'s own resume reads **its** store, which is not a documented file format |
+| Resume on the other computer | `--resume <id>` finds the copy | `session/load <id>` → `-32002` unless `agy` has that conversation |
+
+Ways to make it work, all to be tested in Phase 0:
+
+1. **Re-seed**: on the other computer start a new `agy` session and give it the history as context (the `_meta.antigravity.systemPrompt.append` the probe just showed, or the first prompt). The chat looks continuous and carries on; the agent's private state (its own summaries, tool trajectories) is rebuilt from our text, not identical. Fully inside the supported interface. **Recommended first try.**
+2. **Copy `agy`'s own conversation**: its store is undocumented (SQLite under the app data dir, `agy conversations compact` backs it up). It would match Claude Code's approach best but means **reading and writing Google's undocumented files** (the grey area in `03` §7, and can break on any update). Only with your say.
+3. **Remote Control**: Google ships its own (`agy remote-control`, "Remote Control connects to any local Antigravity App or CLI session"). Not a fit — it is Google's relay.
+
+Revised recommendation: **support cross-device resume via option 1**, say in the UI that the agent continues from the transcript. This takes `handoff-*.ts` admission from "refuse" to "provider `agy` with its own writer evidence", adding roughly a week (Phase 4 → 5 weeks to 6–8 total). Not promised until Phase 0 shows re-seeding keeps the thread usable.
+
+### Q-8 — skills are required before shipping
+
+Revised: **skills move into the first shippable version.** Plan: after install/enable/disable/uninstall of a skill, run `agy plugin import claude --force` (Google's importer, a supported subcommand) for the youcoded-marketplace plugins, and remove with `agy plugin uninstall <name>`. Open problems to settle on the deck and in Phase 0:
+
+1. **Which skills**: the importer imports *enabled user-scope* Claude plugins. It takes what is enabled in `~/.claude/settings.json` (we maintain that file). Good: enabled-only, as the Codex spec wanted (its description-matching degrades with volume; `agy` has a **20,000-token shared budget** for skill descriptions and evicts the largest first).
+2. **Staleness**: it makes a copy. Must re-run on every marketplace change; a drift test.
+3. **Not converted**: Claude-only hooks and permissions in `settings.json`, SSE MCP servers, `CLAUDE.md` over 24 KB, skills that name Claude tools (our earlier measure: ~12 of 61 marketplace skills mention Claude Code, the Task tool, sub-agents or `.claude/`). These need a visible "not available here" mark per skill.
+4. **Plan-name collisions**: imported MCP servers/agents that clash get a `claude-` prefix.
+5. **Where it writes**: `~/.gemini/config/plugins/<name>/` — Google's folder, but by Google's own tool. **I count this as P**; Phase 0 should confirm that it does not need the real account and that `--app-data-dir/--gemini-dir` or a project-level `.agents/plugins/` can scope it.
+
+## 4. The sign-in decision I need from you before going further
+
+You said I can use your real account. Sign-in (`oauth-personal`) opens a browser and stores a token. **Where the CLI stores it matters**: the docs say the OS keyring (Secret Service on Linux). A private `HOME` does **not** isolate the system keyring over D-Bus, so signing in could put an Antigravity entry in **your real desktop keyring** — a credential store that is not YouCoded's and that I am told never to read. I will not run the sign-in until you pick:
+
+| Option | What happens | Cost |
+|---|---|---|
+| **A. You sign in yourself** in a terminal I start for you (`agy acp --login` flow under a private HOME) | You do the browser step; I never see it; the token lands wherever `agy` puts it | One manual step; the keyring entry may land in your real keyring |
+| **B. Throwaway account** | Same, with an account whose keyring entry does not matter | You create one (1 minute) |
+| **C. Gemini API key** from AI Studio via `GEMINI_API_KEY`, `modelProvider: gemini` in a private config | No keyring, no Google account at all; **but** that is a different quota path (API billing) and not the plan path we are building for; `agy usage` is unavailable with a key; fine for protocol shape tests, not for plan-quota behaviour | Slightly different behaviour; free tier exists |
+
+My recommendation: **C first** (a protocol-shape test needs no account), **A for a short second run** to see plan-only behaviour (quota message, `usage`). C needs a free API key from you.
+
+## 5. What Phase 0 still has to answer
+
+From `02` §6, now with the probe: (3) shape of thought/tool/diff updates; (4) permission option ids; (5) `/compact`, `/clear`, `/rewind` over ACP; (7) replay size; (8) conflict with a terminal `agy` on the same conversation; plus the new ones: **mid-turn prompt behaviour (Q-3)**, **re-seed fidelity (Q-7)**, **import effect on skills (Q-8)**, **where the credential lands**, **memory per `agy acp` process** (binary is 345 MB), **whether a Bionic build runs in our Android runtime**.

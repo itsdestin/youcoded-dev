@@ -20,6 +20,7 @@ session: agy-provider-mapping
 | `01-claude-code-wiring-and-why.md` | Part 1 — how Claude Code is wired in, why that way, Gemini prior art, native and ChatGPT compared |
 | `02-what-agy-offers.md` | Part 2 — `agy acp`, headless, subcommands, ACP methods, Terms §6 |
 | `03-the-map.md` | Part 3 — one row per connection point; ACP vs headless; what does not carry over; phases |
+| `05-answers-and-phase0.md` | **Read this first**: Destin's answers, three that changed the plan (mid-turn messages, cross-device resume, skills), and the first real probe of `agy` |
 | `04-provider-branch-census.md` | The recount: 61 files / 229 sites branch on the session provider, grouped by family, with the silent-default list |
 
 ## The answer in six lines
@@ -44,7 +45,11 @@ So the PTY-plus-transcript design was not chosen because ACP was unavailable. In
 - Sub-reads: five read-only helpers covered the send path, events-out path, persistence, and the native/marketplace side. Where a claim rests on their ranges and I did not reopen the file, `01-…` says so.
 - ToS reading is a plain reading of the clause text, not legal advice.
 
-## Questions only Destin can answer
+## Update 2026-12-14: answers received
+
+All 12 questions were answered on the deck. Three corrected my map: **Claude Code also steers mid-turn at a safe boundary** (I had said it waits), **cross-device resume is in scope** (I had said refuse), and **installed skills must work before this ships** (I had said later). A supported route for skills exists (`agy plugin import claude`). The first probe also corrected a claim: **an Android build of `agy` exists**. Estimate is now about 7–9 weeks. Details, and the one open decision (how to sign in for testing without touching your keyring): `05-answers-and-phase0.md`.
+
+## Questions only Destin can answer (as first asked; see the update above)
 
 Grouped by when they block work. The first blocks everything.
 
