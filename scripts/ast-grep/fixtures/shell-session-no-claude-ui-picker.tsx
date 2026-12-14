@@ -1,6 +1,7 @@
 // Violation fixture for shell-session-no-claude-ui — the model picker opens in a shell session.
 // Every other branch of the rule is satisfied below.
 declare function isClaudeCode(p: string | undefined | null): boolean;
+declare function hasModelPickerPopup(p: string | undefined | null): boolean;
 declare const isShellSession: boolean, sessionId: string, model: string, modelPickerOpen: boolean, currentSession: any;
 declare const ChatInputBar: any, StatusBar: any, ModelPickerPopup: any, PreferencesPopup: any;
 export const Bottom = () => (

@@ -20,7 +20,7 @@ note: |
       first `</>)}` after it; here ANY such gate holding both counts, and
       the whole fragment is searched — so a harmless earlier gate, or a
       nested `(<>…</>)}` inside this one, no longer fails the check.
-    - an `open={modelPickerOpen && !isShellSession}` attribute (any element)
+    - an `open={modelPickerOpen && hasModelPickerPopup(currentSession?.provider)}` attribute (any element)
     - a `showAdvanced={isClaudeCode(currentSession?.provider)}` attribute (any
       element). WHY the predicate and not a deny-list of `!==` clauses: "Advanced"
       types /config into a Claude Code PTY, so it is Claude-Code-only by
@@ -51,7 +51,7 @@ rule:
           kind: jsx_attribute
           has: { kind: property_identifier, regex: "^open$" }
           all:
-            - has: { kind: jsx_expression, has: { pattern: "modelPickerOpen && !isShellSession" } }
+            - has: { kind: jsx_expression, has: { pattern: "modelPickerOpen && hasModelPickerPopup(currentSession?.provider)" } }
     - not:
         has:
           stopBy: end
