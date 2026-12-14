@@ -1,0 +1,357 @@
+{
+  "title": "Analytics: what the numbers really count",
+  "key": "analytics-accuracy-questions",
+  "out": "analytics-accuracy.questions.html",
+  "steps": [
+    {
+      "id": "F-1",
+      "words": true,
+      "surface": "Analytics page",
+      "path": "Pages → Analytics → click Dec 13",
+      "headline": "What Sunday's three new devices really were",
+      "context": true,
+      "calls": [
+        {
+          "id": "f-test",
+          "call": "Two of the three were our own release test: GitHub machines installing the real 1.3.4 at 10:55 UTC.",
+          "why": "The new Mac and Windows check-ins arrived within two minutes of the test installing the app, both with first open and setup done."
+        },
+        {
+          "id": "f-nl",
+          "call": "The third, a Windows computer in the Netherlands on 1.3.2, is an old user coming back, not a new one.",
+          "why": "It sent no first open, and a new download would be 1.3.4. Check-ins are kept 90 days, so anyone away longer looks new."
+        },
+        {
+          "id": "f-four",
+          "call": "Four places for three devices: one test machine checked in from both the US and Canada.",
+          "why": "GitHub's machines run in different data centres. The Where list also shows countries, not regions."
+        },
+        {
+          "id": "f-regions",
+          "call": "Regions have never worked: all 48 devices in 90 days have a blank region.",
+          "why": "The server reads a field Cloudflare never fills in."
+        }
+      ]
+    },
+    {
+      "id": "F-2",
+      "words": true,
+      "surface": "GitHub downloads",
+      "path": "The download counts on each GitHub release",
+      "headline": "Where the 1.3.4 downloads came from",
+      "context": true,
+      "calls": [
+        {
+          "id": "d-bots",
+          "call": "About 60 of 195 are bots and mirror sites.",
+          "why": "Files no person wants, like the Play Store bundle and the source archive, get about 5 downloads each, every release, within an hour."
+        },
+        {
+          "id": "d-updates",
+          "call": "About 20 are the app updating itself.",
+          "why": "Only the updater fetches the signed file list, and it has 22 downloads."
+        },
+        {
+          "id": "d-us",
+          "call": "Some are ours: the release test, release checks and test VMs.",
+          "why": "The release test alone pulled the 1.3.4 Windows and Mac installers three times today."
+        },
+        {
+          "id": "d-match",
+          "call": "Website download clicks and real new devices match: 12 and 12 since 1.3.4 came out.",
+          "why": "So most new users do come through the website; GitHub's totals are mostly noise."
+        },
+        {
+          "id": "d-apk",
+          "call": "Not explained: 46 downloads of the phone app, but only 3 phones ever checked in, each on one day only.",
+          "why": "Either people give up during install, or phones stop checking in after day one. Only a real phone test can tell."
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "How your own and test devices are kept out today",
+      "intro": "Eight separate switches. They don't back each other up, and right now almost nothing is being left out."
+    },
+    {
+      "id": "M-1",
+      "words": true,
+      "surface": "Analytics",
+      "path": "The app's daily check-in and the Analytics page filters",
+      "headline": "Every way a device is kept out, and whether it works today",
+      "context": true,
+      "calls": [
+        {
+          "id": "m-official",
+          "call": "Only official releases send check-ins. Works.",
+          "why": "Dev windows, builds from source, test builds and the phone's YouCoded Dev copy send nothing."
+        },
+        {
+          "id": "m-testswitch",
+          "call": "A test-run switch makes the app send nothing. Works where it is set.",
+          "why": "Automated tests set it. The release walk-through does not, which is how Sunday's test machines got counted."
+        },
+        {
+          "id": "m-smoke",
+          "call": "The quick open-check of every release sends nothing. Works.",
+          "why": "It is its own switch in the release process."
+        },
+        {
+          "id": "m-marker",
+          "call": "A marker file tags a computer as yours. Left out 0 devices in 30 days.",
+          "why": "Your Linux desktop has it but has analytics off. Phones can never have it: nothing creates it inside the phone app."
+        },
+        {
+          "id": "m-list",
+          "call": "A list of your device IDs on the server. Left out 0 devices since Nov 8.",
+          "why": "Set in September with your two Linux computers only. Your phone was noted as still counted and never added."
+        },
+        {
+          "id": "m-ci",
+          "call": "A fixed list of old CI test versions is dropped. Works, old data only.",
+          "why": "Written once by hand for September's beta builds."
+        },
+        {
+          "id": "m-hidetest",
+          "call": "Hide test builds, a page filter. Mostly works.",
+          "why": "It misses versions named like 1.3.3-test.1, two devices."
+        },
+        {
+          "id": "m-oneday",
+          "call": "Hide one-day devices, a page filter. Off by default.",
+          "why": "It would hide the test machines, but also real people who tried the app once."
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "Your devices",
+      "intro": "So I can leave out the right ones."
+    },
+    {
+      "id": "Q-phone",
+      "words": true,
+      "surface": "Phone app",
+      "path": "The YouCoded app on your phone",
+      "headline": "Which YouCoded app do you use on your phone?",
+      "today": "No US phone has checked in since Oct 16. Phones since then are one each in the UK, Austria and Singapore. A US phone on an old beta checked in from Sep 15 to Oct 16, probably yours.",
+      "checked": "Read from the live Analytics data on Dec 13, all phones, last 90 days, including your devices.",
+      "problem": "If you use the normal app with analytics on, your phone should appear and doesn't. That would point to a bug in phone check-ins.",
+      "proposal": "Your answer tells me whether to look for a phone check-in bug or only add your phone to the list.",
+      "options": [
+        {
+          "id": "dev",
+          "label": "YouCoded Dev",
+          "summary": "The copy installed beside the normal app. It sends nothing, so it is already out of the numbers."
+        },
+        {
+          "id": "release",
+          "label": "Normal YouCoded",
+          "summary": "The release app. Then its missing check-ins need investigating."
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "summary": "Some days one, some days the other."
+        }
+      ]
+    },
+    {
+      "id": "Q-windows",
+      "words": true,
+      "surface": "Windows computer",
+      "path": "The YouCoded app on a Windows computer",
+      "headline": "How should I leave out your Windows computer?",
+      "today": "A Windows computer in the US on 1.3.4 checks in most days, for example Dec 8, 9 and 13. You think it may be yours. It is on no list and has no marker.",
+      "checked": "Read from the live Analytics data on Dec 13, Windows only, last 30 days.",
+      "problem": "If it is yours, every day you use it counts as a real user.",
+      "proposal": "Pick how it gets marked.",
+      "options": [
+        {
+          "id": "workspace",
+          "label": "Workspace marks it",
+          "pros": [
+            "Happens by itself the next time the dev workspace runs there.",
+            "Leaves out every check-in from then on."
+          ],
+          "cons": [
+            "Only if the workspace is set up on that computer.",
+            "Past check-ins stay counted."
+          ]
+        },
+        {
+          "id": "list",
+          "label": "Add to the list",
+          "pros": [
+            "Also removes everything it sent in the past.",
+            "Works without the workspace there."
+          ],
+          "cons": [
+            "You run one command on that computer and I take its ID from there."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "both",
+          "label": "Both",
+          "summary": "The marker for the future and the list for the past."
+        }
+      ]
+    },
+    {
+      "id": "S-mac",
+      "words": true,
+      "surface": "Mac computer",
+      "path": "The US Mac that checks in almost daily",
+      "headline": "The US Mac that checks in almost every day is a real user, not yours.",
+      "changed": "You said it almost certainly isn't yours, so I leave it counted.",
+      "notice": "It stays in the numbers as one of your steadiest users.",
+      "yes": "Holds",
+      "no": "It's mine"
+    },
+    {
+      "id": "P-4",
+      "page": "Keeping test and team devices out for good",
+      "intro": "None of this changes anything a user sees, except the phone switch."
+    },
+    {
+      "id": "Q-walkthrough",
+      "words": true,
+      "surface": "Release test",
+      "path": "The release walk-through test, still on an unmerged branch",
+      "headline": "Should the release test's machines send nothing?",
+      "today": "The walk-through installs the real app on fresh GitHub Windows and Mac machines and goes through setup. When there is no recent test build, it uses the latest release.",
+      "checked": "Read from the test's code and its run logs on GitHub, Dec 13.",
+      "problem": "It ran three times on Sunday with 1.3.4 and once in November with 1.3.3, and each time counted as new users.",
+      "proposal": "Set the test-run switch on its machines, and add the IDs it already sent to your list so past numbers are corrected too."
+    },
+    {
+      "id": "Q-guard",
+      "words": true,
+      "surface": "The app's daily check-in",
+      "path": "Inside the app, before it sends anything",
+      "headline": "Should the app refuse to send analytics on GitHub's test machines?",
+      "today": "Whether a test machine counts depends on each test remembering to set the switch.",
+      "checked": "Read from the app's analytics code on Dec 13.",
+      "problem": "Sunday shows one forgotten switch is enough. The next new test will forget too.",
+      "proposal": "A release build that sees it is on a GitHub test machine sends nothing. Real users are never on one. Ships in the next app release."
+    },
+    {
+      "id": "Q-phoneswitch",
+      "words": true,
+      "surface": "Phone app",
+      "path": "About → Privacy",
+      "headline": "Should the phone app get a way to mark it as your own device?",
+      "today": "A computer is marked yours by a file. A phone cannot be: the only way is copying its hidden ID onto the server list by hand, and that never happened.",
+      "checked": "Read from the phone app's and the analytics code on Dec 13.",
+      "problem": "Your phone, and any test phone, counts as a user unless someone does a manual step.",
+      "proposal": "Pick how a phone gets marked. A switch is something people would see, so I would show it to you first.",
+      "options": [
+        {
+          "id": "switch",
+          "label": "Hidden switch",
+          "pros": [
+            "One tap, and it works for any team member's phone.",
+            "Same effect as the file on a computer."
+          ],
+          "cons": [
+            "A new control in About → Privacy that anyone could tap, which hides their own phone from your numbers."
+          ]
+        },
+        {
+          "id": "list",
+          "label": "List only",
+          "pros": [
+            "Nothing new in the app."
+          ],
+          "cons": [
+            "You read a hidden ID off the phone with a computer, and I add it by hand."
+          ],
+          "recommended": true
+        }
+      ]
+    },
+    {
+      "id": "Q-warn",
+      "words": true,
+      "surface": "Analytics page",
+      "path": "Pages → Analytics, the Left out count",
+      "headline": "Should the Analytics page warn when it is leaving out none of your devices?",
+      "today": "The page can show how many devices it leaves out, but nothing says when that number is zero.",
+      "checked": "Live data on Dec 13: 0 team devices and 0 listed devices left out in 30 days.",
+      "problem": "Your exclusions broke without anyone noticing: zero has been the answer since Nov 8.",
+      "proposal": "One line at the top of the page when no device of yours has been left out for 30 days, saying your devices may be counted as users."
+    },
+    {
+      "id": "P-5",
+      "page": "Making the numbers honest",
+      "intro": "Fixes to what the Analytics page shows and what counts as new."
+    },
+    {
+      "id": "Q-regions",
+      "words": true,
+      "surface": "Analytics page",
+      "path": "Pages → Analytics → Where",
+      "headline": "Fix regions so the Where list can show states and provinces?",
+      "today": "The Regions view of Where is always empty, and a day's Where list can count one device in two countries.",
+      "checked": "Live data on Dec 13: 48 devices in 90 days, every region blank.",
+      "problem": "You can't see where in a country people are, and a travelling device looks like two people.",
+      "proposal": "Read the region the right way from now on; past data stays blank. Say on the list when one device appears in two places."
+    },
+    {
+      "id": "Q-split",
+      "words": true,
+      "surface": "Analytics page",
+      "path": "Pages → Analytics → New devices",
+      "headline": "Split New devices into new installs and old installs seen again?",
+      "today": "A device counts as new the first time we see it in the last 90 days.",
+      "checked": "Live data on Dec 13: the Netherlands 1.3.2 device counted new without a first open.",
+      "problem": "Anyone away for about three months counts as new when they come back.",
+      "proposal": "Use first open as the sign of a real new install. New devices without one are shown separately as back after a long break. Works for 1.3.4 and newer; older versions never send first open."
+    },
+    {
+      "id": "Q-returning",
+      "words": true,
+      "surface": "The app's daily check-in",
+      "path": "About → Privacy lists what is sent",
+      "headline": "Should the app tell us whether it has checked in before?",
+      "today": "The daily check-in sends an anonymous device ID, version and system. About → Privacy lists each item.",
+      "checked": "Read from the app's analytics code and About → Privacy on Dec 13.",
+      "problem": "Without it, a person returning after 90 days still looks new, even with the split above.",
+      "proposal": "Add one yes/no: has this copy checked in before. It adds a line to About → Privacy and ships in the next app release."
+    },
+    {
+      "id": "Q-dllink",
+      "words": true,
+      "surface": "Website",
+      "path": "youcoded.ai → the Download buttons",
+      "headline": "Should downloads go through our own link, so we count real downloads?",
+      "today": "The site's buttons point straight at GitHub's file and count only the click on our site. GitHub's own totals mix in bots, updates and us.",
+      "checked": "Read from the site's code and GitHub's release counts on Dec 13.",
+      "problem": "There is no clean count of real downloads per day, or of which links and campaigns brought them.",
+      "proposal": "A link on our server counts the download, leaves out bots by their signature, then sends the browser on to GitHub. Updates keep going straight to GitHub, so they are never counted."
+    },
+    {
+      "id": "Q-check",
+      "words": true,
+      "surface": "Analytics page",
+      "path": "Pages → Analytics → click a day",
+      "headline": "Add a daily cross-check of new devices, first opens and download clicks?",
+      "today": "Each number is on a different part of the page, and nothing compares them.",
+      "checked": "Read from the Analytics page on Dec 13.",
+      "problem": "Sunday's test machines and the returning Netherlands user were only caught by working through it by hand.",
+      "proposal": "One row per day with the three side by side, marked when they disagree."
+    },
+    {
+      "id": "Q-phonetest",
+      "words": true,
+      "surface": "Phone app",
+      "path": "A release build on a test phone",
+      "headline": "Test whether phones keep checking in after their first day?",
+      "today": "Every phone seen on 1.3.4 checked in on one day only.",
+      "checked": "Live data on Dec 13: 3 phones on 1.3.4, each seen on exactly one day.",
+      "problem": "If phones stop checking in after day one, every phone number on the page is wrong.",
+      "proposal": "Next time your phone is plugged in, I install a release-signed test copy, mark it as a team device, and check it shows up on day two and three."
+    }
+  ]
+}
