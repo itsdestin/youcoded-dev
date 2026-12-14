@@ -1,6 +1,10 @@
 ---
-status: draft
+status: shipped
 ---
+
+# Shipped via youcoded#846 (2026-12-13)
+
+Implemented as designed below, with the review fixes: variable-built targets ask when the command text names a control folder; `tree/base64 -o`, `uniq in out`, `file -C` count as writers; `>|` is rewritten quote-aware before tokenizing. Code: `youcoded/desktop/src/main/harness/tools/protected-config-bash.ts`; tests `tests/protected-config-bash.test.ts`.
 
 # Protected-config floor: ask when a command changes a control file, not when it mentions one
 
