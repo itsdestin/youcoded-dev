@@ -47,7 +47,7 @@ So the PTY-plus-transcript design was not chosen because ACP was unavailable. In
 
 ## Update 2026-12-14: answers received
 
-All 12 questions were answered on the deck. Three corrected my map: **Claude Code also steers mid-turn at a safe boundary** (I had said it waits), **cross-device resume is in scope** (I had said refuse), and **installed skills must work before this ships** (I had said later). A supported route for skills exists (`agy plugin import claude`). The first probe also corrected a claim: **an Android build of `agy` exists**. Estimate is now about 7–9 weeks. Details, and the one open decision (how to sign in for testing without touching your keyring): `05-answers-and-phase0.md`.
+All 12 questions were answered on the deck. Three corrected my map: **Claude Code also steers mid-turn at a safe boundary** (I had said it waits), **cross-device resume is in scope** (I had said refuse), and **installed skills must work before this ships** (I had said later). A supported route for skills exists (`agy plugin import claude`). The first probe also corrected a claim: **an Android build of `agy` exists**. Estimate is now about 7–9 weeks. **Phase 0 then ran for real against `agy` 1.5.30 on Destin's account** and ACP carried every step of a chat on the first try: `05-answers-and-phase0.md` §6.
 
 ## Questions only Destin can answer (as first asked; see the update above)
 

@@ -86,7 +86,11 @@ Revised: **skills move into the first shippable version.** Plan: after install/e
 4. **Plan-name collisions**: imported MCP servers/agents that clash get a `claude-` prefix.
 5. **Where it writes**: `~/.gemini/config/plugins/<name>/` — Google's folder, but by Google's own tool. **I count this as P**; Phase 0 should confirm that it does not need the real account and that `--app-data-dir/--gemini-dir` or a project-level `.agents/plugins/` can scope it.
 
-## 4. The sign-in decision I need from you before going further
+## 4. (Superseded) The sign-in question
+
+I asked how to sign in without touching the keyring. Destin: just use the real account. Done 2026-12-14; results in §6. Original text kept below for the record.
+
+### Original text
 
 You said I can use your real account. Sign-in (`oauth-personal`) opens a browser and stores a token. **Where the CLI stores it matters**: the docs say the OS keyring (Secret Service on Linux). A private `HOME` does **not** isolate the system keyring over D-Bus, so signing in could put an Antigravity entry in **your real desktop keyring** — a credential store that is not YouCoded's and that I am told never to read. I will not run the sign-in until you pick:
 
@@ -101,3 +105,39 @@ My recommendation: **C first** (a protocol-shape test needs no account), **A for
 ## 5. What Phase 0 still has to answer
 
 From `02` §6, now with the probe: (3) shape of thought/tool/diff updates; (4) permission option ids; (5) `/compact`, `/clear`, `/rewind` over ACP; (7) replay size; (8) conflict with a terminal `agy` on the same conversation; plus the new ones: **mid-turn prompt behaviour (Q-3)**, **re-seed fidelity (Q-7)**, **import effect on skills (Q-8)**, **where the credential lands**, **memory per `agy acp` process** (binary is 345 MB), **whether a Bionic build runs in our Android runtime**.
+
+
+## 6. Phase 0 results — real runs against `agy` 1.5.30 (2026-12-14)
+
+Signed in with Destin's account (plan: **Google AI Pro**, `g1-pro-tier`) through ACP `authenticate` → `oauth-personal`; he finished the browser step. Everything ran under a private `HOME`; `~/.gemini` and `~/.config/antigravity` in the real home still do not exist. No credential file was opened. Quota used: about 1% of the 5-hour Gemini limit. Recordings (message traffic only, no logs, no tokens): `phase0-recordings/`, with the scripts that made them.
+
+| # | Question | Result |
+|---|---|---|
+| 1 | Does sign-in work the way Claude Code's does? | **Yes.** `session/new` → `-32000 Authentication required`; `authenticate {methodId:"oauth-personal"}` makes `agy` open the browser itself on a local page; the call returns the plan tier in `_meta.antigravity.tier`; the next `session/new` succeeds. Exactly the flow Destin asked for in Q-9 |
+| 2 | Streaming text | **`agent_message_chunk` with `messageId:"step-N"`**, then `usage_update` and a `session_info_update` carrying a generated **title** ("Replying With The Word Pong") |
+| 3 | Tool calls | `tool_call` / `tool_call_update` carry `name` (`write_file`, `run_command`…), `args`, `kind` (`edit`, `execute`), `status` (`pending`, `in_progress`, `completed`, `failed`), `title`, `locations`, `rawInput`, `rawOutput`. **File edits arrive as `{type:"diff", path, newText}`**; command output as text with the exit code. Real files were written (`hello.txt` = "hi") |
+| 4 | **Permission asks** | `session/request_permission {toolCall, options}` with **two options only: `allow` (`allow_once`) and `deny` (`reject_once`)** — there is **no "always" option**. In Default mode a command asked; a **workspace file write did not ask**. We answered `selected` and the tool ran. This closes the headless-vs-ACP question: **ACP works, headless could not do this** |
+| 5 | **Mid-turn message (Q-3)** | **Destin was right.** A second `session/prompt` sent 3.5 s into a 12-second command was accepted; both calls returned `end_turn`; the agent finished the command, then answered **"FIRST SECOND"** — it picked the message up **at the next step boundary** and folded it into the same reply. Same behaviour as Claude Code's queue |
+| 6 | **Cancel** | `session/cancel` → the pending `session/prompt` returned `stopReason:"cancelled"` **3 ms later** with usage; the running tool call ended `failed`; **the next prompt worked** ("alive") |
+| 7 | Usage | `session/prompt` result carries per-turn `usage` {`inputTokens`, `outputTokens`, `cachedReadTokens`, `cachedWriteTokens`, `thoughtTokens`, `totalTokens`}; `usage_update {used, size:1048576}` gives context fill. **`size` is 1,048,576 tokens** |
+| 8 | Quota | `agy usage --json` returns text rows plus structured `groups[].buckets[]` with `window` (`weekly`, `5h`), `remaining_fraction`, `reset_time`. Gemini group and "Claude and GPT" group tracked separately |
+| 9 | Modes, models, effort | `session/new` returns `modes` (default / accept-edits / auto / plan) **and** `configOptions` (`model`, `thought_level`, `mode`) **and** a 20-entry `models.availableModels` (e.g. `gemini-4-hydrogen-low`). `session/set_model` works. Model list includes **Claude Opus 5.5 and Sonnet 5.5** on this plan |
+| 10 | List / resume / load | `session/list` returned the three test conversations with titles and times. `session/resume` in a **fresh process** re-attached with no replay, and the agent **remembered** the earlier turns. `session/load` replayed the whole conversation as `user_message_chunk`, `agent_message_chunk`, `tool_call` (1.6 s for 5 turns) |
+| 11 | **Re-seed for moving a chat (Q-7)** | The spec's `systemPrompt` parameter on `session/new` is **accepted but silently ignored** (the agent said it had been asked nothing). **Two forms work**: `_meta.antigravity.systemPrompt.append`, and **putting the transcript at the top of the first prompt**. Both recalled the earlier command correctly. So **moving a chat is feasible** the way Destin described (copy our transcript, start a new session on the other computer from it); tested here only with a 3-line summary, **not yet with a long real chat** |
+| 12 | **Skills (Q-8)** | I built a fake Claude plugin in the private home and ran **`agy plugin import claude`**. It reported `[ok] demo-tools — 1 skill`, wrote `~/.gemini/config/plugins/demo-tools/`, and a new ACP session **read the skill file and obeyed it** (replied `HELLO-FROM-SKILL` to a trigger word). So the importer route works end to end. Not yet tested: real marketplace skills, ones that name Claude tools, commands, hooks, or removal/updating |
+| 13 | Memory | One idle `agy acp` process: **about 146 MB resident**. Per-session processes (`--process-per-session`) multiply that; ten open chats could be well over a gigabyte |
+| 14 | Android | Not tested here (needs a phone) |
+
+### What this changes in the map
+
+1. **ACP is confirmed as the door.** Every step the chat needs (stream, tools with diffs, ask → answer, cancel, resume, load, title, usage, quota) worked on the first real run. Nothing was needed from headless.
+2. **Permissions (Q-4):** "Antigravity remembers" was the answer, but **ACP offers no "always" button at all**, only allow once or deny. So there is nothing for Antigravity to remember through our card. A user who wants "always" must add a rule in Antigravity's own settings. The card should say so, or we add our own "allow this kind for this chat" later. A decision for Destin.
+3. **Queue strip:** keep it as a visual for "sent, not yet picked up" and clear it when the next tool call or message chunk arrives (§6 row 5).
+4. **Title:** use `session_info_update.title` for the Auto naming lane. No extra call.
+5. **Usage:** per-turn token counts **are** available (`turnUsage`), so the token chips need not be hidden; context bar from `usage_update`. Cost is not reported.
+6. **Command list:** my probe read the commands event before it arrived (0 captured here); the earlier real run showed `/goal`, `/compact`, `/plan`, `/schedule`, `/browser`, `/teamwork`, `/learn`… Which of them work as prompt text is still untested.
+7. **Skills route:** supported (§6 row 12). Open items: staleness and removal, 20,000-token description budget, per-skill "not available here" marks.
+8. **Process model:** at ~146 MB each, **one process per app launch with several sessions** is worth trying before one per chat; Phase 3 should measure `session/new` twice on one process.
+
+### Still open
+Long-chat re-seed fidelity; real marketplace skills through the importer; `/compact` and `/clear` as prompt text; two sessions on one process; what happens when the same conversation is open in a terminal `agy`; the quota-exhausted message; Android.
