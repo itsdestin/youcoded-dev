@@ -1,0 +1,45 @@
+{
+  "title": "Claude Code downloading on a phone: pick a progress design",
+  "key": "claude-install-progress-live",
+  "out": "claude-install-progress.live.html",
+  "live": {
+    "worktree": "sessions/89-iphone-app/youcoded",
+    "paneWidth": 320
+  },
+  "steps": [
+    {
+      "id": "P-1",
+      "surface": "Setup",
+      "path": "Log in with Claude, the first time on a phone",
+      "headline": "While Claude Code downloads, which card should replace the one that says only \"Installing Claude Code…\"?",
+      "hint": "Each pane plays the three stages on a loop, sped up: on your iPhone getting ready took 19 s, the download 21 s (127 MB), opening sign-in 2 s. Nothing downloads.",
+      "risk": "Getting ready has no real measure, so its part of the bar moves on time alone; only the download part is measured from the file as it arrives.",
+      "live": {
+        "surface": "claude-install-progress",
+        "round": 1,
+        "height": 280
+      },
+      "variants": [
+        {
+          "id": "brand-bar",
+          "label": "Setup's bar",
+          "candidate": "brand-bar",
+          "summary": "One line naming the stage over setup's own gradient bar (the one on the earlier setup step), with 0 of 127 MB while it downloads."
+        },
+        {
+          "id": "steps",
+          "label": "Three steps",
+          "candidate": "steps",
+          "summary": "Getting ready, Downloading Claude Code, Opening sign-in, each ticked off as it finishes; the step under way carries the bar."
+        },
+        {
+          "id": "strip",
+          "label": "Download strip",
+          "candidate": "strip",
+          "summary": "The same strip the app's other downloads use (voice, local models, updates): a thin bar with a percent, seconds left under it.",
+          "risk": "Its thin themed bar and grey box are the app's look, not setup's lavender one."
+        }
+      ]
+    }
+  ]
+}
