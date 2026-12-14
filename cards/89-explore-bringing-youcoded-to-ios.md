@@ -14,7 +14,7 @@ work: session/89-iphone-app
 ---
 Progress
 Done: Pages hidden on iPhone for the first App Store submission; bringing them back is on card #90 (Destin, 2026-12-13)
-Next: Install cable build 11 when the phone is plugged in; DeepSeek preselect check; deck of visible changes; public copy. Lands BEFORE Mesh (#64) and Automations (#61/#90) — Destin 2026-12-12; those branches handle the iPhone gaps listed in docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md
+Next: Read aloud (card 267, branch session/267-media-creation): the iPhone app should answer the platform-neutral device-voice host calls with AVSpeechSynthesizer — speech:status → {available, reason?, voices:[{id,name,lang}]} (id = AVSpeechSynthesisVoice.identifier); speech:speak {readId, sentences, from, voice|null} → {ok:true} or error text, replacing any reading; speech:stop {readId} → {ok:true}, no event; push window.__youcodedHost.event('speech:event', json) with device-sentence {readId, sentence}, device-done {readId}, device-error {readId, message}. Spec: youcoded/docs/android-runtime.md → 'Device voice host contract'; Android reference PhoneVoice.kt.
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
