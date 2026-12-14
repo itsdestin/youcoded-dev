@@ -935,3 +935,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-11 #329 Fix documents that contradict each other about what Android has (youcoded#835, wecoded-marketplace#133, youcoded-dev#421)
 - [x] 2026-12-11 #342 Context size per chat: cloud chats, and the Context popup polish (youcoded#839, youcoded-dev#423)
 - [x] 2026-12-13 #354 Sent message bounces between chat and queue, or vanishes for seconds (youcoded#844, youcoded-dev#426)
+- [x] 2026-12-14 #358 Local models: big models downloaded in parts silently lose guess-ahead (MTP) (itsdestin/youcoded#847 (7806460b8))

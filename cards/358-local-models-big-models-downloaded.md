@@ -1,7 +1,7 @@
 ---
 id: 358
 title: Local models: big models downloaded in parts silently lose guess-ahead (MTP)
-stage: explore
+stage: merged
 tags: local-models, performance, desktop, bug
 related: 335, 300
 branch: 358-local-models-big-models-downloaded
