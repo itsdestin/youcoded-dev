@@ -21,10 +21,11 @@ note: |
       the whole fragment is searched — so a harmless earlier gate, or a
       nested `(<>…</>)}` inside this one, no longer fails the check.
     - an `open={modelPickerOpen && !isShellSession}` attribute (any element)
-    - a `showAdvanced={currentSession?.provider !== 'native' &&
-      currentSession?.provider !== 'shell' && currentSession?.provider !==
-      'antigravity'}` attribute (any element; the Antigravity clause was added
-      with the provider — it has no PTY to type /config into)
+    - a `showAdvanced={isClaudeCode(currentSession?.provider)}` attribute (any
+      element). WHY the predicate and not a deny-list of `!==` clauses: "Advanced"
+      types /config into a Claude Code PTY, so it is Claude-Code-only by
+      definition; a list of providers it must NOT show for would admit every
+      provider added later (the Antigravity clause was one such list)
     - a string/template piece or JSX text holding "isn't available in a
       terminal session — it's a Claude Code command."
   Structural matches are whitespace-insensitive; a comment mention no longer
@@ -57,7 +58,7 @@ rule:
           kind: jsx_attribute
           has: { kind: property_identifier, regex: "^showAdvanced$" }
           all:
-            - has: { kind: jsx_expression, has: { pattern: "currentSession?.provider !== 'native' && currentSession?.provider !== 'shell' && currentSession?.provider !== 'antigravity'" } }
+            - has: { kind: jsx_expression, has: { pattern: "isClaudeCode(currentSession?.provider)" } }
     - not:
         has:
           stopBy: end
