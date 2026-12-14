@@ -179,3 +179,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
 - youcoded#845 fixes | The phone app's built-in Claude Code is updated to 2.1.346, with security updates to its built-in programs.
 - youcoded#846 fixes | Reading your own chat history and logs no longer stops for permission in Full auto, and the stop that remains now says what it actually found.
+- youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
