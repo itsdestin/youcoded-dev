@@ -244,7 +244,7 @@ Every exclusion from the owner's numbers is one of three rules, each in ONE plac
 
 | Rule | Covers | Where it lives |
 |---|---|---|
-| **1. A test copy never sends** | dev windows, source builds, betas' `-dev`/`-test` builds, automated tests, smoke tests, CI machines (`GITHUB_ACTIONS`/`CI=true`), throwaway VMs | the app: `analyticsSuppression()` in `youcoded/desktop/src/main/analytics-service.ts`. Inputs: the release workflows' official-build stamp, `YOUCODED_SMOKE_TEST`, and **`YOUCODED_NO_ANALYTICS=1`** for any other test run |
+| **1. A test copy never sends** | dev windows, source builds, `-dev`/`-test`/`-releasetest` versions, automated tests, smoke tests, GitHub's machines (`GITHUB_ACTIONS=true`), throwaway VMs | the app: `analyticsSuppression()` in `youcoded/desktop/src/main/analytics-service.ts`. Inputs: the release workflows' official-build stamp, `YOUCODED_SMOKE_TEST`, and **`YOUCODED_NO_ANALYTICS=1`** for any other test run |
 | **2. Your devices send, marked as yours** | the owner's and contributors' computers and phones, long-lived test machines | a computer: the **team-device file** `~/.claude/youcoded-team-device` (check-ins marked `team`); a phone: its hash on the owner's list (`KNOWN_DEV_DEVICES`). Server: `myDevicesClause()` in `wecoded-marketplace/worker/src/lib/admin-filter.ts`. The dashboard's **Include my devices** is the only way back in |
 | **3. Old mistakes are cleaned up** | check-ins sent before rule 1 caught them: old CI beta versions, `-dev`/`-test` version names, the release walk-through's GitHub machines (Nov 3 and Dec 13 2026) | server: `cleanupClause()` in the same file, a dated list. Always on; nothing switches it off. Add a line there when a new mistake is found |
 
