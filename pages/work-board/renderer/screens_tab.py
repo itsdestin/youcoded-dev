@@ -772,6 +772,21 @@ window.showScreensFor=function(effIdx){showScreens('Changed by: '+EFF[effIdx].ti
 // screens whose path starts with any of these names (the same rule the work list uses)
 window.screensMatching=function(pats){return SG.filter(g=>pats.some(p=>g.id===p||g.id.startsWith(p+'/')||g.id.startsWith(p+'#'))).map(g=>g.id)};
 window.openShot=openShot;
+// WHY (Destin, 2026-12-13: tiles looked blank in a still picture of this tab): every tile picture is loading="lazy" so 700 pictures
+// are not fetched at once, and a headless browser photographs the moment the page is drawn, before the pictures in view have
+// arrived. The pictures are fine (checked: all 26 on the nightly's "Changed" list load, none blank); only the photo was early.
+// This lets a photographer scroll to a place and wait until every picture there has really arrived, or fail naming how many did not,
+// so a blank tile in a still picture is always a real problem. (WHY the picture's frame is measured: a picture that has not loaded
+// is 0 high, so its own box can sit below the fold while its frame is plainly in view.) A person using the page is not affected.
+window.scrollBoardTo=function(top,ms){const sc=$('#scroller');sc.scrollTop=top;const t0=Date.now();
+  const vis=()=>[...sc.querySelectorAll('img')].filter(i=>{const r=(i.parentElement||i).getBoundingClientRect();return r.bottom>0&&r.top<innerHeight});
+  return new Promise((ok,no)=>{(function look(){const v=vis();
+    // WHY eager: a headless browser's lazy margin is 0, so a picture whose frame is in view but whose own (still 0-high) box sits just under
+    // the fold never starts loading (measured: three Chat tiles stayed blank for 25 s). A person's browser loads a screen ahead.
+    v.forEach(i=>{if(i.loading==='lazy')i.loading='eager'});const bad=v.filter(i=>!(i.complete&&i.naturalWidth));
+    if(!bad.length)return ok(v.length);
+    if(Date.now()-t0>(ms||15000))return no(new Error(bad.length+' of '+v.length+' pictures in view did not load: '+bad.slice(0,3).map(i=>i.getAttribute('src')).join(', ')));
+    setTimeout(look,150)})()})};
 
 // ---- The list a release review is made from (Destin, 2026-12-13: the Screens tab stays his day-to-day screen, with no answer
 // buttons; the release review is its own deck, scripts/shoot/what-changed/review-deck.mjs). The deck builder needs the same
