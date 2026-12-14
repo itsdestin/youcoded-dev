@@ -191,6 +191,18 @@ The poller uses the account id stored on the job; if that row is gone it marks t
   the cloud path above through the phone door, and the menu says to turn on a cloud voice. A remote browser uses
   the cloud path in either case.
 
+- **Adjusted while building (2026-12-13): three voice tiers, Kokoro replaces Piper.** The owner's aim is a choice of
+  tiers, so Settings offers **This device** (the device's own engine: renderer `speechSynthesis` on the computer and in
+  phone browsers, the host calls `speech:status|speak|stop` + `speech:event` in the Android app, which an iOS shell
+  answers the same way, see `youcoded/docs/android-runtime.md`), **Built-in** (sherpa-onnx Kokoro `kokoro-int8-en-v0_19`,
+  11 speakers, default Sarah, about 103 MB download / 158 MB unpacked, Apache-2.0; unpacked in-app by `bunzip2.ts` +
+  `tar-bz2.ts` because the release is one .tar.bz2 and the app ships no bzip2) and **Cloud** (as before). The page decides
+  the tier and `tts:speak` refuses a call without an explicit `tier`, so nothing paid happens by omission. Defaults:
+  computer Built-in, Android app and phone browsers This device. The choice is saved per device (backend `media-prefs.json`
+  on the computer and Android app, `localStorage` in a browser). Built-in is hidden, with a one-line reason, on Android
+  (its backend is musl Node with no sherpa-onnx) and in phone browsers (pushed audio reaches only the desktop window;
+  remote doors have no audio path). A leftover Piper folder is replaced whole by the Kokoro install or removed by Remove voice.
+
 ## 10. Recordings
 
 Mic menu: Speech to text / Attach a recording. Recording reuses `voice-capture.ts`'s PCM path and writes WAV, saved by
