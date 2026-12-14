@@ -47,6 +47,11 @@ make_picture / make_sound / make_video (or a cloud Read aloud click, §8)
   turn); anything else returns "not available, pick from <list>". No count (one item per approval, `D-one-picture`).
   An aspect/size field the assistant fills, mapped per provider, shown on the card (`D-shape`).
 - **Sound:** OpenAI `audio/speech` as mp3; Gemini TTS 24 kHz 16-bit PCM wrapped as WAV.
+  Adjusted while building: OpenRouter voices were added after all (the first build skipped them, wrongly believing OpenRouter has no
+  speech service). `POST /api/v1/audio/speech` (OpenAI-compatible, raw audio back, `response_format: wav` is Gemini-TTS-only), default
+  `google/gemini-3.8-flash-tts` with the same 30 voices as Google's own; it serves both `make_sound` and cloud Read aloud, listed after
+  Google and OpenAI as pictures do, and Google stays the default maker. The reply carries no dollars (only an `X-Generation-Id`), so the
+  price is the exact WAV length at the pinned Gemini rate, shown as "about".
 - **Video:** OpenRouter `POST /api/v1/videos`, poll `GET /api/v1/videos/{id}` (completed / failed / cancelled /
   expired), `GET /api/v1/videos/{id}/content`, models from `/api/v1/videos/models`; Google Veo via the Gemini API
   long-running operation. Duration capped where the API takes one.
