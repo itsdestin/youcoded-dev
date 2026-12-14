@@ -22,7 +22,9 @@ note: |
       nested `(<>…</>)}` inside this one, no longer fails the check.
     - an `open={modelPickerOpen && !isShellSession}` attribute (any element)
     - a `showAdvanced={currentSession?.provider !== 'native' &&
-      currentSession?.provider !== 'shell'}` attribute (any element)
+      currentSession?.provider !== 'shell' && currentSession?.provider !==
+      'antigravity'}` attribute (any element; the Antigravity clause was added
+      with the provider — it has no PTY to type /config into)
     - a string/template piece or JSX text holding "isn't available in a
       terminal session — it's a Claude Code command."
   Structural matches are whitespace-insensitive; a comment mention no longer
@@ -55,7 +57,7 @@ rule:
           kind: jsx_attribute
           has: { kind: property_identifier, regex: "^showAdvanced$" }
           all:
-            - has: { kind: jsx_expression, has: { pattern: "currentSession?.provider !== 'native' && currentSession?.provider !== 'shell'" } }
+            - has: { kind: jsx_expression, has: { pattern: "currentSession?.provider !== 'native' && currentSession?.provider !== 'shell' && currentSession?.provider !== 'antigravity'" } }
     - not:
         has:
           stopBy: end
