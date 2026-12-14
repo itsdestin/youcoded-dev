@@ -29,3 +29,8 @@ Mesh status (survey 2026-12-14): `session/64-mesh-sync-build` is 814 commits ahe
 
 ## Known gaps (no ACP equivalent)
 Claude-style subagent/swarm/workflow cards, compaction markers, rewind, plan-approval flow. Show ACP `plan` as a plain plan note; do not advertise subagents in v1. Revisit once a real long chat is tested.
+
+## Open decisions to return to (Destin, 2026-12-14: "we'll need to come back to this")
+- **Mid-reply message order and receipt.** Measured in `05-answers-and-phase0.md` §8: a steer bubble drawn at send time can sit earlier than agy's own history (text turn); agy answers the *first* prompt ~5 ms after the steer arrives (usable receipt signal, 2 runs only); the steer's own answer arrives at turn end. Options: place the bubble after the reply streaming at send time (recommended), reconcile from agy's replay, or a real hold-until-turn-end queue. Not tested: several steers per turn.
+- "Always allow" (client-side) is OFF until approved. Wording, mode chip, refusal display, welcome-back for Antigravity chats, handoff wording: listed in slice 2b's report, for the walkthrough deck.
+- Signed-out error path is untested (an empty HOME still authenticated; the sign-in source is unknown).
