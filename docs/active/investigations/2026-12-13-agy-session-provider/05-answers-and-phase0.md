@@ -150,3 +150,17 @@ Long-chat re-seed fidelity; real marketplace skills through the importer; `/comp
 **Hooks fire under ACP.** A `hooks.json` in the private `~/.gemini/config` (shape: `Stop` takes the handler directly, not a nested `hooks` list; a wrong shape is rejected with a log line) ran for `PreToolUse` and `Stop` inside `agy acp`. Payload: `conversationId`, `rootConversationId`, `cwd`, `modelName`, `lastUserInput`, `stepIdx`, `toolCall {id,name,args}`, `transcriptPath`, `artifactDirectoryPath`; `Stop` adds `terminationReason`, `fullyIdle`. `transcriptPath` points at `<app data>/brain/<id>/.system_generated/logs/transcript_full.jsonl`, which exists. Its lines are typed `USER_INPUT`, `PLANNER_RESPONSE` (with `model`, `input_tokens`, `output_tokens`, `cache_read_tokens`), `GENERIC` (tool steps, with `exit_code`), each with `step_index`, `status`, `created_at`. **That is the same shape of integration YouCoded has with Claude Code** (hooks plus a transcript tail), but the file format is undocumented and writing the hooks file is a grey area in `03` §7. The hook file was removed after the test.
 
 **The real TUI runs in our PTY stack.** `agy` started under `node-pty` (the library `pty-worker.js` uses) and an `@xterm/headless` copy of its screen read cleanly: first-run theme picker, then a "Terms of Service & Data Use" screen with a telemetry checkbox, status line `auto · Gemini 4 Hydrogen · low`. I pressed Enter blind and typed a message, which toggled that checkbox; onboarding was **never completed** (`onboarding.json` still all `false`), so nothing was saved. Lesson: this CLI shows its own first-run menus, which our terminal view would have to let the user answer, as it does for Claude Code's startup dialogs (each needs its own parser).
+
+## 8. Steer timing, measured (2026-12-14; real agy 1.5.30, gemini-4-hydrogen-low, one run per scenario)
+
+Probe `phase0-recordings/s9.mjs` (recordings `s9-tool.jsonl`, `s9-text.jsonl`). Prompt 1 starts a long turn; a second `session/prompt` (the steer) is sent mid-turn; every message is timestamped.
+
+| Scenario | Steer sent | Prompt 1 answered | Output streamed | Steer answered |
+|---|---|---|---|---|
+| Tool turn (`sleep 14`) | 5001 ms | **5005 ms** (`end_turn`) | 13.7 s and 17.6 s | **17704 ms**, about 100 ms after the last output |
+| Text turn (40-line list) | 2500 ms | **2505 ms** (`end_turn`) | 2.6 s to 8.6 s (the list ran on) | **8697 ms**, about 55 ms after the last output |
+
+- The steer's own answer arrives at the end of all output, not at pickup. It is a "finished" signal, so it cannot show when agy took the message in.
+- Prompt 1's answer arrives 4–5 ms after the steer is written, in both runs. That looks like a real receipt signal. It is two runs on one model, so it is not yet established.
+- The steer took effect late: the list was not cut short, and the tool kept running. "PINEAPPLE" appeared only in the final text.
+- There is no echo of the user's message live, so the bubble position is our send time; receipt follows within milliseconds.
