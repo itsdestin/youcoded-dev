@@ -182,3 +182,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
 - youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
 - youcoded#136 behind | Nothing visible.
+- youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
