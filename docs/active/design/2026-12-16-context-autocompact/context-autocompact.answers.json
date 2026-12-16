@@ -1,0 +1,50 @@
+{
+ "deck": "context-autocompact",
+ "started": "2026-12-16T22:24:29.481Z",
+ "submitted": "2026-12-16T22:29:23Z",
+ "cur": 1,
+ "answers": {
+  "Q-control": {
+   "v": "pick",
+   "pick": "switch",
+   "t": 1797460133296,
+   "note": "it should be this, but no separate \"auto\" setting. this whole thing is \"auto\"compact. the default would be 400k in theory, so that can be the middle number instead of 500k for claude code sessions. it should always read/show the real claude code setting.",
+   "seconds": 132,
+   "theme": "youcoded"
+  },
+  "Q-divider": {
+   "v": "pick",
+   "pick": "line",
+   "t": 1797460133296,
+   "note": "",
+   "seconds": 132,
+   "theme": "youcoded"
+  },
+  "L-1": {
+   "ok": {
+    "phone": true,
+    "smaller": true,
+    "busy": true,
+    "max": true,
+    "off": true,
+    "old": true
+   },
+   "t": 1797460162521,
+   "v": "yes",
+   "seconds": 29,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-16T22:18:57Z",
+  "branch": "session/context-chip-autocompact",
+  "commit": "e5cddb12b7948eef35895fc352b54d427b691359",
+  "spec_sha256": "9fa8a568ad218eb92c35b1dfca0c5cf79d101e33b3e76670707aadc9cd9c7e8f",
+  "spec_dirty": true,
+  "ids": [
+   "Q-control",
+   "Q-divider",
+   "L-1"
+  ]
+ }
+}

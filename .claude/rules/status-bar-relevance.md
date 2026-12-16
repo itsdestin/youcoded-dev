@@ -60,9 +60,10 @@ every string byte-for-byte.
 ## Context is REMAINING, everywhere
 **Invariant:** `statusline.sh` writes `remaining_percentage`; `contextPct` is
 `(len - used)/len`. The two colour scales are deliberately OPPOSITE — `utilizationColor`
-(high is bad) vs `contextRemainingColor` (high is good). Do not unify them. · why: the card
-said "Context used" over a remaining figure, so 90% free drew red · guard:
-`statusline-context-remaining.test.ts` (the real script), `usage-card-native.test.tsx`.
+(high is bad) vs `contextRemainingColor` (high is good). · why: 90% free drew red · guard:
+`statusline-context-remaining.test.ts`, `usage-card-native.test.tsx`.
+A Claude Code chat is measured against its auto-compact size (`main/claude-auto-compact.ts`), never
+`context_window_size` · guard: `claude-auto-compact.test.ts`.
 
 ## A rewrite outside a turn re-bases the gauge; a completed turn wins
 **Invariant:** `/compact` and `/clear` run no turn, so the harness re-bases occupancy
