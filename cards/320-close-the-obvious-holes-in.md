@@ -10,7 +10,7 @@ why: G83: card the obvious holes ("i thought we had investigated and dealt with 
 ---
 Progress
 Done: nothing yet.
-Next: plan it. Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).
+Next: From the protected-config floor work (youcoded#846): make the saved permissions and mode files tamper-evident (app-signed entries, harness ignores unsigned) so a Bash write to them is harmless and the floor becomes a real boundary, not friction. Design notes: docs/archive/plans/2026-12-13-protected-config-floor.md
 Blocked: nothing.
 
 Chats

@@ -58,7 +58,9 @@ ignores:
   - "**/components/ResumeBrowser.tsx"
   - "**/components/ResumeOptions.tsx"
   - "**/components/CloseSessionPrompt.tsx"
+  - "**/components/LighterEffectsOffer.tsx"
   - "**/components/QuitSessionsPrompt.tsx"
+  - "**/components/LighterEffectsOffer.tsx"
   # out of the guard's scope
   - "**/components/development/*/**"
   - "**/components/ui/*/**"

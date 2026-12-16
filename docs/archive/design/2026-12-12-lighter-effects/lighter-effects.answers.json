@@ -1,0 +1,67 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T08:37:24.606Z",
+ "submitted": "2026-12-13T08:37:44Z",
+ "cur": 0,
+ "answers": {
+  "W-13": {
+   "ok": {
+    "r2-dismiss": true,
+    "r2-words": true,
+    "r2-desc": true,
+    "r2-row": true
+   },
+   "t": 1797151064175,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T08:18:16Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "944c4f00225faa6af34a3f82f0909759d19da8ba",
+  "spec_sha256": "5158878f860738b5ccb4225b9d76c240583007b1638accc2926ecd8184789316",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "W-7",
+   "W-8",
+   "W-9",
+   "W-10",
+   "W-11",
+   "W-12",
+   "W-13"
+  ]
+ },
+ "carried": {
+  "W-13": [
+   "r2-dismiss",
+   "r2-words",
+   "r2-desc"
+  ]
+ }
+}

@@ -1,0 +1,68 @@
+{
+ "W-1/usable": {
+  "verdict": "built",
+  "proof": "lab-reduced.log (light-hardware lane): idle drawing-thread CPU 98.7% -> 0%, window redraws/s 7.3 -> 0, switch chat 141.9 -> 44.3 ms, long frames 2616 -> 16; screenshot runs/after/chat#reduced-effects/golden-sunbreak.png (solid). Note: lab is a processor-drawing simulation, not a real Pi."
+ },
+ "W-1/thirty": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/state/transcript-batch.ts:163 STREAM_REDRAW_TARGET_HZ = 30, :208; vitest tests/lighter-effects-offer.test.tsx drawing-status.test.ts theme-engine-reduced-custom-css.test.tsx transcript-batch-frame-gap.test.ts: 4 files, 53 passed"
+ },
+ "W-1/solid": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/themes/theme-engine.ts computeTerminalSurface(reducedEffects) opacity 1; screenshot runs/after/chat#reduced-effects/golden-sunbreak.png shows solid bubbles, panels, frame, input bar with wallpaper in gaps; 14 theme shots present; vitest tests/lighter-effects-offer.test.tsx drawing-status.test.ts theme-engine-reduced-custom-css.test.tsx transcript-batch-frame-gap.test.ts: 4 files, 53 passed"
+ },
+ "W-1/offer": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/drawing-status.ts (Chromium gpu_compositing), src/renderer/components/LighterEffectsOffer.tsx, mounted from App.tsx; screenshot runs/after/chat/lighter-offer/golden-sunbreak.png (title, close X, Don't ask again, Enable reduced effects); lighter-effects-offer.test.tsx 8 tests pass"
+ },
+ "W-1/reuse": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/LighterEffectsOffer.tsx footer: switch bottom-left plus one filled button, X in header, uses shared Dialog; I did not open Close session side by side"
+ },
+ "W-1/lab": {
+  "verdict": "built",
+  "proof": "scripts/perf-lab/launch.mjs:589 (light-hardware lane, commit afa013fff); scripts/perf-lab/tests/light-lane.test.mjs; lab-reduced.log shows a full run"
+ },
+ "W-2/window": {
+  "verdict": "built",
+  "proof": "runs/after/chat/lighter-offer/*.png (14 themes) and fresh shoot /tmp/claude-1000/s/482980371072/scratchpad/g1/chat/lighter-offer/golden-sunbreak.png. Behind-blur differs from approved picture, see W-4/no-blur-behind"
+ },
+ "W-2/chat-solid": {
+  "verdict": "built",
+  "proof": "runs/after/chat#reduced-effects/*.png, 14 themes; golden-sunbreak read: solid bubbles/panels, wallpaper in gaps"
+ },
+ "W-3/b1": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/drawing-status.ts drawingWithoutGpu/watchDrawingStatus (child-process-gone GPU, gpu-info-update, one 15 s late look); src/main/main.ts:1376 forwards changes; drawing-status.test.ts passes"
+ },
+ "W-3/b2": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/LighterEffectsOffer.tsx effect (reducedEffects, offerTurnedOff) + claimDrawingOffer once-per-launch flag; tests 'never shows with the graphics chip, or when another window already showed it', 'does not even ask when already on'"
+ },
+ "W-3/b3": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/LighterEffectsOffer.tsx enable() calls useTheme().setReducedEffects, same function as ThemeScreen.tsx:284; test 'Enable reduced effects turns the setting on and closes'"
+ },
+ "W-3/b4": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/LighterEffectsOffer.tsx close(): saves youcoded-reduce-effects-offer-off only when switch on; main flag is per launch; test \"closing with Don't ask again on stops it for good...\""
+ },
+ "W-4/no-blur-behind": {
+  "verdict": "built differently",
+  "what": "The code adds a dim-only class (Dialog.tsx dimOnly, globals.css:1374 backdrop-filter none !important) and the test confirms the class is present, but a fresh shoot of chat/lighter-offer in golden-sunbreak still shows the whole screen behind the window blurred, identical to the older shot.",
+  "why": "reason not found; the unit test only checks the class name, not the drawn result. I could not find which rule keeps the blur (no DOM probe run).",
+  "proof": "/tmp/claude-1000/s/482980371072/scratchpad/g1/chat/lighter-offer/golden-sunbreak.png vs runs/after/chat/lighter-offer/golden-sunbreak.png"
+ },
+ "W-4/switch-words": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/ThemeScreen.tsx:280 description 'Makes panels solid and turns off particles, blur and animations'; wording to be finalized last per the row"
+ },
+ "W-4/after-first-screen": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/LighterEffectsOffer.tsx requestAnimationFrame then requestIdleCallback (timeout 3 s); commit 9491de56b"
+ },
+ "W-4/undo-pieces": {
+  "verdict": "built",
+  "proof": "rg for chrome-glass__piece and glass-reach in desktop/src: no matches; frame-outline.css and useChromeMeasurements.ts identical to pre-branch commit 7e3aab6d5 (empty diff)"
+ }
+}

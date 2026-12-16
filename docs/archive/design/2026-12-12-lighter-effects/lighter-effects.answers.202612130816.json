@@ -1,0 +1,62 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T08:16:00.758Z",
+ "submitted": "2026-12-13T08:16:54Z",
+ "cur": 0,
+ "answers": {
+  "W-13": {
+   "ok": {
+    "r2-dismiss": true,
+    "r2-words": true,
+    "r2-desc": true
+   },
+   "t": 1797149813190,
+   "changes": {
+    "r2-row": "can u actually put it on the bottom above the dismiss button and dont ask toggle"
+   },
+   "v": "other",
+   "seconds": 17,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T07:54:13Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "f8c7bede01ac861a152bf69f7e3768ec4db75f25",
+  "spec_sha256": "95a94f7a310f1c9847b1dde3c7b060de85fae5a2afd7b5cb23968fcfe12698ba",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "W-7",
+   "W-8",
+   "W-9",
+   "W-10",
+   "W-11",
+   "W-12",
+   "W-13"
+  ]
+ }
+}

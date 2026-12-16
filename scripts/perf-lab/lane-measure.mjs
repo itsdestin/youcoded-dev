@@ -46,6 +46,11 @@ export const METRICS = Object.freeze({
   cpuPct: { label: "App CPU use (all its processes, not the test's)", unit: '%', absFloor: 3 },
   pageCpuPct: { label: 'Page CPU use (drawing the screen: code, style, layout)', unit: '%', absFloor: 3 },
   gpuCpuPct: { label: 'Graphics process CPU use (blur, compositing)', unit: '%', absFloor: 3 },
+  // WHY these two (2026-12-12, card #351): on the owner's laptop, drawing on the processor pinned ONE thread of the graphics
+  // process (VizCompositorThread) at ~95% for 16 hours, idle included. A process total hides that a single thread is the
+  // ceiling; frames per second says how often the whole window was redrawn (the owner's target: never more than 30).
+  compositorCpuPct: { label: 'Screen-drawing thread CPU use (one thread; 100 = a full core, the ceiling)', unit: '%', absFloor: 3 },
+  drawFps: { label: 'Window redraws per second', unit: 'fps', absFloor: 2 },
   // The engine (Electron main process) alone: the per-event folder scan (youcoded#803) cost engine time without always
   // crossing the 100 ms stall line on a fast machine, so stall counts alone could miss it.
   engineCpuPct: { label: 'App engine CPU use (main process)', unit: '%', absFloor: 2 },
@@ -60,11 +65,11 @@ export const METRICS = Object.freeze({
 
 /** Which metrics each scenario reports (order = table order). */
 export const SCENARIO_METRICS = Object.freeze({
-  type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct'],
-  menus: ['menuFirstMs', 'menuRepeatMs', 'menuReleaseFirstMs', 'menuReleaseRepeatMs', 'sessionMenuFirstMs', 'sessionMenuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs'],
-  switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct'],
+  type: ['keyOver33', 'keyP95Ms', 'keyMaxMs', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'droppedPct', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'compositorCpuPct', 'drawFps', 'cpuPct'],
+  menus: ['menuFirstMs', 'menuRepeatMs', 'menuReleaseFirstMs', 'menuReleaseRepeatMs', 'sessionMenuFirstMs', 'sessionMenuRepeatMs', 'menuMissing', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'compositorCpuPct'],
+  switch: ['switchP50Ms', 'switchP95Ms', 'switchWrongPane', 'loafOver50', 'loafMaxMs', 'droppedFrames', 'stallCount', 'stallMs', 'ipcOver100', 'engineCpuPct', 'compositorCpuPct'],
   launch: ['launchCodeMs', 'launchWindowMs', 'launchPaintMs', 'launchListedMs', 'stallCount', 'stallMs'],
-  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'cpuPct', 'droppedFrames'],
+  idle: ['stallCount', 'stallMs', 'stallMaxMs', 'rhythmPeriodS', 'engineCpuPct', 'pageCpuPct', 'gpuCpuPct', 'compositorCpuPct', 'drawFps', 'cpuPct', 'droppedFrames'],
 });
 export const SCENARIO_TITLES = Object.freeze({
   type: 'Typing while other chats stream',
@@ -119,7 +124,13 @@ export function summariseFrames(events, window = {}) {
   if (!Array.isArray(events) || events.length === 0) return null;
   const t = summariseTrace(events, window);
   const shown = t.pipeline.presented + t.pipeline.dropped;
-  return { presented: t.pipeline.presented, dropped: t.pipeline.dropped, noUpdate: t.pipeline.noUpdate, droppedPct: shown ? r1((t.pipeline.dropped / shown) * 100) : 0, longIntervals: t.longIntervals };
+  // Redraws per second over the WHOLE traced window (first to last event), not just between the first and last draw:
+  // an idle app that drew twice in 60 s is ~0.03 fps, which the draw-to-draw span would report as a high rate.
+  let lo = Infinity, hi = -Infinity;
+  for (const e of events) if (typeof e.ts === 'number' && e.ts > 0) { if (e.ts < lo) lo = e.ts; if (e.ts > hi) hi = e.ts; }
+  const spanS = hi > lo ? (hi - lo) / 1e6 : null;
+  const drawFps = spanS && spanS >= 1 ? r1(t.compositorFrames / spanS) : null;
+  return { presented: t.pipeline.presented, dropped: t.pipeline.dropped, noUpdate: t.pipeline.noUpdate, droppedPct: shown ? r1((t.pipeline.dropped / shown) * 100) : 0, longIntervals: t.longIntervals, draws: t.compositorFrames, drawFps };
 }
 
 /** Per-menu open timings -> first-open and repeat-open medians over all menus that opened. */
@@ -161,7 +172,9 @@ export function legMetrics(scenario, raw) {
   const stalls = raw.stallRows ? summariseStalls(raw.stallRows) : null;
   const frames = raw.frames ?? null;
   if (loaf) { put('loafOver50', loaf.over50); put('loafMaxMs', loaf.max); }
-  if (frames) { put('droppedFrames', frames.dropped); put('droppedPct', frames.droppedPct); }
+  if (frames) { put('droppedFrames', frames.dropped); put('droppedPct', frames.droppedPct); if (frames.drawFps !== null && frames.drawFps !== undefined) put('drawFps', frames.drawFps); }
+  if (raw.compositorCpuPct !== undefined) put('compositorCpuPct', raw.compositorCpuPct);
+  if (m.drawFps === undefined && raw.drawFps !== undefined) put('drawFps', raw.drawFps);
   if (stalls) { put('stallCount', stalls.count); put('stallMs', stalls.totalMs); put('stallMaxMs', stalls.maxMs); put('timeoutStalls', stalls.count); put('rhythmPeriodS', stalls.rhythm[0]?.periodS ?? 0); }
   if (raw.ipc) put('ipcOver100', raw.ipc.over100ms);
   if (raw.cpuPct !== undefined) put('cpuPct', raw.cpuPct);

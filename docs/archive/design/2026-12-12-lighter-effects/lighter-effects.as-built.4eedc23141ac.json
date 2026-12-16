@@ -1,0 +1,365 @@
+{
+  "title": "Lighter effects for slow computers",
+  "key": "lighter-effects",
+  "out": "lighter-effects.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "rounds_before": 0,
+  "retired": {},
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "What I found",
+      "intro": "Why the app becomes unusable without a graphics chip. Mark each finding Holds or Fails.",
+      "stage": "understanding"
+    },
+    {
+      "id": "F-1",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Any chat, on a computer drawing without its graphics chip",
+      "headline": "The frosted glass effect is about 90% of the drawing cost when there is no graphics chip.",
+      "changed": "Measured on your desktop set up like a weak computer (no graphics chip, 4 slow cores, 16 chats open, Golden Sunbreak). Each frame took 81 ms with everything on and 7 ms with only the frosted glass turned off.",
+      "notice": "Nothing else in the look is expensive. The wallpaper, dust, text and tints together cost about 7 ms a frame.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-2",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Chat bubbles, frame, header, message box, status bar",
+      "headline": "The blur strength does not matter: the slow part is how the frosting is done, not the blurring.",
+      "changed": "A tiny blur cost the same as a big one, and a colour tweak with no blur at all still cost 59 ms. Without a graphics chip, every frame, the app copies the screen behind each frosted thing, processes the copy and pastes it back.",
+      "notice": "Making the blur weaker would change the look and save almost nothing, so that is not the fix.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-3",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Anything moving anywhere on screen",
+      "headline": "Any movement anywhere re-frosts every chat bubble, even far away from it.",
+      "changed": "The small glow on the update-available chip in the status bar pulses 8 times a second. With only it moving, each pulse still cost 35 ms of re-frosting the chat bubbles.",
+      "notice": "The dust, that glow, scrolling and typing all keep the drawing busy, and your clicks wait in line behind it. That is the frozen feeling.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-4",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Chat bubbles and panels over the wallpaper",
+      "headline": "Blurring the wallpaper once, ahead of time, and showing that picture inside the glass is four to twelve times cheaper.",
+      "changed": "Tested on your desktop: frames with the dust moving went from 83 ms to 22 ms with the bubbles done this way (about 7 ms once the panels are too). Scrolling went from about 8 to about 22 frames a second.",
+      "notice": "It works because everything frosted sits on the wallpaper, and the wallpaper never moves.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "F-5",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Things I tested and ruled out",
+      "headline": "Hidden chats, the amount of dust and a software graphics chip are not the answer.",
+      "changed": "Hidden chats are not drawn. The cost is the same whether a little or a lot changes. Chromium's built-in software graphics chip was tested too: it drew fewer frames (37 against 59) and kept two parts of the computer busy instead of one.",
+      "notice": "There is no switch to flip: the fix has to be in how the app draws its glass.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "Your plan, as I understand it",
+      "intro": "What you asked for, in my words.",
+      "stage": "understanding"
+    },
+    {
+      "id": "U-1",
+      "words": true,
+      "surface": "Appearance settings",
+      "path": "Settings, Appearance, Reduced effects",
+      "headline": "Reduced effects keeps a frosted look made the cheap way, instead of removing the blur.",
+      "changed": "Today Reduced effects removes the blur, so panels and bubbles turn see-through and the wallpaper shows sharp behind text. It would instead show the ready-made frosted picture with the usual tint.",
+      "notice": "Turning it on would barely change how the app looks, but it would be much lighter on a slow computer.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "U-2",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "When the app detects it is struggling, it offers to turn on lighter effects, with Dismiss and Don't show again.",
+      "changed": "New: today nothing tells you the app is drawing without its graphics chip, as happened on your laptop this morning.",
+      "notice": "Someone on a weak computer, or after a graphics chip reset, is told about the fix at the moment they feel the slowness.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-3",
+      "page": "Decisions before I design anything",
+      "intro": "What the lighter mode does, and when the notice appears.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Appearance settings",
+      "path": "Settings, Appearance, Reduced effects",
+      "headline": "Should moving things (dust, theme animations, mascot) stay still in the lighter mode?",
+      "today": "Reduced effects today stops the dust, theme animations, the mascot's movement and most motion in menus and games. Some people turn it on because motion bothers them, not for speed.",
+      "checked": "Read the app code on 2026-12-12: about 25 parts of the app check this setting to stop their motion.",
+      "problem": "With the faked blur alone, moving dust still costs a weak computer about a fifth of its power, and the app never goes quiet.",
+      "proposal": "Keep stopping motion exactly as today, and only swap the missing blur for the faked blur.",
+      "options": [
+        {
+          "id": "still",
+          "label": "Keep it still",
+          "recommended": true,
+          "summary": "Same motion rules as today's setting.",
+          "pros": [
+            "People who turn it on because motion bothers them lose nothing.",
+            "With nothing moving, the app draws nothing while you are idle, so every click answers right away."
+          ],
+          "cons": [
+            "The dust and mascot do not move in this mode."
+          ]
+        },
+        {
+          "id": "moving",
+          "label": "Keep things moving",
+          "summary": "Only the blur method changes.",
+          "pros": [
+            "The theme stays fully alive."
+          ],
+          "cons": [
+            "Still costs a weak computer about a fifth of its power while idle.",
+            "Breaks the setting for people who use it to stop motion."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Menus and popups",
+      "path": "Menus, popups and the jump-to-bottom button, over chat text",
+      "headline": "In the lighter mode, what should menus and popups over chat text look like?",
+      "today": "Menus, popups and the jump-to-bottom button blur the chat text behind them. Reduced effects makes them see-through, so text shows through text.",
+      "checked": "Read the app code and looked at the desktop test copy on 2026-12-12.",
+      "problem": "The faked blur only works over the wallpaper. Behind these is chat text that moves, so a ready-made picture would look wrong.",
+      "proposal": "Give them a more solid tint of the same colour, with no blur.",
+      "options": [
+        {
+          "id": "solid",
+          "label": "More solid tint",
+          "recommended": true,
+          "summary": "Same colour, less see-through.",
+          "pros": [
+            "Easier to read than today's see-through version.",
+            "Costs nothing to draw."
+          ],
+          "cons": [
+            "Slightly less glassy than with full effects."
+          ]
+        },
+        {
+          "id": "see-through",
+          "label": "See-through, as today",
+          "summary": "No change for these.",
+          "pros": [
+            "Nothing new."
+          ],
+          "cons": [
+            "Text behind them stays readable through them, which is hard to read."
+          ]
+        },
+        {
+          "id": "real-blur",
+          "label": "Keep real blur",
+          "summary": "Only these keep the expensive blur.",
+          "pros": [
+            "Looks exactly like full effects."
+          ],
+          "cons": [
+            "Opening a menu is slow on a weak computer, the moment you most want speed."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "What should count as the app struggling?",
+      "today": "The app never checks how it is drawing. The only related setting is the graphics choice in the Performance popup, for laptops with two graphics chips.",
+      "checked": "Read the Performance popup and the app's startup code on 2026-12-12.",
+      "problem": "Measuring slowness gives false alarms whenever the computer is busy with something else. Your laptop today, with other work running, would have set it off.",
+      "proposal": "Start with the one certain signal: the app is drawing without a graphics chip. Add measured slowness later, once real use shows where to draw the line.",
+      "options": [
+        {
+          "id": "no-chip",
+          "label": "No graphics chip only",
+          "recommended": true,
+          "summary": "Certain and instant.",
+          "pros": [
+            "Never a false alarm.",
+            "Catches a chip reset in the middle of a session, like this morning, and a Raspberry Pi on first launch."
+          ],
+          "cons": [
+            "Misses old computers whose graphics chip works but is slow."
+          ]
+        },
+        {
+          "id": "measured",
+          "label": "Also measured slowness",
+          "summary": "Watches for slow frames too.",
+          "pros": [
+            "Also helps old computers with a weak graphics chip."
+          ],
+          "cons": [
+            "Can pop up when the computer is just busy with something else.",
+            "Needs real-world numbers to set well, which we do not have yet."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "What should the notice offer?",
+      "today": "There is no such notice. Reduced effects is only a switch in Appearance settings.",
+      "checked": "Read the Appearance settings and the status bar code on 2026-12-12.",
+      "problem": "After a graphics chip reset, the chip usually comes back at the next restart. A setting that stays on leaves the plain look on a computer that no longer needs it.",
+      "proposal": "Offer an automatic choice that uses lighter effects only while there is no graphics chip.",
+      "options": [
+        {
+          "id": "automatic",
+          "label": "Automatic choice",
+          "recommended": true,
+          "summary": "Turn on now / Only when needed / Don't ask again.",
+          "pros": [
+            "Nobody is stuck with lighter effects once their chip is back.",
+            "A Raspberry Pi gets lighter effects every launch without asking again."
+          ],
+          "cons": [
+            "One more choice in the notice to read."
+          ]
+        },
+        {
+          "id": "simple",
+          "label": "Simple",
+          "summary": "Turn on / Not now / Don't ask again.",
+          "pros": [
+            "Fewest words, exactly what you described."
+          ],
+          "cons": [
+            "Once on, it stays on until you remember to turn it off."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Every theme with a wallpaper",
+      "headline": "Should the faked blur stay inside the lighter mode, or replace the real blur for everyone?",
+      "today": "Everyone with a wallpaper theme gets the real blur, and with a graphics chip it is cheap.",
+      "checked": "Measured on your desktop and laptop on 2026-12-12.",
+      "problem": "The faked blur hides dust drifting behind a bubble instead of showing it as a faint smudge. Under that much blur the smudge is near-invisible, but it is a difference.",
+      "proposal": "Use it only in the lighter mode, so full effects look exactly as they do today.",
+      "options": [
+        {
+          "id": "lighter-only",
+          "label": "Lighter mode only",
+          "recommended": true,
+          "summary": "Full effects unchanged.",
+          "pros": [
+            "Nobody with a working graphics chip sees any difference."
+          ],
+          "cons": [
+            "Two ways of drawing glass to maintain."
+          ]
+        },
+        {
+          "id": "everyone",
+          "label": "Everyone",
+          "summary": "One way of drawing glass.",
+          "pros": [
+            "Some battery savings on normal laptops too.",
+            "One way to maintain."
+          ],
+          "cons": [
+            "The small dust-behind-glass difference reaches everyone."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Status bar",
+      "path": "The update-available chip",
+      "headline": "Should the update chip's pulsing glow stop in the lighter mode?",
+      "today": "The update-available chip glows in a pulse 8 times a second, and Reduced effects does not stop it.",
+      "checked": "Seen in the recording and read in the status bar code on 2026-12-12.",
+      "problem": "On a slow computer, that one glow alone kept the drawing about half busy.",
+      "proposal": "Stop the pulse in the lighter mode and leave the chip highlighted.",
+      "options": [
+        {
+          "id": "stop",
+          "label": "Stop the pulse",
+          "recommended": true,
+          "summary": "Still highlighted, just not pulsing.",
+          "pros": [
+            "Removes the biggest remaining idle cost."
+          ],
+          "cons": [
+            "A little less eye-catching in that mode."
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "Keep pulsing",
+          "summary": "As today.",
+          "pros": [
+            "Updates stay as noticeable as now."
+          ],
+          "cons": [
+            "The app never goes quiet while an update is waiting."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "U-3",
+      "words": true,
+      "surface": "The whole app",
+      "path": "Changes already on this branch",
+      "headline": "I will undo the four-piece frame glass and keep the 30-per-second text and the cheaper dust drawing.",
+      "changed": "The frame glass split into four pieces gave nothing in the realistic desktop test, so it comes out to keep the code simple. Streaming text at 30 updates a second and drawing each dust picture once both cut the app's own work by 30 to 45%.",
+      "notice": "No visible change from undoing it: the frame looked the same either way.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "A notice in the app",
+      "path": "Appears when the app finds it is struggling",
+      "headline": "Optional: how do you picture the notice? Skip this if you have no picture in mind.",
+      "today": "There is no such notice yet. The nearest things are the small pop-up notices at the corner of the window and the Performance popup in the status bar.",
+      "checked": "Looked through the app's existing notices on 2026-12-12.",
+      "problem": "I will draw two to four designs next. Anything you already picture saves a round.",
+      "proposal": "Describe it in a sentence, for example where it appears or how big it is.",
+      "answer": "words",
+      "prompt": "e.g. a small banner above the message box"
+    }
+  ]
+}

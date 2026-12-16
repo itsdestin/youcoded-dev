@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: 2026-12-07 on a real iPhone (TestFlight builds 7-12): app recovers by itself after a pause; log visible in Files; network commands (netscan/ping/nslookup/ifconfig/nc); node; zip/unzip; python via Pyodide in the page; saved paths follow a moved data folder; press-and-hold menus; only content selectable; Package tier row removed on both phones; master merged in
-Next: Build 13 upload; confirm Python inside the simulator; Destin's phone feedback; Office on iPhone is a possible later step
+Done: Pages hidden on iPhone for the first App Store submission; bringing them back is on card #90 (Destin, 2026-12-13)
+Next: Read aloud (card 267, branch session/267-media-creation): the iPhone app should answer the platform-neutral device-voice host calls with AVSpeechSynthesizer — speech:status → {available, reason?, voices:[{id,name,lang}]} (id = AVSpeechSynthesisVoice.identifier); speech:speak {readId, sentences, from, voice|null} → {ok:true} or error text, replacing any reading; speech:stop {readId} → {ok:true}, no event; push window.__youcodedHost.event('speech:event', json) with device-sentence {readId, sentence}, device-done {readId}, device-error {readId, message}. Spec: youcoded/docs/android-runtime.md → 'Device voice host contract'; Android reference PhoneVoice.kt.
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
