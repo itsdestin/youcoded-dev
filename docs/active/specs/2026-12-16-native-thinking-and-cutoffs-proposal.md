@@ -65,7 +65,7 @@ One rule: **a reply ends with an answer, an action, or a plain explanation with 
 - If that also fails, keep the notes in the chat so "continue" has something to continue, and show Keep going.
 - Show Keep going after any cut-off or blank reply.
 - Treat silence after a "still running" notice as a normal quiet ending, with no retry.
-  Do not make these notices silent: 239 of 303 led to a normal completed turn with a useful reply or action.
+  Do not make these notices silent: 244 of 300 led to a normal completed turn with a useful reply or action.
 - Tell the parent when a helper was cut off. Count only kept output in the meter.
 
 ### Step 2 — Sensible limits
