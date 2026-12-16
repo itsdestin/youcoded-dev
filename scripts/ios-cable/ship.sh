@@ -3,7 +3,7 @@
 # given run id), downloads it, unlocks it with the private phrase, installs it on the plugged-in test iPhone and
 # opens the app. Needs ~/.config/youcoded-dev/ios-cable.key (never print or commit it) and pymobiledevice3 (common.sh).
 # If that commit has no build yet, it asks GitHub for one (the branch must be pushed, and allowed by the `macos-signing`
-# environment); pass the run id to install an earlier build after a later commit moved HEAD.
+# environment); pass the run id to install an earlier build (made since 2026-12-16) after a later commit moved HEAD.
 set -u
 H=$(cd "$(dirname "$0")" && pwd); . "$H/common.sh"
 REPO=${REPO:-$(cd "$H/../../youcoded" && pwd)}
