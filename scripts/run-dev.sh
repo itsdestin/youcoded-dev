@@ -39,6 +39,8 @@
 #                     installed app, but renderer edits reach the phone only after another build.
 #   --without <list>  Switch sign-ins OFF for this launch: comma list of claude-code, chatgpt, api-keys, or all.
 #   --with github     Lend the real GitHub login too (the test copy can then publish and open pull requests as Destin).
+#   --with antigravity  Let this test copy sign Antigravity in and out. Antigravity keeps ONE sign-in for the whole computer (in the
+#                     keychain), so this changes the real one. Without it the app refuses (YOUCODED_ALLOW_AGY_ACCOUNT).
 #   --fresh           Delete this profile's private home first, so the test copy starts from nothing.
 #   --list            List running dev instances, then registered worktrees (path + branch), and exit.
 #   --dry-run         Resolve + print target/branch/ports/profile, but don't launch.
@@ -76,6 +78,7 @@ DRY_RUN=0
 STOP=0
 WITHOUT=""          # sign-ins switched off for this launch (--without)
 WITH_GITHUB=0       # --with github
+WITH_ANTIGRAVITY=0  # --with antigravity
 FRESH=0             # --fresh: delete the profile's private home first
 
 die() { echo "run-dev: $*" >&2; exit 1; }
@@ -203,7 +206,7 @@ list_worktrees() {
 # --- arg parsing ---
 while [[ $# -gt 0 ]]; do
   case "$1" in
-    -h|--help)  sed -n '2,51p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
+    -h|--help)  sed -n '2,53p' "$0" | sed 's/^# \{0,1\}//'; exit 0 ;;
     --list)     list_running_instances; echo ""; list_worktrees; exit 0 ;;
     --dry-run)  DRY_RUN=1; shift ;;
     --stop)     STOP=1; shift ;;
@@ -213,7 +216,7 @@ while [[ $# -gt 0 ]]; do
     --no-devtools) DEVTOOLS=0; shift ;;
     --profile)  PROFILE="${2:-}"; [[ -n "$PROFILE" ]] || die "--profile needs a name"; shift 2 ;;
     --without)  [[ -n "${2:-}" ]] || die "--without needs a list (claude-code, chatgpt, api-keys, all)"; WITHOUT="${WITHOUT:+$WITHOUT,}$2"; shift 2 ;;
-    --with)     [[ "${2:-}" == "github" ]] || die "--with takes only: github"; WITH_GITHUB=1; shift 2 ;;
+    --with)     case "${2:-}" in github) WITH_GITHUB=1 ;; antigravity) WITH_ANTIGRAVITY=1 ;; *) die "--with takes only: github, antigravity" ;; esac; shift 2 ;;
     --fresh)    FRESH=1; shift ;;
     --label)    LABEL="${2:-}"; [[ -n "$LABEL" ]] || die "--label needs a descriptor"; shift 2 ;;
     -*)         die "unknown option: $1 (try --help)" ;;
@@ -332,6 +335,10 @@ fi
 # branch name (minus a feat/fix/chore prefix) when --label wasn't given, so a dev
 # window is never just "YouCoded".
 export YOUCODED_DEV_LABEL="${LABEL:-$(echo "$BRANCH" | sed -E 's#^(feat|fix|chore|refactor|docs)/##')}"
+
+# WHY unset first: only --with antigravity on THIS launch may open the computer's one Antigravity sign-in, never a leftover in the shell.
+unset YOUCODED_ALLOW_AGY_ACCOUNT
+if [[ "$WITH_ANTIGRAVITY" == "1" ]]; then export YOUCODED_ALLOW_AGY_ACCOUNT=1; echo "Antigravity sign-in and sign-out are ON (--with antigravity): they change this computer's real sign-in."; fi
 
 # Belt-and-suspenders: if this script is run from inside a Claude Code session
 # (e.g. via a Claude session's Bash tool), the shell carries CC's own session
