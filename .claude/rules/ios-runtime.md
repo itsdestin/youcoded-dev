@@ -56,8 +56,11 @@ desktop's own page; Swift is a thin shell. Same design as Android — `android-r
   `.xcodeproj`. Node for iOS is downloaded by checksum (`ios/runtime/pins.env`); bumping it is a phone test.
 - **WebKit, not Chromium, draws the page:** a backdrop-filter nested in another does not draw, and a popup drawn
   inside a frosted panel is blurred by it; open popups through the shared `Dialog`. Depth doc → "WebKit traps".
-- **Two copies:** our copy has the cable test tools, `copy: public` in `ios/TESTFLIGHT_BUILD` drops them; outside
-  testers only ever get a public build. Depth doc → "Signing, TestFlight and the two copies".
+- **Two copies:** our copy has the cable test tools and is built only by `ios-cable.yml`; `ios-testflight.yml` (every
+  release tag, or by hand) only builds the public one. **Guard:** `desktop/tests/ios-release-workflows.test.ts`.
+- **Never change the box page's address** (`youcoded-lab://lab`, `BoxPageFiles.swift`): the installed Claude Code is
+  stored under it. **Guard:** `ios-shell.test.ts`.
+- Depth doc → "Signing, TestFlight and the two copies".
 - **Only a Mac builds the app.** Off a Mac, CI is the compiler: `ios-ci.yml` builds, runs `ios/YouCodedTests` and
   starts the app in a simulator, uploading screenshots and `backend.log`. The backend bundle itself runs on any
   Node 18 (`--jitless`) — recipe in the depth doc.

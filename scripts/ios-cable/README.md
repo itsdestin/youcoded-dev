@@ -22,9 +22,9 @@ Every script that waits must run in the background (`run_in_background`), never 
 
 ## How a build reaches the phone
 
-A pushed commit on `session/89-iphone-app` that changes `youcoded/ios/CABLE_BUILD` starts
-`.github/workflows/ios-cable.yml` (protected `macos-signing` environment; the test phone's ID is its
-`IOS_TEST_DEVICE_UDID` variable). The `.ipa` comes back encrypted; `ship.sh` unlocks it with
+`ship.sh` asks GitHub to run `.github/workflows/ios-cable.yml` on the app worktree's pushed branch, unless that commit
+already has a build (protected `macos-signing` environment, which must allow the branch; the test phone's ID is its
+`IOS_TEST_DEVICE_UDID` secret, never a variable: GitHub prints variables in the public log). The `.ipa` comes back encrypted; `ship.sh` unlocks it with
 `~/.config/youcoded-dev/ios-cable.key` (private, mode 600). Build number = 100000 + run number (About shows it).
 
 ## How the app answers
