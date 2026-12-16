@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 date: 2026-12-13
 type: investigation
 tags: [antigravity, agy, acp, session-providers, native-runtime, claude-code, terms]
@@ -10,7 +10,7 @@ session: agy-provider-mapping
 
 **Shape (Destin's decision, not reopened here):** the agent is Antigravity's, YouCoded draws it — the Claude Code relationship. Not a tool inside the native harness, never a model backend for our own tool loop.
 
-**Nothing in this folder changed app code.** `agy` is not installed on this machine, was not installed, and no account was signed in or quota spent. Every claim about `agy` comes from Google's and ACP's published docs, read 2026-12-13. Every claim about YouCoded comes from the worktree at `youcoded` `a43b4c16a` (workspace `b320e84c1`).
+**Current state (2026-12-16):** much of it is built on `session/agy-provider-mapping`. The only current plan is `docs/active/plans/2026-12-14-agy-session-provider-build.md`; the newest evidence is `06-review-2026-12-16.md`. Everything below "The answer in six lines" is the original 2026-12-13 research, kept for its reasoning. No longer true in it: the size estimate, "cannot be resumed on another computer" as a limit of the design, "what was not verified", and the recommendations in the question table (answers: file 05 and the plan's Decisions).
 
 ## Files
 
@@ -20,7 +20,8 @@ session: agy-provider-mapping
 | `01-claude-code-wiring-and-why.md` | Part 1 — how Claude Code is wired in, why that way, Gemini prior art, native and ChatGPT compared |
 | `02-what-agy-offers.md` | Part 2 — `agy acp`, headless, subcommands, ACP methods, Terms §6 |
 | `03-the-map.md` | Part 3 — one row per connection point; ACP vs headless; what does not carry over; phases |
-| `05-answers-and-phase0.md` | **Read this first**: Destin's answers, three that changed the plan (mid-turn messages, cross-device resume, skills), and the first real probe of `agy` |
+| `06-review-2026-12-16.md` | **Read this first**: the branch tested against real Antigravity 1.5.32, hooks included |
+| `05-answers-and-phase0.md` | Destin's answers, three that changed the plan (mid-turn messages, cross-device resume, skills), and the first real probe of `agy` |
 | `04-provider-branch-census.md` | The recount: 61 files / 229 sites branch on the session provider, grouped by family, with the silent-default list |
 
 ## The answer in six lines

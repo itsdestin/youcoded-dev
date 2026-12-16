@@ -7,6 +7,8 @@ parent: README.md
 
 # Part 1 — How Claude Code is wired in, and why that way
 
+> **Read `06-review-2026-12-16.md` first; where this page disagrees, that one is right.** This page is background and still holds.
+
 Evidence tags: **[read]** I read the lines myself; **[helper]** a read-only helper read them and I did not reopen the file; **[git]** commit history; **[doc]** a workspace document. File:line references are to `youcoded` `a43b4c16a`.
 
 ## 1. The shape in one paragraph

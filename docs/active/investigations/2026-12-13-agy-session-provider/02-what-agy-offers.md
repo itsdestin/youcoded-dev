@@ -7,6 +7,8 @@ parent: README.md
 
 # Part 2 — What `agy` offers
 
+> **Read `06-review-2026-12-16.md` first; where this page disagrees, that one is right.** This page is from published docs, before anything was run.
+
 Everything here is from Google's and ACP's published pages, fetched 2026-12-13. Nothing in this file was run; the first unauthenticated probe is in `05-answers-and-phase0.md`. "Doc" = a Google page; "ACP" = agentclientprotocol.com/protocol/v1; "third-party probe" = harnessnotes.com/acp (an independent site that records its own `initialize` probes of `agy`; useful, not authoritative).
 
 Versions in the wild: docs mention features up to CLI **v1.5.23–1.5.30**; the third-party probe checked 1.5.14 (2026-11-22) and 1.5.23 (2026-12-04) over stdio. The CLI ships weekly-ish; expect drift (see Phase 0).

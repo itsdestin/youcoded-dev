@@ -7,6 +7,8 @@ parent: README.md
 
 # Part 3 — The map
 
+> **Read `06-review-2026-12-16.md` first; where this page disagrees, that one is right.** Its phases and open questions are superseded by the build plan; hooks are now used, for reporting only.
+
 Read `02-what-agy-offers.md` §4 for the **P / P- / G / X** tags (Terms §6 side of the line). "Phase" points at §8. File references are to `youcoded` `a43b4c16a` and were checked unless marked *(helper)*.
 
 ## 1. Recommendation: ACP, not headless

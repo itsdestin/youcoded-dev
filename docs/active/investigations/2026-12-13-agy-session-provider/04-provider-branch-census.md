@@ -7,6 +7,8 @@ parent: README.md
 
 # The provider-branch census
 
+> **Read `06-review-2026-12-16.md` first; where this page disagrees, that one is right.** A count taken before the build; most listed sites are since converted to the capability table.
+
 The brief's first-pass figure was "about 60 source files". Recount, from `youcoded` `a43b4c16a`, `desktop/src`, excluding `*.test.*` and `renderer/dev/` (workbench):
 
 | Measure | Result |

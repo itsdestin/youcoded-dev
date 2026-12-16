@@ -1,0 +1,1 @@
+import fs from 'node:fs';let s='';process.stdin.on('data',d=>s+=d).on('end',()=>{const out=process.env.YC_PROBE_OUT;if(out){let j={};try{j=JSON.parse(s)}catch{}fs.appendFileSync(out,JSON.stringify({at:Date.now(),...j})+'\n')}process.stdout.write('{}')});
