@@ -1,0 +1,73 @@
+{
+  "title": "Context numbers and auto-compact",
+  "key": "context-autocompact",
+  "out": "context-autocompact.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "design",
+  "rounds_before": 0,
+  "themes": ["midnight", "light"],
+  "retired": {},
+  "steps": [
+    {"id": "P-1", "page": "How it looks", "intro": "Pick a control for the Context popup and a divider for the chat.", "stage": "design"},
+    {
+      "id": "Q-control", "words": true, "surface": "Context popup", "path": "Click the Context chip in the status bar of a Claude Code chat",
+      "headline": "Which control should set when a Claude Code chat compacts itself?",
+      "today": "The popup shows 1M with the words \"Set by Claude Code\". There is nothing to change.",
+      "checked": "Read in the app's code and compared with eleven of your saved Claude Code chats on 16 December 2026.",
+      "problem": "Your chats really compact near 400k. The app never says so, and you cannot move it.",
+      "proposal": "Put the real setting beside the ring. Your choice applies to this chat and to new chats with the same model.",
+      "options": [
+        {"id": "switch", "label": "Four-way switch", "recommended": true, "picture": "images/control-switch.png",
+         "summary": "Auto, 200k, 500k or 1M.",
+         "pros": ["Matches the size switch your ChatGPT and OpenRouter chats already have.", "One press, every choice visible."],
+         "cons": ["Only three fixed sizes.", "What Auto means has to be explained in the line below."],
+         "reuse": {"from": ["Context popup in ChatGPT and OpenRouter chats"], "new": ["The line under the switch"]}},
+        {"id": "menu", "label": "Dropdown", "picture": "images/control-menu.png",
+         "summary": "Auto, then every 100k up to 1M.",
+         "pros": ["More sizes to pick from.", "Auto shows its real size, 400k, right in the box."],
+         "cons": ["Two presses instead of one.", "Looks different from your other chats' popup."],
+         "reuse": {"from": ["The app's dropdown"], "new": ["Its place beside the ring"]}},
+        {"id": "slider", "label": "Auto plus slider", "picture": "images/control-slider.png",
+         "summary": "A switch for Auto, and a slider in 50k steps when Auto is off.",
+         "pros": ["The finest control.", "You can see where you are between small and large."],
+         "cons": ["The busiest of the three.", "Easy to nudge by accident on a phone."],
+         "reuse": {"from": ["Volume slider in Sound settings", "The app's on/off switch"], "new": ["The two working together"]}}
+      ]
+    },
+    {
+      "id": "Q-divider", "words": true, "surface": "Chat", "path": "The line where a chat was compacted",
+      "headline": "How should the compaction divider look in the chat?",
+      "today": "Compacting by hand leaves a thin line with small grey words straight on the background. Automatic compactions leave nothing.",
+      "checked": "Photographed in the app with the Meadow Mist theme on 16 December 2026.",
+      "problem": "On a wallpaper theme the words nearly vanish, so even a divider that is there is easy to miss.",
+      "proposal": "Automatic ones get a divider too, saying \"Compacted automatically\". Whichever look you pick is used for compactions you start yourself as well.",
+      "options": [
+        {"id": "chip", "label": "Words on a label", "recommended": true, "picture": "images/divider-chip.png",
+         "pros": ["Readable on every wallpaper.", "Looks like something you can press, and it is: it opens the summary."],
+         "cons": ["Stands out a little more. A long chat can have twenty of these."]},
+        {"id": "line", "label": "Line as today", "picture": "images/divider-line.png",
+         "pros": ["The quietest look."],
+         "cons": ["Very hard to read over a wallpaper."]}
+      ]
+    },
+    {"id": "P-2", "page": "How it behaves", "intro": "Tick what is fine, or use the pencil to change it.", "stage": "design"},
+    {
+      "id": "L-1", "words": true, "surface": "Context popup and chat", "path": "Claude Code chats", "headline": "What happens in each case",
+      "calls": [
+        {"id": "phone", "call": "On a phone: same layout, same control", "why": "Changing it from your phone changes the chat on your computer.", "visual": true, "picture": "images/phone.png",
+         "more": {"today": "The phone popup shows the same fixed text as the computer.", "change": "The phone gets the same control."}},
+        {"id": "smaller", "call": "Picking a size the chat has already passed asks you first", "why": "It warns that the chat will be compacted, with Cancel beside it.",
+         "more": {"today": "ChatGPT and OpenRouter chats already ask this.", "problem": "Without a question, one press could summarize a long chat you wanted whole.", "change": "Claude Code chats ask the same way."}},
+        {"id": "busy", "call": "While the assistant is replying, the size cannot be changed", "why": "The popup says to try again when the reply finishes.",
+         "more": {"today": "Your other chats work this way.", "change": "Claude Code chats do the same, so nothing is typed into a running reply."}},
+        {"id": "max", "call": "Sizes larger than the model can hold are not shown", "why": "A model that holds 200k never offers 500k.",
+         "more": {"problem": "Claude Code would quietly use its own maximum, so the choice would be false.", "change": "You only see sizes that really take effect."}},
+        {"id": "off", "call": "If auto-compact is switched off in Claude Code, the popup says so", "why": "The chip then measures against everything the model can hold. The app adds no off switch of its own.",
+         "more": {"problem": "A chat with it off can fill up and stop. That is easy to do by accident.", "change": "The app shows the state but does not offer to turn it off."}},
+        {"id": "old", "call": "Old chats gain the dividers they were missing", "why": "You will see them as you scroll up. Nothing in the chat itself changes.",
+         "more": {"today": "Dividers vanish when a chat is reopened, and automatic ones never appeared.", "change": "Both kinds show every time, some in the middle of a long reply, where the compaction really happened."}}
+      ]
+    }
+  ]
+}
