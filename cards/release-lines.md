@@ -183,4 +183,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
 - youcoded#136 behind | Nothing visible.
 - youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
-- youcoded#856 new | The Context popup lets you pick when Claude Code compacts a chat: 200k, 400k or 1M.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
