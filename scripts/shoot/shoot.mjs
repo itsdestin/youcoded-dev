@@ -170,6 +170,26 @@ async function waitForFrame(tab, selector, ms) {
   } finally { off(); await tab.send('Target.setAutoAttach', { autoAttach: false, waitForDebuggerOnStart: false, flatten: true }).catch(() => {}); }
 }
 
+// WHY (2026-12-17, Chrome 159): a Page's demo menu (`pagesMenu`) takes focus for its frame with a plain `focus()` call inside the frame. Newer Chrome
+// DROPS that call for a cross-process frame unless it comes with a user gesture, so focus never reached the frame: the screen's own hold
+// (mock-shim.ts, which waits for the outer page to see the frame focused) ran its whole 30 s cap and the --check wait ran another 30 s
+// (it only ever passed by luck, then failed in two full checks). A real person's click carries that gesture; the practice page's synthetic
+// press does not. So the tool does what the click would: it focuses the menu's control in the frame WITH a gesture, as soon as the frame
+// exists, and the hold and the check wait then end on the real signal (the frame holding focus) within a second. Background loop; `stop()` ends it.
+function assistFrameFocus(tab, selector) {
+  let session = null; let stopped = false;
+  const off = tab.on((m) => { if (m.method === 'Target.attachedToTarget' && m.params.targetInfo.type === 'iframe') session = m.params.sessionId; });
+  const done = (async () => {
+    await tab.send('Target.setAutoAttach', { autoAttach: true, waitForDebuggerOnStart: false, flatten: true }).catch(() => {});
+    for (const t0 = Date.now(); !stopped && Date.now() - t0 < 60_000; await new Promise((r) => setTimeout(r, 100))) {
+      if (!session) continue;
+      if (await tab.evaluate(`document.activeElement?.tagName === 'IFRAME'`, 5000).catch(() => false)) return;
+      await tab.browser.send('Runtime.evaluate', { expression: `(() => { const e = document.querySelector(${JSON.stringify(selector)}); if (e) e.focus(); })()`, userGesture: true }, session).catch(() => {});
+    }
+  })();
+  return { stop: async () => { stopped = true; await done.catch(() => {}); off(); await tab.send('Target.setAutoAttach', { autoAttach: false, waitForDebuggerOnStart: false, flatten: true }).catch(() => {}); } };
+}
+
 // Is the screen's mark on screen? Its surface is the nearest dialog / layer / drawer around it.
 // Returns the panel's box when it is, or the reason it is not.
 // A screen can be mounted more than once (one chat per session), so every copy of the mark
@@ -218,6 +238,7 @@ const THUMB = (b64) => `(async () => { const img = new Image(); img.src = 'data:
 async function shootOne(tab, base, { screen, theme }, outDir) {
   const t0 = Date.now();
   const r = { name: screen.name, theme, ok: false, reason: '', file: null, ms: 0, errors: [], scale: shotScale() };
+  let frameFocus = null;
   try {
     // An entry may carry its own window (a phone screen); --width/--height apply otherwise.
     const w = screen.viewport?.width ?? width, h = screen.viewport?.height ?? height;
@@ -238,6 +259,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     // Up to 3 presses of "open": a screen whose content arrives late (the first conversation
     // in a list that is still loading) has nothing to open on the first press. Openers are
     // idempotent, so a second press on an open screen changes nothing.
+    // pagesMenu=kind opens the kit page's Meal list (mock-shim.ts / kit-pieces-page.ts): its control is #k-meal
+    frameFocus = screen.params?.pagesMenu === 'kind' ? assistFrameFocus(tab, '#k-meal') : null;
     let why = '';
     for (let attempt = 0; attempt < 3 && !why?.panel; attempt++) {
       const opened = await tab.evaluate(`window.__youcodedScreens.open(${JSON.stringify(screen.name)})`, 20_000);
@@ -377,6 +400,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     }
     r.ok = true;
   } catch (e) { r.reason = e.message; }
+  await frameFocus?.stop(); // the helper's frame listener must not outlive this screen on a reused tab
   r.errors = tab.takeErrors(); r.ms = Date.now() - t0;
   console.error(`${r.ok ? 'ok  ' : 'FAIL'} ${screen.name} · ${theme} (${(r.ms / 1000).toFixed(1)}s)${r.ok ? '' : ' — ' + r.reason}`);
   return r;
@@ -384,7 +408,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
 
 // ─── Picking screens ─────────────────────────────────────────────────────────
 function picker(screens) {
-  if (opt.all || opt.check) return screens;
+  // WHY the names test: `--check` alone opens every screen, but `--check <names>` used to ignore the names and open them all anyway (a one-screen recheck took minutes).
+  if ((opt.all || opt.check) && !(opt.check && opt.names.length)) return screens;
   const unknown = [];
   const byName = opt.names.flatMap((n) => {
     const hit = n.endsWith('/*') ? screens.filter((s) => s.name === n.slice(0, -2) || s.name.startsWith(n.slice(0, -1))) : n.includes('*') ? screens.filter((s) => new RegExp('^' + n.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(s.name)) : screens.filter((s) => s.name === n);
