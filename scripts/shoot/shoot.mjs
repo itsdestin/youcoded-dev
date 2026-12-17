@@ -166,7 +166,13 @@ async function waitForFrame(tab, selector, ms) {
       const r = await tab.browser.send('Runtime.evaluate', { expression: `!!document.querySelector(${JSON.stringify(selector)})`, returnByValue: true }, session).catch(() => null);
       if (r?.result?.value === true) return true;
     }
-    return false;
+    // WHY say what the frame held (2026-12-17): `#menu-open` failed here now and then in a full --check only, and "never drew" did not
+    // tell a list that never opened from a keyboard that never arrived.
+    if (session) {
+      const r = await tab.browser.send('Runtime.evaluate', { expression: `JSON.stringify({ menu: !!document.querySelector('.yc-menu'), keyboard: document.activeElement?.id || document.activeElement?.tagName, focused: document.hasFocus() })`, returnByValue: true }, session).catch(() => null);
+      return r?.result?.value ?? 'no answer from the frame';
+    }
+    return 'no frame';
   } finally { off(); await tab.send('Target.setAutoAttach', { autoAttach: false, waitForDebuggerOnStart: false, flatten: true }).catch(() => {}); }
 }
 
@@ -286,7 +292,10 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     }
     // WHY (frameReady): the mark above is the app's; a Page's own content is drawn by its iframe a moment later (under load, a
     // long moment). Wait on the thing itself — the selector appearing inside the frame — never a fixed sleep. Refuse, not skip.
-    if (screen.frameReady && !(await waitForFrame(tab, screen.frameReady, 30_000))) throw new Error(`the page frame never drew ${screen.frameReady} within 30 s, so the picture would show an unfinished page`);
+    if (screen.frameReady) {
+      const drawn = await waitForFrame(tab, screen.frameReady, 30_000);
+      if (drawn !== true) throw new Error(`the page frame never drew ${screen.frameReady} within 30 s, so the picture would show an unfinished page (frame: ${drawn})`);
+    }
     r.panel = why.panel;
     // WHY wait on the theme's font (2026-10-02): a before/after of an UNCHANGED screen came
     // back with the theme's font on one side and the fallback on the other, at random. A
