@@ -1,0 +1,602 @@
+{
+  "title": "Context numbers and auto-compact",
+  "key": "context-autocompact",
+  "out": "context-autocompact.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "after",
+  "rounds_before": 0,
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "retired": {},
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "How it looks",
+      "intro": "Pick a control for the Context popup and a divider for the chat.",
+      "stage": "design"
+    },
+    {
+      "id": "Q-control",
+      "words": true,
+      "surface": "Context popup",
+      "path": "Click the Context chip in the status bar of a Claude Code chat",
+      "headline": "Which control should set when a Claude Code chat compacts itself?",
+      "today": "The popup shows 1M with the words \"Set by Claude Code\". There is nothing to change.",
+      "checked": "Read in the app's code and compared with eleven of your saved Claude Code chats on 16 December 2026.",
+      "problem": "Your chats really compact near 400k. The app never says so, and you cannot move it.",
+      "proposal": "Put the real setting beside the ring. Your choice applies to this chat and to new chats with the same model.",
+      "options": [
+        {
+          "id": "switch",
+          "label": "Four-way switch",
+          "recommended": true,
+          "picture": "images/control-switch.png",
+          "summary": "Auto, 200k, 500k or 1M.",
+          "pros": [
+            "Matches the size switch your ChatGPT and OpenRouter chats already have.",
+            "One press, every choice visible."
+          ],
+          "cons": [
+            "Only three fixed sizes.",
+            "What Auto means has to be explained in the line below."
+          ],
+          "reuse": {
+            "from": [
+              "Context popup in ChatGPT and OpenRouter chats"
+            ],
+            "new": [
+              "The line under the switch"
+            ]
+          }
+        },
+        {
+          "id": "menu",
+          "label": "Dropdown",
+          "picture": "images/control-menu.png",
+          "summary": "Auto, then every 100k up to 1M.",
+          "pros": [
+            "More sizes to pick from.",
+            "Auto shows its real size, 400k, right in the box."
+          ],
+          "cons": [
+            "Two presses instead of one.",
+            "Looks different from your other chats' popup."
+          ],
+          "reuse": {
+            "from": [
+              "The app's dropdown"
+            ],
+            "new": [
+              "Its place beside the ring"
+            ]
+          }
+        },
+        {
+          "id": "slider",
+          "label": "Auto plus slider",
+          "picture": "images/control-slider.png",
+          "summary": "A switch for Auto, and a slider in 50k steps when Auto is off.",
+          "pros": [
+            "The finest control.",
+            "You can see where you are between small and large."
+          ],
+          "cons": [
+            "The busiest of the three.",
+            "Easy to nudge by accident on a phone."
+          ],
+          "reuse": {
+            "from": [
+              "Volume slider in Sound settings",
+              "The app's on/off switch"
+            ],
+            "new": [
+              "The two working together"
+            ]
+          }
+        }
+      ],
+      "resolved": "Built as 200k, 400k and 1M with no Auto choice. It always shows the real Claude Code setting; a size set elsewhere gets its own tab."
+    },
+    {
+      "id": "Q-divider",
+      "words": true,
+      "surface": "Chat",
+      "path": "The line where a chat was compacted",
+      "headline": "How should the compaction divider look in the chat?",
+      "today": "Compacting by hand leaves a thin line with small grey words straight on the background. Automatic compactions leave nothing.",
+      "checked": "Photographed in the app with the Meadow Mist theme on 16 December 2026.",
+      "problem": "On a wallpaper theme the words nearly vanish, so even a divider that is there is easy to miss.",
+      "proposal": "Automatic ones get a divider too, saying \"Compacted automatically\". Whichever look you pick is used for compactions you start yourself as well.",
+      "options": [
+        {
+          "id": "chip",
+          "label": "Words on a label",
+          "recommended": true,
+          "picture": "images/divider-chip.png",
+          "pros": [
+            "Readable on every wallpaper.",
+            "Looks like something you can press, and it is: it opens the summary."
+          ],
+          "cons": [
+            "Stands out a little more. A long chat can have twenty of these."
+          ]
+        },
+        {
+          "id": "line",
+          "label": "Line as today",
+          "picture": "images/divider-line.png",
+          "pros": [
+            "The quietest look."
+          ],
+          "cons": [
+            "Very hard to read over a wallpaper."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "How it behaves",
+      "intro": "Tick what is fine, or use the pencil to change it.",
+      "stage": "design"
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "What happens in each case",
+      "calls": [
+        {
+          "id": "phone",
+          "call": "On a phone: same layout, same control",
+          "why": "Changing it from your phone changes the chat on your computer.",
+          "visual": true,
+          "picture": "images/phone.png",
+          "more": {
+            "today": "The phone popup shows the same fixed text as the computer.",
+            "change": "The phone gets the same control."
+          }
+        },
+        {
+          "id": "smaller",
+          "call": "Picking a size the chat has already passed asks you first",
+          "why": "It warns that the chat will be compacted, with Cancel beside it.",
+          "more": {
+            "today": "ChatGPT and OpenRouter chats already ask this.",
+            "problem": "Without a question, one press could summarize a long chat you wanted whole.",
+            "change": "Claude Code chats ask the same way."
+          }
+        },
+        {
+          "id": "busy",
+          "call": "While the assistant is replying, the size cannot be changed",
+          "why": "The popup says to try again when the reply finishes.",
+          "more": {
+            "today": "Your other chats work this way.",
+            "change": "Claude Code chats do the same, so nothing is typed into a running reply."
+          }
+        },
+        {
+          "id": "max",
+          "call": "Sizes larger than the model can hold are not shown",
+          "why": "A model that holds 200k never offers 500k.",
+          "more": {
+            "problem": "Claude Code would quietly use its own maximum, so the choice would be false.",
+            "change": "You only see sizes that really take effect."
+          }
+        },
+        {
+          "id": "off",
+          "call": "If auto-compact is switched off in Claude Code, the popup says so",
+          "why": "The chip then measures against everything the model can hold. The app adds no off switch of its own.",
+          "more": {
+            "problem": "A chat with it off can fill up and stop. That is easy to do by accident.",
+            "change": "The app shows the state but does not offer to turn it off."
+          }
+        },
+        {
+          "id": "old",
+          "call": "Old chats gain the dividers they were missing",
+          "why": "You will see them as you scroll up. Nothing in the chat itself changes.",
+          "more": {
+            "today": "Dividers vanish when a chat is reopened, and automatic ones never appeared.",
+            "change": "Both kinds show every time, some in the middle of a long reply, where the compaction really happened."
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-1",
+      "page": "What you asked for, and what you got",
+      "intro": "One row per thing you asked for.",
+      "stage": "after"
+    },
+    {
+      "id": "A-asked",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {
+          "id": "numbers",
+          "call": "The Context chip now shows what the chat really holds, against the size where Claude Code compacts it.",
+          "why": "The popup and the usage card use the same numbers.",
+          "decided": "significnat over-reporting/under-reporting",
+          "more": {
+            "today": "A chat holding 193k could read as 480k of 1M.",
+            "problem": "Claude Code changed what its percentage means, and the app still read it the old way.",
+            "change": "The same chat reads 193k of 400k, and no longer jumps after the first message in a reopened chat."
+          }
+        },
+        {
+          "id": "switch",
+          "call": "The Context popup has a 200k, 400k and 1M switch that shows the real Claude Code setting.",
+          "why": "There is no separate Auto choice.",
+          "decided": "no separate \"auto\" setting",
+          "from": "Q-control",
+          "picture": "images/after-standard.png",
+          "more": {
+            "today": "The popup said 1M, set by Claude Code, with nothing to change.",
+            "change": "You see the real size and can change it there."
+          },
+          "visual": true
+        },
+        {
+          "id": "reach",
+          "call": "A change applies to that chat and to new chats with the same model.",
+          "why": "Other chats already open keep the size they started with.",
+          "decided": "yes this chat + future chats is fine",
+          "more": {
+            "today": "You could only change this by typing a command in the terminal.",
+            "change": "Pressing a size changes Claude Code's own saved setting."
+          }
+        },
+        {
+          "id": "divider",
+          "call": "Automatic compactions leave a line in the chat, like the ones you start yourself.",
+          "why": "It says Compacted automatically and how much was freed. Press it to read the summary.",
+          "decided": "does the chat show as compacted as it would if i typed /compact?",
+          "from": "Q-divider",
+          "picture": "images/after-divider.png",
+          "more": {
+            "today": "Automatic compactions left nothing in the chat.",
+            "problem": "Over a wallpaper the words are faint, as they are today.",
+            "change": "They get the same plain line you picked."
+          },
+          "visual": true
+        },
+        {
+          "id": "reopen",
+          "call": "Lines no longer vanish when you reopen a chat.",
+          "why": "Old chats gain the ones they were missing.",
+          "from": "L-1/old",
+          "more": {
+            "today": "Even a compaction you typed lost its line after reopening.",
+            "change": "Both kinds stay."
+          }
+        },
+        {
+          "id": "card",
+          "call": "The nightly checks have a card to cover this.",
+          "why": "It is written down to be built later. No new nightly check runs yet.",
+          "decided": "add a card to fold checks for some of this into our existing/future automatic nightly checks",
+          "more": {
+            "today": "The nightly checks do not look at context numbers or compaction.",
+            "change": "Card 369 lists what to add."
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-2",
+      "page": "Every screen that changed",
+      "intro": "Click a picture to open it large.",
+      "stage": "after"
+    },
+    {
+      "id": "A-screens",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "Every screen that changed",
+      "calls": [
+        {
+          "id": "s-phone",
+          "call": "On a phone",
+          "why": "Same layout and same switch.",
+          "picture": "images/after-phone.png",
+          "from": "L-1/phone",
+          "more": {
+            "today": "The phone showed fixed text.",
+            "change": "It has the switch."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-ask",
+          "call": "Picking a size the chat has nearly reached or passed",
+          "why": "It warns you first, with Cancel beside it.",
+          "picture": "images/after-ask.png",
+          "from": "L-1/smaller",
+          "more": {
+            "today": "There was no switch.",
+            "change": "You are asked before a long chat gets summarized."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-busy",
+          "call": "Picking a size while the assistant is replying",
+          "why": "Nothing changes, and it says to try again when the reply finishes.",
+          "picture": "images/after-busy.png",
+          "from": "L-1/busy",
+          "more": {
+            "today": "There was no switch.",
+            "change": "The message shows after you press a size."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-small",
+          "call": "A model that can only hold 200k",
+          "why": "Larger sizes are not offered, so there is no switch.",
+          "picture": "images/after-small.png",
+          "from": "L-1/max",
+          "more": {
+            "today": "It said the same thing.",
+            "change": "Only sizes that really work are shown."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-off",
+          "call": "Auto-compact switched off in Claude Code",
+          "why": "The popup says so and measures against everything the model holds.",
+          "picture": "images/after-off.png",
+          "from": "L-1/off",
+          "more": {
+            "today": "Nothing told you it was off.",
+            "change": "The app shows it but has no off switch of its own."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-other",
+          "call": "A size set somewhere else, such as 600k in the terminal",
+          "why": "It gets its own tab, so the switch never shows a wrong setting.",
+          "picture": "images/after-other.png",
+          "more": {
+            "today": "The app never showed it.",
+            "change": "The real size is always the one picked."
+          },
+          "visual": true
+        },
+        {
+          "id": "s-fixed",
+          "call": "A size fixed by the computer itself",
+          "why": "The popup shows it without a switch, because a change here would not work.",
+          "picture": "images/after-fixed.png",
+          "more": {
+            "today": "The app never showed it.",
+            "change": "It says where the size comes from."
+          },
+          "visual": true
+        }
+      ],
+      "gallery": true
+    },
+    {
+      "id": "A-4",
+      "page": "Choices I made",
+      "intro": "Things you could notice that I decided without asking.",
+      "stage": "after"
+    },
+    {
+      "id": "A-choices",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "skip",
+          "call": "I built this without showing you a plan page first.",
+          "why": "Your answers had settled the design, but I should have asked you.",
+          "more": {
+            "today": "The usual order shows a plan before building.",
+            "change": "You are seeing the finished screens first. Anything here can still change."
+          }
+        },
+        {
+          "id": "early",
+          "call": "The warning appears a little before the size is reached.",
+          "why": "Claude Code compacts roughly 33k early, so a 170k chat would be summarized at 200k.",
+          "more": {
+            "today": "Claude Code does not say it compacts early.",
+            "change": "You are warned whenever the next message would trigger a summary."
+          }
+        },
+        {
+          "id": "line",
+          "call": "A short line under the switch explains it.",
+          "why": "It says new chats with this model use the size too, and bigger sizes use more of your plan.",
+          "picture": "images/after-standard.png",
+          "more": {
+            "today": "There was no explanation.",
+            "change": "The line hides while a warning is showing."
+          },
+          "visual": true
+        },
+        {
+          "id": "quiet",
+          "call": "Changing the size leaves no message in the chat.",
+          "why": "Typing the command in the terminal still shows it, as before.",
+          "more": {
+            "today": "Claude Code records every command in the chat.",
+            "change": "Only the popup shows the new size."
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-5",
+      "page": "Checks",
+      "intro": "What each check showed, and what is left for you.",
+      "stage": "after"
+    },
+    {
+      "id": "A-checks",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "c-real",
+          "call": "Ran a real Claude Code in a throwaway setup, with a made-up 193k chat.",
+          "why": "The size change was saved, and its readings matched what the app now expects.",
+          "result": "pass"
+        },
+        {
+          "id": "c-all",
+          "call": "All of the app's computer checks on the finished code.",
+          "why": "Every test, every screen opened once, and the saved click paths.",
+          "result": "unclear"
+        },
+        {
+          "id": "c-review",
+          "call": "A fresh reviewer read the change.",
+          "why": "Eight edge cases raised, none a confirmed fault. What was done is listed below.",
+          "result": "pass",
+          "check": "code-review"
+        },
+        {
+          "id": "c-grader",
+          "call": "A fresh grader compared the build with everything you asked for.",
+          "why": "Every item was found built.",
+          "result": "pass"
+        },
+        {
+          "id": "c-android",
+          "call": "On a real phone, or in the Android app.",
+          "why": "Not tested there. The phone picture is the app at phone size on this computer.",
+          "result": "unclear"
+        }
+      ]
+    },
+    {
+      "id": "A-built",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "What changed while building",
+      "calls": [
+        {
+          "id": "b-sizes",
+          "call": "The switch, the plain line and the warning",
+          "why": "As you picked them.",
+          "built": "as planned",
+          "more": {
+            "today": "These were drawings.",
+            "change": "They are the real screens now."
+          }
+        },
+        {
+          "id": "b-tab",
+          "call": "A fourth tab can appear",
+          "why": "Adjusted because you asked for the real setting, which the terminal can set to any size.",
+          "built": "adjusted",
+          "more": {
+            "today": "The drawing had fixed sizes only.",
+            "change": "A size that is not one of the three gets its own tab."
+          }
+        }
+      ],
+      "list": "changed-while-building"
+    },
+    {
+      "id": "A-found",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "Found in review",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "The switch would fail in a chat the app has no direct link to.",
+          "why": "Fixed: the app types the command there instead.",
+          "more": {
+            "today": "Every press would have said the size did not change.",
+            "change": "It works in those chats too."
+          }
+        },
+        {
+          "id": "f2",
+          "call": "On a phone with a slightly wrong clock, the compacting spinner could hang.",
+          "why": "Fixed.",
+          "more": {
+            "today": "The phone and computer times were compared exactly.",
+            "change": "Up to two minutes of difference is fine."
+          }
+        },
+        {
+          "id": "f3",
+          "call": "The size could be changed while a summary was being written.",
+          "why": "Fixed: it asks you to try again, as during a reply.",
+          "more": {
+            "today": "Only replies were guarded.",
+            "change": "Summaries are guarded too."
+          }
+        },
+        {
+          "id": "f4",
+          "call": "The freed amount could be wrong in rare cases.",
+          "why": "Fixed.",
+          "more": {
+            "today": "It could use the chat's size instead of what it held.",
+            "change": "It uses what the chat held."
+          }
+        },
+        {
+          "id": "f7",
+          "call": "A line could go missing when scrolling back through a long chat.",
+          "why": "Fixed.",
+          "more": {
+            "today": "It happened if you sent a message during the compaction.",
+            "change": "The line shows."
+          }
+        },
+        {
+          "id": "f6",
+          "call": "Three more needed no change.",
+          "why": "If another chat changes the size in the seconds while a chat starts, that chat can show the wrong size until it is about 10% full.",
+          "more": {
+            "today": "The reviewer also asked about computer settings and older figures.",
+            "change": "Those two are already handled."
+          }
+        }
+      ],
+      "list": "found-in-review"
+    },
+    {
+      "id": "A-try",
+      "words": true,
+      "surface": "Context popup and chat",
+      "path": "Claude Code chats",
+      "headline": "Left for you to try",
+      "calls": [
+        {
+          "id": "t1",
+          "call": "Use it for a day with your own chats and watch the Context number.",
+          "why": "I only tested with a made-up chat. This needs the new version of the app.",
+          "result": "todo"
+        }
+      ]
+    }
+  ]
+}
