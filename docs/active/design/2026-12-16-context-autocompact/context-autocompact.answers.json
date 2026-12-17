@@ -1,50 +1,108 @@
 {
  "deck": "context-autocompact",
- "started": "2026-12-16T22:24:29.481Z",
- "submitted": "2026-12-16T22:29:23Z",
- "cur": 1,
+ "started": "2026-12-17T23:28:02.163Z",
+ "submitted": "2026-12-17T23:29:41Z",
+ "cur": 3,
  "answers": {
-  "Q-control": {
-   "v": "pick",
-   "pick": "switch",
-   "t": 1797460133296,
-   "note": "it should be this, but no separate \"auto\" setting. this whole thing is \"auto\"compact. the default would be 400k in theory, so that can be the middle number instead of 500k for claude code sessions. it should always read/show the real claude code setting.",
-   "seconds": 132,
-   "theme": "youcoded"
-  },
-  "Q-divider": {
-   "v": "pick",
-   "pick": "line",
-   "t": 1797460133296,
-   "note": "",
-   "seconds": 132,
-   "theme": "youcoded"
-  },
-  "L-1": {
+  "A-asked": {
    "ok": {
-    "phone": true,
-    "smaller": true,
-    "busy": true,
-    "max": true,
-    "off": true,
-    "old": true
+    "numbers": true,
+    "switch": true,
+    "reach": true,
+    "divider": true,
+    "reopen": true,
+    "card": true
    },
-   "t": 1797460162521,
+   "t": 1797550111840,
    "v": "yes",
-   "seconds": 29,
+   "seconds": 30,
    "theme": "youcoded"
+  },
+  "A-screens": {
+   "ok": {
+    "s-phone": true,
+    "s-ask": true,
+    "s-busy": true,
+    "s-small": true,
+    "s-off": true,
+    "s-other": true,
+    "s-fixed": true
+   },
+   "t": 1797550138552,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "A-choices": {
+   "ok": {
+    "skip": true,
+    "early": true,
+    "line": true,
+    "quiet": true
+   },
+   "t": 1797550161790,
+   "v": "yes",
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "A-built": {
+   "ok": {
+    "b-sizes": true,
+    "b-tab": true
+   },
+   "t": 1797550181059,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-found": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f7": true,
+    "f6": true
+   },
+   "t": 1797550181059,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-try": {
+   "results": {
+    "t1": "pass"
+   },
+   "v": "other",
+   "t": 1797550181059,
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "youcoded",
+   "t": 1797550181059
   }
  },
  "built": {
-  "at": "2026-12-16T22:18:57Z",
+  "at": "2026-12-17T03:49:45Z",
   "branch": "session/context-chip-autocompact",
-  "commit": "e5cddb12b7948eef35895fc352b54d427b691359",
-  "spec_sha256": "9fa8a568ad218eb92c35b1dfca0c5cf79d101e33b3e76670707aadc9cd9c7e8f",
-  "spec_dirty": true,
+  "commit": "b43349ee56772e994306a7773b637acbcd5cd9ba",
+  "spec_sha256": "313bfa0b6eb7a237ecaa501c23091eeb8fd3313f95eff21ab7fefaedb2d70475",
+  "spec_dirty": false,
   "ids": [
    "Q-control",
    "Q-divider",
-   "L-1"
+   "L-1",
+   "A-asked",
+   "A-screens",
+   "A-choices",
+   "A-checks",
+   "A-built",
+   "A-found",
+   "A-try"
   ]
  }
 }
