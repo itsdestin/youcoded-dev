@@ -1,8 +1,11 @@
 ---
 status: active
+archive: at-merge
 updated: 2026-12-16
 ---
 # Antigravity (`agy`) session provider: build plan
+
+**Archive at merge** (marked 2026-12-17; do not move before): this plan, `docs/active/investigations/2026-12-13-agy-session-provider/` (whole folder) and `docs/active/design/2026-12-13-agy-session-provider/` (the questions deck) go to `docs/archive/` with `status: shipped` when the branch merges. The living docs that replace them: `youcoded/docs/antigravity.md`, `youcoded/docs/agy-dependencies.md` and the Antigravity row in `docs/MAP.md`.
 
 **This is the only current plan.** Rewritten 2026-12-16 after a full review; it replaces the slice plan of 2026-12-14 (git history has it). Evidence for every claim: `docs/active/investigations/2026-12-13-agy-session-provider/06-review-2026-12-16.md`. Card 361.
 

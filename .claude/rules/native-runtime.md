@@ -62,10 +62,10 @@ verify:
 ---
 # Multi-model native runtime (provider seam + sessions + local reliability)
 
-`SessionProvider` is `'claude' | 'native' | 'shell'`; shell is a terminal, not AI. Every provider branch handles it. **Depth: `youcoded/docs/native-runtime.md`, `provider-dependencies.md`; siblings: `harness-tools.md`, `native-permissions.md`.**
+`SessionProvider` adds `'shell'` (a terminal, not AI) and `'antigravity'` (Google's CLI, outside this harness: `youcoded/docs/antigravity.md`); every provider branch names each. **Depth: `youcoded/docs/native-runtime.md`, `provider-dependencies.md`; siblings: `harness-tools.md`, `native-permissions.md`.**
 
 ## Provider seam (Phase 0) — guard: `ipc-channels.test.ts`
-- **`'gemini'` is GONE**. **`native.supported` is the ONLY gate** — a boolean, not IPC; ON by default, kill switch `YOUCODED_NATIVE=0`; remote-shim's `native.supported` reads the host's `capabilities.nativeSessions` (false on an older computer or a kill-switched host).
+- **`'gemini'` is GONE**. **`native.supported` is the ONLY gate** — a boolean, not IPC; ON by default, kill switch `YOUCODED_NATIVE=0`; remote-shim's `native.supported` reads the host's `capabilities.nativeSessions` (false on an older or kill-switched host).
 - **`createSession` throws only for a fresh native session without a binding**; the native branch builds NO PTY worker — guard every `session.worker.X`.
 
 ## Native sessions (Plan A) — guards: `harness-session`/`native-session-host`/`native-send`/`native-home`

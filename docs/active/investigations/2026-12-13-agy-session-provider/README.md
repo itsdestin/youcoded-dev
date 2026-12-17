@@ -1,5 +1,6 @@
 ---
 status: active
+archive: at-merge
 date: 2026-12-13
 type: investigation
 tags: [antigravity, agy, acp, session-providers, native-runtime, claude-code, terms]
@@ -7,6 +8,8 @@ session: agy-provider-mapping
 ---
 
 # Antigravity CLI (`agy`) as a fourth session provider — the map
+
+**Archive at merge** (marked 2026-12-17; do not move before): this plan, `docs/active/investigations/2026-12-13-agy-session-provider/` (whole folder) and `docs/active/design/2026-12-13-agy-session-provider/` (the questions deck) go to `docs/archive/` with `status: shipped` when the branch merges. The living docs that replace them: `youcoded/docs/antigravity.md`, `youcoded/docs/agy-dependencies.md` and the Antigravity row in `docs/MAP.md`.
 
 **Shape (Destin's decision, not reopened here):** the agent is Antigravity's, YouCoded draws it — the Claude Code relationship. Not a tool inside the native harness, never a model backend for our own tool loop.
 
