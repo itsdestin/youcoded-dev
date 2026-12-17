@@ -42,3 +42,6 @@ Overall: no confirmed correctness bug on the promised paths. Native chats are un
 - F6 accepted — the three callers now read the count the chat holds.
 - F7 accepted — a page reads a boundary just above its start; test added.
 - F8 rejected — degrades safely, as the finding says; the script is reinstalled at launch.
+
+## Final independent review before merge (2026-12-17)
+Fresh reviewer, read-only; five related test files, 109 tests passed. No blocker. Nits: (N1) when the direct channel is unavailable the typed `/autocompact` is not confirmed, so the tab can show the picked size until the chat is 10% full — accepted as is (rare, self-correcting); (N2) with no token count in the status line the chip falls back to percent × window — accepted (only at a chat's first moment or on very old Claude Code); (N3) `docs/cc-dependencies.md` still said no token count was read from the status line — fixed.
