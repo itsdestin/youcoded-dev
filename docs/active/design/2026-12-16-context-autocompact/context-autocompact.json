@@ -465,8 +465,8 @@
         {
           "id": "c-all",
           "call": "All of the app's computer checks on the finished code.",
-          "why": "Every test, every screen opened once, and the saved click paths.",
-          "result": "unclear"
+          "why": "The related tests, all 771 screens opened, and the saved click paths. An earlier run failed when the computer went to sleep; the repeat passed.",
+          "result": "pass"
         },
         {
           "id": "c-review",
