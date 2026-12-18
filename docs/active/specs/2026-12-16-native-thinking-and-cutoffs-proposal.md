@@ -1,6 +1,6 @@
 ---
 title: Native engine — how models think, and how the harness should handle it (proposal)
-status: draft
+status: superseded
 date: 2026-12-18
 reviews: docs/active/investigations/2026-12-15-native-reasoning-and-truncation.md
 code: youcoded @ 1c660e813 (current master, 2026-12-14)
