@@ -1,0 +1,170 @@
+{
+ "deck": "native-reasoning",
+ "started": "2026-12-18T09:44:30.762Z",
+ "submitted": "2026-12-18T09:55:36Z",
+ "cur": 5,
+ "answers": {
+  "S-deadend": {
+   "v": "yes",
+   "t": 1797587133552,
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "S-memory": {
+   "v": "yes",
+   "t": 1797587133552,
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "S-invisible": {
+   "v": "yes",
+   "t": 1797587133552,
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "S-port": {
+   "v": "yes",
+   "t": 1797587133552,
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "Q-order": {
+   "v": "pick",
+   "pick": "all-together",
+   "t": 1797587208850,
+   "note": "parallelize where possible w agents",
+   "seconds": 25,
+   "theme": "youcoded"
+  },
+  "Q-spend": {
+   "v": "pick",
+   "pick": "one",
+   "t": 1797587208850,
+   "seconds": 25,
+   "theme": "youcoded"
+  },
+  "Q-gpu": {
+   "v": "pick",
+   "pick": "ask",
+   "t": 1797587208850,
+   "seconds": 25,
+   "theme": "youcoded"
+  },
+  "Q-show": {
+   "v": "pick",
+   "pick": "summary",
+   "t": 1797587392772,
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "Q-default": {
+   "v": "pick",
+   "pick": "auto",
+   "t": 1797587392772,
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "Q-control": {
+   "v": "pick",
+   "pick": "per-chat",
+   "t": 1797587392772,
+   "note": "we should mirror the effort selector offered in claude code chats on all other chats",
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "Q-helpers": {
+   "v": "yes",
+   "t": 1797587392772,
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "Q-orlimit": {
+   "v": "pick",
+   "pick": "max-retry",
+   "t": 1797587480815,
+   "seconds": 29,
+   "theme": "youcoded"
+  },
+  "Q-locallimit": {
+   "v": "yes",
+   "t": 1797587480815,
+   "seconds": 29,
+   "theme": "youcoded"
+  },
+  "Q-cost": {
+   "v": "yes",
+   "t": 1797587480815,
+   "seconds": 29,
+   "theme": "youcoded"
+  },
+  "Q-cutoff": {
+   "v": "other",
+   "t": 1797587643616,
+   "note": "i think it should just continue with access to its earlier thinking.",
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "S-keepgoing": {
+   "v": "yes",
+   "t": 1797587643616,
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "Q-loop": {
+   "v": "yes",
+   "t": 1797587643616,
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "Q-retrycost": {
+   "v": "yes",
+   "t": 1797587643616,
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "Q-memory": {
+   "v": "pick",
+   "pick": "test-then-build",
+   "t": 1797587734570,
+   "note": "prob more like build, then test? i want before/after testing to see how it changes our responses and such but thta requires us to build first id think",
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "Q-switch": {
+   "v": "pick",
+   "pick": "drop",
+   "t": 1797587734570,
+   "seconds": 46,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-18T09:42:29Z",
+  "branch": "session/review-southpark-truncation",
+  "commit": "536f872bb51b327c1f18ea5d3b10bf69ad5d9ac6",
+  "spec_sha256": "b6b4d70e057356f5c57d16689c1bb0db3c857821e3f8c945c3c685190c2ee1e8",
+  "spec_dirty": false,
+  "ids": [
+   "S-deadend",
+   "S-memory",
+   "S-invisible",
+   "S-port",
+   "Q-order",
+   "Q-spend",
+   "Q-gpu",
+   "Q-show",
+   "Q-default",
+   "Q-control",
+   "Q-helpers",
+   "Q-orlimit",
+   "Q-locallimit",
+   "Q-cost",
+   "Q-cutoff",
+   "S-keepgoing",
+   "Q-loop",
+   "Q-retrycost",
+   "Q-memory",
+   "Q-switch"
+  ]
+ }
+}

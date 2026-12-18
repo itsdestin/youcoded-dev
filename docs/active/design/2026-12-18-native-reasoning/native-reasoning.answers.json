@@ -1,148 +1,92 @@
 {
  "deck": "native-reasoning",
- "started": "2026-12-18T09:44:30.762Z",
- "submitted": "2026-12-18T09:55:36Z",
- "cur": 5,
+ "started": "2026-12-18T10:03:48.661Z",
+ "submitted": "2026-12-18T10:06:32Z",
+ "cur": 4,
  "answers": {
-  "S-deadend": {
+  "W-asked": {
+   "ok": {
+    "summary": true,
+    "effort": true,
+    "helpers": true,
+    "orlimit": true,
+    "local": true,
+    "cost": true,
+    "cutoff": true,
+    "keepgoing": true,
+    "loop": true,
+    "retrycost": true,
+    "memory": true,
+    "switch": true,
+    "parallel": true,
+    "tests": true
+   },
+   "t": 1797588286453,
    "v": "yes",
-   "t": 1797587133552,
-   "seconds": 16,
+   "seconds": 58,
    "theme": "youcoded"
   },
-  "S-memory": {
+  "W-screens": {
+   "ok": {
+    "g-effort": true,
+    "g-bubble": true,
+    "g-keep": true
+   },
+   "t": 1797588308585,
    "v": "yes",
-   "t": 1797587133552,
-   "seconds": 16,
+   "seconds": 22,
    "theme": "youcoded"
   },
-  "S-invisible": {
+  "W-behind": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true,
+    "b7": true
+   },
+   "t": 1797588339160,
    "v": "yes",
-   "t": 1797587133552,
-   "seconds": 16,
+   "seconds": 31,
    "theme": "youcoded"
   },
-  "S-port": {
+  "W-choices": {
+   "ok": {
+    "c-effortchat": true,
+    "c-off": true,
+    "c-summaryfold": true,
+    "c-phone": true,
+    "c-meter": true,
+    "c-memoff": true,
+    "c-plain": true
+   },
+   "t": 1797588379131,
    "v": "yes",
-   "t": 1797587133552,
-   "seconds": 16,
+   "seconds": 40,
    "theme": "youcoded"
   },
-  "Q-order": {
-   "v": "pick",
-   "pick": "all-together",
-   "t": 1797587208850,
-   "note": "parallelize where possible w agents",
-   "seconds": 25,
-   "theme": "youcoded"
-  },
-  "Q-spend": {
-   "v": "pick",
-   "pick": "one",
-   "t": 1797587208850,
-   "seconds": 25,
-   "theme": "youcoded"
-  },
-  "Q-gpu": {
-   "v": "pick",
-   "pick": "ask",
-   "t": 1797587208850,
-   "seconds": 25,
-   "theme": "youcoded"
-  },
-  "Q-show": {
-   "v": "pick",
-   "pick": "summary",
-   "t": 1797587392772,
-   "seconds": 46,
-   "theme": "youcoded"
-  },
-  "Q-default": {
-   "v": "pick",
-   "pick": "auto",
-   "t": 1797587392772,
-   "seconds": 46,
-   "theme": "youcoded"
-  },
-  "Q-control": {
-   "v": "pick",
-   "pick": "per-chat",
-   "t": 1797587392772,
-   "note": "we should mirror the effort selector offered in claude code chats on all other chats",
-   "seconds": 46,
-   "theme": "youcoded"
-  },
-  "Q-helpers": {
+  "W-checks": {
    "v": "yes",
-   "t": 1797587392772,
-   "seconds": 46,
-   "theme": "youcoded"
+   "accepted": true,
+   "seconds": 7,
+   "theme": "youcoded",
+   "t": 1797588391683
   },
-  "Q-orlimit": {
-   "v": "pick",
-   "pick": "max-retry",
-   "t": 1797587480815,
-   "seconds": 29,
-   "theme": "youcoded"
-  },
-  "Q-locallimit": {
+  "W-left": {
    "v": "yes",
-   "t": 1797587480815,
-   "seconds": 29,
-   "theme": "youcoded"
-  },
-  "Q-cost": {
-   "v": "yes",
-   "t": 1797587480815,
-   "seconds": 29,
-   "theme": "youcoded"
-  },
-  "Q-cutoff": {
-   "v": "other",
-   "t": 1797587643616,
-   "note": "i think it should just continue with access to its earlier thinking.",
-   "seconds": 41,
-   "theme": "youcoded"
-  },
-  "S-keepgoing": {
-   "v": "yes",
-   "t": 1797587643616,
-   "seconds": 41,
-   "theme": "youcoded"
-  },
-  "Q-loop": {
-   "v": "yes",
-   "t": 1797587643616,
-   "seconds": 41,
-   "theme": "youcoded"
-  },
-  "Q-retrycost": {
-   "v": "yes",
-   "t": 1797587643616,
-   "seconds": 41,
-   "theme": "youcoded"
-  },
-  "Q-memory": {
-   "v": "pick",
-   "pick": "test-then-build",
-   "t": 1797587734570,
-   "note": "prob more like build, then test? i want before/after testing to see how it changes our responses and such but thta requires us to build first id think",
-   "seconds": 46,
-   "theme": "youcoded"
-  },
-  "Q-switch": {
-   "v": "pick",
-   "pick": "drop",
-   "t": 1797587734570,
-   "seconds": 46,
-   "theme": "youcoded"
+   "accepted": true,
+   "seconds": 7,
+   "theme": "youcoded",
+   "t": 1797588391683
   }
  },
  "built": {
-  "at": "2026-12-18T09:42:29Z",
+  "at": "2026-12-18T10:02:46Z",
   "branch": "session/review-southpark-truncation",
-  "commit": "536f872bb51b327c1f18ea5d3b10bf69ad5d9ac6",
-  "spec_sha256": "b6b4d70e057356f5c57d16689c1bb0db3c857821e3f8c945c3c685190c2ee1e8",
+  "commit": "6878edaaf64cd9911b1b2b501552326b692ce73e",
+  "spec_sha256": "7b123e7a33c8dd02c69fa35d5e126b049d4964e64b8aa7fd3e5e7730193560ce",
   "spec_dirty": false,
   "ids": [
    "S-deadend",
@@ -164,7 +108,13 @@
    "Q-loop",
    "Q-retrycost",
    "Q-memory",
-   "Q-switch"
+   "Q-switch",
+   "W-asked",
+   "W-screens",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "W-left"
   ]
  }
 }
