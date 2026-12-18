@@ -1,0 +1,1212 @@
+{
+ "title": "The super-host: what is settled, and what still needs you",
+ "key": "mesh-self-hosting",
+ "out": "mesh-sync.self-hosting.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "before",
+ "images": "images-self-hosting/mesh-sync.self-hosting",
+ "themes": [
+  "light"
+ ],
+ "retired": {
+  "L-2": "Replaced by this round's cards.",
+  "L-3": "Each row was settled by your answers; none is left open."
+ },
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What you confirmed",
+   "intro": "Your ticks from the first round. Nothing here needs you.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "What you have decided about the computer that stays on: tick what is right, pencil what is wrong",
+   "calls": [
+    {
+     "id": "d1",
+     "call": "The goal is owning your data. The computer that stays on is your own full copy.",
+     "why": "You wanted it to work without a middleman, in the spirit of open source.",
+     "trail": [
+      {
+       "round": "Nov 8",
+       "said": "i think the dream would be for this to be able to function entirely without a central server or host service ... full self-hosting is more in the spirit of opensource"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "call": "It is a whole YouCoded on your own device. It pairs like any device, keeps every chat and file with no limit, can run chats, and catches your other devices up.",
+     "why": "It can read your chats, because it is yours. You said Yes to this.",
+     "trail": [
+      {
+       "round": "Nov 10",
+       "said": "i'd want the self-hosted \"keeper\" or whatever to basically just be its own fully self-contained youcoded instance"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "call": "It lives at home: a computer left on, a Mac mini, or a Raspberry Pi. A rented server was offered and you did not pick it.",
+     "why": "Your choice was \"A device at home\".",
+     "trail": [
+      {
+       "round": "Nov 10",
+       "said": "they may have or buy things like a rasperry pi or have an always-on mac mini or something that could host, in which case they should be allowed to pursue that option"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "call": "Three ways to stay in step, and none is required: the same wifi, your own super-host, or our server.",
+     "why": "With none of them, devices catch up whenever two are on together.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "Holds (your note asked whether same-wifi syncing is like getting Tailscale for free)"
+      }
+     ]
+    },
+    {
+     "id": "d5",
+     "call": "Our server steps in only while your super-host cannot be reached, and you can switch that off. Otherwise it keeps nothing of yours.",
+     "why": "This is how it lowers the load on our server.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "the premise of the super-host offering is that it should allow self hosting and also reduce load/strain on our servers/relay when possible"
+      },
+      {
+       "round": "Nov 13",
+       "said": "You picked: our server holds data only while the super-host cannot be reached."
+      }
+     ]
+    },
+    {
+     "id": "d6",
+     "call": "There is no home-made copy of our server. Self-hosting means a super-host.",
+     "why": "One thing to explain and set up.",
+     "trail": [
+      {
+       "round": "Nov 12",
+       "said": "You picked: No, self-hosting means running one of your own devices."
+      }
+     ]
+    },
+    {
+     "id": "d7",
+     "call": "Away from home, your devices reach it through our server. Your own routes, like Tailscale or a tunnel, get compared before any is built.",
+     "why": "Our server only passes messages along; it keeps nothing for you.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "i think this is generally fine? though, when we get to it, i will want to better understand the different methods like tailscale vs tunnels"
+      }
+     ]
+    },
+    {
+     "id": "d8",
+     "call": "A chat never changes device by itself. A new chat can start on any device that is on, and the super-host is always available.",
+     "why": "You have said this many times.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "Holds."
+      }
+     ]
+    },
+    {
+     "id": "d9",
+     "call": "The release waits for the super-host.",
+     "why": "Question 2 below asks this again, because the plan changed after you decided it.",
+     "trail": [
+      {
+       "round": "Nov 14",
+       "said": "You picked: the first release waits until it is ready, over the option to follow in a later release."
+      }
+     ]
+    },
+    {
+     "id": "d10",
+     "call": "People with one device see nothing extra, and it costs them nothing. Using our server is free at today's limits.",
+     "why": "You said to reopen cost when you start seeing problems.",
+     "trail": [
+      {
+       "round": "Nov 11",
+       "said": "for the time being it's just going to be free for everyone at our current fixed limits"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "One app, also on a Pi or Mac mini",
+   "intro": "Your question about why these were two things is answered inside the cards.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Which ways should you be able to switch on the super-host on a Raspberry Pi or Mac mini with no monitor?",
+   "today": "It is one app: download YouCoded on the Pi and flip the switch. Today it needs a screen to open, and no Raspberry Pi version exists yet. Remote access works only over Tailscale, on purpose.",
+   "problem": "A Pi with no monitor has nowhere to flip the switch the first time. You said a and b are fine. c and d cost extra building, and all need the Raspberry Pi version, which follows the first release.",
+   "proposal": "Pick every way you want supported. Pairing is always the normal Add a device, approved on your phone.",
+   "checked": "Read the code on 2026-12-18: Remote access listens only on the Tailscale address (remote-server.ts 396-413, 541-545) and the phone refuses other addresses (cleartext-hosts.ts 1-10). The same-wifi Mesh path is off in the installed app (direct/index.ts 1-6). Terminal pairing exists (superhost-cli.ts, superhost-pair.ts) but only in testing (config.ts 12-14).",
+   "options": [
+    {
+     "id": "monitor",
+     "label": "a. Plug in a monitor once",
+     "recommended": true,
+     "pros": [
+      "Nothing new to build.",
+      "You set it up on the Pi itself, like on any computer."
+     ],
+     "cons": [
+      "You need a spare monitor, keyboard and mouse once.",
+      "Needs the Raspberry Pi version of the app (a new build, tested on a real Pi)."
+     ]
+    },
+    {
+     "id": "remote",
+     "label": "b. Open its screen from your phone or computer (Remote access)",
+     "pros": [
+      "No monitor after the first start.",
+      "Already built and working today."
+     ],
+     "cons": [
+      "Needs Tailscale on the Pi and your device. Same wifi alone fails: it listens only on Tailscale, since the plain link carries your password.",
+      "No-Tailscale means building our own encryption and undoing your Tailscale-only decision: big work.",
+      "The Mesh cannot carry the screen: it moves chats and files, and exists only after pairing.",
+      "The app must already be running, so the first start still needs a monitor or SSH."
+     ]
+    },
+    {
+     "id": "seen",
+     "label": "c. It appears in your Devices list on its own",
+     "pros": [
+      "Nothing to install on your side.",
+      "Closest to just flipping the switch."
+     ],
+     "cons": [
+      "New building: finding an unpaired device on your network, and the same-wifi path is switched off in the installed app today.",
+      "Only works on the same network.",
+      "Needs the Pi's app already running."
+     ]
+    },
+    {
+     "id": "ssh",
+     "label": "d. Command-line setup over SSH",
+     "pros": [
+      "No monitor and no Tailscale: you SSH in, type the code shown on your phone, approve on the phone.",
+      "The pieces exist: start, pair and start-at-login are written and tested."
+     ],
+     "cons": [
+      "Medium building: one setup command that joins the steps, plus moving the windowless start out of testing and into the installed app.",
+      "Only for people comfortable in a terminal, so not the everyday path.",
+      "Linux only, and needs the Raspberry Pi version of the app."
+     ]
+    }
+   ],
+   "pick": "several"
+  },
+  {
+   "id": "R-1",
+   "words": true,
+   "new": true,
+   "surface": "Super-host",
+   "path": "The release",
+   "headline": "The release waits for the super-host switch in the normal app. A Raspberry Pi version follows right after.",
+   "changed": "Today YouCoded is built for Windows, Mac and ordinary Linux computers, not for Raspberry Pi. A Pi version needs one more build and a test on a real Pi, so the release does not wait for it. A Mac mini uses the normal Mac app.",
+   "notice": "Fails means the release should also wait for the Raspberry Pi version.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Should the release also wait for a separate box?",
+   "today": "You decided to wait for the super-host. The plan had a switch in the app and a separate box as two things.",
+   "problem": "It is one app, so there is no separate box to wait for.",
+   "proposal": "The statement above says the release waits for the switch in the normal app.",
+   "checked": "Compared your Nov 14 answer with the plan written Dec 13.",
+   "options": [
+    {
+     "id": "enough",
+     "label": "Release once the switch works",
+     "pros": [
+      "Releases sooner, with your own desktop covering self-hosting at launch.",
+      "The box is tested after real people use the switch."
+     ],
+     "cons": [
+      "The Raspberry Pi picture arrives after launch."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "waitbox",
+     "label": "Still wait for the box",
+     "pros": [
+      "Everything you pictured is there on day one."
+     ],
+     "cons": [
+      "A much later release.",
+      "Problems with the box hold up everyone."
+     ]
+    }
+   ],
+   "resolved": "Merged: the release waits for the super-host switch in the normal app, with no separate box. The statement above asks it again."
+  },
+  {
+   "id": "S-3",
+   "surface": "Super-host",
+   "path": "Settings, Devices, Add a device",
+   "headline": "How should you pair a Raspberry Pi or Mac mini that has no screen?",
+   "today": "The windowless version needed commands in a terminal to pair.",
+   "problem": "It looked like a separate program. It is the same app, so it needs no separate pairing.",
+   "proposal": "Folded into the first question on this page.",
+   "resolved": "Folded into the Pi question: a Pi is paired with the normal Add a device flow, so there is no separate pairing design.",
+   "words": true
+  },
+  {
+   "id": "P-3",
+   "page": "The cog, the tag and the warning",
+   "intro": "Drawings of the settings cog, the Super-host tag and when the warning shows.",
+   "stage": "design"
+  },
+  {
+   "id": "S-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices, This device row",
+   "headline": "What should the settings cog on the This device row open?",
+   "today": "The This device row has no controls. Nothing renames a paired device, and nothing makes one the super-host.",
+   "problem": "You asked for a cog there. It needs Rename and Make super-host. On a phone it holds only Rename, because a phone is never the super-host.",
+   "proposal": "Pick how the cog opens. In all three it sits at the right of the row. Phone on the left, computer on the right.",
+   "checked": "Checked 2026-12-17 against the Devices screens as built: no rename or promote control exists.",
+   "options": [
+    {
+     "id": "menu",
+     "label": "A small menu",
+     "pros": [
+      "Two taps and done.",
+      "The app's own small menu."
+     ],
+     "cons": [
+      "Hard to grow if more is added later."
+     ],
+     "recommended": true,
+     "picture": "pictures-self-hosting/cog-menu.png",
+     "caption": "Phone: Rename only. Computer: Rename and Make super-host."
+    },
+    {
+     "id": "window",
+     "label": "A small window",
+     "pros": [
+      "Room for a name field and buttons.",
+      "Like the Remove window."
+     ],
+     "cons": [
+      "A window just to rename.",
+      "Make super-host sits close to Save."
+     ],
+     "picture": "pictures-self-hosting/cog-window.png",
+     "caption": "Phone: name only. Computer: name and Make super-host."
+    },
+    {
+     "id": "page",
+     "label": "Its own page with a switch",
+     "pros": [
+      "Super-host is a switch, as you described.",
+      "Room for more settings later."
+     ],
+     "cons": [
+      "One more screen to reach."
+     ],
+     "picture": "pictures-self-hosting/cog-page.png",
+     "caption": "Phone: name only. Computer: name and a Super-host switch."
+    }
+   ],
+   "visual": true
+  },
+  {
+   "id": "S-4",
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "How should the super-host look in your device list?",
+   "resolved": "Built as a Super-host tag at the right of the card, not beside the name, as you asked. The first row of the last list on this deck shows it.",
+   "words": true,
+   "today": "The device line says Always on in grey text.",
+   "problem": "It is easy to miss, and nothing says it is keeping your chats.",
+   "proposal": "A tag, a section, or the grey line as today.",
+   "options": [
+    {
+     "id": "plain",
+     "label": "As today",
+     "pros": [
+      "Nothing new."
+     ],
+     "cons": [
+      "Easy to miss."
+     ]
+    },
+    {
+     "id": "pill",
+     "label": "A small tag",
+     "pros": [
+      "Quiet and clear."
+     ],
+     "cons": [
+      "A new tag."
+     ]
+    },
+    {
+     "id": "section",
+     "label": "Its own section",
+     "pros": [
+      "Hard to miss."
+     ],
+     "cons": [
+      "A heading most people will never have."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-5",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices, the super-host's card",
+   "headline": "When should the warning box appear inside the super-host's card?",
+   "today": "Nothing says when the super-host cannot be reached. Your chats still sync through our server, but you cannot tell why anything is slower.",
+   "problem": "A box that shows at once is noise for a short blip, such as the nightly update restart. A box that shows too late hides a real problem.",
+   "proposal": "The box sits inside the card, as you asked. Pick when it shows. It goes away by itself when the super-host is back.",
+   "checked": "Combined your Dec 17 note with the nightly restart you chose.",
+   "options": [
+    {
+     "id": "now",
+     "label": "Right away",
+     "pros": [
+      "You know the moment it is unreachable."
+     ],
+     "cons": [
+      "Shows during every nightly restart."
+     ],
+     "picture": "pictures-self-hosting/warn.png",
+     "caption": "The box inside the super-host's card. Phone left, computer right."
+    },
+    {
+     "id": "hour",
+     "label": "After an hour",
+     "pros": [
+      "Short blips and restarts stay quiet.",
+      "A real outage still gets a box."
+     ],
+     "cons": [
+      "The first hour shows only the grey line."
+     ],
+     "recommended": true,
+     "picture": "pictures-self-hosting/quiet.png",
+     "caption": "Before an hour only the grey line shows. After an hour the box on the left appears."
+    }
+   ],
+   "visual": true
+  },
+  {
+   "id": "P-4",
+   "page": "Everything else, and what I changed",
+   "intro": "Rows to tick or change. Your why about the phone is answered in the first row.",
+   "stage": "design"
+  },
+  {
+   "id": "E-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Everything else you might notice: tick what is fine, pencil what to change",
+   "calls": [
+    {
+     "id": "e1",
+     "call": "A phone shows the super-host exactly like a computer does, with the same tag at the right of its card. Only the cog differs: a phone's cog has Rename but not Make super-host.",
+     "why": "A phone can never be the super-host, so it never offers the choice.",
+     "picture": "pictures-self-hosting/tag.png",
+     "visual": true,
+     "more": {
+      "today": "A phone's Devices list and a computer's list draw the super-host the same way.",
+      "problem": "You asked why it would look different on a phone. It does not.",
+      "change": "Same tag, same card. The only difference is the cog menu."
+     }
+    },
+    {
+     "id": "e2",
+     "call": "The switch is off until you turn it on, and one-device people never see it.",
+     "why": "Nothing changes for anyone who does not use it."
+    },
+    {
+     "id": "e3",
+     "call": "Our server's help while it is unreachable is on, using the switch you already have.",
+     "why": "Turning it off means devices catch up only when two are on together."
+    },
+    {
+     "id": "e4",
+     "call": "Closing the YouCoded window on the super-host keeps it running in the background, with a small icon. Quitting for real is in the icon's menu.",
+     "why": "Today closing the window quits the app, which would silently stop it."
+    },
+    {
+     "id": "e5",
+     "call": "It starts when you log in to the computer. If you log out, it stops.",
+     "why": "Matches how the app starts today."
+    },
+    {
+     "id": "e6",
+     "call": "Turning it on makes it catch up in the background first. The row says it is catching up, then Always on.",
+     "why": "A new copy of everything can take a while."
+    },
+    {
+     "id": "e7",
+     "call": "A warning or notice goes away by itself when the computer is back.",
+     "why": "You never have to dismiss it."
+    },
+    {
+     "id": "e8",
+     "call": "Switching it off on that computer keeps it paired and keeps its copy.",
+     "why": "Removing it is the way to lock it out."
+    },
+    {
+     "id": "e9",
+     "call": "On Linux without a password keeper, the switch refuses and says why.",
+     "why": "You already decided this for the Mesh."
+    },
+    {
+     "id": "e10",
+     "call": "A phone starting a chat while only the super-host is on: the chat runs there, and the picker shows it first.",
+     "why": "The chat never moves on its own."
+    },
+    {
+     "id": "e11",
+     "call": "Making a second device the super-host moves the role, with a confirm window.",
+     "why": "There can only be one. The old one stays paired and keeps its copy.",
+     "picture": "pictures-self-hosting/confirm.png",
+     "visual": true
+    },
+    {
+     "id": "e12",
+     "call": "Turning the super-host off leaves no super-host.",
+     "why": "Chats then sync through our server, or whenever two devices are on together."
+    },
+    {
+     "id": "e13",
+     "call": "Later, not built now: new chats and automations prefer the super-host first.",
+     "why": "Listed so you see the direction."
+    },
+    {
+     "id": "e14",
+     "call": "Rename is new. Today no screen renames a paired device. It lives in the cog on the This device row and renames only this device.",
+     "why": "It did not move from anywhere."
+    },
+    {
+     "id": "e15",
+     "call": "A Raspberry Pi or Mac mini with no monitor is paired with the normal Add a device flow, from your phone or computer.",
+     "why": "There is no separate pairing screen."
+    }
+   ]
+  },
+  {
+   "id": "P-5",
+   "page": "Already settled",
+   "intro": "Your picks from round one, and the checks menu, which is yours to change.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "When the always-on switch is on, should the computer stop itself from going to sleep?",
+   "today": "Today a computer stays awake only while a reply is running, for two hours at most. Closing a laptop lid still puts it to sleep. You decided there is no permanent stay-awake.",
+   "problem": "A sleeping computer cannot catch your phone up, so a super-host that sleeps is not always on.",
+   "proposal": "This switch is one you turn on yourself, so it does not undo your rule for everyone else. Pick what it does.",
+   "checked": "Read from your Nov 13 answer and the current build.",
+   "options": [
+    {
+     "id": "plugged",
+     "label": "Awake while plugged in",
+     "pros": [
+      "Works on a desktop all day.",
+      "A laptop on battery still sleeps, so it never drains in a bag."
+     ],
+     "cons": [
+      "A laptop with its lid shut may still sleep, depending on the computer."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "always",
+     "label": "Always awake",
+     "pros": [
+      "Truly always on."
+     ],
+     "cons": [
+      "A laptop could drain its battery or run hot in a bag."
+     ]
+    },
+    {
+     "id": "tell",
+     "label": "Leave sleep alone and say when it will sleep",
+     "pros": [
+      "Changes no computer settings."
+     ],
+     "cons": [
+      "Often off when your phone needs it.",
+      "Easy to turn on and still not work."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "How plainly should we say that away from home, messages still pass through our server?",
+   "today": "Away from home, your devices reach the super-host through our server. It cannot read them and does not keep them, but they do pass through it.",
+   "problem": "Calling it self-hosting without saying so would overpromise. The only way around it is a technical setup, like Tailscale or a tunnel.",
+   "proposal": "Pick where we say it. Saying it nowhere is not offered.",
+   "checked": "Read from the design and your Nov 11 and Dec 7 messages.",
+   "options": [
+    {
+     "id": "turnon",
+     "label": "When you turn it on, and on its own page",
+     "pros": [
+      "Honest at the moment you choose.",
+      "Nobody learns it later by surprise."
+     ],
+     "cons": [
+      "One more sentence in the window."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "page",
+     "label": "Only on its own page",
+     "pros": [
+      "The turn-on window stays short."
+     ],
+     "cons": [
+      "Most people will never open the page."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "How should the super-host update itself when nobody is looking at it?",
+   "today": "The app downloads updates and waits for you to restart it. A computer left on for days may never be restarted, so it falls behind.",
+   "problem": "Newer devices can refuse to work with an old super-host, and it stops catching them up.",
+   "proposal": "Pick when it restarts.",
+   "checked": "Read from the design: a minimum version is enforced between devices.",
+   "options": [
+    {
+     "id": "night",
+     "label": "Quietly at night, never mid-reply",
+     "pros": [
+      "Stays current with no one doing anything.",
+      "Never cuts off a running reply."
+     ],
+     "cons": [
+      "It restarts without being asked."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Waits until you press restart on it",
+     "pros": [
+      "You decide when."
+     ],
+     "cons": [
+      "Likely to be left old."
+     ]
+    },
+    {
+     "id": "remote",
+     "label": "A restart button in Devices, on any of your devices",
+     "pros": [
+      "Control from your phone."
+     ],
+     "cons": [
+      "A new control to build, and it still waits for you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "How do you stop a computer from being the always-on one?",
+   "today": "You can already remove any device from any other device. The device list already says Always on.",
+   "problem": "Switching it off and removing it are different: one keeps the computer paired, the other locks it out.",
+   "proposal": "Pick the controls.",
+   "checked": "Read from the Devices screens as built.",
+   "options": [
+    {
+     "id": "local",
+     "label": "Switch it off on that computer; Remove locks it out",
+     "pros": [
+      "Two clear actions that already mean different things.",
+      "No new control."
+     ],
+     "cons": [
+      "To stop it from your phone you must remove it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "both",
+     "label": "Also a button on any device",
+     "pros": [
+      "Stop it from your phone and keep it paired."
+     ],
+     "cons": [
+      "A new control, and two places to look."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Should the first release reach it only through our server, with your own routes added later?",
+   "today": "Away from home, your devices reach it through our server. You said that is generally fine, and asked to compare Tailscale, tunnels and opening your router first.",
+   "problem": "Those routes are technical, and each needs an account or router settings. Waiting for the comparison could hold the release.",
+   "proposal": "Pick whether to release without them.",
+   "checked": "Read from your Nov 11 message and the current plan.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Our server first, your own routes later",
+     "pros": [
+      "Works with no setup.",
+      "The comparison is done with real use behind it."
+     ],
+     "cons": [
+      "Away from home, traffic still goes through our server."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "first",
+     "label": "Compare and build your own routes first",
+     "pros": [
+      "Closest to your no-middleman dream."
+     ],
+     "cons": [
+      "Needs accounts or router settings, and a later release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "May you have more than one super-host?",
+   "today": "The system can already handle several, and nothing in the app asks. Each would keep a full copy of everything.",
+   "problem": "Two copies protect you if one breaks. But each can read everything, and each needs a computer left on.",
+   "proposal": "Pick how many.",
+   "checked": "Read from the build: the device list can mark any number of devices.",
+   "options": [
+    {
+     "id": "several",
+     "label": "As many as you like",
+     "pros": [
+      "No special rules: each is another full copy.",
+      "If one breaks or is off, nothing is lost."
+     ],
+     "cons": [
+      "Each is another computer that can read everything.",
+      "More to look after."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "one",
+     "label": "Only one",
+     "pros": [
+      "Simple to explain."
+     ],
+     "cons": [
+      "Turning on a second must move or refuse.",
+      "No spare if it breaks."
+     ]
+    }
+   ],
+   "resolved": "Only one super-host. Making a second device the super-host moves the role there, with a confirm window."
+  },
+  {
+   "id": "S-2",
+   "surface": "Super-host",
+   "path": "Settings, Devices, on a computer",
+   "headline": "What should you be told when you turn it on?",
+   "words": true,
+   "today": "Nothing is said when a computer becomes the super-host.",
+   "problem": "It keeps a full copy and can read everything, and messages away from home still pass through our server.",
+   "proposal": "A small window, or lines under the switch, or its own page.",
+   "options": [
+    {
+     "id": "inline",
+     "label": "Lines under the switch",
+     "pros": [
+      "Nothing extra to open."
+     ],
+     "cons": [
+      "Easy to skim past."
+     ]
+    },
+    {
+     "id": "window",
+     "label": "A small window",
+     "pros": [
+      "Three short lines before you commit."
+     ],
+     "cons": [
+      "One more window."
+     ]
+    },
+    {
+     "id": "page",
+     "label": "Its own page",
+     "pros": [
+      "Room to explain."
+     ],
+     "cons": [
+      "One more tap to reach the switch."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "K-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Checks",
+   "headline": "Checks I suggest once the screens are built",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "A fresh reviewer reads the finished screens.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has not seen this conversation reads the changes and your picks, then lists anything that breaks a rule or could surprise you.",
+      "returns": "One status row, and each finding in plain words.",
+      "why": "On: this screen holds your chats on a computer left running."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Every pick is traced to what you decided.",
+     "why": "So nothing is asked twice.",
+     "result": "run",
+     "more": {
+      "does": "Each picked design is matched to your decisions list and earlier answers.",
+      "returns": "One status row.",
+      "why": "On: you do not want to be re-asked."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "A fresh tester tries the screens with no context.",
+     "why": "Catches wording a new person would not follow.",
+     "result": "skip",
+     "more": {
+      "does": "A separate tester uses the screens knowing nothing of the Mesh and says where they got lost.",
+      "returns": "A short list of where they hesitated.",
+      "why": "Off unless you ask for it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-6",
+   "page": "What you asked for",
+   "intro": "One row per thing you asked for, in your own words. Change any that is wrong.",
+   "stage": "before"
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "What you asked for",
+   "calls": [
+    {
+     "id": "own",
+     "call": "You can host your own chats on a device you own.",
+     "why": "This is the goal of the super-host.",
+     "decided": "i think the dream would be for this to be able to function entirely without a central server or host service, as users might want to fork the app or build their own"
+    },
+    {
+     "id": "both",
+     "call": "Both an own device and our server are offered.",
+     "why": "Our server stays for people with no spare device.",
+     "decided": "they may have or buy things like a rasperry pi or have an always-on mac mini or something that could host, in which case they should be allowed to pursue that option. if users cont have a device or just prefer, they can use youcoded relay?"
+    },
+    {
+     "id": "whole",
+     "call": "The super-host is a whole YouCoded, not a special tool.",
+     "why": "One app, with a switch, as you said.",
+     "decided": "i'd want the self-hosted \"keeper\" or whatever to basically just be its own fully self-contained youcoded instance/super-host"
+    },
+    {
+     "id": "pi",
+     "call": "On a Raspberry Pi you download YouCoded and flip the switch.",
+     "why": "The windowless version is the same engine; a Pi build follows the first release.",
+     "decided": "i expect the raspberry pi version to be basically the full youcoded app with the switch"
+    },
+    {
+     "id": "home",
+     "call": "It lives at home: a desktop left on, a Mac mini or a Raspberry Pi.",
+     "why": "A rented server was offered and not picked.",
+     "decided": "Picked: A device at home"
+    },
+    {
+     "id": "purpose",
+     "call": "Our server holds waiting chats only while the super-host is down.",
+     "why": "It lowers the load on our server.",
+     "decided": "the premise of the super-host offering is that it should allow self hosting and also reduce load/strain on our servers/relay when possible."
+    },
+    {
+     "id": "away",
+     "call": "Away from home, it is reached through our server only; your own routes come later.",
+     "why": "Tailscale or a tunnel are compared when we get to them.",
+     "decided": "i think this is generally fine? though, when we get to it, i will want to better understand the different methods like tailscale vs tunnels"
+    },
+    {
+     "id": "wait",
+     "call": "The first release waits for the super-host switch in the normal app.",
+     "why": "The Pi version follows right after.",
+     "decided": "Picked: The first release waits until the super-host is ready"
+    },
+    {
+     "id": "one",
+     "call": "Only one super-host at a time.",
+     "why": "Keeps defaults simple, like where new chats start.",
+     "decided": "having a single \"super host\" will allow us to simplify the logic for defaults and such later ... no reason to have multiple always-on once you have the first already."
+    },
+    {
+     "id": "sleep",
+     "call": "It stays awake while plugged in; a laptop on battery still sleeps.",
+     "why": "So it is there when you need it.",
+     "decided": "Picked: stays awake while plugged in"
+    },
+    {
+     "id": "night",
+     "call": "It updates itself quietly at night, never mid-reply.",
+     "why": "Nothing is cut off.",
+     "decided": "Picked: updates quietly at night"
+    },
+    {
+     "id": "off",
+     "call": "You switch it off on that computer; Remove locks a device out.",
+     "why": "No extra button on other devices.",
+     "decided": "Picked: switch off on that computer"
+    },
+    {
+     "id": "tag",
+     "call": "A \"Super-host\" tag sits at the right of the device's card.",
+     "why": "Not next to the name.",
+     "decided": "a \"super-host\" tag. on the righthand side of the card instead of right next tothe name"
+    },
+    {
+     "id": "warn",
+     "call": "A warning box sits in the card when it is unreachable, after an hour.",
+     "why": "So a short outage stays quiet.",
+     "decided": "cross between b and c. warning box inside the row/cards"
+    },
+    {
+     "id": "cog",
+     "call": "A cog on This device offers Rename and Make super-host.",
+     "why": "A phone's cog offers Rename only.",
+     "decided": "a little settings cog or something on the 'this device' row that lets me promote this device to superhost or rename it and such"
+    },
+    {
+     "id": "same",
+     "call": "A phone shows the super-host exactly as a computer does.",
+     "why": "No special look for the always-on one.",
+     "decided": "why would it show the always on device differently from the phone?"
+    },
+    {
+     "id": "routes",
+     "call": "Three ways to switch it on with no monitor: monitor once, Remote access, and a command line over SSH.",
+     "why": "\"Appears in Devices\" was left out.",
+     "decided": "a way to do it via someones ssh into the pi (like command line setup) might be nifty?"
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "Every screen that changed",
+   "intro": "Click a picture to open it large. The last three cards have no picture: they are not screens.",
+   "stage": "before"
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "cogmenu",
+     "call": "The cog on This device opens a menu: Rename, and Make super-host on a computer.",
+     "why": "A phone's cog has Rename only. Rename is new: it does not exist in Devices today.",
+     "picture": "pictures-self-hosting/cog-menu.png",
+     "picture_name": "Phone and computer"
+    },
+    {
+     "id": "confirm",
+     "call": "Making a second device the super-host asks first.",
+     "why": "Says which device holds the role now, that it moves, and that the old one stays paired and keeps its copy.",
+     "picture": "pictures-self-hosting/confirm.png",
+     "picture_name": "The confirm window"
+    },
+    {
+     "id": "tag",
+     "call": "The Super-host tag sits at the right of the card, before Remove.",
+     "why": "Phone and computer look the same.",
+     "picture": "pictures-self-hosting/quiet.png",
+     "picture_name": "Under an hour: no warning yet"
+    },
+    {
+     "id": "warnbox",
+     "call": "After an hour unreachable, a warning box appears.",
+     "why": "Says our server is holding chats until it is back. It clears itself.",
+     "picture": "pictures-self-hosting/warn.png",
+     "picture_name": "After an hour"
+    },
+    {
+     "id": "rt1",
+     "call": "Route 1, monitor once: open YouCoded on the Pi, press Make super-host in the cog menu.",
+     "why": "Needs a Raspberry Pi version, a screen and a keyboard once.",
+     "gallery_note": "No picture: same screens as above."
+    },
+    {
+     "id": "rt2",
+     "call": "Route 2, Remote access: open the Pi's screen from your phone or computer over Tailscale, then flip the switch.",
+     "why": "Works as today. The app must already be running on the Pi."
+    },
+    {
+     "id": "rt3",
+     "call": "Route 3, SSH: one command in the terminal; type the code shown on your phone; approve on the phone.",
+     "why": "The terminal says the matching number; the phone shows the usual Add a device."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "P-8",
+   "page": "Behind the scenes",
+   "intro": "What happens with no screen, in order.",
+   "stage": "before"
+  },
+  {
+   "id": "W-3",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "What happens behind the scenes",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Each set of devices has one super-host at most.",
+     "why": "Making another moves the role after a confirm. Turning it off leaves none."
+    },
+    {
+     "id": "b2",
+     "call": "The windowless version leaves testing and becomes part of the installed app.",
+     "why": "Today it only runs for testing, on Linux, from the source files."
+    },
+    {
+     "id": "b3",
+     "call": "A new setup command does the SSH route in one go.",
+     "why": "It starts YouCoded with no window, asks for your phone's code, waits for your approval, then turns on super-host."
+    },
+    {
+     "id": "b4",
+     "call": "The same command makes it start whenever the Pi or computer turns on.",
+     "why": "Today that start-up file is written but never switched on."
+    },
+    {
+     "id": "b5",
+     "call": "While plugged in, the super-host does not sleep.",
+     "why": "A laptop on battery sleeps as usual."
+    },
+    {
+     "id": "b6",
+     "call": "At night it updates itself and restarts, never in the middle of a reply.",
+     "why": "Nothing is lost: our server holds waiting chats meanwhile."
+    },
+    {
+     "id": "b7",
+     "call": "Away from home it is reached through our server, which keeps nothing while the super-host is up.",
+     "why": "Your own routes (Tailscale, a tunnel) come after the first release."
+    },
+    {
+     "id": "b8",
+     "call": "The Raspberry Pi version is built right after the first release.",
+     "why": "It needs a separate Pi build and a test on a real Pi. It will not convert Office documents (no Pi converter exists)."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-9",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I chose myself. The last rows are still undecided.",
+   "stage": "before"
+  },
+  {
+   "id": "W-4",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Choices I made, and what is still open",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "Super-host is off on every device until you switch it on.",
+     "why": "Nobody gets a surprise."
+    },
+    {
+     "id": "c2",
+     "call": "The confirm window's title will be shortened to fit.",
+     "why": "In the drawing it was cut off at the end."
+    },
+    {
+     "id": "c3",
+     "call": "The setup command is run as `youcoded-superhost setup` on Linux first.",
+     "why": "A Mac mini over SSH is not in the first version; use the monitor route."
+    },
+    {
+     "id": "c4",
+     "call": "The Pi version ships without Office document conversion.",
+     "why": "No Pi converter exists."
+    },
+    {
+     "id": "c5",
+     "call": "Nightly update runs at 3 am the super-host's own time, only when no reply is running.",
+     "why": "Quietest hour for most homes."
+    },
+    {
+     "id": "c6",
+     "call": "The warning clears by itself when the super-host is reachable again.",
+     "why": "No button to dismiss."
+    },
+    {
+     "id": "u1",
+     "call": "Still open: the warning box was drawn under the list; your note said inside the card.",
+     "why": "Keep it under the list, or move it into the super-host's own card?"
+    },
+    {
+     "id": "u2",
+     "call": "Still open: should Rename work on any device, or only on this one?",
+     "why": "Today it is only on This device, so a name is changed where you are."
+    },
+    {
+     "id": "u3",
+     "call": "Still open: should the setup command also install Tailscale for you?",
+     "why": "Not planned: it keeps the command small."
+    }
+   ]
+  },
+  {
+   "id": "P-10",
+   "page": "Checks",
+   "intro": "Each check is on or off for the build. Press a row's pencil to change it.",
+   "stage": "before"
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "Super-host",
+   "path": "Settings, Devices",
+   "headline": "Checks I suggest",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "A fresh reviewer reads the finished change.",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has seen none of this conversation reads the changed files and the written design, then lists anything that breaks a rule or could surprise you.",
+      "returns": "One status row and a short plain-words list of what it found.",
+      "why": "On: this touches how devices are chosen and what keeps running at night, so a mistake could hide."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Every row you approved is traced to what was built.",
+     "why": "Nothing you asked for is quietly dropped.",
+     "result": "run",
+     "more": {
+      "does": "Takes each row of What you asked for and finds the screen or step that delivers it, or says it is missing.",
+      "returns": "One row per request, built or not, in the after-build deck.",
+      "why": "On: the list is long and the only way to know it is all there."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "A fresh grader scores the result against your picks.",
+     "why": "Checks the screens match the designs you chose.",
+     "result": "run",
+     "more": {
+      "does": "A second reviewer compares the built screens with the pictures you approved and marks differences.",
+      "returns": "A pass or fail row per screen.",
+      "why": "On: you chose these designs, so they must match."
+     }
+    },
+    {
+     "id": "k4",
+     "call": "The done gate runs before the after-build deck.",
+     "why": "Stops us calling it finished early.",
+     "result": "run",
+     "more": {
+      "does": "Checks every request is a row, every check has a result and both lists are present.",
+      "returns": "Pass or a plain list of what is missing.",
+      "why": "On: it is the rule for finishing."
+     }
+    },
+    {
+     "id": "k5",
+     "call": "A stranger tries the new screens with no context.",
+     "why": "Finds confusing wording or controls.",
+     "result": "skip",
+     "more": {
+      "does": "A reviewer with no background tries the cog menu and the confirm window and says what confused them.",
+      "returns": "A list of confusing spots.",
+      "why": "Off: these screens use parts you have already approved; switch it on if you want it."
+     }
+    }
+   ]
+  }
+ ]
+}
