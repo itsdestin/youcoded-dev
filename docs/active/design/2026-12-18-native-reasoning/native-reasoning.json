@@ -4,7 +4,7 @@
  "out": "native-reasoning.html",
  "grows": true,
  "tag": "thinking",
- "stage": "understanding",
+ "stage": "before",
  "rounds_before": 0,
  "themes": [
   "midnight",
@@ -590,6 +590,359 @@
       "Fills the chat faster.",
       "It may follow another model's reasoning uncritically."
      ]
+    }
+   ]
+  },
+  {
+   "id": "P-asked",
+   "page": "What you asked for",
+   "intro": "One row per thing you asked for, in your own words. Open a pencil to change one.",
+   "stage": "before"
+  },
+  {
+   "id": "W-asked",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "What you asked for, and what will be built",
+   "calls": [
+    {
+     "id": "summary",
+     "call": "ChatGPT and Claude chats show a summary of their thinking in the same bubble other models use.",
+     "why": "The app asks those services for the readable summary they already offer.",
+     "decided": "Show the summary"
+    },
+    {
+     "id": "effort",
+     "call": "Every chat gets the Effort control the Claude Code model picker already has, showing only the levels the chosen model supports.",
+     "why": "Auto stays the default and means each model's own default, so nothing changes until you pick a level.",
+     "decided": "we should mirror the effort selector offered in claude code chats on all other chats"
+    },
+    {
+     "id": "helpers",
+     "call": "Chat titles and summaries of long chats think as little as the model allows.",
+     "why": "Stops a heavy thinker from spending a summary's whole allowance and returning nothing.",
+     "decided": "Holds (background jobs think as little as possible)"
+    },
+    {
+     "id": "orlimit",
+     "call": "OpenRouter replies may run as long as the model allows; if your credit is low, the app retries once at the length you can afford.",
+     "why": "Removes the fixed 32,000 limit that cut off your South Park chat.",
+     "decided": "Model maximum, retry"
+    },
+    {
+     "id": "local",
+     "call": "Local models are told to stop thinking at half their allowance and answer, with up to 32,000 when memory allows.",
+     "why": "Ends the 18-minute think that produced nothing.",
+     "decided": "Holds (local models stop thinking in time)"
+    },
+    {
+     "id": "cost",
+     "call": "The status bar shows what OpenRouter actually charged when it reports it, and the estimate otherwise.",
+     "why": "Same place and look as today's cost figure.",
+     "decided": "Holds (show the real charge)"
+    },
+    {
+     "id": "cutoff",
+     "call": "After a reply is cut off mid-thought, the model carries on with its earlier thinking in front of it.",
+     "why": "Claude and ChatGPT cannot take cut-off thinking back, so for them the app retries once with thinking off and more room.",
+     "decided": "i think it should just continue with access to its earlier thinking."
+    },
+    {
+     "id": "keepgoing",
+     "call": "A Keep going button appears under any cut-off or blank reply, not only at the step limit.",
+     "why": "The same button the step limit shows today.",
+     "decided": "Holds (Keep going after cut-offs and blank replies)"
+    },
+    {
+     "id": "loop",
+     "call": "When the assistant repeats an action three times, it gets a note saying so instead of being stopped; back-and-forth loops are caught too.",
+     "why": "Copied from Hermes.",
+     "decided": "Holds (nudge, not stop)"
+    },
+    {
+     "id": "retrycost",
+     "call": "Automatic retries stop after two blank replies in a row, a costly attempt gets one retry at most, and failed attempts count in your cost.",
+     "why": "Copied from Hermes.",
+     "decided": "Holds (stop costly retries early)"
+    },
+    {
+     "id": "memory",
+     "call": "Models keep their own thinking notes while you stay on the same model, with an off switch so we can test before and after.",
+     "why": "Only ChatGPT does this today.",
+     "decided": "prob more like build, then test? i want before/after testing to see how it changes our responses and such but thta requires us to build first id think"
+    },
+    {
+     "id": "switch",
+     "call": "Switching model mid-chat drops the old model's notes; the new model reasons from the visible conversation.",
+     "why": "Same as the app already does for ChatGPT.",
+     "decided": "Drop them"
+    },
+    {
+     "id": "parallel",
+     "call": "Built all together, split among helpers working side by side, each piece checked before it joins.",
+     "why": "One branch for you to review at the end.",
+     "decided": "parallelize where possible w agents"
+    },
+    {
+     "id": "tests",
+     "call": "Testing spends at most $1 on OpenRouter, and I ask you each time before using your graphics card.",
+     "why": "Every cent spent is reported in the after-build walkthrough.",
+     "decided": "Up to $1 / Ask me each time"
+    }
+   ]
+  },
+  {
+   "id": "P-screens",
+   "page": "What you will see",
+   "intro": "Every part on screen is one the app already has. Click a picture to open it large.",
+   "stage": "before"
+  },
+  {
+   "id": "W-screens",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "The existing parts this build reuses",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "g-effort",
+     "call": "The Effort row of the model picker",
+     "why": "Today only in Claude Code chats. It will appear in every chat; levels a model lacks are greyed out, as Max is here.",
+     "picture": "picker-effort.png"
+    },
+    {
+     "id": "g-bubble",
+     "call": "The thinking bubble",
+     "why": "Already used by DeepSeek and Qwen. ChatGPT and Claude chats will fill it with their summary.",
+     "picture": "thinking-bubble.png"
+    },
+    {
+     "id": "g-keep",
+     "call": "The Keep going button",
+     "why": "Today only after the step limit. It will also follow a cut-off or blank reply.",
+     "picture": "keep-going.png"
+    }
+   ]
+  },
+  {
+   "id": "P-behind",
+   "page": "Behind the scenes",
+   "intro": "What happens without a screen, in the order it happens during one reply.",
+   "stage": "before"
+  },
+  {
+   "id": "W-behind",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "What happens during one reply",
+   "numbered": true,
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Before sending, the app works out how long this reply may run from the model's real limit and how full the chat is.",
+     "why": "Replaces three different fixed limits."
+    },
+    {
+     "id": "b2",
+     "call": "It sends your chosen thinking level in the form that service expects, or nothing on Auto.",
+     "why": "Each service names the levels differently; one table handles all of them."
+    },
+    {
+     "id": "b3",
+     "call": "Earlier thinking from the same model goes along, if remembered thinking is on.",
+     "why": "Anything the service rejects is dropped and the request is sent again, so it can't break a chat."
+    },
+    {
+     "id": "b4",
+     "call": "If OpenRouter says your credit covers less, the request is sent again at that length.",
+     "why": "Once only; then the plain low-credit message you see today."
+    },
+    {
+     "id": "b5",
+     "call": "Temporary service failures wait as long as the service asks before retrying, and stop if your request itself is the problem.",
+     "why": "Today some unfixable errors are retried for a minute."
+    },
+    {
+     "id": "b6",
+     "call": "After the reply, the amounts used are read with thinking counted separately, so the context meter stops overstating how full a chat is.",
+     "why": "The meter counted the whole reply allowance as used."
+    },
+    {
+     "id": "b7",
+     "call": "When a long chat is summarized to make room, the summary follows opencode's fixed outline: goal, decisions, files, what is next.",
+     "why": "Keeps the important parts when older messages are folded away."
+    }
+   ]
+  },
+  {
+   "id": "P-choices",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking.",
+   "stage": "before"
+  },
+  {
+   "id": "W-choices",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "c-effortchat",
+     "call": "The thinking level is remembered per chat, like the context size is.",
+     "why": "A new chat starts at Auto."
+    },
+    {
+     "id": "c-off",
+     "call": "Models that allow thinking off show an Off level; models that always think don't.",
+     "why": "Opus 5.5 and about 150 OpenRouter models cannot turn thinking off."
+    },
+    {
+     "id": "c-summaryfold",
+     "call": "Thinking summaries start folded, as other models' thinking does today.",
+     "why": "Keeps chats as compact as now."
+    },
+    {
+     "id": "c-phone",
+     "call": "On the phone, the Effort row sits in the same model sheet it uses for Claude Code chats.",
+     "why": "No new phone layout."
+    },
+    {
+     "id": "c-meter",
+     "call": "The context meter may read lower than today on chats that are not actually full.",
+     "why": "It no longer counts the unused reply allowance."
+    },
+    {
+     "id": "c-memoff",
+     "call": "Remembered thinking is on by default once tests show no harm, and the off switch stays in Settings under Assistant.",
+     "why": "Lets anyone turn it off if a model behaves worse with it."
+    },
+    {
+     "id": "c-plain",
+     "call": "If the retry after a cut-off also fails, the reply says plainly that the model ran out of room while thinking, with Keep going.",
+     "why": "Replaces 'Response truncated'. Exact words come in the wording pass."
+    }
+   ]
+  },
+  {
+   "id": "P-checks",
+   "page": "Checks",
+   "intro": "The checks I suggest for this build. Switch any off, or comment to add something to it.",
+   "stage": "before"
+  },
+  {
+   "id": "W-checks",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Checks I will run",
+   "calls": [
+    {
+     "id": "k-review",
+     "call": "A fresh reviewer reads the finished change.",
+     "why": "Looks for mistakes and anything that could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has seen none of this conversation reads every changed file and the plan, and lists bugs and broken rules.",
+      "returns": "A status here and a plain list of what it found.",
+      "why": "On: this changes how every reply is sent, so a mistake would touch every chat on the app's own engine."
+     }
+    },
+    {
+     "id": "k-trace",
+     "call": "Every row above is traced to what was built.",
+     "why": "So nothing you asked for is quietly missed.",
+     "result": "run",
+     "more": {
+      "does": "Matches each request row to the change that delivers it.",
+      "why": "On: fourteen requests across seven pieces."
+     }
+    },
+    {
+     "id": "k-grader",
+     "call": "A fresh grader judges the finished screens against the design guide.",
+     "why": "A second pair of eyes on the three reused parts.",
+     "result": "run",
+     "more": {
+      "does": "Looks at screenshots of the changed screens in several themes and grades them.",
+      "why": "On by default; the screens change little, so this should be quick."
+     }
+    },
+    {
+     "id": "k-gate",
+     "call": "The done gate.",
+     "why": "The work isn't finished until you go through the after-build walkthrough and change nothing.",
+     "result": "run",
+     "more": {
+      "does": "Checks every request has a matching after-build row and every check has a result.",
+      "why": "On by default."
+     }
+    },
+    {
+     "id": "k-tests",
+     "call": "Automatic tests for each new rule, plus the app's full test run.",
+     "why": "Each new behaviour gets a test that fails if it breaks later.",
+     "result": "run",
+     "more": {
+      "does": "Unit tests for limits, the effort table, remembering thinking, recovery and retries; then the desktop checks run in full.",
+      "why": "On: these rules are easy to break silently."
+     }
+    },
+    {
+     "id": "k-paid",
+     "call": "Real-model tests on OpenRouter, up to $1.",
+     "why": "The South Park request, a cut-off, low credit, and remembered thinking on and off.",
+     "result": "run",
+     "more": {
+      "does": "Runs the same tasks on DeepSeek Flash on a test copy of the app, never yours, and compares the answers.",
+      "returns": "What each test showed and the exact amount spent.",
+      "why": "On: you approved $1."
+     }
+    },
+    {
+     "id": "k-local",
+     "call": "The free local test on your graphics card.",
+     "why": "Remembered thinking and the thinking stop on a local model.",
+     "result": "run",
+     "more": {
+      "does": "Loads a local model in a test copy of the app and runs one multi-step task with and without remembered thinking.",
+      "why": "On, but I ask you before it starts each time, as you chose."
+     }
+    },
+    {
+     "id": "k-ux",
+     "call": "A tester with no context uses the new parts.",
+     "why": "Off: the parts are ones you already know.",
+     "result": "skip",
+     "more": {
+      "does": "A fresh agent with no explanation tries the effort control and Keep going, and reports where it got confused.",
+      "why": "Off by default for builds that reuse existing parts; switch on if you want it."
+     }
+    }
+   ]
+  },
+  {
+   "id": "W-left",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "v1",
+     "call": "After the build, ask a ChatGPT or Claude chat something that needs thought and open its thinking bubble.",
+     "why": "I can test this only with your sign-in on a test copy.",
+     "result": "todo"
+    },
+    {
+     "id": "v2",
+     "call": "Rerun your South Park request on the test copy.",
+     "why": "You know what a good answer looks like.",
+     "result": "todo"
     }
    ]
   }
