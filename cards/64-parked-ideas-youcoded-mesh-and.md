@@ -20,6 +20,9 @@ Blocked: Automatic device choice for scheduled jobs may depend on card 61 (Agent
 
 See also #119: Reaching your computer through a YouCoded account without Tailscale (119) is part of the same long-term Mesh and Cloud idea as 64.
 
+Known bug in the current (old) sync, to be aware of — NOT being fixed now (Destin, 2026-12-18)
+Synced copies of native (YouCoded engine) chats usually miss the end of the conversation, typically the last answer. Measured 2026-12-16 on the z13: 411 of 442 native chats' copies in ~/YouCoded/Personal/Conversations/native/transcripts are an exact but shorter prefix of the live file in ~/.youcoded/sessions (Claude Code chats: 3 of 1,454). Cause, read in code at youcoded 1c660e813: conversations/service.ts copies on 'turn-complete' (mirrorIn), but native-session-host.ts forwards that event BEFORE its async append chain writes the final lines, so the copy reads the file too early; the 30-minute catch-up sweep (reconcile) covers Claude Code chats only. A live handoff (flushSessionToSpace) waits and copies again, so it is not affected; opening such a chat on another device without a handoff shows it without its ending. The mesh rebuild should not inherit this: copy after the write is confirmed, and repair existing short copies once. Detail: youcoded-dev branch session/review-southpark-truncation, docs/active/specs/2026-12-16-native-thinking-and-cutoffs-proposal.md (step 0).
+
 Chats
 - 2026-12-12 session/64-mesh-sync-build: chat started
 - 2026-11-14 session/64-mesh-sync-build: chat started
