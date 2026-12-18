@@ -136,3 +136,19 @@ Each checker's full notes, with screenshots, are in
 - Copy and paste are available to the page.
 - Popups close when you tap the background.
 - Long text wraps.
+
+## Added 2026-12-18: one more fresh checker (code reading only, nothing watched)
+
+Full notes: `/tmp/claude-1000/s/258887392283/scratchpad/ios-sweep/fresh/findings.md`.
+
+Likely major:
+- **Library photos may arrive as HEIC.** The photo picker passes the original file, which is often HEIC (`RootViewController.swift:549`). The assistant only reads png, jpg, gif and webp, so a camera photo could arrive as a plain file the assistant can't see. Screenshots are fine. Check with one real photo.
+- **No way to put the keyboard away.** The shell removes iPhone's keyboard "Done" bar (`AppWebView.swift:88`). Its comment says the page has its own way to close the keyboard, but none was found.
+- **"Contribute to YouCoded" and "Let your assistant try to fix it" offer a 1 GB download** that needs programs an iPhone can't run. It fails with "The download didn't finish", which wrongly blames the network, and Try again can never work.
+- **"Download my data" in Account does nothing.** The phone's save dialog always answers "cancelled", and the page shows nothing.
+
+Minor:
+- **The Return key sends the message, and there is no way to type a new line on a phone.** This may be intended.
+- **Claude Code-only switches show on iOS 26** in Permissions: skip-permissions and "Messages from your other sessions".
+- **Two buttons do nothing:** "Custom sound" and the Specialists "Open folder".
+- **Installs can show a raw timeout.** Skill and theme installs give up after 30 seconds with a raw "Request skills:install timed out" message while the install keeps going.
