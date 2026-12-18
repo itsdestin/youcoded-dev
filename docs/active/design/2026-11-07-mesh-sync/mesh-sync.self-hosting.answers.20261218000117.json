@@ -1,0 +1,182 @@
+{
+ "deck": "mesh-self-hosting",
+ "started": "2026-12-17T23:39:40.592Z",
+ "submitted": "2026-12-18T00:01:17Z",
+ "cur": 17,
+ "answers": {
+  "L-1": {
+   "ok": {
+    "d1": true,
+    "d2": true,
+    "d3": true,
+    "d4": true,
+    "d5": true,
+    "d6": true,
+    "d7": true,
+    "d8": true,
+    "d9": true,
+    "d10": true
+   },
+   "t": 1797550887411,
+   "v": "yes",
+   "seconds": 107,
+   "theme": "light",
+   "zoom": 1
+  },
+  "L-2": {
+   "v": "skip",
+   "seconds": 9,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1797550896308
+  },
+  "L-3": {
+   "v": "skip",
+   "seconds": 11,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1797550907637
+  },
+  "Q-1": {
+   "v": "other",
+   "t": 1797551055167,
+   "note": "i dont see why we're treating these as different things. as i said before, i expect the raspberry pi version to be basically the full youcoded app with the switch. it doesn't need to be an entirely separate program or anything i dont think? i'm reall not sure why/how a/b differ, or why we would build them as two distinct routes?",
+   "seconds": 148,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-2": {
+   "v": "other",
+   "t": 1797551116115,
+   "note": "again, not sure why these would be different. isnt the switch the same as the always on computer, if i just download it on the pi and flip the switch?",
+   "seconds": 61,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "plugged",
+   "t": 1797551143047,
+   "seconds": 27,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-4": {
+   "v": "pick",
+   "t": 1797551249817,
+   "pick": "one",
+   "note": "i think we should be distinguishing a single \"super-host\" when enabling always-on behavior. having a single \"super host\" will allow us to simplify the logic for defaults and such later, like which device new sessions prefer to use and where automations prefer to run and such i think. no reason to have multiple always-on once you have the first already.",
+   "seconds": 107,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "turnon",
+   "t": 1797551287902,
+   "seconds": 38,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "night",
+   "t": 1797551697205,
+   "seconds": 409,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "local",
+   "t": 1797551717307,
+   "seconds": 20,
+   "theme": "light",
+   "zoom": 1
+  },
+  "Q-8": {
+   "v": "pick",
+   "pick": "later",
+   "t": 1797551744584,
+   "seconds": 27,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-1": {
+   "note": "i think there should be a little settings cog or something on the 'this device' row that lets me promote this device to superhost or rename it and such",
+   "t": 1797551794049,
+   "v": "other",
+   "seconds": 49,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-2": {
+   "v": "pick",
+   "pick": "window",
+   "t": 1797551835861,
+   "seconds": 42,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-3": {
+   "v": "other",
+   "t": 1797551860792,
+   "note": "confused. this sounds a bit overcomplicated maybe?",
+   "seconds": 25,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-4": {
+   "v": "pick",
+   "pick": "pill",
+   "t": 1797551911593,
+   "note": "a \"super-host\" tag. on the righthand side of the card instead of right next tothe name",
+   "seconds": 51,
+   "theme": "light",
+   "zoom": 1
+  },
+  "S-5": {
+   "v": "other",
+   "t": 1797551989522,
+   "note": "cross between b and c. warning box inside the row/cards",
+   "seconds": 78,
+   "theme": "light",
+   "zoom": 1
+  },
+  "E-1": {
+   "ok": {
+    "e2": true,
+    "e3": true,
+    "e4": true,
+    "e5": true,
+    "e6": true,
+    "e7": true,
+    "e8": true,
+    "e9": true,
+    "e10": true
+   },
+   "t": 1797552066317,
+   "changes": {
+    "e1": "why would it show the always on device differently from the phone?"
+   },
+   "v": "other",
+   "seconds": 77,
+   "theme": "light",
+   "zoom": 1
+  },
+  "K-1": {
+   "v": "skip",
+   "seconds": 8,
+   "theme": "light",
+   "zoom": 1,
+   "t": 1797552074079
+  }
+ },
+ "built": {
+  "at": "2026-12-16T21:09:55Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "e9b79148e2c19f63944605228d55adfcd45947c2",
+  "spec_sha256": "189c2839df7d0a1d30ee905ed93304125462c8e8538da57c5e35caf391ca7a8b",
+  "spec_dirty": false
+ }
+}
