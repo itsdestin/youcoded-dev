@@ -1,6 +1,7 @@
 {
   "title": "One picture of today, and one thing to build",
   "key": "deck-selfie-brief",
+  "one_off": "A sample deck the deck tool photographs to check itself.",
   "out": "selfie-brief.html",
   "images": "images/selfie-brief",
   "theme": "fixed",
@@ -10,9 +11,16 @@
   "labels": {
     "today": "Today"
   },
-  "themes": ["midnight", "light"],
+  "themes": [
+    "midnight",
+    "light"
+  ],
   "crops": {
-    "c": ["main", "home", "400x200+500+250"]
+    "c": [
+      "main",
+      "home",
+      "400x200+500+250"
+    ]
   },
   "steps": [
     {
@@ -25,7 +33,9 @@
       "measured": "about 40 px of the strip's free space",
       "notice": "You would see how many are waiting without opening anything.",
       "risk": "On a narrow window the branch name gets shorter to make room.",
-      "highlight": {"text": "Send"}
+      "highlight": {
+        "text": "Send"
+      }
     }
   ]
 }

@@ -336,7 +336,8 @@ test('live step: panes, label theme row that does not reload them, no picking by
     // A tall design is never sliced: the pane gets its full measured height and the STAGE scrolls.
     assert.equal(await c.evaluate("document.querySelector('#inner iframe').style.height"), '220px', 'full measured height');
     assert.equal(await c.evaluate("getComputedStyle(document.querySelector('#stage')).overflow"), 'auto', 'the stage is what scrolls');
-    assert.equal(await c.evaluate("getComputedStyle(document.querySelector('#inner')).alignItems"), 'flex-start', 'panes top-aligned');
+    // WHY either word: the browser updated around 2026-12-16 and now reports flex-start as 'flow-start'; both mean the panes sit at the top.
+    assert.match(await c.evaluate("getComputedStyle(document.querySelector('#inner')).alignItems"), /^(flex|flow)-start$/, 'panes top-aligned');
 
     // The try-this step is a yes/no over one pane.
     await c.send('Page.navigate', { url: url + '?step=2' });

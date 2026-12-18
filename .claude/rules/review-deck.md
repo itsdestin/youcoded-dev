@@ -21,7 +21,7 @@ verify:
 `python3 scripts/ui-review/review-cards.py <command> <spec.json>`; copy `scripts/ui-review/templates/<kind>.json`. Every field and refusal: `deck/AUTHORING.md`.
 
 ## Every feature: ONE growing deck
-Never a separate deck per question, round or step; `templates/<kind>.json` only for one-off questions outside any feature; older decks come in with `import-earlier`. Contracts are retired.
+Never a separate deck per question, round or step; `templates/<kind>.json` only for one-off questions outside any feature; older decks come in with `import-earlier`; a new separate deck without `one_off` is refused. Contracts are retired.
 
 ## One growing deck per feature
 **Invariant:** `"grows": true`: one spec re-built each round, AT one `"stage"`; a change he asked for needs `reopened` or `resolved`; his question or confusion is never answered in chat: reopen it `reframed` (fuller today/problem, answer in the options; chat only says the round is ready); answered topics fold into "Previously answered"; reopening never resets settled rows and shows what changed; every current-stage page has a bar. A page is a heading + one line; a title, row or page line citing a round or step id is refused (use `more`). An open row's `more` is today/problem/change; `"visual": true` needs a `picture`. A page comment, general note or note on an unanswered step is never dropped: the next build is refused until `notes_handled` says what was done. After the build: lists "What changed while building", and "Found in review" once reviewed. A hands-off deck (`"hands_off": "<his words>"`, stage `after` only) adds "What you asked for" and "Choices I made for you".

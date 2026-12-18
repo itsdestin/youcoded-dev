@@ -258,6 +258,13 @@ def main(argv):
                   'Destin approved. Use `serve --no-build` to show it again, shoot new pictures into a run folder '
                   'to compare against it, or pass --rebuild-answered if a rebuild is truly intended.', file=sys.stderr)
             return 1
+        # WHY: a new separate deck for a feature is refused (Destin, 2026-12-17; spec.separate_deck_problem).
+        if rebuilds:
+            from deck.spec import separate_deck_problem
+            why = separate_deck_problem(spec)
+            if why:
+                print(f'[deck] {os.path.basename(a.spec)}: {why}', file=sys.stderr)
+                return 1
         if a.cmd in ('build', 'preview', 'serve'):
             apply_live_theme(spec, a.theme, log=lambda m: print(m, file=sys.stderr))
         if a.cmd == 'build':

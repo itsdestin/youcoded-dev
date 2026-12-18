@@ -40,6 +40,7 @@ right beside its spec, never from that folder (pinned by `test_grows.py`).
 | Field | Required | What it is |
 |---|---|---|
 | `title` | yes | what the deck is about, in his words |
+| `one_off` | for a new deck without `"grows": true` | why this set of questions belongs to no feature. `build`/`preview`/`serve` refuse a new separate deck without it (Destin, 2026-12-17): a feature uses its ONE growing deck. Decks with answered rounds and signed contracts are exempt. |
 | `key` | yes | short name; his answers are saved under it, keep it stable across rounds |
 | `out` | yes | the HTML file `build` writes, beside the spec |
 | `steps` | yes | the steps, in the order he reads them |

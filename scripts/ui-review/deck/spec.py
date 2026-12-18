@@ -1677,3 +1677,18 @@ def _validate_clip(spec, st, sid, errors):
                 errors.append(f'{sid}: clip has no file for run "{r}"')
     elif not isinstance(c, str) or not re.fullmatch(r'[\w.-]+', c):
         errors.append(f'{sid}: clip must be a scene name or {{run: path}}')
+
+
+def separate_deck_problem(spec):
+    """WHY (Destin, 2026-12-17, after a feature session made an 18-card separate deck on Dec 16: "just wanted to make sure we had fixed those issues"):
+    "every feature uses its ONE growing deck" lived only in the instructions, so the builder still made old-style separate decks. Building a NEW deck that
+    does not grow now needs a reason it belongs to no feature. Decks already answered (earlier rounds on disk) and signed contracts finish as they are.
+    Checked by the commands that build a page for him (review-cards.py build/preview/serve), not by validate(), which also reads old decks."""
+    if spec.get('grows') or has_contract(spec) or (isinstance(spec.get('one_off'), str) and spec['one_off'].strip()):
+        return None
+    from .grows import earlier_rounds
+    if earlier_rounds(spec):
+        return None
+    return ('a feature\'s questions, drawings and walkthroughs go on its ONE growing deck: copy templates/growing.json ("grows": true, a "stage"), '
+            'and bring older decks in with `review-cards.py import-earlier`. Only questions that belong to no feature get a separate deck: '
+            'then add "one_off": "<why it belongs to no feature>".')
