@@ -997,7 +997,7 @@
     },
     {
      "id": "warnbox",
-     "call": "After an hour unreachable, a warning box appears.",
+     "call": "After an hour unreachable, a warning box appears inside the super-host's card.",
      "why": "Says our server is holding chats until it is back. It clears itself.",
      "picture": "pictures-self-hosting/warn.png",
      "picture_name": "After an hour"
@@ -1096,14 +1096,14 @@
      "why": "Nobody gets a surprise."
     },
     {
-     "id": "c2",
-     "call": "The confirm window's title will be shortened to fit.",
-     "why": "In the drawing it was cut off at the end."
+     "id": "c3",
+     "call": "The setup command is called youcoded-superhost setup.",
+     "why": "I picked the name; say if you want another."
     },
     {
-     "id": "c3",
-     "call": "The setup command is run as `youcoded-superhost setup` on Linux first.",
-     "why": "A Mac mini over SSH is not in the first version; use the monitor route."
+     "id": "c3b",
+     "call": "No SSH route for a Mac mini in the first version.",
+     "why": "SSH setup is Linux only at first, so a Mac mini uses the monitor route."
     },
     {
      "id": "c4",
@@ -1119,11 +1119,6 @@
      "id": "c6",
      "call": "The warning clears by itself when the super-host is reachable again.",
      "why": "No button to dismiss."
-    },
-    {
-     "id": "u1",
-     "call": "Still open: the warning box was drawn under the list; your note said inside the card.",
-     "why": "Keep it under the list, or move it into the super-host's own card?"
     },
     {
      "id": "u2",
