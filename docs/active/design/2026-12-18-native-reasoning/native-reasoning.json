@@ -112,7 +112,8 @@
       "Harder to tell which change caused a problem."
      ]
     }
-   ]
+   ],
+   "resolved": "Building all pieces together, split across parallel helpers, each piece checked before it joins the branch."
   },
   {
    "id": "Q-spend",
@@ -331,7 +332,8 @@
       "No way to rein in a model that over-thinks."
      ]
     }
-   ]
+   ],
+   "resolved": "The Effort section of the model picker (ModelPickerPopup) will be reused for every chat, listing only the levels each model supports."
   },
   {
    "id": "Q-helpers",
@@ -467,7 +469,8 @@
       "Still a dead end; you rephrase by hand."
      ]
     }
-   ]
+   ],
+   "resolved": "Changed to your idea: where thinking is readable (DeepSeek, OpenRouter, local) the retry gets its earlier thinking back. Claude and ChatGPT can't accept cut-off thinking, so they use Hermes's retry."
   },
   {
    "id": "S-keepgoing",
@@ -551,7 +554,8 @@
       "Models keep re-planning between steps."
      ]
     }
-   ]
+   ],
+   "resolved": "Built behind an off switch, so the same tasks run before and after and you can compare the answers side by side."
   },
   {
    "id": "Q-switch",
