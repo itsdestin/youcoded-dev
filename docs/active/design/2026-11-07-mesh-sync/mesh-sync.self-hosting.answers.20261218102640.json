@@ -1,0 +1,120 @@
+{
+ "deck": "mesh-self-hosting",
+ "started": "2026-12-18T10:15:24.915Z",
+ "submitted": "2026-12-18T10:26:40Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "own": true,
+    "both": true,
+    "whole": true,
+    "pi": true,
+    "home": true,
+    "purpose": true,
+    "away": true,
+    "wait": true,
+    "one": true,
+    "sleep": true,
+    "night": true,
+    "off": true,
+    "tag": true,
+    "warn": true,
+    "cog": true,
+    "same": true,
+    "routes": true
+   },
+   "t": 1797589425281,
+   "v": "yes",
+   "seconds": 500,
+   "theme": "youcoded"
+  },
+  "W-2": {
+   "ok": {
+    "cogmenu": true,
+    "confirm": true,
+    "tag": true,
+    "warnbox": true,
+    "rt1": true,
+    "rt2": true,
+    "rt3": true
+   },
+   "t": 1797589440046,
+   "v": "yes",
+   "seconds": 15,
+   "theme": "youcoded"
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b7": true,
+    "b8": true,
+    "b6": true
+   },
+   "t": 1797589514133,
+   "v": "yes",
+   "seconds": 74,
+   "theme": "youcoded"
+  },
+  "W-4": {
+   "ok": {
+    "c1": true,
+    "c3": true,
+    "c3b": true,
+    "c5": true,
+    "c6": true,
+    "u2": true,
+    "u3": true
+   },
+   "t": 1797589597659,
+   "changes": {
+    "c4": "confused"
+   },
+   "v": "other",
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1797589599832
+  }
+ },
+ "built": {
+  "at": "2026-12-18T10:14:40Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "e19a15558045fae84581aabe30c2ad5ceeac55f7",
+  "spec_sha256": "12b5d157935893b084f027927eed3987dca79c6a3ca84c4fd50ad0d6843aa8a9",
+  "spec_dirty": true,
+  "ids": [
+   "L-1",
+   "Q-1",
+   "R-1",
+   "Q-2",
+   "S-3",
+   "S-1",
+   "S-4",
+   "S-5",
+   "E-1",
+   "Q-3",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-4",
+   "S-2",
+   "K-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5"
+  ]
+ }
+}
