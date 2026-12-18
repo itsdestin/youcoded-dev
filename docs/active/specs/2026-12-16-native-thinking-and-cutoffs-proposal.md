@@ -1,111 +1,136 @@
 ---
-title: Native engine — every reply ends in something usable (proposal)
+title: Native engine — how models think, and how the harness should handle it (proposal)
 status: draft
-date: 2026-12-16
+date: 2026-12-18
 reviews: docs/active/investigations/2026-12-15-native-reasoning-and-truncation.md
 code: youcoded @ 1c660e813 (current master, 2026-12-14)
 ---
 
-# Every reply ends in something usable
+# How models think, and what the harness should do about it
 
 Nothing here is built or approved. Anything a person would notice needs Destin's yes.
-Labels: **measured** (saved chats on this machine), **read** (code or vendor docs),
-**tested** (offline, fake network), **inferred**.
+Labels: **measured** (saved chats on this machine, 7,286 finished turns), **read** (code or
+vendor docs), **tested** (offline, fake network), **inferred**.
 
-## 1. Review of the 2026-12-15 report
+Out of scope (Destin, 2026-12-18): native chats' synced copies usually miss their ending. Recorded
+on card #64 for the sync/mesh rebuild; not fixed here.
+
+## 1. Thinking has five parts
+
+A thinking model writes private working notes, then its answer or tool call. For each provider, the harness
+decides:
+
+1. **Whether it thinks, and how hard** (effort).
+2. **Whether the person can see it.**
+3. **Whether the model gets its own notes back** on the next request, both between tool
+   steps in one reply and on the next message.
+4. **What happens when thinking uses the whole reply allowance.**
+5. **How it is counted** in the context meter and costs.
+
+## 2. What happens today, by provider
+
+| Provider (turns measured) | Thinks? | Person sees it? | Model gets it back? | Person can steer it? |
+|---|---|---|---|---|
+| ChatGPT sign-in (~5,300) | Yes, at the service's default | **Never**: we do not ask for a summary (0% of turns) | **Yes**: the only one (encrypted notes) | No |
+| Claude, own key (~340) | **Always** (Opus 5.5 at medium, Sonnet 5.5 at high, by default) | **Never**: Claude 5.x hides thinking unless asked for a summary, and we don't ask | **No**, though Anthropic designs these models to receive it ("preserved thinking") | No |
+| Google, own key | Yes | No: we do not request thoughts | **No**; the SDK then marks the request so Google skips its check, which Google says lowers quality | No |
+| OpenRouter (~800) | Usually | Yes: DeepSeek in 91–97% of turns | **No**; DeepSeek's own docs say tool chats must send it back | No |
+| This computer (~300) | Usually | Yes | **No**; Qwen 3.8 and 4 templates expect to keep it by default | No |
+
+Sources: `provider-registry.ts:488-562`, `harness-session.ts:3187` and `:4240`, `openai-continuation.ts:98`
+(read); AI SDK behaviour tested offline; Anthropic, Google and DeepSeek docs (read); turn counts measured.
+
+**Plain summary.** Every model except ChatGPT starts each step without its own earlier notes. It re-plans,
+which costs time and money, and may lose track mid-task. Claude and Google are built to receive those notes;
+DeepSeek and the local Qwen models are trained to. On the two providers used most, thinking is invisible:
+a long pause with nothing on screen.
+
+## 3. Review of the 2026-12-15 report
 
 ### Right
-- The per-step limit is 32,000 tokens on OpenRouter and 16,000 locally, and thinking counts against it.
-- Recovery deliberately gives up when a cut-off step contains only thinking.
-- That thinking never goes back to the model, so "continue?" starts over.
-- The native engine has no thinking control.
-- The cited files are essentially unchanged on current master, though the report read a checkout 583 commits old, so many line numbers are off.
+- The 32,000 / 16,000 per-step limit, which thinking counts against.
+- Recovery gives up when a cut-off step contains only thinking.
+- Thinking is not carried forward on OpenRouter or local models.
+- There is no effort control.
 
-### Wrong or misleading
-- **The saved-copy problem is not incidental.** It reported 3 chats. **Measured:** 411 of 442 native
-  chats have a synced copy missing their ending, usually the final answer. Claude Code: 3 of 1,454.
-- **Lost thinking is not "by design for others".** It is also dropped on personal Anthropic, Google and OpenAI
-  keys. Only ChatGPT sign-in keeps it (read: `provider-registry.ts:562`, `harness-session.ts:4240`).
-- **"High effort = 80% of the limit" does not hold here.** This DeepSeek model used 100% of it.
+### Wrong or incomplete
+- **"By design for other providers" is wrong.** Claude and Google own keys drop thinking their models
+  are designed to receive.
+- **It never noticed invisible thinking.** It does not mention that ChatGPT and Claude never show it.
+- **"High effort = 80% of the limit" does not apply here.** DeepSeek used 100%.
 - **"bro?" was the turn after the second cut-off**, not its predecessor.
+- **Frequency is missing.** Thinking-only cut-offs: 4 of 7,286 turns. Every thinking block above 98,000
+  characters on OpenRouter was cut off; all 24 between 50,000 and 98,000 went on to act or answer.
+- **It missed the local engine's built-in thinking limit.** The engine can stop thinking and force an
+  answer (`thinking_budget_tokens`, read in llama.cpp b13146). We never use it.
 
-### Missing
-- **Frequency (measured).** 4 of 7,286 finished turns ended as thinking only. All 3 thinking blocks above
-  98,000 characters were cut off on OpenRouter; the other 24 above 50,000 went on to act, answer or be stopped.
-- No Keep going button after a cut-off; blank replies after background notices; helpers hiding cut-offs;
-  the context meter overcounting; summaries sharing the same weakness.
-- The local engine already has a built-in thinking limit that forces an answer. We never use it.
+## 4. Other thinking-related faults
 
-## 2. Faults, by harm
+| What a person experiences | Evidence | Cause |
+|---|---|---|
+| Minutes of thinking, then no answer; "continue" repeats it | measured, 4 | `truncation-recovery.ts` returns `stop` for thinking-only cut-offs |
+| No button after a cut-off or blank reply | read | Keep going is shown only for `max_steps` |
+| A helper's cut-off report is passed on as finished | read | The parent ignores the child's stop reason (`native-session-host.ts:2072`) |
+| Summarising a long chat can fail on a heavy thinker | read, not seen | The 13,107-token summary limit includes thinking |
+| Context meter too high after thinking | measured | It adds thinking that was never kept |
+| "Empty response twice" after a "still running" notice | measured, 23 | Silence after a notice is treated as a failure |
 
-| # | What a person experiences | Evidence | Cause |
-|---|---|---|---|
-| 1 | Open a chat on another device and the last answer is missing | measured, 411/442 | Copy starts at `turn-complete` (`conversations/service.ts:436`), before the host writes the last lines (`native-session-host.ts:3537-3543`). The catch-up sweep covers Claude Code only. A live handoff waits and copies again |
-| 2 | Minutes of thinking, then no answer; "continue" repeats it | measured, 4 | `truncation-recovery.ts` returns `stop` |
-| 3 | No button after a cut-off or blank reply | read | Keep going is shown only for `max_steps` |
-| 4 | "Empty response twice" when the assistant had nothing to add to a "still running" notice | measured, 23 | `native-session-host.ts` `deliverNotice` runs a turn; silence counts as failure and is retried |
-| 5 | A helper's cut-off report is passed on as finished | read | Parent ignores the child's `stopReason` (`native-session-host.ts:2072`) |
-| 6 | The model re-plans between tool steps; possibly slower and weaker work | drop tested, effect inferred | Thinking omitted from history |
-| 7 | Summarizing a long chat can fail on a heavy thinker | read, not seen | Summary limit of 13,107 tokens includes thinking |
-| 8 | Context meter too high after thinking | measured | Meter counts input + output, including discarded thinking |
-| 9 | A custom DeepSeek connection may be refused during tool use | vendor docs, untested | DeepSeek says tool chats must send thinking back |
+## 5. Proposed design
 
-## 3. The best version
+### A. Carry thinking forward (largest effect on agent capability)
+- Keep each model's own thinking in the conversation while the chat stays on the same model and account.
+  Drop it on a model switch; the existing ChatGPT strip already handles switches.
+- Generalise the existing ChatGPT path rather than building a second one.
+- Order: Claude own key, then local models, OpenRouter plain-text thinking, Google own key.
+- The SDK already formats each provider's thinking correctly (tested offline).
+- Restore it after a restart: plain-text thinking from the saved chat; signed thinking from the private
+  store, whose allowlist must be extended.
+- If a connection refuses the field, remove it, retry once, and remember that for the connection.
+- Not at first: Claude and Gemini through OpenRouter (our client discards their signed thinking).
+- Cost: chats fill faster and need summarising sooner. Prompt caching keeps resending cheap.
 
-One rule: **a reply ends with an answer, an action, or a plain explanation with a working button.**
+### B. Never end on thinking alone
+- **First cut-off:** retry once with the model's own cut-off notes as plain text, telling it to act now,
+  with thinking off or at the lowest level the model allows.
+- **Second failure:** keep the notes in the chat so "continue" has something to work from, and show Keep going.
+- **Keep going** appears after any cut-off or blank reply.
+- The parent hears when a helper was cut off.
+- The context meter counts only what was kept.
+- Silence after a "still running" notice is a normal quiet ending.
 
-### Step 0 — Save the whole chat (separate bug, do first)
-- Start the copy after the engine confirms its last line is written.
-- Extend the catch-up sweep to native chats, repairing existing short copies once.
-- Side effect: one larger sync the first time. Grow-only copying stays, so nothing is shortened.
+### C. Limits that leave room to answer
+- **OpenRouter:** at least today's 32,000; up to 128,000 when the temporary credit hold stays under
+  about $0.25. That is about 2 cents on DeepSeek Flash and $3.20 on Opus, so Opus stays at 32,000.
+- **Local:** up to 32,000 when the window allows, and thinking stops at half so the answer always has room.
+- **Summaries:** the lowest thinking level the model allows.
 
-### Step 1 — Never end on thinking alone
-- On a thinking-only cut-off, retry **once** automatically. Give the model its own cut-off notes as ordinary
-  text, tell it to act now, and turn thinking off (or to the lowest level the model allows).
-- If that also fails, keep the notes in the chat so "continue" has something to continue, and show Keep going.
-- Show Keep going after any cut-off or blank reply.
-- Treat silence after a "still running" notice as a normal quiet ending, with no retry.
-  Do not make these notices silent: 244 of 300 led to a normal completed turn with a useful reply or action.
-- Tell the parent when a helper was cut off. Count only kept output in the meter.
+### D. Show the thinking that already happens
+- Ask Claude for its readable summary and ChatGPT for its reasoning summary, so the long pause shows progress.
+- Visible change: these chats start showing a thinking bubble they never had. Needs Destin's yes.
 
-### Step 2 — Sensible limits
-- **OpenRouter:** keep at least today's 32,000; allow up to 128,000 when the temporary credit hold stays under
-  about $0.25. At catalog prices, 128,000 holds about 2 cents on DeepSeek Flash and $3.20 on Opus, so
-  Opus stays at 32,000.
-- **Local:** up to 32,000 when the window has room, with thinking stopped halfway so an answer always has
-  space. Uses `thinking_budget_tokens` (read in pinned llama.cpp b13146). Needs a template with thinking tags.
-- **Own keys, ChatGPT, custom connections:** unchanged.
-- **Summaries:** lowest thinking level the model allows.
+### E. A Thinking choice per chat
+- Auto (today's behaviour), plus only the levels the model supports; hidden when there are none.
+- In OpenRouter's model list, 366 models describe thinking; 153 cannot turn it off.
+- Stored like the per-chat context size. Needs a drawn design, including the phone.
 
-### Step 3 — Carry thinking forward
-- Keep the model's own thinking while the chat stays on the same model and account; drop it on a switch.
-- Generalize the existing ChatGPT path rather than adding a second system.
-- Start with personal Anthropic/Google/OpenAI keys, OpenRouter plain-text thinking, and local models.
-- If a connection refuses the extra field, remove it, retry, and remember that for the connection.
-- After restart, plain-text thinking can be restored from the saved chat. Signed thinking needs the private store extended.
-- Not covered at first: Claude and Gemini through OpenRouter. Our client discards their signed thinking.
-- Cost: chats fill faster and need summarizing sooner. Measure before shipping.
-
-### Step 4 — A Thinking choice per chat
-- Auto (today's behavior), plus only the levels the model supports. Hidden when there are none.
-- In OpenRouter's list, 366 models describe thinking; 153 cannot turn it off.
-- Store it like the per-chat context size. Needs a drawn design, including phone, before building.
-
-## 4. Rejected
-- **Remove the limit:** OpenRouter may hold a large sum and refuse low-balance accounts; a looping local model could run for hours.
-- **Only raise the limit:** helps this chat, but a longer think still ends in nothing.
-- **Only say "be brief":** thinking stays on and can burn the limit again.
-- **A pure money-based limit:** would cut Opus from 32,000 to about 10,000.
+## 6. Rejected
+- **Removing the limit:** OpenRouter holds credit up front and may refuse low balances; local runaways.
+- **Only raising the limit:** a longer think can still end in nothing.
+- **Only saying "be brief":** thinking stays on and burns the limit again.
+- **A pure money limit:** cuts Opus from 32,000 to about 10,000.
 - **Separate code per model:** use the model list's facts and one small exceptions table.
 
-## 5. Prove before shipping
-1. Replay the failed request with and without the cut-off notes. No other app we read feeds notes back, so this is our least proven idea.
-2. Confirm "off" and "low" really shorten thinking for DeepSeek through OpenRouter.
-3. Confirm the local thinking limit on Qwen and Gemma in an isolated engine.
-4. Compare step 3 on and off: success, time, cost, and context used.
-5. Check that a failed retry stops after one attempt, and that Stop works throughout.
+## 7. Prove before shipping
+1. **A, free:** the same multi-step task on a local model with and without carried-forward thinking.
+   Compare success, steps, time and re-planning. Needs an isolated engine; ask before using the GPU while
+   the live app's engine is loaded.
+2. **A, paid (pennies):** the same on DeepSeek via OpenRouter and on Claude.
+3. **B:** replay the actual South Park request. Does the notes-plus-thinking-off retry produce working code?
+4. **C:** confirm "low" and "none" really shorten DeepSeek's thinking through OpenRouter.
+5. Stop and Retry still behave at every new branch.
 
-Items 1, 2 and 4 make paid calls and need Destin's OK.
-
-## 6. Not checked
-Real provider acceptance, Android behavior, the local slowdown from dropped thinking, and ChatGPT's default level.
+## 8. Not checked
+- Real provider acceptance of replayed thinking.
+- Android.
+- ChatGPT's default level.
+- Whether Claude rejects history from which thinking was dropped. It works today because we send none.
