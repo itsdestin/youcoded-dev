@@ -1047,7 +1047,12 @@ byte-identical on all three. One connection per path per device.
   two agreeing time sources** (the device's clock and a relay or peer attested date sent at
   connect and in `hello`) **and a count of days the app actually ran**. If the clocks
   disagree by more than 1 hour, or a launch jumps more than a day, ALL these timers pause
-  and a notice says "This device's clock looks wrong". Entry `at` values are display-only;
+  and a notice says "This device's clock looks wrong". Entry `at` values are display-only, with one exception (2026-12-18): newest-wins fields
+  (renames, chat settings, personal records) break a tie between concurrent edits (neither
+  had seen the other) by `at`, newest first, then lower id. What an entry had seen always
+  decides first. To keep a wrong clock harmless a device writes `at = max(its clock, 1 +
+  the largest at among entries it had seen)`, so a clock far ahead wins only races it did
+  not see and never beats an edit made after seeing it;
   "recent" uses the device's own first-seen time of the last line, not `lastLineAt`; the
   30-day timers are never trusted to one device's clock. T12 requires "identical delete
   dates everywhere" although the rule uses first-seen time, which is local: what T12 compares
