@@ -1,6 +1,6 @@
 ---
 title: Native harness — reasoning, limits, recovery and metrics, built from opencode / pi / Hermes (plan)
-status: draft
+status: active
 date: 2026-12-18
 supersedes: docs/active/specs/2026-12-16-native-thinking-and-cutoffs-proposal.md
 research: docs/active/specs/2026-12-18-reasoning-research/ (opencode.md, pi.md, hermes.md, youcoded.md)
@@ -9,9 +9,23 @@ code: youcoded @ 1c660e813; opencode b6dcf93f, pi-mono fae6210, hermes-agent a16
 
 # Native harness: reasoning, limits, recovery and metrics
 
-Nothing is built or approved. Anything a person would notice needs Destin's yes.
+Approved by Destin 2026-12-18 (deck `docs/active/design/2026-12-18-native-reasoning/`). Decisions below override the body.
 Sources are cited by file in the research notes. "Agree" means two or more of the three harnesses do the
 same thing.
+
+## Decisions (Destin, 2026-12-18)
+- Build all pieces together, parallelised.
+- Thinking summaries shown for ChatGPT and Claude (folded bubble, like others).
+- Default effort = Auto (send nothing). Per-chat effort control = the Claude Code picker's Effort row reused for every chat; only supported levels; "Off" only where the model can turn thinking off; remembered per chat; new chats Auto.
+- Helpers (titles, compaction summaries) run at the lowest level the model allows.
+- OpenRouter cap = model maximum + Hermes 402 "can only afford N" retry (no 32k ceiling).
+- Local: thinking budget = half the cap, cap up to 32k when the window allows.
+- Status bar shows provider-reported cost when present.
+- **Thinking-only cut-off: continue WITH the earlier thinking** where it is plain text (DeepSeek, OpenRouter text reasoning, local, custom). Claude/ChatGPT (signed/encrypted, cut-off blocks unreplayable) use Hermes's thinking-off + boosted-cap retry. If that also fails: plain message + Keep going.
+- Keep going after max_tokens and empty_response too.
+- Doom loops: steer note at 3rd repeat; cycles up to 4 caught. Retry cost guard as Hermes.
+- Keep thinking in history: build with a setting (Settings → Assistant), default on once tests show no harm; drop on model switch.
+- Tests: up to $1 OpenRouter; ask before each local-GPU test.
 
 ## 0. Decision: port, don't depend
 - **pi-ai** replaces the AI SDK rather than plugging into it, and brings the AWS and Google SDKs plus heavy churn.
