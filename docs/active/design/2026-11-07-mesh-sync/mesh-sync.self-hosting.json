@@ -1107,8 +1107,21 @@
     },
     {
      "id": "c4",
-     "call": "The Pi version ships without Office document conversion.",
-     "why": "No Pi converter exists."
+     "call": "A Raspberry Pi has no built-in Word, Excel and PowerPoint editor.",
+     "why": "Everything else in YouCoded works the same there.",
+     "more": {
+      "today": "On Windows, Mac and ordinary Linux, you can press Edit on a .docx, .xlsx or .pptx file and change it inside YouCoded. That editor uses a small converter program, and none exists for the Raspberry Pi.",
+      "problem": "On a Pi the Office page and the Edit button for these files are simply not shown, with no error. A file opens in whatever other program the Pi has. This is only the editor: a phone and the browser view never had it, and a super-host with no screen loses nothing.",
+      "change": "No change on any computer you have. Fixable later only if the converter gets a Pi version. Another project makes it; we could try building it ourselves, which is real work I have not estimated.",
+      "pros": [
+       "Nothing else is affected.",
+       "A screenless super-host never needs it."
+      ],
+      "cons": [
+       "A Pi with a monitor cannot edit Office files in YouCoded.",
+       "Fixing it depends on a converter we do not control."
+      ]
+     }
     },
     {
      "id": "c5",
@@ -1130,7 +1143,9 @@
      "call": "Still open: should the setup command also install Tailscale for you?",
      "why": "Not planned: it keeps the command small."
     }
-   ]
+   ],
+   "reopened": "You ticked every row except the Pi Office one, and said you were confused by it.",
+   "reframed": "That row now says what it is: the Word, Excel and PowerPoint editor, what a Pi user would see, and whether it can be fixed later."
   },
   {
    "id": "P-10",
