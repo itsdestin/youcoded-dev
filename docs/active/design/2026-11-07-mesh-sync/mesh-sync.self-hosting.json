@@ -154,52 +154,68 @@
    "words": true,
    "surface": "Super-host",
    "path": "Settings, Devices",
-   "headline": "How do you reach the super-host switch on a Raspberry Pi or Mac mini with no monitor?",
-   "today": "It is one app. You download YouCoded on the Pi and flip the switch, as you said. The windowless version we built is the same engine started without a window, so it is not a second product. But the normal app needs a screen to open, and no Raspberry Pi version of YouCoded exists yet.",
-   "problem": "With no monitor, a Pi has nowhere to flip the switch the first time. And a Raspberry Pi version means one more build to make and test on a real Pi, so it follows the first release.",
-   "proposal": "Pick every way to reach the switch that you want supported. In all three, pairing is the normal Add a device from your phone or computer, so there is nothing special to learn.",
-   "checked": "Read the build files and release setup on 2026-12-17: Linux builds exist for ordinary PCs only, and the windowless start is Linux-only, in testing.",
+   "headline": "Which ways should you be able to switch on the super-host on a Raspberry Pi or Mac mini with no monitor?",
+   "today": "It is one app: download YouCoded on the Pi and flip the switch. Today it needs a screen to open, and no Raspberry Pi version exists yet. Remote access works only over Tailscale, on purpose.",
+   "problem": "A Pi with no monitor has nowhere to flip the switch the first time. You said a and b are fine. c and d cost extra building, and all need the Raspberry Pi version, which follows the first release.",
+   "proposal": "Pick every way you want supported. Pairing is always the normal Add a device, approved on your phone.",
+   "checked": "Read the code on 2026-12-18: Remote access listens only on the Tailscale address (remote-server.ts 396-413, 541-545) and the phone refuses other addresses (cleartext-hosts.ts 1-10). The same-wifi Mesh path is off in the installed app (direct/index.ts 1-6). Terminal pairing exists (superhost-cli.ts, superhost-pair.ts) but only in testing (config.ts 12-14).",
    "options": [
     {
      "id": "monitor",
-     "label": "Plug in a monitor once",
+     "label": "a. Plug in a monitor once",
+     "recommended": true,
      "pros": [
       "Nothing new to build.",
       "You set it up on the Pi itself, like on any computer."
      ],
      "cons": [
       "You need a spare monitor, keyboard and mouse once.",
-      "Still needs a Raspberry Pi version of the app."
-     ],
-     "recommended": true
+      "Needs the Raspberry Pi version of the app (a new build, tested on a real Pi)."
+     ]
     },
     {
      "id": "remote",
-     "label": "Open its screen from your phone or computer",
+     "label": "b. Open its screen from your phone or computer (Remote access)",
      "pros": [
       "No monitor after the first start.",
-      "Uses Remote access, which already exists."
+      "Already built and working today."
      ],
      "cons": [
-      "Needs Tailscale on the Pi and your device.",
-      "The app must already be running there."
+      "Needs Tailscale on the Pi and your device. Same wifi alone fails: it listens only on Tailscale, since the plain link carries your password.",
+      "No-Tailscale means building our own encryption and undoing your Tailscale-only decision: big work.",
+      "The Mesh cannot carry the screen: it moves chats and files, and exists only after pairing.",
+      "The app must already be running, so the first start still needs a monitor or SSH."
      ]
     },
     {
      "id": "seen",
-     "label": "It appears in your Devices list",
+     "label": "c. It appears in your Devices list on its own",
      "pros": [
       "Nothing to install on your side.",
       "Closest to just flipping the switch."
      ],
      "cons": [
-      "New building: finding an unpaired device on your network.",
-      "Only works on the same network."
+      "New building: finding an unpaired device on your network, and the same-wifi path is switched off in the installed app today.",
+      "Only works on the same network.",
+      "Needs the Pi's app already running."
+     ]
+    },
+    {
+     "id": "ssh",
+     "label": "d. Command-line setup over SSH",
+     "pros": [
+      "No monitor and no Tailscale: you SSH in, type the code shown on your phone, approve on the phone.",
+      "The pieces exist: start, pair and start-at-login are written and tested."
+     ],
+     "cons": [
+      "Medium building: one setup command that joins the steps, plus moving the windowless start out of testing and into the installed app.",
+      "Only for people comfortable in a terminal, so not the everyday path.",
+      "Linux only, and needs the Raspberry Pi version of the app."
      ]
     }
    ],
-   "reopened": "You asked why the switch and the Raspberry Pi version were separate. They are not: it is one app.",
-   "reframed": "Merged with the release question. Today now says it is one app, the engine is shared, and the real choice is how to reach the switch with no monitor.",
+   "reopened": "You asked why Remote access needs Tailscale, whether it can work without it, and whether setup over SSH is possible.",
+   "reframed": "Answered inside a to d: Tailscale is required on purpose, same wifi alone does not work, and SSH setup is mostly built.",
    "pick": "several"
   },
   {

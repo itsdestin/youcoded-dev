@@ -1,0 +1,102 @@
+{
+ "deck": "mesh-self-hosting",
+ "started": "2026-12-18T08:25:00.234Z",
+ "submitted": "2026-12-18T08:30:32Z",
+ "cur": 3,
+ "answers": {
+  "E-1": {
+   "ok": {
+    "e2": true,
+    "e3": true,
+    "e5": true,
+    "e6": true,
+    "e7": true,
+    "e8": true,
+    "e9": true,
+    "e1": true,
+    "e4": true,
+    "e10": true,
+    "e11": true,
+    "e12": true,
+    "e13": true,
+    "e14": true,
+    "e15": true
+   },
+   "t": 1797582626574,
+   "v": "yes",
+   "seconds": 49,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "note": "i feel like either of a/b. why does b need tailscale? any way to do without tailscale? also a way to do it via someones ssh into the pi (like command line setup) might be nifty?",
+   "t": 1797582475381,
+   "v": "other",
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "R-1": {
+   "v": "yes",
+   "t": 1797582475381,
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "S-1": {
+   "v": "pick",
+   "pick": "menu",
+   "t": 1797582577445,
+   "seconds": 34,
+   "theme": "youcoded"
+  },
+  "S-5": {
+   "v": "pick",
+   "pick": "hour",
+   "t": 1797582577445,
+   "seconds": 34,
+   "theme": "youcoded"
+  },
+  "K-1": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 1,
+   "theme": "youcoded",
+   "t": 1797582630893
+  }
+ },
+ "built": {
+  "at": "2026-12-18T00:07:07Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "dbe9cdc257699ba7d2a4d41ebad7e1e037b1a526",
+  "spec_sha256": "1c5a2d453e56298d0038e82d9ac2a6a4355bd833942c9f1f137f1178824100ca",
+  "spec_dirty": true,
+  "ids": [
+   "L-1",
+   "Q-1",
+   "R-1",
+   "Q-2",
+   "S-3",
+   "S-1",
+   "S-4",
+   "S-5",
+   "E-1",
+   "Q-3",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-4",
+   "S-2",
+   "K-1"
+  ]
+ },
+ "carried": {
+  "E-1": [
+   "e2",
+   "e3",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9"
+  ]
+ }
+}
