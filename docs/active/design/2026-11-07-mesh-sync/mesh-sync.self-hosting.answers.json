@@ -1,0 +1,101 @@
+{
+ "deck": "mesh-self-hosting",
+ "started": "2026-12-18T08:52:14.248Z",
+ "submitted": "2026-12-18T09:30:02Z",
+ "cur": 3,
+ "answers": {
+  "E-1": {
+   "ok": {
+    "e1": true,
+    "e2": true,
+    "e3": true,
+    "e4": true,
+    "e5": true,
+    "e6": true,
+    "e7": true,
+    "e8": true,
+    "e9": true,
+    "e10": true,
+    "e11": true,
+    "e12": true,
+    "e13": true,
+    "e14": true,
+    "e15": true
+   },
+   "v": "yes",
+   "t": 1797586202041,
+   "seconds": 1,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "v": "picks",
+   "picks": [
+    "remote",
+    "ssh",
+    "monitor"
+   ],
+   "t": 1797586176221,
+   "seconds": 18,
+   "theme": "youcoded"
+  },
+  "S-1": {
+   "v": "pick",
+   "pick": "menu",
+   "t": 1797586200966,
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "S-5": {
+   "v": "pick",
+   "pick": "hour",
+   "t": 1797586200966,
+   "seconds": 8,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-18T08:52:13Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "e90a441bcc7a646f64d45744d8db2720cc9d335c",
+  "spec_sha256": "74f61069f50f1c10386487989dc38c44d67e5c752e19df68795709fd5d77bf99",
+  "spec_dirty": true,
+  "ids": [
+   "L-1",
+   "Q-1",
+   "R-1",
+   "Q-2",
+   "S-3",
+   "S-1",
+   "S-4",
+   "S-5",
+   "E-1",
+   "Q-3",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-4",
+   "S-2",
+   "K-1"
+  ]
+ },
+ "carried": {
+  "E-1": [
+   "e1",
+   "e2",
+   "e3",
+   "e4",
+   "e5",
+   "e6",
+   "e7",
+   "e8",
+   "e9",
+   "e10",
+   "e11",
+   "e12",
+   "e13",
+   "e14",
+   "e15"
+  ]
+ }
+}
