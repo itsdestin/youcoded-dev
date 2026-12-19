@@ -47,19 +47,14 @@ test('deck renders at three sizes and records an answer', async () => {
         const scores = JSON.parse(await c.evaluate('document.body.dataset.scores'));
         assert.equal(await c.evaluate('document.body.dataset.layout'), expected(scores), size + ' ' + JSON.stringify(scores));
         if (size === '400x760') assert.equal(await c.evaluate('document.body.dataset.layout'), 'compact', size);
-        assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.controls')).display !== 'none' && document.querySelector('.controls').getBoundingClientRect().bottom <= innerHeight"), true, size + ' controls on screen');
-        // ONE decision card: the question, the options and the answer row share a border.
-        // COMPACT is the deliberate exception — the wrapper dissolves there so the sticky
-        // answer bar keeps room to move, and the two blocks carry the card themselves.
+        // Wide windows fit the answer row on screen. A narrow (compact) window scrolls to it: the row is NOT pinned there (Destin, round 19: "remove this
+        // stupid floating shit"), so it must be reachable by scrolling and never pinned or shadowed.
+        if (size !== '400x760') assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.controls')).display !== 'none' && document.querySelector('.controls').getBoundingClientRect().bottom <= innerHeight"), true, size + ' controls on screen');
+        else assert.deepEqual(JSON.parse(await c.evaluate("(()=>{const k=getComputedStyle(document.querySelector('.controls'));return JSON.stringify([k.position==='sticky'||k.position==='fixed', k.boxShadow!=='none']);})()")), [false, false], 'compact answer row is not a floating bar');
+        // ONE decision card at every width: the question, the options and the answer row share a border (round 19 ended the compact exception).
         const merged = await c.evaluate("(()=>{const d=document.querySelector('.decide'),cs=getComputedStyle(d);"
-          + "return cs.display === 'contents' ? 'compact'"
-          + " : cs.borderTopWidth !== '0px' && d.contains(document.querySelector('.info')) && d.contains(document.querySelector('.controls'));})()");
-        assert.equal(merged, size === '400x760' ? 'compact' : true, size + ' one decision card');
-        if (size === '400x760') {
-          // Transparent here means the pinned bar renders straight over the question text.
-          assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.controls')).backgroundColor"), 'rgba(0, 0, 0, 0)', 'compact answer bar is opaque');
-          assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.info')).backgroundColor"), 'rgba(0, 0, 0, 0)', 'compact question block is opaque');
-        }
+          + "return cs.display !== 'contents' && cs.borderTopWidth !== '0px' && d.contains(document.querySelector('.info')) && d.contains(document.querySelector('.controls'));})()");
+        assert.equal(merged, true, size + ' one decision card');
         assert.equal(await c.evaluate("document.querySelectorAll('#inner .frame').length"), 2, size);
         assert.equal(await c.evaluate("document.querySelector('#inner .box').style.left"), '25%', size + ' measured box');
         if (size === '1100x900') {
@@ -1835,9 +1830,13 @@ json.dump(raw, open(p, 'w'))`;
       assert.equal(await q("document.querySelector('.prevfold .foldbody').hidden"), false, 'it opens in place');
       assert.deepEqual(JSON.parse(await q("JSON.stringify([...document.querySelectorAll('.prevtopic .anstitle')].map(e => e.textContent))")), ['Second topic?', 'Fifth topic?']);
       const card = await q("document.querySelector('.prevtopic[data-id=Q-2]').innerText");
-      assert.match(card, /Second topic\?/); assert.match(card, /Round 4/); assert.match(card, /You answered/); assert.match(card, /Made quiet in the next build\./);
-      // a long comment is shown in full, never cut
-      const said = await q("document.querySelector('.prevtopic[data-id=Q-2] > .decided').textContent");
+      // WHY closed = question, round(s) + note count, his last answer (Destin, round 10 A-2: "one summary line, the rest opens on request"; round 19:
+      // answered cards "3x as tall as they need to be"). His words and what was done open with Show the full card, whole, never cut.
+      assert.match(card, /Second topic\?/); assert.match(card, /Round 4/); assert.match(card, /You answered/); assert.match(card, /1 note/);
+      assert.doesNotMatch(card, /Made quiet in the next build\./, 'what was done waits behind Show the full card');
+      await q("document.querySelectorAll('.prevtopic[data-id=Q-2] .revealbtn')[0].click(), document.querySelectorAll('.prevtopic[data-id=Q-5] .revealbtn')[0].click()"); await sleep(150);
+      assert.match(await q("document.querySelector('.prevtopic[data-id=Q-2] .prevhistory').innerText"), /Made quiet in the next build\./);
+      const said = await q("document.querySelector('.prevtopic[data-id=Q-2] .prevhistory .decided').textContent");
       assert.ok(said.includes(LONG) && !said.includes('…'), 'the long comment is whole: ' + said.length);
       // several rounds: both shown, oldest first
       const multi = await q("document.querySelector('.prevtopic[data-id=Q-5]').innerText");
@@ -1845,9 +1844,7 @@ json.dump(raw, open(p, 'w'))`;
       assert.match(multi, /An older pick/); assert.match(multi, /first thoughts/);
       assert.equal(await q("document.querySelectorAll('.prevtopic .fchip, .prevtopic .qstate, .prevtopic .foldhead, .prevtopic .chev').length"), 0, 'no pills, dots or strip rows on an answered card');
       // the full card: the original question, locked, with the option labels and his pick marked
-      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), true, 'starts folded');
-      await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbtn').click()"); await sleep(150);
-      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), false);
+      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), false, 'opened above');
       assert.equal(await q("document.querySelectorAll('.prevtopic[data-id=Q-2] .card.variant').length >= 2"), true, 'the option cards are drawn');
       assert.equal(await q("JSON.stringify([...document.querySelectorAll('.prevtopic[data-id=Q-2] .card.variant.on')].map(c => c.dataset.pick))"), '["a"]', 'his pick is the marked one');
       assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] textarea.note').value"), LONG, 'his note is in the note box');

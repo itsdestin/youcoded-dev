@@ -28,7 +28,9 @@
   // their own order, then the pages with an open topic. The deck lands on the first page that needs him; Back goes into the finished ones.
   const CURPAGES = DECK.grows && ALLPAGES ? ALLPAGES.filter(p => !p.record) : ALLPAGES;
   const openTopic = id => { const x = DECK.steps.find(s => s.id === id); return !!x && !x.context && !(x.grow && x.grow.answered); };
-  const needsHim = p => p.steps.some(openTopic);
+  // WHY a page marked new counts too (review 2026-12-19): a brand-new page holding only facts has no open topic, so it was filed under "Answered earlier"
+  // with a green bar: new content shown as something he had already answered, and its big New tag lost.
+  const needsHim = p => !!p.new || p.steps.some(openTopic);
   // WHY the finished pages fold into ONE page (Destin: pages with nothing left "lengthen the deck and make the progress bar look mostly done"): every page of
   // the stage with no open topic becomes a section of a single "Answered earlier" page, first in the deck, with one bar. Each section keeps its own title and
   // its answered cards (still openable, Reopen still works). The folded page takes the id of the first page it holds, so a comment saved against that page
@@ -923,13 +925,17 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScreenBig(); });
   window.addEventListener('resize', fitScreens);
   // The body of one step, in the order the cards are read.
+  // WHY the screen beside its words (Destin, round 19 SB-1, between drawing A "large picture beside the question" and C "small picture beside it that
+  // opens big": "something between a and c"): a question about one screen shows it at about 40% of the card on the left, Today / Problem / Proposal on
+  // the right; a click still opens it large. Below 800px the two stack. No picture: the words alone, as before. DECISIONS.md #26.
+  const beside = (st, words) => st.picture ? `<div class="qside">${pictureFig(st)}<div class="qsidewords">${words}</div></div>` : words;
   const cardsFor = st => st.kind === 'calls' ? callsCard(st) + noticeCard(st)
     : st.kind === 'screen' ? screenCard(st) + noticeCard(st)
-    : st.kind === 'question' ? pictureFig(st) + partCards(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
+    : st.kind === 'question' ? beside(st, partCards(st)) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'dev' ? devCard(st) + changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'contract' ? rowsTable(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : pickList(st) ? pickHint(st) + pickList(st).map((v, i) => optionCard(v, '', i, st)).join('') + noticeCard(st) + alsoCard(st) + riskCard(st)
-    : st.kind === 'decide' ? (st.words ? pictureFig(st) : '') + partCards(st) + pickHint(st) + noticeCard(st) + alsoCard(st) + st.options.map((o, i) => optionCard(o, ' option', i, st)).join('') + riskCard(st)
+    : st.kind === 'decide' ? (st.words ? beside(st, partCards(st)) : partCards(st)) + pickHint(st) + noticeCard(st) + alsoCard(st) + st.options.map((o, i) => optionCard(o, ' option', i, st)).join('') + riskCard(st)
     : changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st);
 
   // A one-picture slide is a BRIEF (nothing built yet): "keep / revert" would ask about work that
@@ -1312,7 +1318,10 @@
   function renderPage() {
     const pg = PAGES[cur], all = pageSteps(cur);
     // On a deck that grows, topics answered in an earlier round sink to a "Previously answered" card below the open ones.
-    const steps = all.filter(st => !settled(st)), sunk = all.filter(settled);
+    // WHY decisions first (Destin, round 19: "i just want to sort decision items first and de-prioritize things that aren't actionable. this doesnt require
+    // entirely new pages of ui"; also rounds 12-13): on a page, the cards that need his answer come first, then facts and finished results (context cards),
+    // each group in the author's order. The answered ones already sink below both. DECISIONS.md #1.
+    const open = all.filter(st => !settled(st)), steps = [...open.filter(st => !st.context), ...open.filter(st => st.context)], sunk = all.filter(settled);
     document.documentElement.dataset.theme = theme;
     // A deck of pages keeps these (hidden) for tests and picture decks; the page heading below is what he reads.
     $('#wtitle').textContent = pg.title; $('#wsub').textContent = pg.intro;
@@ -1344,8 +1353,9 @@
   function renderFolded(pg) {
     const section = sub => {
       const ss = sub.steps.map(stepById).filter(Boolean), open = ss.filter(st => !settled(st)), sunk = ss.filter(settled);
-      return `<section class="foldsec" data-page="${esc(sub.id)}"><h2 class="foldsectitle">${esc(sub.title)}</h2>${sub.intro ? `<p class="intro">${esc(sub.intro)}</p>` : ''}`
-        + open.map(st => qArticle(st, false)).join('') + (sunk.length ? `<div class="prevlist">${sunk.map(st => prevTopic(st, true)).join('')}</div>` : '') + handledGroup(sub) + `</section>`;
+      // WHY no intro line (Destin, round 19: "3x as tall as they need to be"): a page's instruction ("Mark what holds.") means nothing once it is finished.
+      return `<section class="foldsec" data-page="${esc(sub.id)}"><h2 class="foldsectitle">${esc(sub.title)}</h2>`
+        + open.map(st => qArticle(st, false)).join('') + ((sunk.length || (sub.handled || []).length) ? `<div class="prevlist">${sunk.map(st => prevTopic(st, true)).join('')}${handledRows(sub)}</div>` : '') + `</section>`;
     };
     $('#cards').innerHTML = pageHead(pg, false)
       + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
@@ -1459,12 +1469,20 @@
     const g = st.grow, open = isOpen('full', st.id);
     const story = g.story && g.story.length ? g.story : [{ round: g.round, answer: g.answer, notes: g.notes || [] }], multi = story.length > 1;
     const tag = multi ? 'Rounds ' + story.map(e => String(e.round).replace(/^Round\s+/, '')).join(', ') : g.round;
-    return `<section class="prevtopic" data-id="${esc(st.id)}" data-reveal><div class="anshead"><h3 class="anstitle">${esc(st.headline)}</h3><span class="ansround">${esc(tag || '')}</span></div>`
-      + story.map(e => multi ? `<div class="prevround"><p class="roundlabel">${esc(e.round)}</p>${sayLine(e)}</div>` : sayLine(e)).join('')
-      + (g.resolved ? `<p class="ansline"><span class="youlabel">What I did about it</span> ${esc(g.resolved)}</p>` : '')
+    // WHY the closed card is one answer line (Destin, round 19 on "Answered earlier": "these cards are 3x as tall as they need to be with a bunch of dead
+    // space"): a card that carried his old quotes and "What I did about it" ran twenty lines. Closed, it shows the question, its round(s) and his last
+    // answer; his words from every round and what was done about them open with "Show the full card", above the original question. DECISIONS.md #6-7.
+    const last = story[story.length - 1], words = story.reduce((n, e) => n + (e.notes || []).length, 0);
+    const brief = (last.ticked != null || last.answer) ? sayLine({ ...last, notes: [] }) : '';
+    const said = brief || (words ? `<p class="ansline"><span class="youlabel">You wrote</span> ${words === 1 ? 'a note' : words + ' notes'}</p>` : '');
+    const tagFull = (tag || '') + (brief && words ? ' · ' + (words === 1 ? '1 note' : words + ' notes') : '');
+    const history = story.map(e => multi ? `<div class="prevround"><p class="roundlabel">${esc(e.round)}</p>${sayLine(e)}</div>` : sayLine(e)).join('')
+      + (g.resolved ? `<p class="ansline"><span class="youlabel">What I did about it</span> ${esc(g.resolved)}</p>` : '');
+    return `<section class="prevtopic" data-id="${esc(st.id)}" data-reveal><div class="anshead"><h3 class="anstitle">${esc(st.headline)}</h3><span class="ansround">${esc(tagFull)}</span></div>`
+      + said
       + `<div class="ansacts"><button type="button" class="tlink revealbtn" data-kind="full" data-sid="${esc(st.id)}" data-on="Show the full card" data-off="Hide the full card" aria-expanded="${open}">${open ? 'Hide the full card' : 'Show the full card'}</button>`
       + (canReopen ? `<button type="button" class="btn sm reopenbtn" data-sid="${esc(st.id)}"${state.submitted ? ' disabled' : ''}>Reopen</button>` : '') + `</div>`
-      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}>${multi ? `<p class="bodynote">Shown as you answered it in ${esc(story[story.length - 1].round)}.</p>` : ''}${qArticle(st, true)}</div></section>`;
+      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}>${(words || g.resolved || multi) ? `<div class="prevhistory">${history}</div>` : ''}${multi ? `<p class="bodynote">Shown as you answered it in ${esc(story[story.length - 1].round)}.</p>` : ''}${qArticle(st, true)}</div></section>`;
   }
   // WHY a top-level card headed like a "Yours to change" list (Destin, round 11: "the 'answered' section should become 'previously answered' with
   // top-level styling similar to the 'yours to change' card/section above it"): a small label, the title, the count at the right.
@@ -1521,6 +1539,13 @@
       + pg.handled.map(h => `<section class="handledtopic"><div class="anshead"><h3 class="anstitle">Your comment on ${esc(h.about)}</h3><span class="ansround">${esc(h.round)}</span></div>`
         + `<p class="ansline"><span class="youlabel">You wrote</span> <span class="ansval">${esc(h.said)}</span></p><p class="ansline"><span class="youlabel">What I did about it</span> ${esc(h.done)}</p></section>`).join('')
       + `</div></section>` : '';
+  // WHY short rows on the "Answered earlier" page (Destin, round 19: "3x as tall as they need to be"): there a comment of his is one row like an answered
+  // card, "Your comment on this page · Round 13", with his words and what was done under a "Show" button; not a third box inside the section.
+  const handledRows = pg => (pg.handled || []).map((h, i) => { const id = 'h:' + pg.id + ':' + i, open = isOpen('full', id);
+    return `<section class="prevtopic handledrow" data-reveal><div class="anshead"><h3 class="anstitle">Your comment on ${esc(h.about)}</h3><span class="ansround">${esc(h.round)}</span></div>`
+      + `<p class="ansline"><span class="youlabel">Done</span></p>`
+      + `<div class="ansacts"><button type="button" class="tlink revealbtn" data-kind="full" data-sid="${esc(id)}" data-on="Show" data-off="Hide" aria-expanded="${open}">${open ? 'Hide' : 'Show'}</button></div>`
+      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}><p class="ansline"><span class="youlabel">You wrote</span> <span class="ansval">${esc(h.said)}</span></p><p class="ansline"><span class="youlabel">What I did about it</span> ${esc(h.done)}</p></div></section>`; }).join('');
   const answeredList = list => prevGroup(list, true);
   // ── a finished stage ───────────────────────────────────────────────────────────────────────
   // WHY (Destin, round 11: of the "Earlier stages" link, "this feels really strange. too similar to the 'history' button from earlier. i think i

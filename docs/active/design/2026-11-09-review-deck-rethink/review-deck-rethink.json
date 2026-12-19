@@ -5517,9 +5517,8 @@
      ]
     }
    ],
-   "reopened": "You were confused by who would tell the other sessions about their mistakes.",
-   "reframed": "Names the six chats and the mistakes, and says plainly that a message goes into each chat.",
-   "late": "Came up in the review of recent decks."
+   "late": "Came up in the review of recent decks.",
+   "resolved": "I'll check each open session and message those that need it myself, once these fixes reach the tool every session uses. Five have a deck open: notifications, media creation, mesh sync, iPhone, Pages."
   },
   {
    "id": "AU-8",
@@ -5577,27 +5576,50 @@
    "words": true,
    "surface": "Review decks",
    "path": "Any deck link I send you",
-   "headline": "What changed on the deck pages",
+   "headline": "What changed on the deck pages, before and after",
    "list": "built",
    "calls": [
     {
      "id": "fold",
-     "call": "Pages you finished fold into one \"Answered earlier\" page",
-     "why": "First in the deck; Reopen still works on every card.",
-     "picture": "pictures/r19-built-fold.png",
+     "call": "Answered cards on the \"Answered earlier\" page are two lines each",
+     "why": "Question and round, your answer under it; Show the full card and Reopen at the right, as outlined buttons, not blue text.",
+     "picture": "pictures/r20-fold.png",
      "shows": "built",
      "more": {
-      "change": "Before, each finished page stayed a full page you had to click past."
-     }
+      "change": "You said the cards were 3x too tall with dead space, and hated the bare blue link."
+     },
+     "before": "pictures/r19-built-fold.png"
     },
     {
      "id": "footer",
-     "call": "The bottom bar stays one tidy row at any width or zoom",
-     "why": "Buttons, note box and Save & Next wrap together; Save & Next stays at the right.",
-     "picture": "pictures/r19-built-footer.png",
+     "call": "None of these, Other and the note sit inside the question's card",
+     "why": "No separate bar pinned to the bottom of the window; Back and Next sit at the end of the page.",
+     "picture": "pictures/r20-footer.png",
      "shows": "built",
      "more": {
-      "change": "You saw the bar break apart when the window or text size changed."
+      "change": "You said: remove the floating bar that pulled them away from the card."
+     },
+     "before": "pictures/r19-built-footer.png"
+    },
+    {
+     "id": "sort",
+     "call": "On every page, questions that need your answer come first",
+     "why": "Facts and results follow; answered ones stay folded at the foot. No new page.",
+     "picture": "pictures/r20-sort.png",
+     "before": "pictures/r20-sort-before.png",
+     "shows": "built",
+     "more": {
+      "change": "Before, cards kept the order they were written in, so a facts card could sit above a question."
+     }
+    },
+    {
+     "id": "side",
+     "call": "A question about one screen shows it beside the words, mid-size",
+     "why": "About 40% of the card; click it to open big. Stacks on a narrow window.",
+     "picture": "pictures/r20-side.png",
+     "shows": "built",
+     "more": {
+      "change": "Your pick: something between A (big beside) and C (small beside)."
      }
     },
     {
@@ -5644,7 +5666,9 @@
       "change": "You saw the same question come back for no clear reason."
      }
     }
-   ]
+   ],
+   "reopened": "You marked the folded page and the bottom bar as wrong.",
+   "reframed": "Each fix you marked now shows a before and an after picture."
   },
   {
    "id": "PD-18",
@@ -5684,7 +5708,8 @@
      "picture": "pictures/r19-nav-c.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Done with no new pages: on every page, questions that need your answer come first, facts and results after, answered ones at the foot. It is the \"sort\" row on the \"What changed on the deck pages\" list."
   },
   {
    "id": "SB-1",
@@ -5718,7 +5743,8 @@
      "picture": "pictures/r19-side-c.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Built between A and C: the screen sits beside its question at about 40% of the card, and opens big on a click. It is the \"side\" row on the \"What changed on the deck pages\" list."
   },
   {
    "id": "PD-10",
