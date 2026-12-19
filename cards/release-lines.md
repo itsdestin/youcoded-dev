@@ -177,3 +177,11 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
 - youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
 - youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
+- youcoded#845 fixes | The phone app's built-in Claude Code is updated to 2.1.346, with security updates to its built-in programs.
+- youcoded#846 fixes | Reading your own chat history and logs no longer stops for permission in Full auto, and the stop that remains now says what it actually found.
+- youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
+- youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
+- youcoded#136 behind | Nothing visible.
+- youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
+- youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.

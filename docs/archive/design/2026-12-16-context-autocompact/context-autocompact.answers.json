@@ -1,0 +1,108 @@
+{
+ "deck": "context-autocompact",
+ "started": "2026-12-17T23:28:02.163Z",
+ "submitted": "2026-12-17T23:29:41Z",
+ "cur": 3,
+ "answers": {
+  "A-asked": {
+   "ok": {
+    "numbers": true,
+    "switch": true,
+    "reach": true,
+    "divider": true,
+    "reopen": true,
+    "card": true
+   },
+   "t": 1797550111840,
+   "v": "yes",
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "A-screens": {
+   "ok": {
+    "s-phone": true,
+    "s-ask": true,
+    "s-busy": true,
+    "s-small": true,
+    "s-off": true,
+    "s-other": true,
+    "s-fixed": true
+   },
+   "t": 1797550138552,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "A-choices": {
+   "ok": {
+    "skip": true,
+    "early": true,
+    "line": true,
+    "quiet": true
+   },
+   "t": 1797550161790,
+   "v": "yes",
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "A-built": {
+   "ok": {
+    "b-sizes": true,
+    "b-tab": true
+   },
+   "t": 1797550181059,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-found": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f7": true,
+    "f6": true
+   },
+   "t": 1797550181059,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-try": {
+   "results": {
+    "t1": "pass"
+   },
+   "v": "other",
+   "t": 1797550181059,
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "youcoded",
+   "t": 1797550181059
+  }
+ },
+ "built": {
+  "at": "2026-12-17T03:49:45Z",
+  "branch": "session/context-chip-autocompact",
+  "commit": "b43349ee56772e994306a7773b637acbcd5cd9ba",
+  "spec_sha256": "313bfa0b6eb7a237ecaa501c23091eeb8fd3313f95eff21ab7fefaedb2d70475",
+  "spec_dirty": false,
+  "ids": [
+   "Q-control",
+   "Q-divider",
+   "L-1",
+   "A-asked",
+   "A-screens",
+   "A-choices",
+   "A-checks",
+   "A-built",
+   "A-found",
+   "A-try"
+  ]
+ }
+}
