@@ -185,3 +185,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
 - youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
 - youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.
+- youcoded#858 fixes | A ChatGPT or OpenRouter chat reopened right after closing keeps its own context size.
