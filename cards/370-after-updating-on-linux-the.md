@@ -11,8 +11,8 @@ why: After YouCoded restarts itself on Linux (Restart to update, or a setting th
 work: session/370-linux-restart-password
 ---
 Progress
-Done: Fix built on session/370-linux-restart-password (app repo): on Linux the app restarts through its own waiting helper (desktop/src/main/linux-relaunch.ts) instead of Electron's app.relaunch(). Cause: electron/electron#55528, open. Tested with small packaged apps on Electron 44.10.0 through simulated updates, installed and AppImage: opens once, new version, password requests still work. One-time notice dropped by Destin 2026-12-19.
-Next: Independent review and full desktop checks, then Destin's word to merge. Release notes need one line: 'On Linux, quit and reopen YouCoded once after this update.' (that restart is still done by the old version).
+Done: Fix built, independently reviewed twice and checked (session/370-linux-restart-password, app commit 923001115). Linux restarts go through our own waiting helper (desktop/src/main/linux-relaunch.ts) instead of Electron's app.relaunch() (electron/electron#55528, open). Also fixes AppImage copies never reopening after a restart. Tested with small packaged apps on Electron 44.10.0 through simulated updates: installed, AppImage, AppImage run unpacked. Not run: the full YouCoded app, real .deb/.rpm installs. One-time notice dropped by Destin 2026-12-19. Review: docs/active/reviews/2026-12-19-linux-restart-password-code-review.md (workspace branch).
+Next: Destin's word to merge. Release notes need one line: 'On Linux, quit and reopen YouCoded once after this update.' AppImage users on an older version will also have to reopen by hand after that one update.
 Blocked: nothing.
 
 Chats
