@@ -211,6 +211,17 @@ host as voice typing does. Audio-capable models get the WAV; others (Claude Code
 speech-to-text's written copy; the recording stays in the message. A paired phone's mic menu has no Attach a
 recording (no mic on that door).
 
+- **Adjusted while building (2026-12-19): recordings live in the app's own per-chat folder.** The owner chose "App's own folder: hidden
+  from your project; deleted with the chat." `recording:save` writes `<home>/.youcoded/recordings/<chat key>/Recording ….wav`
+  (chat key = the media ledger's: a native chat's session id, a Claude Code chat's first conversation id; on the Android app the
+  same path in the phone's app data) instead of the project's `Recordings` folder or `~/Music/YouCoded`. The save keeps its link
+  refusal, no-overwrite, WAV checks and size cap; `recording:delete` only removes the recorder's own file in that chat's folder.
+  The sent card reads it back through `artifacts:read-binary`, which now also allows exactly the recorder's own files one level
+  inside a chat folder there (a phone under its usual size ceiling). Recordings an earlier build saved in a project stay where they
+  are and still play. **Delete with the chat:** the app has no "delete this chat" action today (only Claude Code's own retention
+  sweep removes transcripts, out of the app's sight), so `deleteChatRecordings(chatKey)` in `recording-store.ts` is the one call a
+  chat delete must make when that action exists; until then the folders stay.
+
 ## 11. Channels and phones
 
 Each new channel is one `defineChannel` entry with its phone policy on it (preload list generated, remote-shim
