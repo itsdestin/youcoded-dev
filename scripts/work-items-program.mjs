@@ -37,14 +37,15 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const PICTURE_BUDGET = 1_500_000;
 const PICTURE_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
 
-// WHY a switch (Destin, 2026-12-13: the installed board cannot show the nightly pictures): showing the nightly comparison inside the
-// installed page is a change he has not yet approved, so it is OFF until he says. On = the env var, or an empty marker file in the
-// workspace's scratch folder (the installed program is started by the app, which sets no variables). Nothing is ever written to his
-// Pages folder: the pictures stay in scratch/what-changed/latest and travel to the page, one screenful at a time, through this program.
-const NIGHTLY_MARKER = ['scratch', 'what-changed', 'show-in-page'];
+// WHY on by default (Destin, 2026-12-19: "turn it on, with the timer"): the installed board shows the nightly comparison's pictures.
+// The installed program is started by the app, which sets no variables, so the default has to live here, not in a marker file.
+// It is safe because it only ever READS scratch/what-changed/latest/board (nothing is written to his Pages folder) and, with no
+// downloaded run yet, nightlyBoard returns null and the page keeps its old sample pictures. Off switch, if ever wanted: the env
+// var WORK_BOARD_NIGHTLY=0, or an empty file scratch/what-changed/hide-in-page in the workspace.
+const NIGHTLY_OFF_MARKER = ['scratch', 'what-changed', 'hide-in-page'];
 export function nightlyBoard(root) {
   const ws = workspaceOf(root);
-  if (process.env.WORK_BOARD_NIGHTLY !== '1' && !fs.existsSync(path.join(ws, ...NIGHTLY_MARKER))) return null;
+  if (process.env.WORK_BOARD_NIGHTLY === '0' || fs.existsSync(path.join(ws, ...NIGHTLY_OFF_MARKER))) return null;
   const run = latestRun(path.join(ws, 'scratch', 'what-changed'));
   return run ? path.resolve(run, 'board') : null;
 }

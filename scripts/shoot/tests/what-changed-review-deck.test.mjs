@@ -165,3 +165,30 @@ test('skip works before any run exists', () => {
 test('command line: no arguments is a usage error', async () => {
   assert.equal(await deckMain([], { log() {}, error() {} }), 2);
 });
+
+test('the developer toast gallery is left out of the deck, and the release check does not wait on it', async () => {
+  // WHY (Destin, 2026-12-19: "Leave them out"): toast screens stay on the Screens tab but are not asked; one list (decisions.mjs inReview) serves both sides
+  const run = makeRun();
+  const c = JSON.parse(fs.readFileSync(path.join(run, 'changes.json'), 'utf8'));
+  for (const theme of ['meadow-mist', 'halftone-dimension']) c.screens.push({ name: 'dev/toast#n-save-tag', theme, status: 'new', after: 'after/a/n1/meadow-mist.png', changes: [] });
+  fs.writeFileSync(path.join(run, 'changes.json'), JSON.stringify(c));
+  const toast = { key: 'new|dev/toast#n-save-tag', places: ['dev/toast#n-save-tag'], names: ['Toast'], label: 'Toast (new)', kind: 'new', area: 'Developer', name: 'Toast', said: [['x', '']] };
+  const mixed = { ...ENTRIES[1], key: 'mixed', places: ['a/one', 'dev/toast#n-save-tag'], rep: 'dev/toast#n-save-tag' };
+  const d = await makeDeck(run, { entries: [...ENTRIES, toast, mixed] });
+  const sp = JSON.parse(fs.readFileSync(d.specFile, 'utf8'));
+  assert.ok(!JSON.stringify(sp).includes('toast'), 'no toast screen on any slide');
+  assert.equal(sp.steps.filter((s) => s.id.startsWith('N-')).length, 2, 'the Developer area slide is gone (Settings, Social remain)');
+  assert.equal(sp.steps.filter((s) => s.id.startsWith('C-')).length, 3, 'the mixed entry stays, with only its real place');
+  const m = JSON.parse(fs.readFileSync(path.join(d.specDir, 'release-review.map.json'), 'utf8'));
+  assert.ok(!('new|dev/toast#n-save-tag' in m.entries) && m.entries.mixed.places.join() === 'a/one');
+  // answer everything the deck asked, then the check passes though a toast screen is new and was never answered
+  const answers = { submitted: true, answers: Object.fromEntries(Object.keys(m.slides).map((id) => [id, { v: 'yes' }])) };
+  fs.writeFileSync(path.join(d.specDir, 'release-review.answers.json'), JSON.stringify(answers));
+  collect(path.join(d.specDir, 'release-review.answers.json'));
+  assert.equal(evaluate(run).ok, true);
+  // and a stale list that still carries the toast (an older deck, the board) is not waited on either
+  const dec = JSON.parse(fs.readFileSync(path.join(run, 'decisions.json'), 'utf8'));
+  dec.required['new|dev/toast#n-save-tag'] = { places: ['dev/toast#n-save-tag'], label: 'Toast', kind: 'new' };
+  fs.writeFileSync(path.join(run, 'decisions.json'), JSON.stringify(dec));
+  assert.equal(evaluate(run).ok, true);
+});

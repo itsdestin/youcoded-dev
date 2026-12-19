@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os';
 import { basename, dirname, join, relative, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { makeServer } from '../../manage.mjs';
-import { applyUpdate, readChanges } from './decisions.mjs';
+import { applyUpdate, inReview, readChanges } from './decisions.mjs';
 import { prepareBoard } from './answer.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
@@ -50,6 +50,17 @@ export async function getEntries(run) {
     if (!m) throw new Error(`Could not read the list of changes from the board page (${r.error?.message || 'the page did not finish'}). Is Google Chrome installed?`);
     return JSON.parse(m[1].replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&amp;/g, '&'));
   } finally { srv.close(); rmSync(tmp, { recursive: true, force: true }); }
+}
+
+/** Drop the screens that are left out of the release review (decisions.mjs inReview: the developer toast gallery). An entry that
+ *  shows in left-out places AND real ones keeps only the real ones; an entry with none left is dropped. Pure. */
+export function leaveOut(entries) {
+  return entries.flatMap((e) => {
+    const places = e.places.filter(inReview);
+    if (!places.length) return [];
+    if (places.length === e.places.length) return [e];
+    return [{ ...e, places, rep: e.rep && places.includes(e.rep) ? e.rep : places[0] }];
+  });
 }
 
 // WHY 8: the most pictures one slide can draw side by side and still be read
@@ -156,7 +167,8 @@ export async function makeDeck(run, { candidate, out, entries } = {}) {
   if (candidate && commit && !(candidate.startsWith(commit) || commit.startsWith(candidate))) {
     throw new Error(`This run photographed ${commit}, not this release's code (${candidate.slice(0, 9)}). Make a new run for it first.`);
   }
-  entries ??= await getEntries(run);
+  // WHY leaveOut on the entries a caller hands in too: the deck and the release check must agree on what is asked
+  entries = leaveOut(entries ?? await getEntries(run));
   const specDir = resolve(out ?? join(run, 'release-review'));
   mkdirSync(specDir, { recursive: true });
   const themes = changes.themes?.length ? changes.themes : ['meadow-mist', 'halftone-dimension'];

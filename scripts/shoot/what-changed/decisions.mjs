@@ -25,6 +25,12 @@ export const VERDICTS = ['keep', 'not-this'];
 const NOT_SHIPPED = [/^pages\/(page|focus)\/page-/, /^dev\/(icons|pills|open-tasks)(#|$)/];
 export const shipped = (name) => !NOT_SHIPPED.some((r) => r.test(name));
 
+// WHY (Destin, 2026-12-19: "Leave them out"): the developer notification (toast) gallery is a page for developers; they stay on the
+// Screens tab but are not put to him in the release deck, so the release check must not wait on an answer for them either.
+// ONE list for both: the deck generator (review-deck.mjs) and evaluate() below read it, so they cannot disagree.
+const LEFT_OUT_OF_REVIEW = [/^dev\/toast(#|$)/];
+export const inReview = (name) => !LEFT_OUT_OF_REVIEW.some((r) => r.test(name));
+
 export function readChanges(run) {
   const file = join(run, 'changes.json');
   if (!existsSync(file)) throw new Error(`${run} has no changes.json: it is not a what-changed run (make one with node scripts/shoot/what-changed.mjs).`);
@@ -161,8 +167,9 @@ export function evaluate(run, { candidate } = {}) {
   const failed = [...new Set(changes.screens.filter((s) => s.status === 'failed' && shipped(s.name)).map((s) => s.name))];
   if (failed.length) problems.push({ kind: 'failed', text: `${failed.length} picture${failed.length === 1 ? ' was' : 's were'} not taken (${upto(failed)}). Take them again with --retake.`, names: failed });
 
-  const asked = new Set(changes.screens.filter((s) => ['changed', 'new', 'removed'].includes(s.status) && shipped(s.name)).map((s) => s.name));
-  const keys = Object.keys(state.required);
+  const asked = new Set(changes.screens.filter((s) => ['changed', 'new', 'removed'].includes(s.status) && shipped(s.name) && inReview(s.name)).map((s) => s.name));
+  // WHY also filtered here: a list saved by an older deck or the board may still carry the left-out screens; they are not asked
+  const keys = Object.keys(state.required).filter((k) => (state.required[k].places ?? []).some(inReview));
   const counts = { asked: keys.length, answered: 0, notThis: 0, unanswered: 0, stale: 0, failed: failed.length, tooSmall: 0, noPicture: new Set(changes.screens.filter((s) => s.status === 'nobefore' && shipped(s.name)).map((s) => s.name)).size };
 
   // (b)+(c) every entry answered for the current picture, none marked Not this
