@@ -1675,10 +1675,14 @@ recurred — the repetition is the data.
 - Destin: skip the "re-reading this chat" notice, wait for save-to-disk (#263) → recorded: #362 paused with his reason; #263 kept as the real fix.
 - deleted/merged: the finished questions deck moved to `docs/archive/design/2026-12-13-local-engine-cuda-and-cache/` (HTML and previews dropped; spec and answers kept); scratch test files on this machine and the temp engine folder removed; #335 closed (no work needed).
 
-## 2026-12-19 — traced the GitHub failure emails and fixed their causes (session/fix-github-failures: youcoded#857, wecoded-marketplace#139, youcoded-dev#432)
+## 2026-12-19 — traced the GitHub failure emails and fixed their causes (session/fix-github-failures: youcoded#857 #858, wecoded-marketplace#139, youcoded-dev#432 #433)
 - The morning report's phone message, approved 2026-11-18, was reported as working on 2026-11-27 but its channel was never set in this repo, and the workflow exited green → applied: secret set, a missing one now fails the run, pinned in `morning-report.test.mjs`. Lesson: "it sends" needs one received message as proof.
 - I told Destin twice that he still got that phone message before reading the job's log → corrected in chat; same lesson.
 - The independent reviewer caught a comment inside `PORTABLE_GIT` that blinded the security watch, and a retry that could outlast the catalog job's time limit; all my own checks had passed → applied: a test reads every pin from the real files; retries stop during an outage.
 - A path from `new URL().pathname` broke a test on Windows only, found by GitHub after a 20-minute run → applied: `fileURLToPath`.
 - The pop-up check alerted "sends may be refused or lost" when only its own script was out of date → applied: exit code 3 in `check-popup-drift.mjs`.
+- A random test failure on master was a real bug: a native chat reopened at once could take the default context size → applied: `resume` waits for the save (#858), with a test that fails every time without it.
+- The first version waited on close and could have used up the app's quit time; the reviewer caught it → applied: the wait moved to reopen.
+- The new list was pushed before the related tests had finished, and `per-chat-maps-guard.test.ts` failed on GitHub → dropped: the guard did its job.
+- Dependabot cannot update `unzipper` (`exceljs` pins ^0.10.11), so its failure email may return → dropped for now: the app never uses the `exceljs` reader that loads it; told Destin.
 - deleted/merged: the morning report's duplicate failure email.
