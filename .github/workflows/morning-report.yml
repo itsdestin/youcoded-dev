@@ -80,8 +80,8 @@ jobs:
           if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set; the run's summary is the only notice."; exit 0; fi
           priority=default; tags=white_check_mark
           if [ -z "$MESSAGE" ]; then
-            # No message means the report itself broke (a red report still writes its message before the job
-            # fails): say so, never stay silent.
+            # No message means the report itself broke (a report with red findings still
+            # succeeds and writes one): say so, never stay silent.
             MESSAGE="Morning report could not run. Open the run on GitHub."; priority=high; tags=warning
           elif [ "${RED:-0}" != "0" ]; then
             priority=high; tags=warning
