@@ -63,7 +63,7 @@ Source: `wecoded-marketplace/worker/src/security/alarms.ts`; details in Cloudfla
 | `CF_API_TOKEN`, `MARKETPLACE_CF_ANALYTICS_TOKEN` | Cloudflare → My Profile → API Tokens | Roll the token | Re-run `worker-deploy.yml` (pushes secrets). Check Cloudflare audit log. |
 | `MARKETPLACE_GH_CLIENT_SECRET` | GitHub OAuth app settings | Generate a new client secret, delete the old | Re-run `worker-deploy.yml`. Sign-ins keep working. |
 | `MARKETPLACE_CATALOG_INGEST_TOKEN` | any long random value | New random value | Re-run `worker-deploy.yml`; the hourly ingest reads the same secret. |
-| `NTFY_TOPIC` (youcoded, wecoded-marketplace) | a random channel name | New random name in both repos | Re-run `worker-deploy.yml`; Destin re-subscribes on his phone. |
+| `NTFY_TOPIC` (youcoded, wecoded-marketplace, youcoded-dev) | a random channel name | New random name in all three repos | Re-run `worker-deploy.yml`; Destin re-subscribes on his phone. |
 | `YOUCODED_TEST_ANTHROPIC_KEY` | Anthropic console | Delete and recreate | Spending cap must be set on the new key. |
 A leaked GitHub token of Destin's: he revokes it (first-minute list); then check the security log for what it did.
 
