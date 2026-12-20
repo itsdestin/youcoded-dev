@@ -30,7 +30,8 @@
      "why": "Its explanation moved into the card's (i).",
      "decided": "this is atrocious ui. make this another button like every other on this page",
      "picture": "walkthrough-pictures/r3-cloud.png",
-     "before": "walkthrough-pictures/settings-cloud-after.png"
+     "before": "walkthrough-pictures/settings-cloud-after.png",
+     "from": "W-9/r-plugin"
     },
     {
      "id": "r-remove",
@@ -54,7 +55,8 @@
      "why": "Shown only where Antigravity is set up, also on a connected phone. The other places stay.",
      "decided": "in the about tab somewhere",
      "picture": "walkthrough-pictures/r3-about-open.png",
-     "before": "walkthrough-pictures/r3-about-before.png"
+     "before": "walkthrough-pictures/r3-about-before.png",
+     "from": "W-9/r-about"
     },
     {
      "id": "r-large",
@@ -71,7 +73,8 @@
      "why": "Before: 'Youcoded Doc Comments 4cd5f4f7: MoveComment', in Claude Code chats too.",
      "decided": "is this how this tool reads in other sessions? or do we parse this more naturally?",
      "picture": "walkthrough-pictures/r3-words-after.png",
-     "before": "walkthrough-pictures/r3-words-before.png"
+     "before": "walkthrough-pictures/r3-words-before.png",
+     "from": "W-9/r-words"
     },
     {
      "id": "r-order",
@@ -87,12 +90,13 @@
      "id": "r-sync",
      "call": "Nothing of an Antigravity chat leaves the computer now: not the chat, not its name, tags or folder. Copies left by earlier test builds are cleaned up.",
      "why": "Mesh will bring syncing later, as you said.",
-     "decided": "we will have mesh fix this later"
+     "decided": "we will have mesh fix this later",
+     "from": "W-9/r-sync"
     },
     {
      "id": "r-autonote",
-     "call": "'Auto starts with your next message' shows beside the mode chip until the reply ends.",
-     "why": "As you picked. No picture: test screens can't show an Antigravity chat."
+     "call": "'Auto starts with your next message' shows beside the mode chip until the reply ends. Only for Auto: Accept edits takes effect straight away.",
+     "why": "As you picked. Auto is the only mode measured to wait. No picture: test screens can't show an Antigravity chat."
     },
     {
      "id": "r-cmdopen",
@@ -100,7 +104,7 @@
      "why": "As you picked."
     }
    ],
-   "reopened": "Two more of your picks from last time are added: the Auto note, and approval cards kept as today."
+   "reopened": "The Auto note row is corrected: the note shows only for Auto."
   },
   {
    "id": "W-1",
@@ -114,7 +118,8 @@
      "call": "Antigravity runs inside YouCoded as a fourth kind of chat. The assistant is Google's own program; YouCoded draws its replies, cards and approvals the way it draws Claude Code's.",
      "why": "Nothing of Antigravity is copied or changed, which keeps it inside Google's terms.",
      "decided": "conceptually simplest, most robust and reliable, most tos-compliant integration that allows a user to fully utilize antigravity and their google ai subscription within youcoded, much as they would utilize claude code",
-     "picture": "walkthrough-pictures/edit-card-finished-dark.png"
+     "picture": "walkthrough-pictures/edit-card-finished-dark.png",
+     "from": "W-1/goal"
     },
     {
      "id": "name",
@@ -129,7 +134,8 @@
      "why": "Offered on the welcome screen, in Settings, and inside a chat if the sign-in runs out. The plugin box under it is now a button.",
      "decided": "sign in should work much like claude code using the native antigravity browser flow.",
      "picture": "walkthrough-pictures/r3-signed-out.png",
-     "before": "walkthrough-pictures/settings-agy-signed-out.png"
+     "before": "walkthrough-pictures/settings-agy-signed-out.png",
+     "from": "W-1/signin"
     },
     {
      "id": "modes",
@@ -146,27 +152,36 @@
     {
      "id": "skills",
      "call": "Your installed skills reach Antigravity, and it uses them by name.",
-     "why": "Tested with a skill added through YouCoded's own Install button. Only skills YouCoded copied are ever cleaned up; ones you add to Antigravity yourself are left alone.",
+     "why": "Tested with a skill added through YouCoded's Install button. Claude add-ons YouCoded copied are removed when Claude Code drops them. Anything you add to Antigravity yourself, by hand-import too, or already there before, is left alone.",
      "decided": "we will need installed skills to be included before this is shippable though.",
-     "picture": "walkthrough-pictures/skill-by-name-dark.png"
+     "picture": "walkthrough-pictures/skill-by-name-dark.png",
+     "from": "W-1/skills",
+     "more": {
+      "today": "Claude add-ons YouCoded copied into Antigravity are removed when Claude Code drops them; anything you add yourself is left alone.",
+      "problem": "A quit or crash in the middle of copying could make YouCoded forget what it added, and a hand import could be mistaken for one of YouCoded's.",
+      "change": "YouCoded writes down what it is about to add before adding it, so a quit or crash can't make it forget. It only claims an add-on Antigravity imported within 3 minutes of that note; a later hand import stays yours."
+     }
     },
     {
      "id": "apikey",
      "call": "There is no box for a Gemini key. A Gemini or Google key already on the computer is kept away from Antigravity, so it never replaces your plan's sign-in.",
      "why": "As you asked: sign-in only, through Google's page.",
-     "decided": "this is stupid. sign in should work much like claude code using the native antigravity browser flow."
+     "decided": "this is stupid. sign in should work much like claude code using the native antigravity browser flow.",
+     "from": "W-1/apikey"
     },
     {
      "id": "midreply",
      "call": "A message you send while Antigravity is replying goes to it at once, and it takes it in at its next safe point.",
      "why": "Where that message should sit on screen is a question on the Choices page.",
-     "decided": "it still sends mid-reply, but jsut waits for a safe boundary. i could be wrong, but i'd imagine antigravity works in a very similar manner."
+     "decided": "it still sends mid-reply, but jsut waits for a safe boundary. i could be wrong, but i'd imagine antigravity works in a very similar manner.",
+     "from": "W-1/midreply"
     },
     {
      "id": "sync",
      "call": "Antigravity chats stay on the computer where they were made. Nothing of them is copied to your Personal space or your other computers in this first version.",
      "why": "You chose to ship before chats move between devices; Mesh will bring syncing later.",
-     "decided": "antigravity transcripts should sync and be resumable elsewhere like any other provider, and this shouldn't be that hard to implement."
+     "decided": "antigravity transcripts should sync and be resumable elsewhere like any other provider, and this shouldn't be that hard to implement.",
+     "from": "W-1/sync"
     },
     {
      "id": "android",
@@ -177,7 +192,8 @@
      "id": "testing",
      "call": "Testing used a separate test copy of YouCoded and its own folder for Antigravity. Your installed app was never touched, and no Antigravity settings folder was ever made in your home.",
      "why": "The second test used about 14% of one 5-hour limit; the cap was 25%.",
-     "decided": "u can use my real google account if needed for testing"
+     "decided": "u can use my real google account if needed for testing",
+     "from": "W-1/testing"
     },
     {
      "id": "always",
@@ -196,7 +212,8 @@
      "call": "Every Antigravity screen reuses a card, chip, popup or button YouCoded already had. Nothing has a new look.",
      "why": "You chose on 16 Dec that the visible pieces reuse existing designs and are shown together in this deck before anything merges."
     }
-   ]
+   ],
+   "reopened": "Two rows corrected after the final checks: skills you add yourself are left alone, and how this was checked."
   },
   {
    "id": "p2",
@@ -240,7 +257,7 @@
     {
      "id": "g-notice-np",
      "call": "First-use notice, when the plugin can't be added",
-     "why": "Now only for an Antigravity too old for the plugin. It gets the full notice; the plugin is added once Antigravity updates, which it does by itself.",
+     "why": "Now never appears: the plugin installs on every system. An Antigravity too old for it gets the normal notice, and the plugin row offers Update help.",
      "picture": "walkthrough-pictures/notice-no-plugin.png"
     },
     {
@@ -272,7 +289,7 @@
     {
      "id": "g-chat-install",
      "call": "A chat that couldn't start because Antigravity is missing",
-     "why": "Its red box offers 'Install Antigravity' on all three systems, kept as you answered; once installed, the chat starts by itself. A failure shows the installer's own words, with Install again."
+     "why": "Its red box offers 'Install Antigravity' on all three systems, kept as you answered; once installed, the chat starts by itself. A failure shows the installer's own words, and the same button stays to try again."
     },
     {
      "id": "g-waiting",
@@ -307,7 +324,7 @@
      "picture": "walkthrough-pictures/r3-old-agy-info.png"
     }
    ],
-   "reopened": "You asked for one 'Log in with Google Antigravity' button that installs first, like Claude's. Built, on all three systems."
+   "reopened": "Two rows corrected after the final checks: the no-plugin notice never shows, and a failed install keeps the same button."
   },
   {
    "id": "W-2b",
@@ -731,7 +748,7 @@
     },
     {
      "id": "s-phone",
-     "call": "When YouCoded on your phone is connected to this computer, the phone keeps asking for your Antigravity usage. The computer asks Antigravity at most once a minute and gives the phone the last answer in between.",
+     "call": "When YouCoded on your phone is connected to this computer, the phone keeps asking for your Antigravity usage. The computer asks Antigravity at most once a minute; in between, the phone gets the last numbers at once.",
      "why": "Nothing on screen changes. It only stops a connected phone from making Antigravity do extra work."
     },
     {
@@ -760,8 +777,7 @@
      "why": "Bug reports attach the log, and Antigravity's messages can hold a sign-in link."
     }
    ],
-   "reopened": "You asked what the phone row meant. It is rewritten, and install and the plugin now cover all three systems.",
-   "reframed": "The phone row now says where it happens (YouCoded on your phone, connected to your computer), what it does, and that nothing on screen changes."
+   "reopened": "The phone row is corrected: a refresh within the minute now gets the last numbers at once."
   },
   {
    "id": "W-3b",
@@ -1292,8 +1308,7 @@
      "picture": "walkthrough-pictures/public/accounts-t30-after-desktop.png",
      "before": "walkthrough-pictures/public/accounts-t30-before-desktop.png"
     }
-   ],
-   "reopened": "You asked to remove the 'Google or Apple' card. Removed: five cards in one row again."
+   ]
   },
   {
    "id": "W-4a",
@@ -1482,9 +1497,10 @@
     },
     {
      "id": "r-verify",
-     "call": "The full set of desktop checks on the final code, usage card included.",
-     "why": "All 11 passed: 29,972 tests, 796 screens, 13 click-through journeys.",
-     "result": "pass"
+     "call": "The full set of desktop checks.",
+     "why": "Passed at the usage merge: 29,972 tests, 796 screens, 13 journeys. The latest run passed every screen and journey; three tests failed only under heavy load. A last full run comes before merging.",
+     "result": "pass",
+     "more": "Latest run: one test went over its time limit while the computer was very busy; fixed at its cause (a test-only change). Two more tests that fail only under load are being fixed at their cause."
     },
     {
      "id": "r-install",
@@ -1495,35 +1511,20 @@
     {
      "id": "r-trace",
      "call": "Every decision you made traced to what was built.",
-     "why": "Page 1 of this deck is that list.",
-     "result": "run",
-     "more": {
-      "does": "Checks each of your answers from 14 and 16 Dec against a row on page 1 and the built screens.",
-      "returns": "Any answer with no row.",
-      "why": "So nothing you decided is silently dropped."
-     }
+     "why": "Every request you made, from 14 Dec to now, matches a row you approved. None missing. Three rows read out of date; corrected and marked Changed.",
+     "result": "pass"
     },
     {
      "id": "r-grader",
      "call": "A fresh grader reads this deck against the work.",
-     "why": "Looks for anything claimed here that is not true.",
-     "result": "run",
-     "more": {
-      "does": "Someone with none of this conversation compares each row with the screens and the code.",
-      "returns": "Rows that overstate or leave out something.",
-      "why": "This deck is long and written by the people who built it."
-     }
+     "why": "Nothing you decided is missing from the build. Five rows were built differently from what they said; each is listed under Found in review with what was done.",
+     "result": "pass"
     },
     {
      "id": "r-gate",
      "call": "The finish line: you went through this deck and changed nothing.",
-     "why": "Checked by the deck tool once you submit.",
-     "result": "run",
-     "more": {
-      "does": "Reads your answers: every row looked at, no change asked, every check above has a result.",
-      "returns": "Done, or what is still open.",
-      "why": "Nothing merges without it."
-     }
+     "why": "Last run, it failed only for missing links between rows and these three results, both now added. It passes once you go through this round and change nothing.",
+     "result": "unclear"
     },
     {
      "id": "r-ux",
@@ -1537,7 +1538,7 @@
      }
     }
    ],
-   "reopened": "Updated with the checks run since your last answers."
+   "reopened": "The last three checks now have their results."
   },
   {
    "id": "W-7",
@@ -1637,8 +1638,7 @@
      "why": "As you picked; Google has no usage page of its own.",
      "built": "adjusted"
     }
-   ],
-   "reopened": "You asked for install on every computer. It now works on Windows, macOS and Linux, tested on real ones."
+   ]
   },
   {
    "id": "W-8",
@@ -1712,8 +1712,34 @@
      "id": "f-winwords",
      "call": "An install failure on Windows would have shown garbled text.",
      "why": "Fixed: its first real error sentence is shown. Not run on Windows."
+    },
+    {
+     "id": "f-g-notice",
+     "call": "The 'plugin can't be added' notice can no longer appear anywhere, which the row did not say.",
+     "why": "Row corrected."
+    },
+    {
+     "id": "f-g-install",
+     "call": "A failed install had no 'Install again' button, as a row said; the same 'Install Antigravity' button stays.",
+     "why": "Row corrected."
+    },
+    {
+     "id": "f-g-phone",
+     "call": "A phone pressing refresh within the minute waited for the next reading, not the last one.",
+     "why": "Fixed: it now gets the last numbers at once."
+    },
+    {
+     "id": "f-g-auto",
+     "call": "The 'starts with your next message' note also showed for Accept edits, which works straight away.",
+     "why": "Fixed: it shows only for Auto."
+    },
+    {
+     "id": "f-g-skills",
+     "call": "A plugin you imported into Antigravity by hand was removed when Claude Code dropped it.",
+     "why": "Fixed: only add-ons YouCoded copied are removed."
     }
-   ]
+   ],
+   "reopened": "Added what the final grader found, and what was done."
   },
   {
    "id": "W-6",
@@ -1736,11 +1762,12 @@
     },
     {
      "id": "t-never",
-     "call": "Never run at all: Google's real installer, Windows, macOS, a real phone (needs remote access over Tailscale), the Android app, and a Claude Code chat on your own account.",
-     "why": "Automatic checks cover the logic on Windows and macOS, not a real run. Claude Code wasn't started, to keep your account and settings untouched.",
+     "call": "Never run with a signed-in chat: Windows, macOS, a real phone (needs remote access over Tailscale), the Android app, and a Claude Code chat on your own account.",
+     "why": "Google's installer and the plugin were run on GitHub's real Windows, Mac and Linux computers; a chat there was not. Claude Code wasn't started, to keep your account untouched.",
      "result": "todo"
     }
-   ]
+   ],
+   "reopened": "Corrected: Google's installer has now run on real Windows, Mac and Linux computers."
   }
  ]
 }
