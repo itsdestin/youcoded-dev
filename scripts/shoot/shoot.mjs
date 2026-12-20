@@ -11,7 +11,8 @@
 //   shoot settings/about --before-file desktop/src/renderer/components/ui/FoldRow.tsx@HEAD   before = this checkout with that one file from HEAD
 //   shoot --list                                      every screen name, with tags
 //   shoot --all                                       everything
-//   shoot --check                                     open every screen once (one theme), press Escape once; exit 1 on any failure
+//   shoot --check [names]                             open every (or each named) screen once (one theme), press Escape once; exit 1 on any failure,
+//                                                     75 = no result (overloaded). A full pass is reused on an identical app; --fresh runs it anyway
 //
 //   shoot settings/about --page                       also save the screen as one still web page (words editable on a deck)
 // Options: --worktree <name|branch|path> (default: the checkout this script sits in, else
@@ -34,6 +35,7 @@ import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
 import { FREEZE } from './freeze.mjs';
 import { markShot } from './shotmark.mjs';
+import { HEAVY_PICTURES, NO_RESULT, openGate, overloadGuard } from './check-gate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
@@ -48,7 +50,7 @@ const THUMB_W = 480;
 
 // ─── Arguments ───────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
-const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], list: false, all: false, check: false, page: false };
+const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], list: false, all: false, check: false, page: false, fresh: false };
 for (let i = 0; i < args.length; i++) {
   const a = args[i]; const next = () => { const v = args[++i]; if (v === undefined) die(`${a} needs a value`); return v; };
   if (a === '--tag') opt.tags.push(next());
@@ -65,6 +67,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--list') opt.list = true;
   else if (a === '--all') opt.all = true;
   else if (a === '--check') opt.check = true;
+  else if (a === '--fresh') opt.fresh = true;
   else if (a === '--page') opt.page = true;
   else if (a === '-h' || a === '--help') { console.log(readHelp()); process.exit(0); }
   else if (a.startsWith('--')) die(`unknown option ${a} (see shoot --help)`);
@@ -74,7 +77,7 @@ for (let i = 0; i < args.length; i++) {
   else opt.names.push(a);
 }
 function die(msg) { console.error(`shoot: ${msg}`); process.exit(2); }
-function readHelp() { return spawnSync('sed', ['-n', '2,18p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
+function readHelp() { return spawnSync('sed', ['-n', '2,19p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
 
 // WHY 1.5× by default for review pictures (marketplace-detail friction, proposal 1): Destin
 // works at 1.5×, and a clipped chip border (M5-3) was invisible in every 1× picture read for
@@ -101,7 +104,7 @@ async function side(checkout, outDir, pick, which = null) {
   const dist = await ensureBuild(checkout, log);
   const server = await serve(dist);
   const base = `http://127.0.0.1:${server.port}/index.html`;
-  let pool, editor;
+  let pool, editor, gate;
   try {
     // One tab reads the screen list from the app itself, so the CLI never keeps a copy.
     const probe = await openPool({ tabs: 1, browsers: 1 });
@@ -125,6 +128,9 @@ async function side(checkout, outDir, pick, which = null) {
     if (opt.list) return { screens, results: [], server };
     if (!chosen.length) return { screens, results: [], server, empty: !skip.length };
     const jobs = chosen.flatMap((s) => themes.map((theme) => ({ screen: s, theme })));
+    // Reuse a full pass on an identical app, or wait for a turn when the job is big (check-gate.mjs).
+    gate = await openGate({ kind: opt.check && !opt.names.length ? 'screens' : null, label: `${opt.check ? 'screen check' : 'pictures'}, ${jobs.length}`, heavy: jobs.length > HEAVY_PICTURES, dist, checkout, fresh: opt.fresh, onAbandon: () => { pool?.close(); } });
+    if (gate.reused) return { screens, results: [], server, reused: true };
     // The Office editor, for the screens that show one (office-editor.mjs says why shoot owns it).
     if (chosen.some((s) => s.tags.includes('office'))) {
       try { editor = await ensureOfficeEditor(checkout, log); officePort = editor.port; } catch (e) { die(`the Office screens need the editor: ${e.message}`); }
@@ -133,9 +139,10 @@ async function side(checkout, outDir, pick, which = null) {
     log(`${chosen.length} screen(s) × ${themes.length} theme(s) = ${jobs.length} picture(s), ${size.browsers} browser(s) × ${Math.ceil(size.tabs / size.browsers)} tab(s)`);
     pool = await openPool({ ...size, width, height });
     const t0 = Date.now();
-    const results = await runQueue(pool, jobs, (tab, job) => shootOne(tab, base, job, outDir));
+    const guard = overloadGuard(async (tab, job) => { const r = await shootOne(tab, base, job, outDir); gate.progress(); return r; });
+    const results = await runQueue(pool, jobs, guard.work);
     log(`pictures taken in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-    return { screens, results, server };
+    return { screens, results, server, gate, overloaded: guard.overloaded };
   } finally { pool?.close(); server.close(); editor?.stop(); }
 }
 
@@ -387,7 +394,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
 
 // ─── Picking screens ─────────────────────────────────────────────────────────
 function picker(screens) {
-  if (opt.all || opt.check) return screens;
+  if (opt.all || (opt.check && !opt.names.length)) return screens;
+  // WHY (2026-12-19): naming screens with --check checks just those (the documented way to reproduce one failure alone); it used to run all ~1000.
   const unknown = [];
   const byName = opt.names.flatMap((n) => {
     const hit = n.endsWith('/*') ? screens.filter((s) => s.name === n.slice(0, -2) || s.name.startsWith(n.slice(0, -1))) : n.includes('*') ? screens.filter((s) => new RegExp('^' + n.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(s.name)) : screens.filter((s) => s.name === n);
@@ -521,6 +529,8 @@ if (opt.before || opt.after) {
     if (r.missingList) die(`the ${which} side (${checkout}) has no screen list yet — until phase 1 of shoot is merged there, compare with scripts/ui-review/record-pair.sh / montage-ab.sh`);
     if (r.empty) die(`nothing matched on the ${which} side — no pictures taken`);
     results[which] = r;
+    r.gate?.finish({ ok: r.results.every((x) => x.ok), overloaded: r.overloaded, count: `${r.results.length} pictures` });
+    if (r.overloaded) { console.log('NO RESULT: the computer was too busy to answer. Run it again when it is quieter.'); process.exit(NO_RESULT); }
   }
   summarize('before: ', results.before, join(outDir, 'before'));
   summarize('after:  ', results.after, join(outDir, 'after'));
@@ -538,7 +548,11 @@ if (opt.list) {
   process.exit(0);
 }
 if (r.empty) die('nothing matched');
+if (r.reused) process.exit(0);
 const { bad, same, parts } = summarize('', r, outDir);
 if (!opt.check) for (const f of sheet(r.results, outDir)) console.log(`  contact sheet: ${f}`);
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${outDir}`);
-process.exit(opt.check && (bad > 0 || same > 0 || parts > 0) ? 1 : 0);
+const failed = bad > 0 || same > 0 || parts > 0;
+r.gate?.finish({ ok: !failed, overloaded: r.overloaded, count: `${r.results.length} screens` });
+if (r.overloaded) { console.log('NO RESULT: the computer was too busy to answer. Run it again when it is quieter.'); process.exit(NO_RESULT); }
+process.exit(opt.check && failed ? 1 : 0);

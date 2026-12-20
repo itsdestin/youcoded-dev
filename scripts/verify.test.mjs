@@ -4,7 +4,7 @@ import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 
 // WHY: with pipefail, grep -q can close a large changed-file pipe early and
 // make printf fail with SIGPIPE. That silently dropped the screen gate while
@@ -21,9 +21,16 @@ test('large changed-file lists still schedule screen and journey verification', 
     writeFileSync(join(root, 'desktop/package.json'), '{}');
     writeFileSync(join(root, 'desktop/src/renderer/view.ts'), '');
     for (let i = 0; i < 4096; i++) writeFileSync(join(root, 'desktop/z', `${String(i).padStart(4, '0')}-${'x'.repeat(90)}.ts`), '');
-    const out = execFileSync('bash', [script, root, '--base', 'HEAD', '--dry-run'], { encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
-    assert.match(out, /shoot\.mjs --check/);
+    const run = (...a) => execFileSync('bash', [script, root, '--base', 'HEAD', '--dry-run', ...a], { encoding: 'utf8', maxBuffer: 2 * 1024 * 1024 });
+    const out = run('--final');
+    assert.match(out, /shoot\.mjs --check \(every screen\)/);
     assert.match(out, /journeys\.mjs/);
+    assert.match(out, /GitHub's full test result/);
+    // Working mode leaves them out, and must SAY so (2026-12-19).
+    const working = run();
+    assert.doesNotMatch(working, /shoot\.mjs|journeys\.mjs/);
+    assert.match(working, /left for --final: opening every screen/);
+    assert.match(run('--screens', 'settings,chat/menu'), /shoot\.mjs --check settings chat\/menu/);
   } finally {
     rmSync(root, { recursive: true, force: true, maxRetries: 3 });
   }
@@ -90,9 +97,41 @@ test('a changed README.md selects only tests that name its path, not any mention
   }
 });
 
+// 2026-12-19: one package.json edit used to turn every later run on a branch into a full one.
+test('a package.json change runs related tests here and says GitHub covers the rest; --full still runs all', { skip: process.platform === 'win32' }, () => {
+  const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-broad-'));
+  const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
+  try {
+    execFileSync('git', ['init', '-q', root]);
+    mkdirSync(join(root, 'desktop/node_modules'), { recursive: true });
+    execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'Fixture']);
+    writeFileSync(join(root, 'desktop/package.json'), '{}');
+    const run = (...a) => execFileSync('bash', [script, root, '--base', 'HEAD', '--dry-run', ...a], { encoding: 'utf8' });
+    assert.doesNotMatch(run(), /npx vitest run\n/);
+    assert.match(run(), /NOTE: desktop\/package\.json can affect every test/);
+    assert.match(run('--full'), /npx vitest run\n/);
+    assert.match(run('--final'), /shoot\.mjs --check/, 'package.json can change what a screen shows');
+  } finally { rmSync(root, { recursive: true, force: true, maxRetries: 3 }); }
+});
+
+test('--final refuses uncommitted code as NOT FINISHED (exit 3), and runs nothing', { skip: process.platform === 'win32' }, () => {
+  const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-final-'));
+  const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
+  try {
+    execFileSync('git', ['init', '-q', root]);
+    mkdirSync(join(root, 'desktop/node_modules'), { recursive: true });
+    execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'Fixture']);
+    writeFileSync(join(root, 'desktop/package.json'), '{}');
+    const r = spawnSync('bash', [script, root, '--base', 'HEAD', '--final'], { encoding: 'utf8' });
+    assert.equal(r.status, 3, r.stdout + r.stderr);
+    assert.match(r.stdout, /not committed/);
+    assert.doesNotMatch(r.stdout, /PASS/);
+  } finally { rmSync(root, { recursive: true, force: true, maxRetries: 3 }); }
+});
+
 // Close-session friction, proposal 18: a failed test run's files are rerun alone, and the
 // summary says which fail on their own and which only failed under load — never as a pass.
-import { failedFiles, verdict } from './lib/verify-rerun.mjs';
+import { failedFiles, failedJourneys, failedScreens, verdict } from './lib/verify-rerun.mjs';
 
 test('the failed test files are read from a vitest log, each once', () => {
   const log = [' FAIL  |unit| tests/a.test.ts > group > one', ' FAIL  tests/b.test.tsx > two', ' FAIL  |unit| tests/a.test.ts > group > three', '\x1b[31m × \x1b[39m|unit| src/c.test.ts > four', ' ✓ tests/d.test.ts'].join('\n');
@@ -107,4 +146,9 @@ test('the rerun verdict names real failures and load-sensitive ones, and never c
     'passed when rerun alone — load-sensitive, STILL TO FIX (a busy machine breaks it): tests/b.test.ts',
   ]);
   assert.deepEqual(verdict('nothing parsable', ''), ['could not tell which test files failed — read the full log']);
+});
+
+test('the screens and click paths to retry are read from their logs', () => {
+  assert.deepEqual(failedScreens('ok   a · light (1s)\n  NOT TAKEN  chat/menu · light — timed out\n  LOOK-ALIKE x = y#z (light) — different\n  PARTS      p/q · light — off\n  PAGE ERROR n · light — e'), ['chat/menu', 'x', 'y#z', 'p/q']);
+  assert.deepEqual(failedJourneys('\n✗ change-theme — step 2 of 3: click\n  why\njourneys: 1/2 passed'), ['change-theme']);
 });
