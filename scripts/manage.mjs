@@ -141,6 +141,29 @@ export const LIVE_GH_CALLS = ['youcoded-dev', 'youcoded'].flatMap((repo) => [
 
 export { CHECK_GH_CALLS };
 
+// WHY the stand-alone board's failed-check line is cached, not asked per page open (review S6): checkFacts used to run two
+// gh calls (up to 20 s each) synchronously inside the server's one thread on EVERY page load, so a slow or offline GitHub froze the
+// board and every other request. Now the page is drawn at once from the last answer, and a stale answer (older than the 30-minute
+// throttle the Screens refresh already uses) is renewed in the background; the next page open shows it.
+const CHECKS_TTL = 30 * 60 * 1000;
+let checksCache = { at: 0, value: { failed: [], unknown: 0 }, inflight: false };
+export function boardChecks({ now = Date.now, ask = null } = {}) {
+  if (!checksCache.inflight && now() - checksCache.at >= CHECKS_TTL) {
+    checksCache.inflight = true;
+    const answers = new Map();
+    Promise.all(CHECK_GH_CALLS.map(([cmd, args]) => new Promise((resolve) => {
+      const done = (err, out) => { answers.set(keyOf(cmd, args), err ? '' : String(out).trim()); resolve(); };
+      if (ask) ask(cmd, args).then((o) => done(null, o), (e) => done(e)); else execFile(cmd, args, { encoding: 'utf8', timeout: 20_000, maxBuffer: 16 * 1024 * 1024 }, done).stdin?.end();
+    }))).then(() => {
+      const value = checkFacts((cmd, args) => answers.get(keyOf(cmd, args)) ?? '');
+      // an all-unknown answer (offline) is retried after ten minutes, not half an hour
+      checksCache = { at: value.unknown === CHECK_GH_CALLS.length ? now() - CHECKS_TTL + 10 * 60 * 1000 : now(), value, inflight: false };
+    }, () => { checksCache.inflight = false; });
+  }
+  return checksCache.value;
+}
+export const _resetBoardChecks = () => { checksCache = { at: 0, value: { failed: [], unknown: 0 }, inflight: false }; };
+
 /** The main workspace folder (where youcoded/ lives), even when root is a session worktree. */
 function workspaceOf(root) {
   const common = sh('git', ['-C', root, 'rev-parse', '--path-format=absolute', '--git-common-dir'], root);
@@ -297,7 +320,7 @@ export function makeServer(root, { useGit = true, tidy = false, changes = null, 
         if (useGit) pull(root);
         // WHY not awaited: a download takes minutes; the page is drawn now from the last downloaded run, and says how old it is
         if (latest) refreshLatest({ base: latest.base, run: latest.run, now: latest.now });
-        return send(200, buildPage(root, { tidy: tidy ? await tidyNow(root) : null, changes: boardNow(), refresh: refreshFile }), 'text/html; charset=utf-8');
+        return send(200, buildPage(root, { tidy: tidy ? await tidyNow(root) : null, changes: boardNow(), refresh: refreshFile, checks: boardChecks() }), 'text/html; charset=utf-8');
       }
       if (req.method === 'GET' && !req.url.startsWith('/api/')) {
         // WHY the containment check: only files inside the page's own folder (or the run's board/) are served, never ../ outside it

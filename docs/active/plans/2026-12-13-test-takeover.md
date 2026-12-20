@@ -44,3 +44,5 @@ Continues `2026-11-01-real-app-testing.md`. Decisions: `docs/active/design/2026-
 - Remove the temporary `push:` trigger for this branch from `.github/workflows/` screens-nightly workflow (youcoded-dev); the nightly schedule only runs from master.
 - After merge: confirm the first scheduled runs on master (app nightly real-app, daily outside-services, release walk-through nightly; workspace screens nightly) go green.
 - The Claude Code first-run skip (`hasCompletedOnboarding`) also skips Claude Code's "Security notes" screen: Destin to confirm.
+- **Merge with a merge commit, never squash or rebase** (review S4): the app repo's `.gitleaksignore` names a commit hash (`582ade4e...`, line 8); squashing or rebasing changes the hash and gitleaks then flags `engine-lifecycle.test.ts`. The temporary `push:` trigger removal above is part of the same merge.
+- Until the first master night exists, the Screens tab says "no nightly comparison is available on GitHub yet" (it now takes master's run only). To look at a branch's run meanwhile: `node scripts/shoot/what-changed/latest.mjs --branch <name>`.

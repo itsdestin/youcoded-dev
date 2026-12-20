@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { latestRun, refreshLatest, statusFile, whyFailed } from './screens-latest.mjs';
 import { makeServer } from './manage.mjs';
 
@@ -113,4 +113,19 @@ test('with nothing downloaded yet the Screens tab is as it was: no run, no age l
 test('a bare board (tests, no run asked for) never reaches for GitHub or the latest folder', async () => {
   const srv = await open({});
   try { assert.doesNotMatch(await page(srv), /id="sage"/); } finally { srv.close(); }
+});
+
+// The downloader takes master's run only; --branch names another for testing. A fake `gh` answers the artifact list.
+test('latest.mjs ignores branch runs unless --branch names them, and "no master run yet" is the plain line the tab shows', () => {
+  const bin = tmp();
+  const art = { id: 7, expired: false, created_at: '2026-12-19T00:00:00Z', size_in_bytes: 1048576, workflow_run: { id: 4242, head_branch: 'session/x' } };
+  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nif [ "$1" = api ]; then echo '${JSON.stringify({ artifacts: [art] })}'; exit 0; fi\necho "fake gh stops here: $*" >&2; exit 1\n`, { mode: 0o755 });
+  const run = (...a) => spawnSync(process.execPath, [path.join(WS, 'scripts', 'shoot', 'what-changed', 'latest.mjs'), ...a], { encoding: 'utf8', env: { ...process.env, PATH: bin + path.delimiter + process.env.PATH } });
+  const none = run();
+  assert.equal(none.status, 2);
+  assert.match(none.stderr, /no unexpired screens-run artifact from master/);
+  assert.equal(whyFailed(none.stderr), 'no nightly comparison is available on GitHub yet', 'the Screens tab shows this as a plain line');
+  const forced = run('--branch', 'session/x');
+  assert.match(forced.stdout, /downloading 1 MB \(run 4242/, 'with --branch the branch run is chosen');
+  for (const d of fs.readdirSync(path.join(WS, 'scratch', 'what-changed')).filter((f) => f.startsWith('.latest-download-'))) fs.rmSync(path.join(WS, 'scratch', 'what-changed', d), { recursive: true, force: true });
 });

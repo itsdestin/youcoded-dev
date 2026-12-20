@@ -15,6 +15,14 @@ case "${1:-}" in
   ""|--enable)
     mkdir -p "$dest"
     cp "$here/youcoded-nightly-pull.service" "$here/youcoded-nightly-pull.timer" "$dest/"
+    # WHY the PATH is worked out here (review nit): a user service starts with a short PATH, and node or gh may live under ~/.local or a
+    # version manager. Put the folders where THIS computer's node and gh actually are in front of the standard ones. (Here both are in /usr/bin.)
+    p="/usr/local/bin:/usr/bin:/bin"
+    for tool in node gh; do
+      t="$(command -v "$tool" || true)"
+      if [ -n "$t" ]; then p="$(dirname "$(readlink -f "$t")"):$(dirname "$t"):$p"; else echo "warning: $tool not found on this computer; the nightly pull will fail until it is installed" >&2; fi
+    done
+    sed -i "s|^Environment=PATH=.*|Environment=PATH=$p|" "$dest/youcoded-nightly-pull.service"
     systemctl --user daemon-reload
     if [ "${1:-}" = "--enable" ]; then
       systemctl --user enable --now youcoded-nightly-pull.timer
