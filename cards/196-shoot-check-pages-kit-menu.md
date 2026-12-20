@@ -1,7 +1,7 @@
 ---
 id: 196
 title: shoot --check: Pages kit menu-open screen still times out under machine load
-stage: explore
+stage: merged
 work: session/android-ux-test
 priority: P3
 tags: dev-workspace, testing
