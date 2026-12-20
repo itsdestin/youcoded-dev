@@ -324,10 +324,11 @@ LOGDIR="$(mktemp -d)"
 # record a final pass for screens nobody opened.
 SCREEN_RE='^desktop/(tests/journeys/|([^t]|t[^e]|te[^s]|tes[^t]|test[^s]|tests[^/]).*)'
 SCREENS_CHANGED=0
-printf '%s\n' "${CHANGED[@]:-}" | grep -E "$SCREEN_RE" | grep -v '\.md$' >/dev/null && SCREENS_CHANGED=1
+# Deleted files too: removing a screen's registration or a component is as able to break a screen as editing it.
+printf '%s\n' "${CHANGED[@]:-}" "${GONE_OR_DATA[@]:-}" | grep -E "$SCREEN_RE" | grep -v '\.md$' >/dev/null && SCREENS_CHANGED=1
 # Documents only: GitHub runs no tests for such a change, and that is right.
 DOCS_ONLY=()
-[[ ${#CHANGED[@]} -eq 0 && ${#OUTSIDE[@]} -gt 0 ]] && ! printf '%s\n' "${OUTSIDE[@]}" | grep -v '^docs/' >/dev/null && DOCS_ONLY=(--docs-only)
+[[ ${#CHANGED[@]} -eq 0 && ${#GONE_OR_DATA[@]} -eq 0 && ${#OUTSIDE[@]} -gt 0 ]] && ! printf '%s\n' "${OUTSIDE[@]}" | grep -v '^docs/' >/dev/null && DOCS_ONLY=(--docs-only)
 
 # --retry-failed: what the last run of THIS checkout failed, from the list it left beside its logs.
 RETRY_TESTS=(); RETRY_JOURNEYS=(); RETRY_ALL=" "
@@ -337,6 +338,7 @@ if [[ $RETRY -eq 1 ]]; then
   if [[ -z "$LAST" ]]; then echo "error: no earlier run of $CHECKOUT to retry — run verify.sh first" >&2; exit 2; fi
   while IFS=$'\t' read -r kind name; do
     # "*" = that check failed or gave no result without naming anything, so all of it runs again.
+    [[ "$kind $name" == 'tests *full' ]] && { RUN_FULL=1; RETRY_ALL+="tests "; continue; }
     [[ "$name" == '*' ]] && { RETRY_ALL+="$kind "; continue; }
     case "$kind" in tests) RETRY_TESTS+=("$name") ;; screens) SCREEN_NAMES+=("$name") ;; journeys) RETRY_JOURNEYS+=("$name") ;; esac
   done < <(cat "${LAST%/}/failed.tsv" 2>/dev/null)
@@ -535,6 +537,14 @@ fi
 
 [[ -n "$KEEP" ]] && { printf '%s' "$CHECKOUT" >"$KEEP/checkout"; : >"$KEEP/failed.tsv"; }
 
+# What --retry-failed repeats when a check named nothing: exactly what that check was asked to do, no more.
+whole() {
+  if [[ "$1" == screens && "$WANT_SCREENS" == named ]]; then printf 'screens\t%s\n' "${SCREEN_NAMES[@]}"
+  elif [[ "$1" == journeys && ${#RETRY_JOURNEYS[@]} -gt 0 ]]; then printf 'journeys\t%s\n' "${RETRY_JOURNEYS[@]}"
+  elif [[ "$1" == tests && $RUN_FULL -eq 1 ]]; then printf 'tests\t*full\n'
+  elif [[ "$1" == tests && ${#RETRY_TESTS[@]} -gt 0 ]]; then printf 'tests\t%s\n' "${RETRY_TESTS[@]}"
+  else printf '%s\t*\n' "$1"; fi
+}
 FAILED=0
 UNPROVEN=0
 FAILED_KEYS=()
@@ -552,7 +562,7 @@ for key in types testtypes knip lint design invariants silentcatch hygiene tests
   elif [[ ( $rc -eq 3 && $key =~ ^(github|screens)$ ) || ( $rc -eq 75 && $key =~ ^(tests|screens|journeys)$ ) ]]; then
     # Neither a pass nor a fault in the code: overloaded, stopped, or GitHub has no answer yet.
     UNPROVEN=$((UNPROVEN + 1))
-    [[ -n "$KEEP" && "$key" != github ]] && printf '%s\t*\n' "$key" >>"$KEEP/failed.tsv"
+    [[ -n "$KEEP" && "$key" != github ]] && whole "$key" >>"$KEEP/failed.tsv"
     printf 'NO RESULT  %s\n' "${LABEL[$key]}"; tail -4 "$LOGDIR/$key.log" | sed 's/^/      /'
   else
     FAILED=$((FAILED + 1))
@@ -565,7 +575,7 @@ for key in types testtypes knip lint design invariants silentcatch hygiene tests
     if [[ -n "$KEEP" && -n "$what" ]]; then
       names="$(node "$ROOT/scripts/lib/verify-rerun.mjs" "$what" "$LOGDIR/$key.log" 2>/dev/null | sed '/^$/d')"
       # A crash names nothing: "*" makes --retry-failed run the whole check, not quietly skip it.
-      printf '%s\n' "${names:-*}" | sed "s#^#$key\t#" >>"$KEEP/failed.tsv"
+      { [[ -n "$names" ]] && printf '%s\n' "$names" | sed "s#^#$key\t#" || whole "$key"; } >>"$KEEP/failed.tsv"
     fi
     # A failed test run: rerun just its failed files, alone, and say what that showed
     # (scripts/lib/verify-rerun.mjs). The check stays FAILED either way.

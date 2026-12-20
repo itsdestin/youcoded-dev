@@ -124,21 +124,29 @@ export async function takeTurn({ label, session = path.basename(process.cwd()), 
   return { waitedMs, progress() { lastProgress = Date.now(); }, release, env: { YOUCODED_CHECKS_TURN: String(number) } };
 }
 
-async function runCommand(label, argv) {
+export async function runCommand(label, argv, limits = {}) {
   let child = null, closed = Promise.resolve();
   // The command gets its own process group, so stopping it stops everything it started.
   const stop = (signal) => { if (child?.pid) try { process.kill(-child.pid, signal); } catch { /* gone */ } };
   // Ask it to stop, insist after 3 s, and return only when it is really gone.
   const end = async () => { stop('SIGTERM'); const t = setTimeout(() => stop('SIGKILL'), 3000); await closed; clearTimeout(t); };
-  const turn = await takeTurn({ label, onAbandon: async () => { await end(); process.exitCode = NO_RESULT; } });
+  const turn = await takeTurn({ ...limits, label, onAbandon: async () => { process.exitCode = NO_RESULT; await end(); } }); // code first: a stopped command may still end with 0
   if (turn.abandoned) return;
   child = spawn(argv[0], argv.slice(1), { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...turn.env } });
-  closed = new Promise((r) => { child.on('close', r); child.on('error', r); });
+  // WHY not simply 'close': that waits for everyone holding the output open, so one stray background helper in a
+  // group of its own would keep the whole line waiting (second review, 2026-12-20). Once the command itself has
+  // ended, anything left in its group is stopped and late output gets 2 s.
+  closed = new Promise((r) => {
+    child.on('close', (code, signal) => r({ code, signal })); child.on('error', () => r({ code: 127 }));
+    child.on('exit', (code, signal) => { stop('SIGKILL'); setTimeout(() => r({ code, signal }), 2000); });
+  });
   let stopping = false;
   for (const name of ['stdout', 'stderr']) child[name].on('data', (d) => { turn.progress(); process[name].write(d); });
   for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.on(sig, async () => { if (stopping) return; stopping = true; await end(); turn.release(); process.exit(code); });
   child.on('error', (e) => { turn.release(); console.error(`heavy-line: ${e.message}`); process.exit(127); });
-  child.on('close', (code, signal) => { if (stopping) return; turn.release(); process.exitCode ??= signal ? NO_RESULT : code; });
+  const { code, signal } = await closed;
+  if (stopping) return;
+  turn.release(); process.exit(process.exitCode ?? (signal ? NO_RESULT : code));
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

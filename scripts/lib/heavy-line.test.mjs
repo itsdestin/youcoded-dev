@@ -54,6 +54,15 @@ test('the next job starts only when a slow-to-stop one is really gone', { skip }
   assert.equal(readFileSync(join(dir, 'log'), 'utf8'), 'gone\nnext\n');
 }));
 
+test('a stray helper left behind does not hold the line, whether the job is stopped or ends by itself', { skip }, () => inDir(async (dir) => {
+  const t0 = Date.now();
+  const p = job('leaves one', `setsid sleep 40 & echo $$ > ${dir}/pid; sleep 40`);
+  await until(() => existsSync(join(dir, 'pid'))); p.kill('SIGTERM'); await new Promise((r) => p.on('exit', r));
+  const q = job('ends by itself', 'setsid sleep 40 & echo fine'); assert.equal(await new Promise((r) => q.on('exit', r)), 0);
+  assert.deepEqual(tickets(join(dir, 'line')), []);
+  assert.ok(Date.now() - t0 < 20_000, 'did not wait for the helpers');
+}));
+
 test('the command\'s own exit code comes back', { skip }, () => inDir(async () => { assert.equal(await job('f', 'exit 7').done, 7); }));
 
 test('a child of the holder shares its turn instead of waiting for itself', { skip }, () => inDir(async () => {
@@ -64,6 +73,11 @@ test('a child of the holder shares its turn instead of waiting for itself', { sk
 test('a stale turn number from a finished job does not let anyone skip the line', { skip }, () => inDir(async () => {
   process.env.YOUCODED_CHECKS_TURN = '41';
   try { const t = await takeTurn({ label: 'x', owner: null, log() {} }); assert.equal(t.shared, undefined); t.release(); } finally { delete process.env.YOUCODED_CHECKS_TURN; }
+}));
+
+test('a stuck command that ends politely when stopped is NO RESULT, never a pass', { skip }, () => inDir(async () => {
+  const p = spawn(process.execPath, ['--input-type=module', '-e', `const { runCommand } = await import(${JSON.stringify(new URL('./heavy-line.mjs', import.meta.url).href)}); await runCommand('x', ['bash', '-c', 'trap "exit 0" TERM; while :; do sleep 0.05; done'], { stallMs: 300, watchMs: 50 });`], { stdio: 'ignore' });
+  assert.equal(await new Promise((r) => p.on('close', r)), 75);
 }));
 
 test('a holder with no progress stops itself; one that reports progress does not', { skip }, () => inDir(async () => {

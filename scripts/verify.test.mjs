@@ -165,6 +165,25 @@ test('--final opens every screen for anything that can reach the built app, and 
   }
 });
 
+test('deleting a file opens every screen at --final; --retry-failed repeats what a crashed check was asked, no more', { skip: process.platform === 'win32' }, () => {
+  const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-gone-'));
+  const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
+  const kept = fileURLToPath(new URL(`../scratch/verify-29990101-000000-${process.pid}`, import.meta.url));
+  try {
+    execFileSync('git', ['init', '-q', root]);
+    mkdirSync(join(root, 'desktop/node_modules'), { recursive: true }); mkdirSync(join(root, 'desktop/src'));
+    writeFileSync(join(root, 'desktop/src/a.ts'), '');
+    execFileSync('git', ['-C', root, 'add', 'desktop/src/a.ts']);
+    execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '-qm', 'Fixture']);
+    rmSync(join(root, 'desktop/src/a.ts'));
+    const run = (...a) => execFileSync('bash', [script, root, '--base', 'HEAD', '--dry-run', ...a], { encoding: 'utf8' });
+    assert.match(run('--final'), /shoot\.mjs --check/);
+    mkdirSync(kept, { recursive: true }); writeFileSync(join(kept, 'checkout'), root);
+    writeFileSync(join(kept, 'failed.tsv'), 'tests\t*full\n'); assert.match(run('--retry-failed'), /npx vitest run\n/);
+    writeFileSync(join(kept, 'failed.tsv'), 'screens\tchat/menu\n'); assert.match(run('--retry-failed'), /shoot\.mjs --check chat\/menu/);
+  } finally { rmSync(root, { recursive: true, force: true, maxRetries: 3 }); rmSync(kept, { recursive: true, force: true }); }
+});
+
 test('cutting a run off stops its checks and everything they started', { skip: process.platform !== 'linux' }, async () => {
   const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-cut-'));
   const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
