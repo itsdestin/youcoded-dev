@@ -1,0 +1,95 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T04:19:11.432Z",
+ "submitted": "2026-12-13T04:21:41Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "usable": true,
+    "thirty": true,
+    "solid": true,
+    "offer": true,
+    "reuse": true,
+    "lab": true
+   },
+   "t": 1797135654370,
+   "v": "yes",
+   "seconds": 103,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "window": true,
+    "chat-solid": true
+   },
+   "t": 1797135669487,
+   "v": "yes",
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true
+   },
+   "t": 1797135683070,
+   "v": "yes",
+   "seconds": 14,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "no-blur-behind": true,
+    "switch-words": true,
+    "after-first-screen": true,
+    "undo-pieces": true
+   },
+   "t": 1797135692925,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "golden-sunbreak",
+   "t": 1797135700009
+  }
+ },
+ "built": {
+  "at": "2026-12-13T04:17:51Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "0ec870c0d60af09ccb495be67ae4382e118074e2",
+  "spec_sha256": "5ca4f81d1a8a9e825fd02a7ad03b1fef284864b3ae5f674698982379164823cf",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5"
+  ]
+ }
+}

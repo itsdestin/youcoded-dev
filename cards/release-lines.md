@@ -174,3 +174,18 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
 - youcoded#842 fixes | Compacting a chat no longer warns that it can't tell whether /compact went through when it worked.
 - youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
+- youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
+- youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
+- youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
+- youcoded#845 fixes | The phone app's built-in Claude Code is updated to 2.1.346, with security updates to its built-in programs.
+- youcoded#846 fixes | Reading your own chat history and logs no longer stops for permission in Full auto, and the stop that remains now says what it actually found.
+- youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
+- youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
+- youcoded#136 behind | Nothing visible.
+- youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
+- youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.
+- youcoded#858 fixes | A ChatGPT or OpenRouter chat reopened right after closing keeps its own context size.
+- youcoded#859 fixes | On Linux, the assistant can still ask for your password after YouCoded updates or restarts itself.
+- youcoded#859 fixes | On Linux, the AppImage version now reopens by itself after a restart.
+- youcoded#859 fixes | On Linux, quit and reopen YouCoded once after this update.

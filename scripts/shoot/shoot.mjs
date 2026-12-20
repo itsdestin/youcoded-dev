@@ -243,6 +243,9 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       const opened = await tab.evaluate(`window.__youcodedScreens.open(${JSON.stringify(screen.name)})`, 20_000);
       if (!opened?.ok) throw new Error(opened?.reason ?? 'open failed');
       for (const t1 = Date.now(); Date.now() - t1 < 2500;) {
+        // WHY hand the frame focus (2026-12-16): Chrome 159 drops a focus() an embedded page makes for itself before anyone has
+        // clicked in it, so the demo menu's own retries ran their whole 30 s on every run and --check failed. A person's click does this.
+        if (screen.params?.pagesMenu) await tab.evaluate(`document.querySelector('iframe')?.focus()`, 5000).catch(() => {});
         await tab.still(1500);
         why = await markNow(tab, screen);   // a #state is marked as its plain screen, unless it names its own `mark`
         if (why?.panel) break;

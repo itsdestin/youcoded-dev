@@ -1,0 +1,118 @@
+{
+ "deck": "analytics-accuracy-questions",
+ "started": "2026-12-14T03:23:34.618Z",
+ "submitted": "2026-12-14T03:28:39Z",
+ "cur": 4,
+ "answers": {
+  "F-1": {
+   "v": "skip",
+   "seconds": 4,
+   "theme": "golden-sunbreak",
+   "t": 1797218621861
+  },
+  "F-2": {
+   "v": "skip",
+   "seconds": 4,
+   "theme": "golden-sunbreak",
+   "t": 1797218621861
+  },
+  "M-1": {
+   "v": "skip",
+   "seconds": 5,
+   "theme": "golden-sunbreak",
+   "t": 1797218626383
+  },
+  "Q-phone": {
+   "v": "pick",
+   "pick": "both",
+   "t": 1797218714264,
+   "note": "probably havent use the full built app in a while tho, so that makes sense",
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-windows": {
+   "v": "other",
+   "t": 1797218714264,
+   "note": "i've definitely used the dev workspace on the computer. does that mean it wouldve marked it alreaddy? or was that a new offering. idk if htat one is actually mine",
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "S-mac": {
+   "v": "yes",
+   "t": 1797218714264,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-walkthrough": {
+   "v": "yes",
+   "t": 1797218744212,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-guard": {
+   "v": "yes",
+   "t": 1797218744212,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-phoneswitch": {
+   "v": "pick",
+   "pick": "list",
+   "t": 1797218744212,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-warn": {
+   "v": "other",
+   "t": 1797218744212,
+   "note": "idk",
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-regions": {
+   "v": "yes",
+   "t": 1797218918385,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-split": {
+   "note": "i still dont think \"old install seen again\" is actually what that was. i feel like someone mightve accidentally installed a 1.3.2, or something like that, from sourceforge or something? idk",
+   "t": 1797218918385,
+   "v": "other",
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-returning": {
+   "v": "no",
+   "t": 1797218918385,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-dllink": {
+   "v": "yes",
+   "t": 1797218918385,
+   "note": "",
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-check": {
+   "v": "yes",
+   "t": 1797218918385,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  },
+  "Q-phonetest": {
+   "v": "yes",
+   "t": 1797218918385,
+   "seconds": 29,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-14T03:15:19Z",
+  "branch": "session/analytics-accuracy",
+  "commit": "e40680f7dfcda83d0683eb552060f6df7561e3e3",
+  "spec_sha256": "6333ceae5af08c557c0e49db35bbc51558cbcc5c5198e6b717b96072b5d7fec6",
+  "spec_dirty": true
+ }
+}
