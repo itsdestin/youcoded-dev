@@ -1686,3 +1686,13 @@ recurred — the repetition is the data.
 - The new list was pushed before the related tests had finished, and `per-chat-maps-guard.test.ts` failed on GitHub → dropped: the guard did its job.
 - Dependabot cannot update `unzipper` (`exceljs` pins ^0.10.11), so its failure email may return → dropped for now: the app never uses the `exceljs` reader that loads it; told Destin.
 - deleted/merged: the morning report's duplicate failure email.
+
+## 2026-12-19 — the Subagents/Commands chips said "8 finished" while two helpers worked (session/agent-chips-finished: youcoded#860, youcoded-dev#435)
+- Two separate causes: chips counted only loaded cards, and Claude Code's notice for a WAITING helper says `completed` → applied: one list from Claude Code's hooks (`running-work-tracker.ts`), a test driven by a real recording, and the measured hook facts in `cc-dependencies.md` → "Running-work list".
+- My first recommendation (treat the waiting notice as running) would have left helpers stuck; found only by measuring 45 days of chats (43 such helpers) → corrected before building.
+- "We checked for regressions?" No: the review covered the first commit only and nothing had run live. RECURRED (2026-12-11, same question, same answer). The second review plus a live chat then found that a stopped helper fires no SubagentStop, a stuck-forever case → applied: fixed with tests; `wrap-up` already requires a fresh review of the final state, so the gap is asking it BEFORE calling work ready.
+- I said GitHub's checks cover Windows and Mac; a pull request runs Linux only (it is written in `workspace-workflows.md`) → corrected in chat; ran the all-systems dispatch before merging.
+- RECURRED: `pages/page/page-kit-pieces#menu-open` failed in `shoot --check` under load (#196, third attempt). Tracing showed the earlier waits could never fail: the tool focuses the frame itself → applied: the page says when its menu is open. [about 25 min]
+- `shoot --check <name>` ignored the name and opened all 775 screens, so a recheck of one screen ran for 10 min on a loaded machine → applied: names narrow `--check`.
+- Passed the workspace root to `verify.sh`, which wants the app checkout; it stopped with exit 2 but the background wrapper reported success → dropped: the message was clear once read.
+- deleted/merged: the finished count on both chips and its wording in tooltips and popups.

@@ -168,9 +168,7 @@ Still unproven: identical builds (step 0), the unreliable screen's cause (step 1
 Built on `session/lighter-checks`, except step 7 (the merge lock), which stays off until Destin decides.
 What differs from the text above:
 
-- **Step 1 dropped.** `session/test-suite-rethink` already fixes the unreliable Pages menu screen. Until it lands,
-  a full screen check on master fails on that one screen, so no full screen pass can be saved. Both branches edit
-  `shoot.mjs` and `docs/MAP.md`: when they meet, the overload guard must also wrap that branch's retry.
+- **Step 1 dropped.** Another session fixed the unreliable Pages menu screen first (`a4b48de1a`, on master).
 - The photo build (about 5 s) happens before the turn, because the saved-pass key is made from it.
 - Click paths take their own turn. Related tests are capped at a quarter of the threads, not queued.
 - `--status` dropped: the final record and a close-out warning do that job until there is a lock.
