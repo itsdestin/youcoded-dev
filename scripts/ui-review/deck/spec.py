@@ -452,10 +452,14 @@ STATES = ('new', 'changed', 'settled')
 TRAIL_PARTS = ('round', 'asked', 'built', 'said')
 TRAIL_WORDS_MAX = 60     # each part of one trail step
 MORE_WORDS_MAX = 120     # each part of a row's More
-MORE_PARTS = ('does', 'returns', 'why', 'today', 'problem', 'change', 'pros', 'cons')
-# WHY (Destin, round 12: a row's More should be "more similar to our existing context/pros/cons structure"): a row's More can carry the same labelled
-# parts a question has. today / problem / change are text; pros and cons are short lists. does / returns / why stay for the older check rows.
+MORE_PARTS = ('does', 'returns', 'why', 'today', 'problem', 'change', 'affects', 'alternatives', 'pros', 'cons')
+# WHY (Destin, round 12 & Dec 19: a row's More should be "more similar to our existing context/pros/cons structure"
+# and genuinely helpful to the decision): today / problem / change / affects / alternatives are text; pros and cons
+# are short lists. does / returns / why stay for check rows.
 MORE_LISTS = ('pros', 'cons')
+# WHY (Destin, Dec 19: "we should be more thoughtful about what is actually shown on each card"): catches hollow
+# proposals like "Pick one of these layouts" that waste a third of a question card saying nothing.
+HOLLOW_PROPOSAL_RE = re.compile(r'^\s*(?:pick|choose|select)\s+(?:one|between|from|whichever)\b', re.I)
 REUSE_ITEMS_MAX = 12
 
 
@@ -591,6 +595,14 @@ def _validate_calls(st, sid, errors, warnings=None):
             errors.append(f'{sid}/{c["id"]}: result is pass, fail, unclear, todo (left for him to try), or before a build run / skip (a check he may switch on or off)')
         _validate_state_trail(c, f'{sid}/{c["id"]}', errors)
         _validate_more(c, f'{sid}/{c["id"]}', errors)
+        # WHY (Destin, Dec 19: "i dont like whats behind the button and we should be more thoughtful"): warn when
+        # a row's More holds only a single short field (e.g. a 10-word paraphrase of the row subtitle) so future
+        # decks either give real decision context or leave More off when the row already stands on its own.
+        m = c.get('more')
+        if warnings is not None and not st.get('context') and not c.get('result') and isinstance(m, dict):
+            filled = [k for k in ('today', 'problem', 'change', 'affects', 'alternatives', 'pros', 'cons') if m.get(k)]
+            if len(filled) == 1 and filled[0] not in MORE_LISTS and word_count(m[filled[0]]) < 25:
+                warnings.append(f'{sid}/{c["id"]}: more has only one short "{filled[0]}" line — add real decision context (today/problem + change, pros/cons, or affects/alternatives) or omit more so the button earns its click')
         _validate_reuse(c, f'{sid}/{c["id"]}', errors)
         # `before` (round 3): the same screen before the change, so a row is a before/after pair.
         for pk in ('picture', 'before'):
@@ -1386,6 +1398,8 @@ def _validate_question(st, sid, errors, warnings):
                 errors.append(f'{sid}: checked uses banned word "{w}"')
     if not st.get('options'):
         return
+    if warnings is not None and HOLLOW_PROPOSAL_RE.search(st.get('proposal') or '') and word_count(st.get('proposal')) < 18:
+        warnings.append(f'{sid}: proposal just tells him to pick an option — state your recommended direction and why, or the real trade-off he is deciding')
     _validate_options(st, sid, errors, warnings, minimum=1)
     # Fix: the label refusal and the summary inline-label scan moved into _validate_options
     # (2026-09-05), which a picture decide step now shares — so only the "at most one

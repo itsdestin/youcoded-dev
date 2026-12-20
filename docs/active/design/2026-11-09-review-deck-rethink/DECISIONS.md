@@ -31,7 +31,11 @@ one only where it says so. R = deck round; quotes are his words.
 12. Few buttons: the note explains; "Don't know" is just Other (R1 Q-4, R2 R-3).
 13. A comment box at the foot of every page; a comment on a picture counts as an answer (R4, R13 PD-0).
 14. Rows: tick or change (pencil). An untouched row is "not looked at", warned on send, never taken as approved (R9, R10).
-15. One kind of row per card (R8, R9 K-1). Rows self-contained; "More" holds today / problem / change (R11, R12).
+15. One kind of row per card (R8, R9 K-1). Rows are self-contained (bold title, one plain line with inline `More` pill
+    only when it carries real deeper context, quiet `Before:` line if changed, tick/pencil flush right). `More` holds
+    structured decision context (`today` / `problem` / `change` / `affects` / `alternatives` + `pros` / `cons`, never a
+    paraphrase of the subtitle; R11, R12, Dec 19). Row pictures always sit in the **full-width Deliverables-style
+    `Attachments` bar at the bottom of the row**, opening tiles inside that card (R6 Q-1, R7 P-1, Dec 19).
 
 ## Look
 16. Looks like YouCoded (theme, typeface, real buttons); keep the yellow review-deck header (R10 L-1).

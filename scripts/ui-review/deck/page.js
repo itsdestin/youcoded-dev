@@ -518,29 +518,33 @@
   // WHY a row's More can be labelled like a question (Destin, round 12: "what we include in more should be... more similar to our existing context/pros/cons
   // structure"): today / problem / change (what is different now) as the question's own Today / Problem / Proposal cards, then pros and cons.
   // The old list-of-lines form (does / returns / why, or one string) still draws for rows carried in from earlier rounds.
-  const moreParts = m => !!m && typeof m === 'object' && !!(m.today || m.problem || m.change || (m.pros || []).length || (m.cons || []).length);
+  const moreParts = m => !!m && typeof m === 'object' && !!(m.today || m.problem || m.change || m.affects || m.alternatives || (m.pros || []).length || (m.cons || []).length);
   const rowParts = m => {
-    const cards = [['Today', m.today], ['The problem', m.problem], ['What is different now', m.change]].filter(([, t]) => t).map(([h, t]) => partCard(h, t)).join('');
+    const cards = [
+      ['Today', m.today],
+      ['The problem', m.problem],
+      ['What is different now', m.change],
+      ['Where else it shows up', m.affects],
+      ['Alternatives considered', m.alternatives],
+    ].filter(([, t]) => t).map(([h, t]) => partCard(h, t)).join('');
     const pc = (h, k) => (m[k] || []).length ? `<div class="pcbox pc-${k}"><h3>${h}</h3>${bullets(m, k)}</div>` : '';
     return (cards ? `<div class="parts">${cards}</div>` : '') + ((m.pros || []).length || (m.cons || []).length ? `<div class="proscons">${pc('Good about it', 'pros')}${pc('Not so good', 'cons')}</div>` : '');
   };
   const growMoreBody = (st, c) => {
     const open = isOpen('more', st.id, c.id), m = c.more;
     const body = typeof m === 'string' ? `<p>${esc(m)}</p>` : moreParts(m) ? rowParts(m) : moreLines(c);
-    const r = rowDiff(st, c), said = r && r.said ? `<p class="difline said">You said: “${esc(r.said)}”</p>` : '';
+    const r = rowDiff(st, c), said = r && r.said ? `<div class="moreresponse"><span class="moreresplabel">Your note from last round</span><p>“${esc(r.said)}”</p></div>` : '';
     return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${said}${body}</div>`;
   };
   const callLi = (st, c) => {
-    // A row is: its story (if it has one), its words on the left, its quiet info toggles (Attachments, More)
-    // and primary actions (status pill, tick, pencil) flush right at the same 32px height, then any open
-    // comment box, Attachments strip, or More details expanding full inner width directly below.
-    // WHY right-aligned triggers instead of a bottom-left footer bar (Destin, 2026-12-19: "terrible visual
-    // hierarchy and way too much dead space", design guide Principle 6): actions belong flush right on the
-    // row, eliminating floating bottom-left pills and cutting closed row height nearly in half.
-    const foot = (GROWS && c.more) || c.picture || c.before
-      ? `<div class="callfoot">${attCard(st, c)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</div>` : '';
+    // A row is: its story (if it has one), its words on the left (title, description with inline More / Less
+    // when it carries real deeper context, quiet Before line when changed), its primary actions flush right
+    // (status pill, tick, pencil), then any open comment box, then expanded More briefing (full inner width),
+    // and finally at the bottom the full-width Deliverables-style Attachments card (Destin, rounds 6-7 & Dec 19:
+    // "explicitly explained how i wanted attachments to be styled, and it was the full-width bar at the bottom";
+    // "i liked the inline [More] button").
     const right = `<div class="callright"><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div>`;
-    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${foot}${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}</li>`;
+    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}</li>`;
   };
   // WHY groups (round 8): a row's state is shown by WHERE it sits — under a small heading "New", "Changed"
   // or "Already settled" — not by a badge. Rows keep the order they were written in inside a group. With

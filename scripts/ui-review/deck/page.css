@@ -1109,15 +1109,16 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .qsidewords .parts{grid-template-columns:1fr;gap:8px}
 
 /* ── Cohesive YouCoded hierarchy & spacing pass (2026-12-19) ─────────────────────────────────────────
-   WHY (Destin, round 19-20: "terrible visual hierarchy and way too much dead space"; design guide
-   Principles 3, 5, 6, 7 & Card levels):
-   - Tighten the reading column to 960px (was 1120px) so right-aligned actions stay near the text and
-     horizontal dead space disappears.
+   WHY (Destin, round 19-20 & Dec 19 follow-up: "terrible visual hierarchy and way too much dead space";
+   "explicitly explained how i wanted attachments to be styled, and it was the full-width bar at the bottom";
+   "i liked the inline [More] button, but i dont like whats behind the button"):
+   - Tighten the reading column to 960px (was 1120px) so right-aligned actions stay near the text.
    - Sentence case everywhere on card labels and option headings (no spaced-out uppercase capitals).
-   - Consistent button shape (--radius-md) across Show the full card, Reopen, More and Attachments.
-   - List rows put Attachments and More flush right beside tick/pencil at the same 32px height, never
-     floating bottom-left; opening either expands full inner width below the row without nested boxes.
-   - Option cards (especially picture choices) sit side-by-side in a 2-column grid for instant comparison. */
+   - Consistent button shape (--radius-md) for Show the full card and Reopen; compact inline pill for More / Less.
+   - List rows keep a clear 3-level hierarchy (bold title -> reading description + inline More -> quiet Before),
+     tick/pencil flush right, structured briefing cards behind More, and the full-width Deliverables-style
+     Attachments card anchored cleanly at the bottom of the row.
+   - Option cards (especially picture choices) sit side-by-side in a 2-column grid (3 for text triples). */
 
 /* Reading column width and spacing rhythm (4/8/12/16/24 scale). */
 .pages .cards{max-width:960px;gap:18px}
@@ -1138,10 +1139,12 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .pages .card.variant .oname{margin:0 0 6px;font:500 13px/1.35 var(--font);text-transform:none;letter-spacing:0;color:var(--fg-2)}
 .card.variant .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;text-transform:none;letter-spacing:0}
 
-/* Unified button shape (--radius-md) for disclosure buttons so they match Reopen and deck buttons. */
+/* Disclosure buttons: --radius-md for standalone buttons (Show the full card, matching Reopen),
+   and a compact inline pill for inline More / Less at the end of a description or past line. */
 .tlink{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:1px solid var(--edge-strong);border-radius:var(--radius-md);background:transparent;color:var(--fg-2);font:500 12px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
 @media (hover:hover){.tlink:hover{background:var(--inset);color:var(--fg);border-color:var(--fg-muted)}}
-.pasttext .tlink{min-height:22px;padding:0 8px;margin-left:6px;border-color:var(--edge);font-size:11.5px;vertical-align:baseline}
+.pasttext .tlink,.calltext .src .tlink{min-height:22px;padding:1px 9px;margin-left:2px;border-radius:var(--radius-full);border-color:var(--edge);font-size:11.5px;line-height:1.3;vertical-align:baseline}
+.pasttext .tlink[aria-expanded="true"],.calltext .src .tlink[aria-expanded="true"]{background:var(--inset);border-color:var(--edge-strong);color:var(--fg)}
 
 /* Compact 2-line answered cards (DECISIONS.md #6-7). */
 .prevtopic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 12px;border-radius:var(--radius-md)}
@@ -1173,54 +1176,58 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .headmeta .pasttext{margin:0;font-size:12px;color:var(--fg-muted)}
 .headmeta>.pastline:has(.revealbody:not([hidden])){flex:1 1 100%}
 
-/* List rows: Level-2 boxes (--well), clear 3-level text left, all triggers & actions flush right at 32px. */
+/* List rows: Level-2 boxes (--well), clear 3-level text left + inline More, real actions right,
+   structured briefing behind More, and full-width Deliverables-style Attachments card at the bottom. */
 .card.calls ul{display:flex;flex-direction:column;gap:8px}
 .card.calls .call,.card.calls .call:first-child{background:var(--well);border:1px solid var(--edge);border-radius:var(--radius-md);padding:11px 14px}
 .card.calls .call + .call{margin-top:0}
 .card.calls.context .call,.card.calls.context .call:first-child{background:transparent;border-style:dashed}
-.callrow{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:start;gap:0 6px}
-.calltext{grid-column:1;grid-row:1;padding-right:10px;min-width:0}
+.callrow{display:flex;align-items:flex-start;gap:12px}
+.calltext{flex:1 1 auto;min-width:0}
 .callhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
 .callhead .newtag,.callhead .fintag{margin-left:0}
 .callwhat{margin:0;font-size:14px;font-weight:600;line-height:1.35;color:var(--fg)}
-.calltext .src{margin:2px 0 0;color:var(--fg-2);font-size:13px;line-height:1.45}
+.calltext .src{margin:3px 0 0;color:var(--fg-2);font-size:13px;line-height:1.48}
 .calltext .difline{margin:3px 0 0;font-size:12px;line-height:1.4;color:var(--fg-muted)}
 .card.calls .iconbtn{width:32px;height:32px;min-width:32px;min-height:32px;border:1px solid var(--edge)}
-/* WHY display:contents on .callfoot and .attcard: keeps the existing DOM/test structure intact while lifting
-   the Attachments trigger and More button cleanly into Row 1 beside tick/pencil and letting .attbody span full width below. */
-.callfoot{display:contents}
-.callfoot>.attcard{display:contents;margin:0;border:0;background:transparent}
-.callfoot>.attcard>.atthead{grid-column:2;grid-row:1;width:auto;height:32px;padding:0 10px;gap:6px;border:1px solid var(--edge);border-radius:var(--radius-md);background:transparent;color:var(--fg-2);font-size:12px;white-space:nowrap}
-.callfoot>.attcard>.atthead .attfill,.callfoot>.attcard>.atthead .attbar{display:none}
-.callfoot>.attcard>.atthead .attlabel{font-weight:500}
-.callfoot>.attcard.open>.atthead{background:var(--inset);border-color:var(--edge-strong);color:var(--fg)}
-.callfoot>.attcard.has>.atthead{border-color:var(--accent)}
-.callfoot>.attcard>.attbody{grid-column:1/-1;grid-row:2;padding:10px 0 2px;margin:0}
-.callfoot>.revealbtn{grid-column:3;grid-row:1;height:32px;min-height:32px;padding:0 10px;border-color:var(--edge)}
-.callfoot>.revealbtn[aria-expanded="true"]{background:var(--inset);border-color:var(--edge-strong);color:var(--fg)}
-.callright{grid-column:4;grid-row:1;display:flex;align-items:center;gap:6px;flex:none}
+.callright{flex:none;display:flex;align-items:center;gap:6px}
 .callright:not(:has(> :not([hidden]):not(:empty))){display:none}
 .callright .callflags{max-width:none}
 .callright .result.pillbtn{margin-top:0}
+@media (max-width:760px){.callrow:has(.callflags:empty){flex-wrap:nowrap}}
 
-/* Expanded More inside a row: one soft flat tinted section, no double-nested boxes. */
-.revealbody.rowmore{margin-top:10px;padding:10px 12px;border:0;border-radius:var(--radius-md);background:color-mix(in srgb,var(--inset) 60%,transparent);gap:10px}
-.rowmore .said{margin:0;font-style:italic;color:var(--fg-muted)}
-.rowmore .parts{gap:10px}
-.rowmore .card.part{background:none;border:0;border-radius:0;padding:0}
-.rowmore .card.part h3{margin:0 0 2px}
-.rowmore .card.part p{font-size:13px;line-height:1.45;color:var(--fg-2)}
-.rowmore .pcbox{background:none;border:0;border-radius:0;padding:0}
-.rowmore .pcbox h3{margin:0 0 3px}
+/* Full-width Deliverables-style Attachments card at the bottom of a row (matches DeliverablesCard.tsx). */
+.call>.attcard{margin-top:10px;border:1px solid var(--edge);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--inset) 48%,var(--well));overflow:hidden}
+.call>.attcard.has{border-color:color-mix(in srgb,var(--accent) 55%,var(--edge))}
+.call>.attcard>.atthead{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+@media (hover:hover){.call>.attcard>.atthead:hover{background:color-mix(in srgb,var(--inset) 75%,var(--well))}}
+.call>.attcard>.attbody{padding:2px 10px 10px}
+.call>.attcard .atttile{background:var(--well)}
 
-/* Narrow / phone width: title + tick/pencil stay on Row 1; Attachments & More sit cleanly on Row 2. */
-@media (max-width:720px){
-  .callrow{grid-template-columns:minmax(0,1fr) auto}
-  .calltext{grid-column:1;grid-row:1;padding-right:6px}
-  .callright{grid-column:2;grid-row:1}
-  .callfoot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;grid-column:1/-1;grid-row:2;margin-top:8px}
-  .callfoot>.attcard{display:contents}
-  .callfoot>.attcard>.atthead{order:1}
-  .callfoot>.revealbtn{order:2}
-  .callfoot>.attcard>.attbody{order:10;flex:1 1 100%;width:100%;padding:8px 0 0}
+/* Expanded More briefing inside a row: scannable multi-column cards for context, trade-offs (green/red
+   pros & cons), and check details — no full-width divider line (cardLevels.ts) and never a flat wall of grey text. */
+.revealbody.rowmore{margin-top:10px;padding-top:0;border-top:0;gap:8px;background:transparent}
+.moreresponse{padding:8px 11px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--inset) 38%,var(--well));border:1px solid var(--edge)}
+.moreresplabel{display:block;font-size:11px;font-weight:600;color:var(--fg-muted);margin-bottom:2px}
+.moreresponse p{margin:0;font-size:12.5px;line-height:1.45;font-style:italic;color:var(--fg-2)}
+.rowmore .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.rowmore .parts:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.rowmore .card.part{background:color-mix(in srgb,var(--inset) 45%,var(--well));border:1px solid var(--edge);border-radius:var(--radius-md);padding:9px 11px}
+.rowmore .card.part h3{margin:0 0 3px;font-size:11.5px;font-weight:600;color:var(--fg-muted);text-transform:none;letter-spacing:0}
+.rowmore .card.part p{margin:0;font-size:12.5px;line-height:1.48;color:var(--fg)}
+.rowmore .proscons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.rowmore .pcbox{background:color-mix(in srgb,var(--inset) 45%,var(--well));border:1px solid var(--edge);border-radius:var(--radius-md);padding:9px 11px}
+.rowmore .pcbox h3{margin:0 0 4px;font-size:11.5px;font-weight:600;color:var(--fg-muted);text-transform:none;letter-spacing:0}
+.rowmore .pcbox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.45;color:var(--fg)}
+.rowmore .pcbox li{position:relative;padding-left:14px}
+.rowmore .pcbox li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--fg-muted)}
+.rowmore .pc-pros li::before{background:var(--yes)}
+.rowmore .pc-cons li::before{background:var(--no)}
+/* Checks rows inside More: same clean multi-column card layout while preserving .morelines .mline DOM. */
+.rowmore .morelines{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.rowmore .mline{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--radius-md);background:color-mix(in srgb,var(--inset) 45%,var(--well))}
+.rowmore .mline dt{font-size:11.5px;font-weight:600;color:var(--fg-muted)}
+.rowmore .mline dd{margin:0;font-size:12.5px;line-height:1.48;color:var(--fg)}
+@media (max-width:700px){
+  .rowmore .parts,.rowmore .parts:has(> :nth-child(4):last-child),.rowmore .proscons,.rowmore .morelines{grid-template-columns:1fr}
 }

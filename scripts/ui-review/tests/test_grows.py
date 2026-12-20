@@ -431,8 +431,15 @@ class Grows(unittest.TestCase):
             st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.', 'more': bad}])
             self.has(validate(load_spec(put(self.tmp, st)))[0], 'more on a row he can change is labelled like a question')
         st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.',
-                                                                   'more': {'today': 'One way.', 'problem': 'Slow.', 'change': 'Quicker.', 'pros': ['Fast.'], 'cons': ['New.']}}])
-        self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
+                                                                   'more': {'today': 'One way.', 'problem': 'Slow.', 'change': 'Quicker.', 'affects': 'Every list card.', 'alternatives': 'Leave as is.', 'pros': ['Fast.'], 'cons': ['New.']}}])
+        errs, warns = validate(load_spec(put(self.tmp, st)))
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+        # A single thin sentence in `more` still builds (backward compat) but warns so future decks earn the click.
+        st['steps'][1]['calls'][0]['more'] = {'change': 'Just one short line.'}
+        errs, warns = validate(load_spec(put(self.tmp, st)))
+        self.assertEqual(errs, [])
+        self.has(warns, 'earns its click')
         st['steps'][1]['calls'][0]['more'] = {'change': 'Quicker.', 'pros': 'not a list'}
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'more.pros is a short list')
 

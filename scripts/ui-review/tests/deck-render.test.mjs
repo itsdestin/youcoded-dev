@@ -1234,6 +1234,8 @@ print(p)`;
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .attcard').length"), 1, 'the row with pictures has one Attachments card');
       assert.equal(await c.evaluate("document.querySelector('.attcard.open')"), null, 'a list that is not a gallery starts with its card closed');
       assert.equal(await c.evaluate("document.querySelector('.attlabel').textContent + ' ' + document.querySelector('.attn').textContent"), 'Attachments 2', 'closed: the word and how many pictures');
+      // Destin (rounds 6-7 & Dec 19): Attachments is always the full-width Deliverables-style bar at the bottom of the row, never a small pill or right-hand button.
+      assert.ok(await c.evaluate("(()=>{const a=document.querySelector('article.q[data-id=\"K-1\"] .attcard').getBoundingClientRect(), r=document.querySelector('article.q[data-id=\"K-1\"] .callrow').getBoundingClientRect(); return a.top >= r.bottom - 1 && Math.abs(a.width - r.width) <= 2})()"), 'Attachments bar spans full inner row width at the bottom');
       await c.evaluate("document.querySelector('.atthead').click()"); await sleep(100);
       // Round 8 (Destin: "a single card for each image. clicking that should open our popup image screen/comment menu").
       assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilename')].map(f=>f.textContent).join()"), 'Before,After', 'one tile per picture, each named');
@@ -1859,15 +1861,15 @@ json.dump(raw, open(p, 'w'))`;
       await q("document.querySelectorAll('#steps span')[2].click()"); await sleep(250);
       assert.equal(await q("document.querySelector('.ptitle').textContent"), 'Rows page');
       assert.equal(await q(HDR), hdr0, 'the header is identical on the second page');
-      // a row stands alone: bold line, plain line, More reveals the background
+      // a row stands alone: bold line, plain line with inline More button, full-width Attachments card at the bottom
       assert.equal(await q("document.querySelector('.call .rowmore').hidden"), true);
-      assert.equal(await q("document.querySelector('.call .callfoot .revealbtn').textContent"), 'More');
-      await q("document.querySelector('.call .callfoot .revealbtn').click()"); await sleep(100);
+      assert.equal(await q("document.querySelector('.call .src .revealbtn').textContent"), 'More');
+      await q("document.querySelector('.call .src .revealbtn').click()"); await sleep(100);
       assert.equal(await q("document.querySelector('.call .rowmore').hidden"), false);
       assert.match(await q("document.querySelector('.call .rowmore').innerText"), /Where it came from: earlier\./);
       // round 14: the structured More spans the row's full inner width, the same right edge as the row's own line (it used to stop short of the tick and pencil)
       assert.equal(await q("(()=>{const r=document.querySelector('.call .rowmore').getBoundingClientRect().right, w=document.querySelector('.call .callrow').getBoundingClientRect().right; return Math.abs(r-w)<=1})()"), true, 'More reaches the right edge of the row');
-      assert.equal(await q("document.querySelector('.call .callfoot .revealbtn').textContent"), 'Less');
+      assert.equal(await q("document.querySelector('.call .src .revealbtn').textContent"), 'Less');
       // a finished stage: press its name; its page says Finished, topics are previously-answered cards with no Reopen, nothing waits
       await q("document.querySelector('#stages .stagebtn').click()"); await sleep(300);
       assert.equal(await q("document.querySelector('.ptitle').textContent"), 'Understanding page');
