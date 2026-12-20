@@ -50,8 +50,10 @@ Rules that keep this safe:
 - `verify.sh --final` requires all work to be committed and up to date with master. It opens all
   screens if the branch changed anything on screen, then reads GitHub's test result for that exact commit.
 - `verify.sh --final` has three answers: **passed**, **failed**, or **not finished** (for example,
-  GitHub is still running). GitHub's recent runs mostly took 5-16 minutes.
-- `--full` stays for when GitHub is unavailable.
+  GitHub is still running). Successful GitHub runs take 8 minutes typically, 23+ for the slowest tenth, 49 at worst
+  (last 200 proposed changes).
+- `--full` stays for when GitHub is unavailable, or for an unusually wide change. It waits its turn.
+- Push as soon as the work looks ready, so GitHub's tests run during the final screen check and review.
 - `verify.sh --status` says whether the current code has its final pass.
 - A Claude Code hook refuses to merge an app change without one. YouCoded's native sessions do not
   run these hooks, so for them it is a written rule plus a warning from `close-out.sh`.
@@ -111,6 +113,7 @@ Modes come first because they remove the most work. Every step has automatic tes
 |---|---|
 | An unrelated screen breaks and is noticed late | Still caught before merging; sessions can run all screens early after a wide-reaching change |
 | An old pass is wrongly trusted | Built-app key, one test per input, 7-day expiry, `--fresh` |
+| GitHub is slow, down or at its limit (20 jobs at once on a free account; one app change starts about 8) | Related tests still run here first; `--full` is the fallback |
 | The line gets stuck | Crashed owners are skipped, 30-minute limit, and an off switch (`YOUCODED_CHECKS_LINE=off`) |
 | Master keeps moving, forcing repeat finishes | If the merged-in work leaves the built app identical, the screen pass still applies |
 | Open sessions keep the old behaviour | Expected until each merges in master; the overlap shrinks gradually |
