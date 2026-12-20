@@ -183,3 +183,9 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
 - youcoded#136 behind | Nothing visible.
 - youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
+- youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.
+- youcoded#858 fixes | A ChatGPT or OpenRouter chat reopened right after closing keeps its own context size.
+- youcoded#859 fixes | On Linux, the assistant can still ask for your password after YouCoded updates or restarts itself.
+- youcoded#859 fixes | On Linux, the AppImage version now reopens by itself after a restart.
+- youcoded#859 fixes | On Linux, quit and reopen YouCoded once after this update.
