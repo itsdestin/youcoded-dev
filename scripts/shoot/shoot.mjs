@@ -158,6 +158,18 @@ async function side(checkout, outDir, pick, which = null) {
     pool = await openPool({ ...size, width, height });
     const t0 = Date.now();
     const results = await runQueue(pool, jobs, (tab, job) => shootOne(tab, base, job, outDir));
+    // WHY one more try for the pictures that failed (2026-12-19): `verify.sh --full` at machine load 62-350 failed --check on 7 of
+    // 1,016 pictures, all load symptoms ("the app did not start within 20 s", a 15 s devtools timeout, "its mark is not on the
+    // page") on screens that open in seconds alone, and a different handful each run. The retry runs after the main pass, when this
+    // run's own browsers are idle, one picture at a time per tab. A screen that is really broken fails again and is still reported
+    // with the second reason; nothing that opened the first time is touched.
+    const key = (x) => `${x.name ?? x.screen?.name}|${x.theme}`;   // runQueue returns results in finishing order, so match by name
+    const failedKeys = new Set(results.filter((r) => !r.ok).map(key));
+    if (failedKeys.size) {
+      log(`${failedKeys.size} picture(s) did not come out; trying those again once`);
+      const again = new Map((await runQueue(pool, jobs.filter((j) => failedKeys.has(key(j))), (tab, job) => shootOne(tab, base, job, outDir))).map((r) => [key(r), r]));
+      results.forEach((r, i) => { if (again.has(key(r))) results[i] = again.get(key(r)); });
+    }
     log(`pictures taken in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
     return { screens, results, server };
   } finally { pool?.close(); server.close(); editor?.stop(); }
