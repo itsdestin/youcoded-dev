@@ -15,7 +15,7 @@ vision: yours.model.tags, yours.model.any
 ---
 Progress
 Done: Custom model lists for your own AI providers, catalog refresh and key-check memory shipped in release 1.3.2 (youcoded PR 668). That work belongs on card 176. The picker no longer opens empty on a brand-new install: it shows Claude's built-in and suggested models (ModelPicker.tsx:130, commit be21fc1cb).
-Next: Build the speed/cost tags per the answered 2026-09-11 decks, now on master at docs/active/design/2026-09-11-model-picker-tags/ (Destin 2026-11-10: fold that design into this card; the old code branch was deleted, the backend facts map is docs/active/investigations/2026-09-11-model-facts-backend-map.md). Then the empty-picker-on-new-devices fault.
+Next: Destin, 2026-12-19: without Claude Code the menu is confusing — "it seems to have separate install claude code lines? and they seem selectable already?" Four greyed Claude Code rows each with its own Install Claude Code link under 'You have not set up any model providers'; picking a row does nothing, and Install on Start can't be reached from it. Chosen as its own piece of work with designs first (test-takeover round 3).
 Blocked: nothing recorded.
 
 Chats
