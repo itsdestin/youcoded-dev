@@ -1686,3 +1686,11 @@ recurred — the repetition is the data.
 - The new list was pushed before the related tests had finished, and `per-chat-maps-guard.test.ts` failed on GitHub → dropped: the guard did its job.
 - Dependabot cannot update `unzipper` (`exceljs` pins ^0.10.11), so its failure email may return → dropped for now: the app never uses the `exceljs` reader that loads it; told Destin.
 - deleted/merged: the morning report's duplicate failure email.
+
+## 2026-12-19 — iPhone app: final user-flow sweep, fixes, merge (session/89-iphone-app: youcoded#861, wecoded-marketplace#140, youcoded-admin#34)
+- I relayed a helper's claim ("new chats start on a random model per phone") to Destin without reading the code; it was wrong (saved default, then last model, then first catalog row only on a fresh install) → dropped: same lesson as 12-19 fix-github-failures (read the proof before telling him); not mechanically checkable.
+- Three fixer helpers each ran `verify.sh` at once and drove load past 300; runs timed out → card: #371 (a lock in `verify.sh` executes; a brief only asks).
+- `shoot --check` missed `page-kit-pieces#menu-open` under load again (passed alone 3×) → RECURRED: noted on card #196.
+- The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
+- Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
+- deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.
