@@ -1,0 +1,45 @@
+{
+  "title": "Testing work: finished, last look",
+  "key": "test-takeover-final",
+  "out": "test-takeover.final.html",
+  "steps": [
+    {"id": "p1", "page": "Your last answers, carried out", "intro": "Tick each row that holds; use the pencil if not."},
+    {
+      "id": "F-1", "words": true, "surface": "Work board and releases", "path": "Board in your app, release review, first Claude Code session",
+      "headline": "Your last answers, carried out",
+      "calls": [
+        {"id": "board", "decided": "Turn it on, with the timer", "call": "The work board in your app's Pages will show the nightly comparison once this lands.", "why": "The board already in your Pages picks it up; nothing new is written there. A timer fetches the newest one at 3:15 each morning, switched on after merging. Until the first nightly run, the tab says none exists yet."},
+        {"id": "gallery", "decided": "Leave them out", "call": "The notification gallery is left out of the release review.", "why": "The sample review went from 75 slides to 57. They stay on the Screens tab."},
+        {"id": "safety", "decided": "Skip both", "call": "A new user skips both Claude Code's colour question and its short safety notice.", "why": "They go straight to \"Trust this folder?\". Checked again on Windows, Mac and Linux."},
+        {"id": "menu", "decided": "Its own piece of work", "call": "The confusing model menu is written up as its own piece of work, in your words.", "why": "It was added to the existing model-menu item, so designs come first there."},
+        {"id": "sentences", "decided": "never pin exact wording", "call": "The last tests that compared whole sentences now check what happened instead.", "why": "43 checks in 28 files; the guard now catches that kind too."}
+      ]
+    },
+    {"id": "p2", "page": "Found in the last review, and fixed", "intro": "A fresh reviewer read every change. Nothing blocking; these were fixed."},
+    {
+      "id": "F-2", "words": true, "surface": "The testing work", "path": "Review",
+      "headline": "Found in the last review, and fixed",
+      "list": "found-in-review",
+      "calls": [
+        {"id": "r-private", "call": "Answering Claude Code's colour question loosened the lock on its settings file.", "why": "That file can hold keys for services you've connected. It now stays private, and a test checks it.", "result": "pass"},
+        {"id": "r-alarm", "call": "Test runs on unfinished work could set off or hide the board's \"check failed\" line.", "why": "It now only reads the main app's finished runs.", "result": "pass"},
+        {"id": "r-wrong", "call": "The Screens tab could have shown a test comparison as the nightly one.", "why": "It now only takes the main app's nightly run.", "result": "pass"},
+        {"id": "r-order", "call": "At release, the long screen comparison started before asking whether to skip it.", "why": "The question now comes first; skipping means it never runs.", "result": "pass"},
+        {"id": "r-slow", "call": "Opening the board could stall up to 20 seconds while it checked online.", "why": "It now checks in the background; opening takes about a second.", "result": "pass"},
+        {"id": "r-reopen", "call": "A real bug found by a flaky test: reopening a chat after one failed file read skipped cleaning up helpers from a closed app.", "why": "They could show as still running. Fixed, with a test that reproduces it.", "result": "pass"}
+      ]
+    },
+    {"id": "p3", "page": "Checks", "intro": "What I ran on the finished version."},
+    {
+      "id": "F-3", "words": true, "surface": "The testing work", "path": "Checks run before this deck",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {"id": "k-online", "call": "Online checks on Windows, Mac, Linux and the Android build.", "why": "Every group passed.", "result": "pass"},
+        {"id": "k-walk", "call": "The real walk-through on all three computers, including Install on Start.", "why": "Passed on each. Install on Start now has to pass for a release.", "result": "pass"},
+        {"id": "k-android", "call": "Android's own tests on this computer.", "why": "154 tests, none failed.", "result": "pass"},
+        {"id": "k-local", "call": "The full check on this computer, while other work had it very busy.", "why": "Every test, every screen picture, types, style rules and saved click paths passed. Getting there found and fixed two real races between tests, and the screenshot tool's own Escape bug.", "result": "pass"},
+        {"id": "k-review", "check": "code-review", "call": "A fresh reviewer read every change.", "why": "No blockers; the six fixes are on the page before.", "result": "pass"}
+      ]
+    }
+  ]
+}
