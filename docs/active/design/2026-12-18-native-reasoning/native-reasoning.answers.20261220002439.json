@@ -1,0 +1,174 @@
+{
+ "deck": "native-reasoning",
+ "started": "2026-12-20T00:17:05.472Z",
+ "submitted": "2026-12-20T00:24:39Z",
+ "cur": 3,
+ "answers": {
+  "WA-asked": {
+   "ok": {
+    "a-summary": true,
+    "a-helpers": true,
+    "a-orlimit": true,
+    "a-cost": true,
+    "a-cutoff": true,
+    "a-keepgoing": true,
+    "a-loop": true,
+    "a-retrycost": true,
+    "a-switch": true,
+    "a-parallel": true,
+    "a-tests": true
+   },
+   "t": 1797726025346,
+   "marks": [
+    {
+     "pic": "row a-effort",
+     "x": 0,
+     "y": 74.1,
+     "w": 94.9,
+     "h": 19.5,
+     "text": "this shouldn't scroll or truncate on the righthand side. that's broken ux. i also don't understand the separate \"auto\" setting. what does that actually do? "
+    }
+   ],
+   "v": "other",
+   "changes": {
+    "a-local": "i don't remember, but did we check other harnesses that run local models to see how they handle this? this seems like it could potentially lead to a performance impact, and idk if i want to commit to this approach until we have thoroughly evaluated competitors in this space.",
+    "a-memory": "does it make sense to have a toggle for this? does anyone else offer a toggle? when would a user actually want to turn this off, if at all?"
+   },
+   "seconds": 200,
+   "theme": "youcoded"
+  },
+  "WA-screens": {
+   "ok": {
+    "s-thinking": true,
+    "s-cutoff": true,
+    "s-empty": true
+   },
+   "t": 1797726112428,
+   "changes": {
+    "s-effort": "see prev comment.",
+    "s-remember": "see prev"
+   },
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row s-nooff",
+     "x": 74.8,
+     "y": 78.4,
+     "w": 18.8,
+     "h": 16,
+     "text": "why is this greyed out? i think we should just not display unsupported reasoning levels/only display the levels that apply to a particular model"
+    }
+   ],
+   "seconds": 87,
+   "theme": "youcoded"
+  },
+  "LA-changed": {
+   "ok": {
+    "cw-claudeor": true,
+    "cw-claudeoff": true,
+    "cw-loop": true,
+    "cw-compact": true,
+    "cw-silent": true,
+    "cw-pages": true,
+    "cw-rest": true
+   },
+   "t": 1797726225175,
+   "v": "other",
+   "changes": {
+    "cw-scroll": "unacceptable. there should never actually be 8 levels. i want the explanation of auto mentioned earlier ( i suspect we'll end up dropping that ) and we should also only display the levels actually supported for any individual model."
+   },
+   "seconds": 57,
+   "theme": "youcoded"
+  },
+  "LA-review": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true
+   },
+   "t": 1797726225175,
+   "v": "yes",
+   "seconds": 57,
+   "theme": "youcoded"
+  },
+  "LA-design": {
+   "ok": {
+    "g-high": true,
+    "g-cutoff": true,
+    "g-thinking": true,
+    "g-setting": true,
+    "g-max": true
+   },
+   "t": 1797726277300,
+   "v": "yes",
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "LA-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 17,
+   "theme": "youcoded",
+   "t": 1797726277300
+  },
+  "LA-left": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 17,
+   "theme": "youcoded",
+   "t": 1797726277300
+  }
+ },
+ "built": {
+  "at": "2026-12-20T00:06:50Z",
+  "branch": "session/review-southpark-truncation",
+  "commit": "ed56023c5eba299bf35ac00fcb6ffa07c220e570",
+  "spec_sha256": "d6b5feb553576c9b5fb63c5f2700f2d87f06c26d6739864e2d8eebd672d5d4eb",
+  "spec_dirty": false,
+  "ids": [
+   "S-deadend",
+   "S-memory",
+   "S-invisible",
+   "S-port",
+   "Q-order",
+   "Q-spend",
+   "Q-gpu",
+   "Q-show",
+   "Q-default",
+   "Q-control",
+   "Q-helpers",
+   "Q-orlimit",
+   "Q-locallimit",
+   "Q-cost",
+   "Q-cutoff",
+   "S-keepgoing",
+   "Q-loop",
+   "Q-retrycost",
+   "Q-memory",
+   "Q-switch",
+   "W-asked",
+   "W-screens",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "W-left",
+   "WA-asked",
+   "WA-screens",
+   "LA-changed",
+   "LA-review",
+   "LA-checks",
+   "LA-design",
+   "LA-left"
+  ]
+ }
+}

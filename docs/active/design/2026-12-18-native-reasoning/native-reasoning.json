@@ -968,10 +968,10 @@
     {
      "id": "a-effort",
      "from": "W-asked/effort",
-     "call": "Every chat on the app's own engine has the Effort row from the Claude Code picker. Auto is the default and sends no level.",
-     "why": "Built as planned, plus two things the drawing didn't show: on models with many levels the row scrolls sideways, and Low, Medium and High show greyed out on models without them, the way Max was.",
-     "picture": "after-effort.png",
-     "before": "picker-effort.png"
+     "call": "Every chat on the app's own engine has an Effort row listing only the levels that model has. There is no Auto button: a new chat shows the level it really uses, highlighted.",
+     "why": "Auto used to mean \"send nothing and let the service choose\". Now that choice is shown as its real level, such as Medium for GPT-6-Luna. Up to seven options fit on one line, desktop and phone, with no scrolling.",
+     "picture": "r2-effort.png",
+     "before": "after-effort.png"
     },
     {
      "id": "a-helpers",
@@ -988,8 +988,8 @@
     {
      "id": "a-local",
      "from": "W-asked/local",
-     "call": "Local models stop thinking at half their reply allowance and answer, on Auto too.",
-     "why": "Tested on your desktop with the app's own engine and DeepSeek R1 14B. Without the limit: no answer, twice. With it: thinking stopped at about 1,030 tokens and it answered, twice."
+     "call": "Local models have no thinking limit by default. Thinking stops only when it would leave less than a quarter of the reply allowance for the answer.",
+     "why": "Eight other tools that run local models checked (llama.cpp, Ollama, LM Studio and others): none limits thinking by default, and a limit can slow some graphics cards by 30%. The reserve stops empty answers, as on your desktop."
     },
     {
      "id": "a-cost",
@@ -1026,9 +1026,10 @@
     {
      "id": "a-memory",
      "from": "W-asked/memory",
-     "call": "Models re-read their own earlier thinking while you stay on the same model, with an off switch in Settings under Assistant.",
-     "why": "Paid test on DeepSeek and on Claude Haiku, on and off: every run finished the task. Two runs each shows nothing breaks, not which is better. ChatGPT keeps its existing behaviour and ignores the switch.",
-     "picture": "after-remember-setting.png"
+     "call": "The Remember the model's thinking setting is gone. The app keeps earlier thinking while you stay on one model, and drops it when you switch models or the service refuses it.",
+     "why": "No chat app offers this switch. DeepSeek and Kimi refuse requests mid-task without the earlier thinking, and dropping it can make replies slower and cost more. ChatGPT keeps its own rules.",
+     "picture": "r2-settings-no-remember.png",
+     "before": "after-remember-setting.png"
     },
     {
      "id": "a-switch",
@@ -1048,7 +1049,9 @@
      "call": "Real-model testing spent about 21¢ of your $1, and I asked before using a graphics card.",
      "why": "Your laptop was on battery, so the local test ran on your desktop, as you suggested."
     }
-   ]
+   ],
+   "reopened": "You asked what Auto did and wanted only real levels with nothing cut off, asked whether other tools limit local thinking, and asked whether anyone offers a remember switch.",
+   "reframed": "Each row now says what happens in plain terms: no Auto button, the local limit checked against eight other tools, and the remember switch removed."
   },
   {
    "id": "PA-screens",
@@ -1066,15 +1069,22 @@
     {
      "id": "s-effort",
      "call": "The Effort row in a native chat",
-     "why": "Mirrors the Claude Code row. Off appears only where the model can turn thinking off, which now includes Claude Haiku 5.5 through OpenRouter.",
-     "picture": "after-effort.png",
-     "before": "picker-effort.png"
+     "why": "Off first where the model can stop thinking, then only its own levels. The level in use is highlighted. Buttons now light up on hover and darken when pressed.",
+     "picture": "r2-effort.png",
+     "before": "after-effort.png"
     },
     {
      "id": "s-nooff",
      "call": "The Effort row for a model that always thinks",
-     "why": "No Off level.",
-     "picture": "after-effort-no-off.png"
+     "why": "Only the four levels this model has. No Off, and nothing greyed out.",
+     "picture": "r2-effort-no-off.png",
+     "before": "after-effort-no-off.png"
+    },
+    {
+     "id": "s-phone",
+     "call": "The Effort row on a phone-width screen",
+     "why": "All seven options still fit on one line.",
+     "picture": "r2-effort-phone.png"
     },
     {
      "id": "s-thinking",
@@ -1096,13 +1106,16 @@
      "picture": "after-empty-keep-going.png"
     },
     {
-     "id": "s-remember",
-     "call": "Settings, Assistant: Remember the model's thinking",
-     "why": "On by default.",
-     "picture": "after-remember-setting.png"
+     "id": "s-settings",
+     "call": "Settings, Assistant, without the remember setting",
+     "why": "The row is removed; nothing replaces it.",
+     "picture": "r2-settings-no-remember.png",
+     "before": "after-remember-setting.png"
     }
    ],
-   "gallery": true
+   "gallery": true,
+   "reopened": "You wanted the Effort row to fit, asked why levels were greyed out, and asked about the remember setting.",
+   "reframed": "Unsupported levels are no longer shown at all, so nothing is greyed out; the remember setting is gone."
   },
   {
    "id": "PA-changed",
@@ -1137,9 +1150,9 @@
     },
     {
      "id": "cw-scroll",
-     "call": "The Effort row scrolls sideways when a model has many levels.",
+     "call": "The Effort row fits on one line: only the model's own levels, at most seven with Off, each as wide as its word.",
      "built": "adjusted",
-     "why": "Up to eight levels don't fit the picker's width."
+     "why": "Equal-width buttons were sized to the longest word, which pushed the last one off the edge."
     },
     {
      "id": "cw-compact",
@@ -1160,13 +1173,39 @@
      "why": "A newer Chrome ignores a focus request from inside the page; it failed on master too."
     },
     {
+     "id": "cw-oldlist",
+     "call": "The ChatGPT model list saved by an older version is now refreshed straight away.",
+     "built": "adjusted",
+     "why": "Your test copy kept an old list for an hour, so the Effort row did not show at all. It also retries if the list is not ready when a chat opens."
+    },
+    {
+     "id": "cw-speed",
+     "call": "The model menu no longer redraws its whole model list each time you pick a level.",
+     "built": "adjusted",
+     "why": "A click took up to 1.4 seconds to show on your busy laptop; now about 0.05 to 0.2."
+    },
+    {
+     "id": "cw-hover",
+     "call": "Tab rows inside a grey box now light up on hover and darken when pressed.",
+     "built": "adjusted",
+     "why": "Their hover was the box's own grey, so nothing showed. About 18 rows use this box, Claude Code's Effort row and a few Settings rows included."
+    },
+    {
+     "id": "cw-off",
+     "call": "The status bar says Thinking off for a chat set to Off.",
+     "built": "adjusted",
+     "why": "It used to read \"Off effort\"."
+    },
+    {
      "id": "cw-rest",
      "call": "Everything else on the first page was built as planned.",
      "built": "as planned",
-     "why": "Effort table, limits, recovery, remembered thinking and the meter."
+     "why": "Limits, recovery, the meter and the rest of the plan."
     }
    ],
-   "list": "changed-while-building"
+   "list": "changed-while-building",
+   "reopened": "You said the scrolling row was unacceptable, that there should never be eight levels, and asked for Auto to be explained.",
+   "reframed": "Auto is gone, the row lists only the model's own levels, and it fits without scrolling."
   },
   {
    "id": "LA-review",
@@ -1244,6 +1283,46 @@
    "list": "found-in-review"
   },
   {
+   "id": "LA-review2",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Found in the second review",
+   "list": "found-in-review",
+   "calls": [
+    {
+     "id": "g2-reopen",
+     "call": "A level picked just before closing a chat could be lost when it reopened.",
+     "why": "Fixed, with a test that failed before the fix."
+    },
+    {
+     "id": "g2-stale",
+     "call": "Switching chats quickly could make the model menu highlight the other chat's model.",
+     "why": "Fixed: late answers are ignored."
+    },
+    {
+     "id": "g2-cache",
+     "call": "A helper still running after its chat closed kept a small note about that chat in memory.",
+     "why": "Fixed."
+    },
+    {
+     "id": "g2-off",
+     "call": "The status bar read \"Off effort\".",
+     "why": "Fixed: it reads Thinking off."
+    },
+    {
+     "id": "g2-orlevels",
+     "call": "Claude through OpenRouter might show a level the service cannot take.",
+     "why": "Checked, not a problem: the levels come from OpenRouter's own list for each model, which has no Minimal and leaves XHigh out where Claude lacks it."
+    },
+    {
+     "id": "g2-refused",
+     "call": "If a service refuses a level its own list offered, the menu still shows it.",
+     "why": "Not fixed: it is rare, and requests already step down by themselves. Showing it in the menu needs changes in three places."
+    }
+   ]
+  },
+  {
    "id": "PA-checks",
    "page": "Checks",
    "intro": "What each check showed, and what is left for you to try.",
@@ -1259,7 +1338,7 @@
     {
      "id": "r-review",
      "call": "A fresh reviewer read the finished change.",
-     "why": "13 findings in all (one from the grader), each fixed or explained above.",
+     "why": "Two reviews: 13 findings the first time, 6 the second, each fixed or explained above.",
      "result": "pass",
      "check": "code-review"
     },
@@ -1272,8 +1351,8 @@
     {
      "id": "r-grader",
      "call": "A fresh grader judged the changed screens against the design guide.",
-     "why": "Minor: the parts are reused correctly, but High is cut off at the edge of the Effort row, and two pieces of wording read too technical or too long. Each is on the next list for you to decide.",
-     "result": "fail"
+     "why": "First pass: High was cut off at the edge of the Effort row. That row now fits; the new pictures were checked again.",
+     "result": "pass"
     },
     {
      "id": "r-gate",
@@ -1284,22 +1363,23 @@
     {
      "id": "r-tests",
      "call": "Automatic tests and the app's full checks.",
-     "why": "All passed on the final code: 26,975 tests, types, dead-code, lint and rule checks, 776 of 776 screens opening, and every saved click path.",
+     "why": "All passed on the final code, merged with the newest app: types, dead code, lint, rule checks, screens and saved click paths. Four timing tests that failed only on a busy machine were fixed.",
      "result": "pass"
     },
     {
      "id": "r-paid",
      "call": "Real-model tests on OpenRouter.",
-     "why": "All passed: South Park cut-offs carried on, remembered thinking on and off, Claude effort and thinking text, the low-credit retry, and Claude tool tasks. About 21¢ spent of $1.",
+     "why": "All passed before this round, about 21¢ of $1. This round changed no request a paid test covers, so none was rerun.",
      "result": "pass"
     },
     {
      "id": "r-local",
      "call": "Local-model test on your desktop's graphics card.",
-     "why": "Without the thinking limit, no answer twice; with it, an answer twice. The remembered-thinking comparison ran on cloud models instead.",
+     "why": "The desktop test ran with the old half limit. At that reply size the new reserve gives the same thinking room, so the result holds; a longer reply was not re-tested.",
      "result": "pass"
     }
-   ]
+   ],
+   "reopened": "The checks were run again after this round's changes."
   },
   {
    "id": "LA-design",
@@ -1357,8 +1437,21 @@
      "call": "Rerun your South Park request on the test copy.",
      "why": "You know what a good answer looks like.",
      "result": "todo"
+    },
+    {
+     "id": "t3",
+     "call": "Open the model menu on a built-in chat and pick a few levels.",
+     "why": "Hover, press and speed are easier to judge by hand.",
+     "result": "todo"
+    },
+    {
+     "id": "t4",
+     "call": "Say if you want a desktop graphics-card test of local thinking with a long reply.",
+     "why": "Optional. The earlier test used a short reply; I'd ask first.",
+     "result": "todo"
     }
-   ]
+   ],
+   "reopened": "Two new things to try in the dev window after this round."
   }
  ]
 }

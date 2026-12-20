@@ -1,93 +1,51 @@
 {
  "deck": "native-reasoning",
- "started": "2026-12-18T10:03:48.661Z",
- "submitted": "2026-12-18T10:06:32Z",
- "cur": 4,
+ "started": "2026-12-20T10:17:39.654Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "W-asked": {
+  "WA-asked": {
    "ok": {
-    "summary": true,
-    "effort": true,
-    "helpers": true,
-    "orlimit": true,
-    "local": true,
-    "cost": true,
-    "cutoff": true,
-    "keepgoing": true,
-    "loop": true,
-    "retrycost": true,
-    "memory": true,
-    "switch": true,
-    "parallel": true,
-    "tests": true
+    "a-summary": true,
+    "a-helpers": true,
+    "a-orlimit": true,
+    "a-cost": true,
+    "a-cutoff": true,
+    "a-keepgoing": true,
+    "a-loop": true,
+    "a-retrycost": true,
+    "a-switch": true,
+    "a-parallel": true,
+    "a-tests": true
    },
-   "t": 1797588286453,
-   "v": "yes",
-   "seconds": 58,
-   "theme": "youcoded"
+   "t": 1797761859695
   },
-  "W-screens": {
+  "WA-screens": {
    "ok": {
-    "g-effort": true,
-    "g-bubble": true,
-    "g-keep": true
+    "s-thinking": true,
+    "s-cutoff": true,
+    "s-empty": true
    },
-   "t": 1797588308585,
-   "v": "yes",
-   "seconds": 22,
-   "theme": "youcoded"
+   "t": 1797761859695
   },
-  "W-behind": {
+  "LA-changed": {
    "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true,
-    "b7": true
+    "cw-claudeor": true,
+    "cw-claudeoff": true,
+    "cw-loop": true,
+    "cw-compact": true,
+    "cw-silent": true,
+    "cw-pages": true
    },
-   "t": 1797588339160,
-   "v": "yes",
-   "seconds": 31,
-   "theme": "youcoded"
-  },
-  "W-choices": {
-   "ok": {
-    "c-effortchat": true,
-    "c-off": true,
-    "c-summaryfold": true,
-    "c-phone": true,
-    "c-meter": true,
-    "c-memoff": true,
-    "c-plain": true
-   },
-   "t": 1797588379131,
-   "v": "yes",
-   "seconds": 40,
-   "theme": "youcoded"
-  },
-  "W-checks": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 7,
-   "theme": "youcoded",
-   "t": 1797588391683
-  },
-  "W-left": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 7,
-   "theme": "youcoded",
-   "t": 1797588391683
+   "t": 1797761859695
   }
  },
  "built": {
-  "at": "2026-12-18T10:02:46Z",
+  "at": "2026-12-20T10:17:39Z",
   "branch": "session/review-southpark-truncation",
-  "commit": "6878edaaf64cd9911b1b2b501552326b692ce73e",
-  "spec_sha256": "7b123e7a33c8dd02c69fa35d5e126b049d4964e64b8aa7fd3e5e7730193560ce",
-  "spec_dirty": false,
+  "commit": "ed56023c5eba299bf35ac00fcb6ffa07c220e570",
+  "spec_sha256": "338a20783376c5cd9b7921391a873e6b4804e9e75c102fc87e0239b90678553c",
+  "spec_dirty": true,
   "ids": [
    "S-deadend",
    "S-memory",
@@ -114,7 +72,43 @@
    "W-behind",
    "W-choices",
    "W-checks",
-   "W-left"
+   "W-left",
+   "WA-asked",
+   "WA-screens",
+   "LA-changed",
+   "LA-review",
+   "LA-review2",
+   "LA-checks",
+   "LA-design",
+   "LA-left"
+  ]
+ },
+ "carried": {
+  "WA-asked": [
+   "a-summary",
+   "a-helpers",
+   "a-orlimit",
+   "a-cost",
+   "a-cutoff",
+   "a-keepgoing",
+   "a-loop",
+   "a-retrycost",
+   "a-switch",
+   "a-parallel",
+   "a-tests"
+  ],
+  "WA-screens": [
+   "s-thinking",
+   "s-cutoff",
+   "s-empty"
+  ],
+  "LA-changed": [
+   "cw-claudeor",
+   "cw-claudeoff",
+   "cw-loop",
+   "cw-compact",
+   "cw-silent",
+   "cw-pages"
   ]
  }
 }
