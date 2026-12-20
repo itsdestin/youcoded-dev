@@ -203,6 +203,20 @@ The poller uses the account id stored on the job; if that row is gone it marks t
   (its backend is musl Node with no sherpa-onnx) and in phone browsers (pushed audio reaches only the desktop window;
   remote doors have no audio path). A leftover Piper folder is replaced whole by the Kokoro install or removed by Remove voice.
 
+- **Adjusted while building (2026-12-20): two tabs, one dropdown, and a fourth voice (the YouCoded basic voice).** Read-aloud
+  settings are now **Built-in voices** and **Cloud voices**. Built-in is ONE dropdown with every voice as its own row, labelled by
+  engine ("YouCoded basic · American", "Kokoro · Sarah (American)", "Apple/Windows/Android/System voices · <name>"); each row has
+  its own play button (a sample of that voice, not selected; starting another stops the first, via `store.start(..., override)`) and
+  one grey line under the list says what the picked engine is like, its download size, or why it cannot run. No Remove voice
+  button (the `tts:remove` channel stays). Saved `mode` gains `'basic'` (+ `basicVoice`, an eSpeak voice name); older saved
+  values keep their meaning. **Defaults** come from `tts:status.defaultTier`: Linux computer = basic, Windows/Mac = device,
+  Android app and phone browsers = device. No silent fallback. **Basic voice** = `@echogarden/espeak-ng-emscripten` 0.3.5
+  (eSpeak NG as WASM, GPL-3.0), downloaded on first use from the npm registry (pinned sha256, ~12.5 MB, `tts-pin.ts`
+  `basicFileSet`, a `standalone` set that needs no sherpa runtime), run in its own read-aloud utility process
+  (`tts-worker.js <userData> basic`, `basic-voice.ts` is the only call into it), same chunk/ack/stop path as Kokoro. It is never
+  bundled (MIT app); its COPYING sits beside it and About lists it. Desktop only, for the same pushed-audio reason as Kokoro.
+  Measured in a real Electron utility process: first sound 140 ms cold, 3-6 ms warm, real-time factor 0.004-0.016.
+
 ## 10. Recordings
 
 Mic menu: Speech to text / Attach a recording. Recording reuses `voice-capture.ts`'s PCM path and writes WAV, saved by
