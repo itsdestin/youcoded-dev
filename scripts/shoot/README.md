@@ -9,7 +9,7 @@ node scripts/shoot/shoot.mjs settings/about --before-file desktop/src/renderer/c
                                                          before = this checkout with just that file from HEAD
 node scripts/shoot/shoot.mjs --list                       every screen name and its tags
 node scripts/shoot/shoot.mjs --all                        everything
-node scripts/shoot/shoot.mjs --check                      open every screen once (light); exit 1 on a miss
+node scripts/shoot/shoot.mjs --check                      open every screen once (light), or only the ones named; exit 1 on a miss
 ```
 
 **`--page`** also saves each screen as `<theme>.html` beside its picture: one still web page (the

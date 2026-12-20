@@ -158,6 +158,7 @@ session-start hook prints this table into every session, so a lookup costs zero 
 | where the buddy is positioned, docked and dragged | `youcoded/desktop/src/main/buddy-window-manager.ts` |
 | the Permissions settings screen | `youcoded/desktop/src/renderer/components/PermissionsSection.tsx` |
 | the specialists chip + popup | `youcoded/desktop/src/renderer/components/SpecialistsChip.tsx` |
+| what the Subagents / Commands / Workflow chips count in a Claude Code chat | `youcoded/desktop/src/main/running-work-tracker.ts` (from hooks), applied by `youcoded/desktop/src/renderer/state/running-work-fact.ts` |
 | the fake backend the Workbench runs against | `youcoded/desktop/src/renderer/dev/workbench/mock-shim.ts` |
 | every channel (the one table; each family is a file) | `youcoded/desktop/src/main/ipc/channel-table.ts` |
 | what is left of the old switchboard (wiring, status push) | `youcoded/desktop/src/main/ipc-handlers.ts` |
