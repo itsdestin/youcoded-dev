@@ -1,8 +1,8 @@
 {
  "deck": "media-creation",
- "started": "2026-12-13T23:12:48.506Z",
- "submitted": "2026-12-13T23:47:11Z",
- "cur": 6,
+ "started": "2026-12-20T02:31:14.946Z",
+ "submitted": "2026-12-20T02:35:04Z",
+ "cur": 0,
  "answers": {
   "WA-asked": {
    "ok": {
@@ -15,67 +15,22 @@
     "limit": true,
     "limit-words": true,
     "label": true,
-    "folder": true,
     "chatgpt": true,
     "claude-code-none": true,
     "native-card": true,
     "full-size": true,
+    "picture-menu": true,
     "video": true,
     "same-buttons": true,
-    "picture-menu": true,
     "sound": true,
     "read-menu": true,
-    "voices": true,
     "reading-chip": true,
-    "mic": true,
     "recording-models": true,
     "services": true,
     "price": true,
-    "no-comfy": true,
-    "github": true
+    "no-comfy": true
    },
-   "t": 1797205324323,
-   "v": "yes",
-   "seconds": 1756,
-   "theme": "golden-sunbreak"
-  },
-  "WA-screens": {
-   "ok": {
-    "approval": true,
-    "approval-sound": true,
-    "edit": true,
-    "edit-outside": true,
-    "chatgpt-only": true,
-    "no-provider": true,
-    "picture": true,
-    "picture-menu": true,
-    "sound": true,
-    "sent": true,
-    "video-making": true,
-    "video-done": true,
-    "limit": true,
-    "read-menu": true,
-    "first-voice": true,
-    "reading": true,
-    "voice-setting": true,
-    "mic-menu": true,
-    "recording": true,
-    "phone": true,
-    "phone-reading": true,
-    "phone-paired": true,
-    "not-set-up": true,
-    "maybe-charged": true,
-    "busy": true,
-    "refused": true,
-    "not-here": true,
-    "account-on-card": true,
-    "allow-stays": true,
-    "maybe-charged-text": true
-   },
-   "t": 1797205427462,
-   "v": "yes",
-   "seconds": 103,
-   "theme": "golden-sunbreak"
+   "t": 1797733875013
   },
   "WA-behind": {
    "ok": {
@@ -85,143 +40,42 @@
     "b4": true,
     "b5": true,
     "b6": true,
-    "b7": true,
-    "b8": true
+    "b7": true
    },
-   "t": 1797205445398,
-   "v": "yes",
-   "seconds": 18,
-   "theme": "golden-sunbreak"
-  },
-  "WA-changed": {
-   "ok": {
-    "c1": true,
-    "c2": true,
-    "c3": true,
-    "c5": true,
-    "c4": true,
-    "c6": true,
-    "c7": true,
-    "c9": true,
-    "c10": true,
-    "c8": true,
-    "c11": true,
-    "c12": true,
-    "c13": true,
-    "c14": true,
-    "c15": true,
-    "c16": true,
-    "c17": true,
-    "c18": true,
-    "c19": true,
-    "c20": true,
-    "c21": true,
-    "c22": true,
-    "c23": true,
-    "c24": true
-   },
-   "t": 1797205505754,
-   "v": "yes",
-   "seconds": 30,
-   "theme": "golden-sunbreak"
+   "t": 1797733875013
   },
   "WA-choices": {
    "ok": {
     "one-reading": true,
     "skip-code": true,
-    "voice-size": true,
     "no-rows-label": true,
-    "limit-scope": true,
     "cost-currency": true,
-    "phone-stop": true,
-    "phone-cap": true,
-    "phone-save": true,
-    "limit-keep": true,
-    "ra-everyone": true,
-    "sound-continues": true,
-    "under-one": true,
-    "no-voice-on-card": true,
-    "no-seek": true,
-    "phone-pause": true,
-    "cloud-resume": true,
-    "paired-none": true
+    "limit-scope": true
    },
-   "t": 1797205505754,
-   "v": "yes",
-   "seconds": 30,
-   "theme": "golden-sunbreak"
+   "t": 1797733875013
   },
-  "WA-found": {
-   "ok": {
-    "f1": true,
-    "f2": true,
-    "f3": true,
-    "f4": true,
-    "f5": true,
-    "f6": true,
-    "f7": true,
-    "f9": true,
-    "f8": true,
-    "f10": true,
-    "f11": true,
-    "f12": true,
-    "f13": true
-   },
-   "t": 1797205515004,
-   "v": "yes",
-   "seconds": 9,
-   "theme": "golden-sunbreak"
-  },
-  "Q-a-rec-folder": {
+  "Q-a-voice-layout": {
+   "note": "this should just be a sinlge dropdown, with each voice as its own row \"youcoded basic tts\" \"local model - kokoro whatever\" \"apple services tts\" or whatver. not a separate voice dropdown. also get rid of the \"remove voice\" and \"play a sample\" button, and drop all of the second-level light gray copy to a single line under the dropdown. each selectable voice should have its own play button that plays a sample, and playing a different one should interrupt/stop the first. ",
+   "t": 1797734102894,
    "v": "pick",
-   "pick": "app-folder",
-   "t": 1797205611652,
-   "seconds": 24,
-   "theme": "golden-sunbreak"
+   "pick": "dropdown",
+   "seconds": 114,
+   "theme": "youcoded"
   },
-  "Q-a-openai-voice": {
+  "Q-a-basic-engine": {
    "v": "pick",
-   "pick": "keep",
-   "t": 1797205611652,
-   "seconds": 24,
-   "theme": "golden-sunbreak"
-  },
-  "Q-a-voice-hints": {
-   "v": "pick",
-   "t": 1797205611652,
-   "note": "",
-   "pick": "keep",
-   "seconds": 24,
-   "theme": "golden-sunbreak"
-  },
-  "Q-a-retry": {
-   "v": "pick",
-   "pick": "none",
-   "t": 1797205611652,
-   "seconds": 24,
-   "theme": "golden-sunbreak"
-  },
-  "WA-checks": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 10,
-   "theme": "golden-sunbreak",
-   "t": 1797205630699
-  },
-  "WA-left": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 10,
-   "theme": "golden-sunbreak",
-   "t": 1797205630699
+   "pick": "espeak",
+   "t": 1797734102894,
+   "seconds": 114,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-13T18:06:36Z",
+  "at": "2026-12-20T01:53:17Z",
   "branch": "session/267-media-creation",
-  "commit": "af06d27523717b24bab43b2d137a82b4dcf2a4cb",
-  "spec_sha256": "45fab3994ff2793e84b49d1968871fbdf1aec9914712f93b65f1d52e291506f3",
-  "spec_dirty": true,
+  "commit": "dc450012717aba66f06a9d217118cbd33b6c3eac",
+  "spec_sha256": "07b917aed07676bec1cdc3feac439592c6452ed88a7a51dea31b1b28aecb7d6f",
+  "spec_dirty": false,
   "ids": [
    "U-order",
    "U-chat-only",
@@ -286,10 +140,52 @@
    "Q-a-voice-hints",
    "Q-a-retry",
    "WA-checks",
-   "WA-left"
+   "WA-left",
+   "Q-a-voice-layout",
+   "Q-a-basic-engine"
   ]
  },
- "pageNotes": {
-  "PA-checks": "need you to launch the app for me if im gonna try it"
+ "carried": {
+  "WA-asked": [
+   "all-together",
+   "any-chat",
+   "ask-first",
+   "studio",
+   "full-auto",
+   "allow-chat",
+   "limit",
+   "limit-words",
+   "label",
+   "chatgpt",
+   "claude-code-none",
+   "native-card",
+   "full-size",
+   "picture-menu",
+   "video",
+   "same-buttons",
+   "sound",
+   "read-menu",
+   "reading-chip",
+   "recording-models",
+   "services",
+   "price",
+   "no-comfy"
+  ],
+  "WA-behind": [
+   "b1",
+   "b2",
+   "b3",
+   "b4",
+   "b5",
+   "b6",
+   "b7"
+  ],
+  "WA-choices": [
+   "one-reading",
+   "skip-code",
+   "no-rows-label",
+   "cost-currency",
+   "limit-scope"
+  ]
  }
 }
