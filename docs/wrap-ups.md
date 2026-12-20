@@ -1696,3 +1696,11 @@ recurred — the repetition is the data.
 - `shoot --check <name>` ignored the name and opened all 775 screens, so a recheck of one screen ran for 10 min on a loaded machine → applied: names narrow `--check`.
 - Passed the workspace root to `verify.sh`, which wants the app checkout; it stopped with exit 2 but the background wrapper reported success → dropped: the message was clear once read.
 - deleted/merged: the finished count on both chips and its wording in tooltips and popups.
+
+## 2026-12-19 — iPhone app: final user-flow sweep, fixes, merge (session/89-iphone-app: youcoded#861, wecoded-marketplace#140, youcoded-admin#34)
+- I relayed a helper's claim ("new chats start on a random model per phone") to Destin without reading the code; it was wrong (saved default, then last model, then first catalog row only on a fresh install) → dropped: same lesson as 12-19 fix-github-failures (read the proof before telling him); not mechanically checkable.
+- Three fixer helpers each ran `verify.sh` at once and drove load past 300; runs timed out → card: #371 (a lock in `verify.sh` executes; a brief only asks).
+- `shoot --check` missed `page-kit-pieces#menu-open` under load again (passed alone 3×) → RECURRED: noted on card #196.
+- The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
+- Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
+- deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.

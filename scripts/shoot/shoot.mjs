@@ -69,6 +69,9 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--check') opt.check = true;
   else if (a === '--fresh') opt.fresh = true;
   else if (a === '--page') opt.page = true;
+  // WHY (phone-page-surface review, 2026-12-14): one theme in each of the app's three layouts (Settings → Appearance →
+  // Layout: default = Framed, floating = Floating bars, float = Minimalist); the workbench seeds the user's own choice.
+  else if (a === '--layout') opt.layout = next();
   else if (a === '-h' || a === '--help') { console.log(readHelp()); process.exit(0); }
   else if (a.startsWith('--')) die(`unknown option ${a} (see shoot --help)`);
   // WHY (submit-ticket friction, proposal 17): a zsh variable holding several names arrives as
@@ -233,6 +236,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     // WHY: use the renderer's explicit workbench theme route as well as the storage mirror;
     // a capture must not be labelled Dark/Halftone while actually showing Light.
     q.set('theme', theme);
+    if (opt.layout) q.set('layout', opt.layout);
     // WHY (2026-11-10, card #146): a desktop window now remembers its chat in sessionStorage so a reload reopens it.
     // This tab is reused for every screen, so the chat the PREVIOUS screen left selected would be restored on the next
     // one, and that screen's opener would find its own chat (or project) not showing. A person opening a screen gets
