@@ -11,8 +11,8 @@ why: After YouCoded restarts itself on Linux (Restart to update, or a setting th
 work: session/370-linux-restart-password
 ---
 Progress
-Done: Fix built, independently reviewed twice and checked (session/370-linux-restart-password, app commit 923001115). Linux restarts go through our own waiting helper (desktop/src/main/linux-relaunch.ts) instead of Electron's app.relaunch() (electron/electron#55528, open). Also fixes AppImage copies never reopening after a restart. Tested with small packaged apps on Electron 44.10.0 through simulated updates: installed, AppImage, AppImage run unpacked. Not run: the full YouCoded app, real .deb/.rpm installs. One-time notice dropped by Destin 2026-12-19. Review: docs/active/reviews/2026-12-19-linux-restart-password-code-review.md (workspace branch).
-Next: Destin's word to merge. Release notes need one line: 'On Linux, quit and reopen YouCoded once after this update.' AppImage users on an older version will also have to reopen by hand after that one update.
+Done: Merged in itsdestin/youcoded#859 (0d511e520). Linux restarts go through our own waiting helper (desktop/src/main/linux-relaunch.ts) instead of Electron's app.relaunch() (electron/electron#55528, open). Also fixes AppImage copies never reopening after a restart. GitHub's Windows, Mac, Linux and Android checks passed before the merge; tested with small packaged apps through simulated updates. Not run: the full YouCoded app, real .deb/.rpm installs. Review: docs/archive/reviews/2026-12-19-linux-restart-password-code-review.md.
+Next: Nothing to build. When Electron ships a fix for #55528, linux-relaunch.ts can be dropped only if it also reopens AppImages.
 Blocked: nothing.
 
 Chats
