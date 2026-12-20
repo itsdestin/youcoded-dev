@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, mkdirSync, writeFileSync, rmSync } from 'node:fs';
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execFileSync, spawnSync } from 'node:child_process';
+import { execFileSync, spawn, spawnSync } from 'node:child_process';
 
 // WHY: with pipefail, grep -q can close a large changed-file pipe early and
 // make printf fail with SIGPIPE. That silently dropped the screen gate while
@@ -146,6 +146,46 @@ test('the rerun verdict names real failures and load-sensitive ones, and never c
     'passed when rerun alone — load-sensitive, STILL TO FIX (a busy machine breaks it): tests/b.test.ts',
   ]);
   assert.deepEqual(verdict('nothing parsable', ''), ['could not tell which test files failed — read the full log']);
+});
+
+// Review, 2026-12-19: these build into the app's pages but were missing from the first list, so --final would
+// have recorded a pass with no screen opened.
+test('--final opens every screen for anything that can reach the built app, and not for tests or notes', { skip: process.platform === 'win32' }, () => {
+  const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
+  for (const [file, want] of [['src/main/sync-error-classifier.ts', true], ['postcss.config.js', true], ['tests/journeys/a.json', true], ['tests/a.test.ts', false], ['docs/a.md', false]]) {
+    const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-screens-'));
+    try {
+      execFileSync('git', ['init', '-q', root]);
+      mkdirSync(join(root, 'desktop/node_modules'), { recursive: true });
+      execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'Fixture']);
+      mkdirSync(join(root, 'desktop', file, '..'), { recursive: true }); writeFileSync(join(root, 'desktop', file), '');
+      const out = execFileSync('bash', [script, root, '--base', 'HEAD', '--dry-run', '--final'], { encoding: 'utf8' });
+      assert.equal(/shoot\.mjs --check/.test(out), want, file);
+    } finally { rmSync(root, { recursive: true, force: true, maxRetries: 3 }); }
+  }
+});
+
+test('cutting a run off stops its checks and everything they started', { skip: process.platform !== 'linux' }, async () => {
+  const root = mkdtempSync(join(tmpdir(), 'youcoded-verify-cut-'));
+  const script = fileURLToPath(new URL('./verify.sh', import.meta.url));
+  const alive = (pid) => { try { return !/^State:\s+Z/m.test(readFileSync(`/proc/${pid}/status`, 'utf8')); } catch { return false; } };
+  let p = null;
+  const until = async (f) => { for (let i = 0; i < 600; i++) { if (f()) return; await new Promise((r) => setTimeout(r, 50)); } throw new Error('timed out'); };
+  try {
+    execFileSync('git', ['init', '-q', root]);
+    mkdirSync(join(root, 'desktop/node_modules'), { recursive: true }); mkdirSync(join(root, 'bin'));
+    execFileSync('git', ['-C', root, '-c', 'user.name=Test', '-c', 'user.email=test@example.invalid', 'commit', '--allow-empty', '-qm', 'Fixture']);
+    // A stand-in npm whose helper is a grandchild, as the real one's is.
+    writeFileSync(join(root, 'bin/npm'), `#!/bin/bash\n(sleep 300 & echo $! >> ${root}/pids; wait)\n`, { mode: 0o755 });
+    writeFileSync(join(root, 'bin/npx'), '#!/bin/bash\nexit 0\n', { mode: 0o755 });
+    p = spawn('bash', [script, root, '--base', 'HEAD'], { env: { ...process.env, PATH: `${join(root, 'bin')}:${process.env.PATH}` }, stdio: 'ignore' });
+    const ended = new Promise((r) => p.on('close', r));
+    await until(() => existsSync(join(root, 'pids')) && readFileSync(join(root, 'pids'), 'utf8').trim().split('\n').length >= 2); // knip and lint
+    p.kill('SIGTERM');
+    assert.equal(await ended, 143);
+    await until(() => readFileSync(join(root, 'pids'), 'utf8').trim().split('\n').every((x) => !alive(Number(x))));
+  } finally {
+    if (p?.exitCode === null) p.kill('SIGTERM'); rmSync(root, { recursive: true, force: true, maxRetries: 3 }); }
 });
 
 test('the screens and click paths to retry are read from their logs', () => {

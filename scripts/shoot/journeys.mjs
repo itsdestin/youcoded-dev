@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url';
 import { ensureBuild, openPool, poolSize, resolveCheckout, runQueue, serve } from './engine.mjs';
 import { makeDriver, openApp, stepText } from './driver.mjs';
 import { inPage, listLayers } from './explore-page.mjs';
-import { NO_RESULT, openGate, overloadGuard } from './check-gate.mjs';
+import { NO_RESULT, NO_RESULT_SAY, openGate, overloadGuard } from './check-gate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
@@ -96,5 +96,5 @@ for (const r of bad) {
 }
 console.log(`\njourneys: ${results.length - bad.length}/${results.length} passed in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
 gate.finish({ ok: !bad.length, overloaded: guard.overloaded, count: `${results.length} click paths` });
-if (guard.overloaded) { console.log('NO RESULT: the computer was too busy to answer. Run it again when it is quieter.'); process.exit(NO_RESULT); }
+if (guard.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
 process.exit(bad.length ? 1 : 0);

@@ -45,6 +45,15 @@ test('stopping the holder politely also stops the command it started', { skip },
   await until(() => { try { process.kill(pid, 0); return false; } catch { return true; } });
 }));
 
+test('the next job starts only when a slow-to-stop one is really gone', { skip }, () => inDir(async (dir) => {
+  const p = job('stubborn', `trap 'sleep 1; echo gone >> ${dir}/log; exit' TERM; echo $$ > ${dir}/pid; while :; do sleep 0.05; done`);
+  await until(() => existsSync(join(dir, 'pid')));
+  const next = job('next', `echo next >> ${dir}/log`);
+  await until(() => /waiting its turn/.test(next.out));
+  p.kill('SIGTERM'); assert.equal(await p.done, 143); assert.equal(await next.done, 0);
+  assert.equal(readFileSync(join(dir, 'log'), 'utf8'), 'gone\nnext\n');
+}));
+
 test('the command\'s own exit code comes back', { skip }, () => inDir(async () => { assert.equal(await job('f', 'exit 7').done, 7); }));
 
 test('a child of the holder shares its turn instead of waiting for itself', { skip }, () => inDir(async () => {

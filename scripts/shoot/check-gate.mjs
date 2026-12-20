@@ -1,6 +1,7 @@
 // What stands between `shoot`/`journeys` and the browsers: reuse a pass, wait for a turn, and
 // give up early when the computer is too busy to answer. Kept out of shoot.mjs so that file changes little.
 // Plan: docs/active/plans/2026-12-19-lighter-checks.md.
+import { cpus, loadavg } from 'node:os';
 import { basename, dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { NO_RESULT, takeTurn } from '../lib/heavy-line.mjs';
@@ -14,13 +15,17 @@ const TIMED_OUT = /timed out|did not start within|gave no answer|never opened wi
 /** Wraps a queue's work: once 20 of the last 30 results are timeouts, the rest are not tried.
  *  WHY (2026-12-19): overloaded runs ground on through 500-700 timeouts for up to 4 hours, adding
  *  to the very load that was failing them, and then read like hundreds of broken screens. */
-export function overloadGuard(work, { last = 30, limit = 20, log = console.error } = {}) {
+/** More than 1.5 jobs queued per processor thread. */
+const machineBusy = () => loadavg()[0] > cpus().length * 1.5;
+/* WHY timeouts alone are not enough: a change that stops the app opening times out on every screen too,
+ * and must FAIL. So a run is called overloaded only when the computer measurably is. */
+export function overloadGuard(work, { last = 30, limit = 20, log = console.error, busy = machineBusy } = {}) {
   const recent = []; const state = { overloaded: false };
   state.work = async (tab, job) => {
     if (state.overloaded) return { name: job.screen?.name ?? String(job), theme: job.theme, ok: false, reason: 'not tried: the computer is overloaded', ms: 0, errors: [] };
     const r = await work(tab, job);
     recent.push(!r.ok && TIMED_OUT.test(r.reason ?? r.why ?? '')); if (recent.length > last) recent.shift();
-    if (!state.overloaded && recent.filter(Boolean).length >= limit) { state.overloaded = true; log(`[shoot] ${limit} of the last ${recent.length} timed out: the computer is overloaded, stopping. This is NO RESULT, not a fault in the code.`); }
+    if (!state.overloaded && recent.filter(Boolean).length >= limit && busy()) { state.overloaded = true; log(`[shoot] ${limit} of the last ${recent.length} timed out while the computer is overloaded: stopping, NO RESULT. Last reason: ${r.reason ?? r.why}`); }
     return r;
   };
   return state;
@@ -40,9 +45,9 @@ export function thumbsAlike(a, b, share) {
  * One check run. `kind` null = ordinary pictures: never reused, but a big job still waits.
  *   const gate = await openGate({...}); if (gate.reused) …; …; gate.finish({ ok, overloaded, count });
  */
-export async function openGate({ kind = null, label, heavy, dist, checkout, journeys = null, fresh = false, onAbandon = () => {} }) {
+export async function openGate({ kind = null, label, heavy, dist, checkout, journeys = null, options = '', fresh = false, onAbandon = () => {} }) {
   const t0 = Date.now();
-  const key = () => screensKey({ dist, checkout, journeys });
+  const key = () => screensKey({ dist, checkout, journeys, options });
   const before = kind ? key() : null;
   const look = () => {
     const hit = kind && !fresh ? readPass(kind, before) : null;
@@ -64,4 +69,6 @@ export async function openGate({ kind = null, label, heavy, dist, checkout, jour
     },
   };
 }
+/** Said when a run stopped early. It must not promise the code is fine: a broken app on a busy computer looks the same. */
+export const NO_RESULT_SAY = 'NO RESULT: too many screens timed out on an overloaded computer to tell whether the code is at fault. Run it again when it is quieter; if it repeats, check one screen alone by name.';
 export { NO_RESULT };

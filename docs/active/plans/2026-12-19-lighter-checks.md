@@ -162,3 +162,21 @@ Still unproven: identical builds (step 0), the unreliable screen's cause (step 1
 
 - Build steps 0-6. Step 7 (the merge block) stays off; ask him again once the new checks have been seen working.
 - Sessions may open **draft** pull requests without asking. Merging needs his approval exactly as before.
+
+## As built (2026-12-19)
+
+Built on `session/lighter-checks`, except step 7 (the merge lock), which stays off until Destin decides.
+What differs from the text above:
+
+- **Step 1 dropped.** `session/test-suite-rethink` already fixes the unreliable Pages menu screen. Until it lands,
+  a full screen check on master fails on that one screen, so no full screen pass can be saved. Both branches edit
+  `shoot.mjs` and `docs/MAP.md`: when they meet, the overload guard must also wrap that branch's retry.
+- The photo build (about 5 s) happens before the turn, because the saved-pass key is made from it.
+- Click paths take their own turn. Related tests are capped at a quarter of the threads, not queued.
+- `--status` dropped: the final record and a close-out warning do that job until there is a lock.
+- **Found while building:** comparing the finished pictures for look-alikes took 335 of 979 s on one core; it now
+  stops at the first difference that settles a pair, with the same answer. A cut-off run now stops everything it started.
+- **Changed by the code review:** timeouts count as "overloaded" only when the computer measurably is, so an app
+  that will not open still FAILS; `--final` opens the screens for any change under `desktop/` except tests and notes;
+  a saved pass also depends on window size and theme; a check that crashes without naming anything is rerun whole
+  by `--retry-failed`; the next heavy job starts only when the last one is really gone.

@@ -362,7 +362,7 @@ const open = new Set(); let cleanupInstalled = false;
 function stopBrowsersOnExit(record) {
   open.add(record);
   if (cleanupInstalled) return; cleanupInstalled = true;
-  process.on('exit', () => { for (const r of open) if (existsSync(r.file)) for (const { pid } of r.browsers) { try { process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } });
+  process.on('exit', () => { for (const r of open) if (existsSync(r.file)) for (const { pid, profile } of r.browsers) { try { if (readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes(profile)) process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } });
   // Node skips 'exit' when a signal ends it by default, so turn the signals into an ordinary exit.
   for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.once(sig, () => process.exit(code));
 }
@@ -386,7 +386,7 @@ export async function openPool({ tabs, browsers, width = 1440, height = 900 }) {
   const pool = await Promise.all(Array.from({ length: tabs }, (_, i) => privateTab(bs[i % bs.length])));
   return {
     tabs: pool,
-    close() { for (const b of bs) b.close(); rmSync(record.file, { force: true }); },
+    close() { for (const b of bs) b.close(); open.delete(record); rmSync(record.file, { force: true }); },
   };
 }
 

@@ -317,26 +317,31 @@ fi
 # afterwards. Interleaving their stdout would make the output unreadable.
 LOGDIR="$(mktemp -d)"
 
-# Anything that can change what a screen shows. Wider than src/renderer alone, because an unneeded
+# Anything that can change what a screen shows. Deliberately wide, because an unneeded
 # screen check now costs seconds: an identical built app reuses its saved pass.
-SCREEN_RE='^desktop/(src/(renderer|shared|main/office)/|public/|tests/journeys/|index\.html|vite\.config\.ts|package(-lock)?\.json|office-pin\.json|scripts/office-workbench-server\.mjs)'
+# So: everything under desktop/ except tests (click paths do count) and documents. A list of "renderer" files
+# missed real inputs (the app's pages import a few src/main files; postcss.config.js), and a miss here would
+# record a final pass for screens nobody opened.
+SCREEN_RE='^desktop/(tests/journeys/|([^t]|t[^e]|te[^s]|tes[^t]|test[^s]|tests[^/]).*)'
 SCREENS_CHANGED=0
-printf '%s\n' "${CHANGED[@]:-}" | grep -E "$SCREEN_RE" >/dev/null && SCREENS_CHANGED=1
+printf '%s\n' "${CHANGED[@]:-}" | grep -E "$SCREEN_RE" | grep -v '\.md$' >/dev/null && SCREENS_CHANGED=1
 # Documents only: GitHub runs no tests for such a change, and that is right.
 DOCS_ONLY=()
 [[ ${#CHANGED[@]} -eq 0 && ${#OUTSIDE[@]} -gt 0 ]] && ! printf '%s\n' "${OUTSIDE[@]}" | grep -v '^docs/' >/dev/null && DOCS_ONLY=(--docs-only)
 
 # --retry-failed: what the last run of THIS checkout failed, from the list it left beside its logs.
-RETRY_TESTS=(); RETRY_JOURNEYS=()
+RETRY_TESTS=(); RETRY_JOURNEYS=(); RETRY_ALL=" "
 if [[ $RETRY -eq 1 ]]; then
   LAST=""
   while IFS= read -r d; do [[ "$(cat "$d/checkout" 2>/dev/null)" == "$CHECKOUT" ]] && { LAST="$d"; break; }; done < <(ls -1dt "$ROOT"/scratch/verify-*/ 2>/dev/null)
   if [[ -z "$LAST" ]]; then echo "error: no earlier run of $CHECKOUT to retry — run verify.sh first" >&2; exit 2; fi
   while IFS=$'\t' read -r kind name; do
+    # "*" = that check failed or gave no result without naming anything, so all of it runs again.
+    [[ "$name" == '*' ]] && { RETRY_ALL+="$kind "; continue; }
     case "$kind" in tests) RETRY_TESTS+=("$name") ;; screens) SCREEN_NAMES+=("$name") ;; journeys) RETRY_JOURNEYS+=("$name") ;; esac
   done < <(cat "${LAST%/}/failed.tsv" 2>/dev/null)
-  REL=("${RETRY_TESTS[@]}")
-  echo "retrying from ${LAST%/}: ${#RETRY_TESTS[@]} test file(s), ${#SCREEN_NAMES[@]} screen(s), ${#RETRY_JOURNEYS[@]} click path(s); quick checks always run"
+  if [[ "$RETRY_ALL" == *" tests "* ]]; then RETRY_TESTS=(); else REL=("${RETRY_TESTS[@]}"); fi
+  echo "retrying from ${LAST%/}: ${#RETRY_TESTS[@]} test file(s), ${#SCREEN_NAMES[@]} screen(s), ${#RETRY_JOURNEYS[@]} click path(s)$([[ "$RETRY_ALL" != ' ' ]] && echo "; in full:$RETRY_ALL"); quick checks always run"
 fi
 # The machine's load when the checks start and when they end, said in the summary.
 # WHY (close-session friction, proposal 18): a load failure read as a code failure until someone
@@ -357,7 +362,10 @@ trap 'rm -rf "$LOGDIR"' EXIT
 declare -A PID LABEL
 # Cut off (a timeout, a closed session)? Stop the checks too. WHY (2026-12-19): they used to carry on
 # unseen — a screen check left running after an outage was a large part of one overload.
-stop_all() { [[ ${#PID[@]} -gt 0 ]] && kill "${PID[@]}" 2>/dev/null; exit "$1"; }
+# The whole family, listed before anything is signalled: npx and bash start helpers that do not stop
+# when their parent does (a code scan of this session's outlived its run by minutes).
+family() { local p; for p in "$@"; do echo "$p"; family $(pgrep -P "$p" 2>/dev/null); done; }
+stop_all() { local all=(); [[ ${#PID[@]} -gt 0 ]] && all=($(family "${PID[@]}")); [[ ${#all[@]} -gt 0 ]] && kill "${all[@]}" 2>/dev/null; exit "$1"; }
 trap 'stop_all 143' TERM; trap 'stop_all 130' INT; trap 'stop_all 129' HUP
 start() { # start <key> <label> <cmd...>
   local key="$1" label="$2"; shift 2
@@ -397,7 +405,7 @@ if [[ $DRY -eq 1 ]]; then
   if [[ $RUN_FULL -eq 1 ]]; then
     echo "  npx vitest run"
   elif [[ ${#REL[@]} -gt 0 ]]; then
-    printf '  npx vitest %s --run --maxWorkers=%s%s\n' "$([[ $RETRY -eq 1 ]] && echo run || echo related)" "$WORKERS" "$(printf ' %s' "${REL[@]}")"
+    printf '  npx vitest %s --run --maxWorkers=%s%s\n' "$([[ ${#RETRY_TESTS[@]} -gt 0 ]] && echo run || echo related)" "$WORKERS" "$(printf ' %s' "${REL[@]}")"
   fi
   [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]] && echo "  node scripts/hygiene-check.mjs (stale notes)"
   echo "  bash $ROOT/scripts/ast-grep/check.sh $DESKTOP/src"
@@ -444,7 +452,7 @@ fi
 
 if [[ $RUN_FULL -eq 1 ]]; then
   start tests "tests (full suite, here)" node "$ROOT/scripts/lib/heavy-line.mjs" run --label "full tests" -- npx vitest run
-elif [[ $RETRY -eq 1 && ${#REL[@]} -gt 0 ]]; then
+elif [[ ${#RETRY_TESTS[@]} -gt 0 ]]; then
   start tests "tests (only what failed last time)" npx vitest run --maxWorkers="$WORKERS" "${REL[@]}"
 elif [[ ${#REL[@]} -gt 0 ]]; then
   start tests "tests (related)" npx vitest related --run --maxWorkers="$WORKERS" "${REL[@]}"
@@ -477,13 +485,17 @@ start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" 
 # Only in --final (or for the screens named with --screens): see the two modes at the top.
 HAVE_SCREENS=0
 [[ -f "$DESKTOP/src/renderer/dev/workbench/screens/index.ts" ]] && command -v google-chrome-stable >/dev/null 2>&1 && HAVE_SCREENS=1
-if [[ $HAVE_SCREENS -eq 1 && $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ]]; then
+WANT_SCREENS=""
+if [[ $FINAL -eq 1 ]]; then [[ $SCREENS_CHANGED -eq 1 ]] && WANT_SCREENS=all
+elif [[ "$RETRY_ALL" == *" screens "* ]]; then WANT_SCREENS=all
+elif [[ ${#SCREEN_NAMES[@]} -gt 0 ]]; then WANT_SCREENS=named; fi
+if [[ -n "$WANT_SCREENS" && $HAVE_SCREENS -eq 0 ]]; then
+  # Was a silent skip; an answer must never hide a check it could not do.
+  start screens "screens open (shoot --check)" bash -c 'echo "cannot check screens here: Chrome, or the list of screens in this checkout, is missing"; exit 3'
+elif [[ "$WANT_SCREENS" == all ]]; then
   start screens "every screen opens (shoot --check)" node "$ROOT/scripts/shoot/shoot.mjs" --check "${FRESH[@]}" --worktree "$CHECKOUT" --out "$LOGDIR/shoot"
-elif [[ $HAVE_SCREENS -eq 1 && $FINAL -eq 0 && ${#SCREEN_NAMES[@]} -gt 0 ]]; then
+elif [[ "$WANT_SCREENS" == named ]]; then
   start screens "named screens open (${#SCREEN_NAMES[@]}, NOT every screen)" node "$ROOT/scripts/shoot/shoot.mjs" --check "${SCREEN_NAMES[@]}" --worktree "$CHECKOUT" --out "$LOGDIR/shoot"
-elif [[ $HAVE_SCREENS -eq 0 && $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ]]; then
-  # Was a silent skip; a final answer must never hide a check it could not do.
-  start screens "every screen opens (shoot --check)" bash -c 'echo "cannot check screens here: Chrome or this checkout'"'"'s screen list is missing"; exit 3'
 fi
 
 # Journeys: the saved paths through the app (desktop/tests/journeys/) — first conversation,
@@ -492,8 +504,11 @@ fi
 # (Destin, 2026-09-26, choosing this over a manual list). ~8 s. A renamed button fails one with
 # the step and label named; fix that line in the journey in the same change.
 if [[ -d "$DESKTOP/tests/journeys" ]] \
-  && [[ ( $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ) || ${#RETRY_JOURNEYS[@]} -gt 0 ]] \
-  && command -v google-chrome-stable >/dev/null 2>&1; then
+  && [[ ( $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ) || ${#RETRY_JOURNEYS[@]} -gt 0 || "$RETRY_ALL" == *" journeys "* ]] \
+  && ! command -v google-chrome-stable >/dev/null 2>&1; then
+  start journeys "journeys (click paths)" bash -c 'echo "cannot try the click paths here: Chrome is missing"; exit 75'
+elif [[ -d "$DESKTOP/tests/journeys" ]] \
+  && [[ ( $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ) || ${#RETRY_JOURNEYS[@]} -gt 0 || "$RETRY_ALL" == *" journeys "* ]]; then
   start journeys "journeys (click paths)" node "$ROOT/scripts/shoot/journeys.mjs" "${RETRY_JOURNEYS[@]}" "${FRESH[@]}" --worktree "$CHECKOUT"
 fi
 
@@ -529,6 +544,7 @@ for key in types testtypes knip lint design invariants silentcatch hygiene tests
   # Say who is ahead while a heavy check waits; its own log is not shown until it ends.
   case "$key" in tests|journeys|screens) tail -n +1 -s 2 -f --pid="${PID[$key]}" "$LOGDIR/$key.log" 2>/dev/null | grep --line-buffered '^\[line\]' & ;; esac
   wait "${PID[$key]}"; rc=$?
+  unset "PID[$key]"   # finished: its number may be reused, so a later cut-off must not signal it
   [[ -n "$KEEP" ]] && cp "$LOGDIR/$key.log" "$KEEP/$key.log" 2>/dev/null
   if [[ $rc -eq 0 ]]; then
     printf 'PASS  %s\n' "${LABEL[$key]}"
@@ -536,6 +552,7 @@ for key in types testtypes knip lint design invariants silentcatch hygiene tests
   elif [[ ( $rc -eq 3 && $key =~ ^(github|screens)$ ) || ( $rc -eq 75 && $key =~ ^(tests|screens|journeys)$ ) ]]; then
     # Neither a pass nor a fault in the code: overloaded, stopped, or GitHub has no answer yet.
     UNPROVEN=$((UNPROVEN + 1))
+    [[ -n "$KEEP" && "$key" != github ]] && printf '%s\t*\n' "$key" >>"$KEEP/failed.tsv"
     printf 'NO RESULT  %s\n' "${LABEL[$key]}"; tail -4 "$LOGDIR/$key.log" | sed 's/^/      /'
   else
     FAILED=$((FAILED + 1))
@@ -545,7 +562,11 @@ for key in types testtypes knip lint design invariants silentcatch hygiene tests
     sed 's/^/      /' "$LOGDIR/$key.log" | tail -25
     FAILED_KEYS+=("$key")
     case "$key" in tests) what=files ;; screens|journeys) what=$key ;; *) what="" ;; esac
-    [[ -n "$KEEP" && -n "$what" ]] && node "$ROOT/scripts/lib/verify-rerun.mjs" "$what" "$LOGDIR/$key.log" 2>/dev/null | sed '/^$/d' | sed "s#^#$key\t#" >>"$KEEP/failed.tsv"
+    if [[ -n "$KEEP" && -n "$what" ]]; then
+      names="$(node "$ROOT/scripts/lib/verify-rerun.mjs" "$what" "$LOGDIR/$key.log" 2>/dev/null | sed '/^$/d')"
+      # A crash names nothing: "*" makes --retry-failed run the whole check, not quietly skip it.
+      printf '%s\n' "${names:-*}" | sed "s#^#$key\t#" >>"$KEEP/failed.tsv"
+    fi
     # A failed test run: rerun just its failed files, alone, and say what that showed
     # (scripts/lib/verify-rerun.mjs). The check stays FAILED either way.
     if [[ $key == tests ]]; then

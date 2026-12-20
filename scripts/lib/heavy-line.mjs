@@ -88,16 +88,17 @@ export async function takeTurn({ label, session = path.basename(process.cwd()), 
     save();
   } finally { desk.release(); }
 
-  let slot = null, released = false, lastProgress = Date.now();
+  let slot = null, released = false, abandoned = false, lastProgress = Date.now();
   const release = () => { if (released) return; released = true; clearInterval(watch); fs.rmSync(file, { force: true }); slot?.release(); };
-  const abandon = (why) => { if (released) return; log(`stopping "${label}": ${why}`); release(); onAbandon(why); };
+  // The turn is given up only once onAbandon is done, so the next job never starts beside a dying one.
+  const abandon = async (why) => { if (released || abandoned) return; abandoned = true; log(`stopping "${label}": ${why}`); try { await onAbandon(why); } finally { release(); } };
   const watch = setInterval(() => {
     if (owner && !recordAlive(owner)) abandon('the session that started it is gone');
     else if (slot && Date.now() - lastProgress > stallMs) abandon(`no progress for ${mins(stallMs)}`);
   }, watchMs);
 
   const t0 = Date.now(); let saidAt = 0, noOwnerSince = 0;
-  while (!released) {
+  while (!released && !abandoned) {
     const ahead = tickets(dir).filter((t) => t.number < number);
     if (!ahead.length) {
       // maxAge Infinity: only a DEAD holder is replaced, however long a living one takes.
@@ -116,7 +117,7 @@ export async function takeTurn({ label, session = path.basename(process.cwd()), 
     }
     await sleep(pollMs);
   }
-  if (released) return none({ abandoned: true });
+  if (released || abandoned) { slot?.release(); return none({ abandoned: true }); }
   mine.running = true; mine.startedAt = Date.now(); lastProgress = Date.now(); save();
   const waitedMs = Date.now() - t0;
   if (saidAt && waitedMs > 2000) log(`"${label}" starts now, after waiting ${mins(waitedMs)}`);
@@ -124,16 +125,20 @@ export async function takeTurn({ label, session = path.basename(process.cwd()), 
 }
 
 async function runCommand(label, argv) {
-  let child = null;
+  let child = null, closed = Promise.resolve();
   // The command gets its own process group, so stopping it stops everything it started.
   const stop = (signal) => { if (child?.pid) try { process.kill(-child.pid, signal); } catch { /* gone */ } };
-  const turn = await takeTurn({ label, onAbandon: () => { stop('SIGTERM'); setTimeout(() => { stop('SIGKILL'); process.exit(NO_RESULT); }, 3000); } });
+  // Ask it to stop, insist after 3 s, and return only when it is really gone.
+  const end = async () => { stop('SIGTERM'); const t = setTimeout(() => stop('SIGKILL'), 3000); await closed; clearTimeout(t); };
+  const turn = await takeTurn({ label, onAbandon: async () => { await end(); process.exitCode = NO_RESULT; } });
   if (turn.abandoned) return;
   child = spawn(argv[0], argv.slice(1), { detached: true, stdio: ['ignore', 'pipe', 'pipe'], env: { ...process.env, ...turn.env } });
+  closed = new Promise((r) => { child.on('close', r); child.on('error', r); });
+  let stopping = false;
   for (const name of ['stdout', 'stderr']) child[name].on('data', (d) => { turn.progress(); process[name].write(d); });
-  for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.once(sig, () => { stop('SIGTERM'); turn.release(); process.exit(code); });
+  for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.on(sig, async () => { if (stopping) return; stopping = true; await end(); turn.release(); process.exit(code); });
   child.on('error', (e) => { turn.release(); console.error(`heavy-line: ${e.message}`); process.exit(127); });
-  child.on('close', (code, signal) => { turn.release(); process.exitCode = signal ? NO_RESULT : code; });
+  child.on('close', (code, signal) => { if (stopping) return; turn.release(); process.exitCode ??= signal ? NO_RESULT : code; });
 }
 
 if (process.argv[1] && fs.realpathSync(process.argv[1]) === fileURLToPath(import.meta.url)) {

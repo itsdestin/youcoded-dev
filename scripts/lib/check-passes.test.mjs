@@ -30,6 +30,7 @@ test('changing any ONE input gives a new key', () => {
     put(r, 'dist/assets/new.js'); differs('a new file in the built app');
     rmSync(join(r, 'dist/assets/new.js')); rmSync(join(r, 'dist/assets/app.js')); differs('a file gone from the built app');
     put(r, 'co/desktop/office-addon/manifest.json', '{"version":"other"}'); differs('an add-on that is not the pinned one');
+    differs('a phone-sized window', key(r, { options: '390x844 light' }));
     differs('Chrome', key(r, { chrome: 'Chrome 2' }));
     process.env.SHOOT_CPU_THROTTLE = '4'; try { differs('a slowed-down page'); } finally { delete process.env.SHOOT_CPU_THROTTLE; }
   } finally { rmSync(r, { recursive: true }); }

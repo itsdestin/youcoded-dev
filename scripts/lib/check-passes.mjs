@@ -35,9 +35,9 @@ function chromeVersion() {
 }
 
 /** Identifies one screen check (or, with `journeys`, one click-path check): same key = same inputs. */
-export function screensKey({ dist, checkout, journeys = null, chrome = chromeVersion(), scripts = SCRIPTS }) {
+export function screensKey({ dist, checkout, journeys = null, options = '', chrome = chromeVersion(), scripts = SCRIPTS }) {
   const h = createHash('sha256');
-  h.update(`v1\0${chrome}\0node ${process.version}\0scale ${process.env.SHOOT_SCALE ?? ''}\0throttle ${process.env.SHOOT_CPU_THROTTLE ?? ''}\0`);
+  h.update(`v1\0${chrome}\0node ${process.version}\0scale ${process.env.SHOOT_SCALE ?? ''}\0throttle ${process.env.SHOOT_CPU_THROTTLE ?? ''}\0options ${options}\0`);
   addTree(h, 'built-app', dist);
   // The checking tools themselves: a changed tool clears its old passes.
   addTree(h, 'shoot', path.join(scripts, 'shoot'), (f) => f !== 'tests' && f !== 'README.md' && f !== 'what-changed');

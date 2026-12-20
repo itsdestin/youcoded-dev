@@ -35,7 +35,7 @@ import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
 import { FREEZE } from './freeze.mjs';
 import { markShot } from './shotmark.mjs';
-import { HEAVY_PICTURES, NO_RESULT, openGate, overloadGuard, thumbsAlike } from './check-gate.mjs';
+import { HEAVY_PICTURES, NO_RESULT, NO_RESULT_SAY, openGate, overloadGuard, thumbsAlike } from './check-gate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
@@ -129,7 +129,7 @@ async function side(checkout, outDir, pick, which = null) {
     if (!chosen.length) return { screens, results: [], server, empty: !skip.length };
     const jobs = chosen.flatMap((s) => themes.map((theme) => ({ screen: s, theme })));
     // Reuse a full pass on an identical app, or wait for a turn when the job is big (check-gate.mjs).
-    gate = await openGate({ kind: opt.check && !opt.names.length ? 'screens' : null, label: `${opt.check ? 'screen check' : 'pictures'}, ${jobs.length}`, heavy: jobs.length > HEAVY_PICTURES, dist, checkout, fresh: opt.fresh, onAbandon: () => { pool?.close(); } });
+    gate = await openGate({ kind: opt.check && !opt.names.length ? 'screens' : null, label: `${opt.check ? 'screen check' : 'pictures'}, ${jobs.length}`, heavy: jobs.length > HEAVY_PICTURES, dist, checkout, options: `${width}x${height} ${themes.join(',')}`, fresh: opt.fresh, onAbandon: () => { pool?.close(); } });
     if (gate.reused) return { screens, results: [], server, reused: true };
     // The Office editor, for the screens that show one (office-editor.mjs says why shoot owns it).
     if (chosen.some((s) => s.tags.includes('office'))) {
@@ -529,7 +529,7 @@ if (opt.before || opt.after) {
     if (r.empty) die(`nothing matched on the ${which} side — no pictures taken`);
     results[which] = r;
     r.gate?.finish({ ok: r.results.every((x) => x.ok), overloaded: r.overloaded, count: `${r.results.length} pictures` });
-    if (r.overloaded) { console.log('NO RESULT: the computer was too busy to answer. Run it again when it is quieter.'); process.exit(NO_RESULT); }
+    if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
   }
   summarize('before: ', results.before, join(outDir, 'before'));
   summarize('after:  ', results.after, join(outDir, 'after'));
@@ -553,5 +553,5 @@ if (!opt.check) for (const f of sheet(r.results, outDir)) console.log(`  contact
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${outDir}`);
 const failed = bad > 0 || same > 0 || parts > 0;
 r.gate?.finish({ ok: !failed, overloaded: r.overloaded, count: `${r.results.length} screens` });
-if (r.overloaded) { console.log('NO RESULT: the computer was too busy to answer. Run it again when it is quieter.'); process.exit(NO_RESULT); }
+if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
 process.exit(opt.check && failed ? 1 : 0);

@@ -211,7 +211,8 @@ then run `journeys.mjs <name>` three times.
 paths, wait for the one machine-wide turn (`node scripts/lib/heavy-line.mjs status` shows the line).
 A full `--check` or `journeys` pass is saved and reused by every session while the built app, these
 tools, Chrome and the Office parts are identical; `--fresh` runs it anyway. When 20 of the last 30
-screens time out the run stops with "NO RESULT" (exit 75): neither a pass nor a fault in the code.
+screens time out AND the computer is measurably overloaded, the run stops with "NO RESULT" (exit 75):
+not a pass, and not proof the code is fine. On a quiet computer the same timeouts are failures.
 `node scripts/lib/check-passes.mjs report` counts runs, reuses and waits.
 
 `shoot --check` also presses Escape once on every screen with something open and fails unless
