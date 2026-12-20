@@ -1,0 +1,55 @@
+{
+ "deck": "phone-page-surface-r2",
+ "started": "2026-12-14T07:50:56.732Z",
+ "submitted": "2026-12-14T07:52:56Z",
+ "cur": 2,
+ "answers": {
+  "R2-1": {
+   "v": "yes",
+   "t": 1797234712157,
+   "seconds": 55,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "R2-2": {
+   "v": "yes",
+   "t": 1797234723286,
+   "seconds": 11,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "R2-3": {
+   "v": "yes",
+   "t": 1797234775335,
+   "seconds": 52,
+   "theme": "golden-sunbreak",
+   "zoom": 1,
+   "note": "you didnt address my comment about scroll fade from last round.",
+   "marks": [
+    {
+     "pic": "after-float",
+     "x": 0.3,
+     "y": 76.8,
+     "w": 24.4,
+     "h": 8,
+     "text": "no scroll fade?"
+    },
+    {
+     "pic": "after-float",
+     "x": 50.7,
+     "y": 74.1,
+     "w": 24.6,
+     "h": 11.3,
+     "text": "scroll fade. all pages should have scroll fade above the drawer if the page slides under."
+    }
+   ]
+  }
+ },
+ "built": {
+  "at": "2026-12-14T07:48:11Z",
+  "branch": "session/89-iphone-app",
+  "commit": "4037524096c9046b668b7b3e820b60693d08e59b",
+  "spec_sha256": "afa3f2f8240a12256aa14b0633236af937afbf27b2b8c68b99032573c1236f33",
+  "spec_dirty": true
+ }
+}

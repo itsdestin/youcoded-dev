@@ -1,0 +1,128 @@
+{
+ "title": "One page look for every phone tab, and a drawer that always covers the page",
+ "key": "phone-page-surface",
+ "out": "phone-page-surface.review.html",
+ "images": "images/phone-page-surface",
+ "runs": {
+  "before-default": "runs/before-default",
+  "after-default": "runs/after-default",
+  "before-floating": "runs/before-floating",
+  "after-floating": "runs/after-floating",
+  "before-float": "runs/before-float",
+  "after-float": "runs/after-float"
+ },
+ "themes": [
+  "midnight",
+  "golden-sunbreak"
+ ],
+ "steps": [
+  {
+   "id": "S-1",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Framed",
+   "headline": "Framed: every tab now sits on the same page, and the drawer always covers it.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-default",
+    "after-default"
+   ],
+   "labels": {
+    "before-default": "Today",
+    "after-default": "Proposed"
+   },
+   "changed": "Today each tab paints its own background, so the drawer looks different on each. Now Settings, Projects, Pages, Marketplace and Library take the Sessions page's own solid panel colour and, over a wallpaper, its glass. Projects' inner card keeps its own frame. (Use the theme switch to compare Midnight and Golden Sunbreak.)",
+   "notice": "Pulling the drawer up looks the same on every tab: the page is hidden under the bar, with a soft fade just above it. Nothing from the page shows through the bar, and nothing behind it stays put while the bar rises.",
+   "risk": "Marketplace loses its own blurred wallpaper copy on phones, so it now looks like the other tabs rather than like a photo page.",
+   "highlight": "panel"
+  },
+  {
+   "id": "S-2",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Floating bars",
+   "headline": "Floating bars: every tab now sits on the same page, and the drawer always covers it.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-floating",
+    "after-floating"
+   ],
+   "labels": {
+    "before-floating": "Today",
+    "after-floating": "Proposed"
+   },
+   "changed": "Every tab takes the same fill and frost as Sessions, so the sheet behind the drawer is the same everywhere. The drawer no longer carries a solid block of its own.",
+   "notice": "Pulling the drawer up looks the same on every tab: the page is hidden under the bar, with a soft fade just above it. Nothing from the page shows through the bar, and nothing behind it stays put while the bar rises.",
+   "risk": "Marketplace loses its own blurred wallpaper copy on phones, so it now looks like the other tabs rather than like a photo page.",
+   "highlight": "panel"
+  },
+  {
+   "id": "S-3",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Minimalist",
+   "headline": "Minimalist: every tab now sits on the same page, and the drawer always covers it.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-float",
+    "after-float"
+   ],
+   "labels": {
+    "before-float": "Today",
+    "after-float": "Proposed"
+   },
+   "changed": "Every tab takes Sessions' see-through glass and its lighter frost, so no tab is solid while another is clear.",
+   "notice": "Pulling the drawer up looks the same on every tab: the page is hidden under the bar, with a soft fade just above it. Nothing from the page shows through the bar, and nothing behind it stays put while the bar rises.",
+   "risk": "Marketplace loses its own blurred wallpaper copy on phones, so it now looks like the other tabs rather than like a photo page.",
+   "highlight": "panel"
+  }
+ ]
+}
