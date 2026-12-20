@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: Pages hidden on iPhone for the first App Store submission; bringing them back is on card #90 (Destin, 2026-12-13)
-Next: Read aloud (card 267, branch session/267-media-creation): the iPhone app should answer the platform-neutral device-voice host calls with AVSpeechSynthesizer — speech:status → {available, reason?, voices:[{id,name,lang}]} (id = AVSpeechSynthesisVoice.identifier); speech:speak {readId, sentences, from, voice|null} → {ok:true} or error text, replacing any reading; speech:stop {readId} → {ok:true}, no event; push window.__youcodedHost.event('speech:event', json) with device-sentence {readId, sentence}, device-done {readId}, device-error {readId, message}. Spec: youcoded/docs/android-runtime.md → 'Device voice host contract'; Android reference PhoneVoice.kt.
+Done: Final iPhone sweep (8 checkers + 1 fresh), user-broken fixes landed, master merged in, fresh pre-merge review clean; PRs youcoded#861, wecoded-marketplace#140, youcoded-admin#34. Destin 2026-12-19: only fix what users experience as broken; Apple review and polish later.
+Next: After merge: separate signing environment for session/* test builds (needs a new Apple key from Destin); website TestFlight popup after the next build; Terms draft review; brand guide 'Never claim an iPhone app'; error notes kept across relaunch (deferred); Return-key newline (his call)
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
