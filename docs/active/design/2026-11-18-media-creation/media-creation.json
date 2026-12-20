@@ -3233,6 +3233,112 @@
      "result": "todo"
     }
    ]
+  },
+  {
+   "id": "PA-voices",
+   "page": "Choosing a read-aloud voice",
+   "intro": "Two tabs, three local voices to pick from. Pick a layout and the basic voice.",
+   "stage": "after"
+  },
+  {
+   "id": "Q-a-voice-layout",
+   "words": true,
+   "visual": true,
+   "surface": "Settings",
+   "path": "Settings, Assistant settings, General, Read-aloud voice",
+   "headline": "Which layout should the Built-in voices tab use?",
+   "today": "Three tabs: This device, Built-in (Kokoro) and Cloud. Your laptop's This device tab is greyed, with no voices installed.",
+   "problem": "Kokoro is too slow on a busy or weak computer, and the device's own voice and a fast basic voice belong together as local choices.",
+   "proposal": "Two tabs, Built-in voices and Cloud voices. Built-in lists the device's voice, a fast basic voice and Kokoro; you pick one.",
+   "checked": "Drawn on 2026-12-19 in the app's design workbench from its own parts; the radio list follows the Claude Code preferences popup.",
+   "late": "You asked on Dec 19 for two tabs, with a choice of local voices, after Kokoro was too slow on a busy computer.",
+   "options": [
+    {
+     "id": "list",
+     "label": "Radio list",
+     "recommended": true,
+     "picture": "pictures/design20-voice-a-linux.png",
+     "summary": "One row each; the picked one opens its voice and sample under it.",
+     "pros": [
+      "Matches the permission list in Claude Code preferences.",
+      "Each row's trade-off reads at a glance; easy on a phone."
+     ],
+     "cons": [
+      "The tallest of the three."
+     ],
+     "shows": "proposed"
+    },
+    {
+     "id": "tiles",
+     "label": "Three tiles",
+     "picture": "pictures/design20-voice-b-linux.png",
+     "summary": "Side by side; the picked tile is outlined and its details sit below.",
+     "pros": [
+      "All three choices at once in little room."
+     ],
+     "cons": [
+      "Tiles stack on a phone; text wraps in tight tiles."
+     ],
+     "shows": "proposed"
+    },
+    {
+     "id": "dropdown",
+     "label": "Dropdown",
+     "picture": "pictures/design20-voice-c-linux.png",
+     "summary": "A Voice engine menu, then the details.",
+     "pros": [
+      "Most compact."
+     ],
+     "cons": [
+      "The other choices and their trade-offs are hidden until you open it."
+     ],
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "Q-a-basic-engine",
+   "words": true,
+   "surface": "Settings",
+   "path": "Settings, Read-aloud voice, YouCoded basic voice",
+   "headline": "Which program should power the YouCoded basic voice?",
+   "today": "There is no basic voice. Kokoro, the natural voice, needs a fast, quiet computer.",
+   "problem": "The basic voice must speak at once on any computer, even a busy one, and be a small download.",
+   "proposal": "eSpeak NG: speaks a paragraph in under a tenth of a second on your busy laptop, 12 MB, over 100 languages, and the same files run on every computer and phone.",
+   "checked": "Both measured on 2026-12-19 on this laptop while it was very busy; sample sounds are linked in the chat. Licences read from each project.",
+   "late": "You asked on Dec 19 for two tabs, with a choice of local voices, after Kokoro was too slow on a busy computer.",
+   "options": [
+    {
+     "id": "espeak",
+     "label": "eSpeak NG",
+     "recommended": true,
+     "summary": "Robotic but clear; over 100 languages; 12 MB.",
+     "pros": [
+      "Fastest, even on a busy computer.",
+      "Speaks most languages people use."
+     ],
+     "cons": [
+      "The most robotic sound.",
+      "Its licence means it downloads separately after install, not inside the app; worth a quick legal look."
+     ]
+    },
+    {
+     "id": "flite",
+     "label": "Flite",
+     "summary": "A little smoother; English only; 22 MB.",
+     "pros": [
+      "Slightly less robotic.",
+      "A simple licence; could ship inside the app."
+     ],
+     "cons": [
+      "English only.",
+      "Larger download."
+     ]
+    }
+   ]
   }
- ]
+ ],
+ "notes_handled": {
+  "PA-checks": "I launched the test copy for you each time, and restarted it after every fix."
+ }
 }
