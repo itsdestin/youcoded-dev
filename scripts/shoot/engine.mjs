@@ -356,10 +356,23 @@ async function privateTab(b) {
   return { ...tab, close: () => b.send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}) };
 }
 
+// Browsers this process started and has not closed: stopped when it ends, however it ends.
+// WHY (2026-12-19): a check cut off by a timeout left its 8 browsers running until some later run swept them.
+const open = new Set(); let cleanupInstalled = false;
+function stopBrowsersOnExit(record) {
+  open.add(record);
+  if (cleanupInstalled) return; cleanupInstalled = true;
+  process.on('exit', () => { for (const r of open) if (existsSync(r.file)) for (const { pid } of r.browsers) { try { process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } });
+  // Node skips 'exit' when a signal ends it by default, so turn the signals into an ordinary exit.
+  for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.once(sig, () => process.exit(code));
+}
+
 function pidRecord() {
   sweepLeftovers();
   const recFile = join(PIDS, `${process.pid}.json`);
-  return { owner: process.pid, browsers: [], file: recFile, save() { writeFileSync(recFile, JSON.stringify({ owner: this.owner, browsers: this.browsers })); } };
+  const record = { owner: process.pid, browsers: [], file: recFile, save() { writeFileSync(recFile, JSON.stringify({ owner: this.owner, browsers: this.browsers })); } };
+  stopBrowsersOnExit(record);
+  return record;
 }
 
 /**

@@ -35,7 +35,7 @@ import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
 import { FREEZE } from './freeze.mjs';
 import { markShot } from './shotmark.mjs';
-import { HEAVY_PICTURES, NO_RESULT, openGate, overloadGuard } from './check-gate.mjs';
+import { HEAVY_PICTURES, NO_RESULT, openGate, overloadGuard, thumbsAlike } from './check-gate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
@@ -438,8 +438,7 @@ function lookalikes(results, screens) {
     const got = results.filter((r) => r.ok && r.theme === theme && r.thumb);
     for (let i = 0; i < got.length; i++) for (let j = i + 1; j < got.length; j++) {
       const a = got[i].thumb, b = got[j].thumb; if (a.length !== b.length) continue;
-      let d = 0; for (let k = 0; k < a.length; k++) d += Math.abs(a[k] - b[k]);
-      if (d / a.length / 255 < LOOKALIKE && !expected(got[i].name, got[j].name) && fullSizeAlike(got[i].file, got[j].file)) out.push(`${got[i].name} = ${got[j].name} (${theme})`);
+      if (thumbsAlike(a, b, LOOKALIKE) && !expected(got[i].name, got[j].name) && fullSizeAlike(got[i].file, got[j].file)) out.push(`${got[i].name} = ${got[j].name} (${theme})`);
     }
   }
   return out;

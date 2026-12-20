@@ -186,6 +186,6 @@ report); give the subsystem a `docs/MAP.md` row
 and repoint cross-links — but a doc describing work still in review stays in `docs/active/`,
 or it goes invisible to the reviewing session.
 
-**Then land this session's work (Destin, 2026-12-04: "wrap up" means nothing of the session is left open).** Every branch this session wrote — app, workspace, admin — goes through a fresh reviewer that did not write it, `scripts/verify.sh` and GitHub's checks, a pull request, the merge, `close-out.sh`, and removal of its worktrees and branches. Exceptions, each reported with its reason: a visible change Destin has not seen and approved (show it), a red check you cannot fix, and other sessions' work (report only). End with what landed, what was proven, and anything that could not land and why.
+**Then land this session's work (Destin, 2026-12-04: "wrap up" means nothing of the session is left open).** Every branch this session wrote — app, workspace, admin — goes through a fresh reviewer that did not write it, a draft pull request, `scripts/verify.sh --final` (app changes; it includes GitHub's tests), the merge, `close-out.sh`, and removal of its worktrees and branches. Exceptions, each reported with its reason: a visible change Destin has not seen and approved (show it), a red check you cannot fix, and other sessions' work (report only). End with what landed, what was proven, and anything that could not land and why.
 
 **You run the commands, not Destin.** Never end a turn handing him something to type.

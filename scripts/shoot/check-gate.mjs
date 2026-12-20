@@ -26,6 +26,16 @@ export function overloadGuard(work, { last = 30, limit = 20, log = console.error
   return state;
 }
 
+/** Do two grey thumbnails differ by less than `share` on average? Stops at the first pixel that settles it.
+ *  WHY (2026-12-19): comparing all ~300,000 pairs of a full check to the last pixel took 335 of its 979
+ *  seconds, on one core, with the browsers already done. Nearly every pair is settled in the first rows,
+ *  and the answer is the same: the sum only ever grows. */
+export function thumbsAlike(a, b, share) {
+  const most = share * 255 * a.length;
+  let d = 0; for (let k = 0; k < a.length; k++) { d += Math.abs(a[k] - b[k]); if (d >= most) return false; }
+  return d < most;
+}
+
 /**
  * One check run. `kind` null = ordinary pictures: never reused, but a big job still waits.
  *   const gate = await openGate({...}); if (gate.reused) …; …; gate.finish({ ok, overloaded, count });
