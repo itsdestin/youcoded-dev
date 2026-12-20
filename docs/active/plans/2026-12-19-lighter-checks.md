@@ -1,6 +1,6 @@
 ---
 title: Lighter checks - do less, reuse what already passed, and take turns
-status: draft
+status: active
 date: 2026-12-19
 revised: 2026-12-19 (independent review applied; see the end)
 branch: session/lighter-checks
@@ -157,3 +157,8 @@ Not adopted:
 - *Community themes might differ between computers.* The check uses one built-in theme (`shoot.mjs`).
 
 Still unproven: identical builds (step 0), the unreliable screen's cause (step 1), and how much is saved.
+
+## Destin's decisions, 2026-12-19
+
+- Build steps 0-6. Step 7 (the merge block) stays off; ask him again once the new checks have been seen working.
+- Sessions may open **draft** pull requests without asking. Merging needs his approval exactly as before.
