@@ -139,4 +139,6 @@ test('the workflow runs at 13:30 UTC, can be started by hand, and keeps the ntfy
   const [reportJob, notifyJob] = y.split('\n  notify:');
   assert.ok(!reportJob.includes('NTFY_TOPIC'));
   assert.ok(notifyJob.includes('secrets.NTFY_TOPIC'));
+  // A missing phone channel must fail the run, never pass quietly.
+  assert.match(notifyJob, /if \[ -z "\$NTFY_TOPIC" \]; then [^\n]*exit 1; fi/);
 });

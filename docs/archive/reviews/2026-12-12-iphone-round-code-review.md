@@ -1,0 +1,33 @@
+# Code review: iPhone round (youcoded 7e3aab6d5..HEAD minus merge b7126ab84; wecoded-marketplace 7bf22d7)
+
+verify.sh (youcoded/desktop, base origin/master). Summary as of writing; the last stage (screens/journeys) was still running when this was filed:
+PASS types, PASS types in tests/, PASS tests (related), PASS knip, PASS lint, PASS design lint, PASS ast-grep invariants, PASS silent catches, PASS stale notes.
+Worker tests (wecoded-marketplace) were NOT run (not covered below).
+
+- F1 — wecoded-marketplace/worker/migrations/0013_item_reports.sql:15 (and worker/src/auth/account.ts:160-205, 236) — `item_reports.reporter_user_id` has no `REFERENCES users(id) ON DELETE CASCADE` (the old `reports` table has one), and the data export does not include the table, so item reports a person filed survive "Delete my account" and are missing from "Download my data"; PRIVACY.md line 95 says "Reports you filed are deleted with your account too" and line 237 says the export includes reports — confirmed by reading the migration against 0001/0003 and the account delete/export code (deletion is a single `DELETE FROM users` that relies on cascade).
+- F2 — youcoded/desktop/src/renderer/components/marketplace/MarketplaceDetailOverlay.tsx:75-77,118-119 with ReportItemButton.tsx:70-75 — pressing "Hide everything from <maker>" inside the item's own page removes that item from `mp.skillEntries`/`themeEntries` at once (not installed), so the overlay's lookup fails and swaps to `NotFound`, unmounting the dialog before its "Hidden. …" confirmation (or its 2 s close timer) is ever seen; the person lands on a "not found" screen — confirmed by reading the lookup chain (not run in a browser); the test only checks the stored list, not the screen.
+- F3 — youcoded/desktop/src/main/first-run.ts:346-355 — on a box device `detectAll` no longer calls `detectAuth`, so `authComplete` is never set from a box that is already signed in; a setup resumed at AUTHENTICATE after an app restart (which re-runs `detectAll`, line ~285) used to detect the existing sign-in and now asks to log in again, which contradicts the commit message "existing installs are unchanged" — confirmed by reading `run()` and `detectAll`; the new test only covers a signed-out box. PLAUSIBLE that it reaches a real user (depends on whether an iPhone can be at AUTHENTICATE with a signed-in box).
+- F4 — youcoded/desktop/src/renderer/components/HelpPopup.tsx:157 — `has-[>div:empty]:hidden` also hides the "Updates" group on desktop/Android while the two rows are still waiting for their first answer (`useBetaChannel` starts at `null` and draws nothing until `getBetaChannel` resolves), so on every Help open the group pops in after a beat and shifts what is below it — confirmed by reading BetaChannelToggle.tsx:25-45; not seen on screen. PLAUSIBLE (depends on how fast the answer arrives).
+- F5 — PRIVACY.md:92 and docs/privacy.html — the account-data list says "Reports. If you report someone else's review", but the same commit round adds reports of marketplace items (account id, item, reason stored in the Worker); the policy edit for this round (6e8deef7d) never mentions it, nor the on-device hidden-makers list — confirmed by `rg -i report PRIVACY.md`.
+- F6 — wecoded-marketplace/worker/src/reports/routes.ts:41-60 — `POST /reports/item` stores any non-empty `item_id` without checking that the item exists and does not collapse repeats, so one account can file up to 20 identical or made-up reports an hour into the admin queue (`GET /admin/item-reports` lists them all) — confirmed by reading the route; low severity (rate-limited, signed in).
+- F7 — youcoded/desktop/src/renderer/components/marketplace/ReportItemButton.tsx:122 and :140-142 — "Hide everything from <maker>" is a single tap with no confirm and its only undo is a footer list at the bottom of the marketplace; a maker whose display name differs only in spelling from another's is matched by name alone (`hidden-makers.ts` norm), so two different makers sharing a name are hidden together — confirmed by reading; design-level, noted rather than asserted as a bug.
+- F8 — youcoded/desktop/src/renderer/remote-shim.ts:2719 — the shim types `getBetaChannel` as `{betaChannel, effective}` without `unsupported`, so the new field is invisible to the types on the phone path though the runtime passes it through; the renderer cast in BetaChannelToggle.tsx:33 is the only place that knows — confirmed by reading; cosmetic, no wrong behaviour.
+
+Checked and found fine: `cloudSync` capability is present in all five capability tables and the preload mirror; skill-scanner `missing` only fires on ENOENT and leaves unreadable/pipe SKILL.md marked; update-service iOS answer matches `getUpdateStatus`; hidden makers do not leak through `featured` (hero and rails resolve through the filtered lookups); `useHiddenMakers` snapshot is stable (cached array); worker route auth and admin gate match the existing review-report routes; ios-testflight "Choose the copy" defaults to our copy and `build-resources.sh` tests `= 1`, so anything but `copy: public` behaves as before; `installClaude` on a box returns the box's own failure.
+
+## Not covered
+- Worker test suite (`worker/test/reports.test.ts`, schema test) not run.
+- Android-side parity of `marketplace:report-item` beyond the channel-table tests in verify.
+- `::before` glass rule (theme-engine.ts IOS_MENU_GLASS) not checked on a WebKit device; stacking of the pseudo-layer under the menu's own background was read, not seen.
+- iOS-only commits to ios/ (box host-worker, DevCable, unkernel pin) are outside the promised list and were not reviewed.
+- The final verify.sh stage (screens/journeys) had not reported when this was written.
+
+## Responses
+- F1 accepted — item_reports cascades from users and is in Download my data (marketplace 9c563e6; account test proven red without the cascade).
+- F2 accepted — the hide takes effect when the dialog closes and closes the item page with it (ReportItemButton onHidden; test proven red with the immediate hide).
+- F3 accepted — once the box has started, setup asks it whether it is signed in and finishes if so (first-run-box tests, proven red).
+- F4 rejected — Updates is the last group in Help, so nothing below it moves; its rows already appeared a beat late before this change.
+- F5 accepted — PRIVACY.md names item reports and says the hidden-makers list stays on the device.
+- F6 accepted — one open report per person per item; a repeat updates the reason (worker test proven red).
+- F7 noted for Destin — design-level: no confirm before hiding, and matching is by the maker's shown name.
+- F8 accepted — the shim type carries `unsupported`.

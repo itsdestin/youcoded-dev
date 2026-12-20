@@ -24,6 +24,17 @@ export function failedFiles(log) {
   return [...seen];
 }
 
+/** The screens a `shoot --check` log says are not fine, and the click paths a `journeys` log does. */
+export function failedScreens(log) {
+  const out = new Set();
+  for (const l of String(log).split('\n')) {
+    const taken = /^\s+(?:NOT TAKEN|PARTS)\s+(\S+) · /.exec(l); if (taken) out.add(taken[1]);
+    const alike = /^\s+LOOK-ALIKE (\S+) = (\S+) \(/.exec(l); if (alike) { out.add(alike[1]); out.add(alike[2]); }
+  }
+  return [...out];
+}
+export const failedJourneys = (log) => [...String(log).matchAll(/^✗ (\S+) — /gm)].map((m) => m[1]);
+
 /** What the rerun says, as the lines verify prints under the FAIL. */
 export function verdict(firstLog, aloneLog) {
   const first = failedFiles(firstLog);
@@ -40,6 +51,8 @@ export function verdict(firstLog, aloneLog) {
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const [cmd, a, b] = process.argv.slice(2);
   if (cmd === 'files') console.log(failedFiles(readFileSync(a, 'utf8')).join('\n'));
+  else if (cmd === 'screens') console.log(failedScreens(readFileSync(a, 'utf8')).join('\n'));
+  else if (cmd === 'journeys') console.log(failedJourneys(readFileSync(a, 'utf8')).join('\n'));
   else if (cmd === 'verdict') console.log(verdict(readFileSync(a, 'utf8'), readFileSync(b, 'utf8')).join('\n'));
-  else { console.error('usage: verify-rerun.mjs files <log> | verdict <first log> <alone log>'); process.exit(2); }
+  else { console.error('usage: verify-rerun.mjs files|screens|journeys <log> | verdict <first log> <alone log>'); process.exit(2); }
 }

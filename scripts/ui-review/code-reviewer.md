@@ -40,8 +40,10 @@ feature. If you disagree with the approved design, say so in one line at the end
 - **Verify before you write.** Every finding names a file and line, says what input or state
   produces the wrong result, and how you confirmed it (a test you ran, a call chain you read).
   A finding you could not confirm is marked `PLAUSIBLE`, not omitted and not asserted.
-- Run `bash scripts/verify.sh <worktree>` once and paste its summary at the top of your file.
-  It covers `youcoded/desktop` only: if the branch touches no desktop code, run the tests the
+- Do not repeat the builder's checks. Paste the summary of their `verify.sh --final` (or their last
+  `verify.sh`) at the top of your file, with its commit, and say if the code has changed since. Run only
+  what your own findings need: a named test, or `verify.sh --screens <names>`.
+  `verify.sh` covers `youcoded/desktop` only: if the branch touches no desktop code, run the tests the
   rules for the touched files name (or the repo's own test command) and say which you ran.
 - Budget: <the implementing session sets one>. A review is not a second build. When the
   budget is gone, write where you stopped.

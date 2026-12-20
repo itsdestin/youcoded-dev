@@ -69,6 +69,14 @@ if [[ "$BRANCH" == "${BASE#origin/}" || "origin/$BRANCH" == "$BASE" ]]; then
   exit 0
 fi
 
+# Did this exact commit get its one full check? WHY (2026-12-19): everyday runs no longer open every
+# screen, so a forgotten final check would otherwise leave no trace. A warning, not a refusal.
+if [[ "$REPO" == youcoded && -n "$SHA" ]] \
+  && git -C "$REPO_DIR" diff --name-only "$BASE...$SHA" 2>/dev/null | grep '^desktop/' >/dev/null \
+  && ! node "$(dirname "${BASH_SOURCE[0]}")/lib/check-passes.mjs" has final "$(git -C "$REPO_DIR" rev-parse "$SHA")" 2>/dev/null; then
+  note "no FINAL PASS is on record for this commit (kept 7 days on this computer): run scripts/verify.sh --final before it merges."
+fi
+
 # TWO MODES, because "close out" does not always mean "merged".
 # Destin routinely says wrap up / close out meaning "do the docs and workspace
 # hygiene" while the PR stays open for a fresh session to review. Reporting
