@@ -463,6 +463,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       // so the strip rightly goes with it — that is the page closing, not a second layer.
       const layersNow = async () => (await tab.evaluate(inPage(listLayers), 10_000)).layers.filter((l) => l.kind !== 'tooltip' && l.kind !== 'status');
       const label = (ls) => ls.map((l) => `${l.kind} "${l.name}"`);
+      // WHY also the page's 'list open' message (2026-12-19): the tool itself now focuses the frame (see above), so focus alone proves nothing.
       // WHY wait (2026-10-21): a Page's demo menu (`pagesMenu`) opens on the frame's own `load`, after the screen's
       // mark shows; on a busy machine Escape landed first and closed the panel instead of the menu. Opening it
       // focuses the frame (page-kit.ts sel.focus), so focus inside the iframe is the signal it is open.
@@ -472,11 +473,14 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       if (screen.params?.pagesMenu) {
         const deadline = Date.now() + 30_000;
         let focused = false;
-        while (Date.now() < deadline && !(focused = await tab.evaluate(`document.activeElement?.tagName === 'IFRAME'`, 5000).catch(() => false))) {
+        while (Date.now() < deadline && !(focused = await tab.evaluate(`document.activeElement?.tagName === 'IFRAME' && window.__pagesMenuOpen === true`, 5000).catch(() => false))) {
           await new Promise((r) => setTimeout(r, 100));
         }
         if (!focused) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened within 30 s — focus never reached the page frame, so the Escape check could not run`);
       }
+      // WHY hand the frame focus again right before the key (2026-12-19): the page's own focus() is dropped by this Chrome, and
+      // the focus given at load can be lost while the machine is busy; a key sent to the app instead of the frame closes the panel.
+      if (screen.params?.pagesMenu) await tab.evaluate(`(function(){var f=document.querySelector('iframe');if(f){f.focus();try{f.contentWindow.focus();}catch(e){}}})()`, 5000).catch(() => {});
       const beforeLs = await layersNow();
       const before = label(beforeLs);
       if (before.length) {
@@ -514,7 +518,8 @@ function picker(screens) {
   return mine(keep(pickNamed(screens)));
 }
 function pickNamed(screens) {
-  if (opt.all || opt.check) return screens;
+  if (opt.all || (opt.check && !opt.names.length)) return screens;
+  // WHY (2026-12-19): naming screens with --check checks just those (the documented way to reproduce one failure alone); it used to run all ~1000.
   const unknown = [];
   const byName = opt.names.flatMap((n) => {
     const hit = n.endsWith('/*') ? screens.filter((s) => s.name === n.slice(0, -2) || s.name.startsWith(n.slice(0, -1))) : n.includes('*') ? screens.filter((s) => new RegExp('^' + n.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(s.name)) : screens.filter((s) => s.name === n);
