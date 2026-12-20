@@ -1,7 +1,7 @@
 ---
 id: 370
 title: After updating on Linux, the assistant can't do things that need my password
-stage: explore
+stage: merged
 tags: desktop, linux, updates, bug
 related: 162, 183
 vision: everywhere.added.update, everywhere.added.linux
