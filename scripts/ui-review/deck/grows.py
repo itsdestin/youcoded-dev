@@ -282,6 +282,18 @@ def step_info(spec, **kw):
     WHY `answered` may be a LIST (round 12: "what about my history over rounds?"): a topic answered in
     several rounds keeps each round's answer, oldest first; entries carry `given`, his saved answer verbatim."""
     rounds = earlier_rounds(spec, **kw)
+    # WHY resolve each earlier round's own spec snapshot (Destin, Dec 19): when a reopened list rewrites a row's
+    # title, looking up row ids in the NEW spec falsely labelled his Round 1 comment with the Round 2 title.
+    old_by_round = {}
+    spec_path = os.path.join(spec.get('_base', ''), f'{spec.get("_stem", "")}.json') if spec.get('_base') and spec.get('_stem') else ''
+    if spec_path and os.path.exists(spec_path):
+        from .gate import as_he_saw_it
+        for r in rounds:
+            built = r.get('built') if isinstance(r.get('built'), dict) else {}
+            sha = built.get('spec_sha256') or ''
+            if sha and sha not in old_by_round:
+                old = as_he_saw_it(spec_path, built)[0]
+                old_by_round[sha] = {s.get('id'): s for s in _steps(old)} if isinstance(old, dict) else {}
     out = {}
     for st in _steps(spec):
         sid = st.get('id')
@@ -289,7 +301,9 @@ def step_info(spec, **kw):
         for r in rounds:
             a = r['answers'].get(sid)
             if real(a):
-                ans, notes = answer_view(st, a)
+                sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
+                old_st = (old_by_round.get(sha) or {}).get(sid) if sha else None
+                ans, notes = answer_view(old_st or st, a)
                 story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a})
         hand = st.get('answered')
         latest = story[-1] if story else None

@@ -1320,8 +1320,9 @@
       // WHY (Destin, round 10: "one summary line of its past, the full story opens on request"): on a deck that grows the story is ONE fold line under the title.
       // WHY (Destin, round 18, "Ask here, mark it"): a question that came up after its stage says so, with what brought it up.
       + (locked || !(st.grow && st.grow.late) ? '' : `<p class="latetag"><span class="fintag">Came up late</span> ${esc(st.grow.late)}</p>`)
-      // WHY one line (Destin, round 20: "way too much dead space"): its past ("You marked…") and the counts ("2 new · 2 changed") share one quiet line.
-      + (locked ? '' : listHelp(st) + ((growPast(st) || diffTop(st)) ? `<div class="headmeta">${growPast(st)}${diffTop(st)}</div>` : ''))
+      // WHY one line (Destin, round 20: "way too much dead space"; Dec 19: counts stay on top when More opens):
+      // its past ("You marked…") and the counts ("2 new · 2 changed") share one quiet line above the expanded panel.
+      + (locked ? '' : listHelp(st) + (growPast(st, diffTop(st)) || (diffTop(st) ? `<div class="headmeta">${diffTop(st)}</div>` : '')))
       + (listy(st) ? '' : (GROWS ? '' : storyLines(st)) + moreLines(st) + (st.reuse ? `<div class="builtfrom">Built from the app's own parts${reuseTip(st)}</div>` : ''))
       + `<div class="qbody">${cardsFor(st)}</div>` + (locked ? '' : diffFoot(st))
       + (locked ? '' : leaveButton(st))
@@ -1395,8 +1396,23 @@
     layout(); paintState(); paintLocked(); addMics(); wireMarks();
   }
   // ── growing decks: a topic's past, the Answered list, Reopen ───────────────────────────────
-  const noteLines = (label, answer, notes) => `<dl class="story">`
-    + [answer ? [label, answer] : null, ...(notes || []).map(n => [answer ? '' : label, quoted(n)])].filter(Boolean).map((r, i, a) => `<div class="sline you"><dt>${i === 0 ? esc(r[0]) : ''}</dt><dd>${esc(r[1])}</dd></div>`).join('') + `</dl>`;
+  // WHY a structured card instead of a raw <dl> table (Destin, Dec 19): the unstyled floating <dl> dumped
+  // "Round 1 · you | Changed" with a 118px empty left gutter and wrapped "<row title> — <comment>" inside
+  // one giant set of quotes. Now each earlier round is a clean YouCoded nested card with its round + answer
+  // pill header and each row/picture comment separated cleanly into label + actual quoted words.
+  const pastNoteLi = n => {
+    const sep = ' — ', idx = typeof n === 'string' ? n.indexOf(sep) : -1;
+    if (idx > 0) {
+      const about = n.slice(0, idx).trim(), quote = n.slice(idx + sep.length).trim();
+      return `<li class="pastnote"><span class="pastabout">${esc(about)}</span><span class="pastquote">${esc(quoted(quote))}</span></li>`;
+    }
+    return `<li class="pastnote"><span class="pastquote">${esc(quoted(n))}</span></li>`;
+  };
+  const noteLines = (label, answer, notes) => {
+    const items = (notes || []).filter(Boolean);
+    return `<div class="pastcard"><div class="pastcardhead"><span class="pastwho">${esc(label)}</span>${answer ? `<span class="fintag">${esc(answer)}</span>` : ''}</div>`
+      + (items.length ? `<ul class="pastnotes">${items.map(pastNoteLi).join('')}</ul>` : '') + `</div>`;
+  };
   // ── what changed since he answered a reopened topic (grow.diff, built by reopen_diff.py) ───────────────────
   // WHY (Destin, 2026-11-18: "It feels like it keeps resetting rows/questions on me with no clear indication of what (if anything) actually
   // changed"): quiet tags and muted lines only: the existing New tag, the muted Finished-tag look for Changed, no bars, no dots, no new colours.
@@ -1445,7 +1461,7 @@
   // An open topic with a past: ONE small plain muted line under the title, then a text link "More" that opens the story.
   // WHY (Destin, round 11: "what is that little dropdown section at the top of the questions? It doesn't seem to be related
   // to any specific question"): it was drawn as a full-width box with a chevron, like a row. Now it is one line of words.
-  function growPast(st) {
+  function growPast(st, extra) {
     if (!GROWS || !st.grow) return '';
     const g = st.grow, mine = !!(state.reopened || {})[st.id];
     const line = g.line || (mine && g.round ? 'Answered in ' + g.round : '');
@@ -1455,7 +1471,8 @@
     if (!line) return '';
     const body = storyLines(st) + (g.story || []).map(x => noteLines(x.round + ' · you', x.answer, x.notes)).join('');
     const open = isOpen('past', st.id);
-    return `<div class="pastline" data-reveal><p class="pasttext">${esc(line)}${body ? ` <button type="button" class="tlink revealbtn" data-kind="past" data-sid="${esc(st.id)}" data-on="More" data-off="Less" aria-expanded="${open}">${open ? 'Less' : 'More'}</button>` : ''}</p>`
+    const meta = `<p class="pasttext">${esc(line)}${body ? ` <button type="button" class="tlink revealbtn" data-kind="past" data-sid="${esc(st.id)}" data-on="More" data-off="Less" aria-expanded="${open}">${open ? 'Less' : 'More'}</button>` : ''}</p>${extra || ''}`;
+    return `<div class="pastline" data-reveal><div class="headmeta">${meta}</div>`
       + (body ? `<div class="revealbody"${open ? '' : ' hidden'}>${body}</div>` : '') + `</div>`;
   }
   // "More" / "Show the full question": one handler for every small text link that opens a body beside it.
