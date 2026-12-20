@@ -1,0 +1,405 @@
+{
+ "title": "One YouCoded, from anywhere: Remote access on the Mesh",
+ "key": "mesh-remote",
+ "out": "mesh-sync.remote.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "understanding",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "How I understand it",
+   "intro": "Mark each line Holds or Fails. A line that fails changes what the questions after it ask.",
+   "stage": "understanding"
+  },
+  {
+   "id": "U-1",
+   "words": true,
+   "new": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "You want to open ONE YouCoded from anywhere and see every chat from every device, never choosing a device.",
+   "changed": "Today a visit shows one computer's app, so you must know which computer's address to open. Only that computer's own chats are listed. Chats on your other devices are not.",
+   "notice": "Fails means a visit may still be tied to one device.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-2",
+   "words": true,
+   "new": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "The super-host and your other devices count as parts of that one YouCoded.",
+   "changed": "Under the Mesh they already keep matching copies of your chats. A visit should treat the super-host like any other part, with nothing special to learn.",
+   "notice": "Fails means the super-host would be treated as a separate place.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-3",
+   "words": true,
+   "new": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "From that visit you can read, watch live, type into and continue any chat, whichever device it runs on.",
+   "changed": "Today a visit cannot: the list of chats on other devices, opening one, typing into it and moving it are all refused to a browser. Only a window on a computer can do them.",
+   "notice": "Fails means a visit would only read chats, or only the ones on one device.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-4",
+   "words": true,
+   "new": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "If the device you are connected through switches off, your visit carries on without you reconnecting by hand.",
+   "changed": "Today the visit shows a lost-connection screen and you open the address again. A chat keeps running on the device that hosts it either way.",
+   "notice": "Fails means a lost connection may stay as it is today.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-5",
+   "words": true,
+   "new": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "Settings has ONE simple Remote access place, not Remote access and Devices as two puzzles.",
+   "changed": "Today Remote access is its own Settings page (Tailscale, password, paired phones) and Devices is another. You noted their relation was to be talked through later.",
+   "notice": "Fails means they stay two separate places.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-2",
+   "page": "Scope and hard rules",
+   "intro": "Seven questions. Each says how it works today, what is wrong, my suggestion and the other choices.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "Does this ship in the first Mesh release?",
+   "today": "The first release already waits for the super-host switch. Remote access works today as a separate feature, one computer at a time.",
+   "problem": "More waiting delays the release. Shipping without it leaves visits showing one device only.",
+   "proposal": "Pick when it ships. Today's Remote access keeps working either way.",
+   "checked": "Read DECISIONS.md section 15 and the code on 2026-12-19: the release waits for the super-host switch only; Remote access (remote-server.ts) is unchanged by the Mesh.",
+   "options": [
+    {
+     "id": "after",
+     "label": "Right after the first release",
+     "pros": [
+      "The release is not delayed.",
+      "Today's Remote access keeps working meanwhile."
+     ],
+     "cons": [
+      "For a while a visit still shows one device only."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "with",
+     "label": "In the first release",
+     "pros": [
+      "One finished story: every device, every chat, from anywhere."
+     ],
+     "cons": [
+      "The release waits longer, on top of the super-host and the Raspberry Pi."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "How should a visit reach your devices: Tailscale, our server, or both?",
+   "today": "Remote access is Tailscale only: it listens on the Tailscale address and refuses your home wifi. You chose that on 2026-10-30 because the old version sent your password and chats unlocked over any wifi, even a cafe's.",
+   "problem": "Tailscale must be installed and signed in on every device. That is one more app, and a browser on a friend's computer cannot join.",
+   "proposal": "Pick how a visit gets through. A route through our server would be locked so only your devices can read it, and nothing would be kept on it.",
+   "checked": "Read remote-server.ts 396-413 and 541-545 and cleartext-hosts.ts 1-10 on 2026-12-19. Our server route would be new, and it needs the browser to keep a secret key.",
+   "options": [
+    {
+     "id": "ts",
+     "label": "Keep Tailscale only for now",
+     "pros": [
+      "No new security to build or trust.",
+      "Keeps the choice you made for a clear reason."
+     ],
+     "cons": [
+      "You still need Tailscale on every device.",
+      "No Tailscale-free option."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "relay",
+     "label": "Our server only, no Tailscale",
+     "pros": [
+      "Nothing to install: open one address anywhere.",
+      "Matches the single simple feature you described."
+     ],
+     "cons": [
+      "Reopens your Tailscale-only decision.",
+      "New and large to build, and to review for safety."
+     ]
+    },
+    {
+     "id": "both",
+     "label": "Both, you choose",
+     "pros": [
+      "Tailscale users keep their way.",
+      "Others get the simple way."
+     ],
+     "cons": [
+      "Two routes to build and keep safe.",
+      "More choices in Settings."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "Which device should answer your visit?",
+   "today": "A visit connects to one computer's address and shows that computer. Its own chats are listed. A chat running on another device cannot be opened from there, because those actions are refused to a browser.",
+   "problem": "You asked not to think about devices. Someone has to answer the visit and pull in chats from the others.",
+   "proposal": "Pick who answers. In every case the visit lists chats from all your devices and a chat keeps running on the device that hosts it.",
+   "checked": "Read mesh.ts 86-101 and mesh-remote-chats.ts 606 on 2026-12-19: other-device chats are shown to a window, not to a browser, and only the one door has the means to watch them.",
+   "options": [
+    {
+     "id": "auto",
+     "label": "The super-host if you have one, otherwise any device that is on, chosen automatically",
+     "pros": [
+      "Nothing to pick.",
+      "The always-on device answers when it exists."
+     ],
+     "cons": [
+      "A device must be reachable; if none is, the visit cannot open."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "super",
+     "label": "Only the super-host",
+     "pros": [
+      "One clear place to connect.",
+      "Simplest to build and test."
+     ],
+     "cons": [
+      "Needs a super-host.",
+      "Nothing works while it is off."
+     ]
+    },
+    {
+     "id": "each",
+     "label": "Every device's own address, each showing everything",
+     "pros": [
+      "Works today's way.",
+      "No device is special."
+     ],
+     "cons": [
+      "You still pick an address, which you asked to avoid."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "Must a plain browser with nothing installed still work?",
+   "today": "Yes, it works now: the computer hands the browser the whole page, so Safari or any browser works with no YouCoded installed. You named browser access as something to keep.",
+   "problem": "Some routes (our server, a phone app) could drop the browser and need an install.",
+   "proposal": "Pick whether the plain browser is a must.",
+   "checked": "Read remote-server.ts 432-441 on 2026-12-19: the server serves the built page.",
+   "options": [
+    {
+     "id": "must",
+     "label": "Yes, a plain browser must work",
+     "pros": [
+      "Any device with a browser can use it.",
+      "Keeps what you have."
+     ],
+     "cons": [
+      "Limits some designs, and the page must be served by whatever answers."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "app",
+     "label": "Only the YouCoded apps",
+     "pros": [
+      "Simpler and safer to build."
+     ],
+     "cons": [
+      "Drops browser access you asked to keep."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "How should a new browser or phone prove it is you?",
+   "today": "A password you set (at least 8 characters), checked on the computer. A signed-in browser or phone is remembered for 90 days, then signed out, and you can unpair it from Remote access.",
+   "problem": "With one YouCoded across devices, a password is set per computer, and the paired list is per computer too.",
+   "proposal": "Pick how a new browser is trusted.",
+   "checked": "Read remote-config.ts 4-18, remote-close-codes.ts and remote-admin.ts on 2026-12-19.",
+   "options": [
+    {
+     "id": "pass",
+     "label": "One password, as today, for the whole YouCoded",
+     "pros": [
+      "Nothing new to learn.",
+      "Easy on a new browser."
+     ],
+     "cons": [
+      "A guessed password lets someone read every chat."
+     ]
+    },
+    {
+     "id": "pair",
+     "label": "Approve each browser from a device you hold, like adding a device",
+     "pros": [
+      "A stolen password alone is not enough.",
+      "It appears in Devices with Remove."
+     ],
+     "cons": [
+      "More steps, and you need a device in hand."
+     ]
+    },
+    {
+     "id": "both",
+     "label": "Password first, then it shows in Devices where you can remove it",
+     "pros": [
+      "Easy to start, and visible and removable.",
+      "One list for everything signed in."
+     ],
+     "cons": [
+      "Still guessable until you review the list."
+     ],
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "When the device you are connected through goes off in the middle of a chat, what should happen?",
+   "today": "The chat keeps running on its own device. The visit shows a lost-connection screen and retries on its own, but only against that same device.",
+   "problem": "If the answering device is a laptop you close, the visit stops even though the chat did not. If the chat's own device goes off, the chat cannot go on.",
+   "proposal": "Pick what you see. Typing stays safe in all of them: nothing is sent twice.",
+   "checked": "Read remote-shim.ts 96-99 (retries) and watch/proxy.ts 31 (a watched chat can be live, host-offline or gone) on 2026-12-19.",
+   "options": [
+    {
+     "id": "hop",
+     "label": "The visit moves to another device by itself and carries on",
+     "pros": [
+      "No lost screen when a laptop closes."
+     ],
+     "cons": [
+      "Needs another device to be on, and a quick re-check of the chat."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "stay",
+     "label": "Show lost connection, and you reopen it, as today",
+     "pros": [
+      "Nothing new to build."
+     ],
+     "cons": [
+      "You must notice and reopen it."
+     ]
+    },
+    {
+     "id": "note",
+     "label": "Move by itself, and say plainly when the chat's own device is off",
+     "pros": [
+      "You know why a chat cannot go on."
+     ],
+     "cons": [
+      "More messages to word and keep right."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "May a visit add or remove devices, or make one the super-host?",
+   "today": "No. Adding, removing, renaming and super-host are refused to any browser. They are decided at the device itself (mesh.ts header, lines 5-8).",
+   "problem": "With one simple YouCoded, a stranger holding your password could otherwise reshape your set of devices.",
+   "proposal": "Pick what a visit may do about devices. Reading, watching and chatting stay allowed.",
+   "checked": "Read mesh.ts 5-8 and 27-101 on 2026-12-19: every device verb is marked refused to a browser.",
+   "options": [
+    {
+     "id": "no",
+     "label": "Refused, as today",
+     "pros": [
+      "A password alone can never lock you out or add a device."
+     ],
+     "cons": [
+      "You need a device in hand to manage devices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "confirm",
+     "label": "Allowed, but a device you hold must confirm",
+     "pros": [
+      "Manage devices from anywhere."
+     ],
+     "cons": [
+      "More to build and a new risk if a confirm is missed."
+     ]
+    },
+    {
+     "id": "yes",
+     "label": "Allowed",
+     "pros": [
+      "Simplest to use."
+     ],
+     "cons": [
+      "A guessed password could reshape your devices."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-3",
+   "page": "How you picture it",
+   "intro": "Optional: skip it if nothing comes to mind. No layout questions are asked in words.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Remote access",
+   "path": "Settings, Remote access and Devices",
+   "headline": "How do you picture using this? Skip if unsure.",
+   "answer": "words",
+   "prompt": "For example: what you open, what you see first, what you do",
+   "today": "Nothing is drawn yet. Layout is decided from pictures later, not from words.",
+   "problem": "Your own picture helps me draw better first designs.",
+   "proposal": "Write a few lines if you like, or leave it empty.",
+   "checked": "Nothing to check: this only gathers your idea.",
+   "options": []
+  }
+ ]
+}
