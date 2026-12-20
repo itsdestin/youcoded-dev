@@ -189,3 +189,8 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#859 fixes | On Linux, the assistant can still ask for your password after YouCoded updates or restarts itself.
 - youcoded#859 fixes | On Linux, the AppImage version now reopens by itself after a restart.
 - youcoded#859 fixes | On Linux, quit and reopen YouCoded once after this update.
+- youcoded#860 fixes | The Subagents, Commands and Workflow chips now show what is really running, even in a long chat where the work started far back.
+- youcoded#860 fixes | When nothing is running, the Subagents and Commands chips show their own icon and name instead of a finished count.
+- youcoded#861 new | YouCoded now runs on iPhone, through TestFlight.
+- youcoded#861 new | Phones show "Reconnecting…" and recover on their own after sleep or lost signal.
+- youcoded#861 new | You can report a marketplace plugin or theme from its page.
