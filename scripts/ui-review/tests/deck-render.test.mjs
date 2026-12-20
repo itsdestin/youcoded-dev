@@ -1861,13 +1861,13 @@ json.dump(raw, open(p, 'w'))`;
       assert.equal(await q(HDR), hdr0, 'the header is identical on the second page');
       // a row stands alone: bold line, plain line, More reveals the background
       assert.equal(await q("document.querySelector('.call .rowmore').hidden"), true);
-      assert.equal(await q("document.querySelector('.call .src .revealbtn').textContent"), 'More');
-      await q("document.querySelector('.call .src .revealbtn').click()"); await sleep(100);
+      assert.equal(await q("document.querySelector('.call .callfoot .revealbtn').textContent"), 'More');
+      await q("document.querySelector('.call .callfoot .revealbtn').click()"); await sleep(100);
       assert.equal(await q("document.querySelector('.call .rowmore').hidden"), false);
       assert.match(await q("document.querySelector('.call .rowmore').innerText"), /Where it came from: earlier\./);
       // round 14: the structured More spans the row's full inner width, the same right edge as the row's own line (it used to stop short of the tick and pencil)
       assert.equal(await q("(()=>{const r=document.querySelector('.call .rowmore').getBoundingClientRect().right, w=document.querySelector('.call .callrow').getBoundingClientRect().right; return Math.abs(r-w)<=1})()"), true, 'More reaches the right edge of the row');
-      assert.equal(await q("document.querySelector('.call .src .revealbtn').textContent"), 'Less');
+      assert.equal(await q("document.querySelector('.call .callfoot .revealbtn').textContent"), 'Less');
       // a finished stage: press its name; its page says Finished, topics are previously-answered cards with no Reopen, nothing waits
       await q("document.querySelector('#stages .stagebtn').click()"); await sleep(300);
       assert.equal(await q("document.querySelector('.ptitle').textContent"), 'Understanding page');

@@ -1116,3 +1116,34 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .prevtopic>.revealbody{grid-column:1/-1}
 .prevtopic .anshead{justify-content:flex-start;gap:10px}
 .pages .foldsec .prevlist{gap:6px}
+/* WHY (Destin, round 20 on a "Yours to change" list: "terrible visual heriarchy and way too much dead space"): three levels per row and nothing in between.
+   1) the row's title, bold; 2) what it is now, the normal reading colour; 3) what it was and what he said, small and muted, tight under it. The
+   pictures stay on the full-width Attachments row he asked for (round 6: "like the 'deliverables' row/card in youcoded chats"). The list's own lines (the past line,
+   the counts) sit tight under its title. */
+.calltext .src{color:var(--fg-2);font-size:13.5px;line-height:1.45}
+.calltext .difline{margin:2px 0 0;font-size:12px;line-height:1.4;color:var(--fg-muted)}
+.attcard{margin-top:8px}
+.pages article.q:has(.card.calls){gap:6px}
+.pages article.q .pastline,.pages article.q .pastline.diff{margin:0}
+.pages article.q .pastline + .pastline.diff,.pages article.q .pastline.diff .pasttext{margin:0}
+.pages article.q .card.calls{margin-top:6px}
+/* WHY (Destin, round 20: "terrible visual heriarchy and way too much dead space", then "be fucking fr"): a row is its title, one line of what it is now,
+   one quiet "Before:" line when it changed, then ONE footer line holding More and the Attachments head side by side, the same height. The pictures open
+   full width under that line. Rows are second-level boxes, so they wear the same lighter surface as the answered cards (design guide, Card levels: "all
+   second-level boxes look the same"), not a darker purple. */
+.card.calls .call,.card.calls .call:first-child{background:var(--well);padding:10px 12px}
+.card.calls ul{display:flex;flex-direction:column;gap:8px}
+.card.calls .call + .call{margin-top:0}
+.callfoot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+.callfoot>.tlink{min-height:28px;padding:0 12px}
+.callfoot>.attcard{margin:0;background:transparent;border-radius:var(--radius-full)}
+.callfoot>.attcard:not(.open) .atthead{width:auto;min-height:28px;padding:0 12px;gap:6px;font-size:12px}
+.callfoot>.attcard:not(.open) .attfill,.callfoot>.attcard:not(.open) .attbar{display:none}
+.callfoot>.attcard.open{flex:1 1 100%;border-radius:var(--radius-lg);background:var(--panel)}
+.rowmore .said{margin:0 0 6px}
+.headmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0}
+.headmeta>.pastline,.headmeta>.pastline.diff{margin:0}
+.headmeta .pasttext{margin:0;font-size:12px;color:var(--fg-muted)}
+.headmeta>.pastline:has(.revealbody:not([hidden])){flex:1 1 100%}
+/* WHY: on a phone the tick and pencil stayed on a line of their own above More / Attachments, two rows of controls; they keep their place beside the title. */
+@media (max-width:760px){.callrow:has(.callflags:empty){flex-wrap:nowrap}}

@@ -527,13 +527,14 @@
   const growMoreBody = (st, c) => {
     const open = isOpen('more', st.id, c.id), m = c.more;
     const body = typeof m === 'string' ? `<p>${esc(m)}</p>` : moreParts(m) ? rowParts(m) : moreLines(c);
-    return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${body}</div>`;
+    const r = rowDiff(st, c), said = r && r.said ? `<p class="difline said">You said: “${esc(r.said)}”</p>` : '';
+    return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${said}${body}</div>`;
   };
   const callLi = (st, c) => {
     // A row is: its story (if it has one), its words, its status pill and pencil, then at most one Attachments card.
     // WHY the structured More is a sibling of the row, not inside its words (Destin, round 13, marking it: "right margin seems weird/inconsistent here"):
     // inside `.calltext` its boxes stopped short of the tick and pencil column; below the row they span the row's full inner width.
-    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div>${rowLines(st, c)}<p class="src">${esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}</li>`;
+    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${(GROWS && c.more) || c.picture || c.before ? `<div class="callfoot">${GROWS && c.more ? growMoreBtn(st, c) : ''}${attCard(st, c)}</div>` : ''}${GROWS && c.more ? growMoreBody(st, c) : ''}</li>`;
   };
   // WHY groups (round 8): a row's state is shown by WHERE it sits — under a small heading "New", "Changed"
   // or "Already settled" — not by a badge. Rows keep the order they were written in inside a group. With
@@ -543,8 +544,10 @@
   const listKind = st => st.context ? 'For your information' : st.calls.some(c => c.result === 'run' || c.result === 'skip') ? 'Checks' : st.calls.some(c => c.result) ? 'Results' : 'Yours to change';
   // WHY one line saying what to do (Destin, 2026-11-23, on a list of the app's notices: "is this a question? what am i supposed to do on this page?
   // ... no guidance for what the checkmarks mean in this context"): the kind label alone ("Yours to change") never said what a tick or the pencil means.
+  // WHY not when the page already says it (Destin, round 20: "terrible visual heriarchy and way too much dead space"): the page line "Tick each one that looks
+  // right, or press the pencil…" was repeated word for word one line lower, inside the list.
   const listHelp = st => st.kind !== 'calls' ? '' : tickable(st)
-    ? `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`
+    ? (/tick|pencil/i.test((PAGES && PAGES[cur] && PAGES[cur].intro) || '') ? '' : `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`)
     // WHY no comment-box sentence on a finished stage (Destin: a finished page must never promise a comment box it does not have): renderFinished draws no
     // "Anything else about this page" box and no answering, so the line is dropped there, whichever list asks for it.
     : st.context ? (document.body.classList.contains('finview') ? `<p class="listhelp">Nothing to answer here.</p>` : `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>`) : '';
@@ -1301,7 +1304,8 @@
       // WHY (Destin, round 10: "one summary line of its past, the full story opens on request"): on a deck that grows the story is ONE fold line under the title.
       // WHY (Destin, round 18, "Ask here, mark it"): a question that came up after its stage says so, with what brought it up.
       + (locked || !(st.grow && st.grow.late) ? '' : `<p class="latetag"><span class="fintag">Came up late</span> ${esc(st.grow.late)}</p>`)
-      + (locked ? '' : listHelp(st) + growPast(st) + diffTop(st))
+      // WHY one line (Destin, round 20: "way too much dead space"): its past ("You marked…") and the counts ("2 new · 2 changed") share one quiet line.
+      + (locked ? '' : listHelp(st) + ((growPast(st) || diffTop(st)) ? `<div class="headmeta">${growPast(st)}${diffTop(st)}</div>` : ''))
       + (listy(st) ? '' : (GROWS ? '' : storyLines(st)) + moreLines(st) + (st.reuse ? `<div class="builtfrom">Built from the app's own parts${reuseTip(st)}</div>` : ''))
       + `<div class="qbody">${cardsFor(st)}</div>` + (locked ? '' : diffFoot(st))
       + (locked ? '' : leaveButton(st))
@@ -1383,11 +1387,13 @@
   const diffOf = st => (GROWS && st && st.grow && st.grow.diff) || null;
   const rowDiff = (st, c) => { const d = diffOf(st); return d && d.kind === 'calls' && d.rows ? d.rows[c.id] || null : null; };
   const rowTag = (st, c) => { const r = rowDiff(st, c); return r && r.tag === 'new' ? ' <span class="newtag">New</span>' : r && r.tag === 'changed' ? ' <span class="fintag">Changed</span>' : ''; };
-  const rowLines = (st, c) => {
+  // WHY his quote can wait behind More (Destin, round 20: "terrible visual heriarchy"; "be fucking fr"): every changed row repeated his whole comment back
+  // to him in the open. The row keeps one quiet "Before:" line; what he said opens with More, at the top of the More body.
+  const rowLines = (st, c, saidInMore) => {
     const r = rowDiff(st, c); if (!r) return '';
     const bits = [];
     if (r.tag === 'changed') bits.push(r.before ? 'Before: ' + esc(r.before) : esc((r.parts || []).join(' · ')));
-    if (r.said) bits.push('You said: “' + esc(r.said) + '”');
+    if (r.said && !saidInMore) bits.push('You said: “' + esc(r.said) + '”');
     return bits.map(b => `<p class="difline">${b}</p>`).join('');
   };
   const optTag = (st, o) => { const m = (diffOf(st) || {}).options; const t = m && m[o.id]; return t === 'new' ? ' <span class="newtag">New</span>' : t === 'changed' ? ' <span class="fintag">Changed</span>' : t === 'yourpick' ? ' <span class="fintag">Your pick before</span>' : ''; };

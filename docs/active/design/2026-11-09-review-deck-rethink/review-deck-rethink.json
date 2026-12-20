@@ -5586,7 +5586,7 @@
      "picture": "pictures/r20-fold.png",
      "shows": "built",
      "more": {
-      "change": "You said the cards were 3x too tall with dead space, and hated the bare blue link."
+      "change": "Each answered card had three lines plus a blue \"Show the full card\" link; your notes now open with that button."
      },
      "before": "pictures/r19-built-fold.png"
     },
@@ -5597,7 +5597,7 @@
      "picture": "pictures/r20-footer.png",
      "shows": "built",
      "more": {
-      "change": "You said: remove the floating bar that pulled them away from the card."
+      "change": "The buttons and note box had been a separate bordered bar stuck to the bottom of the window, with a shadow."
      },
      "before": "pictures/r19-built-footer.png"
     },
