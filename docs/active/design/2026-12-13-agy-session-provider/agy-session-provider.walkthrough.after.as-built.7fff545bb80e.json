@@ -1,0 +1,1746 @@
+{
+ "title": "Antigravity in YouCoded — the whole thing, before it merges",
+ "key": "agy-session-provider-walkthrough-after",
+ "out": "agy-session-provider.walkthrough.after.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "after",
+ "themes": [
+  "light",
+  "midnight"
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "page": "What you asked for, and what you got",
+   "intro": "First, what you asked for last time, as built. Then one row per thing you decided earlier.",
+   "stage": "after"
+  },
+  {
+   "id": "W-9",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "What you asked for in your answers, as built",
+   "headline": "What you asked for last time, as built",
+   "calls": [
+    {
+     "id": "r-plugin",
+     "visual": true,
+     "call": "The plugin box on the Antigravity card is now one button beside Sign out, like the others on that page: Remove plugin, Add plugin or Switch plugin on.",
+     "why": "Its explanation moved into the card's (i).",
+     "decided": "this is atrocious ui. make this another button like every other on this page",
+     "picture": "walkthrough-pictures/r3-cloud.png",
+     "before": "walkthrough-pictures/settings-cloud-after.png"
+    },
+    {
+     "id": "r-remove",
+     "visual": true,
+     "call": "Remove plugin asks first, in the same small window Sign out uses.",
+     "why": "Adding it back asks nothing.",
+     "picture": "walkthrough-pictures/r3-remove-plugin.png"
+    },
+    {
+     "id": "r-confidential",
+     "visual": true,
+     "call": "The first-use notice has a new second line: 'Don't share anything confidential, or anything you wouldn't want a reviewer to see.'",
+     "why": "Google's own words from its terms. The line shows wherever the notice's words appear.",
+     "picture": "walkthrough-pictures/r3-notice-crop.png",
+     "before": "walkthrough-pictures/notice-crop.png"
+    },
+    {
+     "id": "r-about",
+     "visual": true,
+     "call": "Settings, About has a new fold under Privacy, 'Antigravity chats', with the notice's words and Google's terms.",
+     "why": "Shown only where Antigravity is set up, also on a connected phone. The other places stay.",
+     "decided": "in the about tab somewhere",
+     "picture": "walkthrough-pictures/r3-about-open.png",
+     "before": "walkthrough-pictures/r3-about-before.png"
+    },
+    {
+     "id": "r-large",
+     "visual": true,
+     "call": "The usage card adds '· 1 large change not counted' after the lines-changed total.",
+     "why": "The status bar's lines tooltip says the same. Claude Code's own count covers every edit, so its chats never show the note.",
+     "picture": "walkthrough-pictures/r3-large-after.png",
+     "before": "walkthrough-pictures/r3-large-before.png"
+    },
+    {
+     "id": "r-words",
+     "visual": true,
+     "call": "Comment and Pages steps read in plain words in every chat type: 'Moved a comment', 'Read a page · grocery list'. A refused file reads 'Didn't create a file'.",
+     "why": "Before: 'Youcoded Doc Comments 4cd5f4f7: MoveComment', in Claude Code chats too.",
+     "decided": "is this how this tool reads in other sessions? or do we parse this more naturally?",
+     "picture": "walkthrough-pictures/r3-words-after.png",
+     "before": "walkthrough-pictures/r3-words-before.png"
+    },
+    {
+     "id": "r-order",
+     "call": "A message you send while Antigravity is replying now sits after the part of the reply that was arriving, both live and after reopening.",
+     "why": "Until then it waits a little longer in the strip above the message box."
+    },
+    {
+     "id": "r-phone",
+     "call": "A connected phone or browser now sees Antigravity's sign-in status and can refresh its usage, at most once a minute.",
+     "why": "Signing in and out, installing and the plugin buttons stay on the computer."
+    },
+    {
+     "id": "r-sync",
+     "call": "Nothing of an Antigravity chat leaves the computer now: not the chat, not its name, tags or folder. Copies left by earlier test builds are cleaned up.",
+     "why": "Mesh will bring syncing later, as you said.",
+     "decided": "we will have mesh fix this later"
+    },
+    {
+     "id": "r-autonote",
+     "call": "'Auto starts with your next message' shows beside the mode chip until the reply ends.",
+     "why": "As you picked. No picture: test screens can't show an Antigravity chat."
+    },
+    {
+     "id": "r-cmdopen",
+     "call": "Claude Code approval cards stay as today, command one press away.",
+     "why": "As you picked."
+    }
+   ],
+   "reopened": "Two more of your picks from last time are added: the Auto note, and approval cards kept as today."
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "Everywhere Antigravity appears in YouCoded",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "goal",
+     "call": "Antigravity runs inside YouCoded as a fourth kind of chat. The assistant is Google's own program; YouCoded draws its replies, cards and approvals the way it draws Claude Code's.",
+     "why": "Nothing of Antigravity is copied or changed, which keeps it inside Google's terms.",
+     "decided": "conceptually simplest, most robust and reliable, most tos-compliant integration that allows a user to fully utilize antigravity and their google ai subscription within youcoded, much as they would utilize claude code",
+     "picture": "walkthrough-pictures/edit-card-finished-dark.png"
+    },
+    {
+     "id": "name",
+     "call": "It is called Antigravity everywhere: the welcome screen, the model list, Settings and the chat's status bar.",
+     "why": "You picked it on 14 Dec. The welcome screen now offers Claude, ChatGPT or Google under 'A plan you already pay for'.",
+     "picture": "walkthrough-pictures/welcome-after.png",
+     "before": "walkthrough-pictures/welcome-before.png"
+    },
+    {
+     "id": "signin",
+     "call": "Sign in with Google opens Antigravity's own sign-in page in your browser. YouCoded never sees your password or any key.",
+     "why": "Offered on the welcome screen, in Settings, and inside a chat if the sign-in runs out. The plugin box under it is now a button.",
+     "decided": "sign in should work much like claude code using the native antigravity browser flow.",
+     "picture": "walkthrough-pictures/r3-signed-out.png",
+     "before": "walkthrough-pictures/settings-agy-signed-out.png"
+    },
+    {
+     "id": "modes",
+     "call": "The mode chip shows Antigravity's own four modes in its own words: Default, Accept edits, Plan, Auto.",
+     "why": "You picked Antigravity's own words on 14 Dec. Shift+Tab steps through them, as in other chats.",
+     "picture": "walkthrough-pictures/mode-auto-light.png"
+    },
+    {
+     "id": "notice",
+     "call": "Before the first Antigravity chat, a notice says once that chats go to Google under its terms, not to share anything confidential, and that YouCoded adds a small plugin.",
+     "why": "Readable again in Settings, About; behind the (i) beside Antigravity; and in the chat's Context info.",
+     "picture": "walkthrough-pictures/r3-notice.png"
+    },
+    {
+     "id": "skills",
+     "call": "Your installed skills reach Antigravity, and it uses them by name.",
+     "why": "Tested with a skill added through YouCoded's own Install button. Only skills YouCoded copied are ever cleaned up; ones you add to Antigravity yourself are left alone.",
+     "decided": "we will need installed skills to be included before this is shippable though.",
+     "picture": "walkthrough-pictures/skill-by-name-dark.png"
+    },
+    {
+     "id": "apikey",
+     "call": "There is no box for a Gemini key. A Gemini or Google key already on the computer is kept away from Antigravity, so it never replaces your plan's sign-in.",
+     "why": "As you asked: sign-in only, through Google's page.",
+     "decided": "this is stupid. sign in should work much like claude code using the native antigravity browser flow."
+    },
+    {
+     "id": "midreply",
+     "call": "A message you send while Antigravity is replying goes to it at once, and it takes it in at its next safe point.",
+     "why": "Where that message should sit on screen is a question on the Choices page.",
+     "decided": "it still sends mid-reply, but jsut waits for a safe boundary. i could be wrong, but i'd imagine antigravity works in a very similar manner."
+    },
+    {
+     "id": "sync",
+     "call": "Antigravity chats stay on the computer where they were made. Nothing of them is copied to your Personal space or your other computers in this first version.",
+     "why": "You chose to ship before chats move between devices; Mesh will bring syncing later.",
+     "decided": "antigravity transcripts should sync and be resumable elsewhere like any other provider, and this shouldn't be that hard to implement."
+    },
+    {
+     "id": "android",
+     "call": "The Android app cannot start its own Antigravity chats. A phone connected to your computer can still watch and answer them.",
+     "why": "You said yes to leaving Android out on 14 Dec. Never run on a real phone (see Left for you to try)."
+    },
+    {
+     "id": "testing",
+     "call": "Testing used a separate test copy of YouCoded and its own folder for Antigravity. Your installed app was never touched, and no Antigravity settings folder was ever made in your home.",
+     "why": "The second test used about 14% of one 5-hour limit; the cap was 25%.",
+     "decided": "u can use my real google account if needed for testing"
+    },
+    {
+     "id": "always",
+     "call": "\"Always allow\" works in Antigravity chats. YouCoded remembers it, with the same rules as its other chats, and it shows and can be removed in Settings, Permissions.",
+     "why": "You chose on 16 Dec that YouCoded, not Antigravity, keeps this list.",
+     "picture": "walkthrough-pictures/always-allowed-list-light.png"
+    },
+    {
+     "id": "plugin",
+     "call": "A small YouCoded plugin inside Antigravity reports what helpers are doing and what web searches found. It only reports: it never approves, refuses or delays anything.",
+     "why": "You chose on 16 Dec to add it, for reporting only. Without it, chats work; helper steps are just not shown.",
+     "picture": "walkthrough-pictures/subagents-working-light.png"
+    },
+    {
+     "id": "reuse",
+     "call": "Every Antigravity screen reuses a card, chip, popup or button YouCoded already had. Nothing has a new look.",
+     "why": "You chose on 16 Dec that the visible pieces reuse existing designs and are shown together in this deck before anything merges."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "page": "Every screen that changed",
+   "intro": "Real screens from the test copy. Click one to open it large; drag on it to comment on a part.",
+   "stage": "after"
+  },
+  {
+   "id": "W-2a",
+   "words": true,
+   "surface": "Getting in",
+   "path": "Welcome screen, first-use notice, Settings, Cloud providers",
+   "headline": "Getting in",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "g-plan",
+     "call": "Welcome screen, 'A plan you already pay for'",
+     "why": "Antigravity is the third choice. On a 1440 by 900 screen this page scrolls a little.",
+     "picture": "walkthrough-pictures/welcome-plan.png"
+    },
+    {
+     "id": "g-missing",
+     "call": "Welcome screen, Antigravity missing or signed out",
+     "why": "One button, 'Log in with Google Antigravity', on Windows, macOS and Linux. If Antigravity is missing, it shows the notice, installs it, then opens Google sign-in. The helper line is gone.",
+     "picture": "walkthrough-pictures/r4-login-not-installed.png",
+     "before": "walkthrough-pictures/r3-welcome-install.png"
+    },
+    {
+     "id": "g-signing",
+     "call": "Welcome screen, while you sign in",
+     "why": "Your browser opens Google's page; Cancel stops waiting.",
+     "picture": "walkthrough-pictures/welcome-signing-in.png"
+    },
+    {
+     "id": "g-notice",
+     "call": "First-use notice",
+     "why": "Continue starts the chat and adds the plugin, now on Windows too; Cancel adds nothing. Shown once per computer.",
+     "picture": "walkthrough-pictures/r4-notice.png"
+    },
+    {
+     "id": "g-notice-np",
+     "call": "First-use notice, when the plugin can't be added",
+     "why": "Now only for an Antigravity too old for the plugin. It gets the full notice; the plugin is added once Antigravity updates, which it does by itself.",
+     "picture": "walkthrough-pictures/notice-no-plugin.png"
+    },
+    {
+     "id": "g-windows",
+     "call": "Windows: the plugin is now added there too",
+     "why": "Each step Antigravity takes waits about a tenth of a second longer on Windows, as you accepted. A Windows computer that accepted the notice before sees it once more, now naming the plugin.",
+     "picture": "walkthrough-pictures/r4-notice.png"
+    },
+    {
+     "id": "g-cloud",
+     "call": "Settings, Cloud providers",
+     "why": "Gains an Antigravity card below ChatGPT, with the plugin's own row.",
+     "picture": "walkthrough-pictures/r3-cloud.png",
+     "before": "walkthrough-pictures/settings-cloud-before.png"
+    },
+    {
+     "id": "g-about",
+     "call": "The (i) beside Antigravity",
+     "why": "The notice's words, and Google's terms. Picture from the second real test: the line about not signing in shows only in a test copy.",
+     "picture": "walkthrough-pictures/settings-card-about-light.png"
+    },
+    {
+     "id": "g-missing-s",
+     "call": "Antigravity card, not installed",
+     "why": "'Install Antigravity' now works on Windows, macOS and Linux, after the notice; YouCoded finds it at once, with no restart. Kept as 'Install', as you answered. Still open: an unusual install folder you chose is not found.",
+     "picture": "walkthrough-pictures/r4-settings-install.png",
+     "before": "walkthrough-pictures/settings-agy-not-installed.png"
+    },
+    {
+     "id": "g-chat-install",
+     "call": "A chat that couldn't start because Antigravity is missing",
+     "why": "Its red box offers 'Install Antigravity' on all three systems, kept as you answered; once installed, the chat starts by itself. A failure shows the installer's own words, with Install again."
+    },
+    {
+     "id": "g-waiting",
+     "call": "Antigravity card, waiting for the browser",
+     "why": "Cancel stops waiting.",
+     "picture": "walkthrough-pictures/settings-agy-waiting.png"
+    },
+    {
+     "id": "g-failed",
+     "call": "Antigravity card, sign-in failed",
+     "why": "Says only what is known, with Try again.",
+     "picture": "walkthrough-pictures/settings-agy-failed.png"
+    },
+    {
+     "id": "g-signout",
+     "call": "Sign out asks first",
+     "why": "Antigravity keeps one sign-in for the whole computer, so this also signs it out outside YouCoded.",
+     "picture": "walkthrough-pictures/settings-agy-sign-out.png"
+    },
+    {
+     "id": "g-plugin",
+     "call": "Plugin removed",
+     "why": "The button beside Sign out reads Add plugin. Chats still work without it.",
+     "picture": "walkthrough-pictures/r3-plugin-removed.png",
+     "before": "walkthrough-pictures/settings-agy-plugin-removed.png"
+    },
+    {
+     "id": "g-old",
+     "visual": true,
+     "call": "Antigravity too old for the plugin",
+     "why": "'Update help' sits beside Sign out and opens Google's update page. The explanation is only in the (i), pictured open: this version, the one needed, and that Antigravity normally updates itself.",
+     "picture": "walkthrough-pictures/r3-old-agy-info.png"
+    }
+   ],
+   "reopened": "You asked for one 'Log in with Google Antigravity' button that installs first, like Claude's. Built, on all three systems."
+  },
+  {
+   "id": "W-2b",
+   "words": true,
+   "surface": "In a chat",
+   "path": "An Antigravity chat",
+   "headline": "In a chat",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "c-auto",
+     "call": "Mode chip in Auto",
+     "why": "Always shown. Status bar also shows the model, effort, 5-hour and weekly limits.",
+     "picture": "walkthrough-pictures/mode-auto-light.png"
+    },
+    {
+     "id": "c-autowarn",
+     "call": "Before you pick Auto",
+     "why": "Shown the first time only. Cancel goes back to Default.",
+     "picture": "walkthrough-pictures/auto-warning.png"
+    },
+    {
+     "id": "c-auto-next",
+     "call": "Auto chosen while Antigravity is replying applies from your next message; until that reply ends, Antigravity keeps asking.",
+     "why": "Antigravity 1.6.0's own behaviour, checked in your test chat's records and the test rig. A note saying so is a question on the Choices page."
+    },
+    {
+     "id": "c-plan",
+     "call": "Plan mode",
+     "why": "The plan opens in the chat's plan box. You approve it by replying, as Antigravity asks.",
+     "picture": "walkthrough-pictures/plan-top-light.png"
+    },
+    {
+     "id": "c-approve",
+     "call": "Approval for a command",
+     "why": "Shows the whole command, opened. Opening it moves the buttons up, next to the command.",
+     "picture": "walkthrough-pictures/approval-open-dark.png"
+    },
+    {
+     "id": "c-choices",
+     "call": "Always allow, choosing how far it reaches",
+     "why": "Only this exact command, or any command of that kind, in this folder.",
+     "picture": "walkthrough-pictures/always-allow-choices-light.png"
+    },
+    {
+     "id": "c-edit",
+     "call": "Approval for an edit",
+     "why": "The changed lines and the file name, like Claude Code's.",
+     "picture": "walkthrough-pictures/edit-approval-dark.png"
+    },
+    {
+     "id": "c-multi",
+     "call": "Several edits in one step",
+     "why": "Every change shown; now offers Always allow when every part is to the one file.",
+     "picture": "walkthrough-pictures/multi-edit-approval-open.png"
+    },
+    {
+     "id": "c-new",
+     "call": "Approval for a new file",
+     "why": "Shows what the file will hold.",
+     "picture": "walkthrough-pictures/new-file-approval.png"
+    },
+    {
+     "id": "c-question",
+     "call": "A question from Antigravity",
+     "why": "The existing question card: one choice, several choices, or your own answer.",
+     "picture": "walkthrough-pictures/question-card-light.png"
+    },
+    {
+     "id": "c-tasks",
+     "call": "Task list",
+     "why": "Antigravity's to-do list draws as the existing task list.",
+     "picture": "walkthrough-pictures/task-list-dark.png"
+    },
+    {
+     "id": "c-read",
+     "call": "A file Antigravity reads in part now says 'README.md lines 1–300'. Adding to a file says 'Adds to the end of the file'; a search on one site says 'Only on nodejs.org'.",
+     "why": "Before, these showed as raw computer text under 'Also sent'."
+    },
+    {
+     "id": "c-shared",
+     "call": "In every chat type: a 300-line read said 'lines 1–301', and a file outside the chat's folder lost the slash at the start of its folder and showed a blank picture.",
+     "why": "All three fixed."
+    },
+    {
+     "id": "c-sub-work",
+     "call": "Helpers working",
+     "why": "Each helper is named. Its steps appear as each one finishes, not as it starts.",
+     "picture": "walkthrough-pictures/subagents-working-light.png"
+    },
+    {
+     "id": "c-sub-ask",
+     "call": "A helper asking",
+     "why": "Its approval sits at the bottom of the chat. Unanswered for 60 seconds, Antigravity gives up and the card says so.",
+     "picture": "walkthrough-pictures/subagents-asking-light.png"
+    },
+    {
+     "id": "c-sub-done",
+     "call": "Helpers finished",
+     "why": "Each with its report.",
+     "picture": "walkthrough-pictures/subagents-finished-light.png"
+    },
+    {
+     "id": "c-sub-no",
+     "call": "A helper you said No to",
+     "why": "Reads 'Not run: you said No.' instead of looking finished.",
+     "picture": "walkthrough-pictures/subagents-finished-one-refused-dark.png"
+    },
+    {
+     "id": "c-sub-noplug",
+     "call": "Helpers without the plugin",
+     "why": "'Its steps and results are not shown here.' They still finish.",
+     "picture": "walkthrough-pictures/subagents-without-plugin-light.png"
+    },
+    {
+     "id": "c-search",
+     "call": "Web search",
+     "why": "The search card lists its sources.",
+     "picture": "walkthrough-pictures/search-results-dark.png"
+    },
+    {
+     "id": "c-usage",
+     "call": "/usage",
+     "why": "Its own usage card. The Input number is larger; the cache line is real, no longer always 100%.",
+     "picture": "walkthrough-pictures/usage-card-dark.png"
+    },
+    {
+     "id": "c-context",
+     "call": "Context popup",
+     "why": "Clear and Compact, as in other chats.",
+     "picture": "walkthrough-pictures/context-menu-light.png"
+    },
+    {
+     "id": "c-compact",
+     "call": "Compacting",
+     "why": "The existing compacting card, then its done marker.",
+     "picture": "walkthrough-pictures/compact-working-light.png"
+    },
+    {
+     "id": "c-clear",
+     "call": "After Clear",
+     "why": "The chat keeps its name and mode; Antigravity forgets the conversation.",
+     "picture": "walkthrough-pictures/clear-done-light.png"
+    },
+    {
+     "id": "c-stop",
+     "call": "Stop pressed mid-reply",
+     "why": "Stop stays greyed until the reply ends: at most about 10 seconds, then Antigravity is restarted and the chat carries on. Picture from the second real test, before this waiting look was final.",
+     "picture": "walkthrough-pictures/stop-mid-reply-light.png"
+    },
+    {
+     "id": "c-crash",
+     "call": "Antigravity stopped unexpectedly",
+     "why": "Your next message works. Picture from the second real test: it still shows '(exit code 0)', which no longer appears.",
+     "picture": "walkthrough-pictures/agy-stopped-mid-reply-light.png"
+    },
+    {
+     "id": "c-page",
+     "call": "Create a page, in an Antigravity chat",
+     "why": "Built a working price-list page start to finish.",
+     "picture": "walkthrough-pictures/page-finished-dark.png"
+    },
+    {
+     "id": "c-page-form",
+     "call": "Create a page, choosing the model",
+     "why": "Names Antigravity's model, here 'Gemini 4 Neon · Google', instead of just 'Antigravity'. Build a theme and Ask your assistant do the same.",
+     "picture": "walkthrough-pictures/create-page-form.png"
+    },
+    {
+     "id": "c-theme",
+     "call": "Build a theme, in an Antigravity chat",
+     "why": "Made a valid theme. Settings' Build new theme button now works here too.",
+     "picture": "walkthrough-pictures/theme-built-warm-bakery.png"
+    },
+    {
+     "id": "c-ask",
+     "call": "Ask your assistant, from a file comment",
+     "why": "Picture from the second real test, from before the plain words: those steps now read 'Moved a comment', 'Replied to a comment'.",
+     "picture": "walkthrough-pictures/ask-assistant-finished-dark.png"
+    }
+   ]
+  },
+  {
+   "id": "W-2c",
+   "words": true,
+   "surface": "Between chats and devices",
+   "path": "Resume session, several chats, Settings, Permissions",
+   "headline": "Between chats, windows and Settings",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "d-resume",
+     "call": "Resume session",
+     "why": "Antigravity chats are listed with their names; no empty ghost chats.",
+     "picture": "walkthrough-pictures/resume-list-light.png"
+    },
+    {
+     "id": "d-several",
+     "call": "Several chats at once",
+     "why": "An approval waits in one while another answers.",
+     "picture": "walkthrough-pictures/several-chats-dark.png"
+    },
+    {
+     "id": "d-perm",
+     "call": "Settings, Permissions (all chat types)",
+     "why": "Under Full auto, a new sentence: in an Antigravity chat, Auto is Antigravity's own mode and decides what to run without asking, these included. Shown only when Antigravity is set up.",
+     "picture": "walkthrough-pictures/settings-permissions-after.png",
+     "before": "walkthrough-pictures/settings-permissions-before.png"
+    },
+    {
+     "id": "d-neverask",
+     "call": "Settings, Permissions, look-only commands",
+     "why": "Adds 'Antigravity chats ask by Antigravity's own rules.' Shown only when Antigravity is set up.",
+     "picture": "walkthrough-pictures/settings-neverask-after.png",
+     "before": "walkthrough-pictures/settings-neverask-before.png"
+    },
+    {
+     "id": "d-perm-list",
+     "call": "Always allowed, in Settings",
+     "why": "Antigravity's remembered answers, listed per folder, each with Revoke.",
+     "picture": "walkthrough-pictures/always-allowed-list-light.png"
+    },
+    {
+     "id": "d-general",
+     "call": "Settings, General, Default model",
+     "why": "Where Antigravity is set up, the list offers its models, and the row names the model new chats really start on. No picture: the test screens have no Antigravity set up there."
+    }
+   ]
+  },
+  {
+   "id": "W-2d",
+   "words": true,
+   "surface": "Every chat type",
+   "path": "Claude Code, YouCoded's own assistant and Antigravity chats",
+   "headline": "Changes you will also see in Claude Code chats",
+   "calls": [
+    {
+     "id": "e-download",
+     "call": "A command that can't be checked before it runs, such as a download run straight away, always stops. Its card reads: 'Always asks: this runs something that can't be checked first, such as a download'.",
+     "why": "Replaces an untrue warning about changing a settings file. Full auto stops here too."
+    },
+    {
+     "id": "e-notes",
+     "call": "In Settings, Permissions, older 'Always allow' rows that no longer cover everything carry a note.",
+     "why": "A bare shell or Python: 'No longer used. This runs whatever it is given, so it now asks each time.' A wildcard row: 'Still used, except for commands like …: those run any text they are given'."
+    },
+    {
+     "id": "e-links",
+     "call": "File links in a reply open the file, with its real name shown.",
+     "why": "Before, some did nothing. They open the file but do not jump to the line."
+    },
+    {
+     "id": "e-exit",
+     "call": "A command that fails is shown failed. A search that finds nothing is no longer red.",
+     "why": "Before, both could look the same as success or failure regardless of the truth."
+    },
+    {
+     "id": "e-empty",
+     "call": "A card with nothing inside no longer opens to an empty box.",
+     "why": "It was a click that led nowhere."
+    },
+    {
+     "id": "e-diff",
+     "call": "A finished edit shows only the lines that changed. A very large edit shows a 'Large change' note instead.",
+     "why": "Before, Antigravity edits showed the whole file rewritten."
+    },
+    {
+     "id": "e-helper",
+     "call": "A Claude Code helper's approval now shows at the bottom of the chat AND inside the opened helper card, with a red dot.",
+     "why": "A real bug: before, it could sit unseen inside a closed card while the chat waited."
+    },
+    {
+     "id": "e-notice",
+     "call": "The screen behind any notice is slightly darker, in every chat type.",
+     "why": "So the notice stands out from the chat behind it."
+    },
+    {
+     "id": "e-pictures",
+     "call": "New sentences: 'These pictures are too large to send together' and 'This chat couldn't take your message'.",
+     "why": "Said before sending, instead of failing silently."
+    },
+    {
+     "id": "e-refused",
+     "call": "A message the chat refuses stays in the box and says why, for example 'answer the card first'.",
+     "why": "Before, it could vanish and come back later."
+    },
+    {
+     "id": "e-offline",
+     "call": "On a phone or browser that lost its connection, Compact, Clear, Summarise and continue and command-list entries say 'Not connected — try again when you reconnect.'",
+     "why": "Before, they were saved up and could run much later, by surprise."
+    }
+   ]
+  },
+  {
+   "id": "W-2e",
+   "words": true,
+   "surface": "Usage meter",
+   "path": "An Antigravity chat's usage meter, Settings, Cloud providers",
+   "headline": "Antigravity usage now lives in its Settings card, like Claude's and ChatGPT's",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "u-chip",
+     "call": "Pressing the usage meter in an Antigravity chat",
+     "why": "Opens Settings on Cloud providers, as the ChatGPT meter does; the in-chat usage card no longer opens. Google has no usage page to send you to. No picture: test screens can't show an Antigravity chat."
+    },
+    {
+     "id": "u-card",
+     "call": "Antigravity card, with usage",
+     "why": "The same bars as the Claude and ChatGPT cards, shown at once from the last numbers. Antigravity counts two model groups apart, so two labelled pairs: 'Gemini Models' and 'Claude and GPT models'.",
+     "picture": "walkthrough-pictures/r4-usage-card.png",
+     "before": "walkthrough-pictures/r3-cloud.png"
+    },
+    {
+     "id": "u-limit",
+     "call": "Antigravity card, a limit used up",
+     "why": "Full red bar at 100%, with when it resets.",
+     "picture": "walkthrough-pictures/r4-usage-limit.png"
+    },
+    {
+     "id": "u-none",
+     "call": "Antigravity card, no figures yet",
+     "why": "No bars, so the card looks as before. Opening the card while signed in reads usage itself, no chat needed, at most once a minute.",
+     "picture": "walkthrough-pictures/r4-usage-none.png"
+    },
+    {
+     "id": "u-cost",
+     "call": "Does reading usage cost you anything?",
+     "why": "Antigravity says the reading uses none of your plan. Whether Google counts it some other way is not confirmed."
+    },
+    {
+     "id": "u-signout",
+     "call": "Signing out clears the bars",
+     "why": "Numbers still on their way when you sign out are thrown away, so another account never sees them."
+    },
+    {
+     "id": "u-typed",
+     "call": "Typing /usage in an Antigravity chat",
+     "why": "Still shows the in-chat usage card, unchanged. Please confirm, or say if it should open this card too."
+    },
+    {
+     "id": "u-taller",
+     "call": "Cloud providers page is taller",
+     "why": "'Add provider' now sits just below the bottom edge and needs a short scroll."
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen of its own, in order.",
+   "stage": "after"
+  },
+  {
+   "id": "W-3a",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "From setup to a finished reply",
+   "headline": "What happens from setup to a reply",
+   "numbered": true,
+   "calls": [
+    {
+     "id": "s-launch",
+     "call": "When YouCoded starts, Antigravity is not started. The welcome screen and Settings only look for it and ask whether it is signed in.",
+     "why": "Nothing runs in the background for people who never use it."
+    },
+    {
+     "id": "s-settings-check",
+     "call": "Opening Settings checks Antigravity's sign-in status, for anyone who has Antigravity installed.",
+     "why": "It shows the last known status at once, then refreshes it. Nothing is checked for people without Antigravity."
+    },
+    {
+     "id": "s-install",
+     "call": "'Install Antigravity' runs Google's own installer, unchanged, for at most 5 minutes, on Windows, macOS and Linux. Like installing by hand, it adds a line to your startup files (on Windows, the program list) so it is found.",
+     "why": "The notice comes first, since installing means accepting Google's terms. A test copy of YouCoded refuses to install."
+    },
+    {
+     "id": "s-old",
+     "call": "On Linux and macOS, an Antigravity too old for the plugin is asked to update itself, once each time YouCoded starts.",
+     "why": "Only if that version can, and not if you switched Antigravity's updates off. It would update itself soon anyway."
+    },
+    {
+     "id": "s-setup",
+     "call": "The provider you press in setup becomes the default for new chats. If you press one, an older 'Default model' naming another provider is cleared.",
+     "why": "So the first chat after setup opens on what you chose, never on Claude Code by mistake."
+    },
+    {
+     "id": "s-stats",
+     "call": "YouCoded's anonymous setup statistics count a failed Antigravity setup.",
+     "why": "No personal data and no chat content, as for the other providers."
+    },
+    {
+     "id": "s-plugin",
+     "call": "The plugin is added to Antigravity only after you press Continue on the notice. It is updated with the app, and left alone if you remove or turn it off.",
+     "why": "Now on Windows too. Not added to Antigravity older than 1.5.30."
+    },
+    {
+     "id": "s-process",
+     "call": "Each chat runs its own Antigravity. Closing the chat or its window ends it.",
+     "why": "One stuck chat cannot hold up another."
+    },
+    {
+     "id": "s-tools",
+     "call": "Antigravity is given YouCoded's own tools (links, Pages, the browser, document comments) and your installed skills, with the same safety prompts as Claude Code chats.",
+     "why": "A tool that fails to start never blocks the chat."
+    },
+    {
+     "id": "s-env",
+     "call": "Commands Antigravity runs see the computer's usual settings and keys, minus sign-in keys, exactly as Claude Code's do.",
+     "why": "So tools that need a setting find it."
+    },
+    {
+     "id": "s-answer",
+     "call": "Nothing Antigravity asks about runs before you answer. Checked in every one of 41 recorded chats and the test rig.",
+     "why": "YouCoded answers 'Always allow' rules itself; Antigravity never decides those."
+    },
+    {
+     "id": "s-usage",
+     "call": "Usage figures are refreshed when a chat starts, after each reply, and when you open Antigravity's Settings card (no chat needed), at most once a minute.",
+     "why": "Running out of your plan says so, with the reset time when Antigravity gives one."
+    },
+    {
+     "id": "s-phone",
+     "call": "When YouCoded on your phone is connected to this computer, the phone keeps asking for your Antigravity usage. The computer asks Antigravity at most once a minute and gives the phone the last answer in between.",
+     "why": "Nothing on screen changes. It only stops a connected phone from making Antigravity do extra work."
+    },
+    {
+     "id": "s-store",
+     "call": "Antigravity chats are saved on this computer only. Nothing of them travels: not the chat, its name, tags or folder.",
+     "why": "Copies left by earlier test builds are cleaned up. Mesh will bring syncing later."
+    },
+    {
+     "id": "s-restart",
+     "call": "'Resume on Next Launch' brings Antigravity chats back, like the others.",
+     "why": "Before the second test's fixes it silently skipped them."
+    },
+    {
+     "id": "s-no-repeat",
+     "call": "A chat that fails to reopen is not offered again at the next launch.",
+     "why": "Before, the same failing chat was offered every time YouCoded started."
+    },
+    {
+     "id": "s-folder",
+     "call": "A chat whose project folder was moved or deleted says which folder, with Try again.",
+     "why": "Before, it said Antigravity couldn't be started, which was untrue."
+    },
+    {
+     "id": "s-logs",
+     "call": "The app's log records only what kind of thing went wrong in an Antigravity chat, never its words.",
+     "why": "Bug reports attach the log, and Antigravity's messages can hold a sign-in link."
+    }
+   ],
+   "reopened": "You asked what the phone row meant. It is rewritten, and install and the plugin now cover all three systems.",
+   "reframed": "The phone row now says where it happens (YouCoded on your phone, connected to your computer), what it does, and that nothing on screen changes."
+  },
+  {
+   "id": "W-3b",
+   "words": true,
+   "surface": "Every chat type",
+   "path": "Approvals and Full auto, in every chat type",
+   "headline": "Older safety problems fixed along the way, in every chat type",
+   "numbered": true,
+   "calls": [
+    {
+     "id": "x-freeze",
+     "call": "Some odd commands could freeze the whole app while it checked them. Checking now has one time limit; past it, the card gives the strongest warning.",
+     "why": "Found while building Always allow for Antigravity."
+    },
+    {
+     "id": "x-auto",
+     "call": "Full auto now stops for a push or a delete hidden inside a longer command. In your past commands, about 1 in 200 would now ask.",
+     "why": "Nearly all are a git push or a delete on its own line."
+    },
+    {
+     "id": "x-download",
+     "call": "Full auto now always stops for a download that runs straight away, and for text fed into a program that runs whatever it is given.",
+     "why": "Nobody can see what such a command will do before it runs."
+    },
+    {
+     "id": "x-saved",
+     "call": "A saved 'Always allow' for a bare shell or Python no longer counts; those ask each time. Settings marks the old row 'No longer used'.",
+     "why": "Such an answer allowed anything at all."
+    },
+    {
+     "id": "x-claude",
+     "call": "Commands such as 'git add .claude/*' now ask.",
+     "why": "They can change the assistant's own permission files."
+    },
+    {
+     "id": "x-tab",
+     "call": "A link from a browser connected to YouCoded can no longer take over YouCoded's own tab. 'Try again' while disconnected is no longer saved up.",
+     "why": "Both could surprise you later."
+    },
+    {
+     "id": "x-win",
+     "call": "Claude Code could fail to start on Windows when a certain kind of settings file sat in the home folder. Fixed, but not tried on Windows.",
+     "why": "Found because YouCoded's tools hit the same problem."
+    },
+    {
+     "id": "x-missed",
+     "call": "Two rare command shapes are still not caught: mixed Windows line endings, and a here-document whose end marker is split. Exactly as before this work.",
+     "why": "Neither got worse; both are rare and were never caught."
+    }
+   ]
+  },
+  {
+   "id": "W-3c",
+   "words": true,
+   "surface": "Antigravity itself",
+   "path": "How Google's program behaves",
+   "headline": "What Antigravity does by its own rules",
+   "calls": [
+    {
+     "id": "a-update",
+     "call": "Antigravity updates itself in the background. Open chats keep the old version until they are reopened.",
+     "why": "Recommend leaving this as Google designed it. It updated from 1.5.32 to 1.6.0 during this work; everything was tested again on 1.6.0."
+    },
+    {
+     "id": "a-outside",
+     "call": "Since 1.6.0, Antigravity asks before reading files outside the project folder.",
+     "why": "Its own rule; YouCoded shows the ask like any other."
+    },
+    {
+     "id": "a-tmp",
+     "call": "Edits inside the computer's temporary folder run without asking, in every mode.",
+     "why": "Antigravity's own rule; YouCoded is never asked."
+    },
+    {
+     "id": "a-artifact",
+     "call": "Antigravity's replies sometimes mention '/artifact', which YouCoded does not offer.",
+     "why": "Its own text, from Google's program; YouCoded cannot change it."
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "page": "Choices I made, and your decisions",
+   "intro": "Two decisions left and the public pages to approve. Your earlier answers are folded underneath.",
+   "stage": "after"
+  },
+  {
+   "id": "Q-notice-line",
+   "words": true,
+   "surface": "First-use notice",
+   "path": "Before the first Antigravity chat",
+   "headline": "Should the first-use notice also say not to share confidential information?",
+   "today": "The notice says two things: Antigravity chats go to Google under Google's terms, where people working for Google may read them; and YouCoded adds a small plugin. It links to Google's terms.",
+   "checked": "Read on the test copy's notice, 17 Dec.",
+   "problem": "Google's terms ask people not to put confidential information in these chats. The notice does not pass that on, so someone could paste work or private papers without knowing.",
+   "proposal": "Add one short line saying not to share anything confidential.",
+   "picture": "walkthrough-pictures/notice-crop.png",
+   "options": [
+    {
+     "id": "add",
+     "label": "Add the line",
+     "recommended": true,
+     "pros": [
+      "People hear Google's own warning before their first chat."
+     ],
+     "cons": [
+      "One more line on a notice many people skim."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "pros": [
+      "The shortest notice."
+     ],
+     "cons": [
+      "The warning is only inside Google's terms, which few people open."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-notice-where",
+   "words": true,
+   "surface": "First-use notice",
+   "path": "Reading the notice again later",
+   "headline": "Where should someone read the Antigravity notice again later?",
+   "today": "On the computer: the (i) beside Antigravity in Settings, and the Context popup in a chat. The Context chip shows only after Antigravity first reports usage, and not if you switched that chip off. A phone has neither place.",
+   "checked": "From the notice builder's report and the Settings card, 16 Dec.",
+   "problem": "On a phone, or with the Context chip off, there is no way to read it again.",
+   "proposal": "Also show it from Antigravity's entry in the model picker, which every chat has, on every device.",
+   "options": [
+    {
+     "id": "picker",
+     "label": "Model picker too",
+     "recommended": true,
+     "pros": [
+      "Reachable from any chat, phone included."
+     ],
+     "cons": [
+      "One more small (i) in the model list."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "As it is",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Phones, and people with the chip off, cannot reread it."
+     ]
+    }
+   ],
+   "resolved": "Built: the notice's words are in Settings, About, under Privacy, as a fold called 'Antigravity chats'. Pictured on the first page."
+  },
+  {
+   "id": "Q-phone-status",
+   "words": true,
+   "surface": "Phone and browser",
+   "path": "A phone or browser connected to your computer",
+   "headline": "May a connected phone or browser see Antigravity's sign-in status and refresh its usage figures?",
+   "today": "A connected phone can watch and answer Antigravity chats. It cannot ask whether Antigravity is signed in, nor ask for fresh 5-hour and weekly figures. Signing in and out stays on the computer either way.",
+   "checked": "Read the list of what phones may ask the computer, on the branch, 17 Dec.",
+   "problem": "On a phone the status can show as unknown, and the limits only change when the computer refreshes them.",
+   "proposal": "Let phones read the status and ask for a refresh, at most once a minute, as the computer does.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Both",
+     "recommended": true,
+     "pros": [
+      "A phone shows the same status and limits as the computer."
+     ],
+     "cons": [
+      "Two more things a connected device may ask; both only read."
+     ]
+    },
+    {
+     "id": "status",
+     "label": "Status only",
+     "pros": [
+      "The phone knows whether it is signed in."
+     ],
+     "cons": [
+      "Its limits can be out of date."
+     ]
+    },
+    {
+     "id": "neither",
+     "label": "Neither",
+     "pros": [
+      "Nothing new for phones."
+     ],
+     "cons": [
+      "Phones can look signed out when they are not."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-command-open",
+   "words": true,
+   "surface": "Approval cards",
+   "path": "Any chat, when the assistant asks to run a command",
+   "headline": "When Claude Code asks to run a command, should its card show the real command without a click?",
+   "today": "A Claude Code approval card shows only a short description the assistant wrote, like 'Build and publish the site'. The real command is hidden until you press the card. Antigravity cards show the real command at once.",
+   "checked": "Pictured from the test screens of the final code, 18 Dec; the example command is made up.",
+   "problem": "The description can leave out what matters. In the pictured example, the hidden command also force-pushes over the shared code and deletes a folder. You could press Yes without seeing that.",
+   "proposal": "Show the command, opened, on approval cards in Claude Code and YouCoded's own assistant, as Antigravity's already are.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Show the command",
+     "recommended": true,
+     "picture": "walkthrough-pictures/r3-long-open.png",
+     "caption": "The same card with its command showing",
+     "pros": [
+      "You see exactly what will run before pressing Yes.",
+      "Same as Antigravity cards."
+     ],
+     "cons": [
+      "Cards in Claude Code chats get taller."
+     ]
+    },
+    {
+     "id": "agy",
+     "label": "Keep as today",
+     "picture": "walkthrough-pictures/r3-long-closed.png",
+     "caption": "A Claude Code card today",
+     "pros": [
+      "Claude Code cards stay short."
+     ],
+     "cons": [
+      "The real command stays one press away."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-auto-note",
+   "words": true,
+   "surface": "Mode chip",
+   "path": "Switching to Auto while Antigravity is replying",
+   "headline": "Show a short note, 'Auto starts with your next message', beside the mode chip?",
+   "today": "If you switch to Auto while Antigravity is replying, the chip shows Auto at once, but Antigravity keeps asking until that reply ends. Auto applies from your next message. A note saying so is built but switched off.",
+   "checked": "Found in your own test chat's records and repeated in the test rig, 18 Dec, Antigravity 1.6.0.",
+   "problem": "Approval cards keep appearing after you chose Auto, which looks as if Auto is broken.",
+   "proposal": "Show the note beside the chip until that reply ends.",
+   "options": [
+    {
+     "id": "show",
+     "label": "Show the note",
+     "recommended": true,
+     "pros": [
+      "Explains why cards still appear."
+     ],
+     "cons": [
+      "A short extra line by the chip, for a moment."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave it off",
+     "pros": [
+      "No new words."
+     ],
+     "cons": [
+      "Auto can look broken during a reply."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-midreply",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "Sending a message while Antigravity replies",
+   "headline": "A message you send while Antigravity is replying: where should it sit in the chat?",
+   "today": "It reaches Antigravity at once and is taken in at its next safe point. On screen it can sit above part of the reply that was still arriving, while Antigravity's own record puts it after.",
+   "checked": "Seen in the first real test, 16 Dec.",
+   "problem": "After you reopen the chat, the message can move, so the chat reads differently than it did live.",
+   "proposal": "Always place it after the reply that was arriving when you sent it.",
+   "options": [
+    {
+     "id": "after",
+     "label": "After that reply",
+     "recommended": true,
+     "pros": [
+      "Same order live and after reopening."
+     ],
+     "cons": [
+      "Your message can land a little below where you were reading."
+     ]
+    },
+    {
+     "id": "where-sent",
+     "label": "Where you sent it",
+     "pros": [
+      "Shows exactly when you sent it."
+     ],
+     "cons": [
+      "The order can change when the chat is reopened."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-large",
+   "words": true,
+   "surface": "Lines-changed total",
+   "path": "The chat's count of lines changed",
+   "headline": "Very large edits are left out of the 'lines changed' total. Should the total say so?",
+   "today": "A very large edit shows a 'Large change' note on its card instead of every line, and is not counted in the chat's lines-changed total. This is the same in every chat type.",
+   "checked": "From the card builder's report, 16 Dec.",
+   "problem": "The total looks smaller than the real change, and nothing says why.",
+   "proposal": "Add a short note beside the total when a large change was left out.",
+   "options": [
+    {
+     "id": "note",
+     "label": "Add a note",
+     "recommended": true,
+     "pros": [
+      "The total is honest about what it leaves out."
+     ],
+     "cons": [
+      "A few more words beside the total, rarely seen."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "The total can quietly undercount."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-local",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "Your Personal space and your other computers",
+   "headline": "Antigravity chats stay on their own computer and are not backed up, in this first version. Is that acceptable?",
+   "today": "Claude Code and YouCoded chats are copied to your Personal space and can be reopened on your other computers. Antigravity chats are not. Only their name, tags and folder travel, and other computers do not list them.",
+   "checked": "Confirmed by the reviewer's check of the fixes, 17 Dec.",
+   "problem": "On 14 Dec you said they should sync like any other chat. When copied, another computer showed a false error, and two computers could overwrite each other's messages.",
+   "proposal": "Ship as built; syncing comes with chats moving between devices, as you chose on 16 Dec.",
+   "options": [
+    {
+     "id": "ship",
+     "label": "Ship as built",
+     "recommended": true,
+     "pros": [
+      "No lost messages and no false errors.",
+      "Matches your 16 Dec choice."
+     ],
+     "cons": [
+      "No backup: a lost computer loses these chats."
+     ]
+    },
+    {
+     "id": "names",
+     "label": "Names stay too",
+     "pros": [
+      "Nothing of an Antigravity chat leaves the computer, not even its name."
+     ],
+     "cons": [
+      "No backup either; other computers can't tell it exists."
+     ]
+    },
+    {
+     "id": "sync-first",
+     "label": "Fix syncing first",
+     "pros": [
+      "Backed up and reopenable elsewhere, like other chats."
+     ],
+     "cons": [
+      "Delays release; needs testing on two computers."
+     ]
+    }
+   ],
+   "resolved": "Shipped as built, and taken further after your note on names: nothing of an Antigravity chat leaves the computer now. Mesh will bring syncing later."
+  },
+  {
+   "id": "Q-shared-words",
+   "words": true,
+   "surface": "Tool cards",
+   "path": "Any chat",
+   "headline": "Two card labels are wrong in every chat type. Fix them in Claude Code chats too?",
+   "today": "A new file you refused still reads 'Created a file' with a small x. Steps using YouCoded's comment tools read like 'Youcoded Doc Comments 4cd5f4f7: MoveComment'. Claude Code chats draw both the same way (the Ask your assistant picture).",
+   "checked": "Seen in the second real test and checked in the Claude Code card code, 17 Dec.",
+   "problem": "The first claims something happened that did not; the second shows an internal name and code.",
+   "proposal": "Name what really happened, in plain words, in every chat type.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Every chat type",
+     "recommended": true,
+     "pros": [
+      "True and readable everywhere."
+     ],
+     "cons": [
+      "Claude Code chats look slightly different from today."
+     ]
+    },
+    {
+     "id": "agy",
+     "label": "Antigravity only",
+     "pros": [
+      "Claude Code chats unchanged."
+     ],
+     "cons": [
+      "The same step reads differently by chat type."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave both",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "A refused file still reads as created."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-public",
+   "words": true,
+   "surface": "Public pages",
+   "path": "The website, the readme, privacy, security and terms pages",
+   "headline": "Several public pages are now untrue or incomplete about Antigravity. Approve new wording now, or before release?",
+   "today": "Privacy says every chat syncs once sync is on, and that setup downloads Claude Code; it never names Antigravity, Google's reviewers or the plugin. The home page, readme, security and terms pages list Claude, ChatGPT and OpenRouter, never Google or Antigravity.",
+   "checked": "Every public page read by the documentation pass, 17 Dec; none edited.",
+   "problem": "The privacy page is untrue for Antigravity chats, which do not sync. The 'not affiliated with' lines leave out Google. The home page never mentions a Google plan.",
+   "proposal": "I draft corrected sentences for each page and show them to you on the real pages.",
+   "options": [
+    {
+     "id": "now",
+     "label": "Approve now",
+     "recommended": true,
+     "pros": [
+      "The pages are true the day Antigravity ships.",
+      "Privacy and terms are the ones that matter most."
+     ],
+     "cons": [
+      "One more round before merging."
+     ]
+    },
+    {
+     "id": "release",
+     "label": "Before release",
+     "pros": [
+      "The code can merge first."
+     ],
+     "cons": [
+      "Between merge and release, the pages in the repository are untrue."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "W-10",
+   "words": true,
+   "surface": "Public pages",
+   "path": "The website, readme, privacy, terms and security pages",
+   "headline": "The public pages, rewritten for Antigravity",
+   "calls": [
+    {
+     "id": "pub-privacy",
+     "call": "Privacy page: seven sentences changed or added.",
+     "why": "The most important: Google's reviewers may read Antigravity chats, and these chats don't sync. The date changes on the day it ships.",
+     "more": {
+      "today": "Says what you type goes to 'Anthropic through Claude Code, or OpenRouter, OpenAI, Google…'. Lists Claude and ChatGPT sign-ins. Says conversations sync once sync is on, and setup downloads Claude Code. Nothing about the plugin. Links only Anthropic, OpenAI and OpenRouter.",
+      "change": "Adds 'Google through Antigravity'; 'Under Google's terms, people working for Google may read your Antigravity chats, so don't share confidential information in them.'; Antigravity among sign-ins; 'Antigravity chats are the exception: in this version they stay on the computer where you had them, and neither the chats nor their names sync.'; 'Setup also offers Antigravity, which comes from Google.'; the plugin, not on Windows, reports only to YouCoded on the same computer; a link to Google's Antigravity terms."
+     },
+     "visual": true,
+     "picture": "walkthrough-pictures/public/privacy-1-short-version-after.png",
+     "before": "walkthrough-pictures/public/privacy-1-short-version-before.png"
+    },
+    {
+     "id": "pub-terms",
+     "call": "Terms page: Google and Antigravity added to two lists.",
+     "why": "The services YouCoded works with, and the trademarks it names.",
+     "more": {
+      "today": "'Anthropic's Claude and Claude Code, OpenAI and ChatGPT, OpenRouter…' and the trademarks '(Anthropic, Claude, Claude Code, OpenAI, ChatGPT, OpenRouter, GitHub, etc.)'.",
+      "change": "'…OpenAI and ChatGPT, Google's Antigravity, OpenRouter…' and '(…ChatGPT, Google, Antigravity, OpenRouter, GitHub, etc.)'."
+     },
+     "visual": true,
+     "picture": "walkthrough-pictures/public/terms-third-party-after.png",
+     "before": "walkthrough-pictures/public/terms-third-party-before.png"
+    },
+    {
+     "id": "pub-security",
+     "call": "Security page: Google added to two sentences.",
+     "why": "What is out of scope, and who YouCoded is not affiliated with.",
+     "more": {
+      "today": "'Vulnerabilities in Anthropic's Claude Code CLI itself…' and 'not affiliated with… Anthropic, OpenAI or OpenRouter.'",
+      "change": "'…Anthropic's Claude Code CLI or Google's Antigravity CLI themselves…' and '…Anthropic, OpenAI, Google or OpenRouter.'"
+     },
+     "visual": true,
+     "picture": "walkthrough-pictures/public/security-not-affiliated-after.png",
+     "before": "walkthrough-pictures/public/security-not-affiliated-before.png"
+    },
+    {
+     "id": "pub-readme",
+     "call": "Readme: two sentences.",
+     "why": "No picture: it is the project's front page on GitHub. The brand guide's copy of the second line was changed to match.",
+     "more": {
+      "today": "'Claude or ChatGPT on the plan you already have' and 'not affiliated with… Anthropic, OpenAI or OpenRouter.'",
+      "change": "'Claude, ChatGPT or Google's Antigravity on the plan you already have' and '…Anthropic, OpenAI, Google or OpenRouter.'"
+     }
+    },
+    {
+     "id": "pub-home",
+     "call": "Home page: four sentences and a new Google card. The 'Google or Apple' card is removed, so the accounts stay five cards in one row.",
+     "why": "On narrow screens it is unchanged. The Google card has no Paid or Free badge: Google's pages don't say.",
+     "more": {
+      "today": "Lists Claude, ChatGPT, OpenRouter and Qwen in the search description, the AI line, the plans line and the footer; five account cards in one row.",
+      "change": "Each adds Google's Antigravity, and the footer adds Google. New card: 'Optional · Google: Your Google AI plan lets you sign in to Antigravity, Google's AI agent, on your computer.' with 'Get Antigravity →'. The 'Google or Apple' backup card is removed."
+     },
+     "visual": true,
+     "picture": "walkthrough-pictures/public/accounts-t30-after-desktop.png",
+     "before": "walkthrough-pictures/public/accounts-t30-before-desktop.png"
+    }
+   ],
+   "reopened": "You asked to remove the 'Google or Apple' card. Removed: five cards in one row again."
+  },
+  {
+   "id": "W-4a",
+   "words": true,
+   "surface": "Getting in",
+   "path": "Setup, notice, sign-in",
+   "headline": "Getting in: choices I made",
+   "calls": [
+    {
+     "id": "k-phone-accept",
+     "call": "A connected phone may accept the first-use notice for the computer, as with other notices.",
+     "why": "Recommend keeping. It also lets YouCoded add the plugin on the computer; the plugin buttons stay computer-only."
+    },
+    {
+     "id": "k-model-list",
+     "call": "Opening the model list can start Antigravity briefly, before the notice, to ask which models it offers.",
+     "why": "Recommend keeping. No chat and nothing of yours is sent; it is how the list gets Antigravity's models."
+    },
+    {
+     "id": "k-notice-look",
+     "call": "On the welcome screen the notice uses that page's light colours.",
+     "why": "It was drawn dark over the light page."
+    },
+    {
+     "id": "k-default",
+     "call": "Settings, General offers Antigravity's models in the Default model list only where Antigravity is set up, and names the model new chats really start on.",
+     "why": "Where it is not set up, Antigravity is left out of that list."
+    },
+    {
+     "id": "k-signout",
+     "call": "Sign out asks first, and signs Antigravity out on the whole computer.",
+     "why": "Antigravity keeps one sign-in per computer; the question says so."
+    }
+   ]
+  },
+  {
+   "id": "W-4b",
+   "words": true,
+   "surface": "In a chat",
+   "path": "An Antigravity chat",
+   "headline": "In a chat: choices I made",
+   "calls": [
+    {
+     "id": "k-auto-pause",
+     "call": "After you confirm Auto, it takes effect about 0.8 seconds later.",
+     "why": "Antigravity needs that moment to switch; the chip follows what it confirms."
+    },
+    {
+     "id": "k-mode-keep",
+     "call": "The chosen mode survives restart and Clear, and the chat stays in Plan after you approve a plan.",
+     "why": "Like Claude Code chats."
+    },
+    {
+     "id": "k-accept",
+     "call": "In Accept edits, edits outside the project folder follow Antigravity's own rules. Version 1.6.0 asked first, in the second real test.",
+     "why": "YouCoded cannot see that rule in advance, and Google may change it."
+    },
+    {
+     "id": "k-always-scope",
+     "call": "Always allow is per folder. Not offered on helpers' asks, nor for a bare shell or Python.",
+     "why": "A helper's ask can't be described fully; a bare shell would allow anything."
+    },
+    {
+     "id": "k-dismiss",
+     "call": "Dismiss on a question means skipped: Antigravity carries on. In YouCoded's own assistant it ends the turn.",
+     "why": "Recommend keeping: it is what Antigravity itself does with a skipped question."
+    },
+    {
+     "id": "k-wait-send",
+     "call": "A message waiting for sign-in stays in the box after you sign in, until you press Send.",
+     "why": "Recommend keeping, so nothing is sent without you."
+    },
+    {
+     "id": "k-unsent",
+     "call": "If reopening a chat fails, nothing says your message was not sent. It is still in the box.",
+     "why": "Not done in this work; I can add a line if you want one."
+    },
+    {
+     "id": "k-theme-toast",
+     "call": "Build new theme, pressed when the chat's message box isn't on screen, says: \"/theme-builder wasn't sent: this chat's message box isn't on screen. Open the chat and try again.\"",
+     "why": "Recommend naming it 'Build new theme' instead of '/theme-builder': that is the button you pressed."
+    },
+    {
+     "id": "k-compact-marker",
+     "call": "No marker when Antigravity compacts a long chat by itself.",
+     "why": "It gives no signal of it, and guessing from figures could be wrong."
+    },
+    {
+     "id": "k-compact-wait",
+     "call": "On a phone, Compact waits up to 15 minutes for the result, in every chat type.",
+     "why": "A long chat can take that long; it used to give up early."
+    },
+    {
+     "id": "k-steps-late",
+     "call": "Helper steps appear as each finishes, not as it starts. On Windows they do not appear at all yet.",
+     "why": "The plugin reports only after a step; not run on Windows yet."
+    }
+   ]
+  },
+  {
+   "id": "W-4c",
+   "words": true,
+   "surface": "Between devices",
+   "path": "A phone or browser connected to your computer",
+   "headline": "Between devices: choices I made",
+   "calls": [
+    {
+     "id": "k-held",
+     "call": "On a phone that lost its connection, approvals and mode or model presses still go through if it reconnects within 30 seconds.",
+     "why": "Recommend keeping: answering an approval should survive a short drop."
+    },
+    {
+     "id": "k-resume-screen",
+     "call": "A chat you reopen takes the screen at once, unless you moved to another meanwhile. A chat in the background no longer takes over.",
+     "why": "So a slow reopen never yanks you away from what you are doing."
+    }
+   ]
+  },
+  {
+   "id": "p5",
+   "page": "Checks",
+   "intro": "What each check showed, what is still to run, and what is left for you.",
+   "stage": "after"
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "The whole branch",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "r-test1",
+     "call": "First real test, as a person would use it: 12 problems found.",
+     "why": "All 12 fixed, then checked again in the second test.",
+     "result": "pass"
+    },
+    {
+     "id": "r-test2",
+     "call": "Second real test, on Antigravity 1.6.0: every feature again, plus making a page, a theme and a skill.",
+     "why": "8 problems found and fixed; 2 shared-label questions are on the Choices page. Pictures on this deck come from it.",
+     "result": "pass"
+    },
+    {
+     "id": "r-order",
+     "call": "Nothing Antigravity asked about ran before your answer.",
+     "why": "Checked in all 41 recorded chats and the test rig.",
+     "result": "pass"
+    },
+    {
+     "id": "r-tests",
+     "call": "Automatic tests for every Antigravity part, including replays of real Antigravity chats.",
+     "why": "Part of the checks below, including replays of real Antigravity chats.",
+     "result": "pass"
+    },
+    {
+     "id": "r-review",
+     "call": "A fresh reviewer read the whole branch.",
+     "why": "Nothing critical. Two important problems fixed and re-checked. Three small ones left; see Found in review.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "r-since",
+     "call": "Every change made after your answers was read by a reviewer who didn't write it.",
+     "why": "All passed, after the fixes listed under Found in review.",
+     "result": "pass"
+    },
+    {
+     "id": "r-quota",
+     "call": "Testing stayed under the cap of 25% of one 5-hour limit.",
+     "why": "Used about 14%.",
+     "result": "pass"
+    },
+    {
+     "id": "r-flaky",
+     "call": "The screen check that used to fail now and then (an open menu).",
+     "why": "Passes, 796 of 796. Its cause is being fixed too, so it can't come back.",
+     "result": "pass"
+    },
+    {
+     "id": "r-safety",
+     "call": "Review of the last safety fixes, for odd commands.",
+     "why": "Passed on the fifth round. Judged against bash itself on over 117,000 commands (70,000 plus 47,000).",
+     "result": "pass"
+    },
+    {
+     "id": "r-verify",
+     "call": "The full set of desktop checks on the final code, usage card included.",
+     "why": "All 11 passed: 29,972 tests, 796 screens, 13 click-through journeys.",
+     "result": "pass"
+    },
+    {
+     "id": "r-install",
+     "call": "Install, run on GitHub's real Windows, Mac and Linux computers.",
+     "why": "Installed in 2.5 to 6 seconds on each; the plugin installed and reported on all three.",
+     "result": "pass"
+    },
+    {
+     "id": "r-trace",
+     "call": "Every decision you made traced to what was built.",
+     "why": "Page 1 of this deck is that list.",
+     "result": "run",
+     "more": {
+      "does": "Checks each of your answers from 14 and 16 Dec against a row on page 1 and the built screens.",
+      "returns": "Any answer with no row.",
+      "why": "So nothing you decided is silently dropped."
+     }
+    },
+    {
+     "id": "r-grader",
+     "call": "A fresh grader reads this deck against the work.",
+     "why": "Looks for anything claimed here that is not true.",
+     "result": "run",
+     "more": {
+      "does": "Someone with none of this conversation compares each row with the screens and the code.",
+      "returns": "Rows that overstate or leave out something.",
+      "why": "This deck is long and written by the people who built it."
+     }
+    },
+    {
+     "id": "r-gate",
+     "call": "The finish line: you went through this deck and changed nothing.",
+     "why": "Checked by the deck tool once you submit.",
+     "result": "run",
+     "more": {
+      "does": "Reads your answers: every row looked at, no change asked, every check above has a result.",
+      "returns": "Done, or what is still open.",
+      "why": "Nothing merges without it."
+     }
+    },
+    {
+     "id": "r-ux",
+     "call": "A tester with no context tries the screens cold.",
+     "why": "Off unless you ask: every screen reuses an existing design.",
+     "result": "skip",
+     "more": {
+      "does": "A tester who has never seen YouCoded follows tasks in a test copy and says where they got lost.",
+      "returns": "A list of confusing moments.",
+      "why": "Not suggested: nothing here has a new look, and two real tests already went through every screen."
+     }
+    }
+   ],
+   "reopened": "Updated with the checks run since your last answers."
+  },
+  {
+   "id": "W-7",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "The whole branch",
+   "headline": "What changed while building",
+   "list": "changed-while-building",
+   "calls": [
+    {
+     "id": "b-plugin",
+     "call": "The plugin reports only after each step, never before it.",
+     "why": "Antigravity before 1.5.30 read our empty answer before a step as a No, so a before-step report could block work.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-sync",
+     "call": "Antigravity chats are not copied to your Personal space.",
+     "why": "The review found copied chats failed to reopen elsewhere and could lose messages between two computers.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-stop",
+     "call": "Stop waits up to about 10 seconds, then restarts Antigravity and the chat carries on.",
+     "why": "A silent Antigravity used to leave the chat stuck 'working' for good.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-plan",
+     "call": "A plan opens in the plan box, but you approve it by replying, not with the plan buttons.",
+     "why": "Those buttons press keys in Claude Code's own menu, which Antigravity does not have.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-notice",
+     "call": "The first-use notice was built late, after sign-in and the plugin.",
+     "why": "You had decided it on 14 Dec, but it was found unbuilt on 16 Dec.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-version",
+     "call": "Every test was repeated on Antigravity 1.6.0.",
+     "why": "It updated itself from 1.5.32 in the middle of the work.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-windows",
+     "call": "The plugin now runs on Windows too.",
+     "why": "Measured on GitHub's Windows computer: about a tenth of a second per step, which you accepted.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-modes",
+     "call": "Modes, Always allow, questions, pictures, usage, Compact, Clear and YouCoded's tools.",
+     "why": "As planned.",
+     "built": "as planned"
+    },
+    {
+     "id": "b-linux",
+     "call": "Install Antigravity now works on Windows, macOS and Linux.",
+     "why": "Run on GitHub's real Windows, Mac and Linux computers: installs in 2.5 to 6 seconds and is found at once, with no restart.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-oldhelp",
+     "call": "An Antigravity too old for the plugin gets 'Update help', not an install button.",
+     "why": "Google's installer leaves an Antigravity that is already there untouched, so it could not update one.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-oldinfo",
+     "call": "Why it's too old is said only in the card's (i), not on the card.",
+     "why": "To keep the card to buttons, as you asked for the plugin; the builder had first put the sentence on the card.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-noticefirst",
+     "call": "The first-use notice now comes before any install, from all three places.",
+     "why": "Installing means accepting Google's terms, which the notice links.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-asked",
+     "call": "The plugin button, confidential line, About fold, large-change note, plain words, message order, phone status and no syncing.",
+     "why": "As you asked.",
+     "built": "as planned"
+    },
+    {
+     "id": "b-enter",
+     "call": "Fixing two shaky tests found one real but harmless slip: a stray Enter went to a past chat's tab after 8 seconds.",
+     "why": "Fixed; nobody would have seen it. The other test fix changed only the test.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b-usage",
+     "call": "The usage meter opens Settings, and the Antigravity card shows the bars.",
+     "why": "As you picked; Google has no usage page of its own.",
+     "built": "adjusted"
+    }
+   ],
+   "reopened": "You asked for install on every computer. It now works on Windows, macOS and Linux, tested on real ones."
+  },
+  {
+   "id": "W-8",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "The whole branch",
+   "headline": "Found in review",
+   "list": "found-in-review",
+   "calls": [
+    {
+     "id": "f-sync",
+     "call": "A synced Antigravity chat failed on another computer with a false error, and two computers could overwrite each other's messages.",
+     "why": "Fixed by keeping these chats on their own computer (question on the Choices page)."
+    },
+    {
+     "id": "f-stop",
+     "call": "Stop did nothing lasting when Antigravity went silent.",
+     "why": "Fixed: after about 10 seconds Antigravity is restarted."
+    },
+    {
+     "id": "f-folder",
+     "call": "A chat whose folder was moved said Antigravity couldn't be started.",
+     "why": "Fixed: it names the missing folder."
+    },
+    {
+     "id": "f-logs",
+     "call": "Antigravity's own words, which can hold a sign-in link, went into the app log that bug reports attach.",
+     "why": "Fixed: only the kind of problem is logged."
+    },
+    {
+     "id": "f-moved",
+     "call": "Moving or removing Antigravity while YouCoded ran gave the wrong message until a restart.",
+     "why": "Fixed."
+    },
+    {
+     "id": "f-parts",
+     "call": "A picture inside a reply vanished without trace.",
+     "why": "Fixed: it is noted in the log. None seen in real chats."
+    },
+    {
+     "id": "f-earlier",
+     "call": "Earlier reviews of each part found a file link that could freeze reading, a secret in Antigravity's saved chats, and ways round the command checks.",
+     "why": "All fixed and re-reviewed."
+    },
+    {
+     "id": "f-left-name",
+     "call": "An Antigravity chat's name, tags and folder still travel to your other computers.",
+     "why": "Left for you: the 'Names stay too' option on the Choices page."
+    },
+    {
+     "id": "f-left-code",
+     "call": "When Antigravity crashes, the log no longer says its exit number.",
+     "why": "Left as is: small; I can add it back."
+    },
+    {
+     "id": "f-left-stop",
+     "call": "On the computer, Stop now stays greyed until the reply ends; a notice may say it couldn't confirm after 20 seconds.",
+     "why": "Visible and new to you: shown in the In a chat gallery."
+    },
+    {
+     "id": "f-timeout",
+     "call": "An install that ran out of time could leave Google's installer running, so Try again could start a second one.",
+     "why": "Fixed: the whole installer is stopped first."
+    },
+    {
+     "id": "f-stuck",
+     "call": "'Installing…' could stay on screen for good if the installer left a helper behind.",
+     "why": "Fixed: the answer comes within 3 seconds."
+    },
+    {
+     "id": "f-winwords",
+     "call": "An install failure on Windows would have shown garbled text.",
+     "why": "Fixed: its first real error sentence is shown. Not run on Windows."
+    }
+   ]
+  },
+  {
+   "id": "W-6",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "What only you can do or judge",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "t-signin",
+     "call": "The real install and Google sign-in. Antigravity isn't on this computer, and test copies may not install it. When you say ready, I install it with Google's own command, then open a test window.",
+     "why": "In it: Settings, Assistant settings, Cloud providers, Antigravity, Sign in with Google; pick your account in the browser. The card should read 'Signed in with your Google account'; then send hello.",
+     "result": "todo"
+    },
+    {
+     "id": "t-signin-note",
+     "call": "Know before you start: this sign-in is for Antigravity on the whole computer, not only the test window.",
+     "why": "Antigravity keeps one sign-in per computer; signing out in the test window signs it out everywhere.",
+     "result": "todo"
+    },
+    {
+     "id": "t-never",
+     "call": "Never run at all: Google's real installer, Windows, macOS, a real phone (needs remote access over Tailscale), the Android app, and a Claude Code chat on your own account.",
+     "why": "Automatic checks cover the logic on Windows and macOS, not a real run. Claude Code wasn't started, to keep your account and settings untouched.",
+     "result": "todo"
+    }
+   ]
+  }
+ ]
+}
