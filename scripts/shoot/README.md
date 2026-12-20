@@ -9,7 +9,7 @@ node scripts/shoot/shoot.mjs settings/about --before-file desktop/src/renderer/c
                                                          before = this checkout with just that file from HEAD
 node scripts/shoot/shoot.mjs --list                       every screen name and its tags
 node scripts/shoot/shoot.mjs --all                        everything
-node scripts/shoot/shoot.mjs --check                      open every screen once (light), or only the ones named; exit 1 on a miss
+node scripts/shoot/shoot.mjs --check [names]              open every (or each named) screen once (light); exit 1 on a miss, 75 = no result
 ```
 
 **`--page`** also saves each screen as `<theme>.html` beside its picture: one still web page (the
@@ -142,8 +142,8 @@ To show Destin two or three versions of a real screen (a Choice slide), not a mo
    custom panel. Mark only once the content has loaded (a spinner must never pass).
 3. Add the entry to the area file in `screens/`. `tests/shoot-screens.test.ts` fails until the
    list and the registrations agree, and on any `<Dialog>` with neither `screen=` nor
-   `noScreen="<why it cannot open directly>"` — so a new dialog cannot be missed; `shoot --check` (run by `scripts/verify.sh` on renderer
-   changes) fails until it opens.
+   `noScreen="<why it cannot open directly>"` — so a new dialog cannot be missed; `shoot --check` (run by `scripts/verify.sh --final`
+   when a screen could have changed) fails until it opens.
 
 Moments that need a pointer, a drag, typing or a game played out (the magnifier lens, a Flappy
 crash, a result after a click) are not screens — they belong to `explore`, below.
@@ -184,7 +184,7 @@ guide is `scripts/ui-review/tester-kit.md`.
 # journeys — the core paths, replayed on every renderer change
 
 ```
-node scripts/shoot/journeys.mjs                 all of them (~8 s; scripts/verify.sh runs it)
+node scripts/shoot/journeys.mjs                 all of them (~30 s; scripts/verify.sh --final runs it)
 node scripts/shoot/journeys.mjs switch-model    one
 ```
 
@@ -203,9 +203,17 @@ the message), a permission ask approved twice, theme change, model switch (statu
 Sessions), resume a past conversation, marketplace install, open a project. `shoot` opens
 screens directly, so only these notice when the path TO a screen breaks.
 
-**Why in `verify.sh`, not on request:** a check nobody runs goes stale. Adding one: record it
+**Why in `verify.sh --final`, not on request:** a check nobody runs goes stale. Adding one: record it
 with `explore` (start where a user starts, not with `--screen`), end with `expect`, `save`,
 then run `journeys.mjs <name>` three times.
+
+**Taking turns and reusing passes (2026-12-19):** a run of more than 50 pictures, and the full click
+paths, wait for the one machine-wide turn (`node scripts/lib/heavy-line.mjs status` shows the line).
+A full `--check` or `journeys` pass is saved and reused by every session while the built app, these
+tools, Chrome and the Office parts are identical; `--fresh` runs it anyway. When 20 of the last 30
+screens time out AND the computer is measurably overloaded, the run stops with "NO RESULT" (exit 75):
+not a pass, and not proof the code is fine. On a quiet computer the same timeouts are failures.
+`node scripts/lib/check-passes.mjs report` counts runs, reuses and waits.
 
 `shoot --check` also presses Escape once on every screen with something open and fails unless
 exactly the top layer closed — or, for a screen whose entry sets `escapeStepsBack: '<why>'` (a step
