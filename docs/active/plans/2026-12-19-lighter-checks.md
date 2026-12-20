@@ -2,6 +2,7 @@
 title: Lighter checks - do less, reuse what already passed, and take turns
 status: draft
 date: 2026-12-19
+revised: 2026-12-19 (independent review applied; see the end)
 branch: session/lighter-checks
 cards: 196 (the unreliable Pages menu screen)
 ---
@@ -35,7 +36,8 @@ Saved runs are only the newest 10 per workspace, so these are samples, not total
 
 Rules that keep this safe:
 
-1. Finishing needs a full pass on the **exact final code**, including after merging in other work.
+1. Finishing needs a full pass on the **exact final commit**. If master has since changed files this
+   branch also changed, merge it in and finish again; otherwise the pass stands, as it does today.
 2. Only passes are reused. Failures, partial runs and interrupted runs never are.
 3. If it is unclear whether something changed, the check runs again.
 4. Every skipped or reused check says so. Silence never means "passed".
@@ -45,41 +47,42 @@ Rules that keep this safe:
 ### 1. Working mode and finishing mode
 - `verify.sh` becomes the light, everyday check. It no longer opens every screen or runs the full
   test suite by itself; it prints what it left for the finish.
-- `verify.sh --screens <names>` adds the screens being changed.
-- `verify.sh --retry-failed` repeats only the last run's failed screens and tests, plus quick checks.
-- `verify.sh --final` requires all work to be committed and up to date with master. It opens all
-  screens if the branch changed anything on screen, then reads GitHub's test result for that exact commit.
-- `verify.sh --final` has three answers: **passed**, **failed**, or **not finished** (for example,
-  GitHub is still running). Successful GitHub runs take 8 minutes typically, 23+ for the slowest tenth, 49 at worst
-  (last 200 proposed changes).
+- `--screens <names>` adds the screens being changed. `--retry-failed` repeats only what failed last time.
+- `verify.sh --final` needs all work committed and pushed. It runs the quick checks, related tests and
+  click-through paths, opens all screens if the branch changed anything on screen, and reads GitHub's result.
+- The code-pattern check (ast-grep) does not run on GitHub for app changes, so it always runs here.
+- GitHub only tests a branch that has a **pull request**. The session opens a draft one when the work looks
+  ready, so GitHub works during the final screen check and review. A draft does not merge anything.
+- Three answers: **passed**, **failed**, **not finished**. A cancelled, skipped or still-running GitHub
+  run is "not finished". The answer names what GitHub ran, because documents-only changes skip the tests.
+- Successful GitHub runs take 8 minutes typically, 23+ for the slowest tenth, 49 at worst.
 - `--full` stays for when GitHub is unavailable, or for an unusually wide change. It waits its turn.
-- Push as soon as the work looks ready, so GitHub's tests run during the final screen check and review.
-- `verify.sh --status` says whether the current code has its final pass.
-- A Claude Code hook refuses to merge an app change without one. YouCoded's native sessions do not
-  run these hooks, so for them it is a written rule plus a warning from `close-out.sh`.
 
-### 2. Reusing passes
+### 2. Reusing screen passes
 - Passes are stored once for the whole computer in `~/.cache/youcoded-checks/`, so sessions share them.
-- **Screens:** the key is the contents of the *built* practice app, which is what the browser opens.
-  That avoids guessing which source files matter. The key also covers the screen tools, the Office
-  editor's files and Chrome's version.
-- **Click-through paths:** the same key, plus the path files.
-- **Tests:** the key is every file in the app repo, the installed packages, Node's version and the
-  list of tests. Tests can read any file, so nothing is left out.
-- Quick checks are not stored. They are cheap enough to always run.
+- The key is the contents of the *built* practice app, which is what the browser opens. That avoids
+  guessing which source files matter. It also covers the screen tools, the list of screens, the Office
+  editor's files, the click-through path files and Chrome's version.
+- A pass is saved only when every screen opened. It records any screen that needed a second try.
+- A job that waited its turn looks for a saved pass again before starting.
 - Passes expire after 7 days. `--fresh` ignores them.
 - The screenshot tool's current "unchanged" test uses file dates and folder locations, so it cannot be
   shared between sessions. It keeps its present job of reusing the built app.
+- Test passes are **not** stored: any merged-in change would clear them, and GitHub is the real test gate.
 
 ### 3. Taking turns
-- One heavy job at a time: a full screen check, any photo run over 50 pictures, a full test run, or a
-  related run over 300 test files.
-- Quick checks never wait, and their results print first.
-- First come, first served. A waiting job says who is ahead and repeats that every minute.
-- It builds on `scripts/lib/lock.mjs`, which already recognises a crashed owner.
-- A heavy job ends if the session that started it goes away, and stops itself after 30 minutes.
-- The turn is taken inside the screenshot tool itself, so running it directly also waits.
-- Sessions run heavy jobs in the background, because foreground commands are cut off at 10 minutes.
+- One heavy job at a time: a full screen check (including building the practice app), any photo run over
+  50 pictures, a full test run, or a related run over 300 test files.
+- Quick checks never wait, and their results print first. If the run log shows them piling up, limit them too.
+- Numbered tickets give first come, first served. `scripts/lib/lock.mjs` alone has no order; it is used
+  for spotting crashed owners.
+- A job takes one turn and its own child processes share it, so a run can never wait for itself. The
+  click-through paths run inside the screen check's turn.
+- A job stops after 5 minutes without progress, not after a fixed total. Waiting time never counts.
+- A job also stops if the session that started it is gone. A slow but living job is never pushed aside,
+  because that would put two heavy jobs on the computer.
+- Waiting jobs say who is ahead and for how long, every minute. Sessions run heavy jobs in the
+  background, because foreground commands are cut off at 10 minutes.
 
 ### 4. Stopping hopeless runs, and the unreliable screen
 - If 20 of the last 30 screens timed out, the run stops and reports "computer overloaded, no result".
@@ -88,22 +91,28 @@ Rules that keep this safe:
   focus on the page itself, but focus was also its signal that the menu had opened. It can now press
   Escape before the menu exists. Confirm by delaying the menu, then wait for the menu itself.
 
-### 5. Instructions
-- Update the files that tell sessions when to check: `CLAUDE.md`, `docs/workspace-workflows.md`,
-  `scripts/ui-review/code-reviewer.md` and the wrap-up skill.
-- Replace text rather than adding to it; card 349 is trimming these files.
+### 5. The merge block and instructions
+- The block lives on GitHub, not in a local hook: a required "screens" result on each app change.
+  `verify.sh --final` posts it. It covers every kind of session and the website, and a new commit clears it.
+- Changes that touch nothing on screen get that result automatically, so documents, updates from bots and
+  outside contributions are not stuck.
+- It prevents forgetting, not deliberate bypass: an owner account can still override it in an emergency.
+- It is switched on last, after open sessions have had time to update, because it blocks those that have not.
+- Update `CLAUDE.md`, `docs/workspace-workflows.md`, `scripts/ui-review/code-reviewer.md` and the wrap-up
+  skill. Replace text rather than adding to it; card 349 is trimming these files.
 
 ## Build order
 
 | Step | Work | Done when |
 |---|---|---|
 | 0 | Build the same code twice, in two folders | Both builds match. If not, find what differs; until then passes are shared only within one folder |
-| 1 | Run log, then working and finishing modes | Each mode runs exactly its list; `--final` refuses uncommitted or outdated code |
-| 2 | Taking turns | Two at once: the second waits. Kill the first: the second starts |
-| 3 | Reusing passes | Changing any one input forces a fresh run; changing nothing reuses |
-| 4 | Early stop and the unreliable screen | A forced overload stops early; the screen passes 10 times running with a delayed menu |
-| 5 | Instructions and the merge guard | Merging without a final pass is refused |
-| 6 | Independent review, then one real finish | Destin sees before-and-after numbers; merge only on his word |
+| 1 | Fix the unreliable screen, on its own | It passes 10 times running with a deliberately delayed menu |
+| 2 | Run log, then working and finishing modes | Each mode runs exactly its list; `--final` refuses uncommitted work and never reads a skipped GitHub run as a pass |
+| 3 | Taking turns and the early stop | Two at once: the second waits. Kill the first: the second starts. A forced overload stops early |
+| 4 | Reusing screen passes | Changing any one input forces a fresh run; changing nothing reuses |
+| 5 | Instructions | Reviewers and sessions are no longer told to repeat passes |
+| 6 | Independent code review, then one real finish | Destin sees before-and-after numbers; merge only on his word |
+| 7 | Switch on the merge block | An on-screen change without a final pass cannot merge; a documents-only change can |
 
 Modes come first because they remove the most work. Every step has automatic tests.
 
@@ -112,10 +121,10 @@ Modes come first because they remove the most work. Every step has automatic tes
 | Risk | Protection |
 |---|---|
 | An unrelated screen breaks and is noticed late | Still caught before merging; sessions can run all screens early after a wide-reaching change |
-| An old pass is wrongly trusted | Built-app key, one test per input, 7-day expiry, `--fresh` |
+| An old pass is wrongly trusted | Built-app key, one test per input, saved only when complete, 7-day expiry, `--fresh` |
 | GitHub is slow, down or at its limit (20 jobs at once on a free account; one app change starts about 8) | Related tests still run here first; `--full` is the fallback |
-| The line gets stuck | Crashed owners are skipped, 30-minute limit, and an off switch (`YOUCODED_CHECKS_LINE=off`) |
-| Master keeps moving, forcing repeat finishes | If the merged-in work leaves the built app identical, the screen pass still applies |
+| The line gets stuck | Crashed owners are skipped, jobs without progress stop, and an off switch (`YOUCODED_CHECKS_LINE=off`) |
+| Master keeps moving, forcing repeat finishes | Only overlapping changes force a repeat (recently 1-11 changes land a day), and an identical built app keeps its screen pass |
 | Open sessions keep the old behaviour | Expected until each merges in master; the overlap shrinks gradually |
 | Clash with `test-suite-rethink` | It edits `shoot.mjs` and `engine.mjs` but not `verify.sh`; put new logic in new files and keep edits there tiny |
 
@@ -136,3 +145,15 @@ Compare a week before with a week after, from the run log and saved runs:
 - Cleaning up old test windows and temporary files: real, but not the cause of the slowdown.
 - Android builds and local AI experiments joining the line: add later if the numbers show a need.
 - Full screen checks on GitHub: revisit once `test-suite-rethink`'s nightly version has landed.
+
+## Independent review, 2026-12-19
+
+Verdict: build with changes. Accepted: draft pull requests, the narrower master rule, tickets, stopping on
+lack of progress, dropping stored test passes, labelling what GitHub ran, and moving the merge block to GitHub.
+
+Not adopted:
+- *Treat a job as dead after 2 minutes without a heartbeat.* An overloaded but living job would be pushed
+  aside and two would run. Whether the owner is alive, plus the progress limit, covers it.
+- *Community themes might differ between computers.* The check uses one built-in theme (`shoot.mjs`).
+
+Still unproven: identical builds (step 0), the unreliable screen's cause (step 1), and how much is saved.
