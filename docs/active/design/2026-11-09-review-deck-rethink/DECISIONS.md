@@ -47,7 +47,8 @@ one only where it says so. R = deck round; quotes are his words.
 24. Every picture labelled Today / Proposed / Built (R18 SEAM-3).
 25. Mockups use the real app, never invented UI (Nov 24, waiting-notice deck).
 26. A question about one screen shows that screen beside it (Nov 26 chat, R18 AU-5). Size: **"something between a and
-    c"** (R19 SB-1): a = large picture beside the question, c = small picture beside it that opens big. Not yet drawn.
+    c"** (R19 SB-1): 40% screen left beside stacked Today / Problem / Proposal right, click opens full-window viewer.
+    Picture choices (`variants[]`) sit side-by-side in a 2-column grid on desktop (1-column on phones).
 
 ## Process
 27. One growing deck per feature, one link, at one stage; truly different features may split (R1 Q-14, R9 U-2).

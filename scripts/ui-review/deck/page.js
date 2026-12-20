@@ -531,10 +531,16 @@
     return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${said}${body}</div>`;
   };
   const callLi = (st, c) => {
-    // A row is: its story (if it has one), its words, its status pill and pencil, then at most one Attachments card.
-    // WHY the structured More is a sibling of the row, not inside its words (Destin, round 13, marking it: "right margin seems weird/inconsistent here"):
-    // inside `.calltext` its boxes stopped short of the tick and pencil column; below the row they span the row's full inner width.
-    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${(GROWS && c.more) || c.picture || c.before ? `<div class="callfoot">${GROWS && c.more ? growMoreBtn(st, c) : ''}${attCard(st, c)}</div>` : ''}${GROWS && c.more ? growMoreBody(st, c) : ''}</li>`;
+    // A row is: its story (if it has one), its words on the left, its quiet info toggles (Attachments, More)
+    // and primary actions (status pill, tick, pencil) flush right at the same 32px height, then any open
+    // comment box, Attachments strip, or More details expanding full inner width directly below.
+    // WHY right-aligned triggers instead of a bottom-left footer bar (Destin, 2026-12-19: "terrible visual
+    // hierarchy and way too much dead space", design guide Principle 6): actions belong flush right on the
+    // row, eliminating floating bottom-left pills and cutting closed row height nearly in half.
+    const foot = (GROWS && c.more) || c.picture || c.before
+      ? `<div class="callfoot">${attCard(st, c)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</div>` : '';
+    const right = `<div class="callright"><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div>`;
+    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${foot}${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}</li>`;
   };
   // WHY groups (round 8): a row's state is shown by WHERE it sits — under a small heading "New", "Changed"
   // or "Already settled" — not by a badge. Rows keep the order they were written in inside a group. With
@@ -932,13 +938,19 @@
   // opens big": "something between a and c"): a question about one screen shows it at about 40% of the card on the left, Today / Problem / Proposal on
   // the right; a click still opens it large. Below 800px the two stack. No picture: the words alone, as before. DECISIONS.md #26.
   const beside = (st, words) => st.picture ? `<div class="qside">${pictureFig(st)}<div class="qsidewords">${words}</div></div>` : words;
+  // WHY options sit in a responsive grid on paged decks (Destin: comparing two design options stacked vertically meant
+  // scrolling past 2,200px of tall images; side-by-side lets Option A and Option B be compared at a glance and halves card height).
+  // Single-step picture slides already lay out their direct children inside `.cards` grid.
+  const optsWrap = (st, arr, cls) => PAGES
+    ? `<div class="opts${arr.some(o => o.picture) ? ' haspics' : ''}${arr.length === 1 ? ' single' : arr.length === 3 ? ' three' : ''}">${arr.map((o, i) => optionCard(o, cls, i, st)).join('')}</div>`
+    : arr.map((o, i) => optionCard(o, cls, i, st)).join('');
   const cardsFor = st => st.kind === 'calls' ? callsCard(st) + noticeCard(st)
     : st.kind === 'screen' ? screenCard(st) + noticeCard(st)
     : st.kind === 'question' ? beside(st, partCards(st)) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'dev' ? devCard(st) + changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'contract' ? rowsTable(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
-    : pickList(st) ? pickHint(st) + pickList(st).map((v, i) => optionCard(v, '', i, st)).join('') + noticeCard(st) + alsoCard(st) + riskCard(st)
-    : st.kind === 'decide' ? (st.words ? beside(st, partCards(st)) : partCards(st)) + pickHint(st) + noticeCard(st) + alsoCard(st) + st.options.map((o, i) => optionCard(o, ' option', i, st)).join('') + riskCard(st)
+    : pickList(st) ? pickHint(st) + optsWrap(st, pickList(st), '') + noticeCard(st) + alsoCard(st) + riskCard(st)
+    : st.kind === 'decide' ? (st.words ? beside(st, partCards(st)) : partCards(st)) + pickHint(st) + noticeCard(st) + alsoCard(st) + optsWrap(st, st.options, ' option') + riskCard(st)
     : changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st);
 
   // A one-picture slide is a BRIEF (nothing built yet): "keep / revert" would ask about work that
