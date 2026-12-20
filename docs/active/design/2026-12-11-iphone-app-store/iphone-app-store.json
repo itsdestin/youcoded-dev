@@ -1,0 +1,286 @@
+{
+  "title": "iPhone app: the decisions before Apple sees it",
+  "key": "iphone-app-store-questions",
+  "out": "iphone-app-store.questions.html",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "stage": "ask",
+  "steps": [
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Getting the iPhone app onto the App Store",
+      "headline": "How should the iPhone app first reach people outside this house?",
+      "today": "The iPhone app reaches only your own phone, through Apple's test channel (TestFlight), as an internal tester. Nobody else can install it.",
+      "checked": "Checked today, 11 Dec 2026: every build this session (33 to 43) went to TestFlight for your phone only.",
+      "problem": "A full App Store submission is all-or-nothing: every objection Apple has arrives at once, each round costs days, and real people have not yet tried the app on other iPhones.",
+      "proposal": "Pick the first step out. All three can end at the App Store; they differ in how early Apple and other people see it.",
+      "options": [
+        {
+          "id": "testflight-first",
+          "label": "Outside testers first",
+          "pros": [
+            "Apple gives it a light review, about a day, so its first objections arrive cheaply.",
+            "Up to 10,000 invited people can try it through a link before the public can.",
+            "Bugs on other iPhone models show up before store reviews do."
+          ],
+          "cons": [
+            "Adds a few weeks before the public store.",
+            "Testers must install Apple's TestFlight app first."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "store-direct",
+          "label": "Straight to the App Store",
+          "pros": [
+            "Fastest route to a public listing if Apple accepts it first time."
+          ],
+          "cons": [
+            "Every objection lands at once; a rejection is likely on the first try.",
+            "First public reviews come from a version only you have tested."
+          ]
+        },
+        {
+          "id": "stay-private",
+          "label": "Stay private for now",
+          "pros": [
+            "Nothing to prepare; all effort stays on features."
+          ],
+          "cons": [
+            "Apple's objections stay unknown, and some could change what we build."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Claude Code on iPhone",
+      "headline": "What do we do about the open-source Linux that runs inside the iPhone app?",
+      "today": "Claude Code on iPhone runs inside a small copy of Linux hidden in the app. That Linux is under a licence (GPL) that obliges whoever ships it to offer its source code and licence text. YouCoded's own licence is MIT, which has no conflict with the App Store. I said earlier the app itself was GPL; that was wrong.",
+      "checked": "Checked today, 11 Dec 2026: read the app's LICENSE file (MIT) and the note in the iPhone build script that the Linux kernel inside is GPL-2.0.",
+      "problem": "Shipping GPL software through the App Store is legally grey: Apple's terms add restrictions the GPL forbids. Apps doing the same exist on the store, but a rights holder could object, and Apple removes apps on complaint.",
+      "proposal": "Choose how careful to be before anyone outside gets the app. This decides whether Claude Code on iPhone is in the first public version.",
+      "options": [
+        {
+          "id": "comply-ship",
+          "label": "Ship it, meeting the licence",
+          "pros": [
+            "Claude Code on iPhone is in the first public version, the feature that sets the app apart.",
+            "We publish the Linux source and licence text, which is what the licence asks for.",
+            "Other store apps that contain Linux have stayed listed for years this way."
+          ],
+          "cons": [
+            "The grey area remains; a complaint could get the app pulled until resolved.",
+            "I am not a lawyer; this is precedent, not legal advice."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "lawyer-first",
+          "label": "Ask a lawyer first",
+          "pros": [
+            "A real answer before any public exposure."
+          ],
+          "cons": [
+            "Costs money and probably weeks.",
+            "Software-licence lawyers often answer 'it is grey' anyway."
+          ]
+        },
+        {
+          "id": "leave-out",
+          "label": "Leave Claude Code out at launch",
+          "pros": [
+            "No licence question at all for the first version.",
+            "Also removes Apple's most likely technical objection (question 3)."
+          ],
+          "cons": [
+            "The iPhone app launches as a chat app with other models and remote control of your computer, far from desktop parity."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Claude Code on iPhone",
+      "headline": "If Apple objects to the Linux layer itself, how far do we go to keep it?",
+      "today": "Apple's rules forbid apps that download and run new programs. The iPhone app does this: on first use it downloads Claude Code into its Linux layer, and Claude can then install more tools there. Apps with a Linux command line are on the store, so there is precedent.",
+      "checked": "Checked today, 11 Dec 2026: the phone's log shows Claude Code installed inside the Linux layer after install, and today's test installed 23 extra tools there in 37 seconds.",
+      "problem": "This is the single most likely reason for rejection. If it happens we need to already know what you would accept, or each round costs days of waiting on you.",
+      "proposal": "Set the fallback now. I would always first argue the case with Apple, citing the existing apps; this is what happens if that fails.",
+      "options": [
+        {
+          "id": "argue-then-remote",
+          "label": "Argue, then fall back to remote only",
+          "pros": [
+            "The app still launches: chats with other models work, and Claude Code runs on your computer, steered from the phone.",
+            "Claude Code on iPhone can return in a later update or outside the store in regions that allow it."
+          ],
+          "cons": [
+            "If Apple holds firm, the phone loses stand-alone Claude Code in the store version."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "hold-out",
+          "label": "No launch without it",
+          "pros": [
+            "Keeps the vision whole: the phone is a full device, not a remote control."
+          ],
+          "cons": [
+            "Could mean no App Store presence for months, or ever."
+          ]
+        },
+        {
+          "id": "decide-then",
+          "label": "Decide when it happens",
+          "pros": [
+            "No commitment made on a guess."
+          ],
+          "cons": [
+            "Each Apple round waits on a new decision from you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "Money, content and timing",
+      "intro": "These three shape what the first public version contains."
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Plan and upgrade prompts",
+      "headline": "What happens on iPhone where the app today offers to upgrade a paid plan?",
+      "today": "When a Claude plan runs out of usage, the chat shows actions such as Upgrade plan and Manage usage that lead to the provider's website. Signing in to a plan bought elsewhere is allowed by Apple.",
+      "checked": "Checked today, 11 Dec 2026: found the Upgrade plan and Manage usage actions in the chat screen's code; I have not seen them fire on your iPhone.",
+      "problem": "Apple wants its share of digital purchases started inside an app and has rejected apps for a single link to an outside checkout. The rules were loosened in the United States and differ by country.",
+      "proposal": "Pick what an iPhone user sees at that moment. Desktop and Android do not change.",
+      "options": [
+        {
+          "id": "hide-links",
+          "label": "Say it, without the link",
+          "pros": [
+            "Safest with Apple in every country.",
+            "The user still learns what happened: the plan's limit was reached."
+          ],
+          "cons": [
+            "They must find the provider's site themselves to upgrade."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "keep-links",
+          "label": "Keep the links",
+          "pros": [
+            "Same as desktop; one tap to upgrade."
+          ],
+          "cons": [
+            "A known rejection reason outside the United States."
+          ]
+        },
+        {
+          "id": "us-only-links",
+          "label": "Links in the United States only",
+          "pros": [
+            "One tap where Apple allows it."
+          ],
+          "cons": [
+            "More to build and test; rules may shift again."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Marketplace: skills, themes and pages",
+      "headline": "Is the marketplace of community skills, themes and pages in the first iPhone version?",
+      "today": "The iPhone app shows the same marketplace as desktop: things other people made, installable in a tap. A review someone left can be reported; I found no button to report an item itself or block its maker.",
+      "checked": "Checked today, 11 Dec 2026: the marketplace is part of the shared screens the iPhone shows; I searched the marketplace screens: reviews have a Report button, items and makers do not.",
+      "problem": "Apple requires apps with content from other users to offer reporting and blocking, and is wary of anything resembling a store inside an app. Skills are also instructions that change what the assistant does, which reviewers may read as downloaded code.",
+      "proposal": "Choose how the marketplace appears on iPhone at launch.",
+      "options": [
+        {
+          "id": "with-report",
+          "label": "Include it, add Report",
+          "pros": [
+            "Launches with the community, which is the heart of the vision.",
+            "A Report button helps every platform, not only iPhone."
+          ],
+          "cons": [
+            "Reports need someone to read and act on them: that is you, for now.",
+            "Still a possible objection from Apple."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "themes-only",
+          "label": "Themes only at launch",
+          "pros": [
+            "Themes are looks, not behaviour: the least contentious part.",
+            "Skills and pages follow once Apple has accepted the app."
+          ],
+          "cons": [
+            "iPhone users cannot install skills or pages on the phone at first."
+          ]
+        },
+        {
+          "id": "hide",
+          "label": "Hide it on iPhone at launch",
+          "pros": [
+            "Removes the objection entirely."
+          ],
+          "cons": [
+            "The app feels closed, against what YouCoded is for."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "iPhone app",
+      "path": "Claude Code on iPhone",
+      "headline": "Launch with Claude Code needing the newest iPhone software, or wait for wider support?",
+      "today": "Claude Code on iPhone needs iOS 27. On iOS 26 the rest of the app works and Claude Code is shown as unavailable. You chose this for now; a version for iOS 26 was put off.",
+      "checked": "Checked today, 11 Dec 2026: this is the decision you gave earlier in this session (\"i'm fine with c for now\"); your phone runs Claude Code on that basis.",
+      "problem": "People on older iPhone software would install the app and find its headline feature missing. I do not know how many that is, or how long the iOS 26 version would take; my guess is weeks, with no certainty it works.",
+      "proposal": "Decide whether the iOS 26 version must exist before the public launch.",
+      "options": [
+        {
+          "id": "launch-27",
+          "label": "Launch needing iOS 27",
+          "pros": [
+            "No delay.",
+            "The share of phones on the newest software grows every month by itself."
+          ],
+          "cons": [
+            "Some people meet 'needs iOS 27' on day one."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "wait-26",
+          "label": "Build the iOS 26 version first",
+          "pros": [
+            "Works for more people at launch."
+          ],
+          "cons": [
+            "Unknown delay, and it may prove impossible."
+          ]
+        }
+      ]
+    }
+  ]
+}

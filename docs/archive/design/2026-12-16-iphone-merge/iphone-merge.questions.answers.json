@@ -1,0 +1,58 @@
+{
+ "deck": "iphone-merge-questions",
+ "started": "2026-12-19T22:34:20.599Z",
+ "submitted": "2026-12-19T22:36:04Z",
+ "cur": 1,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "after-build",
+   "t": 1797719695374,
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "on",
+   "t": 1797719695374,
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "everywhere",
+   "t": 1797719695374,
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "delete",
+   "t": 1797719763324,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "sessions",
+   "t": 1797719763324,
+   "note": "is this safe? is there any better way to manage this?",
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "draft",
+   "t": 1797719763324,
+   "seconds": 23,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-16T22:22:12Z",
+  "branch": "session/89-iphone-app",
+  "commit": "3c2d4e2ef684c1b7ab539570c956503a7ba2c472",
+  "spec_sha256": "53f45ed7bca789ce54d222600558ca9c8042c4cbf16731f39b279dbc2d9ab282",
+  "spec_dirty": false
+ }
+}
