@@ -1,0 +1,115 @@
+{
+ "deck": "mesh-remote",
+ "started": "2026-12-20T02:19:34.186Z",
+ "submitted": "2026-12-20T02:22:23Z",
+ "cur": 2,
+ "answers": {
+  "U-1": {
+   "v": "yes",
+   "t": 1797733218247,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "U-2": {
+   "v": "yes",
+   "t": 1797733218247,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "U-3": {
+   "v": "yes",
+   "t": 1797733218247,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "U-4": {
+   "v": "yes",
+   "t": 1797733218247,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "U-5": {
+   "v": "yes",
+   "t": 1797733218247,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "after",
+   "t": 1797733339797,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "v": "other",
+   "t": 1797733339797,
+   "note": "idk. need to disucss further later, but i think you're overemphasizing this rn given that you made a deck. we shouldn't let this derail finishing the mesh work.",
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "auto",
+   "t": 1797733339797,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "must",
+   "t": 1797733339797,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "other",
+   "t": 1797733339797,
+   "note": "idk yet. this would require a much more thoughtful discussion",
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "hop",
+   "t": 1797733339797,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "no",
+   "t": 1797733339797,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-8": {
+   "v": "skip",
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1797733342200
+  }
+ },
+ "built": {
+  "at": "2026-12-20T02:12:56Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "5cca6eb20de3e1ed4f96a6f8a228d37c827cd220",
+  "spec_sha256": "1b89ac8161dcfa8fad036e140b98440ac0a47ff2f83be082cafd1bcf5b180cae",
+  "spec_dirty": true,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8"
+  ]
+ }
+}
