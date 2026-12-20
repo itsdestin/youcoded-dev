@@ -1,0 +1,182 @@
+{
+  "title": "Local models: CUDA by default, and what to do when long chats overfill memory",
+  "key": "local-engine-cuda-and-cache",
+  "out": "local-engine.questions.html",
+  "themes": ["midnight", "light"],
+  "stage": "ask",
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "Faster on NVIDIA cards (card #359)",
+      "intro": "Measured on one RTX 4070 SUPER in the lab: CUDA is clearly faster than today's default. Two decisions: whether it becomes the default, and how much spare video memory it needs."
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Local Models, engine",
+      "path": "Settings, Local Models, the engine card",
+      "headline": "Should NVIDIA graphics cards on Windows use the faster CUDA engine by default?",
+      "today": "Everyone starts on the Vulkan engine. CUDA already exists as a 'Switch to CUDA' button for Windows NVIDIA users, but it is a download of over 700 MB that nobody is nudged toward.",
+      "problem": "In the lab, CUDA read long chats 29-38% faster and wrote replies up to 38% faster on the big model (3% on a small one). But it was measured on Linux with a newer CUDA (13.4); the Windows file is CUDA 12.4, never tested.",
+      "proposal": "Pick when NVIDIA/Windows users get CUDA without pressing anything. Whichever you pick, the switch keeps today's safety: it is test-started first and undone if it fails.",
+      "checked": "Backend default and the CUDA asset read in engine-pin.ts; sizes read from the b13146 release on GitHub, today.",
+      "options": [
+        {
+          "id": "after-windows-test",
+          "label": "Default after a Windows test",
+          "pros": [
+            "The speed-up is confirmed on the exact file users would get before anyone depends on it.",
+            "Users never meet a 'faster' engine that turns out slower or unstable on their card."
+          ],
+          "cons": [
+            "Needs a Windows PC with an NVIDIA card to run it on; none is wired into this workspace, so one has to be found.",
+            "Nothing changes for users until that test happens."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "default-now",
+          "label": "Default now",
+          "pros": [
+            "NVIDIA/Windows users get the speed-up with the next release and press nothing.",
+            "Nothing else to schedule."
+          ],
+          "cons": [
+            "The Windows CUDA 12.4 file has never been run by us; the +29-38% may not carry over.",
+            "NVIDIA users' engine download becomes over 700 MB instead of 36 MB."
+          ]
+        },
+        {
+          "id": "offer-only",
+          "label": "Keep Vulkan, suggest CUDA",
+          "pros": [
+            "Safest: nobody gets a bigger download or a new engine without choosing it.",
+            "Fast users still find the speed-up, with a plain 'up to 38% faster' line on the card."
+          ],
+          "cons": [
+            "Most NVIDIA users never press it and stay on the slower engine.",
+            "A new tip on the engine card is a visible change you would also need to approve."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Local Models, memory",
+      "path": "Settings, Local Models, how much memory a model needs",
+      "headline": "How much spare video memory should CUDA leave free before it loads a big model?",
+      "today": "The app keeps a fixed 512 MB of working room in its own memory estimate, and the engine picks how much of a big model goes on the graphics card by itself. No separate margin exists for CUDA.",
+      "problem": "In the lab, CUDA ran out of video memory in 2 of 3 long-chat runs at the split the engine picked, and the engine crashed. Vulkan survived the same split. Moving two more layers to the processor was stable.",
+      "proposal": "Reserve more spare memory when the engine is CUDA. The exact amount would be measured on the real Windows engine before release, not guessed now.",
+      "checked": "Lab notes read; the 512 MB headroom is in fit-estimator.ts. Whether the engine's own margin setting is honoured in router mode is not yet verified.",
+      "options": [
+        {
+          "id": "bigger-margin",
+          "label": "Bigger margin for CUDA",
+          "pros": [
+            "Long chats on big models stop crashing the engine out of memory.",
+            "Vulkan users see no change at all."
+          ],
+          "cons": [
+            "A little more of a big model moves to the slower processor, which gives back part of the speed-up. How much is not measured.",
+            "Models that barely fit today may show a 'tight' warning under CUDA."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "retry-smaller",
+          "label": "Retry on out-of-memory",
+          "pros": [
+            "No upfront cost: the full speed is kept whenever it works.",
+            "Only affects the rare cases that actually run out."
+          ],
+          "cons": [
+            "The crash happens in the middle of a long chat, so a reply is lost before the retry.",
+            "More moving parts to build and test than a fixed margin."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "Several long chats at once (cards #263, #262)",
+      "intro": "Nothing is slow or broken while chats fit in memory. The problem starts only when the chats together outgrow the shared memory. Pick what you want built; nothing here is built yet."
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Chat, local models",
+      "path": "A local chat after you have several long chats open",
+      "headline": "When several long chats fill the shared memory, how should the app deal with it?",
+      "today": "All chats share one memory of 64,000 tokens (about four chats of 15,000 tokens). Beyond that the engine forgets one chat entirely, and your next message there re-reads everything: 18-20 seconds instead of 0.2, about two turns in three.",
+      "problem": "It still answers correctly, so you only see a long, unexplained pause. Replies once they start are not slower. With enough memory, four chats of 15,000 tokens ran with no pauses at all.",
+      "proposal": "Three ways to deal with it. They can be combined later; which first?",
+      "checked": "Lab run read from app-shape NOTES; the 64k default, slot pinning and the context ring read in the source. Your own app is set to 128k, so you are less likely to hit it.",
+      "options": [
+        {
+          "id": "warning",
+          "label": "Warn before it happens",
+          "pros": [
+            "Small change, safe on every computer, and no new memory use.",
+            "The pause stops being a mystery: you are told the chats together are too big."
+          ],
+          "cons": [
+            "It explains the pause but does not remove it.",
+            "Needs a new notice in the chat; the app today shows only each chat's own usage."
+          ]
+        },
+        {
+          "id": "bigger-default",
+          "label": "Bigger memory where it fits",
+          "pros": [
+            "Removes the pauses for most people with no new screens.",
+            "128k is about eight long chats, roughly twice as many."
+          ],
+          "cons": [
+            "Uses more memory; the app does not yet choose a size per computer, so a weak machine could get squeezed.",
+            "Changes the default for everyone, so it needs the machine-size check built first."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "save-to-disk",
+          "label": "Save chats to disk",
+          "pros": [
+            "A forgotten chat comes back in about half a second, and survives an engine restart.",
+            "Fixes the problem at any memory size."
+          ],
+          "cons": [
+            "About 3 GB of disk per saved chat, and one test model (Qwen3.8-27B) said it restored but re-read everything.",
+            "Biggest build: it has to be limited to models proven to work, and checked after every restore."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Local models",
+      "path": "For your information, no decision needed",
+      "headline": "What the lab work changed besides those two decisions",
+      "context": true,
+      "calls": [
+        {
+          "id": "n-358",
+          "call": "#358, split models losing guess-ahead: the reported case already worked; a related bug did not, and is fixed on the branch.",
+          "why": "Models in a folder named differently from the file lost it silently. The fix reads the file the scan found; new tests are red before, green after."
+        },
+        {
+          "id": "n-335",
+          "call": "#335, separate guess-ahead files: not needed.",
+          "why": "The big model's own file already holds the helper, and a separate file measured no faster."
+        },
+        {
+          "id": "n-262",
+          "call": "#262, prompt chunk size: decision waits.",
+          "why": "A bigger chunk read prompts 8% faster on the big model for about 0.8 GB more memory. A newer AMD kernel in the lab shrinks the gain, so it can wait."
+        }
+      ]
+    }
+  ]
+}

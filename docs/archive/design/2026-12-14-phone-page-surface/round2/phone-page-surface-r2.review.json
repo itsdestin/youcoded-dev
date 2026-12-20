@@ -1,0 +1,128 @@
+{
+ "title": "Round 2: every phone page on Marketplace's background",
+ "key": "phone-page-surface-r2",
+ "out": "phone-page-surface-r2.review.html",
+ "images": "images/phone-page-surface-r2.review",
+ "runs": {
+  "before-default": "runs/before-default",
+  "after-default": "runs/after-default",
+  "before-floating": "runs/before-floating",
+  "after-floating": "runs/after-floating",
+  "before-float": "runs/before-float",
+  "after-float": "runs/after-float"
+ },
+ "themes": [
+  "midnight",
+  "golden-sunbreak"
+ ],
+ "steps": [
+  {
+   "id": "R2-1",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Framed",
+   "headline": "Framed: every tab sits on Marketplace's background, and the chat is never behind a page.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-default",
+    "after-default"
+   ],
+   "labels": {
+    "before-default": "Today",
+    "after-default": "Round 2"
+   },
+   "changed": "Every phone page (Sessions, Settings, Projects, Pages, Marketplace, Library) now has a solid base and Marketplace's own pre-blurred wallpaper over it, under a soft panel-coloured veil. No page blurs anything live, and the chat is never behind any of them.",
+   "notice": "The same background on every tab, in every layout. The drawer rises over a page that is solid underneath, so nothing shows through it and nothing behind it stays still. Settings and the Sessions cards sit on the same picture as Marketplace.",
+   "risk": "The wallpaper shows more behind Settings and Sessions than before, so a very busy wallpaper makes the cards work harder. The veil (58% of the panel colour) is the dial for that. Theme with no wallpaper: plain panel colour.",
+   "highlight": "auto"
+  },
+  {
+   "id": "R2-2",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Floating bars",
+   "headline": "Floating bars: every tab sits on Marketplace's background, and the chat is never behind a page.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-floating",
+    "after-floating"
+   ],
+   "labels": {
+    "before-floating": "Today",
+    "after-floating": "Round 2"
+   },
+   "changed": "Every phone page (Sessions, Settings, Projects, Pages, Marketplace, Library) now has a solid base and Marketplace's own pre-blurred wallpaper over it, under a soft panel-coloured veil. No page blurs anything live, and the chat is never behind any of them.",
+   "notice": "The same background on every tab, in every layout. The drawer rises over a page that is solid underneath, so nothing shows through it and nothing behind it stays still. Settings and the Sessions cards sit on the same picture as Marketplace.",
+   "risk": "The wallpaper shows more behind Settings and Sessions than before, so a very busy wallpaper makes the cards work harder. The veil (58% of the panel colour) is the dial for that. Theme with no wallpaper: plain panel colour.",
+   "highlight": "auto"
+  },
+  {
+   "id": "R2-3",
+   "surface": "The phone's tab bar drawer",
+   "path": "Pull the tab bar up on any tab \u00b7 layout: Minimalist",
+   "headline": "Minimalist: every tab sits on Marketplace's background, and the chat is never behind a page.",
+   "crop": [
+    {
+     "crop": "chat/sessions#menu-drawer",
+     "label": "Sessions"
+    },
+    {
+     "crop": "settings#phone-raised",
+     "label": "Settings"
+    },
+    {
+     "crop": "projects#phone-raised",
+     "label": "Projects"
+    },
+    {
+     "crop": "marketplace/skills#phone-raised",
+     "label": "Marketplace"
+    }
+   ],
+   "runs": [
+    "before-float",
+    "after-float"
+   ],
+   "labels": {
+    "before-float": "Today",
+    "after-float": "Round 2"
+   },
+   "changed": "Every phone page (Sessions, Settings, Projects, Pages, Marketplace, Library) now has a solid base and Marketplace's own pre-blurred wallpaper over it, under a soft panel-coloured veil. No page blurs anything live, and the chat is never behind any of them.",
+   "notice": "The same background on every tab, in every layout. The drawer rises over a page that is solid underneath, so nothing shows through it and nothing behind it stays still. Settings and the Sessions cards sit on the same picture as Marketplace.",
+   "risk": "The wallpaper shows more behind Settings and Sessions than before, so a very busy wallpaper makes the cards work harder. The veil (58% of the panel colour) is the dial for that. Theme with no wallpaper: plain panel colour.",
+   "highlight": "auto"
+  }
+ ]
+}

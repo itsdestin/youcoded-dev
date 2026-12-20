@@ -77,11 +77,13 @@ jobs:
           MESSAGE: ${{ needs.report.outputs.message }}
           RED: ${{ needs.report.outputs.red }}
         run: |
-          if [ -z "$NTFY_TOPIC" ]; then echo "NTFY_TOPIC not set; the run's summary is the only notice."; exit 0; fi
+          # WHY a missing secret fails the run (so GitHub emails Destin): it used to exit quietly, and the phone message
+          # he approved on 2026-11-18 was never sent for three weeks without anyone noticing.
+          if [ -z "$NTFY_TOPIC" ]; then echo "::error::NTFY_TOPIC is not set in this repo, so the phone message was not sent."; exit 1; fi
           priority=default; tags=white_check_mark
           if [ -z "$MESSAGE" ]; then
-            # No message means the report itself broke (a red report still writes its message before the job
-            # fails): say so, never stay silent.
+            # No message means the report itself broke (a report with red findings still
+            # succeeds and writes one): say so, never stay silent.
             MESSAGE="Morning report could not run. Open the run on GitHub."; priority=high; tags=warning
           elif [ "${RED:-0}" != "0" ]; then
             priority=high; tags=warning

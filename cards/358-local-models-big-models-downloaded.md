@@ -1,7 +1,7 @@
 ---
 id: 358
 title: Local models: big models downloaded in parts silently lose guess-ahead (MTP)
-stage: explore
+stage: merged
 tags: local-models, performance, desktop, bug
 related: 335, 300
 branch: 358-local-models-big-models-downloaded
@@ -10,8 +10,8 @@ why: Lab, 2026-12-13 (~/local-ai-lab/investigation/app-shape/NOTES.md): the app 
 work: session/358-split-mtp
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Checked 2026-12-13 against the code and a real Qwen4 header: the reported case (flat download folder, split in parts) already gets MTP. The real bug: a model in a folder named differently from its file (and any folder model) lost MTP silently, because the file was rebuilt as <folder>/<id>.gguf. Fixed by reading the path from the cache scan; tests red before, green after; branch session/358-split-mtp in youcoded (28af31683), verify.sh passes.
+Next: Destin's review of the branch, then merge on his word. His own installed models are not affected (no split model in his download folder).
 Blocked: nothing.
 
 Chats

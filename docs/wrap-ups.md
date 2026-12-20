@@ -1665,3 +1665,42 @@ recurred — the repetition is the data.
 - `per-chat-maps-guard.test.ts` failed on my new per-chat map in verify → no change: the guard did its job; fixed with a forget test.
 - Phone/remote control requests use a 30 s limit while the computer's bridge uses 60 s, for every control, not just /compact → dropped: only /compact is slow enough to matter; model and clear answer in seconds.
 - deleted/merged: none found (looked: nothing read this session was obsolete).
+
+## 2026-12-14 — local-model lab findings: MTP in folders (#358), CUDA default and memory margin (#359), long-chat overfill (#263/#362) (youcoded#847, session/358-split-mtp)
+- A card's bug description was taken from a lab note that never ran the app's code; the reported case (flat split model) already worked, and the real bug (a folder named differently from its file) only showed when I wrote the test first and it passed on unmodified code → applied: `refreshMtpModels` takes the path from the cache scan, two tests (one red-before-green). Lesson kept in the card, not a rule: write the failing test before believing the card. [saved a wrong fix]
+- The questions deck asserted "CUDA is a button nobody is nudged toward" and a 611 MB download without reading the engine card or the release; both were wrong (the tip exists, `gpu-detector.ts backendOptions`; sizes are stale, 360+373 MB) and Destin answered on a false Today → card #359 records both; sizes in `engine-dependencies.md:498-502` still stale (not fixed: out of scope, noted on the card). [one deck answer built on a wrong premise]
+- Two of my own `pkill -f` patterns matched the shell running them and killed the command twice; a fish-shell desktop rejected a bash loop passed as an ssh argument → dropped: environment quirks; the lab notes already say pipe to `bash -s`.
+- Destin: "i'm still confused" / "sorry, what" after two technically dense replies → applied: `~/system/me/preferences.md` (start from a worked example with numbers, not tables or flag names).
+- First independent reviewer failed twice on a model-credit error → dropped: environment; re-run on the parent model worked.
+- Destin: skip the "re-reading this chat" notice, wait for save-to-disk (#263) → recorded: #362 paused with his reason; #263 kept as the real fix.
+- deleted/merged: the finished questions deck moved to `docs/archive/design/2026-12-13-local-engine-cuda-and-cache/` (HTML and previews dropped; spec and answers kept); scratch test files on this machine and the temp engine folder removed; #335 closed (no work needed).
+
+## 2026-12-19 — traced the GitHub failure emails and fixed their causes (session/fix-github-failures: youcoded#857 #858, wecoded-marketplace#139, youcoded-dev#432 #433)
+- The morning report's phone message, approved 2026-11-18, was reported as working on 2026-11-27 but its channel was never set in this repo, and the workflow exited green → applied: secret set, a missing one now fails the run, pinned in `morning-report.test.mjs`. Lesson: "it sends" needs one received message as proof.
+- I told Destin twice that he still got that phone message before reading the job's log → corrected in chat; same lesson.
+- The independent reviewer caught a comment inside `PORTABLE_GIT` that blinded the security watch, and a retry that could outlast the catalog job's time limit; all my own checks had passed → applied: a test reads every pin from the real files; retries stop during an outage.
+- A path from `new URL().pathname` broke a test on Windows only, found by GitHub after a 20-minute run → applied: `fileURLToPath`.
+- The pop-up check alerted "sends may be refused or lost" when only its own script was out of date → applied: exit code 3 in `check-popup-drift.mjs`.
+- A random test failure on master was a real bug: a native chat reopened at once could take the default context size → applied: `resume` waits for the save (#858), with a test that fails every time without it.
+- The first version waited on close and could have used up the app's quit time; the reviewer caught it → applied: the wait moved to reopen.
+- The new list was pushed before the related tests had finished, and `per-chat-maps-guard.test.ts` failed on GitHub → dropped: the guard did its job.
+- Dependabot cannot update `unzipper` (`exceljs` pins ^0.10.11), so its failure email may return → dropped for now: the app never uses the `exceljs` reader that loads it; told Destin.
+- deleted/merged: the morning report's duplicate failure email.
+
+## 2026-12-19 — the Subagents/Commands chips said "8 finished" while two helpers worked (session/agent-chips-finished: youcoded#860, youcoded-dev#435)
+- Two separate causes: chips counted only loaded cards, and Claude Code's notice for a WAITING helper says `completed` → applied: one list from Claude Code's hooks (`running-work-tracker.ts`), a test driven by a real recording, and the measured hook facts in `cc-dependencies.md` → "Running-work list".
+- My first recommendation (treat the waiting notice as running) would have left helpers stuck; found only by measuring 45 days of chats (43 such helpers) → corrected before building.
+- "We checked for regressions?" No: the review covered the first commit only and nothing had run live. RECURRED (2026-12-11, same question, same answer). The second review plus a live chat then found that a stopped helper fires no SubagentStop, a stuck-forever case → applied: fixed with tests; `wrap-up` already requires a fresh review of the final state, so the gap is asking it BEFORE calling work ready.
+- I said GitHub's checks cover Windows and Mac; a pull request runs Linux only (it is written in `workspace-workflows.md`) → corrected in chat; ran the all-systems dispatch before merging.
+- RECURRED: `pages/page/page-kit-pieces#menu-open` failed in `shoot --check` under load (#196, third attempt). Tracing showed the earlier waits could never fail: the tool focuses the frame itself → applied: the page says when its menu is open. [about 25 min]
+- `shoot --check <name>` ignored the name and opened all 775 screens, so a recheck of one screen ran for 10 min on a loaded machine → applied: names narrow `--check`.
+- Passed the workspace root to `verify.sh`, which wants the app checkout; it stopped with exit 2 but the background wrapper reported success → dropped: the message was clear once read.
+- deleted/merged: the finished count on both chips and its wording in tooltips and popups.
+
+## 2026-12-19 — iPhone app: final user-flow sweep, fixes, merge (session/89-iphone-app: youcoded#861, wecoded-marketplace#140, youcoded-admin#34)
+- I relayed a helper's claim ("new chats start on a random model per phone") to Destin without reading the code; it was wrong (saved default, then last model, then first catalog row only on a fresh install) → dropped: same lesson as 12-19 fix-github-failures (read the proof before telling him); not mechanically checkable.
+- Three fixer helpers each ran `verify.sh` at once and drove load past 300; runs timed out → card: #371 (a lock in `verify.sh` executes; a brief only asks).
+- `shoot --check` missed `page-kit-pieces#menu-open` under load again (passed alone 3×) → RECURRED: noted on card #196.
+- The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
+- Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
+- deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.

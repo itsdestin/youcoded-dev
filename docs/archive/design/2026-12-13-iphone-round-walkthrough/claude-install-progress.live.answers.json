@@ -1,0 +1,24 @@
+{
+ "deck": "claude-install-progress-live",
+ "started": "2026-12-14T04:28:06.373Z",
+ "submitted": "2026-12-14T04:29:45Z",
+ "cur": 0,
+ "answers": {
+  "P-1": {
+   "v": "pick",
+   "pick": "brand-bar",
+   "t": 1797222578792,
+   "note": "but we should still keep our braille spinner directly to the left of getting ready/downloading/etc. and remove \"only the first time\" instead of \"your brower opens to sign in after\" just use \"you will be asked to sign in shortly\"",
+   "seconds": 92,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-14T04:27:01Z",
+  "branch": "session/89-iphone-app",
+  "commit": "68c518b5e84e52b658e2bc853412954320842f85",
+  "spec_sha256": "f42eb1d7e254e75c4deaecdb5d0513c7c9828c0772321c49477d3ebe5c2767a1",
+  "spec_dirty": true
+ }
+}

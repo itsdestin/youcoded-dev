@@ -205,9 +205,9 @@ function main(argv) {
   }
   console.log(md);
   console.log(`Phone message (not sent from here): ${message}`);
-  // WHY exit 1 on red (CI only): the outputs above are already written, so the phone still hears the counts, and the
-  // run itself goes red (GitHub emails the owner) even if the ntfy secret is missing. A local dry run stays exit 0.
-  if (argv.includes('--ci') && count.red > 0) process.exitCode = 1;
+  // WHY a red finding does not fail this run (2026-12-19): everything this report can call red (a scheduled check, or
+  // the doc/cards checks, which Workspace CI also runs daily) already emailed Destin from its own failed run, so
+  // failing here sent a second email about the same problem every day. A crash still fails the run and emails.
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) main(process.argv.slice(2));

@@ -1,7 +1,7 @@
 ---
 id: 89
 title: Explore a YouCoded app for iPhone
-stage: explore
+stage: merged
 priority: P2
 tags: other-features, misc, feature
 branch: 89-explore-bringing-youcoded-to-ios
@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: Pages hidden on iPhone for the first App Store submission; bringing them back is on card #90 (Destin, 2026-12-13)
-Next: Install cable build 11 when the phone is plugged in; DeepSeek preselect check; deck of visible changes; public copy. Lands BEFORE Mesh (#64) and Automations (#61/#90) — Destin 2026-12-12; those branches handle the iPhone gaps listed in docs/active/investigations/2026-12-12-iphone-vs-mesh-and-automations.md
+Done: Final iPhone sweep (8 checkers + 1 fresh), user-broken fixes landed, master merged in, fresh pre-merge review clean; PRs youcoded#861, wecoded-marketplace#140, youcoded-admin#34. Destin 2026-12-19: only fix what users experience as broken; Apple review and polish later.
+Next: After merge: separate signing environment for session/* test builds (needs a new Apple key from Destin); website TestFlight popup after the next build; Terms draft review; brand guide 'Never claim an iPhone app'; error notes kept across relaunch (deferred); Return-key newline (his call)
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats
