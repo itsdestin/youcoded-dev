@@ -1,7 +1,7 @@
 ---
 id: 89
 title: Explore a YouCoded app for iPhone
-stage: explore
+stage: merged
 priority: P2
 tags: other-features, misc, feature
 branch: 89-explore-bringing-youcoded-to-ios
