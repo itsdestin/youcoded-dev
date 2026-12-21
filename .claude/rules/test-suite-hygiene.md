@@ -37,9 +37,9 @@ Depth: `docs/testing-under-load.md`. PRs run Linux only; Windows and macOS break
 - **Never assert wall-clock time:** budgets measure CPU time (`budgetCpuPerTest()`).
 - **Unmount what you render** and clear outliving timers (`tests/setup-dom.ts`).
 - **No fixed sleeps or real polls:** wait on an event or `vi.waitFor`; fake intervals; wait for the positive signal, then settle for the negative (comment "settle"). Guard: `test-waits.test.ts`.
-- **Budgets are measured:** suite 30 s, `vi.waitFor` separately 15 s. A heavy one-time `import()` or fixture is warmed in `beforeAll` under its own named budget, never in the first test.
+- **Budgets are measured:** suite 30 s, `vi.waitFor` separately 15 s. A heavy one-time `import()` or fixture is warmed in `beforeAll` under its own named budget, never in the first test. A longer budget is a named constant with its measurement; if it needs raising twice, wait on a signal instead.
 - **Output goes to a temp dir**, removed with `maxRetries`.
 - **The HOME sandbox is per run** (`YOUCODED_TEST_HOME`); no import-time filesystem side effect. Guard: `home-isolation.test.ts`.
 - **A guard you did not break is untested:** break the real site, see red, restore, paste the run (`-t "<name>"`). A new source-text guard needs a reason a rule cannot express.
-- **A test lives with its feature** (`tests/<module>.test.ts`), titled by behaviour: no dates, `§` or task ids. Guard: `test-name-describes-behaviour`.
+- **A test lives with its feature** (`tests/<module>.test.ts`, never a new file per task), titled by behaviour: no dates, `§` or task ids. Guard: `test-name-describes-behaviour`.
 - **Before calling a failure flaky:** run it alone and on a pristine `origin/master` worktree. Never manufacture load (the machine is shared). Then fix it now; never file it.

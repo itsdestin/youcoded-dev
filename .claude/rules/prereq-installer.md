@@ -22,7 +22,7 @@ verify:
 Clean-machine installs, mostly Windows. Claude Code installer coupling: `youcoded/docs/cc-dependencies.md`. Guards: `prerequisite-installer-pins.test.ts`, `first-run-node-on-demand.test.ts`; machine-state behaviour is verified on a clean VM.
 
 - **Spawn `.cmd`/`.bat` only through `runCommand`** (raw `execFile` throws `spawn EINVAL` on Windows); any new Node-CLI shim spawn does the same.
-- **Claude Code uses Anthropic's native installer** (`claude.ai/install.{ps1,sh}`), never `npm i -g`. Android deliberately still uses npm.
+- **Claude Code uses Anthropic's native installer** (`claude.ai/install.{ps1,sh}`), never `npm i -g`. Android differs: it ships the official musl build in the APK (`app/runtime/build-runtime.sh`).
 - **Git for everyone; Node only on demand** (`ensureNode()`). Don't add `claude` back to setup: it installs when the user presses *Log in with Claude* or *Install Claude Code*, and later spawns go through `resolveClaudeCommand()`.
 - **Windows Git/Node are user-folder installs, never winget:** PortableGit (not MinGit, which lacks bash), SHA-256 pinned; `applyWindowsUserToolsToEnv()` re-adds both after `refreshPath()`. Relative `-ogit` with `cwd` avoids quoting spaced paths.
 - **A missing PATH after install means "quit and reopen"**: show that message, no polling or PATH rebuild.

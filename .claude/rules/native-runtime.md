@@ -72,7 +72,7 @@ verify:
 
 ## Local reliability
 - `CapabilityProfile` never branches on a model name (`known-models.ts` alone inspects ids). The context window is read from `/props`, never guessed.
-- Near-limit compaction writes one validated summary and never prunes; append the `compact-summary` line, then adopt. The only stand-in (`standInSummary`) is for a request that cannot be sent at all and got a useless answer.
+- Near-limit compaction writes one validated summary and never prunes; append the `compact-summary` line, then adopt. The only stand-in (`standInSummary`) is for a request that cannot be sent at all and got a useless answer; never after a failed request, Stop or a model switch.
 
 ## Stall watchdog and park (guard `harness-stall-watchdog.test.ts`)
 - The park is a `return` that does NOT resolve the stall race; a late chunk still continues the turn.

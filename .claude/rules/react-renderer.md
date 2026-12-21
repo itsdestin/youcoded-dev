@@ -38,7 +38,7 @@ Depth: `youcoded/docs/renderer-chrome.md`, overlays `youcoded/docs/shared-ui-arc
 - `showCaptionButtons` includes Linux (frameless too); gate window chrome on "not macOS".
 
 ## Shell and glass
-- ONE backdrop-filter: the single `.chrome-glass` cut with `clip-path` (per-element filters seam at zoom; `destination-out` is not a blend mode). Blur only via theme-engine's glass sheet so Reduced effects can remove it (guard `float-chrome-pops`). Hidden in floating modes; `.chrome-wrapper` stays transparent.
+- ONE backdrop-filter: the single `.chrome-glass` cut with `clip-path` (per-element filters seam at zoom; `destination-out` is not a blend mode). Blur only via theme-engine's glass sheet so Reduced effects can remove it (guard `float-chrome-pops`). Hidden (`display:none`) when chrome or input style is `floating`; `chrome-style='float'` keeps it mounted with a collapsed `clip-path`. `.chrome-wrapper` stays transparent.
 - `data-wallpaper` is on `<html>`, `data-chrome-style` on `<body>`: use a descendant selector.
 - The right slot holds the file drawer OR games; both read `--right-pane-width`.
 
@@ -55,7 +55,7 @@ Depth: `youcoded/docs/renderer-chrome.md`, overlays `youcoded/docs/shared-ui-arc
 - Every control uses its `components/ui/` primitive; `className` replaces base classes per conflict group (`mergeClasses`; `px-` must not drop `py-`). Guards: `primitive-adoption`, `Button.test.tsx`.
 - Chrome is unselectable; content buttons add `select-text`. Guards: `chrome-root-select-none-*`, `unselectable-chrome`.
 - No `min-w-0` on the header's left cluster; its layout is space-aware (`packSessions()`, ResizeObserver), with viewport branches only via `useNarrowViewport()`.
-- Overlays use `<Scrim>` + `<OverlayPanel>` or `.layer-surface`, never hand-written z-index, blur or shadow; `SessionStrip`'s `z-[9000]` is load-bearing.
+- Overlays use `<Scrim>` + `<OverlayPanel>` or `.layer-surface`, never hand-written scrim, z-index, blur, shadow or radius; `SessionStrip`'s `z-[9000]` is load-bearing.
 - `.layer-surface` on a repeated tile or row drops paint on Windows. Guard `drawer-card-glass`.
 
 ## State sync

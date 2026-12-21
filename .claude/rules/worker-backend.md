@@ -16,7 +16,7 @@ verify:
 
 # Marketplace Worker (Cloudflare)
 
-Install counts, ratings, thumbs and comments, accounts/social, sync hub, privacy analytics. Auto-deploys on push to master; never tell Destin to run `wrangler deploy`. Depth: `wecoded-marketplace/docs/worker-backend.md`; deploy: `docs/build-and-release.md`. SyncHub invariants: `sync-spaces.md`.
+Install counts, thumbs and comments, accounts/social, sync hub, privacy analytics. Auto-deploys on push to master; never tell Destin to run `wrangler deploy`. Depth: `wecoded-marketplace/docs/worker-backend.md`; deploy: `docs/build-and-release.md`. SyncHub invariants: `sync-spaces.md`.
 
 ## Deploy and config
 - Never define a key both in `[vars]` and as a secret: the var silently wins (OAuth breaks). Shared secrets are secrets only, with no placeholder.
