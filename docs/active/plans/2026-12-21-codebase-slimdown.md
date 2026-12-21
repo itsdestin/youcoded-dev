@@ -23,7 +23,8 @@ Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `
 - Full Auto: no patch here. The checker gets rebuilt: card #380.
 - Code that only serves versions before 1.3.3 goes.
 - Remove: old design rounds, Luna switches, theme options that do nothing. The Home page leaves the app repo.
-- Skill share link and star reviews: NOT approved. Check overlap with Pages and marketplace work, then ask again.
+- Skill share link and QR code (keep Publish) and star reviews: remove both. No overlap with Pages, Mesh or marketplace work.
+  Keep the reviews' word filter (comments use it) and the stored rows.
 - Visible fixes: all six. A page save must not be refused in the first place, rather than only being reported.
 
 ## Order
