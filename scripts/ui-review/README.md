@@ -396,9 +396,7 @@ a fake friend).
 
 The rest: `?arcade=<game>` (open a game the scenario cannot reach),
 `?remote=setup|connected` (Remote Access popup state),
-`?remotePreview=setup|consent|checking|checked|ready|conflict|error|disabled|not-installed|sign-in-required|checked-failed|checked-silent`
-(the mock-only setup-flow stages the remote-access decks were shot from; `checked-*` are the
-end-of-setup check's three answers), `?lease=held:<device>` (a resume
+`?remoteDevices=paired|expired` (the Remote Access device list), `?lease=held:<device>` (a resume
 raises the takeover dialog), `?conversation=reconnecting|restoring|incomplete|complete`
 (needs `&connection=remote`; puts the phone's copy-of-conversation strip in that phase),
 `?remoteFiles=refused` (same; every file channel refused, reproducing what a phone gets

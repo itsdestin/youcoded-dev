@@ -23,13 +23,10 @@ verify:
     contains: "eventToAction"
   - test: youcoded/desktop/tests/transcript-event-surface-parity.test.ts
   - test: youcoded/desktop/tests/transcript-routing.test.ts
-  - path: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.ts
-    contains: "hasBuffer"
   - path: youcoded/desktop/src/shared/attention-classifier.ts
     contains: "SPINNER_RE"
   - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/tests/attention-reducer.test.ts
-  - test: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.test.tsx
   - test: youcoded/desktop/tests/attention-banner.test.tsx
   - test: youcoded/desktop/tests/transcript-watcher.test.ts
   - test: youcoded/desktop/tests/transcript-page.test.ts
@@ -55,7 +52,7 @@ verify:
 - **User-message dedup uses the `pending` flag, never content matching** — `USER_PROMPT` appends `pending:true`; `TRANSCRIPT_USER_MESSAGE` clears the oldest match, else appends; a `sendRefused` timeline row never matches an echo, a queue bubble is matched by its bound identity first, and `sendEpoch` is matched on `queuedMessages` rows only (`chat-reducer.ts:1478-1509`). **`TRANSCRIPT_TOOL_USE` dedups by `toolUseId`, never uuid** — the watcher re-emits on a repeated uuid by design.
 - **A permission ask binds ONLY to a running tool with a MATCHING NAME** — else a CONSENT bug.
 - **`TRANSCRIPT_REPLAY_COMPLETE` reaps replay-orphaned `running` tools ONLY when `sessionIdle`, failed not complete** — also fires on a live re-dock.
-- **Claude Code PTY attention is classifier-driven** — its renderer fallback gates transcript/permission resets to `'ok'` on `hasBuffer`: never reset a state you never set. Native heartbeat events separately write `'ok'`, `'stuck'` warnings and parked `'stalled'` turns.
+- **Claude Code attention comes from the backend's screen reader** (`shared/stuck-tracker.ts`); the page only shows it. Native heartbeat events separately write `'ok'`, `'stuck'` warnings and parked `'stalled'` turns.
 
 ## Paged history (perf cycle 2)
 - **History arrives one PAGE at a time** (`transcript-page.ts`; 30 turns / 2 MB). `HISTORY_LOADED` and "See previous messages" are RETIRED.

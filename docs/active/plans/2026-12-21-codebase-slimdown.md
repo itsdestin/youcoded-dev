@@ -47,7 +47,11 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Star reviews | on the branch, reviewed | -800 |
 | Luna tools (workspace) | on the branch | -2,605 |
 | Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
-| Home details, dead bridge chains, dead screens, pre-1.3.3 repairs, damaged files and page saves, host fixes | building | |
+| Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice; the notice is not shown yet | +580 |
+| Home details (own branch, youcoded #880) | final checks running; merging republishes the website | |
+| Dead screens and design rounds | built, in review | -13,000 |
+| Pre-1.3.3 repairs, host fixes | reviewed, fixing findings | |
+| Dead bridge chains | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).

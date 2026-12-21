@@ -107,7 +107,7 @@ Deck-level `live.worktree` names a checkout holding `desktop/` (for a session wo
 |---|---|
 | `{"surface", "round", "candidate"}` | one authored design from `compare/registry.tsx`; `round` required |
 | `{"app": "<scenario>"}` | a real screen: `default`, `empty`, `no-providers`, `refused`, `stress`, `site`; `"stalled": true` for the parked-turn state |
-| `{"view": "<name>"}` | `tools`, `compare`, `assistant-final`, `attachments`, `session-pills` |
+| `{"view": "<name>"}` | `tools`, `compare` |
 | `"params": {...}` on an app pane | extra workbench switches, text to text; keys the pane already sets (`mode`, `child`, `theme`, `latency`, `scenario`, `view`, `stalled`) are refused |
 
 `variants[]` makes it a pick-one, else yes/no; four panes at most. An app pane needs no `changed`. ONE app pane with no `paneWidth`/`height` fills the stage; a row of panes keeps its declared size. A step-level `hint` shows above the panes (operating directions go there: the header `path` is hidden at laptop widths). `serve` boots that worktree's workbench; `--no-live` leaves one you started. Panes are the renderer against a FAKE backend: for "does it work" use Try-it.
