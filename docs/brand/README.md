@@ -219,9 +219,9 @@ tasks, PDFs, automations, models running inside the Android app. **Numbers:** da
 only (2026-11-18: 302 marketplace add-ons, 13 made for youcoded).
 
 **Competitors:** name them if useful; no comparison tables, and compare only on what sets youcoded
-apart. Wherever Anthropic, OpenAI or OpenRouter are named at length, add: *"YouCoded is an
+apart. Wherever Anthropic, OpenAI, Google or OpenRouter are named at length, add: *"YouCoded is an
 independent, community-built project. Not affiliated with, endorsed by, or officially supported by
-Anthropic, OpenAI, or OpenRouter."*
+Anthropic, OpenAI, Google, or OpenRouter."*
 
 <!-- verify: {"path": "youcoded/docs/index.html", "contains": "Not affiliated with, endorsed by"} -->
 

@@ -80,5 +80,5 @@ verify:
 ## PTY resize (Windows) — `TerminalView.fitAndSync`
 - **Dedup on unchanged cols/rows BEFORE the resize IPC.** Windows ConPTY reflows and re-emits its buffer on every resize, and ResizeObserver + `proposeDimensions()` fire spuriously → CC's Ink UI lands in xterm scrollback. Dedup is a mount-effect closure (`lastCols`/`lastRows`).
 
-## Launch environment (`pty-worker.js` case `'spawn'`)
-- **Spawned `claude` MUST NOT inherit CC's own session-identity env vars.** Inherited `CLAUDECODE`/`CLAUDE_CODE_*` (e.g. `run-dev.sh` run by the Bash tool) make the child think it is nested, and **nested interactive CC writes NO top-level transcript** — chat view stays EMPTY while terminal and hooks look fine. The spawn chokepoint DELETES them; no raw `...process.env` spread. youcoded#106.
+## Launch environment (`src/main/inherited-session-env.ts`)
+- **Spawned `claude` MUST NOT inherit CC's own session-identity env vars.** Inherited `CLAUDECODE`/`CLAUDE_CODE_*` make the child think it is nested, and **nested interactive CC writes NO top-level transcript** — chat view stays EMPTY. `withoutInheritedSession()` removes them where the app starts `pty-worker.js` and `agy`; every new start site calls it, never a raw `...process.env` spread. youcoded#106.

@@ -129,3 +129,42 @@ test('a different shared version is not copied, and a stalled download fails wit
     assert.ok(!existsSync(join(mine, 'office-addon')));
   } finally { rmSync(root, { recursive: true, force: true }); }
 });
+
+// WHY (2026-12-19): shoot's main-process build runs during verify.sh WHILE vitest's harness-eval
+// tests load desktop/dist. Writing a dist file in place leaves a moment where it is empty, and a
+// test that loaded it then crashed ("Cannot read properties of undefined (reading 'name')").
+// publishBuild must therefore never write a dist file in place: a changed file arrives by rename
+// (a new inode), an unchanged one is not touched at all.
+test('publishBuild replaces changed files whole and leaves identical ones untouched', async () => {
+  const { publishBuild } = await import('../office-editor.mjs');
+  const { statSync, readFileSync, readdirSync } = await import('node:fs');
+  const root = mkdtempSync(join(tmpdir(), 'yc-publish-build-test-'));
+  try {
+    const from = join(root, 'from');
+    const to = join(root, 'to');
+    for (const d of [join(from, 'main/a'), join(to, 'main/a')]) mkdirSync(d, { recursive: true });
+    writeFileSync(join(from, 'main/a/same.js'), 'same');
+    writeFileSync(join(to, 'main/a/same.js'), 'same');
+    writeFileSync(join(from, 'main/a/changed.js'), 'new');
+    writeFileSync(join(to, 'main/a/changed.js'), 'old');
+    writeFileSync(join(from, 'main/a/added.js'), 'added');
+    mkdirSync(join(from, 'main/b'), { recursive: true });
+    writeFileSync(join(from, 'main/b/fresh.js'), 'fresh');
+    const before = (f) => statSync(join(to, f));
+    const same0 = before('main/a/same.js');
+    const changed0 = before('main/a/changed.js');
+
+    publishBuild(from, to);
+
+    const same1 = before('main/a/same.js');
+    assert.equal(same1.ino, same0.ino, 'an identical file must not be rewritten');
+    assert.equal(same1.mtimeMs, same0.mtimeMs, 'an identical file must not be rewritten');
+    assert.notEqual(before('main/a/changed.js').ino, changed0.ino, 'a changed file must arrive by rename, not an in-place write');
+    assert.equal(readFileSync(join(to, 'main/a/changed.js'), 'utf8'), 'new');
+    assert.equal(readFileSync(join(to, 'main/a/added.js'), 'utf8'), 'added');
+    assert.equal(readFileSync(join(to, 'main/b/fresh.js'), 'utf8'), 'fresh');
+    assert.deepEqual(readdirSync(join(to, 'main/a')).filter((n) => n.endsWith('.tmp')), [], 'no temp file left behind');
+  } finally {
+    rmSync(root, { recursive: true, force: true });
+  }
+});

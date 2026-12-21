@@ -946,3 +946,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-21 #366 Analytics page: a daily cross-check of new devices, first opens and download clicks (wecoded-marketplace#143; page installed 2026-12-21)
 - [x] 2026-12-21 #374 Setup: record where new users stop and why sign-in failed (youcoded#869, wecoded-marketplace#144)
 - [x] 2026-12-21 #365 Our own download link that counts real downloads, separate from updates and bots (wecoded-marketplace#144, youcoded#869)
+- [x] 2026-12-21 #361 Run Google's Antigravity agent (agy) as a session provider (youcoded#872 3652d4412, youcoded-dev#445)

@@ -41,7 +41,8 @@ test('memory growth per hour is first minute -> last minute of each hour', () =>
 
 test('causeOfFrame reads plainly', () => {
   assert.match(causeOfFrame({ d: 300, sl: 250, sc: [] }), /style & layout/);
-  assert.match(causeOfFrame({ d: 300, sl: 0, sc: [] }), /unattributed.*no script timing recorded/);
+  assert.match(causeOfFrame({ d: 300, b: 250, sl: 0, sc: [] }), /the app's own code/);
+  assert.match(causeOfFrame({ d: 300, b: 10, sl: 0, sc: [] }), /not the app's code/);
   assert.match(causeOfFrame({ d: 300, sl: 0, sc: [{ d: 280, fl: 200, fn: 'measure', src: 'a.js' }] }), /forced layout inside measure/);
 });
 
@@ -292,4 +293,23 @@ test('rhythm needs enough stalls, and the headline names the worst repeating sta
   assert.match(render(a, 0), /REPEATING STALLS/);
   assert.equal(JSON.parse(JSON.stringify(a)).rhythm.find((l) => l.launch === '85e4').repeating[0].periodS, 10);
   assert.equal(analyse(randomStalls('RND', 100, 3_600_000)).headline, null);
+});
+
+test('a startup copy (rotated file) gives the build kind but is not another launch', () => {
+  const a = analyse([{ ...startupRow(true), copy: true }]);
+  assert.equal(a.startups.length, 0);
+  assert.equal(a.build.installed, 1);
+  assert.equal(buildWarning(a.build), null);
+});
+
+test('names the open pane, splits frozen time, and flags a busy computer', () => {
+  const sys = { load: 20, cores: 16, memFreeMB: 900, swapMB: 0, psi: { cpu: 60, mem: 1, io: 2 } };
+  const rows = [
+    { v: '1', launch: 'l1', ts: '2026-12-21T09:00:00.000Z', t: Date.parse('2026-12-21T09:00:00.000Z'), kind: 'frame', d: 1200, b: 100, sl: 50, rd: 50, sc: [], ctx: { vm: 'chat', pane: 'files' }, sys },
+  ];
+  const a = analyse(rows);
+  assert.match(a.byScreen[0].key, /files pane open/);
+  assert.deepEqual(a.split, { d: 1200, app: 100, styleLayout: 100, other: 1000 });
+  assert.deepEqual(a.busy, { measured: 1, busy: 1 });
+  assert.match(render(a, 0), /computer BUSY/);
 });

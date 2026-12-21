@@ -202,3 +202,7 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#864 new | Long replies, like building a whole game, no longer get cut off mid-thinking.
 - youcoded#868 behind | Nothing visible.
 - youcoded#869 behind | Usage stats now also note how far setup got and a one-word reason when sign-in fails; the privacy page says so.
+- youcoded#870 fixes | Opening the Files pane with many pictures no longer freezes the app: previews are made in the background and kept.
+- youcoded#870 fixes | Big Word, Excel and PowerPoint files, long PDFs and chats with many pictures open and save without freezing; phones load files faster.
+- youcoded#872 new | Chat with Google's Antigravity using your Google AI subscription: install it, sign in and pick its models without leaving YouCoded.
+- youcoded#872 new | On another device's web browser, links to outside websites now open in a new tab instead of doing nothing.

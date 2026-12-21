@@ -1,0 +1,257 @@
+{
+  "title": "Antigravity as a fourth kind of session — the questions before anything is drawn",
+  "key": "agy-session-provider-questions",
+  "out": "agy-session-provider.questions.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "Before anything is built",
+      "intro": "Two answers that decide whether any of this starts, and on what footing."
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "New session",
+      "path": "Settings, then a short test on a spare account",
+      "headline": "May I install Antigravity here and try it on a throwaway Google account?",
+      "today": "Antigravity is not on this computer. Everything in the map comes from Google's published pages, so how it really behaves while you chat is unproven.",
+      "checked": "Looked for the program and for its settings folder on 2026-12-13; neither exists.",
+      "problem": "Several design choices depend on things only a real run shows: whether it can be steered mid-reply, what it says when your plan runs out, how big a long chat is to reload.",
+      "proposal": "Yes: I install it, sign in with a spare free account, and send about twenty messages to record what it does. Nothing of yours is touched. No: the design stays on paper and some answers below are guesses."
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "New session",
+      "path": "Which kinds of assistant YouCoded will run",
+      "headline": "Does Antigravity qualify under the rule: run another company's agent only when it is the only way to use a plan you already pay for?",
+      "today": "That rule was written for Codex in August and never adopted. Gemini was removed in July because its models were reachable another way.",
+      "checked": "Read the Codex plan (section 1) and the July removal note on 2026-12-13.",
+      "problem": "Without a recorded rule, each new assistant gets argued from scratch. Antigravity passes the test: its plan has no other door, and Google's terms forbid using its models inside our own assistant.",
+      "proposal": "Yes records the rule and goes ahead. No means Antigravity is dropped, since its models cannot be reached any other permitted way."
+    },
+    {
+      "id": "P-2",
+      "page": "How a session behaves",
+      "intro": "Where Antigravity works differently from Claude Code and from YouCoded's own assistant."
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Chat",
+      "path": "The message box while the assistant is still working",
+      "headline": "When you send a message while Antigravity is working, should it wait its turn or interrupt the reply?",
+      "today": "In Claude Code a message sent mid-reply waits in a strip above the box and goes when the reply ends. Antigravity's own documentation says a message sent mid-reply steers the reply instead.",
+      "checked": "Read Google's editor guide 2026-12-13; not yet seen working.",
+      "problem": "If the two behave differently under the same box, people learn the wrong habit in one of them.",
+      "proposal": "Pick the default. Either way the other action is one press away.",
+      "options": [
+        {
+          "id": "wait",
+          "label": "Wait, with Send now",
+          "pros": ["Same as Claude Code, so one habit works everywhere.", "Nothing interrupts a reply by accident."],
+          "cons": ["Steering takes an extra press.", "Slower for a quick correction."],
+          "recommended": true
+        },
+        {
+          "id": "steer",
+          "label": "Steer at once",
+          "pros": ["Matches how Antigravity itself behaves.", "A quick correction lands immediately."],
+          "cons": ["Differs from Claude Code under the same box.", "A message meant for later changes the current reply."]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Permission cards",
+      "path": "The card that appears when the assistant asks to run a command",
+      "headline": "Who should remember \"Always allow\": Antigravity, or YouCoded's own list?",
+      "today": "In YouCoded's assistant your saved permissions live in one Settings list and some actions, like deleting your project folder, always ask. Claude Code keeps its own permissions.",
+      "checked": "Read YouCoded's permission code and Google's permissions page on 2026-12-13.",
+      "problem": "Antigravity keeps its own rules and skips asking when one matches, so a rule you set long ago in its settings can silence every card. YouCoded's extra protections would not apply either.",
+      "proposal": "Choose whose memory wins. Whichever you pick, the first card says in plain words who will remember.",
+      "options": [
+        {
+          "id": "agy-owns",
+          "label": "Antigravity remembers",
+          "pros": ["Nothing of Google's is edited; no risk with their terms.", "Its own wording on each card states how far the permission reaches."],
+          "cons": ["Not in YouCoded's permissions list.", "An old rule in its settings can silence cards."],
+          "recommended": true
+        },
+        {
+          "id": "ours",
+          "label": "YouCoded's list",
+          "pros": ["One permissions screen for the whole app.", "Our protections for deleting folders could apply."],
+          "cons": ["Means writing into Google's settings files, which the terms leave unclear.", "Largest build and the most to go wrong."]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Status bar",
+      "path": "The mode chip beside the message box",
+      "headline": "Should the mode chip show Antigravity's own four modes in its own words?",
+      "today": "Claude Code shows normal, auto-accept, plan, auto and bypass. YouCoded's assistant shows ask, auto-edit and full-auto.",
+      "checked": "Read the chip code and Google's modes page on 2026-12-13.",
+      "problem": "Antigravity has Default, Accept edits, Auto and Plan. Forcing them into another list would make \"auto\" mean three different things.",
+      "proposal": "Yes shows its words as they are and never maps them onto bypass or full-auto. No hides the chip for this kind of session.",
+      "options": [
+        {
+          "id": "own-words",
+          "label": "Its own words",
+          "pros": ["Matches what Antigravity's own documentation says.", "No chance of a mode meaning more than it does."],
+          "cons": ["A third vocabulary beside the two you know."],
+          "recommended": true
+        },
+        {
+          "id": "hide",
+          "label": "Hide the chip",
+          "pros": ["Nothing new to learn."],
+          "cons": ["You cannot see or change how freely it acts."]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "First Antigravity session",
+      "path": "The first time a session of this kind opens",
+      "headline": "How should YouCoded tell people that Google reads Antigravity chats?",
+      "today": "Claude Code and YouCoded's assistant show no data notice. Google's terms say chats are collected, reviewers may read them, and some partner models require this to stay on.",
+      "checked": "Read Google's terms, sections 3, 5 and 8, on 2026-12-13.",
+      "problem": "People who choose it from a list beside Claude Code may not expect their messages to go to a company that reads them.",
+      "proposal": "Pick how loudly it is said. The exact words are edited later on the real screen.",
+      "options": [
+        {
+          "id": "once-and-info",
+          "label": "Once, then in info",
+          "pros": ["Said before the first message, then always findable.", "Does not nag."],
+          "cons": ["Easy to forget a month later."],
+          "recommended": true
+        },
+        {
+          "id": "every-time",
+          "label": "Every session",
+          "pros": ["Nobody can miss it."],
+          "cons": ["Annoying for someone who already knows."]
+        },
+        {
+          "id": "settings-only",
+          "label": "Settings only",
+          "pros": ["Quietest."],
+          "cons": ["Someone can use it for weeks without ever seeing it."]
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "What carries over, and what does not",
+      "intro": "Each answer is a limit the screens will state plainly."
+    },
+    {
+      "id": "Q-7",
+      "words": true,
+      "surface": "Moving a chat",
+      "path": "Moving a conversation to another computer",
+      "headline": "Is it acceptable that an Antigravity chat cannot be continued on another computer?",
+      "today": "A Claude Code or YouCoded chat can be moved to another computer and carried on there.",
+      "checked": "Read the move code and Google's session pages on 2026-12-13.",
+      "problem": "Antigravity keeps the live conversation in its own store on the computer where it ran. The other computer can read the saved history but cannot continue it.",
+      "proposal": "Yes accepts this for the first version, and the move screen says so in one sentence. No means holding the whole feature until that is solved, which I do not see a permitted way to do."
+    },
+    {
+      "id": "Q-8",
+      "words": true,
+      "surface": "Skills and connections",
+      "path": "The Marketplace and your installed skills",
+      "headline": "Should your installed skills reach Antigravity now, or only your connections?",
+      "today": "Skills you install go to Claude Code's folders. Connections reach Claude Code and YouCoded's assistant. Nothing writes to Antigravity's folders.",
+      "checked": "Searched the code for any export to another agent on 2026-12-13; none exists.",
+      "problem": "Antigravity reads skills from folders Google owns. Writing there is allowed by its terms but touches files you may already use. Connections can instead be handed over per session, writing nothing.",
+      "proposal": "Pick the first version. Skills can come later without redoing anything.",
+      "options": [
+        {
+          "id": "connections-only",
+          "label": "Connections only",
+          "pros": ["Writes nothing into Google's folders.", "Fastest to build."],
+          "cons": ["Your installed skills are missing in these sessions."],
+          "recommended": true
+        },
+        {
+          "id": "with-skills",
+          "label": "Skills too",
+          "pros": ["Closer to what Claude Code gets."],
+          "cons": ["About a week more.", "Edits folders another company's program reads."]
+        }
+      ]
+    },
+    {
+      "id": "Q-9",
+      "words": true,
+      "surface": "Settings",
+      "path": "Where Antigravity signs in",
+      "headline": "Should YouCoded let someone type a Gemini API key and pass it to Antigravity?",
+      "today": "Antigravity signs in with its own browser flow and remembers it. YouCoded never sees that login.",
+      "checked": "Read Google's sign-in page on 2026-12-13.",
+      "problem": "A pasted key avoids the browser step. It also makes YouCoded hold a secret for a third party, and the terms are unclear about passing credentials through other software.",
+      "proposal": "No for the first version: Antigravity handles its own sign-in and YouCoded never touches a credential. Yes would add a key field. Other covers anything else."
+    },
+    {
+      "id": "Q-10",
+      "words": true,
+      "surface": "Phone and Android",
+      "path": "Antigravity on the Android app",
+      "headline": "Leave Android out of the first version? The phone could still view desktop Antigravity chats.",
+      "today": "The Android app runs YouCoded's engine on the phone, and Claude Code is bundled into it for that.",
+      "checked": "Searched Google's pages for an Android build on 2026-12-13 and found none.",
+      "problem": "If Antigravity cannot run on the phone itself, offering it there would be a button that never works.",
+      "proposal": "Yes leaves it out and offers it only where it can run. No means waiting until Google ships an Android build."
+    },
+    {
+      "id": "Q-11",
+      "words": true,
+      "surface": "Behind the scenes",
+      "path": "How YouCoded talks to outside assistants",
+      "headline": "Should the connection be built so another assistant could join later, while shipping only Antigravity?",
+      "today": "Each outside assistant so far was wired in by hand to one program.",
+      "checked": "Read the 2026-09-04 comparison and the code on 2026-12-13.",
+      "problem": "The standard Antigravity uses works with other assistants too. Writing it neutrally costs almost nothing now, but each extra assistant brings its own terms and sign-in to review.",
+      "proposal": "Yes: build it neutrally, ship one assistant, add no 'custom command' setting. No: build it only for Antigravity."
+    },
+    {
+      "id": "Q-12",
+      "words": true,
+      "surface": "New session",
+      "path": "The list of assistants when starting a session",
+      "headline": "What should it be called in the list?",
+      "today": "The list offers Claude Code and YouCoded's own assistant.",
+      "checked": "Read the new-session code on 2026-12-13.",
+      "problem": "Antigravity is built for code, like Claude Code, but Google's own name for it is broader. A wrong label sets the wrong expectation for students and writers.",
+      "proposal": "Pick a name. The one-line description under it is edited later on the real screen.",
+      "options": [
+        {
+          "id": "antigravity",
+          "label": "Antigravity",
+          "pros": ["Google's own name, so it matches what people search for.", "Same style as Claude Code."],
+          "cons": ["Says nothing about what it does."],
+          "recommended": true
+        },
+        {
+          "id": "antigravity-coding",
+          "label": "Antigravity (coding)",
+          "pros": ["Sets the right expectation."],
+          "cons": ["Longer in a crowded strip."]
+        },
+        {
+          "id": "google-agent",
+          "label": "Google agent",
+          "pros": ["Plain words."],
+          "cons": ["Hides the real name; harder to find help for."]
+        }
+      ]
+    }
+  ]
+}
