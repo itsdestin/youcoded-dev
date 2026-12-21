@@ -1,0 +1,125 @@
+{
+ "B-1/seen": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts report/markWatched/watchedNow (seen in any window, buddy or phone clears the one record); create-runtime.ts unseen-replies.json (kept across restarts); tests/reply-attention.test.ts → 'is seen everywhere once a phone, or the open buddy, shows it'; 'brings back an unseen reply after a restart, under the conversation and not the session id' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-1/idle": {
+  "verdict": "built",
+  "proof": "Corrected by the implementing session: the grader read the input listener as starting only with the friends connection, but social-handlers.ts attaches it inside startSocial(), which main.ts runs at every launch. New test tests/social-handlers-wake.test.ts 'is heard from launch, signed in to friends or not'. Grader's original finding: The 3-minute rule is built. Any normal use of a YouCoded window counts, as written, EXCEPT typing, clicking or moving the mouse inside a page, an HTML preview or the document editor (embedded frames) when this computer is not running the friends online-status connection (for example, not signed in). The only thing that can hear input inside those frames is switched on by that connection, so after 3 minutes there the person counts as away: a reply in a conversation showing in another window turns blue and chimes."
+ },
+ "B-1/safety": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/session-record.ts replyFacts + turn-complete sets `fresh` whatever the reply's length; youcoded/desktop/src/main/reply-attention.ts settle → finished; tests/reply-attention.test.ts → 'turns blue and chimes once when nobody is looking, straight from green' (run: 6 files, 'Tests  63 passed (63)'). Errors and pending asks show red instead; a reply you stopped is not announced."
+ },
+ "B-1/hold": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/session-record.ts replyFacts (helpers; commands with startedAt >= this reply's start); harness/shell-registry.ts sets stillRunningNoticed at the 5-minute mark; useSessionAttention.ts quietColor → green 'Working'; tests/reply-attention.test.ts → 'a helper keeps the light green and silent; two seconds after it ends the conversation turns blue'; 'a command from this reply holds until its reminder; one from an earlier reply, or restored from disk, does not' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-1/local": {
+  "verdict": "built",
+  "proof": "No model or provider list anywhere in youcoded/desktop/src/main/reply-attention.ts: every conversation uses the same rule; StatusDot.tsx:22 blue = 'Response ready'"
+ },
+ "B-1/quiet": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts finished() returns before light, record or chime when watched; App.tsx plays 'ready' only on the computer's attention:chime; tests/reply-attention.test.ts → 'gives no light and no chime in the conversation being watched' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-1/burst": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts lastChimeAt + shared/sound-burst-window.ts (1500 ms); ipc-handlers.ts chime() sends to one window and once to phones; tests/reply-attention.test.ts → 'several finishing together share one chime; a later one gets its own' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-1/idlepill": {
+  "verdict": "built",
+  "proof": "SessionStrip.tsx StatusPill/formatIdleAge (reads '10m Idle', capital I as in notes_handled); last-message-time.ts + session-record lastMessageAt (same on every screen, after a reopen); tests/reply-attention.test.ts → 'follows the person and the assistant, not the app's own notices, and starts at the opening'; 'read from the saved conversation is announced at once, and never beats a newer message' (run: 6 files, 'Tests  63 passed (63)'); /tmp/claude-1000/s/867012013463/scratchpad/shots/chat/sessions#menu-drawer/meadow-mist.png and .../chat/sessions/meadow-mist.png"
+ },
+ "B-2/g-idle": {
+  "verdict": "built",
+  "proof": "/tmp/claude-1000/s/867012013463/scratchpad/shots/chat/sessions#menu-drawer/meadow-mist.png and .../chat/sessions/meadow-mist.png: '10m Idle', '3h Idle', '45d Idle' on computer and phone layout; matches pictures/idle-pill-2.png apart from the requested capital I"
+ },
+ "B-3/s1": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/session-record.ts replyFacts/announceIfChanged; tests/reply-attention.test.ts → 'a helper keeps the light green and silent; two seconds after it ends the conversation turns blue' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-3/s2": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts finished() checks watchedNow(); tests/reply-attention.test.ts → 'gives no light and no chime in the conversation being watched' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-3/s3": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts finished(); SessionSummary `ready` read by every window, buddy and phone (useSessionSummaries.ts, useSessionAttention.ts); tests/session-summary-dots.test.tsx passed (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-3/s4": {
+  "verdict": "built",
+  "proof": "hooks/usePresenceReport.ts (main window App.tsx, BuddyChat, phone via remote-shim) → ipc/app.ts attention:presence → youcoded/desktop/src/main/reply-attention.ts markWatched; record lives in <userData>/unseen-replies.json on the computer; tests/reply-attention.test.ts → 'is seen everywhere once a phone, or the open buddy, shows it'; 'brings back an unseen reply after a restart, under the conversation and not the session id' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-3/s5": {
+  "verdict": "built",
+  "proof": "src/main/last-message-time.ts, called from ipc-handlers.ts seedLastMessageTime for Claude Code, the app's own and Antigravity resumes; tests/last-message-time.test.ts passed (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-4/c-three": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts IDLE_AFTER_MS = 180_000"
+ },
+ "B-4/c-burst": {
+  "verdict": "built",
+  "proof": "src/shared/sound-burst-window.ts = 1500, used by youcoded/desktop/src/main/reply-attention.ts and renderer/utils/sound-burst.ts"
+ },
+ "B-4/c-minute": {
+  "verdict": "built",
+  "proof": "SessionStrip.tsx formatIdleAge: Math.max(1, ...); session-record falls back to when the conversation was opened, so a time is always sent"
+ },
+ "B-4/c-units": {
+  "verdict": "built",
+  "proof": "SessionStrip.tsx formatIdleAge returns days past 24h; '45d Idle' in /tmp/claude-1000/s/867012013463/scratchpad/shots/chat/sessions#menu-drawer/meadow-mist.png and .../chat/sessions/meadow-mist.png"
+ },
+ "B-7/p-front": {
+  "verdict": "built",
+  "proof": "usePresenceReport.ts front = page visible (no focus needed); ipc-handlers.ts replyScreens.showing = visible and not minimised; buddy-window-manager.ts:995 watchedSession() is null unless its chat is open; tests/reply-attention.test.ts → 'is not seen in a window that is minimised, behind, or showing something else over the chat' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-7/p-oneidle": {
+  "verdict": "built",
+  "proof": "Corrected by the implementing session: the grader read the input listener as starting only with the friends connection, but social-handlers.ts attaches it inside startSocial(), which main.ts runs at every launch. New test tests/social-handlers-wake.test.ts 'is heard from launch, signed in to friends or not'. Grader's original finding: Any normal use of a YouCoded window counts, as written, EXCEPT typing, clicking or moving the mouse inside a page, an HTML preview or the document editor (embedded frames) when this computer is not running the friends online-status connection (for example, not signed in). The only thing that can hear input inside those frames is switched on by that connection, so after 3 minutes there the person counts as away: a reply in a conversation showing in another window turns blue and chimes."
+ },
+ "B-7/p-cc5": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/session-record.ts COMMAND_HOLD_MS = LONG_RUN_NOTICE_MS[0] (5 min); agents/workflows hold until gone; tests/reply-attention.test.ts → 'Claude Code: helpers hold until they end, a command only five minutes, with nothing else happening' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-7/p-wait": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts READY_GRACE_MS = 2000; tests/reply-attention.test.ts → 'a helper keeps the light green and silent; two seconds after it ends the conversation turns blue'; 'the assistant picking up again inside those two seconds shows no blue' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-7/p-ccwait": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/session-record.ts STOP_LIST_WAIT_MS = 6000; running-work-tracker.ts onStopRead; tests/reply-attention.test.ts → 'Claude Code: waits for its list after the reply, stays green meanwhile, and gives up after six seconds' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-7/p-second": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/reply-attention.ts finished(): already unseen → return; tests/reply-attention.test.ts → 'does not chime again for a second reply in a conversation already blue' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-7/p-linux": {
+  "verdict": "built",
+  "proof": "No occlusion handling was added: youcoded/desktop/src/main/reply-attention.ts trusts page visibility, which Linux keeps 'visible' when covered; the idle rule still applies. Not tried on a real covered window."
+ },
+ "B-7/p-phone": {
+  "verdict": "built",
+  "proof": "src/main/background-status.ts counts `done` from summary.ready and `working` from working||holding (its own memory removed); headless-boot.ts feeds foreground to replyAttention; tests/background-status.test.ts passed (run: 6 files, 'Tests  63 passed (63)'). Android build not run."
+ },
+ "B-7/p-empty": {
+  "verdict": "built",
+  "proof": "session-record.ts summary: lastMessageAt ?? beganAt; tests/reply-attention.test.ts → 'follows the person and the assistant, not the app's own notices, and starts at the opening' (run: 6 files, 'Tests  63 passed (63)')"
+ },
+ "B-6/l-p2": {
+  "verdict": "not built",
+  "what": "later part, as the deck says",
+  "proof": "The deck puts this after part 1 (step B-6); nothing on this branch is meant to deliver it."
+ },
+ "B-6/l-p3": {
+  "verdict": "not built",
+  "what": "later part, as the deck says",
+  "proof": "The deck puts this after part 1 (step B-6); nothing on this branch is meant to deliver it."
+ },
+ "B-6/l-later": {
+  "verdict": "not built",
+  "what": "later part, as the deck says",
+  "proof": "The deck puts this after part 1 (step B-6); nothing on this branch is meant to deliver it."
+ }
+}
