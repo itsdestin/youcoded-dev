@@ -110,3 +110,14 @@ Missing file = all seen; `live` guard stops replay edges; phone server-switch re
 ## 7. Changes from review round 3 (both accepted; review cap reached)
 - `running-work-tracker` signals "stop list read" to the record synchronously, published or not; the turn-end wait ends on it. The 6 s cap applies only to sessions that never send a list.
 - A pending turn-end wait counts as `holding`: the light stays green (Working) until the list is read, so green → blue with no grey step.
+
+## 8. As built (differences from the above)
+- One channel `attention:presence {sessionId, front, input, hello?}`; no separate input ping. `hello` (opened / came back / reconnected) makes the host send the summaries again.
+- Unseen list lives in `<userData>/unseen-replies.json`, not `~/.claude`: a dev copy and the installed app share `~/.claude` and would erase each other's marks.
+- The per-runtime `live` flag is replaced by the event's own time: a turn end older than 5 minutes gives no light and no sound. Works for every provider.
+- `scroll` is not input: a streaming chat scrolls itself. A pointer "move" that did not move is ignored.
+- `sessionId` is null while anything full-screen covers the chat, including the phone's menu and games. Terminal view counts as reading.
+- A Claude Code turn started by a finished background task is green (no message announces it), up to 60 s after its last sign of life.
+- Opening an old conversation no longer lights it blue when you look away: only a finished reply does.
+- Antigravity (#872): helpers hold until their end notice, commands 5 minutes, from its own receipts (`followOwnTasks`); idle time read from its saved copy. Not put to Destin: list under "Choices" in After build.
+- Media (#871, not merged): when it lands, its price card must count in `awaitingCount` (R-5: red for anything that stops the work), and video jobs must hold in `replyFacts`. The video rule needs Destin's word.

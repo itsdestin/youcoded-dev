@@ -199,6 +199,7 @@ so `/audit` catches a move.
 |---|---|---|
 | `<userData>/office-versions/<sha1 of the file's real path>/` | Office's kept versions of a document (`index.json` + one whole copy each); pruned to 24 h / 1 per day for 30 days / 50 per file / 1 GB total | `youcoded/desktop/src/main/office/versions.ts` |
 | `<userData>/office-recovery/<sha256 of the real path, 32 hex>/` (and `<same>.held`) | an open Office document's crash-recovery journal (`info.json`, `base.bin`, media folder, `changes.log`); kept only while it holds edits the file does not | `youcoded/desktop/src/main/office/office-recovery.ts` |
+| `<userData>/unseen-replies.json` | conversations whose finished reply nobody has seen (blue light), id → time; 500 at most | `youcoded/desktop/src/main/create-runtime.ts` |
 | `<userData>/office-recent.json` | Office's Recent list (12 files) | `youcoded/desktop/src/main/office/recent.ts` |
 | `<userData>/office-editor-settings.json` | the editor's remembered Advanced Settings / view toggles (allow-listed keys only) | `youcoded/desktop/src/main/office/editor-settings.ts` |
 | `<userData>/office-font-cache/` | theme web fonts Office fetched for its editors | `youcoded/desktop/src/main/office/office-protocol.ts` · `youcoded/desktop/src/main/office/theme-fonts.ts` |
