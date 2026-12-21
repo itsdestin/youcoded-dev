@@ -1,0 +1,172 @@
+{
+ "deck": "native-reasoning",
+ "started": "2026-12-20T10:17:39.654Z",
+ "submitted": "2026-12-21T08:47:03Z",
+ "cur": 3,
+ "answers": {
+  "WA-asked": {
+   "ok": {
+    "a-summary": true,
+    "a-helpers": true,
+    "a-orlimit": true,
+    "a-cost": true,
+    "a-cutoff": true,
+    "a-keepgoing": true,
+    "a-loop": true,
+    "a-retrycost": true,
+    "a-switch": true,
+    "a-parallel": true,
+    "a-tests": true,
+    "a-effort": true,
+    "a-local": true,
+    "a-memory": true
+   },
+   "t": 1797842068769,
+   "v": "yes",
+   "seconds": 22,
+   "theme": "youcoded"
+  },
+  "WA-screens": {
+   "ok": {
+    "s-thinking": true,
+    "s-cutoff": true,
+    "s-empty": true,
+    "s-effort": true,
+    "s-nooff": true,
+    "s-phone": true,
+    "s-settings": true
+   },
+   "t": 1797842112678,
+   "v": "yes",
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "LA-changed": {
+   "ok": {
+    "cw-claudeor": true,
+    "cw-claudeoff": true,
+    "cw-loop": true,
+    "cw-compact": true,
+    "cw-silent": true,
+    "cw-pages": true,
+    "cw-scroll": true,
+    "cw-oldlist": true,
+    "cw-speed": true,
+    "cw-hover": true,
+    "cw-off": true,
+    "cw-rest": true
+   },
+   "t": 1797842162045,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "LA-review2": {
+   "ok": {
+    "g2-reopen": true,
+    "g2-stale": true,
+    "g2-cache": true,
+    "g2-off": true,
+    "g2-orlevels": true,
+    "g2-refused": true
+   },
+   "t": 1797842162045,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "LA-left": {
+   "results": {
+    "t1": "pass",
+    "t2": "unclear",
+    "t3": "pass",
+    "t4": "pass"
+   },
+   "v": "other",
+   "t": 1797842821921,
+   "changes": {
+    "t2": "u run for me"
+   },
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "LA-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 9,
+   "theme": "youcoded",
+   "t": 1797842821921
+  }
+ },
+ "built": {
+  "at": "2026-12-20T10:17:39Z",
+  "branch": "session/review-southpark-truncation",
+  "commit": "ed56023c5eba299bf35ac00fcb6ffa07c220e570",
+  "spec_sha256": "338a20783376c5cd9b7921391a873e6b4804e9e75c102fc87e0239b90678553c",
+  "spec_dirty": true,
+  "ids": [
+   "S-deadend",
+   "S-memory",
+   "S-invisible",
+   "S-port",
+   "Q-order",
+   "Q-spend",
+   "Q-gpu",
+   "Q-show",
+   "Q-default",
+   "Q-control",
+   "Q-helpers",
+   "Q-orlimit",
+   "Q-locallimit",
+   "Q-cost",
+   "Q-cutoff",
+   "S-keepgoing",
+   "Q-loop",
+   "Q-retrycost",
+   "Q-memory",
+   "Q-switch",
+   "W-asked",
+   "W-screens",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "W-left",
+   "WA-asked",
+   "WA-screens",
+   "LA-changed",
+   "LA-review",
+   "LA-review2",
+   "LA-checks",
+   "LA-design",
+   "LA-left"
+  ]
+ },
+ "carried": {
+  "WA-asked": [
+   "a-summary",
+   "a-helpers",
+   "a-orlimit",
+   "a-cost",
+   "a-cutoff",
+   "a-keepgoing",
+   "a-loop",
+   "a-retrycost",
+   "a-switch",
+   "a-parallel",
+   "a-tests"
+  ],
+  "WA-screens": [
+   "s-thinking",
+   "s-cutoff",
+   "s-empty"
+  ],
+  "LA-changed": [
+   "cw-claudeor",
+   "cw-claudeoff",
+   "cw-loop",
+   "cw-compact",
+   "cw-silent",
+   "cw-pages"
+  ]
+ }
+}
