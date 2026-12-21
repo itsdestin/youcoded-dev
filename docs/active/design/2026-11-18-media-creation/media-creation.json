@@ -2180,8 +2180,8 @@
         },
         {
           "id": "label",
-          "call": "Every made file carries a label saying it was made by AI, by which maker and when, readable by other apps and searchable.",
-          "why": "Built as asked. Written inside the file itself, so it travels with it.",
+          "call": "Every made file carries a label saying it was made by AI, by which maker and when, readable by other apps.",
+          "why": "Written inside the file itself, so it travels with it. YouCoded cannot search by it yet.",
           "from": "WB-asked/label"
         },
         {
@@ -2246,8 +2246,8 @@
         },
         {
           "id": "voices",
-          "call": "Read aloud uses a free built-in voice; a setting beside Session naming swaps it for a cloud voice paid with your key. The built-in voice downloads the first time you use it.",
-          "why": "Built as asked. On a phone the built-in voice is the phone's own.",
+          "call": "Read aloud uses a free voice on your computer; a setting beside Session naming swaps it for a cloud voice paid with your key. The free voice downloads the first time you use it.",
+          "why": "Built as asked. In the Android app the free voice is the phone's own. The iPhone app cannot read aloud yet.",
           "from": "WB-asked/voices"
         },
         {
@@ -2259,7 +2259,7 @@
         {
           "id": "mic",
           "call": "The microphone gets a small menu: Speech to text, Attach a recording, and a third item, Voice hints.",
-          "why": "Built differently from the picture you approved: Voice hints keeps the old right-click reachable. Your call is in the questions below.",
+          "why": "Built differently from the picture you approved: Voice hints keeps the old right-click reachable. You chose to keep it.",
           "from": "WB-asked/mic"
         },
         {
@@ -2292,7 +2292,8 @@
           "why": "Not yet: this happens at release. Nothing has been posted.",
           "from": "WB-asked/github"
         }
-      ]
+      ],
+      "reopened": "Two rows were wrong and are corrected: the label is not searchable in the app, and the voice row now names the iPhone."
     },
     {
       "id": "PA-screens",
@@ -2452,8 +2453,8 @@
         {
           "id": "voice-setting",
           "call": "The voice setting",
-          "why": "Built-in or Cloud, and Remove voice.",
-          "picture": "pictures/built/settings-assistant-general-read-aloud-voice.png",
+          "why": "Built-in or Cloud, and the grouped voice list, open here with Bruno playing. The speed slider sits under the list. The Remove voice button is gone, as you asked.",
+          "picture": "pictures/built/settings-assistant-general-read-aloud-voice-list.png",
           "shows": "built",
           "visual": true,
           "from": "WB-screens/voice-setting"
@@ -2563,7 +2564,8 @@
           "from": "L-b-failure/maybe-charged"
         }
       ],
-      "gallery": true
+      "gallery": true,
+      "reopened": "The voice setting row still named the Remove voice button you had removed."
     },
     {
       "id": "PA-behind",
@@ -2722,8 +2724,8 @@
         },
         {
           "id": "c14",
-          "call": "Settings has a Remove voice button.",
-          "why": "So the download can be undone.",
+          "call": "Settings no longer has a Remove voice or Play a sample button.",
+          "why": "You asked for both to go. Each voice in the list has its own play button instead.",
           "built": "adjusted"
         },
         {
@@ -2746,8 +2748,8 @@
         },
         {
           "id": "c18",
-          "call": "Recordings are saved in a Recordings folder in the project (Music, then YouCoded with no project), and stay when the chat is deleted.",
-          "why": "Pending your decision in the questions below.",
+          "call": "Recordings are kept in the app's own folder, not in your project.",
+          "why": "You picked this. They are meant to go when their chat is deleted; the app cannot delete chats yet, so for now they stay.",
           "built": "adjusted"
         },
         {
@@ -2815,10 +2817,34 @@
           "call": "The iPhone app can't read aloud yet; it says so plainly.",
           "why": "The iPhone app arrived with the latest version and has no voice of its own built in yet.",
           "built": "adjusted"
+        },
+        {
+          "id": "c30",
+          "call": "A chat waiting on a price, a spending limit or a missing maker turns red and plays the attention sound.",
+          "why": "Your rule: red for anything that stops the work. Before, it stayed green and silent.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c31",
+          "call": "Antigravity chats can use Read aloud, cloud voices included.",
+          "why": "Cloud voices would have failed there every time.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c32",
+          "call": "Antigravity chats are not offered YouCoded's picture, sound and video making for now.",
+          "why": "Antigravity makes its own pictures, with no price card and no limit. Whether it should also get YouCoded's is still your call.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c33",
+          "call": "The iPhone app does not offer picture, sound and video making yet.",
+          "why": "The assistant there was offered it by mistake; now it is not.",
+          "built": "adjusted"
         }
       ],
       "list": "changed-while-building",
-      "reopened": "You accepted this list in round 18; rows c25-c29 are new since then (the basic voice, speed, the list, the iPhone)."
+      "reopened": "You accepted this list earlier; the new and changed rows cover the voices, the speed, recordings, the red dot, Antigravity and the iPhone."
     },
     {
       "id": "WA-choices",
@@ -2841,8 +2867,8 @@
         },
         {
           "id": "voice-size",
-          "call": "The built-in voice is a download of about 65 MB, English only, kept until you remove it in Settings (Remove voice).",
-          "why": "Under the 100 MB you set; the voice was picked during the build.",
+          "call": "The YouCoded basic voice is a download of about 75 MB, English only, and stays on the computer.",
+          "why": "Under the 100 MB you set.",
           "from": "WB-choices/voice-size"
         },
         {
@@ -2886,7 +2912,7 @@
         {
           "id": "ra-everyone",
           "call": "Read aloud is on for everyone, and for your own messages too.",
-          "why": "One simple rule; Remove voice in Settings frees the space."
+          "why": "One simple rule."
         },
         {
           "id": "sound-continues",
@@ -2923,7 +2949,8 @@
           "call": "Paired phones get no Open button and no voice card.",
           "why": "The files and the voice live on the computer."
         }
-      ]
+      ],
+      "reopened": "Two rows still named the Remove voice button you had removed."
     },
     {
       "id": "PA-found",
@@ -3262,7 +3289,7 @@
         },
         {
           "id": "try-voice",
-          "call": "Listen to the built-in voice reading a long reply.",
+          "call": "Listen to the YouCoded basic voice reading a long reply.",
           "why": "Only you can judge if it sounds pleasant.",
           "result": "todo"
         },
@@ -3500,6 +3527,126 @@
         }
       ],
       "resolved": "Built: the grey line under the list is gone and the slider starts at 1.75x."
+    },
+    {
+      "id": "PA-last",
+      "page": "Three last decisions",
+      "intro": "The privacy text, one website answer, and the iPhone.",
+      "stage": "after"
+    },
+    {
+      "id": "Q-a-privacy",
+      "words": true,
+      "surface": "Chat",
+      "path": "A chat where you ask for a picture, a sound or a video",
+      "headline": "Add this wording to the privacy policy?",
+      "today": "The policy says AI companies \"receive your prompts and what you attach\". It does not mention pictures, sound, video, cloud voices or recordings.",
+      "problem": "This work sends new kinds of things to Google, OpenAI or OpenRouter, and keeps recordings and a spending record on your device. The policy should say so.",
+      "proposal": "Four new lines under \"Features you choose that talk to other companies\", and the voice download added to the list of downloads. The policy's date changes when this goes live.",
+      "checked": "Checked against what the app sends and saves on Dec 21, and written on top of the Antigravity text already in the policy.",
+      "late": "Nothing in the policy covered this work; found on Dec 21.",
+      "options": [
+        {
+          "id": "use",
+          "label": "Use this wording",
+          "recommended": true,
+          "summary": "\"Making pictures, sound and video: the company you pick (Google, OpenAI or OpenRouter) receives your description, and the picture if you ask to change one. The finished file is saved on your device with a label inside it naming the maker and the time. If its project syncs, the file syncs too.\" \"Read aloud: with a cloud voice, the company you pick receives the words of the message being read. The YouCoded basic voice runs on your computer and sends nothing.\" \"Voice recordings you attach stay on your device and do not sync. Your AI receives a written copy, not the sound.\" \"What you spend on these is recorded only on your device.\"",
+          "pros": [
+            "Says plainly who gets what.",
+            "Matches what the app does."
+          ],
+          "cons": [
+            "Makes a long page a little longer."
+          ]
+        },
+        {
+          "id": "short",
+          "label": "One short line instead",
+          "summary": "\"If you make pictures, sound or video, or use a cloud voice, the company you pick receives your description, any picture you ask it to change, or the words being read.\"",
+          "pros": [
+            "Quick to read."
+          ],
+          "cons": [
+            "Leaves out recordings, the label inside files and the spending record."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-a-website",
+      "words": true,
+      "surface": "Chat",
+      "path": "A chat where you ask for a picture, a sound or a video",
+      "headline": "Update the website's \"Is my data private?\" answer?",
+      "today": "The answer covers what you send to an AI model. It says nothing about making pictures or cloud voices.",
+      "problem": "Someone could read it and think a cloud voice stays on their computer.",
+      "proposal": "One added sentence, after the part about cloud models.",
+      "checked": "Read in the website's current text on Dec 21.",
+      "late": "Nothing on the website covered this work; found on Dec 21.",
+      "options": [
+        {
+          "id": "use",
+          "label": "Add the sentence",
+          "recommended": true,
+          "summary": "\"The same goes for making pictures, sound or video, and for reading messages aloud with a cloud voice.\"",
+          "pros": [
+            "Honest, and short."
+          ],
+          "cons": [
+            "Mentions features the site does not show off yet."
+          ]
+        },
+        {
+          "id": "leave",
+          "label": "Leave it as it is",
+          "summary": "Only the privacy policy changes.",
+          "pros": [
+            "Nothing to change on the site."
+          ],
+          "cons": [
+            "The short answer stays incomplete."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-a-iphone-voice",
+      "words": true,
+      "surface": "Chat",
+      "path": "A chat where you ask for a picture, a sound or a video",
+      "headline": "Build iPhone read aloud now, or as its own piece of work?",
+      "today": "Pressing Read aloud in the iPhone app shows \"not built into the iPhone app yet\".",
+      "problem": "You asked for the iPhone app to use the iPhone's own voice. That part is not built, and it can only be tested through Apple's online build system, not on this computer.",
+      "proposal": "Finish this work without it, and file iPhone read aloud as its own piece of work.",
+      "checked": "Read in the iPhone app's code on Dec 21. The earlier iPhone card is closed, so it would need a new one.",
+      "late": "The iPhone app joined the main version after this work was planned.",
+      "options": [
+        {
+          "id": "own-card",
+          "label": "Its own piece of work",
+          "recommended": true,
+          "summary": "This finishes now; the iPhone voice follows.",
+          "pros": [
+            "Computers and Android get read aloud sooner.",
+            "The iPhone part gets proper testing."
+          ],
+          "cons": [
+            "iPhone users see \"not built yet\" until then."
+          ]
+        },
+        {
+          "id": "now",
+          "label": "Build it before this finishes",
+          "summary": "Everything waits for the iPhone voice.",
+          "pros": [
+            "Works everywhere on day one."
+          ],
+          "cons": [
+            "Holds up all of this.",
+            "Needs you to try it on an iPhone."
+          ]
+        }
+      ]
     }
   ],
   "notes_handled": {
