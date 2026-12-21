@@ -16,3 +16,4 @@ Blocked: nothing.
 
 Chats
 - 2026-12-21 session/374-setup-record-where-new-users: chat started
+- 2026-12-21 session/374-setup-record-where-new-users: chat started
