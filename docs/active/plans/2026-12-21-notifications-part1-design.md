@@ -98,3 +98,11 @@ Missing file = all seen; `live` guard stops replay edges; phone server-switch re
 - **Pushes**: `lastMessageAt` is outside the push dedupe key; the store exposes `useSessionSummary(id)` per row; explicit render-budget test that a change for session B does not render session A's row (F10).
 - **Double turn end** chimes once (test) (F11).
 - `door` dropped; Android uses the same node backend and `remote-shim.ts` (no Kotlin half); MAP on-disk row for `youcoded-unseen-replies.json` (task 12); **task 13**: `background-status.ts` done-count reads `summary.ready` (F13).
+
+## 6. Changes from review round 2 (all 6 accepted)
+- **Claude Code turn-end wait** ends on the first running-work publication after the turn's Stop (an earlier list never counts), cap 6 s; a session whose Claude Code has never published a list does not wait (replaces 5's "cap 2 s").
+- **`records.reevaluate(sessionId)`**: one public call that recomputes `holding`/`ready`, announces if changed; used by presence changes, the grace, wait and command timers, and cleanup.
+- **Disk seed forces one push** when it sets `lastMessageAt`.
+- **`live` per runtime**: Claude Code on the first hook event after spawn; native at the send call site / resume completion in `native-session-host`.
+- **Input ping** throttle is leading-edge; becoming visible counts as a ping.
+- **Buddy presence is host-side** from `buddyManagerRef.watchedSession()` / `onWatchedSessionChanged`, only while expanded.
