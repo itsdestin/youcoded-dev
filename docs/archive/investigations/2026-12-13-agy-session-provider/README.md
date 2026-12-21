@@ -1,6 +1,5 @@
 ---
-status: active
-archive: at-merge
+status: shipped
 date: 2026-12-13
 type: investigation
 tags: [antigravity, agy, acp, session-providers, native-runtime, claude-code, terms]
@@ -9,11 +8,11 @@ session: agy-provider-mapping
 
 # Antigravity CLI (`agy`) as a fourth session provider — the map
 
-**Archive at merge** (marked 2026-12-17; do not move before): this plan, `docs/active/investigations/2026-12-13-agy-session-provider/` (whole folder) and `docs/active/design/2026-12-13-agy-session-provider/` (the questions deck) go to `docs/archive/` with `status: shipped` when the branch merges. The living docs that replace them: `youcoded/docs/antigravity.md`, `youcoded/docs/agy-dependencies.md` and the Antigravity row in `docs/MAP.md`.
+**Archive at merge** (marked 2026-12-17; do not move before): this plan, `docs/archive/investigations/2026-12-13-agy-session-provider/` (whole folder) and `docs/archive/design/2026-12-13-agy-session-provider/` (the questions deck) go to `docs/archive/` with `status: shipped` when the branch merges. The living docs that replace them: `youcoded/docs/antigravity.md`, `youcoded/docs/agy-dependencies.md` and the Antigravity row in `docs/MAP.md`.
 
 **Shape (Destin's decision, not reopened here):** the agent is Antigravity's, YouCoded draws it — the Claude Code relationship. Not a tool inside the native harness, never a model backend for our own tool loop.
 
-**Current state (2026-12-16):** much of it is built on `session/agy-provider-mapping`. The only current plan is `docs/active/plans/2026-12-14-agy-session-provider-build.md`; the newest evidence is `06-review-2026-12-16.md`. Everything below "The answer in six lines" is the original 2026-12-13 research, kept for its reasoning. No longer true in it: the size estimate, "cannot be resumed on another computer" as a limit of the design, "what was not verified", and the recommendations in the question table (answers: file 05 and the plan's Decisions).
+**Current state (2026-12-16):** much of it is built on `session/agy-provider-mapping`. The only current plan is `docs/archive/plans/2026-12-14-agy-session-provider-build.md`; the newest evidence is `06-review-2026-12-16.md`. Everything below "The answer in six lines" is the original 2026-12-13 research, kept for its reasoning. No longer true in it: the size estimate, "cannot be resumed on another computer" as a limit of the design, "what was not verified", and the recommendations in the question table (answers: file 05 and the plan's Decisions).
 
 ## Files
 

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: shipped
 date: 2026-12-13
 type: investigation
 parent: README.md

@@ -1,5 +1,5 @@
 ---
-status: draft
+status: shipped
 date: 2026-12-13
 type: investigation
 parent: README.md
@@ -9,7 +9,7 @@ parent: README.md
 
 > **Read `06-review-2026-12-16.md` first; where this page disagrees, that one is right.** Measured on 1.5.30. The sign-in source is now known (the desktop keyring), and "Always allow" is now YouCoded's.
 
-Source of truth for the answers: `docs/active/design/2026-12-13-agy-session-provider/agy-session-provider.questions.answers.json`.
+Source of truth for the answers: `docs/archive/design/2026-12-13-agy-session-provider/agy-session-provider.questions.answers.json`.
 
 ## 1. The answers, and what each changed
 
