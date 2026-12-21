@@ -14,8 +14,8 @@ vision: together.workflow.perf, together.contribute.bugs
 work: session/perf-hitch-audit, session/perf-recorder-thumbs
 ---
 Progress
-Done: Recorder repairs merged in youcoded#870: sleep no longer counted, startup copy after rotation, pane field, whole-computer reading on severe freezes; report shows frozen-time split and busy share. Checks run at low priority (youcoded-dev#444).
-Next: Owner decisions: Settings on/off switch for the recorder; redacted summary with bug reports. After a few days of field data, read sys/busy split to decide drawing vs computer-busy work.
+Done: Recorder shipped (youcoded#616, #806, #870). Destin 2026-12-21: (a) NO Settings on/off switch, not needed; (b) YES, a summary with private details removed may go with bug reports, shown in full before sending and can be unticked.
+Next: Design the bug-report summary (what it says, where the tick sits) and show Destin before building.
 Blocked: Destin's decisions; phones and remote browsers have no recorder by design.
 
 See also #107: Both note the hitch recorder does not exist on phones and remote browsers and was checked on Linux only.
