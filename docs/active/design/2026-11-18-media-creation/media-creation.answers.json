@@ -1,81 +1,40 @@
 {
  "deck": "media-creation",
- "started": "2026-12-20T02:31:14.946Z",
- "submitted": "2026-12-20T02:35:04Z",
+ "started": "2026-12-21T10:50:09.758Z",
+ "submitted": null,
  "cur": 0,
  "answers": {
-  "WA-asked": {
-   "ok": {
-    "all-together": true,
-    "any-chat": true,
-    "ask-first": true,
-    "studio": true,
-    "full-auto": true,
-    "allow-chat": true,
-    "limit": true,
-    "limit-words": true,
-    "label": true,
-    "chatgpt": true,
-    "claude-code-none": true,
-    "native-card": true,
-    "full-size": true,
-    "picture-menu": true,
-    "video": true,
-    "same-buttons": true,
-    "sound": true,
-    "read-menu": true,
-    "reading-chip": true,
-    "recording-models": true,
-    "services": true,
-    "price": true,
-    "no-comfy": true
-   },
-   "t": 1797733875013
-  },
-  "WA-behind": {
-   "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true,
-    "b7": true
-   },
-   "t": 1797733875013
-  },
-  "WA-choices": {
-   "ok": {
-    "one-reading": true,
-    "skip-code": true,
-    "no-rows-label": true,
-    "cost-currency": true,
-    "limit-scope": true
-   },
-   "t": 1797733875013
-  },
-  "Q-a-voice-layout": {
-   "note": "this should just be a sinlge dropdown, with each voice as its own row \"youcoded basic tts\" \"local model - kokoro whatever\" \"apple services tts\" or whatver. not a separate voice dropdown. also get rid of the \"remove voice\" and \"play a sample\" button, and drop all of the second-level light gray copy to a single line under the dropdown. each selectable voice should have its own play button that plays a sample, and playing a different one should interrupt/stop the first. ",
-   "t": 1797734102894,
+  "Q-a-voice-list": {
    "v": "pick",
-   "pick": "dropdown",
-   "seconds": 114,
-   "theme": "youcoded"
+   "pick": "grouped",
+   "t": 1797850398814,
+   "seconds": 42,
+   "theme": "golden-sunbreak"
   },
-  "Q-a-basic-engine": {
+  "Q-a-voice-speed": {
+   "marks": [
+    {
+     "pic": "option slider",
+     "x": 0.6,
+     "y": 48.2,
+     "w": 61,
+     "h": 18.6,
+     "text": "drop this. we should make the default 1.75x"
+    }
+   ],
    "v": "pick",
-   "pick": "espeak",
-   "t": 1797734102894,
-   "seconds": 114,
-   "theme": "youcoded"
+   "t": 1797850398814,
+   "pick": "slider",
+   "seconds": 42,
+   "theme": "golden-sunbreak"
   }
  },
  "built": {
-  "at": "2026-12-20T01:53:17Z",
+  "at": "2026-12-21T10:50:09Z",
   "branch": "session/267-media-creation",
-  "commit": "dc450012717aba66f06a9d217118cbd33b6c3eac",
-  "spec_sha256": "07b917aed07676bec1cdc3feac439592c6452ed88a7a51dea31b1b28aecb7d6f",
-  "spec_dirty": false,
+  "commit": "323987a7883d3c3f67428408b9e792ec27c7e603",
+  "spec_sha256": "95d76a758990a0e90e840a461b56e5a094a2c31341afebaa74d0583d9b72a86b",
+  "spec_dirty": true,
   "ids": [
    "U-order",
    "U-chat-only",
@@ -142,7 +101,9 @@
    "WA-checks",
    "WA-left",
    "Q-a-voice-layout",
-   "Q-a-basic-engine"
+   "Q-a-basic-engine",
+   "Q-a-voice-list",
+   "Q-a-voice-speed"
   ]
  },
  "carried": {
