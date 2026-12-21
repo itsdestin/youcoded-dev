@@ -11,16 +11,17 @@ summary: Decide whether people can turn the built-in slowdown recorder off, and 
 area: Settings
 side: both
 vision: together.workflow.perf, together.contribute.bugs
-work: session/perf-hitch-audit
+work: session/perf-hitch-audit, session/perf-recorder-thumbs
 ---
 Progress
-Done: The recorder shipped 2026-10-08 (youcoded#616) and runs in every build, with a 'packaged' flag. youcoded#806: it also saves one CPU profile of a short engine stall per 10 minutes (own small file cap). Release go/no-go reading the owner's freeze log is built on youcoded-admin session/perf-hitch-audit (unmerged).
-Next: Destin decides (a) whether people get a Settings on/off switch (only YOUCODED_HITCH_LOG=0 today) and (b) whether a redacted summary may go with bug reports.
+Done: Recorder repairs merged in youcoded#870: sleep no longer counted, startup copy after rotation, pane field, whole-computer reading on severe freezes; report shows frozen-time split and busy share. Checks run at low priority (youcoded-dev#444).
+Next: Owner decisions: Settings on/off switch for the recorder; redacted summary with bug reports. After a few days of field data, read sys/busy split to decide drawing vs computer-busy work.
 Blocked: Destin's decisions; phones and remote browsers have no recorder by design.
 
 See also #107: Both note the hitch recorder does not exist on phones and remote browsers and was checked on Linux only.
 
 Chats
+- 2026-12-21 session/perf-recorder-thumbs: Recorder repairs: freezes across a sleep dropped, startup line kept after rotation, open pane and whole-computer busyness recorded; report splits app code vs other (script names are hidden in installed builds, verified)
 - 2026-12-04 session/perf-hitch-audit: Perf rebuild: hitch audit, lane, launch (plan 2026-11-27-performance-rebuild)
 
 From the old roadmap (perf, status decision, seen on n/a, last checked 2026-10-08)

@@ -1,0 +1,63 @@
+{
+ "deck": "analytics-cross-check",
+ "started": "2026-12-21T10:04:39.614Z",
+ "submitted": "2026-12-21T10:08:59Z",
+ "cur": 2,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "span": true,
+    "check": true,
+    "marked": true,
+    "utc": true
+   },
+   "t": 1797847731332,
+   "v": "yes",
+   "seconds": 9,
+   "theme": "golden-sunbreak"
+  },
+  "C-2": {
+   "v": "pick",
+   "pick": "icon",
+   "t": 1797847731332,
+   "seconds": 9,
+   "theme": "golden-sunbreak"
+  },
+  "A-6": {
+   "results": {
+    "v1": "pass"
+   },
+   "v": "other",
+   "t": 1797847738615,
+   "seconds": 2,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T10:04:38Z",
+  "branch": "session/366-analytics-cross-check",
+  "commit": "8a232d5a2bc67aaa3eb13ac9c5922a47f84b1278",
+  "spec_sha256": "4902d6a5412c24e795c0cb664ab883c1d9230568fd23c2fe213a83259f469e1f",
+  "spec_dirty": true,
+  "ids": [
+   "C-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "A-1",
+   "C-2",
+   "A-3",
+   "A-7",
+   "A-8",
+   "A-5",
+   "A-6"
+  ]
+ },
+ "carried": {
+  "A-1": [
+   "span"
+  ]
+ }
+}

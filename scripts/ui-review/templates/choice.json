@@ -7,6 +7,8 @@
   "title": "The send button — three designs, pick one",
   "_comment_title": "title: what this deck is about, in his words.",
   "key": "send-button-choice",
+  "_comment_one_off": "A separate deck is only for questions that belong to no feature; a feature uses templates/growing.json. Say why this one belongs to no feature.",
+  "one_off": "Why this set of questions belongs to no feature.",
   "_comment_key": "key: a short name for this deck. His pick is saved under it.",
   "out": "send-button.choice.html",
   "_comment_out": "out: the page build writes, beside this spec.",
@@ -16,13 +18,27 @@
     "_comment": "runs: one sweep is enough — every design was captured in the same run of the workbench.",
     "today": "runs/today"
   },
-  "themes": ["midnight"],
+  "themes": [
+    "midnight"
+  ],
   "_comment_themes": "themes: when the choice is about shape, not colour, one palette keeps him on the question.",
   "crops": {
     "_comment": "crops (optional): regions this deck needs that crops.json does not have. Each is [which capture plan, which shot, WIDTHxHEIGHT+X+Y] on the 1440x900 shots. A design that only exists in your workbench needs one of these per candidate.",
-    "send-plain": ["main", "composer-send-plain", "260x70+1180+830"],
-    "send-labelled": ["main", "composer-send-labelled", "260x70+1180+830"],
-    "send-wide": ["main", "composer-send-wide", "260x70+1180+830"]
+    "send-plain": [
+      "main",
+      "composer-send-plain",
+      "260x70+1180+830"
+    ],
+    "send-labelled": [
+      "main",
+      "composer-send-labelled",
+      "260x70+1180+830"
+    ],
+    "send-wide": [
+      "main",
+      "composer-send-wide",
+      "260x70+1180+830"
+    ]
   },
   "steps": [
     {

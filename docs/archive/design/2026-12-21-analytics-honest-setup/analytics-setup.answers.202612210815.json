@@ -1,0 +1,83 @@
+{
+ "deck": "analytics-honest-setup",
+ "started": "2026-12-21T08:14:11.423Z",
+ "submitted": "2026-12-21T08:15:15Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "only136": true,
+    "bysystem": true,
+    "people": true,
+    "cameback": true
+   },
+   "t": 1797840863392,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "W-2": {
+   "ok": {
+    "setup": true,
+    "back": true
+   },
+   "t": 1797840867502,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "youcoded"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "t": 1797840871015,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "youcoded"
+  },
+  "W-4": {
+   "ok": {
+    "fixed": true,
+    "overview": true,
+    "range": true,
+    "zeros": true,
+    "threshold": true,
+    "filter": true,
+    "fails": true,
+    "tile": true,
+    "narrow": true,
+    "lapsed": true
+   },
+   "t": 1797840898613,
+   "v": "yes",
+   "seconds": 28,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 16,
+   "theme": "youcoded",
+   "t": 1797840914204
+  }
+ },
+ "built": {
+  "at": "2026-12-21T08:06:55Z",
+  "branch": "session/373-analytics-honest-setup",
+  "commit": "18c2e6345b11dae4e5a402e85674f4ef5fcf031e",
+  "spec_sha256": "094d4703cd000608283f59355662813596e6f19a08e3a9c1c283aec7d1189e8c",
+  "spec_dirty": false,
+  "ids": [
+   "C-1",
+   "C-2",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5"
+  ]
+ }
+}

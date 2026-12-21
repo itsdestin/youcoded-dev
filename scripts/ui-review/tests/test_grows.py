@@ -16,6 +16,9 @@ from deck.spec import load_spec, validate                          # noqa: E402
 
 
 def question(i, headline, **kw):
+    # WHY `late` (round 18): a words-only pick on a Design page is refused unless it says what brought it up; these fixtures test
+    # other rules on Design pages, so each carries the one line. The placement rule itself is tested on its own below.
+    kw.setdefault('late', 'A test fixture.')
     return {'id': i, 'words': True, 'surface': 'Decks', 'path': 'Rows', 'headline': headline,
             'today': 'It is one way today.', 'problem': 'That is slow.', 'proposal': 'Do it the other way.',
             'options': [{'id': 'a', 'label': 'First', 'summary': 'The first way.', 'pros': ['Quick.'], 'cons': ['Plain.']},
@@ -428,8 +431,18 @@ class Grows(unittest.TestCase):
             st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.', 'more': bad}])
             self.has(validate(load_spec(put(self.tmp, st)))[0], 'more on a row he can change is labelled like a question')
         st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.',
-                                                                   'more': {'today': 'One way.', 'problem': 'Slow.', 'change': 'Quicker.', 'pros': ['Fast.'], 'cons': ['New.']}}])
-        self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
+                                                                   'more': {'today': 'One way.', 'problem': 'Slow.', 'change': 'Quicker.', 'affects': 'Every list card.', 'alternatives': 'Leave as is.', 'pros': ['Fast.'], 'cons': ['New.']}}])
+        errs, warns = validate(load_spec(put(self.tmp, st)))
+        self.assertEqual(errs, [])
+        self.assertEqual(warns, [])
+        # A single thin sentence in `more` still builds (backward compat) but warns so future decks earn the click.
+        st['steps'][1]['calls'][0]['more'] = {'change': 'Just one short line.'}
+        errs, warns = validate(load_spec(put(self.tmp, st)))
+        self.assertEqual(errs, [])
+        self.has(warns, 'earns its click')
+        # Non-string field inside `more` returns a validation error cleanly (never TypeError in thin-more warning).
+        st['steps'][1]['calls'][0]['more'] = {'today': ['not a string']}
+        self.has(validate(load_spec(put(self.tmp, st)))[0], 'more.today is plain text')
         st['steps'][1]['calls'][0]['more'] = {'change': 'Quicker.', 'pros': 'not a list'}
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'more.pros is a short list')
 
@@ -444,11 +457,11 @@ class Grows(unittest.TestCase):
         more = {'change': 'Different.'}
         st = base_spec(); st['steps'][1] = self.rows_step(calls=[{'id': 'r1', 'call': 'Fine.', 'why': 'Fine.', 'more': more, 'visual': True}])
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'L-1/r1: this row is flagged visual but has no picture')
-        st['steps'][1]['calls'][0]['picture'] = 'p.png'
+        st['steps'][1]['calls'][0].update(picture='p.png', shows='built')
         self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
         st = base_spec(); st['steps'][1]['visual'] = True
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'is flagged visual but has no picture')
-        st['steps'][1]['picture'] = 'p.png'
+        st['steps'][1].update(picture='p.png', shows='today')
         self.assertEqual(validate(load_spec(put(self.tmp, st)))[0], [])
         st['steps'][1]['visual'] = 'yes'
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'visual is true or false')
@@ -461,7 +474,7 @@ class Grows(unittest.TestCase):
     def pictured(self, **kw):
         shot(os.path.join(self.tmp, 'a.png')); shot(os.path.join(self.tmp, 'b.png'))
         st = question('Q-1', 'Which look?', visual=True, **kw)
-        st['options'][0].update(picture='a.png', caption='The first look.'); st['options'][1].update(picture='b.png', caption='The second look.')
+        st['options'][0].update(picture='a.png', shows='proposed', caption='The first look.'); st['options'][1].update(picture='b.png', shows='proposed', caption='The second look.')
         return st
 
     def test_a_pick_between_pictures_builds_in_a_growing_deck(self):

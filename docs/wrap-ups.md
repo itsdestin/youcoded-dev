@@ -1704,3 +1704,11 @@ recurred — the repetition is the data.
 - The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
 - Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
 - deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.
+
+## 2026-12-21 — iPhone after-merge follow-ups (#372: youcoded#866, #867, youcoded-dev#439, #440)
+- I merged youcoded-dev#439 with "Anchors and invariants" red: my `gh pr checks --watch` wrapper printed the results only after I had already decided to merge from a partial read → applied: none mechanical yet; same lesson as 12-19 (read the proof before acting). Fixed in #440 (an always-loaded rule was 27 words over its frozen size). [~10 min]
+- Destin's approved website popup sat unmerged on its own branch for a week; it was found only by searching the TestFlight link → applied: merged as #867; the card now names every leftover, so nothing approved hides on a branch.
+- Leftover card-#89 docs in docs/active pointed at a closed card → applied: shipped ones archived, the rest repointed to #372 and #64.
+- CodeQL flagged a token sent by substring host match in the new source-bundle script → applied: exact-host check.
+- Analytics test flake (a heartbeat overwrote the held milestone's release) → applied: test fix in #866.
+- deleted/merged: the dead `session/89-iphone-app` signing policy; three session branches and five worktrees.

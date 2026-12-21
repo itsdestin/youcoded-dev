@@ -8,6 +8,8 @@
   "title": "Send button — two changes to keep or revert",
   "_comment_title": "title: what this deck is about, in his words. It heads every page.",
   "key": "send-button-review",
+  "_comment_one_off": "A separate deck is only for questions that belong to no feature; a feature uses templates/growing.json. Say why this one belongs to no feature.",
+  "one_off": "Why this set of questions belongs to no feature.",
   "_comment_key": "key: a short name for this deck. His answers are saved under it, so keep it stable across rounds.",
   "out": "send-button.review.html",
   "_comment_out": "out: the page build writes, beside this spec.",
@@ -18,7 +20,10 @@
     "before": "runs/before",
     "after": "runs/after"
   },
-  "themes": ["midnight", "light"],
+  "themes": [
+    "midnight",
+    "light"
+  ],
   "_comment_themes": "themes: which palettes every picture is shown in. Two is plenty unless colour is the point; six is the full set.",
   "steps": [
     {
@@ -56,7 +61,9 @@
         "_comment": "highlight: what the box goes around. Omit it on a two-run deck and the rig boxes whatever pixels changed. Use \"text\" for words on screen, or a hand-placed \"box\": [left, top, width, height] in PERCENT of the crop (0-100), not pixels as a last resort.",
         "text": "master"
       },
-      "themes": ["midnight"],
+      "themes": [
+        "midnight"
+      ],
       "_comment_themes": "themes on a STEP: show this one point in fewer palettes than the deck — for a surface captured in only one."
     }
   ]

@@ -1,0 +1,120 @@
+{
+ "deck": "native-reasoning",
+ "started": "2026-12-18T10:03:48.661Z",
+ "submitted": "2026-12-18T10:06:32Z",
+ "cur": 4,
+ "answers": {
+  "W-asked": {
+   "ok": {
+    "summary": true,
+    "effort": true,
+    "helpers": true,
+    "orlimit": true,
+    "local": true,
+    "cost": true,
+    "cutoff": true,
+    "keepgoing": true,
+    "loop": true,
+    "retrycost": true,
+    "memory": true,
+    "switch": true,
+    "parallel": true,
+    "tests": true
+   },
+   "t": 1797588286453,
+   "v": "yes",
+   "seconds": 58,
+   "theme": "youcoded"
+  },
+  "W-screens": {
+   "ok": {
+    "g-effort": true,
+    "g-bubble": true,
+    "g-keep": true
+   },
+   "t": 1797588308585,
+   "v": "yes",
+   "seconds": 22,
+   "theme": "youcoded"
+  },
+  "W-behind": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true,
+    "b7": true
+   },
+   "t": 1797588339160,
+   "v": "yes",
+   "seconds": 31,
+   "theme": "youcoded"
+  },
+  "W-choices": {
+   "ok": {
+    "c-effortchat": true,
+    "c-off": true,
+    "c-summaryfold": true,
+    "c-phone": true,
+    "c-meter": true,
+    "c-memoff": true,
+    "c-plain": true
+   },
+   "t": 1797588379131,
+   "v": "yes",
+   "seconds": 40,
+   "theme": "youcoded"
+  },
+  "W-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "youcoded",
+   "t": 1797588391683
+  },
+  "W-left": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "youcoded",
+   "t": 1797588391683
+  }
+ },
+ "built": {
+  "at": "2026-12-18T10:02:46Z",
+  "branch": "session/review-southpark-truncation",
+  "commit": "6878edaaf64cd9911b1b2b501552326b692ce73e",
+  "spec_sha256": "7b123e7a33c8dd02c69fa35d5e126b049d4964e64b8aa7fd3e5e7730193560ce",
+  "spec_dirty": false,
+  "ids": [
+   "S-deadend",
+   "S-memory",
+   "S-invisible",
+   "S-port",
+   "Q-order",
+   "Q-spend",
+   "Q-gpu",
+   "Q-show",
+   "Q-default",
+   "Q-control",
+   "Q-helpers",
+   "Q-orlimit",
+   "Q-locallimit",
+   "Q-cost",
+   "Q-cutoff",
+   "S-keepgoing",
+   "Q-loop",
+   "Q-retrycost",
+   "Q-memory",
+   "Q-switch",
+   "W-asked",
+   "W-screens",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "W-left"
+  ]
+ }
+}
