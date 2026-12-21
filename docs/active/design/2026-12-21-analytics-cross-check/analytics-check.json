@@ -295,18 +295,14 @@
     {
      "id": "check",
      "from": "W-1/check",
-     "call": "Download clicks, new devices and first opens, one row per day.",
-     "why": "With UTC on, as pictured.",
-     "visual": true,
-     "picture": "pictures/after-check-utc.png"
+     "call": "Only odd days get a small ⚠ icon; the table is gone.",
+     "why": "Hovering the icon shows clicks, new devices, first opens and the reason in a small card."
     },
     {
      "id": "marked",
      "from": "W-1/marked",
-     "call": "Days that disagree are outlined, with the reason.",
-     "why": "Dec 13 and 15 show the two 1.3.2 installs that had no first open, as we found by hand.",
-     "visual": true,
-     "picture": "pictures/after-check-local.png"
+     "call": "Clicking a marked day still opens that day in detail.",
+     "why": "Dec 13 and 15 are marked: the two 1.3.2 installs with no first open."
     },
     {
      "id": "span",
@@ -318,7 +314,49 @@
      "id": "utc",
      "from": "W-4/utc",
      "call": "It follows the UTC / Arizona time switch.",
-     "why": "In Arizona time the line under the title says clicks are UTC days, and the clicks mark is off."
+     "why": "In Arizona time clicks stay UTC days, so the clicks warning is off and the hover card says \"UTC day\"."
+    }
+   ],
+   "reopened": "You marked the built table: far too much space; wanted a small icon on the day, with the numbers in a small card on hover."
+  },
+  {
+   "id": "C-2",
+   "words": true,
+   "visual": true,
+   "surface": "Analytics page",
+   "path": "Overview tab, By day chart",
+   "headline": "Where should the small warning icons sit?",
+   "today": "The daily check is a tall table with a row for every day, under the By day chart.",
+   "checked": "Built both versions in the page on 2026-12-21 and photographed them with today's real numbers.",
+   "problem": "The table takes far too much room for a handful of odd days.",
+   "proposal": "Show only odd days as a small ⚠ icon, with the numbers in a small card on hover.",
+   "options": [
+    {
+     "id": "icon",
+     "label": "Under the chart's bars",
+     "recommended": true,
+     "picture": "pictures/compact-icon.png",
+     "summary": "A ⚠ under each odd day's bar; hovering the bar adds the check to the usual chart card.",
+     "pros": [
+      "Takes no extra room at all.",
+      "The warning sits on the day itself, next to its visits."
+     ],
+     "cons": [
+      "Only on the Overview chart, and hard to hit on a phone."
+     ]
+    },
+    {
+     "id": "chips",
+     "label": "One slim line of days",
+     "picture": "pictures/compact-chips.png",
+     "summary": "A single line under the chart listing each odd day; hovering a day shows the small card.",
+     "pros": [
+      "Odd days are listed by name, easy to count.",
+      "Easier to tap on a phone."
+     ],
+     "cons": [
+      "Adds one short line to the page."
+     ]
     }
    ]
   },
@@ -462,7 +500,7 @@
      "id": "gate",
      "from": "W-5/gate",
      "call": "The done gate.",
-     "why": "It needs your submitted answers; I'll run it right after and tell you the result.",
+     "why": "It needs your submitted answers; I'll run it right after.",
      "result": "unclear"
     }
    ]
@@ -476,11 +514,12 @@
    "calls": [
     {
      "id": "v1",
-     "call": "Open the Overview tab in your app, switch ranges and the UTC switch, and click a row.",
+     "call": "Once I install your pick: open the Overview tab, hover a ⚠ day, and switch ranges and the UTC switch.",
      "why": "I can't use your running app.",
      "result": "todo"
     }
-   ]
+   ],
+   "reopened": "You tried the table in your app and it worked; the smaller version needs one more try."
   }
  ]
 }
