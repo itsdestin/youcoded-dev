@@ -49,14 +49,19 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
 | Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice; the notice is not shown yet | +580 |
 | Home details (own branch, youcoded #880) | final checks running; merging republishes the website | |
-| Dead screens and design rounds | built, in review | -13,000 |
-| Pre-1.3.3 repairs, host fixes | reviewed, fixing findings | |
+| Dead screens and design rounds | on the branch, reviewed | -13,000 |
+| Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
+| Host fixes (takeover, queue, version check, close) | reviewed, last findings being fixed | |
 | Dead bridge chains | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
+The chat repair at launch (slug-repair, 1,051 lines): it still fixes chats started in a plain terminal. Moving it into the
+scanner was built, found to risk hiding messages, and reverted; its tests stayed.
 Waiting: native-session-host leftovers (engine-core-9, -10) after the host fixes; skill share link after bridge and screens.
 
 ## Tests removed
 - Marketplace: tests of the deleted review routes, star averages and review-text rules. Export and deletion of stored reviews gained a test.
 - Engine: tests of the Luna switches, the prune stage, the cost log line and `appendReview`; each went with its code.
+- Screens: tests of deleted mock-ups, the stuck classifier, the preview-only Remote access stages, theme icon and cursor options.
+- Pre-1.3.3: tests of each deleted repair (lease folder, phantom records, symlinks, theme layout, skills config, old phone page).
