@@ -6,7 +6,7 @@ paths:
   - "**/desktop/scripts/generate-engine-pin.mjs"
   - "**/desktop/src/shared/engine-types.ts"
   - "**/desktop/src/main/providers/provider-registry.ts"
-last_verified: 2026-11-19
+last_verified: 2026-12-21
 verify:
   - path: youcoded/desktop/src/main/models/fit-estimator.ts
     contains: "Math.min[(]poolFree, input.availableBytes[)]"
@@ -37,25 +37,23 @@ verify:
   - test: youcoded/desktop/test-engine/probe-vision.mjs
 ---
 
-# Local llama.cpp engine + model manager (Plans B + C)
+# Local llama.cpp engine and model manager
 
-A supervised, SHA-256-verified `llama-server` in router mode, plus the model manager. **READ `youcoded/docs/engine-dependencies.md` first — every fact below is verified there against b13146. On a bump re-run the NINE bump-gate probes `test-engine/README.md` names; a new one MUST pass `--models-dir`.**
+**Read `youcoded/docs/engine-dependencies.md` first.** On an engine bump re-run the bump-gate probes `test-engine/README.md` names; new probes pass `--models-dir`.
 
-## Engine (Plan B, `src/main/engine/`)
-- **`--models-dir <cacheDir>` discovers GGUFs — NOT `LLAMA_CACHE`**. Without it `GET /models` is empty and every completion 400s. Router id = filename minus `.gguf` (== `cache-scan.ts`) — **except a vision model, named by its FOLDER**.
-- **`models.ini` (`--models-preset`) is the most dangerous file the app writes** — one bad key or unparsable line is FATAL at startup, killing EVERY local model at the next spawn. Write it ONLY through `model-presets.ts`; the supervisor retries without the bad section, then without the file.
-- **Context length and auto-sleep live in the preset's `[*]`, never on the command line** — the router's args merge OVER every preset, so a returning `-c` silently defeats every per-model value.
-- **The engine version is pinned in CODE (`engine-pin.ts`), never `config.json`** — a synced pin would tell another machine to trust a binary it never verified. `config.json`'s `engine` section is PER-MACHINE; nothing syncs it.
-- **Atomic install: `.complete` written LAST inside a `.unpacking` sibling, then renamed in**; it freezes this build's `--list-devices` output. **Config is written only after a successful verify-boot.**
-- **`baseUrl()` is `/v1`-suffixed.** `stop()` is SINGLE-FLIGHT. **Idle shutdown never fires mid-stream** (`trackedFetch` holds `inFlight`); `stop()` ignores it. **Every `trackedFetch` caller reads or cancels its body, success too** — an unread one pinned `inFlight` (`engine-supervisor.test.ts`). Strike-out = 3 crashes / 5 min. Port 9920 built / 9970 dev.
+## Engine (`src/main/engine/`)
+- Models are found by `--models-dir`, not `LLAMA_CACHE`; the id is the filename minus `.gguf` (a vision model: its folder name).
+- **A bad `models.ini` line kills EVERY local model at the next spawn.** Write it only through `model-presets.ts`. Context length and auto-sleep live in its `[*]`, never on the command line (args override every preset).
+- The engine version is pinned in code (`engine-pin.ts`), never in synced config; `config.json`'s `engine` section is per machine.
+- Install atomically (`.complete` last, then rename); write config only after a verify-boot.
+- `baseUrl()` ends in `/v1`; `stop()` is single-flight; idle shutdown never fires mid-stream. Every `trackedFetch` caller reads or cancels the body, or `inFlight` sticks. Ports 9920 built, 9970 dev.
 
-## Model manager (Plan C, `src/main/models/`)
-- **Flat-basename cache naming is a probe-pinned contract, single- AND multi-part — except a vision model**, which downloads into `<cacheDir>/<id>/` beside its `mmproj*.gguf`: the router pairs `--mmproj` only inside ONE subdirectory. Two levels deep is invisible; a flat-file/folder collision has NO predictable winner. Never rename downloads or restructure split parts without re-running both probes.
-- **The memory pool is the ENGINE's own first GPU device** (`poolFromDevices`, off the marker), so an integrated GPU scores against its real pool; `gpu-detector`'s VRAM probe is only the FALLBACK, biased to null (→ RAM-only); its `shared` flag (Apple Silicon, Linux AMD APU) still applies: fit uses the SMALLER of pool and free RAM, capped at physical RAM. Working memory comes from the GGUF header, never a flat allowance.
-- **The quant parser keeps `mmproj` + any separator-bounded drafter token (`mtp`, `draft`, `dspark`, `dflash`, `eagle` only with version digits like `eagle3`, so "Eagle-7B" stays a model) off the quant LIST but RETURNS the projector**, so every quant carries it.
-- **Faster-engine opt-in:** CUDA on Windows x64 / NVIDIA (plus a `cudart-` archive); ROCm on Windows x64 and Linux x64 / AMD, with the chip's gfx target checked against THAT ROW's list on LINUX ONLY. **`rocm-prereqs.ts` does not gate the offer** — it picks the BUTTON: "Set up" when AMD's software is missing, "Switch" when it is there.
-- **Added folders (an external drive) are listed from an IN-MEMORY index that only `refreshFolders()` fills** (bounded, async, per-folder time-boxed); polls, the preset writer and `spawnConfig` never touch a drive. Their models reach the router ONLY as absolute-path sections written by `model-presets.ts`; a path with `#` `;` CR LF NUL or padding is never written. `writtenExternalSig` is set only where the file is really written, never on a poll's config read. A download never targets a leftover empty mount point (`isLeftoverMountPoint`).
-- **`load-failure.ts` is the one place that decides whether a failed model load is retried.** Permanent, out-of-memory and unknown failures are not retried; only "engine busy" is, twice. The AI SDK's own retries are OFF for `local-engine` only (`maxRetries: 0`), so the harness ladder is the single retry layer.
-- **`engine:set-context` no longer restarts anything** — context is a preset value applied with `?reload=1`. Only a SPEED switch respawns, and it still nulls `supervisorBinary` (else `rebuildSupervisor` dedups on `binaryPath`, keeping the old flags).
-- **`listModels()`'s K2 union is LISTING ONLY** — a disk-only row is selectable but unservable. Serveability is `ensureServable` (rescan once, re-check, **fail OPEN**) at the local-send chokepoint in `provider-registry.ts`, plus `refreshModels()` after every download and delete. A cancelled download keeps its `.partial`.
-- **The router re-scans `--models-dir` only on `GET /models?reload=1`** — a post-boot file 400s until then. **A WRITE, never a poll**: it unloads models whose source changed or vanished.
+## Models (`src/main/models/`)
+- Flat filenames are a probe-pinned contract, except a vision model in `<cacheDir>/<id>/` beside its `mmproj`. Never rename downloads without re-running both probes.
+- The memory pool is the engine's first GPU device; on shared memory use the smaller of pool and free RAM, capped at physical. Working memory comes from the GGUF header.
+- The quant list drops `mmproj` and drafter files (`mtp`, `draft`, `dspark`, `dflash`, `eagleN`) but returns the projector.
+- Faster builds: CUDA on Windows/NVIDIA, ROCm on Windows and Linux/AMD; gfx target checked on Linux only. `rocm-prereqs.ts` picks the button, not whether to offer.
+- Added folders are read from an in-memory index only `refreshFolders()` fills; polls and preset writes never touch a drive. A path with `#`, `;`, CR, LF, NUL or padding is never written, and no download targets a leftover mount point.
+- `load-failure.ts` alone decides retries (only "engine busy", twice); SDK retries are off for `local-engine`.
+- `engine:set-context` applies with `?reload=1` (no restart); a speed switch respawns and must null `supervisorBinary`.
+- The router rescans only on `GET /models?reload=1`: a WRITE, never a poll. `listModels()` is listing only; serving goes through `ensureServable` (fail open) and `refreshModels()` after download or delete. A cancelled download keeps its `.partial`.

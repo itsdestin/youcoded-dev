@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state. When the session-start report's "Where things are" block is present, it already covers the subsystem index, Hot paths and On-disk state; open MAP.md only for a row's depth docs/rules/tests, or a missing block — never assume it ran in a native session.
+Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state.
 
 **Before any development edit, including docs:** `node scripts/workspace-start.mjs --session <stable-key> [repo…]`. Use its returned absolute paths and read that workspace's instructions. Never edit shared checkouts first.
 
@@ -79,7 +79,7 @@ Never invent an error cause. Use `<ErrorState>` (`components/ui/states.tsx`), wh
 
 ## Workspace Setup
 
-`node scripts/workspace-start.mjs --session <stable-key> [repo…]` creates/resumes the workspace and requested component worktrees. Reuse the session key. Read `docs/workspace-start.md` for recovery and options.
+Startup is the `workspace-start` command above; reuse the session key. Recovery and options: `docs/workspace-start.md`.
 
 `bash setup.sh` is installation/explicit maintenance, not session startup. Shared-checkout commits are guarded; work from isolated branches. Leave shared leftover copies alone—workspace sync owns reconciliation. Details: `docs/workspace-workflows.md` → Workspace Setup.
 
@@ -163,14 +163,10 @@ When work merges, archive its lifecycle docs and close its card with `node scrip
 
 ## Subsystem References (read on demand — NOT auto-loaded)
 
-Native path-scoped rule injection exists and is separate from command hooks. In the inspected implementation it delivers rules after a tool step; **read relevant rules before the first edit**, rather than relying on that timing. A named skill, rule or hook is not proof it was loaded or executed in this session.
+Path rules arrive only after a tool step, so **read relevant rules before the first edit**. A named skill, rule or hook is not proof it was loaded or executed in this session.
 
 | Reference | Read when… |
 |---|---|
-| `docs/MAP.md` | locating subsystem code, rules, tests, screens or state |
 | `docs/workspace-workflows.md` | needing detailed development, shipping, verification or close-out recipes |
-| `docs/PITFALLS.md` | making non-trivial changes |
 | `docs/code-intelligence.md` | choosing search/verdict tools or adding ast-grep rules |
 | `docs/build-and-release.md` | building or releasing |
-| `docs/error-message-standards.md` | writing user-facing errors |
-| `docs/local-dev.md` | running a dev instance |
