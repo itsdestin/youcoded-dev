@@ -1,0 +1,12 @@
+import { start, CAPS } from './lib.mjs';
+const a = start('s6'); await a.call('initialize', CAPS);
+const n = await a.call('session/new', { cwd: '/tmp/agy-phase0/work', mcpServers: [] });
+const sid = n.result.sessionId; await a.call('session/set_model', { sessionId: sid, modelId: 'gemini-4-hydrogen-low' });
+const cmds = a.events.filter(e => e.params?.update?.sessionUpdate === 'available_commands_update').flatMap(e => e.params.update.availableCommands.map(c => c.name));
+console.log('commands incl. imported skill:', cmds.filter(c => /say|hi|demo/.test(c)).join(', ') || '(none matched)', '| total', cmds.length);
+a.setHandler(m => m.method === 'session/request_permission' ? { outcome: { outcome: 'selected', optionId: 'allow' } } : { error: { code: -32601, message: 'x' } });
+const r = await a.call('session/prompt', { sessionId: sid, prompt: [{ type: 'text', text: 'PINEAPPLE' }] }, 90000);
+const text = a.events.filter(e => e.params?.update?.sessionUpdate === 'agent_message_chunk').map(e => e.params.update.content.text).join('');
+const tools = a.events.filter(e => e.params?.update?.sessionUpdate === 'tool_call').map(e => e.params.update.name + ':' + (e.params.update.title || ''));
+console.log('reply:', JSON.stringify(text.slice(0, 160)), '| stop', r.result?.stopReason ?? JSON.stringify(r.error), '| tools:', tools.join(' ; ') || 'none');
+a.close();

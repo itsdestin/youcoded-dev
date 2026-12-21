@@ -12,6 +12,6 @@ export const Bottom = () => (
     </>)}
   </div>
 );
-export const Picker = () => <ModelPickerPopup open={modelPickerOpen && !isShellSession} />;
+export const Picker = () => <ModelPickerPopup open={modelPickerOpen && hasModelPickerPopup(currentSession?.provider)} />;
 export const Prefs = () => <PreferencesPopup showAdvanced={currentSession?.provider !== 'native'} />;
 export const toastFor = (command: string) => `${command} isn't available in a terminal session — it's a Claude Code command.`;

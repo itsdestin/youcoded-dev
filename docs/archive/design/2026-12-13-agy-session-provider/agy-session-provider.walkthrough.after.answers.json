@@ -1,0 +1,78 @@
+{
+ "deck": "agy-session-provider-walkthrough-after",
+ "started": "2026-12-21T11:25:14.835Z",
+ "submitted": "2026-12-21T11:27:22Z",
+ "cur": 4,
+ "answers": {
+  "W-11": {
+   "ok": {
+    "m-chip": true,
+    "m-popup": true,
+    "m-choices": true,
+    "m-wait": true,
+    "m-header": true
+   },
+   "t": 1797852404790,
+   "v": "yes",
+   "seconds": 15,
+   "theme": "golden-sunbreak"
+  },
+  "W-3d": {
+   "ok": {
+    "m-pick-agy": true,
+    "m-pick-cc": true
+   },
+   "t": 1797852415806,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "golden-sunbreak"
+  },
+  "Q-effort-words": {
+   "v": "pick",
+   "pick": "fix",
+   "t": 1797852440781,
+   "seconds": 2,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T11:20:56Z",
+  "branch": "session/agy-provider-mapping",
+  "commit": "39583f22054203e3c2f1075be1d830d23a06b728",
+  "spec_sha256": "2b02abf369429c43cb666b536135893e50380554a0944ca4354b242db454f746",
+  "spec_dirty": false,
+  "ids": [
+   "W-9",
+   "W-1",
+   "W-2a",
+   "W-2b",
+   "W-2c",
+   "W-2d",
+   "W-2e",
+   "W-11",
+   "W-3a",
+   "W-3b",
+   "W-3c",
+   "W-3d",
+   "Q-effort-words",
+   "Q-notice-line",
+   "Q-notice-where",
+   "Q-phone-status",
+   "Q-command-open",
+   "Q-auto-note",
+   "Q-midreply",
+   "Q-large",
+   "Q-local",
+   "Q-shared-words",
+   "Q-public",
+   "W-10",
+   "W-4a",
+   "W-4b",
+   "W-4c",
+   "W-5",
+   "W-7",
+   "W-8",
+   "W-6"
+  ]
+ }
+}
