@@ -219,7 +219,6 @@ If you are a consumer in a jurisdiction that gives you a non-waivable right to b
 
 Destin's Adventures, LLC, Arizona, United States.
 
-- **Address:** [COMPANY STREET ADDRESS]
 - **Phone:** [COMPANY PHONE]
 - **Email:** support@youcoded.ai
 - **Source:** https://github.com/itsdestin/youcoded
