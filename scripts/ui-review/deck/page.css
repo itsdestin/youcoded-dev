@@ -1207,10 +1207,10 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 @media (max-width:760px){.callrow:has(.callflags:empty){flex-wrap:nowrap}}
 
 /* Full-width Deliverables-style Attachments card at the bottom of a row (matches DeliverablesCard.tsx).
-   WHY edge-to-edge flexible preview height & inline footer badge (Destin, Dec 21: "today/built and before/after
-   are kinda duplicative, and i also think these cards should be optimized so the actualy images take much more
-   visible space"): images fill the full tile width up to 360px tall instead of being pillarboxed inside a flat
-   200px strip, and the Today/Proposed/Built pill sits cleanly in the slim footer bar instead of over the image. */
+   WHY edge-to-edge image + floating top-right chip (Destin, Dec 21: "lets replace the weird footer thing on
+   images with a pill/chip that floats over the image at the top right of each image with the little open icon"):
+   100% of each tile is the image (up to 380px tall, no bottom strip), with one frosted pill floating top-right
+   holding the single label (Today / Proposed / Built, or custom name) and the open arrow. */
 .call>.attcard{margin-top:10px;border:1px solid var(--edge);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--inset) 48%,var(--well));overflow:hidden}
 .call>.attcard.has{border-color:color-mix(in srgb,var(--accent) 55%,var(--edge))}
 .call>.attcard>.atthead{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
@@ -1219,17 +1219,23 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .call>.attcard>.attbody{padding:0 6px 6px}
 .call>.attcard .attstrip{align-items:stretch;gap:8px;padding-bottom:0}
 .call>.attcard .atttile{background:var(--well);flex:1 1 300px;min-width:300px}
-.call>.attcard .tilepv{height:auto;min-height:150px;max-height:360px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;background:var(--well)}
-.call>.attcard .tilepv img,.call>.attcard .tilepv video{width:100%;height:auto;max-height:360px;object-fit:contain}
-.call>.attcard .tilepv.wide{height:200px}
+.call>.attcard .tilepv{height:auto;min-height:150px;max-height:380px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;border-bottom:0;background:var(--well)}
+.call>.attcard .tilepv img,.call>.attcard .tilepv video{width:100%;height:auto;max-height:380px;object-fit:contain}
+.call>.attcard .tilepv.wide{height:210px}
 .call>.attcard .tilepv.wide img{height:100%;object-fit:cover;object-position:left top}
-.call>.attcard .tilefoot{padding:5px 8px;gap:6px}
-.call>.attcard .tilefoot .picshows{position:static;pointer-events:auto;padding:1px 8px;font-size:11.5px;line-height:1.5;background:color-mix(in srgb,var(--inset) 55%,var(--well))}
-.call>.attcard .tilefoot .tileopen{padding:3px}
+.call>.attcard .tilecm{left:8px;right:auto;top:8px;z-index:2}
+.call>.attcard .tilechip{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:3px 8px 3px 10px;border-radius:999px;border:1px solid var(--edge-strong);background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.14);color:var(--fg);font:600 11.5px/1.4 var(--font);transition:border-color .15s,background .15s}
+.call>.attcard .tilechip.proposed{border-color:var(--accent)}
+.call>.attcard .tilechip.built{border-color:var(--yes)}
+.call>.attcard .tilechip .picshows{position:static;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;letter-spacing:0}
+.call>.attcard .tilechip .tilename{font-size:11.5px;font-weight:500;color:var(--fg-2);max-width:180px}
+.call>.attcard .tilechip .picshows + .tilename::before{content:"·";margin-right:5px;color:var(--fg-muted)}
+.call>.attcard .tilechip .tileopen{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;color:var(--fg-muted)}
+@media (hover:hover){.call>.attcard .atttile:hover .tilechip{background:var(--panel);border-color:var(--fg-muted)} .call>.attcard .atttile:hover .tilechip .tileopen{color:var(--fg)}}
 @media (max-width:700px){
   .call>.attcard .atttile{min-width:240px}
-  .call>.attcard .tilepv{min-height:120px;max-height:240px}
-  .call>.attcard .tilepv img,.call>.attcard .tilepv video{max-height:240px}
+  .call>.attcard .tilepv{min-height:120px;max-height:250px}
+  .call>.attcard .tilepv img,.call>.attcard .tilepv video{max-height:250px}
 }
 
 /* Expanded More briefing inside a row: scannable multi-column cards for context, trade-offs (green/red

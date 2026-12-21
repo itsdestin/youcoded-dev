@@ -457,18 +457,19 @@
     const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.qpic > a')) || !im.naturalHeight) return;
     im.closest('.qpic > a').style.setProperty('--ar', String(im.naturalWidth / im.naturalHeight));
   }, true);
-  // WHY one label per tile, off the image (Destin, Dec 21: "today/built and before/after are kinda duplicative,
-  // and i also think these cards should be optimized so the actualy images take much more visible space"):
-  // when a tile has `shows` (Today / Proposed / Built) and no custom name, that label IS the tile's single
-  // footer label — never "Today" floating over the image AND "Before" repeated underneath. Custom names
-  // (e.g. picture_name: "Appearance settings") sit cleanly beside the label in the slim footer strip.
+  // WHY one floating top-right chip with open icon, no bottom bar (Destin, Dec 21: "lets replace the weird footer
+  // thing on images with a pill/chip that floats over the image at the top right of each image with the little open
+  // icon thing"): 100% of the tile becomes the image with zero dead footer space, and one frosted chip holds
+  // Today / Proposed / Built (plus custom name if given) alongside the open arrow.
   const attTile = (st, c, src, pk, name, shows, customName) => {
     const showPill = shownTag(shows);
     const showName = customName || !showPill;
     const viewerName = customName ? name : (SHOWS_NAME[shows] || name);
     return `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''}${customName ? ' data-custom="1"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(viewerName)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(viewerName)}">`
-      + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span></span>`
-      + `<span class="tilefoot">${showPill}<span class="tiletext">${showName ? `<span class="tilename">${esc(name)}</span>` : ''}</span><span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></button>`;
+      + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}`
+      + `<span class="tilecm" hidden></span>`
+      + `<span class="tilechip${shows ? ` ${shows}` : ''}">${showPill}${showName ? `<span class="tilename">${esc(name)}</span>` : ''}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span>`
+      + `</span></button>`;
   };
   // WHY 'Open larger', not the file's name (2026-11-23): a tile captioned "blocked-send-waiting.png" was file jargon on a page he could not make sense of.
   const attCard = (st, c) => {

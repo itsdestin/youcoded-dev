@@ -1237,8 +1237,8 @@ print(p)`;
       // Destin (rounds 6-7 & Dec 19): Attachments is always the full-width Deliverables-style bar at the bottom of the row, never a small pill or right-hand button.
       assert.ok(await c.evaluate("(()=>{const a=document.querySelector('article.q[data-id=\"K-1\"] .attcard').getBoundingClientRect(), r=document.querySelector('article.q[data-id=\"K-1\"] .callrow').getBoundingClientRect(); return a.top >= r.bottom - 1 && Math.abs(a.width - r.width) <= 2})()"), 'Attachments bar spans full inner row width at the bottom');
       await c.evaluate("document.querySelector('.atthead').click()"); await sleep(100);
-      // Round 8 & Dec 21 (Destin: "today/built and before/after are kinda duplicative, and these cards should be optimized so the images take much more visible space").
-      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilefoot')].map(f=>f.textContent.trim()).join()"), 'Today,Built', 'one tile per picture with a single non-duplicative label');
+      // Round 8 & Dec 21 (Destin: "replace the weird footer thing on images with a pill/chip that floats over the image at the top right with the little open icon").
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilechip')].map(f=>f.textContent.trim()).join()"), 'Today,Built', 'one tile per picture with a single floating top-right chip');
       assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width>=300&&t[1].width>=300&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles sit side by side and are big enough to read (was the app\'s fixed 224px: Destin, "too small to read"; they now share the row, 300px at least)');
       assert.equal(await c.evaluate("document.querySelectorAll('.attcard .markable').length"), 0, 'nothing is drawn on inside the card');
       await c.evaluate("document.querySelector('.attcard .atttile').click()"); await sleep(300);
