@@ -1,33 +1,97 @@
 {
  "deck": "notifications",
- "started": "2026-12-21T21:48:52.521Z",
- "submitted": "2026-12-21T21:50:01Z",
- "cur": 0,
+ "started": "2026-12-21T23:15:58.573Z",
+ "submitted": "2026-12-21T23:17:37Z",
+ "cur": 3,
  "answers": {
-  "B-7": {
+  "A-1": {
    "ok": {
-    "p-front": true,
-    "p-oneidle": true,
-    "p-cc5": true,
-    "p-wait": true,
-    "p-ccwait": true,
-    "p-second": true,
-    "p-linux": true,
-    "p-phone": true,
-    "p-empty": true
+    "seen": true,
+    "hold": true,
+    "local": true,
+    "quiet": true,
+    "burst": true,
+    "idle": true,
+    "safety": true,
+    "idlepill": true
    },
-   "t": 1797889796104,
+   "t": 1797894978213,
    "v": "yes",
-   "seconds": 32,
-   "theme": "golden-sunbreak"
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "A-2": {
+   "ok": {
+    "computer": true,
+    "phone": true
+   },
+   "t": 1797895007722,
+   "v": "yes",
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "A-3": {
+   "ok": {
+    "old": true,
+    "wake": true,
+    "load": true,
+    "onechime": true,
+    "rest": true
+   },
+   "t": 1797895032724,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "youcoded"
+  },
+  "A-4": {
+   "ok": {
+    "agy": true,
+    "phoneask": true,
+    "newphone": true,
+    "video": true
+   },
+   "t": 1797895032724,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "youcoded"
+  },
+  "A-6": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true,
+    "f9": true
+   },
+   "t": 1797895056229,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "A-7": {
+   "v": "yes",
+   "t": 1797895056229,
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "A-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 8,
+   "theme": "youcoded",
+   "t": 1797895056229
   }
  },
  "built": {
-  "at": "2026-12-21T12:47:44Z",
+  "at": "2026-12-21T22:53:13Z",
   "branch": "session/232-notifications-design",
-  "commit": "8a7b8bd2435600cca35f44023f10def92594a9e0",
-  "spec_sha256": "27abea21aca595ee4efa9868883370576e310dfaa6041fa533491bf526cfe9d7",
-  "spec_dirty": true,
+  "commit": "645945eccc87b8dd13ad954bd9c4413dc2f93f0a",
+  "spec_sha256": "7e58ac1991a67550b982d56cf5d8d36fc040e4422ad6e141929dcfe23677fe26",
+  "spec_dirty": false,
   "ids": [
    "e1-S-1",
    "e1-Q-1",
@@ -66,7 +130,23 @@
    "B-4",
    "B-7",
    "B-5",
-   "B-6"
+   "B-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7"
+  ]
+ },
+ "carried": {
+  "A-1": [
+   "seen",
+   "hold",
+   "local",
+   "quiet",
+   "burst"
   ]
  }
 }
