@@ -1,0 +1,96 @@
+{
+ "deck": "analytics-honest-setup",
+ "started": "2026-12-21T08:40:05.766Z",
+ "submitted": "2026-12-21T08:40:43Z",
+ "cur": 2,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "only136": true,
+    "bysystem": true,
+    "people": true,
+    "cameback": true
+   },
+   "t": 1797842417111,
+   "v": "yes",
+   "seconds": 11,
+   "theme": "youcoded"
+  },
+  "A-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "t": 1797842419888,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "youcoded"
+  },
+  "A-7": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true
+   },
+   "t": 1797842442760,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "A-8": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true
+   },
+   "t": 1797842442760,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "A-6": {
+   "results": {
+    "v1": "pass"
+   },
+   "v": "other",
+   "t": 1797842442760,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "A-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 6,
+   "theme": "youcoded",
+   "t": 1797842442760
+  }
+ },
+ "built": {
+  "at": "2026-12-21T08:31:36Z",
+  "branch": "session/373-analytics-honest-setup",
+  "commit": "bcc79201cdd446e9c31ee5ba7d5b1d8d01e89566",
+  "spec_sha256": "789fbf65d7cfd292edc6ba07f3b58d35bcbaaf421d1ed5263389174a4964555b",
+  "spec_dirty": false,
+  "ids": [
+   "C-1",
+   "C-2",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "A-1",
+   "A-3",
+   "A-7",
+   "A-8",
+   "A-5",
+   "A-6"
+  ]
+ }
+}

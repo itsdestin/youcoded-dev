@@ -194,3 +194,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#861 new | YouCoded now runs on iPhone, through TestFlight.
 - youcoded#861 new | Phones show "Reconnecting…" and recover on their own after sleep or lost signal.
 - youcoded#861 new | You can report a marketplace plugin or theme from its page.
+- youcoded#866 fixes | A chat that ended in an error still shows the error note after you reopen it.
+- youcoded#866 fixes | The iPhone app's About screen links to the source code of its Linux parts.
+- youcoded#866 fixes | Updated Terms and Privacy Policy cover the iPhone app and TestFlight.
