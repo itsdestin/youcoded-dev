@@ -10,8 +10,8 @@ why: Sweep 2026-12-21 (read-only, after the Files-pane picture fix on session/pe
 work: session/perf-recorder-thumbs, session/378-freeze-spots
 ---
 Progress
-Done: Merged in youcoded#870 (c8f6295d4) + Office add-on v0.1.45: viewers raw bytes, PDF near-view drawing, resume pictures preloaded, phone binary frames + size-first uploads, Office document as bytes (verified end to end), guard whole-file-text.test.ts
-Next: Item 5 (HTML preview inlines local assets via base64) and the smaller items: buddy capture/clipboard PNG encode on the engine, Copy image, Pages pictures, browser screenshots, decoding=async on chat images
+Done: All known spots fixed (youcoded#870, #874). Measured and left alone: browser screenshots, Pages pictures, theme/skill publish (under 5 ms), composer picture chips (no stall). Left: Copy image of a 4K picture still pauses up to 0.2 s inside Electron's own clipboard write.
+Next: Nothing.
 Blocked: nothing.
 
 Chats
