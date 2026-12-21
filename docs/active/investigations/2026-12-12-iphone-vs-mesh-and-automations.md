@@ -1,6 +1,6 @@
 ---
 status: active
-card: 89
+card: 64
 ---
 # iPhone vs the unmerged Mesh and Automations branches (2026-12-12)
 

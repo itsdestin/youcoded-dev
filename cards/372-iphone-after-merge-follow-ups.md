@@ -1,13 +1,12 @@
 ---
 id: 372
-title: iPhone: after-merge follow-ups (signing box, website popup, Terms, brand guide)
+title: "iPhone: before an App Store launch (address, lawyer hour, first source release)"
 stage: planning
 tags: ios, release
 related: 89
 branch: 372-iphone-after-merge-follow-ups
 created: 2026-12-20
-why: Destin 2026-12-19, at the iPhone merge: separate signing environment for session/* test builds (needs a new Apple API key from Destin; GitHub secrets cannot be copied); website TestFlight popup after the next iPhone build; review the Terms draft (docs/active/specs/2026-12-19-iphone-terms-draft.md, four lawyer flags); brand guide still says 'Never claim an iPhone app'. Deferred: error notes lost on relaunch (medium, transcript format); Return key newline on phones (his call). Apple review and polish later ('only fix what users experience as broken atp').
-work: session/372-iphone-follow-ups
+why: "Destin 2026-12-19/21. DONE 2026-12-21 (youcoded#866, #867, youcoded-dev#439, #440): signing split (ios-test-builds), website TestFlight popup, Terms + Privacy published, brand guide, error notes kept on reopen, GPL source bundle. Return key stays 'send' (his call). LEFT, only for an App Store launch: business mailing address before uploading a custom EULA (he chose no home address in the Terms); ~1h lawyer on Apple terms vs GPL-2 and export (docs/active/specs/2026-12-21-iphone-terms-legal-review.md); App Store steps in docs/active/design/2026-12-11-iphone-app-store/. Also: confirm the first ios-source-* release publishes on the next TestFlight run."
 paused: Everything for the TestFlight beta is done; the rest waits for an App Store launch decision
 ---
 Progress
