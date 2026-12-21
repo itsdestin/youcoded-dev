@@ -1,0 +1,100 @@
+{
+ "deck": "analytics-cross-check",
+ "started": "2026-12-21T09:38:49.895Z",
+ "submitted": "2026-12-21T09:40:33Z",
+ "cur": 2,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "marked": true,
+    "span": true,
+    "utc": true
+   },
+   "t": 1797846007228,
+   "marks": [
+    {
+     "pic": "row check",
+     "x": 43,
+     "y": 11.5,
+     "w": 57,
+     "h": 88.5,
+     "text": "this is just way too much space alloted for this. it should be like a little icon on the day that shows something on hover in a much smaller card. "
+    }
+   ],
+   "v": "other",
+   "seconds": 77,
+   "theme": "youcoded"
+  },
+  "A-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true
+   },
+   "t": 1797846011468,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "youcoded"
+  },
+  "A-7": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true
+   },
+   "t": 1797846032501,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-8": {
+   "ok": {
+    "f1": true,
+    "f2": true
+   },
+   "t": 1797846032501,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-6": {
+   "results": {
+    "v1": "pass"
+   },
+   "v": "other",
+   "t": 1797846032501,
+   "seconds": 5,
+   "theme": "youcoded"
+  },
+  "A-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "youcoded",
+   "t": 1797846032501
+  }
+ },
+ "built": {
+  "at": "2026-12-21T09:37:59Z",
+  "branch": "session/366-analytics-cross-check",
+  "commit": "bf3ed03a98f2c03bef6cb8bc2ea6a1aaaf145bcc",
+  "spec_sha256": "6adbe66619c45acfb288daafdb3f34b9d8d792bcc1d3812759dbc19e3dbe5c21",
+  "spec_dirty": false,
+  "ids": [
+   "C-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "A-1",
+   "A-3",
+   "A-7",
+   "A-8",
+   "A-5",
+   "A-6"
+  ]
+ }
+}

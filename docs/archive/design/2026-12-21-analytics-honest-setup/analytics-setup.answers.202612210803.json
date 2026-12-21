@@ -1,0 +1,33 @@
+{
+ "deck": "analytics-honest-setup",
+ "started": "2026-12-21T08:02:52.858Z",
+ "submitted": "2026-12-21T08:03:34Z",
+ "cur": 0,
+ "answers": {
+  "C-1": {
+   "v": "pick",
+   "pick": "table",
+   "t": 1797840212762,
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "C-2": {
+   "v": "pick",
+   "pick": "rows",
+   "t": 1797840212762,
+   "seconds": 20,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T07:58:51Z",
+  "branch": "session/373-analytics-honest-setup",
+  "commit": "3315f0b00492abcd5257b2238d789e8127446215",
+  "spec_sha256": "87b522f975cef89fa6849ae67101507249bf22e40747c150d1e012d68e8a1cc9",
+  "spec_dirty": false,
+  "ids": [
+   "C-1",
+   "C-2"
+  ]
+ }
+}

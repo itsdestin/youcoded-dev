@@ -1,0 +1,48 @@
+{
+  "title": "Report dialog and hidden makers — pick a design",
+  "key": "report-designs-live",
+  "out": "report-designs.live.html",
+  "live": {
+    "worktree": "sessions/89-iphone-app/youcoded",
+    "paneWidth": 340
+  },
+  "steps": [
+    {
+      "id": "R-1",
+      "surface": "Marketplace",
+      "path": "An item's page, the flag at the top right",
+      "headline": "Signed out: which Report dialog should the flag open?",
+      "hint": "Each pane is phone-sized and works: tap the choices, Sign in, Send. Nothing is sent anywhere.",
+      "risk": "All three drop the greyed-out box and buttons you marked clunky: signed out, you see one Sign in to report button.",
+      "live": {"surface": "report-item-dialog", "round": 1, "height": 600},
+      "variants": [
+        {"id": "choices", "label": "Two choices", "candidate": "choices-out", "summary": "Two plain rows first, like Settings: Report this skill, or Hide everything from the maker. Report opens its own short page with a back arrow."},
+        {"id": "quiet-hide", "label": "Report first", "candidate": "quiet-hide-out", "summary": "The dialog is the report; hiding the maker is a quiet button under it. No Cancel button: the X closes it."},
+        {"id": "sheet", "label": "Bottom sheet", "candidate": "sheet-out", "summary": "Big stacked buttons rising from the bottom of the phone, the way iPhone apps ask what to do.", "risk": "On a computer a sheet at the bottom of a wide window looks out of place; there it would be a normal popup."}
+      ]
+    },
+    {
+      "id": "R-2",
+      "surface": "Marketplace",
+      "path": "An item's page, the flag at the top right",
+      "headline": "Signed in: the same three. Pick the same one unless this view changes your mind.",
+      "hint": "Signed in, Report goes straight to a reason box and Send report.",
+      "live": {"surface": "report-item-dialog", "round": 1, "height": 600},
+      "variants": [
+        {"id": "choices", "label": "Two choices", "candidate": "choices-in", "summary": "Same two rows; Report opens the reason box and Send report."},
+        {"id": "quiet-hide", "label": "Report first", "candidate": "quiet-hide-in", "summary": "Reason box and Send report up front, the quiet hide button under them."},
+        {"id": "sheet", "label": "Bottom sheet", "candidate": "sheet-in", "summary": "Same sheet; Report this skill turns it into the reason box."}
+      ]
+    },
+    {
+      "id": "H-1",
+      "surface": "Marketplace",
+      "path": "The very bottom of the marketplace's main page",
+      "headline": "A Hidden makers button at the very bottom of the marketplace, opening the list with Show again?",
+      "changed": "Replaces the line under the search bar. The button shows only while someone is hidden, and counts them.",
+      "notice": "Tap it, then Show again on a name; the list empties and closes nothing else.",
+      "risk": "It sits at the bottom of the main page only. While you are searching, the long results list has no bottom to reach, so clear the search to find it.",
+      "live": {"surface": "hidden-makers-button", "round": 1, "candidate": "button", "height": 600}
+    }
+  ]
+}

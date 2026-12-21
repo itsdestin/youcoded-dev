@@ -1,0 +1,56 @@
+{
+ "deck": "phone-page-surface",
+ "started": "2026-12-14T07:09:44.866Z",
+ "submitted": "2026-12-14T07:17:38Z",
+ "cur": 2,
+ "answers": {
+  "S-1": {
+   "marks": [
+    {
+     "pic": "after-default",
+     "x": 0.5,
+     "y": 77,
+     "w": 23.6,
+     "h": 6.2,
+     "text": "no fade effect here?"
+    },
+    {
+     "pic": "after-default",
+     "x": 50.8,
+     "y": 75.3,
+     "w": 23.6,
+     "h": 8.7,
+     "text": "fade effect here."
+    }
+   ],
+   "v": "yes",
+   "t": 1797232559258,
+   "note": "i'm noticing marketplace has a real background below the blur, while everything else has the chat behind. on mobile (iphone & android), this should be consistent. particularly because the swipe-to-chat/back animation should work from all pages. i'm also interested in considering replacing all of these with pre-blurred backgrounds that exactly match the current marketplace background to reduce some rendering/blur effort, then have the whole panel with the new background basically slide over chat so chats are never visible in the background? with x and swipe back still working? not 100% sure, but leaning toward this.",
+   "seconds": 374,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1797232589554,
+   "seconds": 30,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "S-3": {
+   "note": "these all look super broken, especially sessions menu. far too see through and hard to read.",
+   "t": 1797232657212,
+   "v": "other",
+   "seconds": 68,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-14T06:41:44Z",
+  "branch": "session/89-iphone-app",
+  "commit": "f528df721e97ca4a6e52d657543cde87393d63a6",
+  "spec_sha256": "ef2b6a1be22f4827de97b3e332985a0fd7294f03b659e971c17a9b51764c7447",
+  "spec_dirty": true
+ }
+}

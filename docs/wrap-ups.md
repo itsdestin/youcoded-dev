@@ -1686,3 +1686,29 @@ recurred — the repetition is the data.
 - The new list was pushed before the related tests had finished, and `per-chat-maps-guard.test.ts` failed on GitHub → dropped: the guard did its job.
 - Dependabot cannot update `unzipper` (`exceljs` pins ^0.10.11), so its failure email may return → dropped for now: the app never uses the `exceljs` reader that loads it; told Destin.
 - deleted/merged: the morning report's duplicate failure email.
+
+## 2026-12-19 — the Subagents/Commands chips said "8 finished" while two helpers worked (session/agent-chips-finished: youcoded#860, youcoded-dev#435)
+- Two separate causes: chips counted only loaded cards, and Claude Code's notice for a WAITING helper says `completed` → applied: one list from Claude Code's hooks (`running-work-tracker.ts`), a test driven by a real recording, and the measured hook facts in `cc-dependencies.md` → "Running-work list".
+- My first recommendation (treat the waiting notice as running) would have left helpers stuck; found only by measuring 45 days of chats (43 such helpers) → corrected before building.
+- "We checked for regressions?" No: the review covered the first commit only and nothing had run live. RECURRED (2026-12-11, same question, same answer). The second review plus a live chat then found that a stopped helper fires no SubagentStop, a stuck-forever case → applied: fixed with tests; `wrap-up` already requires a fresh review of the final state, so the gap is asking it BEFORE calling work ready.
+- I said GitHub's checks cover Windows and Mac; a pull request runs Linux only (it is written in `workspace-workflows.md`) → corrected in chat; ran the all-systems dispatch before merging.
+- RECURRED: `pages/page/page-kit-pieces#menu-open` failed in `shoot --check` under load (#196, third attempt). Tracing showed the earlier waits could never fail: the tool focuses the frame itself → applied: the page says when its menu is open. [about 25 min]
+- `shoot --check <name>` ignored the name and opened all 775 screens, so a recheck of one screen ran for 10 min on a loaded machine → applied: names narrow `--check`.
+- Passed the workspace root to `verify.sh`, which wants the app checkout; it stopped with exit 2 but the background wrapper reported success → dropped: the message was clear once read.
+- deleted/merged: the finished count on both chips and its wording in tooltips and popups.
+
+## 2026-12-19 — iPhone app: final user-flow sweep, fixes, merge (session/89-iphone-app: youcoded#861, wecoded-marketplace#140, youcoded-admin#34)
+- I relayed a helper's claim ("new chats start on a random model per phone") to Destin without reading the code; it was wrong (saved default, then last model, then first catalog row only on a fresh install) → dropped: same lesson as 12-19 fix-github-failures (read the proof before telling him); not mechanically checkable.
+- Three fixer helpers each ran `verify.sh` at once and drove load past 300; runs timed out → card: #371 (a lock in `verify.sh` executes; a brief only asks).
+- `shoot --check` missed `page-kit-pieces#menu-open` under load again (passed alone 3×) → RECURRED: noted on card #196.
+- The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
+- Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
+- deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.
+
+## 2026-12-21 — iPhone after-merge follow-ups (#372: youcoded#866, #867, youcoded-dev#439, #440)
+- I merged youcoded-dev#439 with "Anchors and invariants" red: my `gh pr checks --watch` wrapper printed the results only after I had already decided to merge from a partial read → applied: none mechanical yet; same lesson as 12-19 (read the proof before acting). Fixed in #440 (an always-loaded rule was 27 words over its frozen size). [~10 min]
+- Destin's approved website popup sat unmerged on its own branch for a week; it was found only by searching the TestFlight link → applied: merged as #867; the card now names every leftover, so nothing approved hides on a branch.
+- Leftover card-#89 docs in docs/active pointed at a closed card → applied: shipped ones archived, the rest repointed to #372 and #64.
+- CodeQL flagged a token sent by substring host match in the new source-bundle script → applied: exact-host check.
+- Analytics test flake (a heartbeat overwrote the held milestone's release) → applied: test fix in #866.
+- deleted/merged: the dead `session/89-iphone-app` signing policy; three session branches and five worktrees.

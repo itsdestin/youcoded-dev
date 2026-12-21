@@ -939,3 +939,8 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-14 #335 Local models: use drafter helper files to make big models answer faster (no separate drafter file needed (lab 2026-12-13); the real gap was #358, merged in itsdestin/youcoded#847)
 - [x] 2026-12-14 #363 Analytics: honest new-user counts — three counting rules, test machines out (itsdestin/wecoded-marketplace#135, itsdestin/youcoded#848, itsdestin/youcoded-admin#33, itsdestin/youcoded-dev#429)
 - [x] 2026-12-20 #370 After updating on Linux, the assistant can't do things that need my password (itsdestin/youcoded#859)
+- [x] 2026-12-20 #196 shoot --check: Pages kit menu-open screen still times out under machine load (youcoded-dev#435, youcoded#860)
+- [x] 2026-12-20 #89 Explore a YouCoded app for iPhone (itsdestin/youcoded#861)
+- [x] 2026-12-21 #373 Analytics page: honest setup numbers — 1.3.6 onward, split by system, people not percentages, who came back (itsdestin/wecoded-marketplace#141; Analytics page edited (not in git; backups in Pages/.backups))
+- [x] 2026-12-21 #376 Thinking and effort for built-in chats (itsdestin/youcoded#864)
+- [x] 2026-12-21 #366 Analytics page: a daily cross-check of new devices, first opens and download clicks (wecoded-marketplace#143; page installed 2026-12-21)
