@@ -46,6 +46,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Report alerts (own branch) | merged and live, marketplace #145 | |
 | Star reviews | on the branch, reviewed | -800 |
 | Luna tools (workspace) | on the branch | -2,605 |
+| Shorter map (13,800 to 3,150 words), 15 rules, session-start report (45 KB to 2 KB) | on the branch, reviewed | -780 |
 | Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
 | Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice; the notice is not shown yet | +580 |
 | Home details (own branch, youcoded #880) | final checks running; merging republishes the website | |

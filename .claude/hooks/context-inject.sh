@@ -159,7 +159,8 @@ out="$INTRO"
 [[ -n "$AUDIT" ]] && out+="$AUDIT"
 [[ -n "$STATE" ]] && out+="## Shared checkouts (cached refs: never answer about the app from them)"$'\n'"$STATE"
 if [[ ${#SUB_REPOS[@]} -gt 0 ]]; then
-    warnings=("${LOCAL_ONLY[@]}" "${DIRTY[@]}" "${CLUTTER[@]}")
+    # The [@]+ form: bash 3.2 (macOS) calls an empty array "unbound" under set -u.
+    warnings=(${LOCAL_ONLY[@]+"${LOCAL_ONLY[@]}"} ${DIRTY[@]+"${DIRTY[@]}"} ${CLUTTER[@]+"${CLUTTER[@]}"})
     out+="### Active worktrees"$'\n'
     if [[ $WT_TOTAL -eq 0 && ${#CLUTTER[@]} -eq 0 ]]; then
         out+="(none)"$'\n'
@@ -167,7 +168,7 @@ if [[ ${#SUB_REPOS[@]} -gt 0 ]]; then
         out+="${WT_TOTAL} registered; ${#LOCAL_ONLY[@]} with commits only on this disk, ${#DIRTY[@]} with uncommitted files, ${#PUSHED[@]} pushed and unmerged (\`git -C <repo> worktree list\`)."$'\n'
     fi
     shown=0
-    for w in "${warnings[@]}"; do
+    for w in ${warnings[@]+"${warnings[@]}"}; do
         [[ -n "$w" ]] || continue
         # 60 bytes stay free for the "more" line.
         (( $(blen "$out$w") + 60 < BUDGET )) || break
