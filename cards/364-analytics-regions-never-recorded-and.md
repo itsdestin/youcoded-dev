@@ -11,8 +11,8 @@ why: its odd that i have 4 regions for only 3 new devices
 work: session/364-analytics-regions
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Server reads region from Cloudflare's request data (wecoded-marketplace#142, live).
+Next: Close once /admin/analytics/regions shows a real region (e.g. US-CA); then the two-countries note on Where.
 Blocked: nothing.
 
 Chats
