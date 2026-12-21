@@ -302,7 +302,7 @@ def summary(spec, state):
         what = (f'pick {a.get("pick", "?")}' if v == 'pick'
                 else 'picks ' + ', '.join(a.get('picks') or []) if v == 'picks'
                 else 'wrote "' + (a.get('text') or '').strip() + '"' if v == 'wrote'
-                else 'none' if v == 'no' and st.get('variants')
+                else 'none' if v == 'no' and (st.get('variants') or st.get('none'))
                 else "don't know" if v == 'other' and a.get('dk') else v)
         # Fix: a note is a note (Destin, 2026-09-04) — no tag to print. An older answers
         # file may still carry a leftover per-note category alongside it; it is simply

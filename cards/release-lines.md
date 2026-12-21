@@ -200,3 +200,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#864 new | Pick how hard a model thinks (Effort) right in the model menu, showing only the levels that model supports.
 - youcoded#864 new | ChatGPT and Claude chats now show their thinking.
 - youcoded#864 new | Long replies, like building a whole game, no longer get cut off mid-thinking.
+- youcoded#868 behind | Nothing visible.
+- youcoded#869 behind | Usage stats now also note how far setup got and a one-word reason when sign-in fails; the privacy page says so.

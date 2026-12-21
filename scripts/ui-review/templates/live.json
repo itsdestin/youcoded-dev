@@ -9,6 +9,8 @@
   "title": "Switching sessions — try it",
   "_comment_title": "title: what this deck is about, in his words.",
   "key": "session-switch-live",
+  "_comment_one_off": "A separate deck is only for questions that belong to no feature; a feature uses templates/growing.json. Say why this one belongs to no feature.",
+  "one_off": "Why this set of questions belongs to no feature.",
   "_comment_key": "key: a short name for this deck. His answers are saved under it.",
   "out": "session-switch.live.html",
   "_comment_out": "out: the page build writes, beside this spec.",

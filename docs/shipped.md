@@ -944,3 +944,5 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-21 #373 Analytics page: honest setup numbers — 1.3.6 onward, split by system, people not percentages, who came back (itsdestin/wecoded-marketplace#141; Analytics page edited (not in git; backups in Pages/.backups))
 - [x] 2026-12-21 #376 Thinking and effort for built-in chats (itsdestin/youcoded#864)
 - [x] 2026-12-21 #366 Analytics page: a daily cross-check of new devices, first opens and download clicks (wecoded-marketplace#143; page installed 2026-12-21)
+- [x] 2026-12-21 #374 Setup: record where new users stop and why sign-in failed (youcoded#869, wecoded-marketplace#144)
+- [x] 2026-12-21 #365 Our own download link that counts real downloads, separate from updates and bots (wecoded-marketplace#144, youcoded#869)

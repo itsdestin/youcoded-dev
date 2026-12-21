@@ -300,7 +300,7 @@ def _write_review(out, plan, steps, missing, before_ref):
         for size in SIZES:
             crops[shot_name(stem, page, size)] = [PLAN, shot_name(stem, page, size), size + '+0+0']
     spec = {
-        'title': title,
+        'title': title, 'one_off': 'Before and after pictures of a change to the deck tool itself.',
         'key': 'deck-selfie-review',
         'out': REVIEW_STEM + '.html',
         # `images/<stem>` because two decks sharing one images folder overwrite each other's
