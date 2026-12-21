@@ -11,7 +11,7 @@ work: session/64-mesh-sync-build
 ---
 Progress
 Done: nothing yet.
-Next: plan it.
+Next: session/64-mesh-sync-build: measure, then move git/gh spawns to a shared helper process and cache the gh token, then re-measure.
 Blocked: nothing.
 
 Chats
