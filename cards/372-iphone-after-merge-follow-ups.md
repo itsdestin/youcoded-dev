@@ -10,8 +10,8 @@ why: Destin 2026-12-19, at the iPhone merge: separate signing environment for se
 work: session/372-iphone-follow-ups
 ---
 Progress
-Done: Signing split done (ios-test-builds, Developer key, proven by a cable build). New TestFlight build out; outside testers sent to Apple's check. Brand guide line fixed. Error notes kept across reopen (PR #866). Terms simplified + legal review merged, approved by Destin; no street address for now.
-Next: Phone number from Destin (Google Voice), record it in ~/system/legal/README.md; publish Terms + privacy line; GPL source bundle per iPhone build; website popup. BEFORE uploading a custom EULA to App Store Connect (App Store launch): Apple requires developer street address; decide home vs virtual mailbox then. Lawyer hour (Apple vs GPL, export) before App Store.
+Done: Landed: youcoded#866 (error notes, ios-test-builds key split, GPL/MPL source bundle + About link, Terms/Privacy for iPhone), #867 (website TestFlight popup, Destin's wording), youcoded-dev#439/#440. Phone (480) 442-0530 recorded in ~/system/legal/README.md.
+Next: App Store launch only: street address (home vs virtual mailbox) before uploading a custom EULA; ~1h lawyer (Apple vs GPL-2, export classification, downloaded code); re-check OpenAI sign-in terms before any paid feature. First real ios-source release: confirm it publishes on the next TestFlight run.
 Blocked: nothing.
 
 Chats
