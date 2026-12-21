@@ -43,6 +43,7 @@ export function readLines(files, sinceMs, now = Date.now()) {
 }
 
 const localTs = (iso) => { const d = new Date(iso); const z = (n) => String(n).padStart(2, '0'); return `${d.getFullYear()}-${z(d.getMonth() + 1)}-${z(d.getDate())} ${z(d.getHours())}:${z(d.getMinutes())}:${z(d.getSeconds())}`; };
+const pctOf = (x, of) => `${of ? Math.round((x / of) * 100) : 0}%`;
 const sec = (ms) => (ms >= 10_000 ? `${(ms / 1000).toFixed(0)} s` : ms >= 1000 ? `${(ms / 1000).toFixed(1)} s` : `${Math.round(ms)} ms`);
 const bucket = (n) => (n <= 0 ? 'no sessions' : n === 1 ? '1 session' : n <= 3 ? '2-3 sessions' : n <= 7 ? '4-7 sessions' : '8 or more sessions');
 
@@ -50,8 +51,12 @@ const bucket = (n) => (n <= 0 ? 'no sessions' : n === 1 ? '1 session' : n <= 3 ?
 export function causeOfFrame(e) {
   const top = e.sc?.[0];
   if (e.sl >= e.d * 0.4 && (!top || top.d < e.d * 0.4)) return 'style & layout (the browser recomputing the page)';
-  // WHY: absent script attribution is not proof of GPU work or an idle JS thread.
-  if (!top) return 'unattributed (no script timing recorded)';
+  // WHY (2026-12-21): the installed app loads its page from file://, and Chromium never names scripts for such a page, so `sc`
+  // is always empty there (youcoded/docs/hitch-recorder.md). The frame's blocking time still says whether the app's code ran.
+  if (!top) {
+    if ((e.b ?? 0) >= e.d * 0.4) return "the app's own code (the installed app cannot name which part)";
+    return "not the app's code (drawing, waiting for graphics, or the computer was busy)";
+  }
   if (top.fl >= top.d * 0.5 && top.fl >= 30) return `forced layout inside ${top.fn || top.iv || 'a function'} (${top.src})`;
   return `${top.fn || top.iv || top.it || 'unnamed code'} (${top.src || 'unknown file'})`;
 }
@@ -131,7 +136,7 @@ export function analyse(rows) {
     for (const h of hitches) { const k = keyFn(h); const g = m.get(k) ?? { key: k, count: 0, ms: 0, worst: 0 }; g.count++; g.ms += h.ms; g.worst = Math.max(g.worst, h.ms); m.set(k, g); }
     return [...m.values()].sort((a, b) => b.ms - a.ms);
   };
-  const screenOf = (h) => { if (h.kind === 'stall') return 'engine (not tied to any one view)'; const c = h.r.ctx ?? {}; return `${c.vm ?? 'unknown view'}${c.scr ? ', full screen open' : ''}${c.dlg ? ', dialog open' : ''}${c.vis === 'hidden' ? ' (window hidden)' : ''}`; };
+  const screenOf = (h) => { if (h.kind === 'stall') return 'engine (not tied to any one view)'; const c = h.r.ctx ?? {}; return `${c.vm ?? 'unknown view'}${c.pane ? `, ${c.pane} pane open` : ''}${c.scr ? ', full screen open' : ''}${c.dlg ? ', dialog open' : ''}${c.vis === 'hidden' ? ' (window hidden)' : ''}`; };
   const freezeMs = hitches.filter((h) => h.kind !== 'slow-input').reduce((a, h) => a + h.ms, 0);
   // per hour (local time)
   const hours = new Map();
@@ -152,7 +157,9 @@ export function analyse(rows) {
     g.last = sample; g.minutes++; g.peakLoop = Math.max(g.peakLoop, r.loop?.max ?? 0);
     mem.set(k, g);
   }
-  const startups = rows.filter((r) => r.kind === 'startup').map((r) => ({
+  // A rotated file starts with a COPY of its launch's startup line (copy: true): it tells the build kind, never a new launch.
+  const copies = rows.filter((r) => r.kind === 'startup' && r.copy === true);
+  const startups = rows.filter((r) => r.kind === 'startup' && r.copy !== true).map((r) => ({
     packaged: r.packaged,
     ts: r.ts, launch: r.launch, windowLoadedMs: r.loadedMs, appMountedMs: r.renderer?.marks?.['yc:app-mounted'] ?? null, firstPaintMs: r.renderer?.fcp ?? null,
     bootMarks: r.main,
@@ -174,17 +181,41 @@ export function analyse(rows) {
       overflowMs: loop.reduce((a, r) => a + (r.rend?.overMs ?? 0), 0),
       minutes: loop.length, launches: new Set(rows.map((r) => r.launch)).size,
     },
-    worst: hitches.slice().sort((a, b) => b.ms - a.ms).slice(0, 10).map((h) => ({ ts: h.r.ts, kind: h.kind, ms: h.ms, cause: h.cause, view: screenOf(h), sessions: h.r.sessions })),
+    worst: hitches.slice().sort((a, b) => b.ms - a.ms).slice(0, 10).map((h) => ({ ts: h.r.ts, kind: h.kind, ms: h.ms, cause: h.cause, view: screenOf(h), sessions: h.r.sessions, sys: h.r.sys })),
     byCause: group((h) => h.cause).slice(0, 12),
     byScreen: group(screenOf).slice(0, 8),
     bySessions: group((h) => bucket(h.r.sessions ?? 0)),
     perHour: [...hours.values()].sort((a, b) => a.hour.localeCompare(b.hour)),
     memory: [...mem.values()].sort((a, b) => a.hour.localeCompare(b.hour)),
     startups,
-    build: buildKind(startups),
+    build: buildKind([...startups, ...copies.filter((c) => !startups.some((s) => s.launch === c.launch)).map((c) => ({ packaged: c.packaged, launch: c.launch }))]),
+    split: frozenSplit(rows),
+    busy: busyShare(hitches),
   };
 }
 
+
+/** Where the window's frozen time went: the app's code (blocking), the browser's style & layout, and the rest. */
+export function frozenSplit(rows) {
+  const f = rows.filter((r) => r.kind === 'frame');
+  if (!f.length) return null;
+  const d = f.reduce((a, r) => a + r.d, 0), b = f.reduce((a, r) => a + (r.b ?? 0), 0), sl = f.reduce((a, r) => a + (r.sl ?? 0) + (r.rd ?? 0), 0);
+  return { d, app: b, styleLayout: sl, other: Math.max(0, d - b - sl) };
+}
+
+/** Was the computer busy? `sys` (recorders from 2026-12-21) on hitches of 1 s+: pressure or load past the cores. */
+export const isBusy = (sys) => !!sys && ((sys.psi && (sys.psi.cpu >= 25 || sys.psi.mem >= 10 || sys.psi.io >= 25)) || (sys.load != null && sys.cores > 0 && sys.load >= sys.cores));
+export function busyShare(hitches) {
+  const withSys = hitches.filter((h) => h.r.sys);
+  if (!withSys.length) return null;
+  return { measured: withSys.length, busy: withSys.filter((h) => isBusy(h.r.sys)).length };
+}
+const sysText = (sys) => {
+  if (!sys) return '';
+  const p = sys.psi ? `waiting for processor ${sys.psi.cpu}% / memory ${sys.psi.mem}% / disk ${sys.psi.io}%` : '';
+  const l = sys.load != null ? `load ${sys.load} on ${sys.cores} cores` : '';
+  return `  {computer ${isBusy(sys) ? 'BUSY' : 'not busy'}: ${[l, p, `${sys.memFreeMB} MB free`].filter(Boolean).join(', ')}}`;
+};
 
 /** Why an engine stall happened, in words. WHY terminal-ack is special: it is simply the most frequent request the app
  *  handles (every chunk of terminal output is acknowledged), so "the last request was terminal-ack" says nothing about
@@ -384,11 +415,13 @@ export function render(a, bad) {
   o.push(`  ${t.freezes} screen freezes of 0.1 s or longer, and ${t.stalls} time(s) the app's engine stopped answering. Together: ${sec(t.frozenMs)} frozen.`);
   o.push(`  ${t.slowInputs} key presses/clicks took over 0.1 s to show a result.`);
   o.push(`  Smaller hiccups (0.05-0.1 s): ${t.mediumFrames} of them, ${sec(t.mediumFramesMs)} in all.`);
+  if (a.split) o.push(`  Of the screen-freeze time: ${pctOf(a.split.app, a.split.d)} the app's own code, ${pctOf(a.split.styleLayout, a.split.d)} the browser laying out the page, ${pctOf(a.split.other, a.split.d)} neither (drawing, waiting for graphics, or the computer was busy).`);
+  if (a.busy) o.push(`  The computer itself was busy during ${a.busy.busy} of ${a.busy.measured} hitch(es) of 1 s or more that recorded it.`);
   if (t.droppedDetail) o.push(`  (${t.droppedDetail} further hitches${t.overflowMs ? `, ${sec(t.overflowMs)} frozen,` : ''} were counted but not written out in detail, by design: detail is rate-limited per window; newer recorders reserve five extra slots for severe hitches.)`);
   o.push('');
   if (a.worst.length) {
     o.push('THE WORST ONES');
-    for (const w of a.worst) o.push(`  ${localTs(w.ts)}  ${sec(w.ms).padStart(7)}  ${w.kind === 'stall' ? 'engine stall' : w.kind === 'slow-input' ? 'slow input ' : 'freeze      '}  ${w.cause}  [${w.view}; ${w.sessions ?? '?'} session(s)]`);
+    for (const w of a.worst) o.push(`  ${localTs(w.ts)}  ${sec(w.ms).padStart(7)}  ${w.kind === 'stall' ? 'engine stall' : w.kind === 'slow-input' ? 'slow input ' : 'freeze      '}  ${w.cause}  [${w.view}; ${w.sessions ?? '?'} session(s)]${sysText(w.sys)}`);
     o.push('');
     o.push('WHAT CAUSED THEM (most frozen time first)');
     for (const g of a.byCause) o.push(`  ${sec(g.ms).padStart(7)} over ${String(g.count).padStart(3)}x (worst ${sec(g.worst)})  ${g.key}`);

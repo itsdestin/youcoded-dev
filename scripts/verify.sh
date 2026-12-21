@@ -39,6 +39,13 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# Checks step aside for the person using the computer (low CPU and disk priority, inherited by every test, build and
+# browser this starts). WHY: scripts/lib/background-priority.mjs. YC_FULL_PRIORITY=1 opts out.
+if [ "${YC_FULL_PRIORITY:-}" != "1" ] && [ "$(ps -o nice= -p $$ 2>/dev/null | tr -d ' ')" -lt 10 ] 2>/dev/null; then
+  renice -n 10 -p $$ >/dev/null 2>&1 || true
+  command -v ionice >/dev/null 2>&1 && ionice -c2 -n7 -p $$ >/dev/null 2>&1 || true
+fi
+
 TARGET=""
 FULL=0
 FINAL=0

@@ -3,6 +3,9 @@
 # writes the footage-review page for Destin.
 # Usage: bash scripts/promo/film.sh <worktree-or-path> [scene ...]
 set -euo pipefail
+# Recordings keep full priority: the shared screenshot engine otherwise steps aside (scripts/lib/background-priority.mjs),
+# and on a busy computer that could drop frames from a film.
+export YC_FULL_PRIORITY=1
 HERE="$(cd "$(dirname "$0")" && pwd)"; WS="$(cd "$HERE/../.." && pwd)"
 TARGET="${1:?worktree name or path}"; shift || true
 if [[ -d "$WS/worktrees/$TARGET/desktop" ]]; then TDIR="$WS/worktrees/$TARGET"
