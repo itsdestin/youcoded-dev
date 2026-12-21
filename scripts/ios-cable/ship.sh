@@ -2,8 +2,8 @@
 # ship.sh [run-id] — waits for the "iPhone cable copy" build on GitHub (the one for the app worktree's HEAD, or the
 # given run id), downloads it, unlocks it with the private phrase, installs it on the plugged-in test iPhone and
 # opens the app. Needs ~/.config/youcoded-dev/ios-cable.key (never print or commit it) and pymobiledevice3 (common.sh).
-# If that commit has no build yet, it asks GitHub for one (the branch must be pushed, and allowed by the `macos-signing`
-# environment); pass the run id to install an earlier build (made since 2026-12-16) after a later commit moved HEAD.
+# If that commit has no build yet, it asks GitHub for one (the branch must be pushed, and allowed by the `ios-test-builds`
+# environment, which takes any work branch); pass the run id to install an earlier build (made since 2026-12-16) after a later commit moved HEAD.
 set -u
 H=$(cd "$(dirname "$0")" && pwd); . "$H/common.sh"
 REPO=${REPO:-$(cd "$H/../../youcoded" && pwd)}
