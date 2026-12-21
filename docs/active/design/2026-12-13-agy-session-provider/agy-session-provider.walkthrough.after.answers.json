@@ -1,8 +1,8 @@
 {
  "deck": "agy-session-provider-walkthrough-after",
- "started": "2026-12-20T04:15:06.277Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-21T11:15:20.693Z",
+ "submitted": "2026-12-21T11:18:08Z",
+ "cur": 4,
  "answers": {
   "W-9": {
    "ok": {
@@ -15,9 +15,13 @@
     "r-order": true,
     "r-phone": true,
     "r-sync": true,
-    "r-cmdopen": true
+    "r-cmdopen": true,
+    "r-autonote": true
    },
-   "t": 1797740106300
+   "t": 1797851759704,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "youcoded"
   },
   "W-1": {
    "ok": {
@@ -33,9 +37,13 @@
     "testing": true,
     "always": true,
     "plugin": true,
-    "reuse": true
+    "reuse": true,
+    "skills": true
    },
-   "t": 1797740106300
+   "t": 1797851759704,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "youcoded"
   },
   "W-2a": {
    "ok": {
@@ -51,9 +59,14 @@
     "g-failed": true,
     "g-signout": true,
     "g-plugin": true,
-    "g-old": true
+    "g-old": true,
+    "g-notice-np": true,
+    "g-chat-install": true
    },
-   "t": 1797740106300
+   "t": 1797851774547,
+   "v": "yes",
+   "seconds": 3,
+   "theme": "youcoded"
   },
   "W-3a": {
    "ok": {
@@ -73,9 +86,13 @@
     "s-restart": true,
     "s-no-repeat": true,
     "s-folder": true,
-    "s-logs": true
+    "s-logs": true,
+    "s-phone": true
    },
-   "t": 1797740106300
+   "t": 1797851805936,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "youcoded"
   },
   "W-8": {
    "ok": {
@@ -91,13 +108,39 @@
     "f-left-stop": true,
     "f-timeout": true,
     "f-stuck": true,
-    "f-winwords": true
+    "f-winwords": true,
+    "f-g-notice": true,
+    "f-g-install": true,
+    "f-g-phone": true,
+    "f-g-auto": true,
+    "f-g-skills": true
    },
-   "t": 1797740106300
+   "t": 1797851886984,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "W-6": {
+   "results": {
+    "t-signin": "pass",
+    "t-signin-note": "pass",
+    "t-never": "pass"
+   },
+   "v": "other",
+   "t": 1797851886984,
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 20,
+   "theme": "youcoded",
+   "t": 1797851886984
   }
  },
  "built": {
-  "at": "2026-12-20T04:15:05Z",
+  "at": "2026-12-20T04:15:55Z",
   "branch": "session/agy-provider-mapping",
   "commit": "fcc105f8f0b8add34e7c8db571fb6bb389f438ac",
   "spec_sha256": "64b5039d229743545e4e14acb60fef3b0c7132e7d68d4e940811722b1c81e433",
