@@ -11,13 +11,19 @@
 # does not need all of them. This runs `vitest related` on the files you
 # actually touched, which is the difference between ~10s and ~2min per loop.
 #
-# Usage:
-#   bash scripts/verify.sh                      # main youcoded checkout, changed files only
-#   bash scripts/verify.sh glyph-atlas          # a worktree under worktrees/
-#   bash scripts/verify.sh /path/to/checkout    # any dir containing desktop/
-#   bash scripts/verify.sh --full               # whole test suite regardless of the diff
-#   bash scripts/verify.sh --base origin/master # compare against a different ref
-#   bash scripts/verify.sh --dry-run            # print the resolved plan, run nothing
+# Usage (add a checkout at the end: a path holding desktop/, or a worktree name):
+#   bash scripts/verify.sh                      # WHILE WORKING: quick checks + related tests
+#   bash scripts/verify.sh --screens a,b/c      # … plus the screens you are changing
+#   bash scripts/verify.sh --retry-failed       # … plus only what the last run here failed
+#   bash scripts/verify.sh --final              # BEFORE MERGING, once, on the committed, pushed code:
+#                                               #   all screens, click paths, and GitHub's full tests
+#   bash scripts/verify.sh --final --full       # the same with the full tests run here (GitHub is down)
+#   --fresh ignores saved passes · --base <ref> compares elsewhere · --dry-run prints the plan
+# Exit: 0 passed · 1 failed · 3 NOT FINISHED (nothing proven: waiting on GitHub, overloaded, not committed)
+# Run --final and --full in the background: they may wait their turn (one heavy check at a time).
+#
+# WHY two modes (2026-12-19, docs/active/plans/2026-12-19-lighter-checks.md): every run used to open
+# all ~800 screens and often the whole suite; several sessions at once overloaded the computer.
 #
 # SCOPE, stated rather than implied — this covers youcoded/desktop ONLY:
 #   * Android (./gradlew test) is NOT run. 18 Kotlin test files, no changed-file
@@ -35,15 +41,23 @@ ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
 TARGET=""
 FULL=0
+FINAL=0
+RETRY=0
+FRESH=()
+SCREEN_NAMES=()
 DRY=0
 BASE=""
 
 while [[ $# -gt 0 ]]; do
   case "$1" in
     --full) FULL=1; shift ;;
+    --final) FINAL=1; shift ;;
+    --retry-failed) RETRY=1; shift ;;
+    --fresh) FRESH=(--fresh); shift ;;
+    --screens) IFS=', ' read -r -a SCREEN_NAMES <<<"${2:-}"; [[ ${#SCREEN_NAMES[@]} -gt 0 ]] || { echo "error: --screens needs names (node scripts/shoot/shoot.mjs --list)" >&2; exit 2; }; shift 2 ;;
     --dry-run) DRY=1; shift ;;
     --base) BASE="${2:-}"; shift 2 ;;
-    -h|--help) sed -n '2,30p' "${BASH_SOURCE[0]}" | sed 's/^# \?//'; exit 0 ;;
+    -h|--help) sed -n '2,32p' "${BASH_SOURCE[0]}" | sed 's/^# \?//'; exit 0 ;;
     -*) echo "error: unknown flag '$1'" >&2; exit 2 ;;
     *) TARGET="$1"; shift ;;
   esac
@@ -131,6 +145,16 @@ if [[ -z "$BASE" ]]; then
   fi
 fi
 
+if [[ $FINAL -eq 1 && $RETRY -eq 1 ]]; then echo "error: --final always checks everything; use --retry-failed while fixing" >&2; exit 2; fi
+if [[ $FINAL -eq 1 && $DRY -eq 0 ]]; then
+  git -C "$CHECKOUT" fetch -q origin 2>/dev/null || echo "NOTE  could not reach GitHub to refresh $BASE"
+  LOCAL_FLAG=(); [[ $FULL -eq 1 ]] && LOCAL_FLAG=(--local)
+  if ! WHY_NOT="$(node "$ROOT/scripts/lib/verify-final.mjs" ready "$CHECKOUT" "$BASE" "${LOCAL_FLAG[@]}" 2>&1)"; then
+    echo "NOT FINISHED — the final check has not run:"; echo "$WHY_NOT"; exit 3
+  fi
+  FINAL_SHA="$(git -C "$CHECKOUT" rev-parse HEAD)"
+fi
+
 # ---------- what changed ----------
 #
 # Three sources, because a branch mid-work has changes in all three states and
@@ -164,14 +188,16 @@ fi
 # Files whose change invalidates the affected-test mapping itself. `vitest
 # related` walks the import graph from a source file; it cannot know that
 # editing vitest.config.ts or a shared mock changes the meaning of every test.
-# Touch one of these and the only honest answer is the full suite.
+# Touch one of these and the only honest answer is the full suite — which GitHub runs on every
+# proposed change, so while working this only says so (2026-12-19: one package.json edit used to
+# make every later run on that branch a full one).
 BROAD_RE='^desktop/(vitest\.config\.ts|vite\.config\.ts|tsconfig\.json|package(-lock)?\.json|tests/(global-setup|setup-dom)\.ts|tests/__mocks__/)'
 
 RUN_FULL=$FULL
 BROAD_HIT=""
 if [[ $RUN_FULL -eq 0 ]]; then
   for f in "${CHANGED[@]:-}"; do
-    if [[ "$f" =~ $BROAD_RE ]]; then RUN_FULL=1; BROAD_HIT="$f"; break; fi
+    if [[ "$f" =~ $BROAD_RE ]]; then BROAD_HIT="$f"; break; fi
   done
 fi
 
@@ -201,6 +227,16 @@ for f in "${GONE_OR_DATA[@]:-}"; do
   # when it is long enough not to match half the suite ("index", "main").
   base=$(basename "$f"); stem=${base%.*}; pats=(-e "$base"); (( ${#stem} >= 8 )) && pats+=(-e "$stem")
   while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF "${pats[@]}" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
+done
+# A source file a test READS AS TEXT (fs.readFileSync of 'src/main/bootstrap.ts', then runs or scans it) is not in the
+# test's import graph, so `vitest related` never picks the test. WHY (2026-11-30): a bootstrap.ts change passed here
+# while keychain-launch.test.ts, which reads bootstrap.ts that way, went red on CI. Matches "<dir>/<file>" (e.g.
+# "main/bootstrap.ts") or a join's "'main', 'bootstrap.ts'" in either quote style, so a bare name like "index.ts" selects nothing extra.
+for f in "${CHANGED[@]:-}"; do
+  [[ "$f" =~ ^desktop/src/.*\.(ts|tsx)$ ]] || continue
+  frag="$(basename "$(dirname "$f")")/$(basename "$f")"
+  while IFS= read -r t; do [[ -n "$t" ]] && DATA_TESTS+=("$t"); done < <(cd "$DESKTOP" && grep -rlF -e "$frag" -e "'$(basename "$(dirname "$f")")', '$(basename "$f")'" \
+    -e "\"$(basename "$(dirname "$f")")\", \"$(basename "$f")\"" tests --include='*.test.ts' --include='*.test.tsx' 2>/dev/null || true)
 done
 if [[ ${#DATA_TESTS[@]} -gt 0 ]]; then
   mapfile -t DATA_TESTS < <(printf '%s\n' "${DATA_TESTS[@]}" | sort -u)
@@ -264,17 +300,60 @@ if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
   REL+=("${SCANNERS[@]:-}")
 fi
 
+# Performance traps, on every related run. WHY (perf plan 2026-11-27, Phase 4): a per-event folder walk shipped three
+# times in three different files (youcoded#803, #808 and the record's live source); each lives OUTSIDE the trap's
+# import graph often enough (ipc-handlers.ts, transcript watchers) that `vitest related` would skip the test that
+# catches it. create-runtime.test.ts counts folder listings while chats stream; main-blocking-calls.test.ts is the
+# blocking-call ratchet. Together ~1.5 s.
+PERF_TRAPS=(tests/create-runtime.test.ts tests/main-blocking-calls.test.ts)
+if [[ $RUN_FULL -eq 0 && ${#REL[@]} -gt 0 ]]; then
+  for t in "${PERF_TRAPS[@]}"; do [[ -f "$DESKTOP/$t" ]] && REL+=("$t"); done
+fi
+
 # ---------- run the checks, in parallel ----------
 #
 # tsc, vitest, knip and eslint are independent and each takes tens of seconds,
 # so they run concurrently into separate logs and are reported in a fixed order
 # afterwards. Interleaving their stdout would make the output unreadable.
 LOGDIR="$(mktemp -d)"
+
+# Anything that can change what a screen shows. Deliberately wide, because an unneeded
+# screen check now costs seconds: an identical built app reuses its saved pass.
+# So: everything under desktop/ except tests (click paths do count) and documents. A list of "renderer" files
+# missed real inputs (the app's pages import a few src/main files; postcss.config.js), and a miss here would
+# record a final pass for screens nobody opened.
+SCREEN_RE='^desktop/(tests/journeys/|([^t]|t[^e]|te[^s]|tes[^t]|test[^s]|tests[^/]).*)'
+SCREENS_CHANGED=0
+# Deleted files too: removing a screen's registration or a component is as able to break a screen as editing it.
+printf '%s\n' "${CHANGED[@]:-}" "${GONE_OR_DATA[@]:-}" | grep -E "$SCREEN_RE" | grep -v '\.md$' >/dev/null && SCREENS_CHANGED=1
+# Documents only: GitHub runs no tests for such a change, and that is right.
+DOCS_ONLY=()
+[[ ${#CHANGED[@]} -eq 0 && ${#GONE_OR_DATA[@]} -eq 0 && ${#OUTSIDE[@]} -gt 0 ]] && ! printf '%s\n' "${OUTSIDE[@]}" | grep -v '^docs/' >/dev/null && DOCS_ONLY=(--docs-only)
+
+# --retry-failed: what the last run of THIS checkout failed, from the list it left beside its logs.
+RETRY_TESTS=(); RETRY_JOURNEYS=(); RETRY_ALL=" "
+if [[ $RETRY -eq 1 ]]; then
+  LAST=""
+  while IFS= read -r d; do [[ "$(cat "$d/checkout" 2>/dev/null)" == "$CHECKOUT" ]] && { LAST="$d"; break; }; done < <(ls -1dt "$ROOT"/scratch/verify-*/ 2>/dev/null)
+  if [[ -z "$LAST" ]]; then echo "error: no earlier run of $CHECKOUT to retry — run verify.sh first" >&2; exit 2; fi
+  while IFS=$'\t' read -r kind name; do
+    # "*" = that check failed or gave no result without naming anything, so all of it runs again.
+    [[ "$kind $name" == 'tests *full' ]] && { RUN_FULL=1; RETRY_ALL+="tests "; continue; }
+    [[ "$name" == '*' ]] && { RETRY_ALL+="$kind "; continue; }
+    case "$kind" in tests) RETRY_TESTS+=("$name") ;; screens) SCREEN_NAMES+=("$name") ;; journeys) RETRY_JOURNEYS+=("$name") ;; esac
+  done < <(cat "${LAST%/}/failed.tsv" 2>/dev/null)
+  if [[ "$RETRY_ALL" == *" tests "* ]]; then RETRY_TESTS=(); else REL=("${RETRY_TESTS[@]}"); fi
+  echo "retrying from ${LAST%/}: ${#RETRY_TESTS[@]} test file(s), ${#SCREEN_NAMES[@]} screen(s), ${#RETRY_JOURNEYS[@]} click path(s)$([[ "$RETRY_ALL" != ' ' ]] && echo "; in full:$RETRY_ALL"); quick checks always run"
+fi
 # The machine's load when the checks start and when they end, said in the summary.
 # WHY (close-session friction, proposal 18): a load failure read as a code failure until someone
 # thought to check how busy the machine was (load 36–49 on 32 threads in that round).
 load_now() { awk '{print $1}' /proc/loadavg 2>/dev/null || echo '?'; }
 THREADS="$(nproc 2>/dev/null || echo '?')"
+# Related tests take a quarter of the computer, not all of it. WHY (2026-12-19): vitest starts one worker per
+# thread, so three sessions' related tests alone asked for 96 threads of 32. The full suite gets every
+# thread, because it runs alone (it waits its turn).
+WORKERS=4; [[ "$THREADS" =~ ^[0-9]+$ ]] && WORKERS=$(( THREADS / 4 > 2 ? THREADS / 4 : 2 ))
 LOAD_START="$(load_now)"
 # Kept ONLY on a green run. A failing run moves its logs somewhere durable
 # below, because the transcript tail is 25 lines and a flake is unreportable
@@ -283,22 +362,33 @@ LOAD_START="$(load_now)"
 trap 'rm -rf "$LOGDIR"' EXIT
 
 declare -A PID LABEL
+# Cut off (a timeout, a closed session)? Stop the checks too. WHY (2026-12-19): they used to carry on
+# unseen — a screen check left running after an outage was a large part of one overload.
+# The whole family, listed before anything is signalled: npx and bash start helpers that do not stop
+# when their parent does (a code scan of this session's outlived its run by minutes).
+family() { local p; for p in "$@"; do echo "$p"; family $(pgrep -P "$p" 2>/dev/null); done; }
+stop_all() { local all=(); [[ ${#PID[@]} -gt 0 ]] && all=($(family "${PID[@]}")); [[ ${#all[@]} -gt 0 ]] && kill "${all[@]}" 2>/dev/null; exit "$1"; }
+trap 'stop_all 143' TERM; trap 'stop_all 130' INT; trap 'stop_all 129' HUP
 start() { # start <key> <label> <cmd...>
   local key="$1" label="$2"; shift 2
   LABEL[$key]="$label"
-  ( cd "$DESKTOP" && "$@" ) >"$LOGDIR/$key.log" 2>&1 &
+  ( cd "$DESKTOP" && exec "$@" ) >"$LOGDIR/$key.log" 2>&1 &
   PID[$key]=$!
 }
 
 echo "verify: $CHECKOUT (base $BASE)"
 if [[ $FULL -eq 1 ]]; then
   echo "  tests: FULL suite (--full)"
-elif [[ -n "$BROAD_HIT" ]]; then
-  echo "  tests: FULL suite (test infra changed: $BROAD_HIT)"
 elif [[ ${#REL[@]} -eq 0 ]]; then
   echo "  tests: none — no changed TS/JS files under desktop/"
 else
   echo "  tests: related to ${#CHANGED[@]} changed file(s) + ${#SCANNERS[@]} source-scanning guards${DATA_TESTS:+ + ${#DATA_TESTS[@]} naming a changed/deleted data file}${OUTSIDE_TESTS:+ + ${#OUTSIDE_TESTS[@]} reading a changed file outside desktop/}"
+fi
+[[ -n "$BROAD_HIT" && $FULL -eq 0 ]] && echo "  NOTE: $BROAD_HIT can affect every test. Related tests run here; GitHub runs the full suite."
+if [[ $FINAL -eq 1 ]]; then
+  echo "  mode: FINAL — $([[ $SCREENS_CHANGED -eq 1 ]] && echo 'all screens and click paths' || echo 'no screens: nothing this branch changed can affect one'); full tests $([[ $FULL -eq 1 ]] && echo 'here' || echo 'on GitHub')"
+else
+  echo "  mode: working — left for --final: $([[ $SCREENS_CHANGED -eq 1 ]] && echo 'opening every screen, click paths, ')the full test suite on GitHub"
 fi
 echo ""
 
@@ -317,11 +407,16 @@ if [[ $DRY -eq 1 ]]; then
   if [[ $RUN_FULL -eq 1 ]]; then
     echo "  npx vitest run"
   elif [[ ${#REL[@]} -gt 0 ]]; then
-    printf '  npx vitest related --run%s\n' "$(printf ' %s' "${REL[@]}")"
+    printf '  npx vitest %s --run --maxWorkers=%s%s\n' "$([[ ${#RETRY_TESTS[@]} -gt 0 ]] && echo run || echo related)" "$WORKERS" "$(printf ' %s' "${REL[@]}")"
   fi
+  [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]] && echo "  node scripts/hygiene-check.mjs (stale notes)"
   echo "  bash $ROOT/scripts/ast-grep/check.sh $DESKTOP/src"
-  printf '%s\n' "${CHANGED[@]:-}" | grep '^desktop/src/renderer/' >/dev/null && echo "  node $ROOT/scripts/shoot/shoot.mjs --check (renderer changed)"
-  printf '%s\n' "${CHANGED[@]:-}" | grep -E '^desktop/(src/renderer/|tests/journeys/)' >/dev/null && echo "  node $ROOT/scripts/shoot/journeys.mjs (renderer or journeys changed)"
+  [[ ${#SCREEN_NAMES[@]} -gt 0 && $FINAL -eq 0 ]] && echo "  node $ROOT/scripts/shoot/shoot.mjs --check ${SCREEN_NAMES[*]}"
+  if [[ $FINAL -eq 1 ]]; then
+    [[ $SCREENS_CHANGED -eq 1 ]] && echo "  node $ROOT/scripts/shoot/shoot.mjs --check (every screen)"
+    [[ $SCREENS_CHANGED -eq 1 ]] && echo "  node $ROOT/scripts/shoot/journeys.mjs (click paths)"
+    [[ $FULL -eq 0 ]] && echo "  GitHub's full test result for this commit"
+  fi
   exit 0
 fi
 
@@ -358,9 +453,11 @@ if grep -q '"lint:design"' "$DESKTOP/package.json"; then
 fi
 
 if [[ $RUN_FULL -eq 1 ]]; then
-  start tests "tests (full suite)" npx vitest run
+  start tests "tests (full suite, here)" node "$ROOT/scripts/lib/heavy-line.mjs" run --label "full tests" -- npx vitest run
+elif [[ ${#RETRY_TESTS[@]} -gt 0 ]]; then
+  start tests "tests (only what failed last time)" npx vitest run --maxWorkers="$WORKERS" "${REL[@]}"
 elif [[ ${#REL[@]} -gt 0 ]]; then
-  start tests "tests (related)" npx vitest related --run "${REL[@]}"
+  start tests "tests (related)" npx vitest related --run --maxWorkers="$WORKERS" "${REL[@]}"
 fi
 
 # ast-grep runs against the checkout being verified, NOT the main one — a
@@ -372,6 +469,13 @@ fi
 if [[ -f "$DESKTOP/scripts/silent-catch-check.mjs" ]]; then
   start silentcatch "silent catches (R-1 frozen list)" node scripts/silent-catch-check.mjs "$DESKTOP/src"
 fi
+# Stale-notes check (hygiene audit 2026-12-09): a file path or "Pinned by <test>" named in a code comment, a dead
+# markdown link or backticked path in the app repo's docs, and a hook script that reads a ~/.claude file nothing
+# writes must each resolve. Exceptions live in desktop/scripts/hygiene-allowlist.json, each with a reason.
+# Skipped on a checkout that predates the script.
+if [[ -f "$DESKTOP/scripts/hygiene-check.mjs" ]]; then
+  start hygiene "stale notes (comment paths, md links, hook files)" node scripts/hygiene-check.mjs
+fi
 start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" "$DESKTOP/src"
 
 # Screens: open every screen in the list once, in the photo-only build, and fail
@@ -380,10 +484,20 @@ start invariants "invariants (ast-grep)" bash "$ROOT/scripts/ast-grep/check.sh" 
 # builds the app and starts browsers (~5 s for Settings, measured 2026-09-25).
 # It compares no pictures, so run-to-run image differences cannot fail it.
 # Skipped, not failed, without Chrome or on a checkout older than the screen list.
-if [[ -f "$DESKTOP/src/renderer/dev/workbench/screens/index.ts" ]] \
-  && printf '%s\n' "${CHANGED[@]:-}" | grep '^desktop/src/renderer/' >/dev/null \
-  && command -v google-chrome-stable >/dev/null 2>&1; then
-  start screens "screens open (shoot --check)" node "$ROOT/scripts/shoot/shoot.mjs" --check --worktree "$CHECKOUT" --out "$LOGDIR/shoot"
+# Only in --final (or for the screens named with --screens): see the two modes at the top.
+HAVE_SCREENS=0
+[[ -f "$DESKTOP/src/renderer/dev/workbench/screens/index.ts" ]] && command -v google-chrome-stable >/dev/null 2>&1 && HAVE_SCREENS=1
+WANT_SCREENS=""
+if [[ $FINAL -eq 1 ]]; then [[ $SCREENS_CHANGED -eq 1 ]] && WANT_SCREENS=all
+elif [[ "$RETRY_ALL" == *" screens "* ]]; then WANT_SCREENS=all
+elif [[ ${#SCREEN_NAMES[@]} -gt 0 ]]; then WANT_SCREENS=named; fi
+if [[ -n "$WANT_SCREENS" && $HAVE_SCREENS -eq 0 ]]; then
+  # Was a silent skip; an answer must never hide a check it could not do.
+  start screens "screens open (shoot --check)" bash -c 'echo "cannot check screens here: Chrome, or the list of screens in this checkout, is missing"; exit 3'
+elif [[ "$WANT_SCREENS" == all ]]; then
+  start screens "every screen opens (shoot --check)" node "$ROOT/scripts/shoot/shoot.mjs" --check "${FRESH[@]}" --worktree "$CHECKOUT" --out "$LOGDIR/shoot"
+elif [[ "$WANT_SCREENS" == named ]]; then
+  start screens "named screens open (${#SCREEN_NAMES[@]}, NOT every screen)" node "$ROOT/scripts/shoot/shoot.mjs" --check "${SCREEN_NAMES[@]}" --worktree "$CHECKOUT" --out "$LOGDIR/shoot"
 fi
 
 # Journeys: the saved paths through the app (desktop/tests/journeys/) — first conversation,
@@ -392,9 +506,17 @@ fi
 # (Destin, 2026-09-26, choosing this over a manual list). ~8 s. A renamed button fails one with
 # the step and label named; fix that line in the journey in the same change.
 if [[ -d "$DESKTOP/tests/journeys" ]] \
-  && printf '%s\n' "${CHANGED[@]:-}" | grep -E '^desktop/(src/renderer/|tests/journeys/)' >/dev/null \
-  && command -v google-chrome-stable >/dev/null 2>&1; then
-  start journeys "journeys (click paths)" node "$ROOT/scripts/shoot/journeys.mjs" --worktree "$CHECKOUT"
+  && [[ ( $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ) || ${#RETRY_JOURNEYS[@]} -gt 0 || "$RETRY_ALL" == *" journeys "* ]] \
+  && ! command -v google-chrome-stable >/dev/null 2>&1; then
+  start journeys "journeys (click paths)" bash -c 'echo "cannot try the click paths here: Chrome is missing"; exit 75'
+elif [[ -d "$DESKTOP/tests/journeys" ]] \
+  && [[ ( $FINAL -eq 1 && $SCREENS_CHANGED -eq 1 ) || ${#RETRY_JOURNEYS[@]} -gt 0 || "$RETRY_ALL" == *" journeys "* ]]; then
+  start journeys "journeys (click paths)" node "$ROOT/scripts/shoot/journeys.mjs" "${RETRY_JOURNEYS[@]}" "${FRESH[@]}" --worktree "$CHECKOUT"
+fi
+
+# GitHub's full test run for exactly this commit, read while the screens are checked.
+if [[ $FINAL -eq 1 && $FULL -eq 0 ]]; then
+  start github "full tests on GitHub" node "$ROOT/scripts/lib/verify-final.mjs" github "$CHECKOUT" "${DOCS_ONLY[@]}"
 fi
 
 # Every check's full log is kept, passing or failing, in one folder named on the FAIL line itself.
@@ -413,14 +535,35 @@ if [[ -n "$KEEP" ]]; then
   done
 fi
 
+[[ -n "$KEEP" ]] && { printf '%s' "$CHECKOUT" >"$KEEP/checkout"; : >"$KEEP/failed.tsv"; }
+
+# What --retry-failed repeats when a check named nothing: exactly what that check was asked to do, no more.
+whole() {
+  if [[ "$1" == screens && "$WANT_SCREENS" == named ]]; then printf 'screens\t%s\n' "${SCREEN_NAMES[@]}"
+  elif [[ "$1" == journeys && ${#RETRY_JOURNEYS[@]} -gt 0 ]]; then printf 'journeys\t%s\n' "${RETRY_JOURNEYS[@]}"
+  elif [[ "$1" == tests && $RUN_FULL -eq 1 ]]; then printf 'tests\t*full\n'
+  elif [[ "$1" == tests && ${#RETRY_TESTS[@]} -gt 0 ]]; then printf 'tests\t%s\n' "${RETRY_TESTS[@]}"
+  else printf '%s\t*\n' "$1"; fi
+}
 FAILED=0
+UNPROVEN=0
 FAILED_KEYS=()
-for key in types testtypes tests knip lint design invariants silentcatch screens journeys; do
+# Quick checks first: they are ready while a heavy one may still be waiting its turn.
+for key in types testtypes knip lint design invariants silentcatch hygiene tests journeys screens github; do
   [[ -n "${PID[$key]:-}" ]] || continue
+  # Say who is ahead while a heavy check waits; its own log is not shown until it ends.
+  case "$key" in tests|journeys|screens) tail -n +1 -s 2 -f --pid="${PID[$key]}" "$LOGDIR/$key.log" 2>/dev/null | grep --line-buffered '^\[line\]' & ;; esac
   wait "${PID[$key]}"; rc=$?
+  unset "PID[$key]"   # finished: its number may be reused, so a later cut-off must not signal it
   [[ -n "$KEEP" ]] && cp "$LOGDIR/$key.log" "$KEEP/$key.log" 2>/dev/null
   if [[ $rc -eq 0 ]]; then
     printf 'PASS  %s\n' "${LABEL[$key]}"
+    case "$key" in screens|journeys) grep '^REUSED' "$LOGDIR/$key.log" | sed 's/^/      /' ;; github) sed 's/^/      /' "$LOGDIR/$key.log" ;; esac
+  elif [[ ( $rc -eq 3 && $key =~ ^(github|screens)$ ) || ( $rc -eq 75 && $key =~ ^(tests|screens|journeys)$ ) ]]; then
+    # Neither a pass nor a fault in the code: overloaded, stopped, or GitHub has no answer yet.
+    UNPROVEN=$((UNPROVEN + 1))
+    [[ -n "$KEEP" && "$key" != github ]] && whole "$key" >>"$KEEP/failed.tsv"
+    printf 'NO RESULT  %s\n' "${LABEL[$key]}"; tail -4 "$LOGDIR/$key.log" | sed 's/^/      /'
   else
     FAILED=$((FAILED + 1))
     printf 'FAIL  %s%s\n' "${LABEL[$key]}" "${KEEP:+  — full log: $KEEP/$key.log}"
@@ -428,13 +571,19 @@ for key in types testtypes tests knip lint design invariants silentcatch screens
     # without dumping a full suite run into the transcript.
     sed 's/^/      /' "$LOGDIR/$key.log" | tail -25
     FAILED_KEYS+=("$key")
+    case "$key" in tests) what=files ;; screens|journeys) what=$key ;; *) what="" ;; esac
+    if [[ -n "$KEEP" && -n "$what" ]]; then
+      names="$(node "$ROOT/scripts/lib/verify-rerun.mjs" "$what" "$LOGDIR/$key.log" 2>/dev/null | sed '/^$/d')"
+      # A crash names nothing: "*" makes --retry-failed run the whole check, not quietly skip it.
+      { [[ -n "$names" ]] && printf '%s\n' "$names" | sed "s#^#$key\t#" || whole "$key"; } >>"$KEEP/failed.tsv"
+    fi
     # A failed test run: rerun just its failed files, alone, and say what that showed
     # (scripts/lib/verify-rerun.mjs). The check stays FAILED either way.
     if [[ $key == tests ]]; then
       mapfile -t RERUN < <(node "$ROOT/scripts/lib/verify-rerun.mjs" files "$LOGDIR/tests.log" 2>/dev/null)
       if [[ ${#RERUN[@]} -gt 0 && ${#RERUN[@]} -le 20 ]]; then
         echo "      rerunning the ${#RERUN[@]} failed file(s) alone (load now $(load_now) on $THREADS threads)…"
-        ( cd "$DESKTOP" && npx vitest run "${RERUN[@]}" ) >"$LOGDIR/tests-alone.log" 2>&1
+        ( cd "$DESKTOP" && npx vitest run --maxWorkers="$WORKERS" "${RERUN[@]}" ) >"$LOGDIR/tests-alone.log" 2>&1
         [[ -n "$KEEP" ]] && cp "$LOGDIR/tests-alone.log" "$KEEP/tests-alone.log" 2>/dev/null
         node "$ROOT/scripts/lib/verify-rerun.mjs" verdict "$LOGDIR/tests.log" "$LOGDIR/tests-alone.log" | sed 's/^/      /'
       fi
@@ -450,12 +599,23 @@ fi
 
 echo ""
 echo "machine load: $LOAD_START at the start, $(load_now) at the end, on $THREADS threads (1-minute load average)"
-if [[ $FAILED -eq 0 ]]; then
-  echo "OK — all checks passed."
+if [[ $FAILED -eq 0 && $UNPROVEN -gt 0 ]]; then
+  echo "NOT FINISHED — nothing failed, but $UNPROVEN check(s) gave no result. This is not a pass; run the same command again."
+  exit 3
+elif [[ $FAILED -eq 0 && $FINAL -eq 1 ]]; then
+  # The code must still be what was checked: an edit or commit made meanwhile was not covered.
+  if [[ "$(git -C "$CHECKOUT" rev-parse HEAD)" != "$FINAL_SHA" || -n "$(git -C "$CHECKOUT" status --porcelain)" ]]; then
+    echo "NOT FINISHED — the code changed while it was being checked. Commit, push and run --final again."; exit 3
+  fi
+  node "$ROOT/scripts/lib/check-passes.mjs" record final "$FINAL_SHA"
+  echo "FINAL PASS — commit ${FINAL_SHA:0:9} passed everything. A new commit needs a new final check."
+  echo "   Not covered: Android beyond GitHub's own checks, marketplace worker."
+elif [[ $FAILED -eq 0 ]]; then
+  echo "OK — the working checks passed. Before merging: commit, push, open a draft PR, then verify.sh --final."
   [[ $RUN_FULL -eq 0 && ${#REL[@]} -eq 0 ]] && echo "   NOTE: no test ran. Nothing changed under desktop/."
   echo "   Not covered: Android (./gradlew test), marketplace worker."
 else
-  echo "$FAILED check(s) failed."
+  echo "$FAILED check(s) failed. After the fix, verify.sh --retry-failed repeats only what failed."
   # WHY: this is the one moment every session is guaranteed to see a failing
   # test, and running a script loads no path-scoped rule. Destin's standing
   # rule (2026-09-17): fix failing/flaky tests on sight, never file them.

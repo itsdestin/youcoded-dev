@@ -15,7 +15,7 @@ work: session/release-1-3-2, session/29-beta-counter-reset, session/29-ci-fastpa
 Progress
 Done: Destin, 2026-11-10: test-speed experiments dropped. The two app changes that existed only on his computer were backed up (branch session/29-ci-fastpaths in the app repo, commits 6ad3d2b87 and a85342b9a); PR #272 closed; the 29-ci-fastpaths work folder removed. Both session/29-ci-fastpaths branches stay on GitHub as the backup.
 Next: Nothing for the experiments. The card's other ideas (a nightly rehearsal build; running one test file on one system) are still unbuilt.
-Blocked: 
+Blocked: Android unit tests (and any Gradle build) stop at :app:buildRuntimeDebug: 'Redistribution gate: busybox-binsh 1.37.0-r32 differs from alpine-lock.json (1.37.0-r31); run app/runtime/update-pins.py and test on a phone' — seen 2026-12-07 in #333; needs a pin refresh plus an on-phone test.
 
 Chats
 - 2026-10-22 session/29-hotfix-lane: chat started

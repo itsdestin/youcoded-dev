@@ -1,0 +1,63 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T00:46:17.738Z",
+ "submitted": "2026-12-11T00:48:15Z",
+ "cur": 0,
+ "answers": {
+  "Q-7": {
+   "marks": [
+    {
+     "pic": "option rows",
+     "x": 30.1,
+     "y": 16.6,
+     "w": 61.3,
+     "h": 13.9,
+     "text": "i hate all of these. look at how much empty dead space you introduced."
+    }
+   ],
+   "v": "other",
+   "t": 1796950094846,
+   "note": "there are definitely better/more intuitive ways to organize this",
+   "seconds": 59,
+   "theme": "golden-sunbreak"
+  },
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true,
+    "phone": true,
+    "explain": true
+   },
+   "t": 1796950094846,
+   "v": "yes",
+   "seconds": 59,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-11T00:23:53Z",
+  "branch": "session/context-popup-polish",
+  "commit": "fb93b8dfb0295e35f002df670608b1158381740e",
+  "spec_sha256": "45f91c3078078d01afc09e1e99a886cb1b9a3a78b3ba1535d8cb5522feb9b9da",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ }
+}

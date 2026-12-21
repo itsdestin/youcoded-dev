@@ -1,0 +1,63 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-01T22:36:38.309Z",
+ "submitted": "2026-12-01T22:39:23Z",
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "note": "think the dots need to move very very slightly to the right, and also move up a bit more so they're tighter with the text above. then the space between the 3-line menu and the session name needs to be greatly reduced so they appear more like a single unit/button.",
+   "t": 1796164762229,
+   "v": "no",
+   "seconds": 33,
+   "theme": "halftone-dimension"
+  },
+  "D-2": {
+   "note": " no. review the design guide. no horizonatal lines allowed. also i think setting should be at the righthand side",
+   "t": 1796164762229,
+   "v": "no",
+   "seconds": 33,
+   "theme": "halftone-dimension"
+  },
+  "D-4": {
+   "v": "pick",
+   "pick": "fade-out",
+   "t": 1796164762229,
+   "seconds": 33,
+   "theme": "halftone-dimension"
+  },
+  "D-5": {
+   "v": "pick",
+   "pick": "tile-only",
+   "t": 1796164762229,
+   "seconds": 33,
+   "theme": "halftone-dimension"
+  }
+ },
+ "built": {
+  "at": "2026-11-28T11:19:11Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "cba734af5be5a3c3fbe6fc932dedef62f07f31fd",
+  "spec_sha256": "1debc5877d11215753bfb2daba70bc5fcfcd801b2bdca0a871262466e21262c9",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5"
+  ]
+ }
+}

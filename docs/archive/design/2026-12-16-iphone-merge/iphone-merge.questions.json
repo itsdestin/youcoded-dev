@@ -1,0 +1,227 @@
+{
+  "title": "iPhone: decisions before the merge",
+  "key": "iphone-merge-questions",
+  "out": "iphone-merge.questions.html",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "steps": [
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Public website",
+      "path": "youcoded.ai, the iPhone popup you just edited",
+      "headline": "When should the website's iPhone popup go live?",
+      "today": "Your edited popup is finished but not public. Its button opens Apple's page for joining the test version of the app.",
+      "checked": "Compared the approved build's date with this week's changes on 16 December.",
+      "problem": "The link sends strangers to the newest build Apple approved. That build is older than this week's fixes, including the one for setups that stop when the phone locks.",
+      "proposal": "Choose whether the popup waits for a build with those fixes.",
+      "options": [
+        {
+          "id": "after-build",
+          "label": "After the next build",
+          "pros": [
+            "New people get the setup fix on their first try.",
+            "A failed first setup is what stopped one of your testers."
+          ],
+          "cons": [
+            "Waits for the merge, a new build and possibly another Apple check."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "now",
+          "label": "Now",
+          "pros": [
+            "People can join today."
+          ],
+          "cons": [
+            "Claude Code setup can still fail if their phone locks during the download."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "iPhone chats",
+      "path": "Any chat on an iPhone while the assistant is working",
+      "headline": "Should the iPhone screen stay on while the assistant is replying?",
+      "today": "The iPhone locks on its own schedule, even in the middle of a reply. First-time setup now keeps the screen on; replies do not.",
+      "checked": "Read from the app's code on 16 December; not timed on a phone.",
+      "problem": "When the phone locks, iOS pauses the app soon after. A long reply can stop partway, and you find it unfinished when you come back.",
+      "proposal": "The app can keep the screen on only while a reply is being written, then let the phone lock normally.",
+      "options": [
+        {
+          "id": "on",
+          "label": "Stay on while replying",
+          "pros": [
+            "Long replies finish while the phone sits on a table.",
+            "The phone locks normally once the reply ends."
+          ],
+          "cons": [
+            "Uses more battery during long work.",
+            "Pressing the side button still locks the phone and can cut the reply off."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "leave",
+          "label": "Leave it as it is",
+          "pros": [
+            "No extra battery use."
+          ],
+          "cons": [
+            "Long replies can be cut off when the phone locks itself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Claude Code chats",
+      "path": "Starting a Claude Code chat with No folder chosen, on computers and phones",
+      "headline": "Should folderless chats skip Claude Code's \"Trust this folder?\" question everywhere?",
+      "today": "On this branch, a Claude Code chat with no folder chosen no longer asks whether you trust the folder. The app made that empty folder itself.",
+      "checked": "Read from the app's code and its history on 16 December.",
+      "problem": "It was fixed for iPhone, but the same change reaches computers and Android after the merge, and I found no record of you approving that.",
+      "proposal": "Chats in a folder you picked still ask, whichever you choose.",
+      "options": [
+        {
+          "id": "everywhere",
+          "label": "Skip it everywhere",
+          "pros": [
+            "One less confusing question, about a folder nobody recognizes.",
+            "Every device behaves the same."
+          ],
+          "cons": [
+            "People on computers stop seeing a question they may be used to."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "iphone",
+          "label": "iPhone only",
+          "pros": [
+            "Nothing changes on computers or Android."
+          ],
+          "cons": [
+            "The same chat starts differently depending on the device."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "Housekeeping and safety",
+      "intro": "Nobody using the app will notice these, but each one needs your yes."
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "GitHub build records",
+      "path": "The public build history of the YouCoded app",
+      "headline": "Delete the old build logs that show your iPhone's hardware ID?",
+      "today": "35 old public build logs show the hardware ID of your iPhone. New builds hide it.",
+      "checked": "Scanned all 241 iPhone build records and the code's full history on 16 December; 10 had no log left to read.",
+      "problem": "The ID cannot unlock or reach your phone, but it identifies that one device and anyone can read it.",
+      "proposal": "I would delete the text of those 35 logs and the old unprotected copy of the ID. The list of builds stays.",
+      "options": [
+        {
+          "id": "delete",
+          "label": "Delete them",
+          "pros": [
+            "The ID is no longer readable on GitHub.",
+            "Nobody needs these logs any more."
+          ],
+          "cons": [
+            "Cannot be undone.",
+            "Does not remove copies someone may already have saved."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "keep",
+          "label": "Keep them",
+          "pros": [
+            "Nothing is lost."
+          ],
+          "cons": [
+            "The ID stays public."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Apple signing key",
+      "path": "The protected key that lets GitHub build the iPhone app",
+      "headline": "After the merge, which work may use your Apple signing key?",
+      "today": "Only the main version, releases and this iPhone branch can use the key. This branch goes away after the merge.",
+      "checked": "Read from GitHub's settings on 16 December.",
+      "problem": "Test builds for your own iPhone also need the key. Without a new rule, they could only be made from work that is already merged.",
+      "proposal": "Choose how freely unfinished work can be put on your iPhone.",
+      "options": [
+        {
+          "id": "sessions",
+          "label": "Any work session",
+          "pros": [
+            "You can try iPhone changes on your phone before they are merged."
+          ],
+          "cons": [
+            "Any work branch in our project could use the key, so a bad change there could misuse it."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "main",
+          "label": "Merged work and releases only",
+          "pros": [
+            "The key is exposed to the least code."
+          ],
+          "cons": [
+            "You could only try a change on your iPhone after it is merged."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-6",
+      "words": true,
+      "surface": "Terms of use",
+      "path": "The Terms page on the website and in the project",
+      "headline": "Should I draft iPhone wording for the Terms?",
+      "today": "The iPhone app's About screen lists the open-source parts inside it and where they come from. The Terms mention only the desktop and Android apps.",
+      "checked": "Read the Terms and the About screen on 16 December.",
+      "problem": "Strangers can already install the iPhone app, yet the Terms do not say they cover it. Some parts, such as Linux, also have rules about offering their source code.",
+      "proposal": "I would draft the change for you to read. Nothing is published until you approve the words.",
+      "options": [
+        {
+          "id": "draft",
+          "label": "Draft it now",
+          "pros": [
+            "The Terms match what people can install.",
+            "Gives a lawyer something specific to check."
+          ],
+          "cons": [
+            "I am not a lawyer, so the source-code part still deserves a legal check."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "later",
+          "label": "Leave until the App Store",
+          "pros": [
+            "Nothing to read now."
+          ],
+          "cons": [
+            "The gap stays while more people join through the website."
+          ]
+        }
+      ]
+    }
+  ]
+}

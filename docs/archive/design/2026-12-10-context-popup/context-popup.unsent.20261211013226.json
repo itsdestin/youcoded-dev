@@ -1,0 +1,52 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T01:26:36.097Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "D-1": {
+   "ok": {
+    "start": true,
+    "remember": true,
+    "cap": true,
+    "claude": true,
+    "local": true,
+    "ask": true,
+    "live": true
+   },
+   "t": 1796952396169
+  }
+ },
+ "built": {
+  "at": "2026-12-11T01:26:35Z",
+  "branch": "session/context-popup-polish",
+  "commit": "ca08342cda9f7ba2058ffdaf26f6b07ade039a60",
+  "spec_sha256": "046191d8828d6b6db35a4221f73206affa6adc03dc6204c5e12570dfec11dd68",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "Q-2",
+   "Q-3",
+   "Q-6",
+   "Q-4",
+   "Q-5",
+   "Q-7",
+   "D-1"
+  ]
+ },
+ "carried": {
+  "D-1": [
+   "start",
+   "remember",
+   "cap",
+   "claude",
+   "local",
+   "ask",
+   "live"
+  ]
+ }
+}

@@ -11,7 +11,8 @@
 //   shoot settings/about --before-file desktop/src/renderer/components/ui/FoldRow.tsx@HEAD   before = this checkout with that one file from HEAD
 //   shoot --list                                      every screen name, with tags
 //   shoot --all                                       everything
-//   shoot --check                                     open every screen once (one theme), press Escape once; exit 1 on any failure
+//   shoot --check [names]                             open every (or each named) screen once (one theme), press Escape once; exit 1 on any failure,
+//                                                     75 = no result (overloaded). A full pass is reused on an identical app; --fresh runs it anyway
 //
 //   shoot settings/about --page                       also save the screen as one still web page (words editable on a deck)
 // Options: --worktree <name|branch|path> (default: the checkout this script sits in, else
@@ -34,6 +35,7 @@ import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
 import { FREEZE } from './freeze.mjs';
 import { markShot } from './shotmark.mjs';
+import { HEAVY_PICTURES, NO_RESULT, NO_RESULT_SAY, openGate, overloadGuard, thumbsAlike } from './check-gate.mjs';
 
 const HERE = dirname(fileURLToPath(import.meta.url));
 const WORKSPACE = resolve(HERE, '..', '..');
@@ -48,7 +50,7 @@ const THUMB_W = 480;
 
 // ─── Arguments ───────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
-const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], list: false, all: false, check: false, page: false };
+const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], list: false, all: false, check: false, page: false, fresh: false };
 for (let i = 0; i < args.length; i++) {
   const a = args[i]; const next = () => { const v = args[++i]; if (v === undefined) die(`${a} needs a value`); return v; };
   if (a === '--tag') opt.tags.push(next());
@@ -65,7 +67,11 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--list') opt.list = true;
   else if (a === '--all') opt.all = true;
   else if (a === '--check') opt.check = true;
+  else if (a === '--fresh') opt.fresh = true;
   else if (a === '--page') opt.page = true;
+  // WHY (phone-page-surface review, 2026-12-14): one theme in each of the app's three layouts (Settings → Appearance →
+  // Layout: default = Framed, floating = Floating bars, float = Minimalist); the workbench seeds the user's own choice.
+  else if (a === '--layout') opt.layout = next();
   else if (a === '-h' || a === '--help') { console.log(readHelp()); process.exit(0); }
   else if (a.startsWith('--')) die(`unknown option ${a} (see shoot --help)`);
   // WHY (submit-ticket friction, proposal 17): a zsh variable holding several names arrives as
@@ -74,7 +80,7 @@ for (let i = 0; i < args.length; i++) {
   else opt.names.push(a);
 }
 function die(msg) { console.error(`shoot: ${msg}`); process.exit(2); }
-function readHelp() { return spawnSync('sed', ['-n', '2,18p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
+function readHelp() { return spawnSync('sed', ['-n', '2,19p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
 
 // WHY 1.5× by default for review pictures (marketplace-detail friction, proposal 1): Destin
 // works at 1.5×, and a clipped chip border (M5-3) was invisible in every 1× picture read for
@@ -101,7 +107,7 @@ async function side(checkout, outDir, pick, which = null) {
   const dist = await ensureBuild(checkout, log);
   const server = await serve(dist);
   const base = `http://127.0.0.1:${server.port}/index.html`;
-  let pool, editor;
+  let pool, editor, gate;
   try {
     // One tab reads the screen list from the app itself, so the CLI never keeps a copy.
     const probe = await openPool({ tabs: 1, browsers: 1 });
@@ -125,6 +131,9 @@ async function side(checkout, outDir, pick, which = null) {
     if (opt.list) return { screens, results: [], server };
     if (!chosen.length) return { screens, results: [], server, empty: !skip.length };
     const jobs = chosen.flatMap((s) => themes.map((theme) => ({ screen: s, theme })));
+    // Reuse a full pass on an identical app, or wait for a turn when the job is big (check-gate.mjs).
+    gate = await openGate({ kind: opt.check && !opt.names.length ? 'screens' : null, label: `${opt.check ? 'screen check' : 'pictures'}, ${jobs.length}`, heavy: jobs.length > HEAVY_PICTURES, dist, checkout, options: `${width}x${height} ${themes.join(',')}`, fresh: opt.fresh, onAbandon: () => { pool?.close(); } });
+    if (gate.reused) return { screens, results: [], server, reused: true };
     // The Office editor, for the screens that show one (office-editor.mjs says why shoot owns it).
     if (chosen.some((s) => s.tags.includes('office'))) {
       try { editor = await ensureOfficeEditor(checkout, log); officePort = editor.port; } catch (e) { die(`the Office screens need the editor: ${e.message}`); }
@@ -133,9 +142,10 @@ async function side(checkout, outDir, pick, which = null) {
     log(`${chosen.length} screen(s) × ${themes.length} theme(s) = ${jobs.length} picture(s), ${size.browsers} browser(s) × ${Math.ceil(size.tabs / size.browsers)} tab(s)`);
     pool = await openPool({ ...size, width, height });
     const t0 = Date.now();
-    const results = await runQueue(pool, jobs, (tab, job) => shootOne(tab, base, job, outDir));
+    const guard = overloadGuard(async (tab, job) => { const r = await shootOne(tab, base, job, outDir); gate.progress(); return r; });
+    const results = await runQueue(pool, jobs, guard.work);
     log(`pictures taken in ${((Date.now() - t0) / 1000).toFixed(1)}s`);
-    return { screens, results, server };
+    return { screens, results, server, gate, overloaded: guard.overloaded };
   } finally { pool?.close(); server.close(); editor?.stop(); }
 }
 
@@ -226,6 +236,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     // WHY: use the renderer's explicit workbench theme route as well as the storage mirror;
     // a capture must not be labelled Dark/Halftone while actually showing Light.
     q.set('theme', theme);
+    if (opt.layout) q.set('layout', opt.layout);
     // WHY (2026-11-10, card #146): a desktop window now remembers its chat in sessionStorage so a reload reopens it.
     // This tab is reused for every screen, so the chat the PREVIOUS screen left selected would be restored on the next
     // one, and that screen's opener would find its own chat (or project) not showing. A person opening a screen gets
@@ -243,6 +254,9 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       const opened = await tab.evaluate(`window.__youcodedScreens.open(${JSON.stringify(screen.name)})`, 20_000);
       if (!opened?.ok) throw new Error(opened?.reason ?? 'open failed');
       for (const t1 = Date.now(); Date.now() - t1 < 2500;) {
+        // WHY hand the frame focus (2026-12-16): Chrome 159 drops a focus() an embedded page makes for itself before anyone has
+        // clicked in it, so the demo menu's own retries ran their whole 30 s on every run and --check failed. A person's click does this.
+        if (screen.params?.pagesMenu) await tab.evaluate(`document.querySelector('iframe')?.focus()`, 5000).catch(() => {});
         await tab.still(1500);
         why = await markNow(tab, screen);   // a #state is marked as its plain screen, unless it names its own `mark`
         if (why?.panel) break;
@@ -340,18 +354,21 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       const layersNow = async () => (await tab.evaluate(inPage(listLayers), 10_000)).layers.filter((l) => l.kind !== 'tooltip' && l.kind !== 'status');
       const label = (ls) => ls.map((l) => `${l.kind} "${l.name}"`);
       // WHY wait (2026-10-21): a Page's demo menu (`pagesMenu`) opens on the frame's own `load`, after the screen's
-      // mark shows; on a busy machine Escape landed first and closed the panel instead of the menu. Opening it
-      // focuses the frame (page-kit.ts sel.focus), so focus inside the iframe is the signal it is open.
-      // WHY 30 s and a refusal (2026-10-22): at a load average near 28 this screen took 18.9 s where it
-      // takes ~1 s alone, the old 10 s wait ran out SILENTLY, Escape was pressed anyway and closed the
-      // panel — reported as a wrong Escape rather than as a menu that never opened. Passes 3/3 alone.
+      // mark shows; on a busy machine Escape landed first and closed the panel instead of the menu.
+      // WHY the page's own word and not "the iframe has focus" (2026-12-19): this tool focuses the iframe itself (above), so
+      // that test was always true and waited for nothing. The page says it while its list is open and can hear Escape
+      // (fixtures/kit-pieces-page.ts). WHY blur then focus, repeated: a focus given before Chrome has attached the frame's own
+      // process is lost (traced: 3 of 19 runs under load), and a plain second focus() does nothing, since the app already counts
+      // the iframe as focused. It stops at the page's first word. A menu that never opens is reported as that, never as a wrong Escape.
       if (screen.params?.pagesMenu) {
-        const deadline = Date.now() + 30_000;
-        let focused = false;
-        while (Date.now() < deadline && !(focused = await tab.evaluate(`document.activeElement?.tagName === 'IFRAME'`, 5000).catch(() => false))) {
-          await new Promise((r) => setTimeout(r, 100));
-        }
-        if (!focused) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened within 30 s — focus never reached the page frame, so the Escape check could not run`);
+        const open = await tab.evaluate(`new Promise((done) => {
+          const heard = (e) => { if (e.data?.demoMenuOpen) end(true); };
+          const end = (v) => { removeEventListener('message', heard); clearTimeout(t); clearInterval(again); done(v); };
+          const t = setTimeout(() => end(false), 30000);
+          addEventListener('message', heard);
+          const again = setInterval(() => { const f = document.querySelector('iframe'); f?.blur(); f?.focus(); }, 1000);
+        })`, 35_000);
+        if (!open) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened within 30 s, so the Escape check could not run`);
       }
       const beforeLs = await layersNow();
       const before = label(beforeLs);
@@ -384,7 +401,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
 
 // ─── Picking screens ─────────────────────────────────────────────────────────
 function picker(screens) {
-  if (opt.all || opt.check) return screens;
+  if (opt.all || (opt.check && !opt.names.length)) return screens; // names narrow --check: it used to ignore them and open all 775
   const unknown = [];
   const byName = opt.names.flatMap((n) => {
     const hit = n.endsWith('/*') ? screens.filter((s) => s.name === n.slice(0, -2) || s.name.startsWith(n.slice(0, -1))) : n.includes('*') ? screens.filter((s) => new RegExp('^' + n.split('*').map((p) => p.replace(/[.+?^${}()|[\]\\]/g, '\\$&')).join('.*') + '$').test(s.name)) : screens.filter((s) => s.name === n);
@@ -427,8 +444,7 @@ function lookalikes(results, screens) {
     const got = results.filter((r) => r.ok && r.theme === theme && r.thumb);
     for (let i = 0; i < got.length; i++) for (let j = i + 1; j < got.length; j++) {
       const a = got[i].thumb, b = got[j].thumb; if (a.length !== b.length) continue;
-      let d = 0; for (let k = 0; k < a.length; k++) d += Math.abs(a[k] - b[k]);
-      if (d / a.length / 255 < LOOKALIKE && !expected(got[i].name, got[j].name) && fullSizeAlike(got[i].file, got[j].file)) out.push(`${got[i].name} = ${got[j].name} (${theme})`);
+      if (thumbsAlike(a, b, LOOKALIKE) && !expected(got[i].name, got[j].name) && fullSizeAlike(got[i].file, got[j].file)) out.push(`${got[i].name} = ${got[j].name} (${theme})`);
     }
   }
   return out;
@@ -518,6 +534,8 @@ if (opt.before || opt.after) {
     if (r.missingList) die(`the ${which} side (${checkout}) has no screen list yet — until phase 1 of shoot is merged there, compare with scripts/ui-review/record-pair.sh / montage-ab.sh`);
     if (r.empty) die(`nothing matched on the ${which} side — no pictures taken`);
     results[which] = r;
+    r.gate?.finish({ ok: r.results.every((x) => x.ok), overloaded: r.overloaded, count: `${r.results.length} pictures` });
+    if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
   }
   summarize('before: ', results.before, join(outDir, 'before'));
   summarize('after:  ', results.after, join(outDir, 'after'));
@@ -535,7 +553,11 @@ if (opt.list) {
   process.exit(0);
 }
 if (r.empty) die('nothing matched');
+if (r.reused) process.exit(0);
 const { bad, same, parts } = summarize('', r, outDir);
 if (!opt.check) for (const f of sheet(r.results, outDir)) console.log(`  contact sheet: ${f}`);
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${outDir}`);
-process.exit(opt.check && (bad > 0 || same > 0 || parts > 0) ? 1 : 0);
+const failed = bad > 0 || same > 0 || parts > 0;
+r.gate?.finish({ ok: !failed, overloaded: r.overloaded, count: `${r.results.length} screens` });
+if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
+process.exit(opt.check && failed ? 1 : 0);

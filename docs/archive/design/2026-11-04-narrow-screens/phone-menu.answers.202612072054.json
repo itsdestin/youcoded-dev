@@ -1,0 +1,99 @@
+{
+ "deck": "phone-menu-alternative",
+ "started": "2026-12-07T10:19:21.121Z",
+ "submitted": "2026-12-07T20:54:34Z",
+ "cur": 1,
+ "answers": {
+  "N-1": {
+   "changes": {
+    "form": "i think this whole new session menu needs to be on its own card or something so it reads as asingle menu"
+   },
+   "v": "other",
+   "ok": {
+    "back": true,
+    "bar": true,
+    "megaphone": true
+   },
+   "t": 1796676873695,
+   "seconds": 113,
+   "theme": "devils-garden"
+  },
+  "D-3": {
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 2.6,
+     "y": 0.5,
+     "w": 59.4,
+     "h": 5.8,
+     "text": "this doesnt look aligned at alll"
+    }
+   ],
+   "v": "pick",
+   "t": 1796676873695,
+   "pick": "as-is",
+   "note": "we definitely need to be much more thoughtful about this ux. \"model unknown\" should probably never show, and should be pre-filled with hte known last model. also the thinkign spinner definitely doesn't make sense to show if the session isnt active. the name at the top should also change, even if the session hasnt been resumed",
+   "seconds": 113,
+   "theme": "devils-garden"
+  },
+  "D-4": {
+   "note": "i didnt ask you to change these buttons. i wanted them to stay as i designed them already. the problem is the animation/experience after clicking each of them. youcoded in the top looks disproportionately smalle compared to other menus for some reason.",
+   "t": 1796676873695,
+   "v": "other",
+   "seconds": 113,
+   "theme": "devils-garden"
+  },
+  "N-2": {
+   "v": "pick",
+   "pick": "derived",
+   "t": 1796676873695,
+   "seconds": 113,
+   "theme": "devils-garden"
+  },
+  "N-3": {
+   "note": "i want to explore limiting each row to no more than two lines (hide tag chips line).  this is also a bad review surface because it only shows \"active\" sessions and no resumable sessions. i also dont know what's behind the 3-dot menu, which makes this hard to judge, but i'm leaning toward liking the resume-style buttons better",
+   "t": 1796676873695,
+   "v": "other",
+   "seconds": 113,
+   "theme": "devils-garden"
+  },
+  "N-4": {
+   "note": "it's not see through. its supposed to have the glassmorphism effect we use everywhere else applied? this shouldn't be confusing.",
+   "t": 1796676873695,
+   "v": "other",
+   "seconds": 113,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-07T10:17:55Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "ccf51cf82a94e196fa5ebef5611c8919b5c0c80f",
+  "spec_sha256": "cb5b33f9a464cd499865adce357c205447dd7d819e92bd0059fa8c3e248e2213",
+  "spec_dirty": true,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "U-9",
+   "U-10",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "D-1",
+   "D-2",
+   "D-5",
+   "N-1",
+   "D-3",
+   "D-4",
+   "N-2",
+   "N-3",
+   "N-4"
+  ]
+ }
+}

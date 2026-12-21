@@ -13,7 +13,7 @@ vision: chat.converse.cloud
 work: session/11-claude-direct-controls
 ---
 Progress
-Done: LANDED PR #756: notices above message box, button under long notices, settings-repair notice reworded (Show file) and reaches phones
+Done: 11(b) checked 2026-12-11 (iPhone Claude Code test run, session 89): already fixed on master. A locked settings.json at launch is retried once in the background 5 s later with a 10 s wait and logged (launch-settings-chores.ts, SETTINGS_RETRY_LOCK_WAIT_MS); the launch attempt keeps its 3 s wait on purpose so the window is not held back. Pinned by tests/launch-settings-chores.test.ts. Nothing left to do for (b).
 Next: remaining faults on this card
 Blocked: Nothing blocks the shipped part. Needs a real Android, Windows and Mac run to confirm the rest.
 

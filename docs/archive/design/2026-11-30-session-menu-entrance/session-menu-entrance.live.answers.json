@@ -1,0 +1,23 @@
+{
+ "deck": "session-menu-entrance",
+ "started": "2026-12-01T04:02:27.270Z",
+ "submitted": "2026-12-01T04:03:18Z",
+ "cur": 0,
+ "answers": {
+  "L-1": {
+   "v": "pick",
+   "pick": "today",
+   "t": 1796097797535,
+   "seconds": 50,
+   "theme": "devils-garden",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-01T01:28:55Z",
+  "branch": "session/perf-hitch-audit",
+  "commit": "c3d2e0dc6113c9a8d56cae2c77cec2be1718138a",
+  "spec_sha256": "1c5a653e5e2bc960b06f7149b96819d5214ce997374fdea289e65913e6159523",
+  "spec_dirty": true
+ }
+}

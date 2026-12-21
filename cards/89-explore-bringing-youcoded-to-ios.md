@@ -1,7 +1,7 @@
 ---
 id: 89
 title: Explore a YouCoded app for iPhone
-stage: explore
+stage: merged
 priority: P2
 tags: other-features, misc, feature
 branch: 89-explore-bringing-youcoded-to-ios
@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: Built on session/89-iphone-app: a native iPhone shell (Swift) around the desktop's own engine and page, like Android. A cloud Mac builds it and starts it in an iPhone simulator (setup screens, taps, typing all pass). On this computer, under iPhone-like conditions, a full conversation works. iPhone-only handling: no program installs at setup, Claude Code reads 'Needs a computer', no shell tool, in-app file search, marketplace installs without git, no update notice.
-Next: Put it on a real iPhone through TestFlight (workflow ios-testflight.yml is ready): needs the app created in App Store Connect and the Apple signing credentials allowed for it. Then a phone test. Later: teach the counting service 'ios'; let Mesh accept the iPhone's Keychain; resolve three small overlaps when the automations branch lands.
+Done: Final iPhone sweep (8 checkers + 1 fresh), user-broken fixes landed, master merged in, fresh pre-merge review clean; PRs youcoded#861, wecoded-marketplace#140, youcoded-admin#34. Destin 2026-12-19: only fix what users experience as broken; Apple review and polish later.
+Next: After merge: separate signing environment for session/* test builds (needs a new Apple key from Destin); website TestFlight popup after the next build; Terms draft review; brand guide 'Never claim an iPhone app'; error notes kept across relaunch (deferred); Return-key newline (his call)
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats

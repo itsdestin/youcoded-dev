@@ -1,0 +1,79 @@
+{
+ "deck": "hygiene-audit-2026-12-09",
+ "started": "2026-12-09T08:44:05.359Z",
+ "submitted": "2026-12-09T08:48:38Z",
+ "cur": 4,
+ "answers": {
+  "F-summary": {
+   "v": "skip",
+   "seconds": 16,
+   "theme": "devils-garden",
+   "t": 1796805869007
+  },
+  "F-users": {
+   "v": "skip",
+   "seconds": 16,
+   "theme": "devils-garden",
+   "t": 1796805882306
+  },
+  "F-privacy": {
+   "v": "skip",
+   "seconds": 33,
+   "theme": "devils-garden",
+   "t": 1796805977079
+  },
+  "Q-private-files": {
+   "v": "pick",
+   "seconds": 33,
+   "theme": "devils-garden",
+   "t": 1796805977079,
+   "pick": "remove"
+  },
+  "Q-roadmap": {
+   "v": "other",
+   "seconds": 33,
+   "theme": "devils-garden",
+   "t": 1796805977079,
+   "note": "we should create a new youcoded.ai/roadmap and leave it in a coming soon state, with a card to eventually build a comprehensive public roadmap"
+  },
+  "F-notes": {
+   "v": "skip",
+   "seconds": 28,
+   "theme": "devils-garden",
+   "t": 1796806033213
+  },
+  "F-guidance": {
+   "v": "skip",
+   "seconds": 28,
+   "theme": "devils-garden",
+   "t": 1796806033213
+  },
+  "F-plan": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true
+   },
+   "t": 1796806115943,
+   "v": "yes",
+   "seconds": 42,
+   "theme": "devils-garden"
+  },
+  "F-overlap": {
+   "v": "skip",
+   "seconds": 42,
+   "theme": "devils-garden",
+   "t": 1796806115943
+  }
+ },
+ "built": {
+  "at": "2026-12-09T08:40:00Z",
+  "branch": "session/codebase-hygiene-audit",
+  "commit": "b49bb0b98f1f11f5bb1df0d3c3f07d8026dd0bf0",
+  "spec_sha256": "f4e750d1a51c57151ee78d673946e63c2973f99de6cd7123192aee504a88d96f",
+  "spec_dirty": true
+ }
+}

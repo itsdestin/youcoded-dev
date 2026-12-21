@@ -135,3 +135,62 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#808 behind | The app stays less busy while several chats reply at once.
 - youcoded#809 behind | YouCoded opens a little faster, and uses less power while chats sit in the background.
 - youcoded#810 fixes | Theme particles now hold still while another app is in front, so YouCoded uses far less power when it's in the background.
+- youcoded#811 fixes | Notices are easier to read: every warning and error over a chat now sits on the same solid band, and none get lost when several arrive at once.
+- youcoded#813 fixes | YouCoded starts faster, most noticeably on Android phones (about a fifth quicker to a usable screen).
+- youcoded#815 new | Use local models stored on an external drive or any folder, choose where downloads go, and see drive models greyed out while it is unplugged.
+- youcoded#815 new | A local model that can't load now says why once, instead of retrying with a restarting loading bar.
+- youcoded#815 new | Drafter helper files no longer show up as fake versions of a model, and the chat memory warning no longer spills out of its label.
+- youcoded#816 fixes | The assistant on YouCoded's own engine finishes multi-search steps faster: reads and searches it asks for together now run at the same time.
+- youcoded#816 fixes | Fixed: an edit request with nothing to match could scramble a whole file; it is now refused.
+- youcoded#816 fixes | Fixed: long command output in other languages or with emoji no longer shows stray � characters.
+- youcoded#817 fixes | The terminal status line no longer shows a dead 'No Sync Status' line.
+- youcoded#823 fixes | Chats with background helpers no longer fill up with "No response requested." messages.
+- youcoded#818 behind | Nothing visible.
+- youcoded#825 fixes | On phones, theme cards in Appearance no longer show through the Browse marketplace button when its text wraps.
+- youcoded#825 fixes | Your starred themes now appear right away when you open Appearance, instead of popping in a second or two later.
+- youcoded#826 fixes | The phone no longer crashes when a file can't be attached.
+- youcoded#827 new | A running Claude Code workflow shows its steps and helpers live in chat and in a new Workflow chip, with a Stop button.
+- youcoded#827 new | Messages between your sessions show your session titles and whether each was held, delivered or declined; a setting controls incoming ones.
+- youcoded#828 new | Local models run on a newer engine (llama.cpp b13146), which existing installs pick up automatically at launch.
+- youcoded#828 new | Long chats with local models are faster: context memory is no longer compressed by default (the switch is still in Settings).
+- youcoded#828 new | Mixture-of-experts models that carry their own guess-ahead heads now write ordinary replies faster.
+- youcoded#829 new | On a phone, the app opens on your last chat, with a full-screen session menu and a bottom bar; swipe the bar up for Games and pinned pages.
+- youcoded#829 new | Swipe right in a chat to open the session menu; in a phone browser, Back closes the top screen instead of leaving the app.
+- youcoded#829 new | Fixed on phones: Projects flickering as it opens, and the last message flickering as the keyboard closes.
+- youcoded#836 fixes | If a question from Claude Code opens while you have text typed in its terminal box, the chat now says it is waiting instead of staying silent.
+- youcoded#831 fixes | A local model that failed to load and then loaded fine no longer keeps showing a red 'failed to load' note in its settings.
+- youcoded#832 behind | Security updates: patched libraries, and an HTML preview built to freeze the app can no longer do so.
+- youcoded#833 behind | Nothing visible.
+- youcoded#834 behind | Nothing visible.
+- youcoded#835 behind | Nothing visible.
+- youcoded#838 behind | Nothing visible.
+- youcoded#839 new | Each ChatGPT and OpenRouter chat now keeps its own context size, changed any time from the Context popup in the status bar, and it applies straight away.
+- youcoded#839 new | The Context popup is redesigned: a ring showing how full the chat is, the size switch beside it, and Clear and Compact in one place.
+- youcoded#840 fixes | Local models: IQ4 versions are now described as good 4-bit quality, not as the smallest, lowest-quality option.
+- youcoded#840 fixes | Laptops whose graphics chip borrows system memory now get a current memory reading, so big models no longer wrongly show "splits".
+- youcoded#840 fixes | Hover or tap a model's fit badge to see the memory it needs, what your computer has, and why it got that badge.
+- youcoded#841 fixes | A failed Claude sign-in now says "Signing in failed." right away, instead of spinning for ten minutes.
+- youcoded#841 fixes | Games now say when and why the server ended them, and the Local models engine card offers Try again when its status can't load.
+- youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
+- youcoded#842 fixes | Compacting a chat no longer warns that it can't tell whether /compact went through when it worked.
+- youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
+- youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
+- youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
+- youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
+- youcoded#845 fixes | The phone app's built-in Claude Code is updated to 2.1.346, with security updates to its built-in programs.
+- youcoded#846 fixes | Reading your own chat history and logs no longer stops for permission in Full auto, and the stop that remains now says what it actually found.
+- youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
+- youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
+- youcoded#136 behind | Nothing visible.
+- youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
+- youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.
+- youcoded#858 fixes | A ChatGPT or OpenRouter chat reopened right after closing keeps its own context size.
+- youcoded#859 fixes | On Linux, the assistant can still ask for your password after YouCoded updates or restarts itself.
+- youcoded#859 fixes | On Linux, the AppImage version now reopens by itself after a restart.
+- youcoded#859 fixes | On Linux, quit and reopen YouCoded once after this update.
+- youcoded#860 fixes | The Subagents, Commands and Workflow chips now show what is really running, even in a long chat where the work started far back.
+- youcoded#860 fixes | When nothing is running, the Subagents and Commands chips show their own icon and name instead of a finished count.
+- youcoded#861 new | YouCoded now runs on iPhone, through TestFlight.
+- youcoded#861 new | Phones show "Reconnecting…" and recover on their own after sleep or lost signal.
+- youcoded#861 new | You can report a marketplace plugin or theme from its page.

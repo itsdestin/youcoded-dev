@@ -1,0 +1,126 @@
+{
+ "deck": "phone-navigation-walkthrough-after",
+ "started": "2026-12-11T02:34:05.476Z",
+ "submitted": "2026-12-11T02:35:41Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "gap": true,
+    "settings-x": true,
+    "smooth": true,
+    "four-tabs": true,
+    "rise": true,
+    "push": true,
+    "settings-bar": true,
+    "x-chat": true,
+    "remote": true,
+    "swipe-right": true,
+    "sessions-flicker": true,
+    "projects-flash": true,
+    "keyboard": true
+   },
+   "t": 1796956462958,
+   "v": "yes",
+   "seconds": 17,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "chat": true,
+    "menu": true,
+    "menu-up": true,
+    "projects": true,
+    "projects-up": true,
+    "pages": true,
+    "games": true,
+    "settings": true,
+    "settings-up": true
+   },
+   "t": 1796956474921,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "golden-sunbreak"
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true
+   },
+   "t": 1796956480244,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "golden-sunbreak"
+  },
+  "W-4": {
+   "ok": {
+    "c-current": true,
+    "c-back": true,
+    "c-dot": true,
+    "c-dim": true,
+    "c-short": true,
+    "c-glass": true,
+    "c-edge": true
+   },
+   "t": 1796956511862,
+   "v": "yes",
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "W-7": {
+   "ok": {
+    "w-drawer": true,
+    "w-solid": true,
+    "w-rest": true,
+    "w-games": true
+   },
+   "t": 1796956540871,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "golden-sunbreak"
+  },
+  "W-8": {
+   "ok": {
+    "f-challenge": true,
+    "f-swipe-end": true,
+    "f-rotate": true,
+    "f-back": true,
+    "f-hang": true,
+    "f-hidden": true,
+    "f-touch": true,
+    "f-second": true
+   },
+   "t": 1796956540871,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "golden-sunbreak"
+  },
+  "W-6": {
+   "results": {
+    "t-browser": "pass",
+    "t-games": "pass"
+   },
+   "v": "other",
+   "t": 1796956540871,
+   "seconds": 7,
+   "theme": "golden-sunbreak"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "golden-sunbreak",
+   "t": 1796956540871
+  }
+ },
+ "built": {
+  "at": "2026-12-11T02:29:29Z",
+  "branch": "session/narrow-screen-proposals",
+  "commit": "bf804e163fb7e607956900ef6a36f370110912e2",
+  "spec_sha256": "6cff1d29450799fe41148aacf25f238a9b1b4f4797bb3b20f2e2cfbb37df8008",
+  "spec_dirty": true
+ }
+}

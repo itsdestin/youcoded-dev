@@ -15,9 +15,9 @@ work: session/page-start-session, session/ha-pages-connection, session/google-co
 vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
-Done: Step 4 (automations) built on session/90-pages-finish: runner, both engines, page button, propose from chat, real Delete page; reviewed and tried in a dev copy
-Next: When the app design kit (card 150) exists, rebuild the Pages kit from its approved examples and reusable pieces, so Page guidance is tied to the real app UI (Destin, design-guidance deck, 2026-11-18).
-Blocked: step 4 build waits on that deck.
+Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
+Next: Bring Pages back to the iPhone app once it is approved (Destin, 2026-12-13: hidden on iPhone for the first App Store version, with the clear intention to return). Apple blocked Replit/Vibecode updates under 2.5.2 for showing generated apps inside the app. Options then: as they are, open in Safari, or catalogue pages only. Hidden today by one switch, pages: false in IOS_LOCAL_CAPABILITIES (card #89; reviewer-notes-draft.md section 5).
+Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.
 

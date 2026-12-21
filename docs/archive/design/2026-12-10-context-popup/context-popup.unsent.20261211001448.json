@@ -1,0 +1,35 @@
+{
+ "deck": "context-popup",
+ "started": "2026-12-11T00:10:15.255Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1796947875188,
+   "note": "i think it should only increase already open chats, never decrease. that seems like it would break things"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1796947820300
+  }
+ },
+ "built": {
+  "at": "2026-12-11T00:09:42Z",
+  "branch": "session/context-popup-polish",
+  "commit": "f99f5357ceff6bfe0c0d3164dd3939c6c5f53081",
+  "spec_sha256": "6463c2708799c22f365e1770ea587c7d49292e42b6e1503f75bcd0366169b03f",
+  "spec_dirty": false,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5"
+  ]
+ }
+}

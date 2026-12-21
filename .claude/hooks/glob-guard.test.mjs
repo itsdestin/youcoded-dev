@@ -576,3 +576,50 @@ test('adds no note to ordinary commands or loops without sleep', () => {
   assert.equal(note('npm test'), '');
   assert.equal(note('while read l; do echo "$l"; done < f'), '');
 });
+
+// ---------------------------------------------------------------------------
+// Guard 8b — a variable named after a zsh special array (`path` is PATH in zsh).
+// 2026-12-10: `while IFS=$'\t' read -r n rule path; do gh …` failed 39 times "command not found".
+// ---------------------------------------------------------------------------
+for (const cmd of [
+  "while IFS=$'\\t' read -r n rule path; do gh api x; done < f",
+  'for path in a b; do ls; done',
+  'path=/tmp/x; ls $path',
+  'read -r status',
+  "read -r -d '' path",
+  'path+=(x)',
+  'select path in a b; do :; done',
+  'ls; for path in a; do :; done',
+]) {
+  test(`blocks zsh special var: ${cmd}`, () => {
+    const { blocked, message } = run(cmd);
+    assert.equal(blocked, true, `should have blocked: ${cmd}`);
+    assert.match(message, /zsh special variable/);
+  });
+}
+for (const cmd of [
+  'while read -r n rule fpath2; do gh api x; done < f',
+  'echo $PATH',
+  'node -e "x.path=1"',
+  'git log -- some/path',
+  "bash -c 'for path in a b; do echo $path; done'",
+  'cat file_path=1',
+  'git commit -m "fix: for path in loops"',
+  "rg 'for path in' .",
+  'echo read path',
+  'gh api repos/a/b/contents -f path=x -f ref=y',
+  "curl 'http://x/?a=1&path=2'",
+  'echo status=ok',
+  "awk -F, '{ status=$2; print status}' f",
+  'make path=x',
+  'python3 -c "for path in paths: print(path)"',
+  "node -e \"let path=require('path')\"",
+  'export PYTHONPATH=x',
+  'git status',
+  'echo foo # then path=1',
+]) {
+  test(`allows: ${cmd}`, () => {
+    const { blocked } = run(cmd);
+    assert.equal(blocked, false, `should not block: ${cmd}`);
+  });
+}

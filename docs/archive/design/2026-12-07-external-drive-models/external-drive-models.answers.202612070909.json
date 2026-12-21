@@ -1,0 +1,130 @@
+{
+ "deck": "external-drive-models",
+ "started": "2026-12-07T09:06:24.517Z",
+ "submitted": "2026-12-07T09:09:00Z",
+ "cur": 2,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-4": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-6": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "S-7": {
+   "v": "yes",
+   "t": 1796634429151,
+   "seconds": 6,
+   "theme": "devils-garden"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "add-folders",
+   "t": 1796634524873,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "one-target",
+   "t": 1796634524873,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "delete-named",
+   "t": 1796634524873,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "remember",
+   "t": 1796634524873,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-5": {
+   "v": "other",
+   "t": 1796634524873,
+   "note": "idk. is this underway elsewhere",
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "computers-all",
+   "t": 1796634524873,
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "yes",
+   "t": 1796634539155,
+   "seconds": 7,
+   "theme": "devils-garden"
+  },
+  "Q-8": {
+   "v": "wrote",
+   "text": "nah",
+   "t": 1796634539155,
+   "seconds": 7,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-12-07T07:06:40Z",
+  "branch": "session/333-external-drive-models",
+  "commit": "459b5aec406c1c862ba87bb5b90ee558c6fcf923",
+  "spec_sha256": "41a849bcc4bc72ddf7380c8511d8ebe0a2f9e29bebb61b681c4b280bf4e00547",
+  "spec_dirty": true,
+  "ids": [
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "S-7",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8"
+  ]
+ }
+}

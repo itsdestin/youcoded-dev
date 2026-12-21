@@ -113,6 +113,12 @@ jobs:
       - name: Test the self-spawn guard and the shared lock
         run: node --test --test-concurrency=1 scripts/self-spawn-guard.test.mjs scripts/lib/lock.test.mjs
 
+      # WHY (2026-12-19): the line for heavy checks and the saved passes are shared by every session; a mistake
+      # there either overloads the computer again or trusts a check that never ran.
+      - name: Test the heavy-check line, saved passes and the final check
+        if: ${{ !cancelled() }}
+        run: node --test --test-concurrency=1 scripts/lib/heavy-line.test.mjs scripts/lib/check-passes.test.mjs scripts/lib/verify-final.test.mjs
+
       # WHY: a large merge diff must not silently drop screen/journey gates.
       - name: Test verification gate selection
         if: ${{ !cancelled() }}
@@ -202,7 +208,7 @@ jobs:
           # Node started all perf files at once; neither failed in isolation.
           node --test --test-concurrency=2 $files
 
-      # shoot's engine (docs/active/specs/2026-09-24-shoot-and-explore.md): leftover
+      # shoot's engine (docs/archive/specs/2026-09-24-shoot-and-explore.md): leftover
       # browsers are swept without touching strangers, the pool stays sane. The
       # two-tabs-two-themes case needs Chrome and the app's node_modules, and skips
       # itself here — it runs wherever `shoot` does.

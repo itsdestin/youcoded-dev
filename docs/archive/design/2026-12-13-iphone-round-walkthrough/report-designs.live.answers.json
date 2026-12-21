@@ -1,0 +1,38 @@
+{
+ "deck": "report-designs-live",
+ "started": "2026-12-13T09:28:26.556Z",
+ "submitted": "2026-12-13T09:29:14Z",
+ "cur": 2,
+ "answers": {
+  "R-1": {
+   "v": "pick",
+   "pick": "choices",
+   "t": 1797154121815,
+   "seconds": 15,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "R-2": {
+   "v": "pick",
+   "pick": "choices",
+   "t": 1797154143058,
+   "seconds": 21,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  },
+  "H-1": {
+   "v": "yes",
+   "t": 1797154153426,
+   "seconds": 10,
+   "theme": "golden-sunbreak",
+   "zoom": 1
+  }
+ },
+ "built": {
+  "at": "2026-12-13T09:21:34Z",
+  "branch": "session/89-iphone-app",
+  "commit": "b6df0703e499ef4dd7dcf66e9e3a844848a6dcb1",
+  "spec_sha256": "c4da8a925d3ea84b6c187336592d0cd80363614f50a7d67168c1fd543f3e4931",
+  "spec_dirty": false
+ }
+}

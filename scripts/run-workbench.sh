@@ -18,7 +18,7 @@
 # dies — a workbench that vanishes mid-review. `bash scripts/run-workbench.sh
 # <worktree> > /tmp/wb.log 2>&1 &` keeps vite alive for the whole session.
 #
-# Spec: docs/active/specs/2026-07-29-ui-workbench-design.md
+# Spec: docs/archive/specs/2026-07-29-ui-workbench-design.md
 set -euo pipefail
 
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
