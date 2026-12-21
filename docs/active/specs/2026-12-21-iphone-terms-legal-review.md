@@ -1,7 +1,7 @@
 ---
 status: draft
 created: 2026-12-21
-reviews: docs/active/specs/2026-12-19-iphone-terms-draft.md
+reviews: docs/archive/specs/2026-12-19-iphone-terms-draft.md
 ---
 
 # Legal review of the iPhone Terms draft (plain English)
