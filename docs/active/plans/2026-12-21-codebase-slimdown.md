@@ -51,7 +51,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Home details (own branch, youcoded #880) | final checks running; merging republishes the website | |
 | Dead screens and design rounds | on the branch, reviewed | -13,000 |
 | Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
-| Host fixes (takeover, queue, version check, close) | reviewed, last findings being fixed | |
+| Host fixes (takeover, queue, version check, close) | on the branch, reviewed twice | +300 |
 | Dead bridge chains | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
