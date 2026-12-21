@@ -848,5 +848,8 @@
         }
       ]
     }
-  ]
+  ],
+  "notes_handled": {
+    "B-P2": "Done: the pill now reads 10m Idle, keeping the capital I."
+  }
 }

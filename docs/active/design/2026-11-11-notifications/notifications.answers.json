@@ -1,8 +1,8 @@
 {
  "deck": "notifications",
  "started": "2026-12-21T12:24:30.139Z",
- "submitted": null,
- "cur": 0,
+ "submitted": "2026-12-21T12:33:32Z",
+ "cur": 4,
  "answers": {
   "B-1": {
    "ok": {
@@ -11,26 +11,48 @@
     "safety": true,
     "local": true,
     "quiet": true,
-    "burst": true
+    "burst": true,
+    "hold": true,
+    "idlepill": true
    },
-   "t": 1797855870154
+   "t": 1797856363702,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "golden-sunbreak"
   },
   "B-3": {
    "ok": {
     "s2": true,
     "s3": true,
     "s4": true,
-    "s5": true
+    "s5": true,
+    "s1": true
    },
-   "t": 1797855870154
+   "t": 1797856404364,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "golden-sunbreak"
   },
   "B-4": {
    "ok": {
     "c-three": true,
     "c-burst": true,
-    "c-units": true
+    "c-units": true,
+    "c-minute": true
    },
-   "t": 1797855870154
+   "t": 1797856411181,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "golden-sunbreak"
+  },
+  "B-2": {
+   "ok": {
+    "g-idle": true
+   },
+   "v": "yes",
+   "t": 1797856394683,
+   "seconds": 31,
+   "theme": "golden-sunbreak"
   }
  },
  "built": {
@@ -99,5 +121,8 @@
    "c-burst",
    "c-units"
   ]
+ },
+ "pageNotes": {
+  "B-P2": "keep capital I in Idle"
  }
 }
