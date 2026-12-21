@@ -252,9 +252,14 @@
   // question about how something LOOKS drew "Other — need to see it" seven times out of ten.
   // A question, and each of its options, may now carry a picture; a click opens it full size.
   // WHY a small label in every picture's corner (Destin picked "Label every picture"): Today = the app as it is, Proposed = not built yet, Built = the finished screen.
+  const ATT_ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
   const SHOWS_NAME = { today: 'Today', proposed: 'Proposed', built: 'Built' };
   const shownTag = v => SHOWS_NAME[v] ? `<span class="picshows ${v}">${SHOWS_NAME[v]}</span>` : '';
-  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Open larger"${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt="">${shownTag(x.shows)}</a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  // WHY frosted top-right chip with open icon, clickable only (Destin, Dec 21: "on those image cards i want the images
+  // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments and
+  // such inside the clicked/expanded view. with more helpful click/hover effects"): matches the attachment tile chip,
+  // shows a top-left comment count once marked, and opens the full-window viewer where drag-to-comment lives.
+  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt=""><span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
   // The three parts of a question, one card each.
   // WHY the little (i) (Destin, 2026-11-09, rethink Q-7): stale "Today" facts were the worst
   // fault in past decks. A question may say how and when its Today was checked (`checked`);
@@ -435,7 +440,6 @@
   // comment). Closed by default like the app's card, except on a `gallery` list (the page that is
   // about the pictures).
   const ATT_GLYPH = '<svg class="attglyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
-  const ATT_ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
   const attOpenMap = {};
   const attKey = (sid, cid) => sid + '/' + cid;
   const attIsOpen = (st, c) => { const k = attKey(st.id, c.id); return k in attOpenMap ? attOpenMap[k] : !!st.gallery; };
@@ -485,13 +489,18 @@
   // picture in an earlier round are in his saved answer (`grow.given.marks`). A settled card shows them on its picture and in the popup, read-only.
   const lockedSid = sid => { const x = stepById(sid); return !!x && settled(x) && !!x.grow.given; };
   const marksOf = sid => lockedSid(sid) ? (stepById(sid).grow.given.marks || []) : ((state.answers[sid] || {}).marks || []);
-  // A tile says how many comments he has left on its picture, so a closed strip still shows where he has written.
+  // A tile or card picture says how many comments he has left on it, so he sees where he wrote without drag-box clutter on the card.
   function paintAtt() {
     $$('.atttile').forEach(t => {
       const n = marksOf(t.dataset.sid).filter(m => m.pic === t.dataset.pk).length;
       const cm = t.querySelector('.tilecm'); cm.hidden = !n; cm.textContent = n + (n === 1 ? ' comment' : ' comments');
     });
     $$('.attcard').forEach(card => card.classList.toggle('has', !!card.querySelector('.tilecm:not([hidden])')));
+    $$('.qpic > a').forEach(a => {
+      const cm = a.querySelector('.piccm'); if (!cm) return;
+      const n = marksOf(a.dataset.sid).filter(m => m.pic === a.dataset.pk).length;
+      cm.hidden = !n; cm.textContent = n + (n === 1 ? ' comment' : ' comments');
+    });
   }
   document.addEventListener('click', e => {
     const h = e.target.closest && e.target.closest('.atthead'); if (!h) return;
@@ -2455,16 +2464,18 @@
   // did (open the picture, pick a design); only a drag makes an area.
   function wireMarks() {
     const one = (box, sid, pic) => { box.classList.add('markable'); box.dataset.sid = sid; box.dataset.pk = pic; };
+    // WHY .qpic > a gets sid/pk ONLY (never .markable) (Destin, Dec 21: "on those image cards i want the images
+    // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments
+    // and such inside the clicked/expanded view"): clicking opens the full-window viewer where drag-to-comment lives.
     $$('.qpic > a').forEach(a => {
       if (a.closest('.card.calls') && !a.dataset.pk) return;
       const art = a.closest('article.q'), opt = a.closest('.card.variant');
-      one(a, art ? art.dataset.id : DECK.steps[cur].id, a.dataset.pk || (opt ? 'option ' + opt.dataset.pick : 'the picture'));
+      a.dataset.sid = art ? art.dataset.id : DECK.steps[cur].id;
+      a.dataset.pk = a.dataset.pk || (opt ? 'option ' + opt.dataset.pick : 'the picture');
     });
     if (!PAGES && !['clip', 'live'].includes(DECK.steps[cur].kind))
       $$('#inner .frame .pic').forEach(p => { if (p.querySelector('img')) one(p, DECK.steps[cur].id, p.closest('.frame').dataset.run); });
-    // One list of comments per step: before the answer row on a page, atop the cards otherwise.
-    // WHY not for pictures inside an Attachments card (round 7): their comments sit under the
-    // picture itself, so a second list at the top of the page would show every comment twice.
+    // One list of comments per step on legacy full-stage picture steps (card thumbnails manage comments in the viewer).
     [...new Set($$('.markable').filter(b => !b.closest('.attcard')).map(b => b.dataset.sid))].forEach(sid => {
       if ($(`.marklist[data-sid="${CSS.escape(sid)}"]`)) return;
       const l = document.createElement('div'); l.className = 'marklist'; l.dataset.sid = sid;
@@ -2593,7 +2604,7 @@
         // A clip cannot be pointed at (the area would point at nothing), and a background-only list is never answered.
         markable: el.dataset.video !== '1' && !el.closest('.card.calls.context'),
         what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name, shows: el.dataset.shows || '' }
-    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: el.classList.contains('markable'), shows: el.dataset.shows || '' }, picTitle(el));
+    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: !el.closest('.card.calls.context'), shows: el.dataset.shows || '' }, picTitle(el));
   function openBig(a) {
     viewA = a;
     let v = $('.viewer');

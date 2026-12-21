@@ -1182,20 +1182,25 @@ print(p)`;
     const c = await cdp(await freePort(), 1440, 900);
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
-      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.markable img') && document.querySelector('.markable img').complete").catch(() => false)); i++) await sleep(250);
+      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.qpic img') && document.querySelector('.qpic img').complete").catch(() => false)); i++) await sleep(250);
       assert.equal(await c.evaluate("document.querySelectorAll('.how .tip').length"), 1, 'Today carries its how-it-was-checked note');
       assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"K-1\"] .n').textContent"), 'Results', 'a list carries its kind, never a "Question n of m" label');
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .note').length"), 0, 'a calls list has no shared note box');
-      await c.evaluate(`(()=>{const img=document.querySelector('.markable img'),r=img.getBoundingClientRect();
+      // Destin (Dec 21): card thumbnails are pure click-to-open (no crosshair/drag hint on the card); drag-to-comment lives inside the expanded viewer.
+      assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"Q-9\"] .qpic > a.markable, article.q[data-id=\"Q-9\"] .markhint').length"), 0, 'no drag box or hint on the card thumbnail');
+      await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .qpic > a').click()"); await sleep(250);
+      await c.evaluate(`(()=>{const img=document.querySelector('.viewer .markable img'),r=img.getBoundingClientRect();
         img.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,clientX:r.left+40,clientY:r.top+30}));
         document.dispatchEvent(new PointerEvent('pointermove',{clientX:r.left+200,clientY:r.top+150}));
         document.dispatchEvent(new PointerEvent('pointerup',{}));})()`);
       await sleep(100);
-      await c.evaluate(`(()=>{const t=document.querySelector('.markt');t.value='too cramped';t.dispatchEvent(new Event('input',{bubbles:true}));
-        document.querySelectorAll('.calledit')[1].click();
+      await c.evaluate(`(()=>{const t=document.querySelector('.viewer .markt');t.value='too cramped';t.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+      assert.equal(await c.evaluate("document.querySelectorAll('.viewer .markable .mark').length"), 1, 'the area is drawn inside the expanded viewer');
+      await c.evaluate("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .qpic .piccm').textContent"), '1 comment', 'card thumbnail shows comment count once marked');
+      await c.evaluate(`(()=>{document.querySelectorAll('.calledit')[1].click();
         const b=document.querySelectorAll('.callt')[1];b.value='play the chime';b.dispatchEvent(new Event('input',{bubbles:true}));})()`);
       await sleep(900);
-      assert.equal(await c.evaluate("document.querySelectorAll('.markable .mark').length"), 1, 'the area is drawn on the picture');
       assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .ans[data-v=other]').classList.contains('on')"), true, 'an area with no button pressed reads as Other');
       // Round 3: one pencil per row, no "All fine", no second button.
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .ans').length"), 0, 'a list has no answer button');
@@ -1261,9 +1266,9 @@ print(p)`;
       assert.ok(await c.evaluate("document.querySelector('.viewer .lbbox img').getBoundingClientRect().width") >= w0, 'the picture is no smaller with the strip hidden');
       await c.evaluate("document.querySelector('.viewer .vpanel').click()"); await sleep(150);
       assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'and comes back');
-      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Before*,After');
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Today*,Built');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[1].click()"); await sleep(150);
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').firstChild.textContent"), 'After', 'the switch shows the other picture in the same popup');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent.trim()"), 'Built', 'the switch shows the other picture in the same popup');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[0].click()"); await sleep(150);
       assert.equal(await c.evaluate("document.querySelector('.viewer .varm').hidden"), true, 'with a mouse there is no extra button: any drag draws');
       // An area dragged on the picture in the window: its comment box sits beside the picture.
@@ -2147,7 +2152,7 @@ json.dump(raw, open(p, 'w')); print(p)`;
       await ev("[...document.querySelectorAll('button')].find(b => /Show the full card/.test(b.textContent)).click()"); await sleep(300);
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-1\"] .card.variant .qpic img').length"), 2, 'the answered card still shows both pictures');
       assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-1\"] .card.variant.on')].map(x => x.dataset.pick).join()"), 'b', 'his pick is marked');
-      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-1\"] .markable .mark').length"), 1, 'the area he drew is on its picture');
+      assert.equal(await ev("document.querySelector('article.q[data-id=\"Q-1\"] .card.variant[data-pick=a] .qpic .piccm').textContent"), '1 comment', 'the answered card shows the comment count on its picture');
       // the picture opens (it threw before: a locked card has no headline element to read) with the question named and his area read-only
       await ev("document.querySelector('article.q[data-id=\"Q-1\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(400);
       assert.equal(await ev("document.querySelector('.viewer .vabout').textContent"), 'Which look do you want?');
