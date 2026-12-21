@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 card: 232
 branch: session/232-notifications-design
 deck: docs/active/design/2026-11-11-notifications/notifications.json (before-build approved 2026-12-21)

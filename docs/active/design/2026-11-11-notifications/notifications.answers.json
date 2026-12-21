@@ -1,65 +1,32 @@
 {
  "deck": "notifications",
- "started": "2026-12-21T12:24:30.139Z",
- "submitted": "2026-12-21T12:33:32Z",
- "cur": 4,
+ "started": "2026-12-21T21:48:52.521Z",
+ "submitted": "2026-12-21T21:50:01Z",
+ "cur": 0,
  "answers": {
-  "B-1": {
+  "B-7": {
    "ok": {
-    "seen": true,
-    "idle": true,
-    "safety": true,
-    "local": true,
-    "quiet": true,
-    "burst": true,
-    "hold": true,
-    "idlepill": true
+    "p-front": true,
+    "p-oneidle": true,
+    "p-cc5": true,
+    "p-wait": true,
+    "p-ccwait": true,
+    "p-second": true,
+    "p-linux": true,
+    "p-phone": true,
+    "p-empty": true
    },
-   "t": 1797856363702,
+   "t": 1797889796104,
    "v": "yes",
-   "seconds": 20,
-   "theme": "golden-sunbreak"
-  },
-  "B-3": {
-   "ok": {
-    "s2": true,
-    "s3": true,
-    "s4": true,
-    "s5": true,
-    "s1": true
-   },
-   "t": 1797856404364,
-   "v": "yes",
-   "seconds": 10,
-   "theme": "golden-sunbreak"
-  },
-  "B-4": {
-   "ok": {
-    "c-three": true,
-    "c-burst": true,
-    "c-units": true,
-    "c-minute": true
-   },
-   "t": 1797856411181,
-   "v": "yes",
-   "seconds": 7,
-   "theme": "golden-sunbreak"
-  },
-  "B-2": {
-   "ok": {
-    "g-idle": true
-   },
-   "v": "yes",
-   "t": 1797856394683,
-   "seconds": 31,
+   "seconds": 32,
    "theme": "golden-sunbreak"
   }
  },
  "built": {
-  "at": "2026-12-21T12:24:29Z",
+  "at": "2026-12-21T12:47:44Z",
   "branch": "session/232-notifications-design",
-  "commit": "3040acd49ff573ccfcc460e9ea23751722dd2e3e",
-  "spec_sha256": "ed75c8a659914ca3176806b53eda911f17423ef5d19bfec73d644894c04cff9d",
+  "commit": "8a7b8bd2435600cca35f44023f10def92594a9e0",
+  "spec_sha256": "27abea21aca595ee4efa9868883370576e310dfaa6041fa533491bf526cfe9d7",
   "spec_dirty": true,
   "ids": [
    "e1-S-1",
@@ -97,32 +64,9 @@
    "B-2",
    "B-3",
    "B-4",
+   "B-7",
    "B-5",
    "B-6"
   ]
- },
- "carried": {
-  "B-1": [
-   "seen",
-   "idle",
-   "safety",
-   "local",
-   "quiet",
-   "burst"
-  ],
-  "B-3": [
-   "s2",
-   "s3",
-   "s4",
-   "s5"
-  ],
-  "B-4": [
-   "c-three",
-   "c-burst",
-   "c-units"
-  ]
- },
- "pageNotes": {
-  "B-P2": "keep capital I in Idle"
  }
 }
