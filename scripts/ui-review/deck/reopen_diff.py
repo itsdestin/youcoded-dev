@@ -66,13 +66,18 @@ def _list_diff(st, old_st, old_a):
         call_changed = o.get('call') != c.get('call')
         why_changed = o.get('why') != c.get('why')
         pic_changed = o.get('picture') != c.get('picture') or o.get('before') != c.get('before')
-        more_changed = not _same(o, c, ('more', 'decided'))
+        more_changed = not _same(o, c, ('more',))
+        decided_changed = o.get('decided') != c.get('decided')
         said = _row_said(old_st, old_a, cid)
-        if call_changed or why_changed or pic_changed or more_changed:
-            # WHY specific diff labels (Destin, Dec 21: "this random little 'details changed' note is unclear and confusing"):
-            # when the title or description changed, show the actual old text in `before`; otherwise name the exact piece
-            # that changed ("New picture", "Updated under More") instead of a vague "Details changed".
-            parts = (['New picture'] if pic_changed else []) + (['Updated under More'] if more_changed and not (call_changed or why_changed) else [])
+        if call_changed or why_changed or pic_changed or more_changed or decided_changed:
+            # WHY specific diff labels (Destin, Dec 21: "this random little 'details changed' note is unclear and confusing";
+            # code review #7: never say "Updated under More" when only `decided` changed and there is no `more`):
+            # when the title or description changed, show the actual old text in `before`; otherwise name the exact piece.
+            parts = (
+                (['New picture'] if pic_changed else [])
+                + (['Updated under More'] if more_changed and not (call_changed or why_changed) else [])
+                + (['Updated note'] if decided_changed and not (call_changed or why_changed or more_changed) else [])
+            )
             row = {'tag': 'changed', 'parts': parts}
             if call_changed:
                 row['before'] = _clip(o.get('call'))

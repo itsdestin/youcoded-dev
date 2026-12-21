@@ -2145,8 +2145,12 @@ json.dump(raw, open(p, 'w')); print(p)`;
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
-      // the open question draws a picture in each option
+      // the open question draws a picture in each option; clicking the picture opens the viewer WITHOUT picking the option behind it
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant .qpic img').length"), 2, 'an open pick between pictures shows both pictures');
+      await ev("document.querySelector('article.q[data-id=\"Q-2\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(200);
+      assert.equal(await ev("document.querySelectorAll('.viewer .vstage img').length"), 1, 'clicking an option picture opens the viewer');
+      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant.on').length"), 0, 'inspecting an option picture does not silently select it');
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(100);
       // answered: fold open, full card open
       await ev("[...document.querySelectorAll('button')].find(b => /Previously answered/.test(b.textContent)).click()"); await sleep(200);
       await ev("[...document.querySelectorAll('button')].find(b => /Show the full card/.test(b.textContent)).click()"); await sleep(300);

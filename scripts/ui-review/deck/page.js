@@ -467,7 +467,7 @@
   // Today / Proposed / Built (plus custom name if given) alongside the open arrow.
   const attTile = (st, c, src, pk, name, shows, customName) => {
     const showPill = shownTag(shows);
-    const showName = customName || !showPill;
+    const showName = (customName && name !== SHOWS_NAME[shows]) || !showPill;
     const viewerName = customName ? name : (SHOWS_NAME[shows] || name);
     return `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''}${customName ? ' data-custom="1"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(viewerName)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(viewerName)}">`
       + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}`
@@ -896,9 +896,11 @@
     });
   }
   function setMode(card, mode) {
-    const fr = card.querySelector('.screenframe:not(.liveframe)');
+    const fr = card.querySelector('.screenframe:not(.liveframe)'), hint = card.querySelector('.screenbar .hint');
     card.querySelectorAll('.seg [data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-    card.querySelector('.screenbar .hint').textContent = mode === 'use' ? USE_HINT : EDIT_HINT;
+    hint.textContent = mode === 'use' ? USE_HINT : EDIT_HINT;
+    // WHY clear .said in Use it mode (code review #8): suppressing the redundant edit hint must not also hide Use it instructions.
+    hint.classList.toggle('said', mode !== 'use' && hint.dataset.said === '1');
     if (mode === 'use') { card.dataset.mode = 'use'; openLive(card); fitScreens(); }
     else freezeLive(card, fr);
   }
@@ -1307,7 +1309,8 @@
     // cards and the current step's got none — a lettered card looked clickable (pointer
     // cursor, "Pick B" tooltip) and did nothing, on every pick-one step. It matters more on a
     // live step, where the pane deliberately isn't a pick target and the card is the big one.
-    $$('.card.variant').forEach(c => c.onclick = () => answer('pick', c.dataset.pick));
+    // WHY skip .qpic > a (code review #1): clicking an option's picture opens the viewer and must never silently pick/toggle that option behind it.
+    $$('.card.variant').forEach(c => c.onclick = e => { if (e.target && e.target.closest && e.target.closest('.qpic > a')) return; answer('pick', c.dataset.pick); });
     renderAnswers(st);
     const last = curFrames.length ? curFrames[curFrames.length - 1].key : null;
     // A clip is recorded in one theme; there are no per-theme variants to switch between.
@@ -1416,7 +1419,9 @@
       const said = editRe.test((PAGES[cur] || {}).intro || '');
       $$('#cards .screenbar .hint').forEach((h, i) => {
         const qh = ((h.closest('article.q') && h.closest('article.q').querySelector('.qh')) || {}).textContent || '';
-        h.classList.toggle('said', said || i > 0 || editRe.test(qh));
+        const hide = said || i > 0 || editRe.test(qh);
+        h.dataset.said = hide ? '1' : '';
+        h.classList.toggle('said', hide);
       }); }
     layout(); paintState(); paintLocked(); addMics(); wireMarks();
   }
@@ -1425,18 +1430,20 @@
   // "Round 1 · you | Changed" with a 118px empty left gutter and wrapped "<row title> — <comment>" inside
   // one giant set of quotes. Now each earlier round is a clean YouCoded nested card with its round + answer
   // pill header and each row/picture comment separated cleanly into label + actual quoted words.
-  const pastNoteLi = n => {
-    const sep = ' — ', idx = typeof n === 'string' ? n.indexOf(sep) : -1;
+  // WHY splitRows (code review #9): only list-row comments ("<row title> — <comment>") and picture marks
+  // ("On a picture — <comment>") carry a label before " — "; plain question prose with an em-dash must stay whole.
+  const pastNoteLi = (n, splitRows) => {
+    const sep = ' — ', idx = typeof n === 'string' && (splitRows || n.startsWith('On a picture — ')) ? n.indexOf(sep) : -1;
     if (idx > 0) {
       const about = n.slice(0, idx).trim(), quote = n.slice(idx + sep.length).trim();
       return `<li class="pastnote"><span class="pastabout">${esc(about)}</span><span class="pastquote">${esc(quoted(quote))}</span></li>`;
     }
     return `<li class="pastnote"><span class="pastquote">${esc(quoted(n))}</span></li>`;
   };
-  const noteLines = (label, answer, notes) => {
+  const noteLines = (label, answer, notes, splitRows) => {
     const items = (notes || []).filter(Boolean);
     return `<div class="pastcard"><div class="pastcardhead"><span class="pastwho">${esc(label)}</span>${answer ? `<span class="fintag">${esc(answer)}</span>` : ''}</div>`
-      + (items.length ? `<ul class="pastnotes">${items.map(pastNoteLi).join('')}</ul>` : '') + `</div>`;
+      + (items.length ? `<ul class="pastnotes">${items.map(n => pastNoteLi(n, splitRows)).join('')}</ul>` : '') + `</div>`;
   };
   // ── what changed since he answered a reopened topic (grow.diff, built by reopen_diff.py) ───────────────────
   // WHY (Destin, 2026-11-18: "It feels like it keeps resetting rows/questions on me with no clear indication of what (if anything) actually
@@ -1449,7 +1456,11 @@
   const rowLines = (st, c, saidInMore) => {
     const r = rowDiff(st, c); if (!r) return '';
     const bits = [];
-    if (r.tag === 'changed') bits.push(r.before ? 'Before: ' + esc(r.before) : esc((r.parts || []).join(' · ')));
+    if (r.tag === 'changed') {
+      const extra = (r.parts || []).filter(p => !r.before || p === 'New picture');
+      const line = r.before ? ['Before: ' + esc(r.before), ...extra.map(esc)].join(' · ') : extra.map(esc).join(' · ');
+      if (line) bits.push(line);
+    }
     if (r.said && !saidInMore) bits.push('You said: “' + esc(r.said) + '”');
     return bits.map(b => `<p class="difline">${b}</p>`).join('');
   };
@@ -1494,7 +1505,7 @@
     // him by being a clearer question (fuller Today / Problem, the answer inside the options), not by a note about itself. His own words stay
     // one click away under More. `reframed` is still required in the spec: it is the session's record of what it changed.
     if (!line) return '';
-    const body = storyLines(st) + (g.story || []).map(x => noteLines(x.round + ' · you', x.answer, x.notes)).join('');
+    const body = storyLines(st) + (g.story || []).map(x => noteLines(x.round + ' · you', x.answer, x.notes, st.kind === 'calls')).join('');
     const open = isOpen('past', st.id);
     const meta = `<p class="pasttext">${esc(line)}${body ? ` <button type="button" class="tlink revealbtn" data-kind="past" data-sid="${esc(st.id)}" data-on="More" data-off="Less" aria-expanded="${open}">${open ? 'Less' : 'More'}</button>` : ''}</p>${extra || ''}`;
     return `<div class="pastline" data-reveal><div class="headmeta">${meta}</div>`
@@ -1732,6 +1743,7 @@
     if (!PAGES) return;
     const b = e.target.closest('.ans');
     if (b && !b.disabled) { answer(b.dataset.v, b.dataset.pick, b.dataset.dk === '1', b.dataset.id); return; }
+    if (e.target.closest('.qpic > a')) return;   // WHY (code review #1): clicking an option's picture opens the viewer without picking the option
     const c = e.target.closest('.card.variant'), art = c && c.closest('article.q');
     if (art && !state.submitted && !art.classList.contains('prev')) answer('pick', c.dataset.pick, false, art.dataset.id);   // a locked card (previously answered) is never answered
   });

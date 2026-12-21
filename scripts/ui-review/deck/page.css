@@ -1008,6 +1008,8 @@ body[data-grows] .saved[hidden]{display:inline-block;visibility:hidden}
 .prevbody{gap:10px}
 .pages article.q.prev{background:none;border:0;padding:0;gap:10px}
 .prev .ans,.prev .iconbtn,.prev .card.variant,.prev .note,.prev .callt,.prev .ans-write,.prev .markx{pointer-events:none;cursor:default}
+/* WHY (code review #2): locked/answered option cards still let him click their pictures to open the viewer and see read-only marks. */
+.prev .qpic>a{pointer-events:auto;cursor:pointer}
 .prev .card.variant{cursor:default}
 .prev .qrow{justify-content:flex-start}
 /* A row's extra lines, behind its More link. */
@@ -1147,12 +1149,16 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .pasttext .tlink,.calltext .src .tlink{min-height:22px;padding:1px 9px;margin-left:2px;border-radius:var(--radius-full);border-color:var(--edge);font-size:11.5px;line-height:1.3;vertical-align:baseline}
 .pasttext .tlink[aria-expanded="true"],.calltext .src .tlink[aria-expanded="true"]{background:var(--inset);border-color:var(--edge-strong);color:var(--fg)}
 
-/* Compact 2-line answered cards (DECISIONS.md #6-7). */
+/* Compact 2-line answered cards (DECISIONS.md #6-7); stacks cleanly to 1 column on phones (code review #3). */
 .prevtopic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 12px;border-radius:var(--radius-md)}
 .prevtopic>*{grid-column:1}
 .prevtopic>.ansacts{grid-column:2;grid-row:1/span 2;display:flex;gap:8px;align-items:center;margin:0}
 .prevtopic>.revealbody{grid-column:1/-1}
 .prevtopic .anshead{justify-content:flex-start;gap:10px}
+@media (max-width:700px){
+  .prevtopic{grid-template-columns:minmax(0,1fr);gap:6px}
+  .prevtopic>.ansacts{grid-column:1;grid-row:auto;flex-wrap:wrap;margin-top:2px}
+}
 .pages .foldsec{gap:8px;padding:14px 16px}
 .pages .foldsec .foldsectitle{font-size:15px;font-weight:600}
 .pages .foldsec .prevlist{gap:6px}
@@ -1166,7 +1172,7 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .col-right .opts,.compact .opts{display:grid;grid-template-columns:1fr;gap:10px}
 .row-below .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
 .pages .card.variant{background:var(--well);border:1px solid var(--edge);border-radius:var(--radius-md);padding:12px 14px}
-@media (hover:hover){.pages .card.variant:hover{background:var(--inset);border-color:var(--edge-strong)}}
+@media (hover:hover){.pages .card.variant:not(.on):hover{background:var(--inset);border-color:var(--edge-strong)}}
 
 /* List card metadata line and expanded past history: keep diff counts anchored on line 1,
    and render each earlier round as a clean YouCoded nested card instead of a raw floating <dl>. */
@@ -1190,6 +1196,8 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
    structured briefing behind More, and full-width Deliverables-style Attachments card at the bottom. */
 .card.calls ul{display:flex;flex-direction:column;gap:8px}
 .card.calls .call,.card.calls .call:first-child{background:var(--well);border:1px solid var(--edge);border-radius:var(--radius-md);padding:11px 14px}
+.card.calls .call.chg,.card.calls .call.chg:first-child{border-color:color-mix(in srgb,var(--link) 55%,var(--edge))}
+.card.calls .call.reschg,.card.calls .call.reschg:first-child{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
 .card.calls .call + .call{margin-top:0}
 .card.calls.context .call,.card.calls.context .call:first-child{background:transparent;border-style:dashed}
 .callrow{display:flex;align-items:flex-start;gap:12px}

@@ -440,6 +440,9 @@ class Grows(unittest.TestCase):
         errs, warns = validate(load_spec(put(self.tmp, st)))
         self.assertEqual(errs, [])
         self.has(warns, 'earns its click')
+        # Non-string field inside `more` returns a validation error cleanly (never TypeError in thin-more warning).
+        st['steps'][1]['calls'][0]['more'] = {'today': ['not a string']}
+        self.has(validate(load_spec(put(self.tmp, st)))[0], 'more.today is plain text')
         st['steps'][1]['calls'][0]['more'] = {'change': 'Quicker.', 'pros': 'not a list'}
         self.has(validate(load_spec(put(self.tmp, st)))[0], 'more.pros is a short list')
 

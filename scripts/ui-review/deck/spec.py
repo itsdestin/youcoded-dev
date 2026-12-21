@@ -601,7 +601,7 @@ def _validate_calls(st, sid, errors, warnings=None):
         m = c.get('more')
         if warnings is not None and not st.get('context') and not c.get('result') and isinstance(m, dict):
             filled = [k for k in ('today', 'problem', 'change', 'affects', 'alternatives', 'pros', 'cons') if m.get(k)]
-            if len(filled) == 1 and filled[0] not in MORE_LISTS and word_count(m[filled[0]]) < 25:
+            if len(filled) == 1 and filled[0] not in MORE_LISTS and isinstance(m[filled[0]], str) and word_count(m[filled[0]]) < 25:
                 warnings.append(f'{sid}/{c["id"]}: more has only one short "{filled[0]}" line — add real decision context (today/problem + change, pros/cons, or affects/alternatives) or omit more so the button earns its click')
         _validate_reuse(c, f'{sid}/{c["id"]}', errors)
         # `before` (round 3): the same screen before the change, so a row is a before/after pair.

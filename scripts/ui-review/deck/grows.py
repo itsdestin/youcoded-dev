@@ -287,13 +287,21 @@ def step_info(spec, **kw):
     old_by_round = {}
     spec_path = os.path.join(spec.get('_base', ''), f'{spec.get("_stem", "")}.json') if spec.get('_base') and spec.get('_stem') else ''
     if spec_path and os.path.exists(spec_path):
+        from .choices import fold_choices
         from .gate import as_he_saw_it
         for r in rounds:
             built = r.get('built') if isinstance(r.get('built'), dict) else {}
             sha = built.get('spec_sha256') or ''
             if sha and sha not in old_by_round:
                 old = as_he_saw_it(spec_path, built)[0]
-                old_by_round[sha] = {s.get('id'): s for s in _steps(old)} if isinstance(old, dict) else {}
+                if isinstance(old, dict):
+                    # WHY fold_choices (code review #4): raw snapshots still hold `variants[]` instead of
+                    # `options[]` + `none: True`, so without folding, answer_view prints raw ids and "No".
+                    if isinstance(old.get('steps'), list):
+                        fold_choices(old)
+                    old_by_round[sha] = {s.get('id'): s for s in _steps(old)}
+                else:
+                    old_by_round[sha] = {}
     out = {}
     for st in _steps(spec):
         sid = st.get('id')
