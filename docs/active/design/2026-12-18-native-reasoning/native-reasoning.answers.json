@@ -1,8 +1,8 @@
 {
  "deck": "native-reasoning",
  "started": "2026-12-20T10:17:39.654Z",
- "submitted": null,
- "cur": 0,
+ "submitted": "2026-12-21T08:47:03Z",
+ "cur": 3,
  "answers": {
   "WA-asked": {
    "ok": {
@@ -16,17 +16,30 @@
     "a-retrycost": true,
     "a-switch": true,
     "a-parallel": true,
-    "a-tests": true
+    "a-tests": true,
+    "a-effort": true,
+    "a-local": true,
+    "a-memory": true
    },
-   "t": 1797761859695
+   "t": 1797842068769,
+   "v": "yes",
+   "seconds": 22,
+   "theme": "youcoded"
   },
   "WA-screens": {
    "ok": {
     "s-thinking": true,
     "s-cutoff": true,
-    "s-empty": true
+    "s-empty": true,
+    "s-effort": true,
+    "s-nooff": true,
+    "s-phone": true,
+    "s-settings": true
    },
-   "t": 1797761859695
+   "t": 1797842112678,
+   "v": "yes",
+   "seconds": 44,
+   "theme": "youcoded"
   },
   "LA-changed": {
    "ok": {
@@ -35,9 +48,54 @@
     "cw-loop": true,
     "cw-compact": true,
     "cw-silent": true,
-    "cw-pages": true
+    "cw-pages": true,
+    "cw-scroll": true,
+    "cw-oldlist": true,
+    "cw-speed": true,
+    "cw-hover": true,
+    "cw-off": true,
+    "cw-rest": true
    },
-   "t": 1797761859695
+   "t": 1797842162045,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "LA-review2": {
+   "ok": {
+    "g2-reopen": true,
+    "g2-stale": true,
+    "g2-cache": true,
+    "g2-off": true,
+    "g2-orlevels": true,
+    "g2-refused": true
+   },
+   "t": 1797842162045,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "LA-left": {
+   "results": {
+    "t1": "pass",
+    "t2": "unclear",
+    "t3": "pass",
+    "t4": "pass"
+   },
+   "v": "other",
+   "t": 1797842821921,
+   "changes": {
+    "t2": "u run for me"
+   },
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "LA-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 9,
+   "theme": "youcoded",
+   "t": 1797842821921
   }
  },
  "built": {
