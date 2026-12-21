@@ -84,3 +84,17 @@ Missing file = all seen; `live` guard stops replay edges; phone server-switch re
 - D4 a follow-up reply on a still-unseen blue conversation stays blue, no second chime.
 - D5 errors/questions: no blue or chime (red covers them).
 - D6 tail fallback to last line's time.
+
+## 5. Changes from review round 1 (all 13 findings accepted)
+- **Claude Code turn end waits for a settled running-work list** before any ready edge (cap 2 s if it never settles), so a helper started in the last turn never causes blue-then-green (F1).
+- **Claude Code command hold expires by timer** at `startedAt + LONG_RUN_NOTICE_MS[0]`, re-checking the record (F2).
+- **The ready decision lives in the record**: `ReplyAttention` is called from the fold before `announceIfChanged`, and `summary()` reads `unseen` synchronously, so one push goes green → blue (F3).
+- **Idle on the host** (replaces 1d's per-window 180 s timers): each screen sends a throttled `attention:input` ping (at most once per 10 s while input continues) plus `attention:presence {sessionId, front}` on change. Host idle for the computer = now − latest ping from any computer window > 180 s; phone screens use their own pings. Listeners: pointerdown, pointermove, keydown, wheel, touchstart, touchmove, scroll; all passive; only while front (F4, F12).
+- **Buddy presence** reports the buddy manager's watched session only while expanded; a docked or peeking buddy reports `sessionId: null` (F5).
+- **Never a bare Idle**: `lastMessageAt` falls back to the session start time when no message exists or before the disk seed lands (F6).
+- **Persisted load**: edges before the load are queued and merged, in-memory wins (F7).
+- **Resume**: `live` flips on the first event from the running process after resume; resuming a finished transcript produces no unseen entry and no chime; screens replaying events never decide anything (F8).
+- **Stale helpers**: a Claude Code helper stops holding once a settled running-work list omits it (F9).
+- **Pushes**: `lastMessageAt` is outside the push dedupe key; the store exposes `useSessionSummary(id)` per row; explicit render-budget test that a change for session B does not render session A's row (F10).
+- **Double turn end** chimes once (test) (F11).
+- `door` dropped; Android uses the same node backend and `remote-shim.ts` (no Kotlin half); MAP on-disk row for `youcoded-unseen-replies.json` (task 12); **task 13**: `background-status.ts` done-count reads `summary.ready` (F13).
