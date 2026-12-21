@@ -208,3 +208,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#872 new | On another device's web browser, links to outside websites now open in a new tab instead of doing nothing.
 - youcoded#874 fixes | Previewing a web page file with many pictures no longer freezes the app.
 - youcoded#874 fixes | Taking a buddy screenshot, or pasting or copying a large picture, no longer makes the app hang.
+- youcoded#879 behind | Nothing visible.
