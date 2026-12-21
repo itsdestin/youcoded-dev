@@ -70,7 +70,7 @@ verify:
 
 ## Native sessions (Plan A) — guards: `harness-session`/`native-session-host`/`native-send`/`native-home`
 - **API keys: `safeStorage`-encrypted in `userData/native-secrets.json`, NEVER `~/.youcoded/`** (a `secretRef` only, no plaintext fallback); `~/.youcoded/` writes ride `NativeHome.mutateJson` (→ `mutateFileUnderLock`, THROWS on lock exhaustion).
-- **`SessionStore` coalesces same-`partId` deltas; payload-less `assistant-thinking` is NEVER persisted; `session-error` IS (whitelisted fields, capped text; replay skips transient kinds).** Callers serialize per session; re-entrant `send()` throws.
+- **`SessionStore` coalesces same-`partId` deltas; saves `session-error` (whitelisted), never payload-less `assistant-thinking`.** Callers serialize; re-entrant `send()` throws.
 - **`send()` never throws — synchronous `NativeSendResult`** (`'sent'|'queued'` FIFO-10 `|'failed'`, real reason); the queue drains ONLY on settle; **interrupt aborts the current turn only — the queue still drains**; `destroy()` order is load-bearing (destroy → append-chain → dispose → delete).
 - **The native queue lives in the host, not any screen**: screens draw it from `session:live` and cancel via `native:queue-remove`; `native:*` shapes match on all transports (interrupt/retry fire-and-forget).
 - **Native sends bypass PTY** (`native-send.ts`); content equals `buildOutgoingMessage(...).content`.
