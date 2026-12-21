@@ -215,6 +215,7 @@ The poller uses the account id stored on the job; if that row is gone it marks t
   `basicFileSet`, a `standalone` set that needs no sherpa runtime), run in its own read-aloud utility process
   (`tts-worker.js <userData> basic`, `basic-voice.ts` is the only call into it), same chunk/ack/stop path as Kokoro. It is never
   bundled (MIT app); its COPYING sits beside it and About lists it. Desktop only, for the same pushed-audio reason as Kokoro.
+- **Adjusted while building (2026-12-21): Kokoro is dropped.** Owner: "i think we should just drop kokoro tbh". The `'builtin'` tier, its ~104 MB pin, service and process, and its Kokoro rows are gone; read aloud is device voices, the YouCoded basic voice (KittenTTS) and Cloud. A saved `mode: 'builtin'` now reads as `'basic'` with the default speaker (Bella, id `"1"`) in the backend prefs, the page's copy and the store (`parseTier`); the file is not rewritten, and if the basic voice is not downloaded the normal "Not downloaded yet" + Download path applies. The leftover `<userData>/voice/tts-model/kokoro-*` folder is deleted once, 20 s after the window loads (`kokoro-cleanup.ts`). The shared sherpa-onnx runtime stays for the basic voice. Voice-list order: Linux basic first then device voices; elsewhere device voices first then basic.
   Measured in a real Electron utility process: first sound 140 ms cold, 3-6 ms warm, real-time factor 0.004-0.016.
 
 ## 10. Recordings
