@@ -1,7 +1,7 @@
 ---
 id: 366
 title: Analytics page: a daily cross-check of new devices, first opens and download clicks
-stage: explore
+stage: merged
 tags: analytics, dashboard
 related: 363
 branch: 366-analytics-page-a-daily-cross

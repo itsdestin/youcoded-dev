@@ -943,3 +943,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-20 #89 Explore a YouCoded app for iPhone (itsdestin/youcoded#861)
 - [x] 2026-12-21 #373 Analytics page: honest setup numbers — 1.3.6 onward, split by system, people not percentages, who came back (itsdestin/wecoded-marketplace#141; Analytics page edited (not in git; backups in Pages/.backups))
 - [x] 2026-12-21 #376 Thinking and effort for built-in chats (itsdestin/youcoded#864)
+- [x] 2026-12-21 #366 Analytics page: a daily cross-check of new devices, first opens and download clicks (wecoded-marketplace#143; page installed 2026-12-21)
