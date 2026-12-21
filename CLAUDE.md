@@ -71,7 +71,9 @@ Commands, cleanup recipes and recovery: `docs/workspace-workflows.md` → Git, w
 
 ### Code and copy standards
 
-Annotate non-trivial code edits with a **WHY** comment. Check cross-cutting consequences and desktop/Android parity after IPC changes.
+**Comment only what the code cannot show:** why something odd is deliberate, what breaks if it is simplified, an outside system's quirk, a hidden limit. Present tense, three lines at most (more only for security or a protocol). No dates, names, card numbers or history: what changed goes in the commit message and your report to Destin. Prefer a test or a clearer name. Update the existing comment; never stack a second.
+
+Check cross-cutting consequences and desktop/Android parity after IPC changes.
 
 Never invent an error cause. Use `<ErrorState>` (`components/ui/states.tsx`), which draws the design guide's red-tinted notice box with its buttons inside at the right: specific accurate detail + Try again for recoverable failures; general non-committal errors with Report bug and Diagnose for unknown causes. See `docs/error-message-standards.md`.
 
@@ -145,7 +147,7 @@ The latest `docs/audits/` report records unresolved residue; CI also runs mechan
 
 ## Where Knowledge Lives
 
-Prefer **a pinning test > an ast-grep rule > a WHY comment > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
+Prefer **a pinning test > a clearer name or type > a short comment the code needs > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
 
 | Knowledge | Home |
 |---|---|

@@ -25,7 +25,8 @@ was meant to do. Feature-flow design §8e.
    code, `rg` repo-wide for duplicates; a one-file search proves nothing).
 4. **"Weird."** Something that works but should have been done differently: a hand-rolled
    version of an existing primitive, an invariant the rules state that the branch sidesteps,
-   a name that lies, a WHY comment that does not match the code under it.
+   a name that lies, a comment that does not match the code under it, or one that breaks the
+   comment rule in `CLAUDE.md` (history, dates, card numbers, repeating the code).
 5. **Render cost.** A list/grid/timeline of user data drawn whole, a hidden-but-mounted
    component that is not memoised, or a fetch-on-mount inside a list (see
    `.claude/rules/renderer-lists.md`). Also: a memoised row handed a fresh object or closure

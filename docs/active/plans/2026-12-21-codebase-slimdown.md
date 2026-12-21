@@ -1,8 +1,8 @@
 ---
-status: draft
+status: active
 date: 2026-12-21
 ---
-# Plan: codebase slimdown (awaiting Destin's approval)
+# Plan: codebase slimdown (approved 2026-12-21)
 
 Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `session/codebase-slimdown` in each repo.
 
@@ -16,18 +16,31 @@ Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `
 6. **Tests:** build on #865. Add the App.tsx scenario test before touching App.tsx. Port its 39 missing cases first.
 7. **Split the big files (card #60)**, deleting before moving.
 
+## Decisions (Destin, 2026-12-21; deck `docs/active/design/2026-12-21-slimdown/`)
+- All seven moves approved. Big files are split now, not after Pages and Mesh.
+- New comment rule approved for every copy. `~/system/global.md` changes when this branch merges, so copies never disagree.
+- Own small branches now: made-up home details in public code; marketplace report alerts.
+- Full Auto: no patch here. The checker gets rebuilt: card #380.
+- Code that only serves versions before 1.3.3 goes.
+- Remove: old design rounds, Luna switches, theme options that do nothing. The Home page leaves the app repo.
+- Skill share link and star reviews: NOT approved. Check overlap with Pages and marketplace work, then ask again.
+- Visible fixes: all six. A page save must not be refused in the first place, rather than only being reported.
+
 ## Order
-- **A. Now:** the 1,338 app files no waiting branch touches (210k of 358k lines), plus move 1.
-- **B. After #865:** chat engine (native-session-host, harness-session). Waiting branches change it by only ~165 lines; port them.
-- **C. After Pages and Mesh:** App.tsx, preload, remote-shim, ipc-handlers.
-Before each batch: refetch and recompute which files are touched.
+1. Dead code, design rounds, pre-1.3.3 repairs, Luna.
+2. Reliability fixes and the six visible fixes.
+3. One owner per job.
+4. Big files: scenario tests first, then delete, then split.
+5. Comments, area by area, after the logic in that area is done.
+6. Guidance: MAP, ast-grep rules, session-start block.
+Port waiting branches' edits by checking `git merge-tree` against each before and after a batch.
 
 ## Batch rules
 One Sonnet writer per non-overlapping area, own scratch worktree, back onto the session branch. A reviewer that did not
 write it. Lead reads risky diffs. Tests cover today's behaviour first; removed tests are listed below with the reason.
 
 ## Progress
-Stage 1 done. Nothing built.
+Stage 1 and 2 done. Building.
 
 ## Tests removed
 None yet.
