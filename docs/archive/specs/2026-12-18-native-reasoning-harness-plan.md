@@ -1,15 +1,15 @@
 ---
 title: Native harness — reasoning, limits, recovery and metrics, built from opencode / pi / Hermes (plan)
-status: active
+status: shipped
 date: 2026-12-18
-supersedes: docs/active/specs/2026-12-16-native-thinking-and-cutoffs-proposal.md
-research: docs/active/specs/2026-12-18-reasoning-research/ (opencode.md, pi.md, hermes.md, youcoded.md)
+supersedes: docs/archive/specs/2026-12-16-native-thinking-and-cutoffs-proposal.md
+research: docs/archive/specs/2026-12-18-reasoning-research/ (opencode.md, pi.md, hermes.md, youcoded.md)
 code: youcoded @ 1c660e813; opencode b6dcf93f, pi-mono fae6210, hermes-agent a16b96b1 (all 2026-12-18, all MIT)
 ---
 
 # Native harness: reasoning, limits, recovery and metrics
 
-Approved by Destin 2026-12-18 (deck `docs/active/design/2026-12-18-native-reasoning/`). Decisions below override the body.
+Approved by Destin 2026-12-18 (deck `docs/archive/design/2026-12-18-native-reasoning/`). Decisions below override the body.
 Sources are cited by file in the research notes. "Agree" means two or more of the three harnesses do the
 same thing.
 

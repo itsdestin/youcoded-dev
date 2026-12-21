@@ -1,6 +1,6 @@
 ---
 title: Native harness — response truncation at the output cap, lost reasoning across turns, and no reasoning controls
-status: active
+status: shipped
 date: 2026-12-15
 scope: investigation only (no code changed) — reference for a future fixing session
 code: youcoded @ master fa6f5177 (uncommitted local edits unrelated to the harness files cited); workspace @ da7cedcda; app v1.3.5
