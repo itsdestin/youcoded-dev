@@ -1,7 +1,7 @@
 ---
 id: 374
 title: Setup: record where new users stop and why sign-in failed
-stage: explore
+stage: merged
 tags: analytics, first-run, desktop, android
 related: 363
 branch: 374-setup-record-where-new-users
