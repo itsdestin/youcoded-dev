@@ -5,3 +5,5 @@
 009dc5b31f1a56a5c2eb47bcd6c710e0853416a6:docs/active/design/2026-11-19-campaign-round2/campaign-round2.questions.json:generic-api-key:3
 # the comment above quotes that same deck name, which trips the scanner again
 d514d801bc1c7f1e93852773f34ff0afd67db59a:.gitleaksignore:generic-api-key:4
+# deck spec name field (round 11 questions deck), not a secret: same false alarm as the round-2 entry above
+5fdad80ac6e0296e08a0e72a772c6d211f5142a8:docs/active/design/2026-11-19-campaign-round2/campaign-round2-r11.questions.json:generic-api-key:3
