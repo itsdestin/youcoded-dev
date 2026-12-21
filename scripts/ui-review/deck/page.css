@@ -1206,13 +1206,31 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .callright .result.pillbtn{margin-top:0}
 @media (max-width:760px){.callrow:has(.callflags:empty){flex-wrap:nowrap}}
 
-/* Full-width Deliverables-style Attachments card at the bottom of a row (matches DeliverablesCard.tsx). */
+/* Full-width Deliverables-style Attachments card at the bottom of a row (matches DeliverablesCard.tsx).
+   WHY edge-to-edge flexible preview height & inline footer badge (Destin, Dec 21: "today/built and before/after
+   are kinda duplicative, and i also think these cards should be optimized so the actualy images take much more
+   visible space"): images fill the full tile width up to 360px tall instead of being pillarboxed inside a flat
+   200px strip, and the Today/Proposed/Built pill sits cleanly in the slim footer bar instead of over the image. */
 .call>.attcard{margin-top:10px;border:1px solid var(--edge);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--inset) 48%,var(--well));overflow:hidden}
 .call>.attcard.has{border-color:color-mix(in srgb,var(--accent) 55%,var(--edge))}
 .call>.attcard>.atthead{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.atthead:focus:not(:focus-visible),.foldhead:focus:not(:focus-visible),.atttile:focus:not(:focus-visible){outline:none}
 @media (hover:hover){.call>.attcard>.atthead:hover{background:color-mix(in srgb,var(--inset) 75%,var(--well))}}
-.call>.attcard>.attbody{padding:2px 10px 10px}
-.call>.attcard .atttile{background:var(--well)}
+.call>.attcard>.attbody{padding:0 6px 6px}
+.call>.attcard .attstrip{align-items:stretch;gap:8px;padding-bottom:0}
+.call>.attcard .atttile{background:var(--well);flex:1 1 300px;min-width:300px}
+.call>.attcard .tilepv{height:auto;min-height:150px;max-height:360px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;background:var(--well)}
+.call>.attcard .tilepv img,.call>.attcard .tilepv video{width:100%;height:auto;max-height:360px;object-fit:contain}
+.call>.attcard .tilepv.wide{height:200px}
+.call>.attcard .tilepv.wide img{height:100%;object-fit:cover;object-position:left top}
+.call>.attcard .tilefoot{padding:5px 8px;gap:6px}
+.call>.attcard .tilefoot .picshows{position:static;pointer-events:auto;padding:1px 8px;font-size:11.5px;line-height:1.5;background:color-mix(in srgb,var(--inset) 55%,var(--well))}
+.call>.attcard .tilefoot .tileopen{padding:3px}
+@media (max-width:700px){
+  .call>.attcard .atttile{min-width:240px}
+  .call>.attcard .tilepv{min-height:120px;max-height:240px}
+  .call>.attcard .tilepv img,.call>.attcard .tilepv video{max-height:240px}
+}
 
 /* Expanded More briefing inside a row: scannable multi-column cards for context, trade-offs (green/red
    pros & cons), and check details — no full-width divider line (cardLevels.ts) and never a flat wall of grey text. */

@@ -1237,13 +1237,13 @@ print(p)`;
       // Destin (rounds 6-7 & Dec 19): Attachments is always the full-width Deliverables-style bar at the bottom of the row, never a small pill or right-hand button.
       assert.ok(await c.evaluate("(()=>{const a=document.querySelector('article.q[data-id=\"K-1\"] .attcard').getBoundingClientRect(), r=document.querySelector('article.q[data-id=\"K-1\"] .callrow').getBoundingClientRect(); return a.top >= r.bottom - 1 && Math.abs(a.width - r.width) <= 2})()"), 'Attachments bar spans full inner row width at the bottom');
       await c.evaluate("document.querySelector('.atthead').click()"); await sleep(100);
-      // Round 8 (Destin: "a single card for each image. clicking that should open our popup image screen/comment menu").
-      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilename')].map(f=>f.textContent).join()"), 'Before,After', 'one tile per picture, each named');
+      // Round 8 & Dec 21 (Destin: "today/built and before/after are kinda duplicative, and these cards should be optimized so the images take much more visible space").
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilefoot')].map(f=>f.textContent.trim()).join()"), 'Today,Built', 'one tile per picture with a single non-duplicative label');
       assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width>=300&&t[1].width>=300&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles sit side by side and are big enough to read (was the app\'s fixed 224px: Destin, "too small to read"; they now share the row, 300px at least)');
       assert.equal(await c.evaluate("document.querySelectorAll('.attcard .markable').length"), 0, 'nothing is drawn on inside the card');
       await c.evaluate("document.querySelector('.attcard .atttile').click()"); await sleep(300);
       assert.equal(await c.evaluate("document.querySelectorAll('.viewer .lbbox.markable img').length"), 1, 'a tile opens the picture window');
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').firstChild.textContent"), 'Before', 'the title is the picture\'s short name');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent.trim()"), 'Today', 'the viewer title uses the single non-duplicative label');
       assert.ok((await c.evaluate("document.querySelector('.viewer .vabout').textContent")).length > 5, 'the row it belongs to is described once, in the strip');
       // Destin, 2026-12-13: "remove 'true size' and make the side panel collapsible so the image fits/scales to the whole
       // window when panel collapsed". The picture fills its area along one side, nothing scrolls, and hiding the strip widens it.

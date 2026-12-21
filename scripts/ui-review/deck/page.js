@@ -457,17 +457,27 @@
     const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.qpic > a')) || !im.naturalHeight) return;
     im.closest('.qpic > a').style.setProperty('--ar', String(im.naturalWidth / im.naturalHeight));
   }, true);
-  const attTile = (st, c, src, pk, name, shows) => `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(name)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(name)}">`
-    + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span>${shownTag(shows)}</span>`
-    + `<span class="tilefoot"><span class="tiletext"><span class="tilename">${esc(name)}</span></span><span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></button>`;
+  // WHY one label per tile, off the image (Destin, Dec 21: "today/built and before/after are kinda duplicative,
+  // and i also think these cards should be optimized so the actualy images take much more visible space"):
+  // when a tile has `shows` (Today / Proposed / Built) and no custom name, that label IS the tile's single
+  // footer label — never "Today" floating over the image AND "Before" repeated underneath. Custom names
+  // (e.g. picture_name: "Appearance settings") sit cleanly beside the label in the slim footer strip.
+  const attTile = (st, c, src, pk, name, shows, customName) => {
+    const showPill = shownTag(shows);
+    const showName = customName || !showPill;
+    const viewerName = customName ? name : (SHOWS_NAME[shows] || name);
+    return `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''}${customName ? ' data-custom="1"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(viewerName)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(viewerName)}">`
+      + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span></span>`
+      + `<span class="tilefoot">${showPill}<span class="tiletext">${showName ? `<span class="tilename">${esc(name)}</span>` : ''}</span><span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></button>`;
+  };
   // WHY 'Open larger', not the file's name (2026-11-23): a tile captioned "blocked-send-waiting.png" was file jargon on a page he could not make sense of.
   const attCard = (st, c) => {
     if (!(c.picture || c.before)) return '';
     const open = attIsOpen(st, c), n = (c.before ? 1 : 0) + (c.picture ? 1 : 0);
     return `<div class="attcard${open ? ' open' : ''}" data-sid="${esc(st.id)}" data-call="${esc(c.id)}"><button type="button" class="atthead" aria-expanded="${open}">${ATT_GLYPH}<span class="attbar" aria-hidden="true">|</span><span class="attlabel">Attachments</span><span class="attn">${n}</span><span class="attfill"></span>${CHEV}</button>`
       + `<div class="attbody"${open ? '' : ' hidden'}><div class="attstrip scroll-mask-x">`
-      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before', c.before_shows || 'today') : '')
-      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger'), c.shows || (c.before ? 'built' : '')) : '')
+      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before', c.before_shows || 'today', !!c.before_name) : '')
+      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger'), c.shows || (c.before ? 'built' : ''), !!c.picture_name) : '')
       + `</div></div></div>`;
   };
   // WHY marks on an answered card (Destin, round 12: "why are the pictures missing?... we've lost some of our earlier design/feedback work"): the areas he drew on a
@@ -2625,7 +2635,10 @@
     // WHY (round 10, on the popup's top line: "what is this? a title? desctption?… if its a title, should be
     // shorter. if description, should be in its own spot"): the title is the picture's short name; the row or
     // question it belongs to is said once, in its own box at the head of the comments strip.
-    v.querySelector('.vtitle').innerHTML = esc(a.cap || 'Picture') + shownTag(a.shows);
+    // WHY avoid duplicating "Today [Today]" in the viewer title when the tile's own name already IS its shows label:
+    // show the pill beside a custom/distinct title, or the single title alone when they are the same word.
+    const cap = a.cap || 'Picture', showLabel = SHOWS_NAME[a.shows] || '';
+    v.querySelector('.vtitle').innerHTML = esc(cap) + (showLabel && cap !== showLabel ? shownTag(a.shows) : '');
     v.querySelector('.vabout').textContent = a.what;
     // The row's other picture (Before beside After) is one press away, in the same popup.
     const sibs = viewA.classList.contains('atttile') ? [...viewA.parentElement.querySelectorAll('.atttile')] : [];
