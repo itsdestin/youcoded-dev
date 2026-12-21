@@ -1,5 +1,5 @@
 ---
-status: draft
+status: shipped
 created: 2026-12-21
 owner: Destin approves every word before anything goes live
 ---
@@ -219,7 +219,7 @@ If you are a consumer in a jurisdiction that gives you a non-waivable right to b
 
 Destin's Adventures, LLC, Arizona, United States.
 
-- **Phone:** [COMPANY PHONE]
+- **Phone:** (480) 442-0530
 - **Email:** support@youcoded.ai
 - **Source:** https://github.com/itsdestin/youcoded
 - **Privacy questions:** see [PRIVACY.md](./PRIVACY.md)

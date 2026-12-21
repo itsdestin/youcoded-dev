@@ -1,5 +1,5 @@
 ---
-status: draft
+status: shipped
 created: 2026-12-21
 ---
 # PRIVACY.md change note: TestFlight feedback and crash reports
