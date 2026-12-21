@@ -1,7 +1,7 @@
 ---
 id: 376
 title: Thinking and effort for built-in chats
-stage: build
+stage: merged
 tags: native-harness, desktop
 branch: 376-thinking-and-effort-for-built
 created: 2026-12-21
