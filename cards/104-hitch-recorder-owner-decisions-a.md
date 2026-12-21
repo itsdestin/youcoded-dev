@@ -15,8 +15,8 @@ work: session/perf-hitch-audit, session/perf-recorder-thumbs
 ---
 Progress
 Done: Recorder shipped (youcoded#616, #806, #870). Destin 2026-12-21: (a) NO Settings on/off switch, not needed; (b) YES, a summary with private details removed may go with bug reports, shown in full before sending and can be unticked.
-Next: Design the bug-report summary (what it says, where the tick sits) and show Destin before building.
-Blocked: Destin's decisions; phones and remote browsers have no recorder by design.
+Next: 1) Design the bug-report summary (what it says, where the tick sits) and show Destin before building. 2) After Destin has used an update containing youcoded#870 and #874 for a few days, run scripts/perf-lab/hitch-report.mjs on the installed app's data (read only): did freezes drop, and are the rest the computer being busy or drawing the screen?
+Blocked: Nothing. (Older lines below that say Destin's decisions are pending are out of date.) Phones and remote browsers have no recorder by design.
 
 See also #107: Both note the hitch recorder does not exist on phones and remote browsers and was checked on Linux only.
 
