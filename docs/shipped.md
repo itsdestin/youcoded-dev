@@ -947,3 +947,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-21 #374 Setup: record where new users stop and why sign-in failed (youcoded#869, wecoded-marketplace#144)
 - [x] 2026-12-21 #365 Our own download link that counts real downloads, separate from updates and bots (wecoded-marketplace#144, youcoded#869)
 - [x] 2026-12-21 #361 Run Google's Antigravity agent (agy) as a session provider (youcoded#872 3652d4412, youcoded-dev#445)
+- [x] 2026-12-21 #378 Other places that read whole files or draw full-size pictures and can freeze the app (youcoded#874)
