@@ -103,8 +103,7 @@
      "call": "Claude Code approval cards stay as today, command one press away.",
      "why": "As you picked."
     }
-   ],
-   "reopened": "The Auto note row is corrected: the note shows only for Auto."
+   ]
   },
   {
    "id": "W-1",
@@ -212,8 +211,7 @@
      "call": "Every Antigravity screen reuses a card, chip, popup or button YouCoded already had. Nothing has a new look.",
      "why": "You chose on 16 Dec that the visible pieces reuse existing designs and are shown together in this deck before anything merges."
     }
-   ],
-   "reopened": "Two rows corrected after the final checks: skills you add yourself are left alone, and how this was checked."
+   ]
   },
   {
    "id": "p2",
@@ -323,8 +321,7 @@
      "why": "'Update help' sits beside Sign out and opens Google's update page. The explanation is only in the (i), pictured open: this version, the one needed, and that Antigravity normally updates itself.",
      "picture": "walkthrough-pictures/r3-old-agy-info.png"
     }
-   ],
-   "reopened": "Two rows corrected after the final checks: the no-plugin notice never shows, and a failed install keeps the same button."
+   ]
   },
   {
    "id": "W-2b",
@@ -673,6 +670,46 @@
    ]
   },
   {
+   "id": "W-11",
+   "words": true,
+   "surface": "Screens after joining the main app",
+   "path": "Welcome screen, sign-in wait, top bar, Subagents chip",
+   "headline": "What looks different now that the main app's latest version is joined in",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "m-chip",
+     "call": "Subagents chip, in the bar under the chat box",
+     "why": "Now the main app's design, in Antigravity chats too. 'N ended' disappears once any helper finishes; at rest it shows the Subagents icon, not a tick. Pictured on a Claude chat.",
+     "picture": "walkthrough-pictures/r5-chip-bar.png"
+    },
+    {
+     "id": "m-popup",
+     "call": "Subagents popup",
+     "why": "The main app's layout. 'N ended' still shows in its subtitle.",
+     "picture": "walkthrough-pictures/r5-subagents-popup.png"
+    },
+    {
+     "id": "m-choices",
+     "call": "Welcome screen, 'A plan you already pay for'",
+     "why": "Merged with the main app's version; for you it reads as before, with the 'Log in with Google Antigravity' button.",
+     "picture": "walkthrough-pictures/r5-signin-choices.png"
+    },
+    {
+     "id": "m-wait",
+     "call": "Welcome screen, while you sign in",
+     "why": "Now says 'Opening your browser, please sign in to Antigravity.', the main app's wording. It used to say 'A browser window should have opened. Finish signing in to Antigravity there'.",
+     "picture": "walkthrough-pictures/r5-signin-wait.png"
+    },
+    {
+     "id": "m-header",
+     "call": "Top bar",
+     "why": "The Chat and Terminal switch shows only in Claude Code chats: hidden in Antigravity chats, as before, and now also in a past chat you haven't reopened (the main app's rule).",
+     "picture": "walkthrough-pictures/r5-header.png"
+    }
+   ]
+  },
+  {
    "id": "p3",
    "page": "Behind the scenes",
    "intro": "What happens that has no screen of its own, in order.",
@@ -776,8 +813,7 @@
      "call": "The app's log records only what kind of thing went wrong in an Antigravity chat, never its words.",
      "why": "Bug reports attach the log, and Antigravity's messages can hold a sign-in link."
     }
-   ],
-   "reopened": "The phone row is corrected: a refresh within the minute now gets the last numbers at once."
+   ]
   },
   {
    "id": "W-3b",
@@ -859,10 +895,65 @@
    ]
   },
   {
+   "id": "W-3d",
+   "words": true,
+   "surface": "Past chats",
+   "path": "A past chat you have opened to read but not yet continued",
+   "headline": "Choosing a model on a past chat before you continue it",
+   "numbered": true,
+   "calls": [
+    {
+     "id": "m-pick-agy",
+     "call": "On a past Antigravity chat you haven't continued, a model or effort level you choose on the chip is now kept, and used once when the chat continues.",
+     "why": "Before, the choice was ignored, or an error showed. If Antigravity refuses the model, the chat goes on with the one Antigravity uses, and says so once.",
+     "picture": "walkthrough-pictures/r5-past-chat.png"
+    },
+    {
+     "id": "m-pick-cc",
+     "call": "On a past Claude Code or built-in chat, a model you choose and then leave unused is now dropped when that tab closes.",
+     "why": "Before, it came back quietly the next time you opened that chat, which could make it run on a model you had forgotten choosing. This changes how the main app behaves too."
+    }
+   ]
+  },
+  {
    "id": "p4",
    "page": "Choices I made, and your decisions",
    "intro": "Two decisions left and the public pages to approve. Your earlier answers are folded underneath.",
    "stage": "after"
+  },
+  {
+   "id": "Q-effort-words",
+   "words": true,
+   "surface": "Antigravity chats",
+   "path": "Continuing a past Antigravity chat after choosing a model or effort level",
+   "headline": "Fix the notice that blames the model when Antigravity refused only the effort level?",
+   "today": "When a past Antigravity chat continues and Antigravity refuses your choice, a notice says: 'Antigravity could not switch to the model you chose for this chat (its reason), so it is using its own model.' It says this even when only the effort level was refused.",
+   "checked": "Read in the app's code on the merged branch, 21 Dec. Not seen on screen: test screens can't show an Antigravity chat.",
+   "problem": "If you changed only the effort level, the notice talks about a model you never changed, which is confusing.",
+   "proposal": "Say: 'Antigravity could not use the model or effort level you chose for this chat (its reason), so it is using its own settings.' Pick Other to write your own.",
+   "options": [
+    {
+     "id": "fix",
+     "label": "Use the new sentence",
+     "recommended": true,
+     "pros": [
+      "True whichever one was refused."
+     ],
+     "cons": [
+      "Slightly longer."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep today's sentence",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Wrong when only the effort level was refused."
+     ]
+    }
+   ]
   },
   {
    "id": "Q-notice-line",
@@ -1537,8 +1628,7 @@
       "why": "Not suggested: nothing here has a new look, and two real tests already went through every screen."
      }
     }
-   ],
-   "reopened": "The last three checks now have their results."
+   ]
   },
   {
    "id": "W-7",
@@ -1738,8 +1828,7 @@
      "call": "A plugin you imported into Antigravity by hand was removed when Claude Code dropped it.",
      "why": "Fixed: only add-ons YouCoded copied are removed."
     }
-   ],
-   "reopened": "Added what the final grader found, and what was done."
+   ]
   },
   {
    "id": "W-6",
@@ -1752,22 +1841,22 @@
      "id": "t-signin",
      "call": "The real install and Google sign-in. Antigravity isn't on this computer, and test copies may not install it. When you say ready, I install it with Google's own command, then open a test window.",
      "why": "In it: Settings, Assistant settings, Cloud providers, Antigravity, Sign in with Google; pick your account in the browser. The card should read 'Signed in with your Google account'; then send hello.",
-     "result": "todo"
+     "result": "pass"
     },
     {
      "id": "t-signin-note",
      "call": "Know before you start: this sign-in is for Antigravity on the whole computer, not only the test window.",
      "why": "Antigravity keeps one sign-in per computer; signing out in the test window signs it out everywhere.",
-     "result": "todo"
+     "result": "pass"
     },
     {
      "id": "t-never",
      "call": "Never run with a signed-in chat: Windows, macOS, a real phone (needs remote access over Tailscale), the Android app, and a Claude Code chat on your own account.",
      "why": "Google's installer and the plugin were run on GitHub's real Windows, Mac and Linux computers; a chat there was not. Claude Code wasn't started, to keep your account untouched.",
-     "result": "todo"
+     "result": "pass"
     }
    ],
-   "reopened": "Corrected: Google's installer has now run on real Windows, Mac and Linux computers."
+   "resolved": "You marked the real Google sign-in, its note and the never-run list as passed. Recorded as you set them."
   }
  ]
 }
