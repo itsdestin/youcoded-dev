@@ -41,7 +41,18 @@ One Sonnet writer per non-overlapping area, own scratch worktree, back onto the 
 write it. Lead reads risky diffs. Tests cover today's behaviour first; removed tests are listed below with the reason.
 
 ## Progress
-Stage 1 and 2 done. Building.
+| Part | State | Lines (all kinds) |
+|---|---|---|
+| Report alerts (own branch) | merged and live, marketplace #145 | |
+| Star reviews | on the branch, reviewed | -800 |
+| Luna tools (workspace) | on the branch | -2,605 |
+| Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
+| Home details, dead bridge chains, dead screens, pre-1.3.3 repairs, damaged files and page saves, host fixes | building | |
+
+Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
+splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
+Waiting: native-session-host leftovers (engine-core-9, -10) after the host fixes; skill share link after bridge and screens.
 
 ## Tests removed
-None yet.
+- Marketplace: tests of the deleted review routes, star averages and review-text rules. Export and deletion of stored reviews gained a test.
+- Engine: tests of the Luna switches, the prune stage, the cost log line and `appendReview`; each went with its code.
