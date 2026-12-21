@@ -197,3 +197,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#866 fixes | A chat that ended in an error still shows the error note after you reopen it.
 - youcoded#866 fixes | The iPhone app's About screen links to the source code of its Linux parts.
 - youcoded#866 fixes | Updated Terms and Privacy Policy cover the iPhone app and TestFlight.
+- youcoded#864 new | Pick how hard a model thinks (Effort) right in the model menu, showing only the levels that model supports.
+- youcoded#864 new | ChatGPT and Claude chats now show their thinking.
+- youcoded#864 new | Long replies, like building a whole game, no longer get cut off mid-thinking.
