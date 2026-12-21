@@ -4,7 +4,7 @@
   "out": "notifications.html",
   "grows": true,
   "tag": "feature",
-  "stage": "before",
+  "stage": "after",
   "branch": "session/232-notifications-design",
   "retired": {},
   "steps": [
@@ -942,6 +942,335 @@
           "why": "They build on these rules."
         }
       ]
+    },
+    {
+      "id": "A-P1",
+      "page": "What you asked for and what you got",
+      "intro": "Part 1 of three, now built. One row per thing you asked for.",
+      "stage": "after"
+    },
+    {
+      "id": "A-1",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Every conversation's light, on every screen",
+      "headline": "What part 1 does now",
+      "calls": [
+        {
+          "id": "seen",
+          "call": "A reply counts as seen when its conversation is open in a window in front, and seen on one screen is seen on all.",
+          "why": "The computer keeps one shared record, and it survives a restart.",
+          "from": "B-1/seen",
+          "decided": "open and in front is enough; seen anywhere = seen everywhere"
+        },
+        {
+          "id": "idle",
+          "call": "After three minutes without mouse or keyboard, a reply that lands stays blue until you next move or type.",
+          "why": "Any YouCoded window counts, including typing inside a page or a preview.",
+          "from": "B-1/idle",
+          "decided": "unseen if idle"
+        },
+        {
+          "id": "safety",
+          "call": "A conversation turns blue with Response ready whenever the assistant has stopped and nothing is holding it, however short the reply.",
+          "why": "The part about an assistant notifying you itself comes with part 3.",
+          "from": "B-1/safety",
+          "decided": "app sends blue ONLY when the primary assistant stopped AND no active background agents/commands tied to the session AND the assistant didn't notify itself"
+        },
+        {
+          "id": "hold",
+          "call": "While helpers, or commands started in the current reply, still run, the light stays green with Working and makes no sound.",
+          "why": "It turns blue once, when everything is finished.",
+          "from": "B-1/hold",
+          "decided": "helpers always hold the app's blue back; commands hold it only if started during the current reply"
+        },
+        {
+          "id": "local",
+          "call": "Conversations on a local model follow the same rule, with Response ready as their only blue wording.",
+          "why": "Same record, same rule.",
+          "from": "B-1/local",
+          "decided": "local models: app solely"
+        },
+        {
+          "id": "quiet",
+          "call": "No light, glow or chime for a reply in the conversation you are watching.",
+          "why": "It is marked seen the moment it lands.",
+          "from": "B-1/quiet",
+          "decided": "fully silent when watching"
+        },
+        {
+          "id": "burst",
+          "call": "Several conversations finishing together make one chime, on the computer as on the phone.",
+          "why": "Replies within a second and a half share it.",
+          "from": "B-1/burst",
+          "decided": "one sound per burst"
+        },
+        {
+          "id": "idlepill",
+          "call": "Grey pills put the time since the last message first: 10m Idle, 3h Idle, 2d Idle.",
+          "why": "With the capital I you asked to keep.",
+          "from": "B-1/idlepill",
+          "decided": "i want the inactive session pills to instead begin showing a last/activity time"
+        }
+      ]
+    },
+    {
+      "id": "A-P2",
+      "page": "Every screen that changed",
+      "intro": "The sessions menu, photographed from the finished build with made-up conversations.",
+      "stage": "after"
+    },
+    {
+      "id": "A-2",
+      "words": true,
+      "surface": "Session list",
+      "path": "The sessions menu on the computer and the phone",
+      "headline": "Every screen that changed",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "computer",
+          "call": "The sessions menu on the computer",
+          "why": "Idle times on the grey pills; one finished reply in blue.",
+          "visual": true,
+          "picture": "pictures/built-computer.png",
+          "shows": "built",
+          "from": "B-2/g-idle"
+        },
+        {
+          "id": "phone",
+          "call": "The sessions menu on the phone",
+          "why": "The same words on the same pills.",
+          "visual": true,
+          "picture": "pictures/built-phone.png",
+          "shows": "built"
+        }
+      ]
+    },
+    {
+      "id": "A-P3",
+      "page": "What changed while building",
+      "intro": "Where the finished work differs from the plan, and choices that came up on the way.",
+      "stage": "after"
+    },
+    {
+      "id": "A-3",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Part 1",
+      "headline": "What changed while building",
+      "list": "changed-while-building",
+      "calls": [
+        {
+          "id": "old",
+          "call": "Opening an old conversation no longer turns it blue when you look away.",
+          "why": "The old app did this by mistake; only a reply that has just finished lights up now.",
+          "built": "adjusted"
+        },
+        {
+          "id": "wake",
+          "call": "When Claude Code picks itself back up after a background task, the light goes green.",
+          "why": "Nothing announces that turn, so the app goes by signs of activity: grey after a minute if no answer comes, and at most ten minutes of silence once it has started.",
+          "built": "adjusted"
+        },
+        {
+          "id": "load",
+          "call": "A window that opens, reloads or reconnects by itself does not count as you being there.",
+          "why": "Otherwise a phone reconnecting at night would clear your blue lights. Your first move, key or touch counts.",
+          "built": "adjusted"
+        },
+        {
+          "id": "onechime",
+          "call": "With several windows open, only the one you used last plays the chime.",
+          "why": "Every window used to play it, so one reply chimed twice.",
+          "built": "adjusted"
+        },
+        {
+          "id": "rest",
+          "call": "Everything else is as you approved it.",
+          "why": "The three minute cut-off, the short waits before blue, the five minutes for commands and the phone's count are all unchanged.",
+          "built": "as planned"
+        }
+      ]
+    },
+    {
+      "id": "A-4",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Part 1",
+      "headline": "New choices to check",
+      "calls": [
+        {
+          "id": "agy",
+          "call": "In Antigravity conversations, helpers keep the light green until they finish, and commands for up to five minutes.",
+          "why": "The same rule you approved for Claude Code. Antigravity was added to the app after you approved the plan.",
+          "more": {
+            "today": "Antigravity conversations turn grey or blue as soon as the reply ends.",
+            "problem": "Work it left running would not show.",
+            "change": "Use the Claude Code rule there too."
+          }
+        },
+        {
+          "id": "phoneask",
+          "call": "Phones may now tell the computer which conversation they are showing.",
+          "why": "This is how reading on the phone clears blue everywhere. It lets a phone do nothing else, but additions to what phones may do need your yes.",
+          "more": {
+            "today": "The computer does not know what a phone is showing.",
+            "problem": "A reply read on the phone would stay blue on the computer.",
+            "change": "One small message from the phone, naming the conversation on its screen."
+          }
+        },
+        {
+          "id": "newphone",
+          "call": "If your phone's app is newer than the computer's, the phone works out blue and the chime by itself until the computer is updated.",
+          "why": "Otherwise the phone would show no blue at all in between.",
+          "more": {
+            "today": "Each screen works it out alone.",
+            "problem": "An older computer cannot send the shared answer.",
+            "change": "The phone falls back to the old way for that time."
+          }
+        },
+        {
+          "id": "video",
+          "call": "When making videos arrives, a video still being made keeps the light green.",
+          "why": "That feature is not in the app yet; this settles the rule before it lands.",
+          "more": {
+            "today": "Making videos is separate work that has not landed.",
+            "problem": "A video can take minutes, and blue would say it was finished.",
+            "change": "Treat a video being made like a helper: green until it is done."
+          }
+        }
+      ]
+    },
+    {
+      "id": "A-P4",
+      "page": "Checks",
+      "intro": "What each check showed, and what is left for you to try.",
+      "stage": "after"
+    },
+    {
+      "id": "A-5",
+      "words": true,
+      "surface": "Checks",
+      "path": "Part 1",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {
+          "id": "k-tests",
+          "call": "New tests pin each rule above.",
+          "why": "I broke the new code on purpose in 24 places, and a test caught every one.",
+          "result": "pass",
+          "from": "B-5/k-tests"
+        },
+        {
+          "id": "k-review",
+          "call": "A fresh reviewer read the finished change.",
+          "why": "It found nine problems. All nine are fixed and listed below.",
+          "result": "pass",
+          "check": "code-review",
+          "from": "B-5/k-review"
+        },
+        {
+          "id": "k-trace",
+          "call": "Every row on the first page is traced to what was built.",
+          "why": "All eight are built.",
+          "result": "pass",
+          "from": "B-5/k-trace"
+        },
+        {
+          "id": "k-grader",
+          "call": "A fresh grader checked the result against the rows you approved.",
+          "why": "Everything in part 1 is built. It doubted one thing, typing inside a page or preview; I checked it, it works, and a test now proves it.",
+          "result": "pass",
+          "from": "B-5/k-grader"
+        },
+        {
+          "id": "k-gate",
+          "call": "The done gate runs once you have been through these pages.",
+          "why": "It needs your answers first.",
+          "result": "todo",
+          "from": "B-5/k-gate"
+        },
+        {
+          "id": "k-android",
+          "call": "The Android app was not built or tried on a real phone.",
+          "why": "This computer is missing a program that build needs. No Android-only code changed; the phone screens were checked in a phone-sized window.",
+          "result": "unclear"
+        }
+      ]
+    },
+    {
+      "id": "A-6",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Part 1",
+      "headline": "Found in review",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "f1",
+          "call": "A conversation you had already read could turn blue and chime with nothing new in it.",
+          "why": "Fixed: only a reply that really ended counts."
+        },
+        {
+          "id": "f2",
+          "call": "During a long silent think, blue and the chime could come in the middle of a reply.",
+          "why": "Fixed: the light stays green, and the chime comes at the real end."
+        },
+        {
+          "id": "f3",
+          "call": "A page reloading, or a phone reconnecting by itself, could mark replies as seen.",
+          "why": "Fixed: only a move, a key or a touch counts."
+        },
+        {
+          "id": "f4",
+          "call": "A newer phone app with an older computer would have lost blue and the chime.",
+          "why": "Fixed: the phone works them out itself until the computer is updated."
+        },
+        {
+          "id": "f5",
+          "call": "A helper in an Antigravity conversation that ended without saying so could keep the light green for ever.",
+          "why": "Fixed: pressing Stop, or an error, lets go of it."
+        },
+        {
+          "id": "f6",
+          "call": "The first reply in a new Claude Code conversation could turn blue too early.",
+          "why": "Fixed: it waits like every other reply."
+        },
+        {
+          "id": "f7",
+          "call": "Typing inside a page or a preview did not count as you being there.",
+          "why": "Fixed: it counts."
+        },
+        {
+          "id": "f8",
+          "call": "With two or more windows, the session list was redrawn more often than needed.",
+          "why": "Fixed: it is redrawn only when something changed."
+        },
+        {
+          "id": "f9",
+          "call": "Each grey pill was redrawn every second to show a time that changes once a minute.",
+          "why": "Fixed: it is redrawn only when its words change."
+        }
+      ]
+    },
+    {
+      "id": "A-7",
+      "words": true,
+      "surface": "Status lights",
+      "path": "A separate test copy of the app",
+      "headline": "Leave a conversation working, look at another, and see whether its light behaves.",
+      "dev": {
+        "worktree": "session/232-notifications-design",
+        "label": "Notifications part 1",
+        "offset": 140,
+        "profile": "notif232"
+      },
+      "changed": "A test copy beside your own app, with its own empty list of conversations. Your real app and conversations are not touched.",
+      "notice": "Green while it works, then blue and one chime when it finishes. Open it: the blue goes and stays gone when you look away. Watch a reply land: no blue, no chime.",
+      "risk": "It uses your real sign-ins, so messages you send there count toward your usage.",
+      "yes": "Yes, it works",
+      "no": "No, something is off"
     }
   ],
   "notes_handled": {
