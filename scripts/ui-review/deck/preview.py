@@ -40,6 +40,19 @@ def page_count(spec):
     """How many `?step=` values the page answers to. A words-only deck renders one screen per
     PAGE; every other deck one screen per step. A page marker is not a step (spec.is_page)."""
     p = pages(spec)
+    if p is not None and spec.get('grows'):
+        # WHY (round 19 preview took ~20 copies of the last page): a growing deck shows only the current stage's pages, and page.js (foldDone)
+        # folds two or more pages with nothing open into one "Answered earlier" page, so count what the page actually shows.
+        from .grows import STAGES, step_data
+        gd = step_data(spec)
+        cur = spec.get('stage')
+        def record(pg):
+            return pg.get('stage') in STAGES and cur in STAGES and STAGES.index(pg['stage']) < STAGES.index(cur)
+        def needs(pg):
+            return any(not st.get('context') and not (gd.get(st.get('id')) or {}).get('answered') for st in pg['steps'])
+        live = [pg for pg in p if not record(pg)]
+        done = sum(1 for pg in live if not needs(pg))
+        return len(live) - done + (1 if done >= 2 else done)
     if p is not None:
         return len(p)
     return sum(1 for st in spec['steps'] if not is_page(st))

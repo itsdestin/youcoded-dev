@@ -177,6 +177,10 @@ def main(argv):
     cs.add_argument('src', help='a picture taken by shoot or explore')
     cs.add_argument('dst', help='where the cropped picture goes (usually the deck folder\'s pictures/)')
     cs.add_argument('box', nargs=4, type=int, metavar=('LEFT', 'TOP', 'WIDTH', 'HEIGHT'), help='the part to keep, in pixels')
+    # `import-earlier` (round 18): an older, separate deck's answers become answered topics of the feature's growing deck.
+    ie = sub.add_parser('import-earlier')
+    ie.add_argument('spec', help="the feature's growing deck (<feature>.json)")
+    ie.add_argument('old', nargs='+', help='older separate deck specs of the same feature (their answers files sit beside them)')
     pv = sub.choices['preview']
     pv.add_argument('--sizes', help='window sizes to shoot, comma separated (default 1440x900,1280x800,1024x768)')
     pv.add_argument('--themes', help="themes to shoot, comma separated (default: the deck's first two)")
@@ -189,6 +193,16 @@ def main(argv):
             print(str(e), file=sys.stderr)
             return 1
         print(f'wrote {a.dst} (still labelled as a real screenshot)')
+        return 0
+    if a.cmd == 'import-earlier':
+        from deck.importer import import_earlier
+        try:
+            for line in import_earlier(a.spec, a.old):
+                print(line)
+        except (ValueError, OSError) as e:
+            print(str(e), file=sys.stderr)
+            return 1
+        print('now build it: review-cards.py build ' + a.spec)
         return 0
     if a.cmd == 'walkthrough-check':
         # WHY exit 1 + `todo:` lines: close-out.sh relays them verbatim, the same shape contract-check
@@ -244,6 +258,13 @@ def main(argv):
                   'Destin approved. Use `serve --no-build` to show it again, shoot new pictures into a run folder '
                   'to compare against it, or pass --rebuild-answered if a rebuild is truly intended.', file=sys.stderr)
             return 1
+        # WHY: a new separate deck for a feature is refused (Destin, 2026-12-17; spec.separate_deck_problem).
+        if rebuilds:
+            from deck.spec import separate_deck_problem
+            why = separate_deck_problem(spec)
+            if why:
+                print(f'[deck] {os.path.basename(a.spec)}: {why}', file=sys.stderr)
+                return 1
         if a.cmd in ('build', 'preview', 'serve'):
             apply_live_theme(spec, a.theme, log=lambda m: print(m, file=sys.stderr))
         if a.cmd == 'build':

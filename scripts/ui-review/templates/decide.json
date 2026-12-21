@@ -7,6 +7,8 @@
   "title": "The settings drawer — how should it open?",
   "_comment_title": "title: what this deck is about, in his words.",
   "key": "drawer-open-decide",
+  "_comment_one_off": "A separate deck is only for questions that belong to no feature; a feature uses templates/growing.json. Say why this one belongs to no feature.",
+  "one_off": "Why this set of questions belongs to no feature.",
   "_comment_key": "key: a short name for this deck. His pick is saved under it.",
   "out": "drawer-open.decide.html",
   "_comment_out": "out: the page build writes, beside this spec.",
@@ -16,7 +18,10 @@
     "_comment": "runs: one sweep of today's app is all a decide step needs — the options are words, not pictures.",
     "today": "runs/today"
   },
-  "themes": ["midnight", "light"],
+  "themes": [
+    "midnight",
+    "light"
+  ],
   "steps": [
     {
       "_comment": "One step is one decision. Two options minimum — one option plus Other is a Yes/No step wearing a disguise.",
@@ -105,14 +110,22 @@
         {
           "id": "keep",
           "label": "Keep it",
-          "pros": ["Nothing you typed is ever lost."],
-          "cons": ["A change you meant to abandon is still there tomorrow."]
+          "pros": [
+            "Nothing you typed is ever lost."
+          ],
+          "cons": [
+            "A change you meant to abandon is still there tomorrow."
+          ]
         },
         {
           "id": "ask",
           "label": "Ask you",
-          "pros": ["You decide each time, and nothing goes quietly."],
-          "cons": ["A question every time you close the drawer in a hurry."]
+          "pros": [
+            "You decide each time, and nothing goes quietly."
+          ],
+          "cons": [
+            "A question every time you close the drawer in a hurry."
+          ]
         }
       ]
     }

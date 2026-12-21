@@ -1,0 +1,279 @@
+{
+ "title": "Analytics: setup steps and counted downloads",
+ "key": "setup-and-downloads",
+ "out": "setup-and-downloads.html",
+ "branch": "session/374-setup-record-where-new-users",
+ "grows": true,
+ "tag": "feature",
+ "stage": "after",
+ "hands_off": "dude wtf are you doing. this was supposed to be a single buildout. i approved all of those items. i didnt want builtiple rounds of review decks, we should've been most of the way to finished with all of those by now",
+ "not_the_app": "pictures of your owner-only Analytics page with sample numbers (the new setup steps only exist once the next app release is out)",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What you asked for",
+   "intro": "Your own words, then each item that was still left.",
+   "stage": "after"
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "What you asked for",
+   "calls": [
+    {
+     "id": "a9",
+     "call": "Item 9: the app records more setup steps: reaching the sign-in screen, which way in was picked, and the first chat opening.",
+     "why": "New columns on your Setup card: Reached sign-in and Chat opened, plus a Chose: line."
+    },
+    {
+     "id": "a10",
+     "call": "Item 10: the app records which sign-in went wrong, and how.",
+     "why": "The Failed at: line now names it, e.g. Key refused, Claude: sign-in timed out, Local app didn't answer."
+    },
+    {
+     "id": "a7",
+     "call": "Item 7: our own download link that counts real downloads.",
+     "why": "The site's buttons go through api.youcoded.ai/dl, which counts the press then hands over the same GitHub file. New Downloaded number and column on the Website tab."
+    },
+    {
+     "id": "a6",
+     "call": "Item 6: regions on the map.",
+     "why": "Already built and live. Still waiting for the first device to report a region; nothing more to build."
+    }
+   ],
+   "list": "asked-for"
+  },
+  {
+   "id": "P-2",
+   "page": "Choices I made for you",
+   "intro": "Everything I decided in your place.",
+   "stage": "after"
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "Choices I made for you",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "The new setup columns show only once some device has sent them.",
+     "why": "Until the next app release, 1.3.6 devices never send them; a column of zeros would read as nobody reaching sign-in.",
+     "visual": true,
+     "picture": "setup-card.png"
+    },
+    {
+     "id": "c2",
+     "call": "Sign-in ways are named Claude, API key, App on this computer, Downloaded a model, ChatGPT, OpenRouter.",
+     "why": "The names the setup screen itself uses."
+    },
+    {
+     "id": "c3",
+     "call": "Downloaded sits as a fifth number on the Website tab, and as a column beside Clicks.",
+     "why": "So clicks and real downloads can be compared row by row.",
+     "visual": true,
+     "picture": "website-tab.png"
+    },
+    {
+     "id": "c4",
+     "call": "Downloaded also appears in the hover card of the daily check under Overview's By day chart.",
+     "why": "It is the number the check was missing."
+    },
+    {
+     "id": "c5",
+     "call": "Your own browser (opened youcoded.ai/?me) is never counted as a download.",
+     "why": "Same rule as visits, so your test presses don't inflate it."
+    },
+    {
+     "id": "c6",
+     "call": "Bots, link previews and more than 20 presses a minute from one address are not counted; they still get the file.",
+     "why": "Nobody is ever blocked from downloading."
+    },
+    {
+     "id": "c7",
+     "call": "Downloaded follows the Source and Campaign filters.",
+     "why": "So you can see real downloads per campaign link."
+    },
+    {
+     "id": "c8",
+     "call": "Download counts are kept 90 days, like other website numbers.",
+     "why": "Same promise as the privacy page already makes."
+    },
+    {
+     "id": "c9",
+     "call": "New privacy wording (About popup and privacy page) adds: reaching sign-in, which way in was chosen, first chat opening, and a paragraph on the download link.",
+     "why": "We now collect these, so the notice must say so. Needs your OK."
+    }
+   ],
+   "list": "choices-made"
+  },
+  {
+   "id": "P-3",
+   "page": "What changed",
+   "intro": "Screens that changed, what moved from the plan, and what the review found.",
+   "stage": "after"
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "Setup card (App tab)",
+     "why": "Two new columns, a Chose: line, clearer Failed at: names.",
+     "picture": "setup-card.png"
+    },
+    {
+     "id": "s2",
+     "call": "Website tab",
+     "why": "Downloaded number and column.",
+     "picture": "website-tab.png"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Setup steps and failure reasons recorded as planned.",
+     "why": "As planned.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "The website buttons skip the counting link outside the real youcoded.ai home page.",
+     "why": "Previews and test copies would otherwise add fake downloads.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "No server change is needed for future failure words.",
+     "why": "The server accepts any short one-word failure name.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "L-4",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "A hand-made download link with a hidden line break gave an error page instead of the file (it was still counted).",
+     "why": "Fixed: the link now only accepts an address in its exact normal form, so the error can't happen. A test proves it."
+    },
+    {
+     "id": "f2",
+     "call": "Chat opened could in theory be recorded before Finished setup.",
+     "why": "Left as is: the reviewer found no path that does this today, and it is sent once at most."
+    },
+    {
+     "id": "f3",
+     "call": "A real phone whose name contains a word like bot or check is not counted as a download.",
+     "why": "Left as is: a slight undercount; that person still gets the file."
+    },
+    {
+     "id": "f4",
+     "call": "Many downloads from one office or school network within a minute can go uncounted.",
+     "why": "Left as is: same rule as visit counting; nobody is blocked."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "P-4",
+   "page": "Checks",
+   "intro": "What each check showed, and what is left for you.",
+   "stage": "after"
+  },
+  {
+   "id": "L-5",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "r1",
+     "call": "A fresh reviewer read every changed file in the app, server, website and your Analytics page.",
+     "why": "Nothing serious; one small problem, fixed (see Found in review).",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "r2",
+     "call": "Server tests: all 551 pass, including 6 new ones for the download link and its report.",
+     "why": "They cover: same file handed over, other addresses refused, bots and previews not counted, campaigns credited, your report admin-only.",
+     "result": "pass"
+    },
+    {
+     "id": "r3",
+     "call": "App setup tests: the new steps and failure words are sent, and a name the server would refuse is never sent.",
+     "why": "Each new test was shown to fail on the old code first.",
+     "result": "pass"
+    },
+    {
+     "id": "r4",
+     "call": "Website tests: buttons point at the counting link with the same file; your own browser goes straight to GitHub; privacy page matches its source.",
+     "why": "49 site tests pass.",
+     "result": "pass"
+    },
+    {
+     "id": "r5",
+     "call": "Your Analytics page drawn with sample numbers: new columns, Chose line, Downloaded number and column all show.",
+     "why": "Pictures on the What changed page.",
+     "result": "pass"
+    },
+    {
+     "id": "r6",
+     "call": "Full app check (types, lint, every screen, click paths).",
+     "why": "FINAL PASS: every part passed, including every screen and the full tests on GitHub.",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "L-6",
+   "words": true,
+   "surface": "Analytics",
+   "path": "Your Analytics page, the app's setup, and the website's download buttons",
+   "headline": "Left for you",
+   "calls": [
+    {
+     "id": "v1",
+     "call": "OK the privacy wording above (row c9).",
+     "why": "We collect a bit more; you decide the words.",
+     "result": "todo"
+    },
+    {
+     "id": "v2",
+     "call": "The site buttons switch to the counting link when this lands.",
+     "why": "Visitors see nothing different; the file is the same.",
+     "result": "todo"
+    },
+    {
+     "id": "v3",
+     "call": "The new setup steps arrive only with the next app release.",
+     "why": "Until then the Setup card looks as it does today.",
+     "result": "todo"
+    }
+   ]
+  }
+ ]
+}

@@ -338,6 +338,9 @@ if [[ -z "$CONTRACTS" && -z "$WALKTHROUGHS" ]]; then
   note "no contract or walkthrough names this branch — the feature flow was not used, or the spec has no \"branch\""
 else
   while IFS= read -r c; do
+    # WHY: a branch with a walkthrough but no contract reaches here with CONTRACTS empty; the
+    # here-string still yields one empty line, which ran contract-check '' and printed a false TODO.
+    [[ -z "$c" ]] && continue
     REL="${c#"$WORKSPACE"/}"
     # contract-check owns every fact (does it hold, was it signed, was acceptance submitted):
     # exit 1 + problems on stderr when it does not hold; otherwise `ok:` / `todo:` lines

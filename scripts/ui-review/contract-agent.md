@@ -8,7 +8,7 @@ grades its own work generously; you do not.
 - Every deck spec for the feature, in order: `<feature>.questions.json`, then each review round.
 - Their answers files (`*.answers.json`; if a stamped `*.answers.<stamp>.json` exists and the
   plain file is unsubmitted, the stamped one is the real answer set).
-- `scripts/ui-review/templates/contract.json` — the shape to fill.
+- an existing signed `<feature>.contract.json` — the shape (the template was removed on 2026-12-13: no new contracts are written).
 
 Do NOT read the design spec, the implementation plan, chat transcripts or the code. If the
 answers do not support a row, the row does not exist; write what was missed into a

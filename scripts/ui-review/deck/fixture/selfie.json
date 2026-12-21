@@ -1,6 +1,7 @@
 {
   "title": "Every kind of step, on one deck",
   "key": "deck-selfie",
+  "one_off": "A sample deck the deck tool photographs to check itself.",
   "out": "selfie.html",
   "images": "images/selfie",
   "theme": "fixed",
