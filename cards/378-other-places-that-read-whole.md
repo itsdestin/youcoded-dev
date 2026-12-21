@@ -1,7 +1,7 @@
 ---
 id: 378
 title: Other places that read whole files or draw full-size pictures and can freeze the app
-stage: explore
+stage: merged
 tags: perf, performance, desktop, bug
 related: 104, 93, 101
 branch: 378-other-places-that-read-whole
