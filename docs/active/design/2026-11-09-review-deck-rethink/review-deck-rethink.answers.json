@@ -1,0 +1,317 @@
+{
+ "deck": "review-deck-rethink",
+ "started": "2026-12-13T07:52:40.241Z",
+ "submitted": "2026-12-13T08:15:49Z",
+ "cur": 16,
+ "answers": {
+  "AU-1": {
+   "changes": {
+    "stale": "this was not the issue. its fine that only new sessions get the new deck. the new sessions with new decks were the source of any/all failures i mentioned.",
+    "rules": "maybe? i think some of this is true if still on master, but not the \"your sessions just didnt have the new stuff\" if that's what your saying. we should fix anything misleading still in latest code",
+    "choice": "maybe partially? i think the footer also just kinda broke when the browser/question scales differently."
+   },
+   "v": "other",
+   "ok": {
+    "import": true
+   },
+   "t": 1797148707302,
+   "seconds": 116,
+   "theme": "golden-sunbreak"
+  },
+  "AU-2": {
+   "ok": {
+    "vision": true,
+    "pill": true,
+    "names": true,
+    "phone": true,
+    "folded": true,
+    "chat": true
+   },
+   "t": 1797148707302,
+   "v": "yes",
+   "seconds": 116,
+   "theme": "golden-sunbreak"
+  },
+  "AU-3": {
+   "ok": {
+    "footer": true,
+    "small": true,
+    "intros": true,
+    "empty": true,
+    "promise": true,
+    "repeat": true
+   },
+   "t": 1797148707302,
+   "v": "yes",
+   "seconds": 116,
+   "theme": "golden-sunbreak"
+  },
+  "AU-4": {
+   "ok": {
+    "zoom": true
+   },
+   "t": 1797148799110,
+   "changes": {
+    "edit": "still having issue with some other scrollable type menus and some forms of message/copy/buttons/warnings/etc. often the wrong text is editable and the right text in question is inaccessible/unclickable. "
+   },
+   "v": "other",
+   "seconds": 92,
+   "theme": "golden-sunbreak"
+  },
+  "AU-5": {
+   "ok": {
+    "refuse": true,
+    "rules": true,
+    "choice": true,
+    "import": true,
+    "written": true,
+    "beside": true,
+    "look": true
+   },
+   "t": 1797149666438,
+   "v": "yes",
+   "seconds": 53,
+   "theme": "golden-sunbreak"
+  },
+  "AU-6": {
+   "v": "pick",
+   "pick": "leave",
+   "t": 1797149666438,
+   "seconds": 53,
+   "theme": "golden-sunbreak"
+  },
+  "AU-7": {
+   "v": "other",
+   "t": 1797149666438,
+   "note": "confused",
+   "seconds": 53,
+   "theme": "golden-sunbreak"
+  },
+  "AU-8": {
+   "v": "other",
+   "seconds": 53,
+   "theme": "golden-sunbreak",
+   "t": 1797149666438,
+   "note": "idk. probably all of it?"
+  },
+  "MAP-1": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "ST-U": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "ST-D": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "ST-B": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "ST-A": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "ST-T": {
+   "v": "yes",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "SEAM-1": {
+   "v": "pick",
+   "pick": "refuse",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "SEAM-2": {
+   "v": "other",
+   "t": 1797149748735,
+   "note": "your question framing is somewhat unclear here.what are you asking about?",
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "SEAM-3": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1797149748735,
+   "marks": [
+    {
+     "pic": "option all",
+     "x": 2.9,
+     "y": 35.7,
+     "w": 11.6,
+     "h": 7.6,
+     "text": "change to proposed."
+    }
+   ],
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "SEAM-4": {
+   "v": "pick",
+   "pick": "refuse",
+   "t": 1797149748735,
+   "note": "this is fine, but there needs to be a better way for the model to like use my direct instructions/messages in chat to fill in some questions if i reply in chat instead of clicking or typing in the deck. to prevent this from being annoying",
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  },
+  "SEAM-5": {
+   "v": "pick",
+   "pick": "say",
+   "t": 1797149748735,
+   "seconds": 66,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T07:42:48Z",
+  "branch": "session/review-deck-rethink",
+  "commit": "f7488c0daad67b2a504ef71e5ae40512e08a5248",
+  "spec_sha256": "770921a19f6394bf4a092d75067833f4aed38799bc10d4bfdfab25ea83d00f56",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "r5-E-1",
+   "r5-F-1",
+   "r5-Q-1",
+   "r5-R-2",
+   "r4-R-1",
+   "r3-S-2",
+   "r2-R-5",
+   "r2-R-9",
+   "r1-Q-1",
+   "r1-Q-11",
+   "r1-Q-12",
+   "r1-Q-13",
+   "r1-Q-15",
+   "W-1",
+   "D-1",
+   "N-1",
+   "N-2",
+   "VER-1",
+   "G-1",
+   "r10-A-1",
+   "A-2",
+   "r9-E-1",
+   "r9-Q-3",
+   "r6-Q-2",
+   "r3-S-5",
+   "r2-R-10",
+   "r2-R-11",
+   "r1-Q-14",
+   "R-1",
+   "r10-R-1",
+   "R-2",
+   "K-1",
+   "r6-Q-1",
+   "r2-R-7",
+   "L-1",
+   "L-2",
+   "r10-L-1",
+   "r10-L-2",
+   "L-3",
+   "V-1",
+   "r2-R-12",
+   "r10-N-1",
+   "r9-B-1",
+   "r9-B-2",
+   "r9-B-3",
+   "r7-W-1",
+   "r6-W-1",
+   "r5-W-1",
+   "r5-W-5",
+   "r5-W-6",
+   "r4-W-1",
+   "r4-W-2",
+   "r4-W-3",
+   "r4-W-5",
+   "r4-W-6",
+   "r3-W-1",
+   "r3-W-2",
+   "r3-W-4",
+   "r3-W-5",
+   "r9-Q-1",
+   "S-1",
+   "S-2",
+   "S-3",
+   "r6-M-1",
+   "r2-R-8",
+   "r9-Q-4",
+   "r2-R-1",
+   "r2-R-2",
+   "r1-Q-2",
+   "r1-Q-3",
+   "r1-Q-4",
+   "r1-Q-5",
+   "r9-O-1",
+   "r9-Q-5",
+   "r6-C-1",
+   "r6-N-1",
+   "r6-S-1",
+   "r4-N-1",
+   "r3-S-1",
+   "r3-S-4",
+   "r6-Q-3",
+   "r5-T-1",
+   "r5-T-2",
+   "r3-S-3",
+   "r4-W-4",
+   "r3-W-3",
+   "r2-R-3",
+   "r1-Q-10",
+   "r1-Q-6",
+   "r1-Q-7",
+   "r1-Q-8",
+   "r1-Q-9",
+   "AU-1",
+   "AU-2",
+   "AU-3",
+   "AU-4",
+   "AU-5",
+   "AU-6",
+   "AU-7",
+   "AU-8",
+   "F-1",
+   "LS-1",
+   "LS-2",
+   "LS-3",
+   "LS-4",
+   "LS-L",
+   "F-2",
+   "MAP-1",
+   "ST-U",
+   "ST-D",
+   "ST-B",
+   "ST-A",
+   "ST-T",
+   "SEAM-1",
+   "SEAM-2",
+   "SEAM-3",
+   "SEAM-4",
+   "SEAM-5"
+  ]
+ },
+ "pageNotes": {
+  "PD-14": "just another issue, i'm noticing sessions giving far too many and often duplicative questions/quick-check rows. and the \"updated\" decks for new rounds are often confusing to navigate and poorly organized, with changed/new questions that actually need my response being difficult to find. or resetting questions and asking me the same thing across multiple rounds for no real reason or obvious change."
+ }
+}

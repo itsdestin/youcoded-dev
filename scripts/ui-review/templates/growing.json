@@ -69,6 +69,8 @@
       "problem": "The list pushes your sessions down the screen.",
       "proposal": "Move the list into a menu beside the search box.",
       "reopened": "You asked for them to stay out of the way; the first design did not.",
+      "_comment_late": "A Design question is decided on drawings: give each option a \"picture\" (a real screenshot from shoot or explore, beside the spec). A words-only pick on a Design page is REFUSED unless it really came up late, saying what brought it up in \"late\". This template carries no picture files, so it uses late; yours should carry pictures.",
+      "late": "Came up while drawing the search screen.",
       "trail": [
         {
           "round": "Round 1",
@@ -108,6 +110,7 @@
       "words": true,
       "surface": "Chat search",
       "path": "The saved-search button",
+      "late": "Came up while drawing the search screen.",
       "headline": "Should the saved-search button show a count?",
       "today": "The button is a plain star.",
       "problem": "You cannot tell how many searches you have kept.",

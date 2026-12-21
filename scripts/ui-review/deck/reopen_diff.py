@@ -64,15 +64,25 @@ def _list_diff(st, old_st, old_a):
             n_new += 1
             continue
         call_changed = o.get('call') != c.get('call')
-        pic_changed = o.get('picture') != c.get('picture')
-        # why/more are the row's other words: a change there with the same bold line and picture is still a change he should hear about.
-        more_changed = not _same(o, c, ('why', 'more', 'decided', 'before'))
+        why_changed = o.get('why') != c.get('why')
+        pic_changed = o.get('picture') != c.get('picture') or o.get('before') != c.get('before')
+        more_changed = not _same(o, c, ('more',))
+        decided_changed = o.get('decided') != c.get('decided')
         said = _row_said(old_st, old_a, cid)
-        if call_changed or pic_changed or more_changed:
-            parts = (['New picture'] if pic_changed else []) + (['Details changed'] if more_changed and not call_changed else [])
+        if call_changed or why_changed or pic_changed or more_changed or decided_changed:
+            # WHY specific diff labels (Destin, Dec 21: "this random little 'details changed' note is unclear and confusing";
+            # code review #7: never say "Updated under More" when only `decided` changed and there is no `more`):
+            # when the title or description changed, show the actual old text in `before`; otherwise name the exact piece.
+            parts = (
+                (['New picture'] if pic_changed else [])
+                + (['Updated under More'] if more_changed and not (call_changed or why_changed) else [])
+                + (['Updated note'] if decided_changed and not (call_changed or why_changed or more_changed) else [])
+            )
             row = {'tag': 'changed', 'parts': parts}
             if call_changed:
                 row['before'] = _clip(o.get('call'))
+            elif why_changed:
+                row['before'] = _clip(o.get('why'))
             n_changed += 1
         else:
             # Unchanged: what he settled stays settled (a tick carries; a comment on an unchanged row is shown, not carried).
@@ -171,3 +181,43 @@ def compute(spec):
         elif not _options(st) and not st.get('calls') and not st.get('rows'):
             diffs[sid] = _statement_diff(st, old_st, a)
     return diffs, warns
+
+
+# Fields that only record a topic's story; changing them changes nothing he would read on the card.
+_BOOKKEEPING = {'reopened', 'resolved', 'past', 'reframed', 'answered', 'trail', 'checked', 'grow', 'late'}
+
+
+def _card(st):
+    return json.dumps({k: v for k, v in st.items() if k not in _BOOKKEEPING and not k.startswith('_')}, sort_keys=True)
+
+
+def unchanged_problems(spec):
+    """WHY (Destin, 2026-12-13: sessions keep "resetting questions and asking me the same thing across multiple rounds for no real reason or
+    obvious change"): a topic reopened with nothing he would see changed is the same question asked again. Refused unless it was reframed, or it
+    is a list he left rows of unlooked (looking at those rows is the reason it is back)."""
+    errs = []
+    path = os.path.join(spec.get('_base') or '.', (spec.get('_stem') or '') + '.json')
+    seen = {}
+    for st in _steps(spec):
+        sid = st.get('id')
+        if not st.get('reopened') or st.get('reframed'):
+            continue
+        rnd, a = _answered_round(spec, sid)
+        if not rnd:
+            continue
+        built = rnd.get('built') if isinstance(rnd.get('built'), dict) else {}
+        key = built.get('spec_sha256') or ''
+        if not key:
+            continue
+        if key not in seen:
+            seen[key] = as_he_saw_it(path, built)[0]
+        old = seen[key]
+        old_st = next((s for s in _steps(old) if s.get('id') == sid), None) if isinstance(old, dict) else None
+        if old_st is None or _card(old_st) != _card(st):
+            continue
+        if tickable(old_st) and any(s == 'unlooked' for s in (row_states(old_st, a) or {}).values()):
+            continue
+        errs.append(f'{sid}: "{st.get("headline", sid)}" is reopened but nothing on it changed since he answered it, so he would be asked the same thing again. '
+                    f'Change the card to answer what he said (a new proposal, options or rows), reframe it, or mark it "resolved"')
+    return errs
+

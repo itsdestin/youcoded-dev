@@ -202,7 +202,9 @@ body.thumbs-inline .thumbs{position:static;flex-direction:row;justify-content:fl
 .pages .card p{font-size:14px} .pages .card li{font-size:13px}
 /* The shared answer row belongs to ONE step; on a page each question carries its own, so all
    that is left of it is the way forward — pinned to the bottom of the column as it scrolls. */
-.content.pages #controls{position:sticky;bottom:0;z-index:3;max-width:1120px;margin:0 auto;padding:10px 0;justify-content:flex-end;background:var(--canvas)}
+/* WHY not sticky (Destin, round 19: "remove this stupid floating shit"): a solid strip pinned to the bottom of the window sliced through whatever card
+   was under it and read as a separate floating bar. Back / Next now sit at the end of the page, after the page's comment box, like any other content. */
+.content.pages #controls{max-width:1120px;margin:0 auto;padding:10px 0;justify-content:flex-end}
 .content.pages #controls>#answers,.content.pages #controls>#note{display:none}
 /* CONTRACT: the rows as a table; a graded row is tinted by its verdict */
 .card.contract{overflow:auto} .card.contract table{border-collapse:collapse;width:100%;font-size:12px} .card.contract th{text-align:left;font-weight:600;color:var(--fg-dim);padding:6px 8px;border-bottom:1px solid var(--edge)} .card.contract td{padding:6px 8px;border-bottom:1px solid var(--edge);vertical-align:top}
@@ -237,11 +239,15 @@ body.thumbs-inline .thumbs{position:static;flex-direction:row;justify-content:fl
    (measured against HEAD: "ctl on screen" true before, false after). `display:contents`
    dissolves the wrapper so the structure is exactly what it was. One card at every width a
    review is actually done at; a reachable answer bar when the window is too narrow for it. */
-.compact .decide{display:contents}
+/* WHY the wrapper is no longer dissolved (Destin, round 19, on the pick-one-picture slide: "in what world does it make sense to pull 'none of these',
+   'other', and the note field into a separate floating bar while the main question/answer is still on a single fixed card. remove this stupid floating
+   shit"): the answer row was its own bordered box, pinned to the bottom with a shadow. It is back inside the ONE card (.decide), at the card's foot,
+   scrolling with it. Decision 10 in docs/active/design/2026-11-09-review-deck-rethink/DECISIONS.md. */
+.compact .decide{display:flex;overflow:visible}
 /* …and because the wrapper is dissolved there, the two blocks carry the card treatment
    themselves again. Without this they are transparent and the sticky answer bar renders
    straight over the question text. */
-.compact .info,.compact .controls{background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius-lg)}
+.compact .controls{border-top:1px solid var(--edge)}
 .step.compact-step{flex:none;min-height:0}
 .stage{grid-area:stage} .decide{grid-area:decide}
 /* ONE card, not two. The question, the options and the answer controls are a single decision —
@@ -284,7 +290,16 @@ body.thumbs-inline .thumbs{position:static;flex-direction:row;justify-content:fl
    say more was below. A fade sits on top of the answer row while there is more to scroll. */
 .col-right .decide.more .controls::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:26px;background:linear-gradient(to bottom,transparent,var(--panel));pointer-events:none}
 .col-right .info{padding-bottom:6px}
-.compact .controls{display:grid;grid-template-columns:1fr 1fr 1fr;position:sticky;bottom:0;z-index:3;box-shadow:0 -8px 20px rgba(0,0,0,.35)} .compact .controls .ans{max-width:none} .compact .controls .note{grid-column:1/3} .compact .controls #save{grid-column:3}
+/* WHY one wrapping row, not a three-column grid (Destin: on the pick-one-picture slide "the footer also just kinda broke when the browser/question
+   scales differently"): the grid dated from before the microphone, so "None of these" and "Other" took two cells, the third sat empty and Save & Next
+   dropped to a row of its own. Now the buttons, the note box (with its microphone) and Save & Next are one flex row: the note takes what is left, and
+   when the window or browser zoom leaves too little room the pieces wrap onto a second line, Save & Next staying at the right edge. No empty cell. */
+.compact .controls{display:flex;flex-wrap:wrap;align-items:center}
+.compact .controls .ans{max-width:none;flex:0 1 auto;min-width:max-content;padding:0 clamp(12px,1.2vw,22px)}
+.compact .controls .note{flex:1 1 200px;min-width:0}
+.compact .controls #save{flex:0 0 auto}
+/* WHY: Save & Next stays at the right edge even when it wraps onto a line of its own (a narrow window or a zoomed browser), in every layout. */
+.controls #save{margin-left:auto}
 .stage{position:relative;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius-lg);overflow:auto;min-height:0;line-height:0;font-size:0}
 .stage .inner{display:flex;justify-content:center;align-items:center;gap:18px;padding:12px 14px;min-width:100%;min-height:100%}
 .content.stacked .stage .inner{flex-direction:column;align-items:center}
@@ -471,8 +486,6 @@ body[data-served] .note,body[data-served] .ans-write{padding-right:44px}
 /* A note on a question page grows with what is said into it instead of scrolling sideways. */
 .pages .qrow textarea.note{height:auto;min-height:clamp(34px,4.4vh,52px);padding:9px 12px;line-height:1.4;resize:none;overflow:hidden}
 body[data-served] .pages .qrow textarea.note{padding-right:44px}
-/* The narrow one-step layout is a three-column grid; the microphone shares the note's cell. */
-.compact .controls .mic{grid-column:2;justify-self:end;margin:0 8px 0 0}
 /* ── rethink, 2026-11-09 ─────────────────────────────────────────────────────────────── */
 /* The (i) beside "Today": how and when that claim was checked, on hover or keyboard focus. */
 .how{position:relative;display:inline-grid;place-items:center;width:15px;height:15px;margin-left:6px;border:1px solid var(--fg-faint);border-radius:50%;vertical-align:-2px;cursor:help;text-transform:none;letter-spacing:0}
@@ -633,13 +646,12 @@ body:not([data-layout="pages"]) #back{display:none}
 .vbar{flex:none;display:flex;align-items:center;gap:14px;padding:10px 16px;border-bottom:1px solid var(--edge)}
 .vtitle{flex:1;min-width:0;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .vmain{flex:1;min-height:0;display:flex;align-items:stretch}
-/* WHY true size (round 9, V-1): the picture is no longer shrunk to fit the window's height — that made a tall
-   screenshot unreadable. It is drawn at its real size inside an area that scrolls both ways; `.fit` (the header's
-   Fit switch) squeezes it to the area's width. No centring grid: a centred box that overflows cannot be scrolled
-   to its top-left corner. */
-.vstage{flex:1;min-width:0;padding:14px;overflow:auto}
-.viewer .lbbox{position:relative;line-height:0;width:max-content;max-width:none;margin:0 auto} .viewer .lbbox img{display:block;max-width:none;border:1px solid var(--edge);border-radius:var(--radius-md)}
-.viewer.fit .lbbox{width:auto;max-width:100%} .viewer.fit .lbbox img{max-width:100%}
+/* WHY always fitted (Destin, 2026-12-13: "remove 'true size'… the image fits/scales to the whole window when panel
+   collapsed"): the picture is sized by `fitPic` in page.js to fill the area, centred; nothing scrolls. `.noside` (the
+   header's Hide comments) takes the comments strip away so the picture gets the whole window. */
+.vstage{flex:1;min-width:0;padding:14px;overflow:hidden;display:flex;align-items:center;justify-content:center}
+.viewer .lbbox{position:relative;line-height:0;flex:none;max-width:100%} .viewer .lbbox img{display:block;max-width:none;border:1px solid var(--edge);border-radius:var(--radius-md)}
+.viewer.noside .vside{display:none}
 .seg{flex:none;display:inline-flex;border:1px solid var(--edge);border-radius:var(--radius-md);overflow:hidden} .seg[hidden]{display:none}
 .segb{padding:5px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;font-size:12px;cursor:pointer} .segb+.segb{border-left:1px solid var(--edge)}
 .segb.on{background:var(--inset);color:var(--fg);font-weight:600}
@@ -928,8 +940,10 @@ li.call.reschg{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accen
 .prevtopic .plainrows{margin:0;padding-left:18px;font-size:12px;line-height:1.5;color:var(--fg-2)}
 .ansacts{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:2px}
 .revealbody{display:flex;flex-direction:column;gap:6px;padding-top:8px;border-top:1px solid var(--edge)} .revealbody[hidden]{display:none}
-.tlink{margin:0;padding:2px 0;border:0;background:none;font:inherit;font-size:12px;color:var(--link);font-weight:500;cursor:pointer;min-height:24px}   /* WHY no underline: round 7, "we don't use… the linked underline text" (pinned by test_rethink); the link colour and pointer say it is pressable */
-.tlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:3px}
+.tlink{align-self:flex-start;margin:0;padding:3px 10px;border:1px solid var(--edge);border-radius:var(--radius-full);background:none;font:inherit;font-size:12px;color:var(--fg-2);font-weight:500;cursor:pointer;min-height:24px}   /* WHY a small outlined button, not blue text (Destin, round 19: "i also hate the bare blue hyperlink"; round 7: "we don't use… the linked underline text"): it matches the Reopen button beside it */
+.tlink:hover{color:var(--fg);border-color:var(--fg-muted)}
+.tlink:focus:not(:focus-visible){outline:none}
+.tlink:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pastline{margin:0 0 8px}
 .pasttext{margin:0;font-size:12px;line-height:1.5;color:var(--fg-muted)}
 
@@ -951,7 +965,7 @@ li.call.reschg{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accen
 .stageflow li.later{opacity:.5}
 /* A stage he skipped by asking me to go ahead without him: dimmed like a later stage, no check, nothing to press. */
 .stageflow li.skipped{opacity:.4;cursor:default}
-.handsoff{margin:0 0 4px;padding:12px 16px;border-left:3px solid var(--accent);background:var(--inset);border-radius:var(--radius-lg)}
+.handsoff{margin:0 0 4px;padding:12px 16px;border:1px solid var(--edge);background:var(--inset);border-radius:var(--radius-lg)}
 .handsoff .hoby{display:block;font-size:12px;color:var(--fg-muted);margin-bottom:4px}
 .handsoff p{margin:0;font-size:15px;line-height:1.45;color:var(--fg);white-space:pre-wrap;overflow-wrap:anywhere}
 .stagebtn{font:inherit;border:0;background:none;color:inherit;font-weight:inherit;cursor:pointer;min-height:24px}
@@ -994,6 +1008,8 @@ body[data-grows] .saved[hidden]{display:inline-block;visibility:hidden}
 .prevbody{gap:10px}
 .pages article.q.prev{background:none;border:0;padding:0;gap:10px}
 .prev .ans,.prev .iconbtn,.prev .card.variant,.prev .note,.prev .callt,.prev .ans-write,.prev .markx{pointer-events:none;cursor:default}
+/* WHY (code review #2): locked/answered option cards still let him click their pictures to open the viewer and see read-only marks. */
+.prev .qpic>a{pointer-events:auto;cursor:pointer}
 .prev .card.variant{cursor:default}
 .prev .qrow{justify-content:flex-start}
 /* A row's extra lines, behind its More link. */
@@ -1061,3 +1077,211 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .calltext .difline{margin:0 0 2px;font-size:12px;line-height:1.5;color:var(--fg-muted)}
 .callhead .newtag,.callhead .fintag,.ohead .newtag,.ohead .fintag{margin-left:6px;vertical-align:middle}
 .pastline.diff{margin:0 0 8px} p.pasttext.diff{margin:8px 0 0}
+
+/* ── review-deck-rethink: the one "Answered earlier" page, one "said once" hint ─────────────────────────────── */
+/* WHY (Destin: pages with nothing left "lengthen the deck"): each folded page is a section of the one page, drawn like the group cards beside it. */
+.pages .foldsec{display:flex;flex-direction:column;gap:12px;padding:14px 16px;background:var(--panel);border:1px solid var(--edge);border-radius:var(--radius-lg)}
+.pages .foldsec .foldsectitle{margin:0;font-size:15px;font-weight:500;line-height:1.35}
+/* WHY tight (Destin, round 19 on "Answered earlier": "these cards are 3x as tall as they need to be with a bunch of dead space"): a finished section is its
+   title and its answered rows, 6px apart; the page's old instruction line ("Mark what holds.") is no longer drawn there. */
+.pages .foldsec{gap:6px;padding:12px 14px}
+/* WHY (Destin: the wording page said "Click any words… retype them" three times): a repeat of the hint is kept in the page but not drawn. */
+.screenbar .hint.said{display:none}
+/* WHY (Destin picked "Label every picture"): a small label in the corner of every picture says what it shows. Quiet, never over the middle of the picture. */
+.picshows{position:absolute;left:8px;top:8px;z-index:2;padding:2px 8px;border-radius:999px;font:600 11px/1.5 var(--font);letter-spacing:.02em;color:var(--fg);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--edge);pointer-events:none;white-space:nowrap}
+.picshows.proposed{border-color:var(--accent)} .picshows.built{border-color:var(--yes)}
+.viewer .vtitle .picshows{position:static;margin-left:10px;display:inline-block;vertical-align:middle}
+.qpic>a{position:relative}
+/* WHY (Destin: pictures drawn at a fixed ~585px with dead space beside them): a question's or option's picture fills the card's width. */
+.qpic{align-items:stretch} .qpic>a,.qpic>a.markable{display:block;width:100%} .qpic img{width:100%}
+/* WHY (Destin: attachment tiles "too small to read"): tiles share the row, at least 300px each, with a taller preview. */
+.atttile{flex:1 0 300px;width:auto;min-width:300px} .tilepv{height:200px}
+@media (max-width:700px){.atttile{flex:1 0 240px;min-width:240px;width:auto} .tilepv{height:130px}}
+.qpic>a,.qpic>a.markable{max-width:calc(70vh * var(--ar, 100))}
+
+/* WHY: the "Came up late" line under a question's title (Destin, round 18). */
+.latetag{margin:2px 0 8px;font-size:13px;color:var(--fg-dim,inherit);opacity:.85}
+.latetag .fintag{margin-right:6px}
+
+/* WHY (Destin, round 19 SB-1: "something between a and c"): the question's screen on the left at 2/5 of the card, its words on the right; stacked when narrow. */
+.qside{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:16px;align-items:start}
+.qside>.qpic{margin:0} .qside>.qpic>a,.qside>.qpic>a.markable{max-width:none}
+.qsidewords{display:flex;flex-direction:column;gap:8px;min-width:0}
+@media (max-width:800px){.qside{grid-template-columns:1fr}}
+/* WHY Today / Problem / Proposal stack in the words column: three side-by-side boxes squeezed to a few words a line beside the screen. */
+.qsidewords .parts{grid-template-columns:1fr;gap:8px}
+
+/* ── Cohesive YouCoded hierarchy & spacing pass (2026-12-19) ─────────────────────────────────────────
+   WHY (Destin, round 19-20 & Dec 19 follow-up: "terrible visual hierarchy and way too much dead space";
+   "explicitly explained how i wanted attachments to be styled, and it was the full-width bar at the bottom";
+   "i liked the inline [More] button, but i dont like whats behind the button"):
+   - Tighten the reading column to 960px (was 1120px) so right-aligned actions stay near the text.
+   - Sentence case everywhere on card labels and option headings (no spaced-out uppercase capitals).
+   - Consistent button shape (--radius-md) for Show the full card and Reopen; compact inline pill for More / Less.
+   - List rows keep a clear 3-level hierarchy (bold title -> reading description + inline More -> quiet Before),
+     tick/pencil flush right, structured briefing cards behind More, and the full-width Deliverables-style
+     Attachments card anchored cleanly at the bottom of the row.
+   - Option cards (especially picture choices) sit side-by-side in a 2-column grid (3 for text triples). */
+
+/* Reading column width and spacing rhythm (4/8/12/16/24 scale). */
+.pages .cards{max-width:960px;gap:18px}
+.content.pages #controls{max-width:960px}
+.pagehead{gap:4px;margin-bottom:0}
+.pages article.q{padding:16px;gap:10px}
+.pages article.q:has(.card.calls){gap:8px}
+.pages article.q .qnum{margin:0}
+.pages article.q .qh{font-size:15.5px;font-weight:600;line-height:1.35}
+.latetag{margin:0;font-size:12.5px;color:var(--fg-muted);opacity:1}
+.listhelp{margin:0;font-size:12.5px;line-height:1.45;color:var(--fg-muted)}
+.qstate.none{background:color-mix(in srgb,var(--fg) 6%,transparent);color:var(--fg-muted)}
+@media (max-width:700px){.qstate{align-self:flex-start;margin:0}}
+
+/* Sentence case on section labels, option names, badges and More headings (design guide: no spaced-out capitals). */
+.pages .card h3,.rowmore .pcbox h3{font-size:12px;font-weight:500;text-transform:none;letter-spacing:0;color:var(--fg-muted)}
+.pages .card.variant .ohead{font-size:14px;font-weight:600;margin:0 0 2px}
+.pages .card.variant .oname{margin:0 0 6px;font:500 13px/1.35 var(--font);text-transform:none;letter-spacing:0;color:var(--fg-2)}
+.card.variant .badge{padding:2px 8px;border-radius:999px;font-size:11px;font-weight:500;text-transform:none;letter-spacing:0}
+
+/* Disclosure buttons: --radius-md for standalone buttons (Show the full card, matching Reopen),
+   and a compact inline pill for inline More / Less at the end of a description or past line. */
+.tlink{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 10px;border:1px solid var(--edge-strong);border-radius:var(--radius-md);background:transparent;color:var(--fg-2);font:500 12px/1 var(--font);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+@media (hover:hover){.tlink:hover{background:var(--inset);color:var(--fg);border-color:var(--fg-muted)}}
+.pasttext .tlink,.calltext .src .tlink{min-height:22px;padding:1px 9px;margin-left:2px;border-radius:var(--radius-full);border-color:var(--edge);font-size:11.5px;line-height:1.3;vertical-align:baseline}
+.pasttext .tlink[aria-expanded="true"],.calltext .src .tlink[aria-expanded="true"]{background:var(--inset);border-color:var(--edge-strong);color:var(--fg)}
+
+/* Compact 2-line answered cards (DECISIONS.md #6-7); stacks cleanly to 1 column on phones (code review #3). */
+.prevtopic{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 14px;align-items:center;padding:10px 12px;border-radius:var(--radius-md)}
+.prevtopic>*{grid-column:1}
+.prevtopic>.ansacts{grid-column:2;grid-row:1/span 2;display:flex;gap:8px;align-items:center;margin:0}
+.prevtopic>.revealbody{grid-column:1/-1}
+.prevtopic .anshead{justify-content:flex-start;gap:10px}
+@media (max-width:700px){
+  .prevtopic{grid-template-columns:minmax(0,1fr);gap:6px}
+  .prevtopic>.ansacts{grid-column:1;grid-row:auto;flex-wrap:wrap;margin-top:2px}
+}
+.pages .foldsec{gap:8px;padding:14px 16px}
+.pages .foldsec .foldsectitle{font-size:15px;font-weight:600}
+.pages .foldsec .prevlist{gap:6px}
+
+/* Option cards grid: 2 columns side-by-side for picture choices and pairs, 3 for text-only triples. */
+.pages .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:stretch}
+.pages .opts.single{grid-template-columns:1fr}
+.pages .opts.three:not(.haspics){grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:860px){.pages .opts.three:not(.haspics){grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:700px){.pages .opts,.pages .opts.three:not(.haspics){grid-template-columns:1fr}}
+.col-right .opts,.compact .opts{display:grid;grid-template-columns:1fr;gap:10px}
+.row-below .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.pages .card.variant{background:var(--well);border:1px solid var(--edge);border-radius:var(--radius-md);padding:12px 14px}
+@media (hover:hover){.pages .card.variant:not(.on):hover{background:var(--inset);border-color:var(--edge-strong)}}
+
+/* List card metadata line and expanded past history: keep diff counts anchored on line 1,
+   and render each earlier round as a clean YouCoded nested card instead of a raw floating <dl>. */
+.pages article.q .pastline,.pages article.q .pastline.diff{margin:0}
+.pages article.q .pastline + .pastline.diff,.pages article.q .pastline.diff .pasttext{margin:0}
+.pages article.q .card.calls{margin-top:2px}
+.headmeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;margin:0}
+.headmeta>.pastline,.headmeta>.pastline.diff{margin:0}
+.headmeta .pasttext{margin:0;font-size:12px;color:var(--fg-muted)}
+.pastline>.revealbody{margin-top:8px;padding:0;border:0;gap:8px}
+.pastcard{display:flex;flex-direction:column;gap:8px;padding:10px 12px;border:1px solid var(--edge);border-radius:var(--radius-md);background:var(--well)}
+.pastcardhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pastwho{font-size:12px;font-weight:600;color:var(--fg-2)}
+.pastnotes{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.pastnote{display:flex;flex-direction:column;gap:2px;padding:7px 10px;border-radius:var(--radius-sm);background:color-mix(in srgb,var(--inset) 42%,var(--well));border:1px solid var(--edge)}
+.pastabout{font-size:11.5px;font-weight:600;line-height:1.35;color:var(--fg-muted)}
+.pastquote{font-size:12.5px;line-height:1.45;font-style:italic;color:var(--fg)}
+.pastline>.revealbody>.story{padding:10px 12px;border:1px solid var(--edge);border-radius:var(--radius-md);background:var(--well)}
+
+/* List rows: Level-2 boxes (--well), clear 3-level text left + inline More, real actions right,
+   structured briefing behind More, and full-width Deliverables-style Attachments card at the bottom. */
+.card.calls ul{display:flex;flex-direction:column;gap:8px}
+.card.calls .call,.card.calls .call:first-child{background:var(--well);border:1px solid var(--edge);border-radius:var(--radius-md);padding:11px 14px}
+.card.calls .call.chg,.card.calls .call.chg:first-child{border-color:color-mix(in srgb,var(--link) 55%,var(--edge))}
+.card.calls .call.reschg,.card.calls .call.reschg:first-child{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+.card.calls .call + .call{margin-top:0}
+.card.calls.context .call,.card.calls.context .call:first-child{background:transparent;border-style:dashed}
+.callrow{display:flex;align-items:flex-start;gap:12px}
+.calltext{flex:1 1 auto;min-width:0}
+.callhead{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
+.callhead .newtag,.callhead .fintag{margin-left:0}
+.callwhat{margin:0;font-size:14px;font-weight:600;line-height:1.35;color:var(--fg)}
+.calltext .src{margin:3px 0 0;color:var(--fg-2);font-size:13px;line-height:1.48}
+.calltext .difline{margin:3px 0 0;font-size:12px;line-height:1.4;color:var(--fg-muted)}
+.card.calls .iconbtn{width:32px;height:32px;min-width:32px;min-height:32px;border:1px solid var(--edge)}
+.callright{flex:none;display:flex;align-items:center;gap:6px}
+.callright:not(:has(> :not([hidden]):not(:empty))){display:none}
+.callright .callflags{max-width:none}
+.callright .result.pillbtn{margin-top:0}
+@media (max-width:760px){.callrow:has(.callflags:empty){flex-wrap:nowrap}}
+
+/* Full-width Deliverables-style Attachments card at the bottom of a row (matches DeliverablesCard.tsx).
+   WHY edge-to-edge image + floating top-right chip (Destin, Dec 21: "lets replace the weird footer thing on
+   images with a pill/chip that floats over the image at the top right of each image with the little open icon"):
+   100% of each tile is the image (up to 380px tall, no bottom strip), with one frosted pill floating top-right
+   holding the single label (Today / Proposed / Built, or custom name) and the open arrow. */
+.call>.attcard{margin-top:10px;border:1px solid var(--edge);border-radius:var(--radius-lg);background:color-mix(in srgb,var(--inset) 48%,var(--well));overflow:hidden}
+.call>.attcard.has{border-color:color-mix(in srgb,var(--accent) 55%,var(--edge))}
+.call>.attcard>.atthead{width:100%;box-sizing:border-box;display:flex;align-items:center;gap:8px;min-height:34px;padding:6px 12px;border:0;background:transparent;color:var(--fg-2);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+.atthead:focus:not(:focus-visible),.foldhead:focus:not(:focus-visible),.atttile:focus:not(:focus-visible){outline:none}
+@media (hover:hover){.call>.attcard>.atthead:hover{background:color-mix(in srgb,var(--inset) 75%,var(--well))}}
+.call>.attcard>.attbody{padding:0 6px 6px}
+.call>.attcard .attstrip{align-items:stretch;gap:8px;padding-bottom:0}
+.call>.attcard .atttile{background:var(--well);flex:1 1 300px;min-width:300px;transition:border-color .16s ease,box-shadow .16s ease,transform .14s ease}
+.call>.attcard .tilepv{height:auto;min-height:150px;max-height:380px;flex:1 1 auto;display:flex;align-items:center;justify-content:center;border-bottom:0;background:var(--well)}
+.call>.attcard .tilepv img,.call>.attcard .tilepv video{width:100%;height:auto;max-height:380px;object-fit:contain;transition:transform .2s ease}
+.call>.attcard .tilepv.wide{height:210px}
+.call>.attcard .tilepv.wide img{height:100%;object-fit:cover;object-position:left top}
+.call>.attcard .tilecm,.qpic .piccm{position:absolute;left:8px;right:auto;top:8px;z-index:2;padding:2px 9px;border-radius:999px;background:var(--accent);color:var(--on-accent);font:600 11px/1.5 var(--font);box-shadow:0 2px 8px rgba(0,0,0,.18);pointer-events:none}
+.qpic .piccm[hidden]{display:none}
+.call>.attcard .tilechip,.qpic .picchip{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:3px 8px 3px 10px;border-radius:999px;border:1px solid var(--edge-strong);background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.14);color:var(--fg);font:600 11.5px/1.4 var(--font);pointer-events:none;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
+.call>.attcard .tilechip.proposed,.qpic .picchip.proposed{border-color:var(--accent)}
+.call>.attcard .tilechip.built,.qpic .picchip.built{border-color:var(--yes)}
+.call>.attcard .tilechip .picshows,.qpic .picchip .picshows{position:static;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;letter-spacing:0}
+.call>.attcard .tilechip .tilename{font-size:11.5px;font-weight:500;color:var(--fg-2);max-width:180px}
+.call>.attcard .tilechip .picshows + .tilename::before{content:"·";margin-right:5px;color:var(--fg-muted)}
+.call>.attcard .tilechip .tileopen,.qpic .picchip .tileopen{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;color:var(--fg-muted);transition:transform .16s ease,color .16s ease}
+/* Clickable card images (.qpic > a): pure click-to-open with crisp hover/active feedback (no crosshair, no drag hint). */
+.qpic>a{position:relative;display:block;width:100%;cursor:pointer;border:1px solid var(--edge);border-radius:var(--radius-md);overflow:hidden;line-height:0;background:var(--well);transition:border-color .16s ease,box-shadow .16s ease,transform .14s ease}
+.qpic>a img{display:block;width:100%;height:auto;border:0;border-radius:0;cursor:pointer;transition:transform .2s ease}
+.qpic>a:focus:not(:focus-visible){outline:none}
+.qpic>a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media (hover:hover){
+  .qpic>a:hover,.call>.attcard .atttile:hover{border-color:var(--accent);box-shadow:0 4px 16px color-mix(in srgb,var(--accent) 16%,rgba(0,0,0,.14))}
+  .qpic>a:hover img,.call>.attcard .atttile:hover .tilepv img{transform:scale(1.012)}
+  .qpic>a:hover .picchip,.call>.attcard .atttile:hover .tilechip{background:var(--panel);border-color:var(--accent);box-shadow:0 3px 12px rgba(0,0,0,.2)}
+  .qpic>a:hover .picchip .tileopen,.call>.attcard .atttile:hover .tilechip .tileopen{color:var(--fg);transform:translate(1.5px,-1.5px)}
+}
+.qpic>a:active,.call>.attcard .atttile:active{transform:scale(0.994)}
+@media (max-width:700px){
+  .call>.attcard .atttile{min-width:240px}
+  .call>.attcard .tilepv{min-height:120px;max-height:250px}
+  .call>.attcard .tilepv img,.call>.attcard .tilepv video{max-height:250px}
+}
+
+/* Expanded More briefing inside a row: scannable multi-column cards for context, trade-offs (green/red
+   pros & cons), and check details — no full-width divider line (cardLevels.ts) and never a flat wall of grey text. */
+.revealbody.rowmore{margin-top:10px;padding-top:0;border-top:0;gap:8px;background:transparent}
+.moreresponse{padding:8px 11px;border-radius:var(--radius-md);background:color-mix(in srgb,var(--inset) 38%,var(--well));border:1px solid var(--edge)}
+.moreresplabel{display:block;font-size:11px;font-weight:600;color:var(--fg-muted);margin-bottom:2px}
+.moreresponse p{margin:0;font-size:12.5px;line-height:1.45;font-style:italic;color:var(--fg-2)}
+.rowmore .parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:8px}
+.rowmore .parts:has(> :nth-child(4):last-child){grid-template-columns:repeat(2,minmax(0,1fr))}
+.rowmore .card.part{background:color-mix(in srgb,var(--inset) 45%,var(--well));border:1px solid var(--edge);border-radius:var(--radius-md);padding:9px 11px}
+.rowmore .card.part h3{margin:0 0 3px;font-size:11.5px;font-weight:600;color:var(--fg-muted);text-transform:none;letter-spacing:0}
+.rowmore .card.part p{margin:0;font-size:12.5px;line-height:1.48;color:var(--fg)}
+.rowmore .proscons{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
+.rowmore .pcbox{background:color-mix(in srgb,var(--inset) 45%,var(--well));border:1px solid var(--edge);border-radius:var(--radius-md);padding:9px 11px}
+.rowmore .pcbox h3{margin:0 0 4px;font-size:11.5px;font-weight:600;color:var(--fg-muted);text-transform:none;letter-spacing:0}
+.rowmore .pcbox ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:12.5px;line-height:1.45;color:var(--fg)}
+.rowmore .pcbox li{position:relative;padding-left:14px}
+.rowmore .pcbox li::before{content:"";position:absolute;left:0;top:.52em;width:6px;height:6px;border-radius:50%;background:var(--fg-muted)}
+.rowmore .pc-pros li::before{background:var(--yes)}
+.rowmore .pc-cons li::before{background:var(--no)}
+/* Checks rows inside More: same clean multi-column card layout while preserving .morelines .mline DOM. */
+.rowmore .morelines{margin:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:8px}
+.rowmore .mline{display:flex;flex-direction:column;gap:3px;padding:9px 11px;border:1px solid var(--edge);border-radius:var(--radius-md);background:color-mix(in srgb,var(--inset) 45%,var(--well))}
+.rowmore .mline dt{font-size:11.5px;font-weight:600;color:var(--fg-muted)}
+.rowmore .mline dd{margin:0;font-size:12.5px;line-height:1.48;color:var(--fg)}
+@media (max-width:700px){
+  .rowmore .parts,.rowmore .parts:has(> :nth-child(4):last-child),.rowmore .proscons,.rowmore .morelines{grid-template-columns:1fr}
+}
