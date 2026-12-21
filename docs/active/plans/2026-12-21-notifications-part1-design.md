@@ -106,3 +106,7 @@ Missing file = all seen; `live` guard stops replay edges; phone server-switch re
 - **`live` per runtime**: Claude Code on the first hook event after spawn; native at the send call site / resume completion in `native-session-host`.
 - **Input ping** throttle is leading-edge; becoming visible counts as a ping.
 - **Buddy presence is host-side** from `buddyManagerRef.watchedSession()` / `onWatchedSessionChanged`, only while expanded.
+
+## 7. Changes from review round 3 (both accepted; review cap reached)
+- `running-work-tracker` signals "stop list read" to the record synchronously, published or not; the turn-end wait ends on it. The 6 s cap applies only to sessions that never send a list.
+- A pending turn-end wait counts as `holding`: the light stays green (Working) until the list is read, so green → blue with no grey step.

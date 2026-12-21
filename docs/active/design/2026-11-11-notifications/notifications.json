@@ -592,8 +592,7 @@
             "change": "Show the time first: 10m idle."
           }
         }
-      ],
-      "reopened": "Two rows updated to follow your changes: the pill now reads 10m idle, and green stays Working."
+      ]
     },
     {
       "id": "B-P2",
@@ -622,8 +621,7 @@
             "change": "10m idle."
           }
         }
-      ],
-      "reopened": "You asked for the time in the same style right before idle, and to leave green as Working."
+      ]
     },
     {
       "id": "B-P3",
@@ -664,8 +662,7 @@
           "call": "Each conversation's last-message time is read from the saved conversation.",
           "why": "So the idle time is right after a restart and the same on the phone."
         }
-      ],
-      "reopened": "One step updated: green keeps saying Working while background work holds the blue back."
+      ]
     },
     {
       "id": "B-P4",
@@ -720,9 +717,107 @@
             "change": "Days all the way."
           }
         }
-      ],
-      "reopened": "You chose to keep Working, and to show 1m idle from the start.",
-      "reframed": "Your question was a request: the row now says 1m idle from the start, and the picture shows it."
+      ]
+    },
+    {
+      "id": "B-7",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Part 1",
+      "headline": "Choices that came up while planning",
+      "late": "These came up while writing the technical plan for part 1.",
+      "calls": [
+        {
+          "id": "p-front",
+          "call": "A YouCoded window you can see counts as in front, even if you have not clicked into it.",
+          "why": "A second screen counts. The floating buddy counts only while it is open on that conversation, not while tucked away.",
+          "more": {
+            "today": "Seen is noted only when you switch conversations.",
+            "problem": "Requiring a click would make a conversation on your second screen turn blue while you read it.",
+            "change": "Visible is enough; the buddy only when open."
+          }
+        },
+        {
+          "id": "p-oneidle",
+          "call": "Using any YouCoded window counts as being active for all of them; using other programs does not.",
+          "why": "So if you work in another program for three minutes with a conversation showing, a reply there turns blue and chimes.",
+          "more": {
+            "today": "There is no idle check.",
+            "problem": "Counting other programs would need watching your whole computer.",
+            "change": "Only YouCoded windows count."
+          }
+        },
+        {
+          "id": "p-cc5",
+          "call": "In Claude Code conversations, a command stops keeping the light green after five minutes; helpers keep it green until they finish.",
+          "why": "The same five minutes as the app's own conversations, so a preview server never keeps it green forever.",
+          "more": {
+            "today": "Background work does not affect the light.",
+            "problem": "Claude Code has no five-minute reminder of its own.",
+            "change": "Use the same five minutes."
+          }
+        },
+        {
+          "id": "p-wait",
+          "call": "When background work finishes, the app waits two seconds before turning the conversation blue.",
+          "why": "The assistant usually picks up again right away; this stops a quick blue flash before it does.",
+          "more": {
+            "today": "No wait.",
+            "problem": "Blue would flash, then go back to green.",
+            "change": "Two seconds."
+          }
+        },
+        {
+          "id": "p-ccwait",
+          "call": "In Claude Code conversations, the light stays green for a moment after the reply ends, at most six seconds, before turning blue.",
+          "why": "The app waits for Claude Code's own list of running work, usually instant, so a helper started at the very end never causes a blue flash and a wrong chime.",
+          "more": {
+            "today": "Blue comes the moment the reply ends.",
+            "problem": "Claude Code reports running helpers a moment after the reply ends.",
+            "change": "Wait for that report, at most six seconds."
+          }
+        },
+        {
+          "id": "p-second",
+          "call": "A second reply in a conversation that is already blue and unseen keeps it blue, with no second chime.",
+          "why": "One chime per thing waiting for you.",
+          "more": {
+            "today": "Each reply end chimes.",
+            "problem": "Repeated chimes for one conversation.",
+            "change": "Chime once until you have seen it."
+          }
+        },
+        {
+          "id": "p-linux",
+          "call": "On Linux, a window covered by other windows still counts as in front.",
+          "why": "Linux does not report covered windows; the three-minute idle rule still catches it.",
+          "more": {
+            "today": "Not applicable today.",
+            "problem": "The system cannot tell the app.",
+            "change": "Rely on the idle rule on Linux."
+          }
+        },
+        {
+          "id": "p-phone",
+          "call": "The phone app's finished-conversations notification follows the same seen record.",
+          "why": "So the phone's count agrees with the lights.",
+          "more": {
+            "today": "The phone app keeps its own separate memory.",
+            "problem": "Its count can disagree with the lights.",
+            "change": "Use the shared record."
+          }
+        },
+        {
+          "id": "p-empty",
+          "call": "A conversation with no messages yet counts its idle time from when it was started.",
+          "why": "Never a bare Idle.",
+          "more": {
+            "today": "Grey says Idle.",
+            "problem": "An empty conversation has no last message.",
+            "change": "Use the start time."
+          }
+        }
+      ]
     },
     {
       "id": "B-P5",
