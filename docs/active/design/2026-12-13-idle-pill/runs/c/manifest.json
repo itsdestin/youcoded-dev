@@ -1,0 +1,36 @@
+[
+  {
+    "name": "chat/sessions#menu-tiles",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/232-notifications-design/docs/active/design/2026-12-13-idle-pill/runs/c/chat/sessions#menu-tiles/meadow-mist.png",
+    "ms": 35573,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 0,
+      "y": 0,
+      "w": 390,
+      "h": 844
+    },
+    "parts": []
+  },
+  {
+    "name": "chat/sessions",
+    "theme": "meadow-mist",
+    "ok": true,
+    "reason": "",
+    "file": "/home/destin/youcoded-dev/worktrees/sessions/232-notifications-design/docs/active/design/2026-12-13-idle-pill/runs/c/chat/sessions/meadow-mist.png",
+    "ms": 74613,
+    "errors": [],
+    "scale": 1.5,
+    "panel": {
+      "x": 528,
+      "y": 34,
+      "w": 384,
+      "h": 376
+    },
+    "parts": []
+  }
+]
