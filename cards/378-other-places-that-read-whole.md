@@ -10,8 +10,8 @@ why: Sweep 2026-12-21 (read-only, after the Files-pane picture fix on session/pe
 work: session/perf-recorder-thumbs
 ---
 Progress
-Done: On session/perf-recorder-thumbs (PR #870, FINAL PASS b7a7c8d88): viewers raw bytes; PDF draws near view; resume preloads pictures async; phone binary frames + size-first uploads; Office accepts/returns bytes (app side); guard tests/whole-file-text.test.ts
-Next: Ship youcoded-office branch perf/editor-bin-bytes (5079faf) as a release + bump office-pin.json; then HTML inline assets (item 5) and the smaller items
+Done: Merged in youcoded#870 (c8f6295d4) + Office add-on v0.1.45: viewers raw bytes, PDF near-view drawing, resume pictures preloaded, phone binary frames + size-first uploads, Office document as bytes (verified end to end), guard whole-file-text.test.ts
+Next: Item 5 (HTML preview inlines local assets via base64) and the smaller items: buddy capture/clipboard PNG encode on the engine, Copy image, Pages pictures, browser screenshots, decoding=async on chat images
 Blocked: nothing.
 
 Chats
