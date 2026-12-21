@@ -2820,8 +2820,8 @@
         },
         {
           "id": "c30",
-          "call": "A chat waiting on a price, a spending limit or a missing maker turns red and plays the attention sound.",
-          "why": "Your rule: red for anything that stops the work. Before, it stayed green and silent.",
+          "call": "A chat waiting on a price or a spending limit turns red and plays the attention sound.",
+          "why": "Your rule: red for anything that stops the work. A \"no maker set up\" notice stays quiet, because the assistant has already carried on.",
           "built": "adjusted"
         },
         {
@@ -2840,6 +2840,12 @@
           "id": "c33",
           "call": "The iPhone app does not offer picture, sound and video making yet.",
           "why": "The assistant there was offered it by mistake; now it is not.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c34",
+          "call": "Saving or replaying a long recording no longer risks freezing the app for a moment.",
+          "why": "A ten-minute recording was turned into text and back. It now travels as it is on a computer.",
           "built": "adjusted"
         }
       ],
