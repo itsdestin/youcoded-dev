@@ -117,7 +117,9 @@ Missing file = all seen; `live` guard stops replay edges; phone server-switch re
 - The per-runtime `live` flag is replaced by the event's own time: a turn end older than 5 minutes gives no light and no sound. Works for every provider.
 - `scroll` is not input: a streaming chat scrolls itself. A pointer "move" that did not move is ignored.
 - `sessionId` is null while anything full-screen covers the chat, including the phone's menu and games. Terminal view counts as reading.
-- A Claude Code turn started by a finished background task is green (no message announces it), up to 60 s after its last sign of life.
+- A Claude Code turn started by a finished background task is green (no message announces it), for 60 s after the notice if no answer comes (then grey, no chime), and up to 10 minutes after the last sign of life once it has begun answering.
 - Opening an old conversation no longer lights it blue when you look away: only a finished reply does.
 - Antigravity (#872): helpers hold until their end notice, commands 5 minutes, from its own receipts (`followOwnTasks`); idle time read from its saved copy. Not put to Destin: list under "Choices" in After build.
 - Media (#871, not merged): when it lands, its price card must count in `awaitingCount` (R-5: red for anything that stops the work), and video jobs must hold in `replyFacts`. The video rule needs Destin's word.
+- A page that opens, reloads or reconnects does not count as somebody being there; the first move, key or touch does.
+- A phone app newer than its computer works blue and the chime out for itself (`useOlderComputerReady`), until the computer is updated.
