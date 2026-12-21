@@ -1,0 +1,79 @@
+{
+ "deck": "analytics-cross-check",
+ "started": "2026-12-21T09:25:40.465Z",
+ "submitted": "2026-12-21T09:28:01Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "check": true,
+    "marked": true
+   },
+   "t": 1797845150155,
+   "v": "yes",
+   "seconds": 10,
+   "theme": "youcoded"
+  },
+  "W-2": {
+   "ok": {
+    "card": true
+   },
+   "v": "yes",
+   "t": 1797845158548,
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true
+   },
+   "t": 1797845164573,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "W-4": {
+   "ok": {
+    "place": true,
+    "rule1": true,
+    "rule2": true,
+    "notrule": true,
+    "filters": true,
+    "click": true,
+    "phone": true
+   },
+   "t": 1797845279444,
+   "v": "other",
+   "seconds": 59,
+   "theme": "youcoded",
+   "changes": {
+    "span": "i feel like it should change with the page period selctor, as everything else does.",
+    "utc": "think it should let me switch between az/utc time, as other page elements do"
+   }
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 58,
+   "theme": "youcoded",
+   "t": 1797845280948
+  }
+ },
+ "built": {
+  "at": "2026-12-21T09:21:32Z",
+  "branch": "session/366-analytics-cross-check",
+  "commit": "900b06e3d5bb57b263f71077ca0da764f6fd222f",
+  "spec_sha256": "526e7a0f4c8dcc38e52be5b605b7781f001a12e3a2163b70a003667d207c16aa",
+  "spec_dirty": false,
+  "ids": [
+   "C-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5"
+  ]
+ }
+}
