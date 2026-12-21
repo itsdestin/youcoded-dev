@@ -4,7 +4,7 @@
  "out": "analytics-setup.html",
  "grows": true,
  "tag": "feature",
- "stage": "before",
+ "stage": "after",
  "rounds_before": 0,
  "not_the_app": "drawings of two cards on the owner-only Analytics page, with sample numbers",
  "retired": {},
@@ -358,6 +358,231 @@
       "why": "Skipped: you're the only person who uses this page."
      },
      "why": "You're the only person who uses this page."
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "What you got",
+   "intro": "Each thing you asked for, as built, with real numbers from today.",
+   "stage": "after"
+  },
+  {
+   "id": "A-1",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "only136",
+     "from": "W-1/only136",
+     "call": "Setup and came-back count only apps from 1.3.6 on.",
+     "why": "Both cards say so in a line under the title."
+    },
+    {
+     "id": "bysystem",
+     "from": "W-1/bysystem",
+     "call": "Setup is split into Windows, Mac, Linux and Android.",
+     "why": "Today: Windows 2 of 2 finished, Android 1 of 3, Linux 0 of 1. No one has sent a message yet.",
+     "visual": true,
+     "picture": "pictures/after-setup.png"
+    },
+    {
+     "id": "people",
+     "from": "W-1/people",
+     "call": "People instead of percentages, with a too-few warning.",
+     "why": "Both cards, plus the New devices tiles: \"+2 vs the 30 days before\"."
+    },
+    {
+     "id": "cameback",
+     "from": "W-1/cameback",
+     "call": "Who came back the next day and after a week.",
+     "why": "Today: 1 of 5 came back the next day; after a week is still too soon.",
+     "visual": true,
+     "picture": "pictures/after-back.png"
+    }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "Behind the scenes",
+   "intro": "What happened that has no screen.",
+   "stage": "after"
+  },
+  {
+   "id": "A-3",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What happened, in order",
+   "calls": [
+    {
+     "id": "s1",
+     "from": "W-3/s1",
+     "call": "The server update is live.",
+     "why": "Merged and deployed; every new question it answers was tried against real data."
+    },
+    {
+     "id": "s2",
+     "from": "W-3/s2",
+     "call": "The page was backed up, then edited.",
+     "why": "Before and after copies sit in the Pages backups folder."
+    },
+    {
+     "id": "s3",
+     "from": "W-3/s3",
+     "call": "An older server makes the cards say the update isn't live.",
+     "why": "Tried with an old-style answer."
+    },
+    {
+     "id": "s4",
+     "from": "W-3/s4",
+     "call": "Nothing changed in the app or what it collects.",
+     "why": "Only your page and the server's reports changed."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-9",
+   "page": "Building and checks",
+   "intro": "What I adjusted, what review found, and what each check showed.",
+   "stage": "after"
+  },
+  {
+   "id": "A-7",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Both cards built as you picked them.",
+     "why": "Table by system; one summary of who came back.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "\"Came back after a week\" reads \"too soon\" when nobody is old enough yet.",
+     "why": "\"0 of 0\" read like a result. It is the case today.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "The tile line says \"vs the 30 days before\", not \"vs the range before\".",
+     "why": "Naming the actual days is clearer.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b4",
+     "call": "Who came back keeps its old top line, the share seen in the last 14 days.",
+     "why": "It sits with the churn list you kept and counts every version; the version line sets the new rows apart.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b5",
+     "call": "The one-day panel's setup list still counts every version.",
+     "why": "That panel answers for one past day across all versions; changing it was outside this plan.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b6",
+     "call": "Long row names wrap in a narrow window.",
+     "why": "\"Came back after a week\" was cut off at phone width.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "A-8",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "An empty version list could have matched old rows with no version.",
+     "why": "Fixed on the server before it went live."
+    },
+    {
+     "id": "f2",
+     "call": "A failed Setup request could make Who came back wrongly say the server wasn't updated.",
+     "why": "Fixed: only a real old-style answer shows that message."
+    },
+    {
+     "id": "f3",
+     "call": "Both cards had lost the \"From app version 1.3.6 on\" line from your drawings.",
+     "why": "Fixed; found by the grader."
+    },
+    {
+     "id": "f4",
+     "call": "Unused leftover styling from the old table.",
+     "why": "Removed."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "A-5",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Checks, and what they showed",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer read the server and page changes.",
+     "why": "No bugs; the real points are fixed above.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "trace",
+     "call": "Every request traced to what was built.",
+     "why": "All four requests and every choice have a row here.",
+     "result": "pass"
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compared the cards to your picks.",
+     "why": "The missing version line was its real finding, now fixed; the rest are the adjustments listed.",
+     "result": "pass"
+    },
+    {
+     "id": "live",
+     "call": "The page photographed with today's real numbers.",
+     "why": "The two pictures on the first page, wide and at phone width.",
+     "result": "pass"
+    },
+    {
+     "id": "gate",
+     "call": "The done gate.",
+     "why": "It needs your submitted answers, so it runs right after you submit.",
+     "result": "run",
+     "more": {
+      "does": "Confirms every request has an after-build row and every check a result.",
+      "returns": "Pass or what is missing.",
+      "why": "The standard finish line."
+     }
+    }
+   ]
+  },
+  {
+   "id": "A-6",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "v1",
+     "call": "Open the Analytics page in your app and look at the App tab.",
+     "why": "I can't open your running app; it reloaded the page by itself.",
+     "result": "todo"
     }
    ]
   }
