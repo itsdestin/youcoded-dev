@@ -1,17 +1,17 @@
 ---
 id: 372
-title: iPhone: after-merge follow-ups (signing box, website popup, Terms, brand guide)
+title: "iPhone: before an App Store launch (address, lawyer hour, first source release)"
 stage: planning
 tags: ios, release
 related: 89
 branch: 372-iphone-after-merge-follow-ups
 created: 2026-12-20
-why: Destin 2026-12-19, at the iPhone merge: separate signing environment for session/* test builds (needs a new Apple API key from Destin; GitHub secrets cannot be copied); website TestFlight popup after the next iPhone build; review the Terms draft (docs/active/specs/2026-12-19-iphone-terms-draft.md, four lawyer flags); brand guide still says 'Never claim an iPhone app'. Deferred: error notes lost on relaunch (medium, transcript format); Return key newline on phones (his call). Apple review and polish later ('only fix what users experience as broken atp').
-work: session/372-iphone-follow-ups
+why: "Destin 2026-12-19/21. DONE 2026-12-21 (youcoded#866, #867, youcoded-dev#439, #440): signing split (ios-test-builds), website TestFlight popup, Terms + Privacy published, brand guide, error notes kept on reopen, GPL source bundle. Return key stays 'send' (his call). LEFT, only for an App Store launch: business mailing address before uploading a custom EULA (he chose no home address in the Terms); ~1h lawyer on Apple terms vs GPL-2 and export (docs/active/specs/2026-12-21-iphone-terms-legal-review.md); App Store steps in docs/active/design/2026-12-11-iphone-app-store/. Also: confirm the first ios-source-* release publishes on the next TestFlight run."
+paused: Everything for the TestFlight beta is done; the rest waits for an App Store launch decision
 ---
 Progress
-Done: Signing split done (ios-test-builds, Developer key, proven by a cable build). New TestFlight build out; outside testers sent to Apple's check. Brand guide line fixed. Error notes kept across reopen (PR #866). Terms simplified + legal review merged, approved by Destin; no street address for now.
-Next: Phone number from Destin (Google Voice), record it in ~/system/legal/README.md; publish Terms + privacy line; GPL source bundle per iPhone build; website popup. BEFORE uploading a custom EULA to App Store Connect (App Store launch): Apple requires developer street address; decide home vs virtual mailbox then. Lawyer hour (Apple vs GPL, export) before App Store.
+Done: Landed: youcoded#866 (error notes, ios-test-builds key split, GPL/MPL source bundle + About link, Terms/Privacy for iPhone), #867 (website TestFlight popup, Destin's wording), youcoded-dev#439/#440. Phone (480) 442-0530 recorded in ~/system/legal/README.md.
+Next: App Store launch only: street address (home vs virtual mailbox) before uploading a custom EULA; ~1h lawyer (Apple vs GPL-2, export classification, downloaded code); re-check OpenAI sign-in terms before any paid feature. First real ios-source release: confirm it publishes on the next TestFlight run.
 Blocked: nothing.
 
 Chats
