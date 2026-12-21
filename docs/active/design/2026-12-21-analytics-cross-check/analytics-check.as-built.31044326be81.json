@@ -1,0 +1,45 @@
+{
+  "title": "Analytics page: daily cross-check",
+  "key": "analytics-cross-check",
+  "out": "analytics-check.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "design",
+  "rounds_before": 0,
+  "not_the_app": "drawings of a card on the owner-only Analytics page, with sample numbers",
+  "retired": {},
+  "steps": [
+    {"id": "P-1", "page": "How the daily check looks", "intro": "Sample numbers. Pick one drawing.", "stage": "design"},
+    {
+      "id": "C-1",
+      "words": true,
+      "visual": true,
+      "surface": "Analytics page",
+      "path": "Overview tab, under the By day chart",
+      "headline": "Which daily check makes a suspicious day easiest to spot?",
+      "today": "Download clicks, new devices and first opens sit in different places on the page, and nothing compares them.",
+      "checked": "Read the Analytics page code on 2026-12-21; you approved the idea in the December 13 deck.",
+      "problem": "Test machines and returning users were only caught on Dec 13 by working through the numbers by hand.",
+      "proposal": "One check of the last 14 days that marks any day where the three numbers disagree, and says how.",
+      "options": [
+        {
+          "id": "table",
+          "label": "Every day",
+          "picture": "pictures/check-table.png",
+          "summary": "One row per day, the three numbers side by side, with odd days outlined and a short reason.",
+          "pros": ["You see normal days too, so odd ones stand out against them."],
+          "cons": ["Fourteen rows, mostly quiet ones."]
+        },
+        {
+          "id": "list",
+          "label": "Only odd days",
+          "recommended": true,
+          "picture": "pictures/check-list.png",
+          "summary": "Only days where the numbers disagree, each with what happened and the likely causes.",
+          "pros": ["Short; an empty card means nothing needs a look.", "Spells out the likely causes."],
+          "cons": ["You don't see the normal days to compare against."]
+        }
+      ]
+    }
+  ]
+}
