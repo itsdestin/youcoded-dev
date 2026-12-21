@@ -46,7 +46,8 @@ verify:
 # Remembered "Always allow" rules + the management screen (M5 2a)
 
 Grants persist to `~/.youcoded/permissions.json`; Settings → Permissions lists and revokes
-them. Parity: `ipc-bridge.md`.
+them. Antigravity chats file theirs under `antigravity:<hash>:<folder>` (`shared/agy-rule-scope.ts`),
+read afresh per ask (`youcoded/docs/antigravity.md`).
 
 ## Revocation must reach live sessions, not just disk
 **Invariant:** `NativeSessionHost.revokeRule` / `revokeProject` are the ONLY revocation
@@ -104,8 +105,8 @@ which `nativeStoreSlug` never emits.
 **Invariant:** WebFetch's permission subject is the site key (`shared/site-key.ts`), never
 the URL; only `rulesForMode('ask')` adds the WebFetch ask; a helper's WebFetch ask is NOT
 turned into an allow by its launch envelope (`child-permissions.ts` 5b).
-**Why:** the question is about a website, so the remembered rule, the card and the
-chat memory (`HarnessSession.approvedSites`) must all agree on what one site is.
+**Why:** the remembered rule, card and chat memory (`HarnessSession.approvedSites`)
+must agree on what one site is.
 **Guard:** `web-visit-ask.test.ts`, `site-key.test.ts`, `specialist-child-permissions.test.ts`.
 
 ## Surfaces

@@ -1,7 +1,7 @@
 ---
 id: 361
 title: Run Google's Antigravity agent (agy) as a session provider
-stage: build
+stage: merged
 tags: sessions, native-harness, feature, desktop
 related: 326, 63
 vision: chat.converse, yours.model.any

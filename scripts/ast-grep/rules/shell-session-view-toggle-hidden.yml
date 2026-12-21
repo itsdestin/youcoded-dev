@@ -2,13 +2,15 @@ id: shell-session-view-toggle-hidden
 language: tsx
 severity: error
 message: >-
-  HeaderBar must hide the chat/terminal toggle for a shell session (and a
-  native one): `const showToggle = activeSessionProvider !== 'native' &&
-  activeSessionProvider !== 'shell'`. A shell session has no chat to switch to.
+  HeaderBar must hide the chat/terminal toggle for every session that is not
+  Claude Code: `const showToggle = isClaudeCode(activeSessionProvider)`. A shell
+  session has no chat to switch to, and native and Antigravity have no terminal.
 note: |
   Invariant source: tests/shell-session-renderer.test.ts (Plan B, 2026-09-16;
   "the header hides the chat/terminal toggle for a shell session"). The
-  retired case asserted HeaderBar.tsx's text contains that exact line; here
+  retired case asserted HeaderBar.tsx's text contains that exact line (then
+  a `!== 'native' && !== 'shell'` deny-list, replaced 2026-12-14 by the
+  isClaudeCode predicate so a new provider is hidden by default); here
   the declaration is matched structurally (whitespace-insensitive; a comment
   or string mention no longer counts).
 files:
@@ -19,4 +21,4 @@ rule:
   not:
     has:
       stopBy: end
-      pattern: "const showToggle = activeSessionProvider !== 'native' && activeSessionProvider !== 'shell'"
+      pattern: "const showToggle = isClaudeCode(activeSessionProvider)"
