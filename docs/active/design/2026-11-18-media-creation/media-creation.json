@@ -2710,8 +2710,8 @@
         },
         {
           "id": "c12",
-          "call": "The built-in voice is English only, about 65 MB.",
-          "why": "The one that sounds good and fits under 100 MB.",
+          "call": "The YouCoded basic voice is English only: a download of about 75 MB with eight voices (four men, four women).",
+          "why": "You picked all eight Kitten voices after hearing them; the earlier no-AI voices were too hard to understand.",
           "built": "adjusted"
         },
         {
@@ -2785,9 +2785,40 @@
           "call": "The money card does not name the voice.",
           "why": "The maker sets the price.",
           "built": "as planned"
+        },
+        {
+          "id": "c25",
+          "call": "Kokoro, the larger computer voice, is gone; files it left on a computer are removed once, quietly.",
+          "why": "You asked to drop it.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c26",
+          "call": "Talking speed is a slider from 0.5x to 3x, starting at 1.75x, and it saves when you let go.",
+          "why": "You picked the slider and the 1.75x start.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c27",
+          "call": "The voice list is grouped, with a heading per group showing its size or download progress; each row has Download until its group is on the computer, then Play.",
+          "why": "You picked the grouped list.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c28",
+          "call": "Most cloud voices ignore the talking speed.",
+          "why": "Only some OpenAI voices accept a speed; the others read at their own pace.",
+          "built": "adjusted"
+        },
+        {
+          "id": "c29",
+          "call": "The iPhone app can't read aloud yet; it says so plainly.",
+          "why": "The iPhone app arrived with the latest version and has no voice of its own built in yet.",
+          "built": "adjusted"
         }
       ],
-      "list": "changed-while-building"
+      "list": "changed-while-building",
+      "reopened": "You accepted this list in round 18; rows c25-c29 are new since then (the basic voice, speed, the list, the iPhone)."
     },
     {
       "id": "WA-choices",
@@ -2971,9 +3002,30 @@
           "id": "f13",
           "call": "Large videos briefly froze the app.",
           "why": "Fixed."
+        },
+        {
+          "id": "f14",
+          "call": "Read aloud with the basic voice stopped after a few sentences.",
+          "why": "Fixed: it reads to the end."
+        },
+        {
+          "id": "f15",
+          "call": "Dragging the speed slider could jump back and wrongly say the choice was not saved.",
+          "why": "Fixed: it saves once, when you let go."
+        },
+        {
+          "id": "f16",
+          "call": "Stop could restart the voice for no reason, making the next reading slower to start.",
+          "why": "Fixed."
+        },
+        {
+          "id": "f17",
+          "call": "A download started from a chat showed a frozen percentage in Settings.",
+          "why": "Fixed: it shows live."
         }
       ],
-      "list": "found-in-review"
+      "list": "found-in-review",
+      "reopened": "You accepted this list in round 18; rows f14-f17 are new, found in the latest review."
     },
     {
       "id": "PA-decide",
@@ -3446,7 +3498,8 @@
           ],
           "shows": "proposed"
         }
-      ]
+      ],
+      "resolved": "Built: the grey line under the list is gone and the slider starts at 1.75x."
     }
   ],
   "notes_handled": {
