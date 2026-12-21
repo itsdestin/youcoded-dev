@@ -1,0 +1,2238 @@
+{
+ "title": "Sharing pages",
+ "key": "pages-sharing",
+ "out": "pages-sharing.questions.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "before",
+ "rounds_before": 0,
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "retired": {},
+ "steps": [
+  {
+   "id": "P-left",
+   "page": "Things you asked me to explain",
+   "intro": "Each of your questions from last time, answered inside the topic it belongs to.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-startover",
+   "words": true,
+   "surface": "Automations",
+   "path": "An automation that was in the middle of a job when you quit YouCoded",
+   "headline": "Should a Claude automation carry on after the app was closed, the way the other models do?",
+   "today": "An automation is sorting 40 files and has done 25 when you quit YouCoded. On ChatGPT, OpenRouter or a local model, reopening the app carries on with file 26. On a Claude model, reopening asks: \"Start this run again from the beginning?\"",
+   "checked": "Read from the automation code and its tests on 2026-12-02; the carry-on path was run in tests, the Claude path in tests and one real run.",
+   "problem": "Nothing prevents it. Claude's own program saves every job as a chat. To carry on, the app keeps that saved chat and must then keep it out of your chat list, Resume, search and syncing. That hiding is the whole cost: about a day of work, and one way it can go wrong.",
+   "proposal": "Build it. In November you chose carrying on, and it makes every model behave the same. I recommended against it last time only to ship sooner; that was the wrong trade.",
+   "options": [
+    {
+     "id": "build",
+     "label": "Make Claude carry on too",
+     "recommended": true,
+     "summary": "A Claude job continues from where it stopped, like every other model.",
+     "pros": [
+      "Every model behaves the same.",
+      "No repeated work, and no repeated emails, after a restart.",
+      "Matches what you chose in November."
+     ],
+     "cons": [
+      "If I miss a place, an automation job could appear as a stray chat in your list or search. A test will guard each place.",
+      "About a day more work before automations are finished."
+     ]
+    },
+    {
+     "id": "accept",
+     "label": "Leave it: ask, then start again",
+     "summary": "As built. Only Claude-model automations, and only when the app closed mid-run.",
+     "pros": [
+      "No more work.",
+      "No chance of automation jobs showing among your chats."
+     ],
+     "cons": [
+      "A long Claude job cut off near its end redoes everything, using more of your Claude allowance.",
+      "Claude automations behave differently from the others in this one case."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-instructions",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The page's notes for the assistant",
+   "headline": "Someone else's notes for the assistant are shown once: Allow, or Don't use. You can change that any time in Page settings.",
+   "changed": "Page settings gains one line, \"Notes for the assistant\", showing Allowed or Not used, with a switch and a link to read the notes. While they are not used, the page's chat shows a small line saying so, with \"Use them\".",
+   "notice": "Pressing Don't use is never final. The first-time question, and the question again when an update changes the notes, stay as you approved.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-understand",
+   "page": "Sharing, corrected from your earlier words",
+   "intro": "Rebuilt from your marketplace answers of November and your notes last time.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-what",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What sharing means",
+   "headline": "Sharing has two forms: public in the marketplace, or private to people you choose.",
+   "changed": "Public: anyone finds and installs it. Private: you send it to a friend; it is not shown in the marketplace or in search. Both are the same kind of listing, so making your own version and getting updates work the same way for both.",
+   "notice": "Private sharing is now in this version, not later. The app keeps a list of what you shared and with whom. How the private link is kept is asked on the last page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-programs",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Pages that run programs on the computer",
+   "headline": "A shared page can run programs on your computer, after a plain warning the first time.",
+   "changed": "Installing or opening a page never runs anything. The first time it wants to run a program you see the approval card pages already use, naming the program, with a warning that nobody has reviewed it. It asks again if the program changes.",
+   "notice": "An unreviewed program can do whatever you can do on that computer, and the warning has to say so plainly. From a paired phone, programs stay refused, as you decided earlier.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-updates",
+   "words": true,
+   "surface": "Sharing",
+   "path": "When the original page changes",
+   "headline": "You are always told when a page you installed has an update. Unchanged copies update cleanly; changed copies keep your changes if you want.",
+   "changed": "The same rule you approved for the marketplace in November. A copy you never changed: Update. A copy you changed: Update and keep my changes (the assistant carries them over, shows a preview, can be undone), Replace with the new one, or Keep mine.",
+   "notice": "If the assistant cannot combine the two cleanly it says so and offers Replace or Keep mine. Your old version stays in the page's history either way. An update that asks for a new permission asks first.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-own",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Making your own version",
+   "headline": "Changing someone's page is called \"Create your own\". Your version gets its own name and is a page in its own right.",
+   "changed": "From your November answer: no \"your version\" wording. The page's details show \"Originally forked from: (name)\". You can publish yours, publicly or privately, and the original author is always credited.",
+   "notice": "Seeing all the variants of a page side by side waits for the marketplace work. The link back to the original is recorded from the start, so nothing is lost.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-prepare",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing: the assistant makes the page ready for other people",
+   "headline": "When you press Publish, the assistant first makes the page ready for someone who is not you.",
+   "changed": "From your note. It takes out what is personal, checks that every script, template and instruction the page needs is included, and writes setup steps for the other person's assistant to follow. You see a summary of what it changed and what will be sent before anything leaves.",
+   "notice": "Publishing becomes a short conversation, not one button. Your own page is not altered: the prepared copy is what gets sent. Keys, sign-ins and permission answers never go.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-later",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What waits for the follow-up",
+   "headline": "What still waits for the marketplace work: suggesting changes to the author, the family view of variants, publishing without GitHub, and the AI reviewer.",
+   "changed": "Moved into this version, from your answers: private sharing, programs in shared pages, making your own version of a page, and carrying your changes onto an update.",
+   "notice": "This version of sharing is larger than the one I described before. Whether to build it all in one go is asked on the last page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-github",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Where shared pages are kept",
+   "headline": "Shared pages are kept on GitHub, like themes, and publishing needs a GitHub account for now.",
+   "changed": "Stated, not asked. You chose this twice (\"the entire foundation of the marketplace, as it stands now, is github\"; later \"GitHub only\", with other ways to publish as a separate item afterwards). Publishing would reuse what Publish theme and Publish skill already do.",
+   "notice": "Installing needs no account. Publishing does, which is a hurdle for people who have never heard of GitHub; the vision document names that as a place where \"anyone\" fails. Publishing without GitHub is already written down as follow-up work.",
+   "yes": "Holds",
+   "no": "Fails",
+   "resolved": "Went back through every Pages and marketplace deck, your October dictation and the cards. I had missed your November marketplace answers; this round is rebuilt from them. Publishing without a GitHub account stays with the marketplace work."
+  },
+  {
+   "id": "S-notreviewed",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Whether anyone checks a page before it is listed",
+   "headline": "Every shared page is labelled \"Not reviewed\", with the risks stated plainly.",
+   "changed": "Stated, not asked. Your words: \"for now we can just publish as not reviewed and make the risks clear\". The automatic AI reviewer you described comes later.",
+   "notice": "Anyone can publish anything. The protection is the label, the permission questions on install, and the rules on the next cards.",
+   "yes": "Holds",
+   "no": "Fails",
+   "resolved": "Recorded. This is the first step of the ladder you chose in November: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. The exact word on the label is asked two pages on."
+  },
+  {
+   "id": "S-permissions",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Installing and updating someone else's page",
+   "headline": "A page from someone else asks for its permissions when installed, and asks again whenever its code changes.",
+   "changed": "Stated, not asked. You chose \"re-ask for other people's pages only\". A page you built yourself keeps its permissions when you change it, as today.",
+   "notice": "After an update to an installed page you see its permission questions again before it can reach anything. This also closes a known gap: today a page keeps its permissions even after its code is rewritten.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-private",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What never leaves your computer",
+   "headline": "Your keys, sign-ins, bank connection and permission answers never travel with a shared page.",
+   "changed": "Stated, not asked. Publishing sends the page itself. Saved keys, account connections and what you allowed stay on your computer; the person installing sets up their own.",
+   "notice": "Whether the information you typed into the page travels is a separate question on the next page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-scope",
+   "page": "Sharing: what is still undecided",
+   "intro": "Private sharing, how much to build now, when public sharing opens, and the label.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-private-how",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private sharing",
+   "headline": "You share a page with just a friend. Where does the private copy live?",
+   "today": "Public marketplace items are kept on GitHub, free. Nothing private can be shared today. You said earlier that hosting marketplace content ourselves needs a clear reason, because of cost and risk.",
+   "checked": "From the marketplace code and your answer on hosting, October 24.",
+   "problem": "A private page has to be kept somewhere your friend's app can fetch it and later see updates. Each place decides who needs an account, whether updates arrive, and who is responsible for what is stored.",
+   "proposal": "Keep it unlisted in your own GitHub account and send a link, with \"Save as a file\" as the fallback for sending it any other way.",
+   "options": [
+    {
+     "id": "github-link",
+     "label": "A link, kept in your GitHub account",
+     "recommended": true,
+     "summary": "Unlisted: only someone with the link can open it. A file can also be saved and sent by hand.",
+     "pros": [
+      "Your friend needs no account: they paste the link and install.",
+      "Updates you publish reach them.",
+      "Free, and YouCoded stores nobody's private pages."
+     ],
+     "cons": [
+      "You need a GitHub account to share, the same as public publishing for now.",
+      "Anyone your friend forwards the link to can open it too.",
+      "The app cannot see whether your friend installed it."
+     ]
+    },
+    {
+     "id": "file",
+     "label": "A file only",
+     "summary": "The app saves the page as one file; you send it however you like.",
+     "pros": [
+      "No account for anyone, works with no internet.",
+      "Nothing is stored anywhere but your two computers."
+     ],
+     "cons": [
+      "Your friend never hears about updates; you send a new file each time.",
+      "Making their own version and merging your updates cannot work without a link back."
+     ]
+    },
+    {
+     "id": "youcoded",
+     "label": "A link, kept by YouCoded",
+     "summary": "YouCoded's own server holds private pages.",
+     "pros": [
+      "No GitHub account needed.",
+      "The app could show who opened and installed it, if they are signed in to YouCoded."
+     ],
+     "cons": [
+      "YouCoded becomes the keeper of people's private pages: storage cost that grows, complaints and removals come to us, and a leak would be ours.",
+      "This is the self-hosting you asked to weigh carefully first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-private-who",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private sharing",
+   "headline": "What should \"who I've shared it with\" show?",
+   "today": "Nothing private can be shared today, so there is no such list.",
+   "checked": "From the app's code, 2026-12-03.",
+   "problem": "You asked to track in the app who you shared a page with. With a link kept on GitHub the app knows who you made a link for, not who opened it. The list can be built around people or around one link.",
+   "proposal": "One link per person. You type a name when you make it; the page's sharing list shows each name and date, with Stop sharing beside each.",
+   "options": [
+    {
+     "id": "per-person",
+     "label": "One link per person",
+     "recommended": true,
+     "summary": "\"Shared with: Sam, Dec 3 · Alex, Dec 9\", each with Stop sharing.",
+     "pros": [
+      "You can see and end sharing person by person.",
+      "A forwarded link can be traced to whoever you gave it to."
+     ],
+     "cons": [
+      "Sharing with ten people means making ten links.",
+      "Stop sharing ends their updates; a copy they already installed stays theirs."
+     ]
+    },
+    {
+     "id": "one-link",
+     "label": "One link per page",
+     "summary": "One private link; you add names to a list yourself as a reminder.",
+     "pros": [
+      "Quickest: copy one link, send to anyone."
+     ],
+     "cons": [
+      "Ending it ends it for everyone.",
+      "The list is only what you remembered to type."
+     ]
+    }
+   ],
+   "resolved": "Dropped, as you said. The app keeps no list of who you shared a page with, and records nothing about them. Stop sharing ends the link for everyone."
+  },
+  {
+   "id": "Q-size",
+   "words": true,
+   "surface": "Sharing",
+   "path": "How much is built now",
+   "headline": "Sharing grew. Build all of it in the Pages work, or in two parts?",
+   "today": "Your plan for Pages is \"finish everything, ship once\". Sharing now includes public and private publishing, installing, programs with warnings, Create your own, and updates that keep your changes. A separate session is redesigning the whole marketplace; nothing of that is built.",
+   "checked": "From your answers on this deck and the marketplace design draft of November 14.",
+   "problem": "Building it all here delays the release of pages and automations. Building it later, inside the marketplace redesign, means pages cannot be shared for a long time. Anything built here before the redesign lands may need its plumbing redone, unseen by you.",
+   "proposal": "Build all of it here, using the names and rules already agreed for the marketplace so the screens do not change later.",
+   "options": [
+    {
+     "id": "all",
+     "label": "All of it, here",
+     "recommended": true,
+     "summary": "Pages ship once, with the full sharing described on the page before.",
+     "pros": [
+      "Sharing is the point of pages; they arrive complete.",
+      "One release, as you planned."
+     ],
+     "cons": [
+      "The release is weeks further off.",
+      "Some of the inner workings get rebuilt when the marketplace redesign lands."
+     ]
+    },
+    {
+     "id": "two",
+     "label": "Two parts",
+     "summary": "First: publish, private links, install, clean updates, Keep mine or Replace. Second, soon after: Update and keep my changes.",
+     "pros": [
+      "Pages and automations reach people sooner."
+     ],
+     "cons": [
+      "For a while, a changed page cannot take an update without losing its changes (the old version stays in history).",
+      "Two releases to check instead of one."
+     ]
+    },
+    {
+     "id": "wait",
+     "label": "Leave sharing to the marketplace redesign",
+     "summary": "Pages ship with automations only.",
+     "pros": [
+      "Soonest release.",
+      "Nothing is built twice."
+     ],
+     "cons": [
+      "Nobody can share a page until the redesign is built, which has not started."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-label",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The safety label",
+   "headline": "What should the label on an unchecked shared page say?",
+   "today": "The marketplace already labels things nobody has looked at \"Not checked\". Your safety ladder from November reads: Not checked, Checked, Reviewed (by an AI), Verified by YouCoded. For pages you said \"publish as not reviewed\".",
+   "checked": "From the app's code and your November marketplace answers, 2026-12-04.",
+   "problem": "Two labels for the same thing would confuse people. And \"Reviewed\" is already the name of a later step, so \"Not reviewed\" could sit on a page that has passed the automatic check.",
+   "proposal": "Use \"Not checked\", the word the app and your ladder already use.",
+   "options": [
+    {
+     "id": "not-checked",
+     "label": "\"Not checked\"",
+     "recommended": true,
+     "summary": "Pages carry the same label as everything else in the marketplace.",
+     "pros": [
+      "One word means one thing everywhere.",
+      "Nothing already in the app has to be renamed."
+     ],
+     "cons": [
+      "It is not the phrase you used for pages in October."
+     ]
+    },
+    {
+     "id": "not-reviewed",
+     "label": "\"Not reviewed\"",
+     "summary": "Pages say \"Not reviewed\"; the rest of the marketplace is renamed to match.",
+     "pros": [
+      "Your own words."
+     ],
+     "cons": [
+      "Clashes with the later \"Reviewed (by an AI)\" step, which would need a new name.",
+      "Existing marketplace labels change, which people may notice."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-data",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a page that has information in it",
+   "headline": "When you publish a page, does the information in it go too?",
+   "today": "A page keeps its own information beside it: the recipes in a recipe page, the tasks in a task board, the spending in a money page. Nothing is published anywhere yet.",
+   "checked": "Pages keep their information in a separate file beside the page; read in the code on 2026-12-02.",
+   "problem": "Some information is private (your spending). Some is the point of the page (a starter set of recipes, an example board). Publishing all of it leaks; publishing none can leave a page that opens empty and makes no sense.",
+   "proposal": "Publish no information by default. The publish screen shows what the page holds and lets you choose to include it as starter content.",
+   "options": [
+    {
+     "id": "choose",
+     "label": "Off, and you can include it",
+     "recommended": true,
+     "summary": "Nothing goes unless you tick \"Include what's in this page as starter content\" after seeing it.",
+     "pros": [
+      "Private information never goes by accident.",
+      "A page that needs examples can ship with them."
+     ],
+     "cons": [
+      "One more choice on the publish screen.",
+      "Someone can still tick it without reading what is in there."
+     ]
+    },
+    {
+     "id": "never",
+     "label": "Never",
+     "summary": "A shared page always starts empty.",
+     "pros": [
+      "Nothing private can ever be published this way.",
+      "Simplest to explain."
+     ],
+     "cons": [
+      "Pages that need example content look broken when installed."
+     ]
+    },
+    {
+     "id": "always",
+     "label": "Always",
+     "summary": "The page is published exactly as you see it.",
+     "pros": [
+      "What people install matches what you built."
+     ],
+     "cons": [
+      "The easiest way to publish your own spending, notes or tasks by mistake."
+     ]
+    }
+   ],
+   "resolved": "Recorded: nothing in the page goes unless you tick it. Your note about the assistant making a page ready for other people became its own topic on the sharing page."
+  },
+  {
+   "id": "Q-automations",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a page that has automations linked to it",
+   "headline": "Do a page's automations go with it when it is shared?",
+   "today": "An automation is its own thing that can be linked to a page, for example \"every morning, check yesterday's spending and write a note on the Money page\". A page's button can start a linked automation. Each automation has its own list of what it may do on your computer.",
+   "checked": "As built in step 4 and approved in your automation decks.",
+   "problem": "A page whose button starts an automation does nothing for someone who installs only the page. But an automation is the most powerful thing in the app: it works unattended, on a schedule, with permissions on the computer. Arriving switched on from a stranger would be dangerous.",
+   "proposal": "Automations travel as suggestions. After installing, each one appears in the same \"Check this automation\" popup the assistant already uses, switched off, with every permission listed for you to allow or change.",
+   "options": [
+    {
+     "id": "suggest",
+     "label": "As suggestions, off until you check them",
+     "recommended": true,
+     "summary": "They come along, but none exists or runs until you have gone through its popup and turned it on.",
+     "pros": [
+      "Shared pages with buttons and schedules work for other people.",
+      "Nothing runs or gains a permission without you seeing it first.",
+      "Reuses a popup you already approved."
+     ],
+     "cons": [
+      "People may press through the popup without reading.",
+      "An automation's instruction is written by a stranger; the assistant follows it within the permissions you allowed."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "No, pages only",
+     "summary": "Automations never travel. The page can describe one for you to make yourself.",
+     "pros": [
+      "The safest: nothing from a stranger ever becomes an automation."
+     ],
+     "cons": [
+      "A shared page's automation buttons do nothing until the person builds the automation by hand, which most will not manage."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-edited",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Changing a page you installed",
+   "headline": "You install someone's page and then change it with the assistant. What happens when they publish an update?",
+   "today": "Any page can be changed by asking its assistant, and every change is kept in its history. Installed pages do not exist yet.",
+   "checked": "The page assistant and page history shipped in step 3.",
+   "problem": "Your changed copy and their update are now two different pages. Carrying your changes onto their update is the follow-up work you described. Until that exists, something simpler has to happen.",
+   "proposal": "A changed page is told an update exists and you choose: keep yours as it is, or take the update and lose your changes (your version stays in the page's history, so it can be put back).",
+   "options": [
+    {
+     "id": "choose",
+     "label": "Tell me, and I choose",
+     "recommended": true,
+     "summary": "\"An update is available. Taking it replaces your changes.\" Keep mine, or Update.",
+     "pros": [
+      "You always know an update exists.",
+      "Nothing of yours is replaced without a press, and Put back can restore it."
+     ],
+     "cons": [
+      "You cannot have both your changes and the update until the follow-up is built."
+     ]
+    },
+    {
+     "id": "detach",
+     "label": "Once changed, it is yours",
+     "summary": "A changed page stops hearing about updates entirely.",
+     "pros": [
+      "Simplest. Your page never changes under you."
+     ],
+     "cons": [
+      "You never learn about fixes, including safety fixes, to the original."
+     ]
+    },
+    {
+     "id": "locked",
+     "label": "Installed pages cannot be changed",
+     "summary": "To change one you first press \"Make my own copy\", which no longer updates.",
+     "pros": [
+      "Always clear which pages update and which are yours."
+     ],
+     "cons": [
+      "Works against \"everyone can customise everything\"; an extra step before the first change."
+     ]
+    }
+   ],
+   "resolved": "Dropped my proposal. Your rule is the plan and is stated on the sharing page: an unchanged copy updates cleanly; a changed copy offers Update and keep my changes, Replace, or Keep mine."
+  },
+  {
+   "id": "Q-picture",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The screens",
+   "headline": "If you already picture how publishing or installing a page should look, say so here. Skip it if not.",
+   "changed": "Drawn designs come next, two to four per screen: the Publish screen, a page's listing in the marketplace, installing, and the update notice. Anything you write here shapes them.",
+   "notice": "Leaving this empty is fine. I will start from how Publish theme and the marketplace's theme and skill listings work today.",
+   "answer": "words",
+   "prompt": "For example: where the Publish button lives, what a page's listing should show…",
+   "resolved": "Collected your earlier direction: marketplace-style cards, the plugin-details popup shape, two separate permission boxes, \"Create your own\", \"Originally forked from\", minimal copy, before and after pictures. The drawings start from those."
+  },
+  {
+   "id": "P-step5",
+   "page": "Accounts, explained",
+   "intro": "How it would work, what you have ruled out, and what people could not do without it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-step5-what",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What it is",
+   "headline": "Accounts would be one list in Settings. Every sign-in or key is a line in it, and pages and automations pick from that list.",
+   "changed": "A line has a name you give it (\"Google, work\"), the service, and how it signs in: YouCoded's own sign-in button, your own Google project, or a pasted key. A one-off page that brings its own Google project just adds a line of that last kind. Two automations on two Google accounts use two lines.",
+   "notice": "Each page or automation is allowed specific lines, never \"all Google\". With more than one line for a service it asks which. Removing a line cuts off everything that used it, and the list says what that is.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-step5-approvals",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "Does YouCoded need approval from every service?",
+   "headline": "YouCoded needs a service's approval only where it offers its own one-press sign-in button. Everything else needs none.",
+   "changed": "Three kinds. Key services (most of them): you paste a key, no approval. Your own Google or Microsoft project: no approval, more setup. YouCoded's own button: we register once with that service; Google's check is free except for reading Gmail or all of Drive.",
+   "notice": "Each YouCoded button is something we must keep registered and working for every user. If a service withdrew it, that button would stop for everyone at once, which is why the own-project kind always stays available.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-step5-said",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What you decided earlier",
+   "headline": "YouCoded will never pay for Google's review to read Gmail. Reading email goes through the person's own Google project.",
+   "changed": "Written down as a rule from your answers in September and now. YouCoded's own Google sign-in, if we register one, covers only what Google checks for free: Calendar, Drive files you pick, and sending email. Reading Gmail uses a Google project the person owns, set up once with the assistant's help.",
+   "notice": "So \"read my email\" and \"when an email arrives\" cost each person a one-time setup of roughly twenty minutes, with a Google warning screen on the way. That is from Google's published rules as I know them; I have not rechecked them today.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-step5-google",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "The Google work from another session",
+   "headline": "The paid review was never chosen, and the plan and work items now say so.",
+   "changed": "In September you picked sending email through YouCoded and reading it through the person's own project; nobody picked the paid review. That was recorded only inside an old deck. I have added it to the Pages plan and to the Google, Calendar and Gmail work items.",
+   "notice": "The Google files work is still paused on your question about using the rclone tool for Drive, because the current design sends you to the browser too often.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "L-step5-gaps",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "What people would try",
+   "context": true,
+   "headline": "What people would try, without accounts and with them",
+   "calls": [
+    {
+     "id": "g-key",
+     "call": "Use a service that gives you a key (weather, Notion, a model provider).",
+     "why": "Without: works today; you paste the key into that page. With: you paste it once and any page can ask to use it."
+    },
+    {
+     "id": "g-three",
+     "call": "Use one service in three pages.",
+     "why": "Without: the key is entered three times, and changed in three places when it expires. With: one line, changed once."
+    },
+    {
+     "id": "g-cal",
+     "call": "Build a page that shows your Google Calendar or a Drive file.",
+     "why": "Without: not possible; pages have no way to sign in to Google. With: a sign-in button, or your own Google project."
+    },
+    {
+     "id": "g-mail",
+     "call": "An automation that reads email or starts when one arrives.",
+     "why": "Without: not possible. With: possible after the one-time own-project setup."
+    },
+    {
+     "id": "g-two",
+     "call": "Work and personal Google accounts side by side.",
+     "why": "Without: not possible. With: two lines; each page or automation picks one."
+    },
+    {
+     "id": "g-see",
+     "call": "See everything that is connected, and cut one off.",
+     "why": "Without: you open each page's settings one by one. With: one list that says which pages and automations use each line."
+    },
+    {
+     "id": "g-install",
+     "call": "Install a shared page that needs a service.",
+     "why": "Without: you follow the page's setup steps and paste a key, for every such page. With: \"Use my existing connection\" when you already have one."
+    },
+    {
+     "id": "g-bank",
+     "call": "The bank page.",
+     "why": "Without: keeps working through its own special sign-in. With: moves onto the shared list; nothing changes for you."
+    }
+   ]
+  },
+  {
+   "id": "L-step5-open",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "Still open",
+   "context": true,
+   "headline": "What is still open before accounts can be designed",
+   "calls": [
+    {
+     "id": "o-drive",
+     "call": "Drive: our own Google sign-in, or the rclone tool.",
+     "why": "Your paused question. It decides whether a YouCoded Google button exists at all."
+    },
+    {
+     "id": "o-register",
+     "call": "Whether YouCoded registers with Google and Microsoft.",
+     "why": "Free for Calendar, picked Drive files and sending email, but the company then owns something every user depends on. You asked in September what that involves and never got a full answer."
+    },
+    {
+     "id": "o-setup",
+     "call": "How good the own-project setup can be made.",
+     "why": "It is the only route to reading Gmail. If the assistant cannot make it painless, email automations stay for determined people only."
+    },
+    {
+     "id": "o-phone",
+     "call": "Phones.",
+     "why": "Sign-ins are kept per device, so a phone would sign in again, or borrow the computer's; undecided."
+    }
+   ]
+  },
+  {
+   "id": "Q-step5-where",
+   "words": true,
+   "surface": "Step 5, \"accounts\"",
+   "path": "When and where it gets designed",
+   "headline": "Accounts: design it inside the Pages work, or as its own piece of work?",
+   "today": "The two lists above show what works without accounts and what is still open. Without accounts, pages reach any service that gives a key, plus the bank page. Google, Microsoft and email are out of reach.",
+   "checked": "From the Pages code (keys and the bank sign-in are built; no Google sign-in exists) and your earlier answers.",
+   "problem": "Accounts cannot be designed until the Drive question and the registering question are settled, and both belong with the Google files work. Holding pages, automations and sharing until then delays everything already built.",
+   "proposal": "Make accounts its own piece of work alongside Google files, Calendar and Gmail, and start it with a deck on the open points above.",
+   "options": [
+    {
+     "id": "own-item",
+     "label": "Its own piece of work",
+     "recommended": true,
+     "summary": "Step 5 leaves the Pages work and gets its own design, starting with your Drive question.",
+     "pros": [
+      "Pages, automations and sharing ship without waiting on the Google decisions.",
+      "Accounts get designed as one thing with Google files, Calendar and Gmail."
+     ],
+     "cons": [
+      "Until it ships: no Google or Microsoft in pages, no email automations, and a key is entered once per page.",
+      "The bank page keeps its special sign-in for longer."
+     ]
+    },
+    {
+     "id": "after-sharing",
+     "label": "Keep it in Pages, after sharing",
+     "summary": "Design step 5 once sharing is built, and ship everything together as planned.",
+     "pros": [
+      "The first release of the new Pages has email automations in it."
+     ],
+     "cons": [
+      "Everything already built waits on the Drive and registering decisions.",
+      "Long-unshipped work keeps drifting from the rest of the app; combining it again took a day this week."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-d-confirm",
+   "page": "One thing to confirm",
+   "intro": "Your last answer can be read two ways. It decides how big this work is.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-public-wait",
+   "words": true,
+   "surface": "Sharing",
+   "path": "When public sharing opens",
+   "headline": "\"Build it in its final state\": does that include the safer web address?",
+   "today": "Pages and file previews are shown from the app's own address. A planned piece of work moves everything people publish onto a separate address, so a harmful page cannot reach YouCoded's site or accounts. It is a separate work item and is not built.",
+   "checked": "From the work item for the separate address and the marketplace design, 2026-12-08.",
+   "problem": "Your answer can be read two ways: build that protection now as part of this work, or open public sharing without it. The first makes this work bigger. The second leaves the warnings and permission questions as the only protection.",
+   "proposal": "Build the separate address in this work, so public and private sharing open together and nothing is redone. The marketplace session agrees and asks that it also serve open-source apps later.",
+   "options": [
+    {
+     "id": "build-it",
+     "label": "Build it here, now",
+     "recommended": true,
+     "summary": "The separate address is built as part of sharing. Public and private open together at release.",
+     "pros": [
+      "Nothing is staged and nothing is rebuilt later, as you asked.",
+      "Pages from strangers arrive with the protection already there."
+     ],
+     "cons": [
+      "The release is further off; this is a sizeable piece of work on its own.",
+      "Opening files and pages changes underneath, so everything already built is re-tested."
+     ]
+    },
+    {
+     "id": "without",
+     "label": "Open without it",
+     "summary": "Public and private sharing open at release. The separate address stays its own later work.",
+     "pros": [
+      "Sharing reaches people sooner."
+     ],
+     "cons": [
+      "Protection rests on the label, warnings and permission questions alone.",
+      "When the address is built later, how pages open is reworked: the redo you wanted to avoid."
+     ]
+    }
+   ],
+   "resolved": "Built here, now, as you picked. The independent review you asked for is done: its findings and a plainer account of the whole thing are on the next pages."
+  },
+  {
+   "id": "P-d-share",
+   "page": "Publishing and sharing",
+   "intro": "Pick a design for each. Every picture is the real app with sample content; buttons do nothing yet.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-d-publish",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Publishing a page",
+   "headline": "Where does publishing a page happen?",
+   "today": "A page cannot be shared today. Themes have a Publish popup. A page already has its own chat with the assistant beside it.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "Publishing is a short conversation: the assistant prepares a copy, shows what changed and what will be sent, then you choose public, private link or file. That needs a home on screen.",
+   "proposal": "A popup in three steps, opened from a Share button at the top of the page. It matches Publish theme, so there is one way to publish anything.",
+   "picture": "images/pages-sharing/before/marketplace-theme-share-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "popup",
+     "label": "Stepped popup",
+     "picture": "images/pages-sharing/1-publish-publish-a-summary-meadow-mist.png",
+     "summary": "Share at the top of the page opens a popup: check the copy, choose where, done.",
+     "pros": [
+      "Same shape as Publish theme.",
+      "Nothing else on screen competes with it.",
+      "Works the same on a phone."
+     ],
+     "cons": [
+      "The page is hidden behind it while you check what will be sent.",
+      "You cannot talk to the assistant about the copy without closing it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "chat",
+     "label": "Cards in the page's chat",
+     "picture": "images/pages-sharing/1-publish-publish-b-summary-meadow-mist.png",
+     "summary": "The assistant posts the summary and the choices as cards in the page's own chat.",
+     "pros": [
+      "You can reply to the assistant about the copy right there.",
+      "The page stays visible."
+     ],
+     "cons": [
+      "Cards crowd a small chat pane, more so on a phone.",
+      "Publishing looks like chat messages, which may feel less official."
+     ]
+    },
+    {
+     "id": "panel",
+     "label": "Side panel",
+     "picture": "images/pages-sharing/1-publish-publish-c-summary-meadow-mist.png",
+     "summary": "A panel slides in at the right of the page with the whole flow in one scroll.",
+     "pros": [
+      "Everything visible at once, no steps.",
+      "The page stays visible beside it."
+     ],
+     "cons": [
+      "Covers the right part of the page.",
+      "A long scroll on small screens; a new pattern the app does not use elsewhere."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-d-settings",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Private sharing controls",
+   "headline": "How do the sharing controls sit in Page settings?",
+   "today": "Page settings shows what the page can reach, its automations and Delete. There is nothing about sharing.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "Once a page is shared privately you need three things in one place: copy the link again, save it as a file, and stop sharing.",
+   "proposal": "A Sharing section with one row per control, matching the rows already in Page settings.",
+   "picture": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "rows",
+     "label": "A row each",
+     "picture": "images/pages-sharing/6-settings-settings-a-meadow-mist.png",
+     "summary": "Private link and Save as a file each get a row; Stop sharing sits below.",
+     "pros": [
+      "Matches the rest of Page settings.",
+      "Each control says what it does."
+     ],
+     "cons": [
+      "Tallest of the three; pushes Automations down."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fold",
+     "label": "Fold-out row",
+     "picture": "images/pages-sharing/6-settings-settings-b-meadow-mist.png",
+     "summary": "One row, \"Shared with a private link\", opens to show the link and the buttons.",
+     "pros": [
+      "Shortest when closed.",
+      "Shows at a glance whether the page is shared."
+     ],
+     "cons": [
+      "One more press to reach anything."
+     ]
+    },
+    {
+     "id": "compact",
+     "label": "Link box and buttons",
+     "picture": "images/pages-sharing/6-settings-settings-c-meadow-mist.png",
+     "summary": "The link in a box with Copy link beside it; Save as a file and Stop sharing beneath.",
+     "pros": [
+      "The link itself is visible.",
+      "Compact."
+     ],
+     "cons": [
+      "Small buttons with less explanation.",
+      "The link text is long and gets cut off."
+     ]
+    }
+   ],
+   "resolved": "Redrawn simpler as one fold-out row with three states. A public page shows a public link and no private one. A saved file shows its version number."
+  },
+  {
+   "id": "P-d-get",
+   "page": "Getting someone's page",
+   "intro": "The listing, adding a page you were sent, and the program warning.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-d-listing",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page's listing",
+   "headline": "How is a page's listing laid out?",
+   "today": "The marketplace's details popup for a skill shows its name, badges, description and permissions.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "A page listing must also show the label, two separate permission boxes (what it connects to, what programs it runs), where it was forked from, and Install beside Create your own.",
+   "proposal": "Two columns, the shape the details popup already has: About on the left, the two permission boxes on the right.",
+   "picture": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "columns",
+     "label": "Two columns",
+     "picture": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
+     "summary": "About at the left; connections and programs boxes stacked at the right.",
+     "pros": [
+      "Closest to today's details popup.",
+      "Install is reachable without scrolling."
+     ],
+     "cons": [
+      "Permissions sit to the side, where they are easier to overlook."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "side-by-side",
+     "label": "Boxes side by side",
+     "picture": "images/pages-sharing/2-listing-listing-b-meadow-mist.png",
+     "summary": "The two permission boxes sit side by side under the top card, above About.",
+     "pros": [
+      "Permissions are read before the description.",
+      "The two boxes are clearly a pair."
+     ],
+     "cons": [
+      "Install sits above the permissions, so it can be pressed before reading them."
+     ]
+    },
+    {
+     "id": "in-card",
+     "label": "Boxes above Install",
+     "picture": "images/pages-sharing/2-listing-listing-c-meadow-mist.png",
+     "summary": "Both boxes sit inside the top card, directly above Create your own and Install.",
+     "pros": [
+      "You pass the permissions on the way to Install.",
+      "The program warning is hardest to miss."
+     ],
+     "cons": [
+      "The tallest top card; About is pushed furthest down."
+     ]
+    }
+   ],
+   "resolved": "Redrawn with no empty space, rows you can open to view or ask about, and a picture of a page inside a bundle. Two layouts to pick from below."
+  },
+  {
+   "id": "Q-d-install",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Adding a page someone sent you",
+   "headline": "Where do you add a page from a private link or file?",
+   "today": "Pages are only made on this computer today. Manage pages lists them, with a Make a page button.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "A friend sends a link or a file. You need an obvious place to put it, and then the permission questions before anything is added.",
+   "proposal": "A box at the top of Manage pages, \"Got a shared page?\", with Paste a link and Open a file. It is always visible where pages live.",
+   "picture": "images/pages-sharing/before/pages-library-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "field",
+     "label": "Box in Manage pages",
+     "picture": "images/pages-sharing/3-install-install-b-field-meadow-mist.png",
+     "summary": "A paste box at the top of Manage pages, then a popup with the permission questions.",
+     "pros": [
+      "Always visible; nothing to hunt for.",
+      "No extra popup before pasting."
+     ],
+     "cons": [
+      "Takes a strip of Manage pages even for people who never receive a page."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "popup",
+     "label": "A popup",
+     "picture": "images/pages-sharing/3-install-install-a-paste-meadow-mist.png",
+     "summary": "A button opens a small popup to paste the link or open a file, then the permission questions.",
+     "pros": [
+      "Manage pages stays as it is."
+     ],
+     "cons": [
+      "One more press, and the button has to be found first."
+     ]
+    },
+    {
+     "id": "landing",
+     "label": "Lands in the page area",
+     "picture": "images/pages-sharing/3-install-install-c-meadow-mist.png",
+     "summary": "Opening the link shows a full card where the page would be, with the permissions and Install.",
+     "pros": [
+      "Opening the link is the whole action; nothing to paste.",
+      "Looks like the approval card pages already use."
+     ],
+     "cons": [
+      "Could be mistaken for an ordinary page approval.",
+      "Needs the link to open the app, which a file sent by other means cannot do."
+     ]
+    }
+   ],
+   "resolved": "\"Make a page\" is now \"Add a page\" with your three choices. Drawn two ways below."
+  },
+  {
+   "id": "Q-d-firstrun",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The program warning",
+   "headline": "How strongly should the first-run program warning stop you?",
+   "today": "A page that runs a program shows an approval card naming the program before it opens, with Allow and open and Not now.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "For a page nobody has reviewed, the card must say plainly that the program can do whatever you can do on this computer. A warning people click past protects nobody; one that nags gets ignored.",
+   "proposal": "The warning plus one tick, \"I understand, and I trust who sent this page\", before Allow lights up. It asks once per program version.",
+   "picture": "images/pages-sharing/before/pages-page-page-work-board-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "tick",
+     "label": "Warning and a tick",
+     "picture": "images/pages-sharing/5-firstrun-firstrun-b-meadow-mist.png",
+     "summary": "The warning sits under the permission; Allow stays grey until you tick the box.",
+     "pros": [
+      "A deliberate extra step, on one card.",
+      "Hard to accept by reflex."
+     ],
+     "cons": [
+      "One more press every time a shared page's program changes."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "warning",
+     "label": "Warning only",
+     "picture": "images/pages-sharing/5-firstrun-firstrun-a-meadow-mist.png",
+     "summary": "A warning box above the permission list. Allow works straight away.",
+     "pros": [
+      "Fastest.",
+      "Same card as today with one box added."
+     ],
+     "cons": [
+      "Easy to press Allow without reading."
+     ]
+    },
+    {
+     "id": "second-card",
+     "label": "A second card",
+     "picture": "images/pages-sharing/5-firstrun-firstrun-c-warn-meadow-mist.png",
+     "summary": "After the permissions, a second card holds the warning and the tick.",
+     "pros": [
+      "The warning gets a screen to itself."
+     ],
+     "cons": [
+      "Two cards to get through; the slowest.",
+      "Splitting it may read as two unrelated questions."
+     ]
+    }
+   ],
+   "resolved": "The tick now sits inside the yellow box, and the wording fits a page from the marketplace as well as one sent privately."
+  },
+  {
+   "id": "P-d-update",
+   "page": "Updates",
+   "intro": "Where you are told a page has a new version.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-d-update",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Being told about an update",
+   "headline": "Where does an update for an installed page show?",
+   "today": "Installed themes and skills show updates only in the marketplace. Pages have no updates today.",
+   "checked": "From the app in a practice copy, 2026-12-08.",
+   "problem": "You asked always to be told. The notice also has to carry the choices when you changed your copy: Update and keep my changes, Replace with the new one, Keep mine.",
+   "proposal": "A pill on the page's card in Manage pages, opening a popup with the choices, plus a dot on the page in the side list so it is noticed without opening anything.",
+   "picture": "images/pages-sharing/before/pages-library-meadow-mist.png",
+   "caption": "How the closest screen looks today",
+   "options": [
+    {
+     "id": "pill",
+     "label": "Pill and popup",
+     "picture": "images/pages-sharing/4-update-update-b-changed-meadow-mist.png",
+     "summary": "\"Update available\" on the page's card; pressing it opens a popup with the choices.",
+     "pros": [
+      "Never covers the page you are using.",
+      "The choices get room and a line of explanation."
+     ],
+     "cons": [
+      "Only seen in Manage pages unless a dot is added to the side list."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "banner",
+     "label": "Banner on the page",
+     "picture": "images/pages-sharing/4-update-update-a-changed-meadow-mist.png",
+     "summary": "A strip across the top of the open page with the choices as buttons.",
+     "pros": [
+      "Impossible to miss on the page it concerns."
+     ],
+     "cons": [
+      "Pushes the page down every time you open it until you decide.",
+      "Three buttons are cramped on a phone."
+     ]
+    },
+    {
+     "id": "list-card",
+     "label": "Card in the side list",
+     "picture": "images/pages-sharing/4-update-update-c-changed-meadow-mist.png",
+     "summary": "A small card at the foot of the Pages list with the choices.",
+     "pros": [
+      "Visible from any page."
+     ],
+     "cons": [
+      "Takes list space; several updates stack up.",
+      "Not drawn for phones: the list is a separate screen there."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-e-plain",
+   "page": "What we are building, plainly",
+   "intro": "You said it was still slightly confusing. This is all of it, with nothing about how it is made.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-plain",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The whole thing",
+   "headline": "Sharing a page, start to finish, in five sentences.",
+   "changed": "You press Share on a page and the assistant makes a clean copy without your personal details. You choose who can get it: everyone, in the marketplace, or only people you send it to. Other people add it from the marketplace, or from the link or file you sent, and see what it connects to and what programs it runs before it is added.",
+   "notice": "A page nobody has reviewed says \"Not reviewed\", and a program in it asks for a tick the first time it runs. When the author publishes a new version you are told, and you choose what happens to your copy.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-e-review",
+   "page": "The independent review",
+   "intro": "A fresh reviewer who had not seen my opinions looked for what is overcomplicated. Each line is a change I made because of it. Mark any you disagree with.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-two",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing a page",
+   "headline": "Share asks one question, \"Who can get this?\", with two answers. A file is not a third kind of sharing.",
+   "changed": "Before: three choices (public, private link, file), each with its own screens. Now: Everyone, in the marketplace, or Only people I send it to. Sending privately makes a link; Save as a file is a button beside it.",
+   "notice": "A file cannot update itself, and the button says so: \"Send a new one after changes.\"",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist.png",
+   "caption": "Step 2 of the Share popup"
+  },
+  {
+   "id": "S-e-retire",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page shared both ways",
+   "headline": "Publishing a page to the marketplace ends its private link.",
+   "changed": "As you asked: a public page has a public link and no private one. People who added it from the old private link keep their copy and get updates from the marketplace listing from then on.",
+   "notice": "The Share popup says this before you publish. To go back to private you remove it from the marketplace first.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
+   "caption": "Page settings for a public page"
+  },
+  {
+   "id": "S-e-filever",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page saved as a file",
+   "headline": "The app numbers saved files itself: version 1, 2, 3.",
+   "changed": "The number goes up only when the page actually changed since the last save. It shows in the file's name, in Page settings, and to the person opening it: \"A newer version of Money than the one you have.\"",
+   "notice": "Saving twice without changing anything gives the same number. You never type a version.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+   "caption": "Page settings for a page shared with a link"
+  },
+  {
+   "id": "S-e-once",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Warnings",
+   "headline": "The program warning is read twice, not three times, and \"Not reviewed\" shows once per screen.",
+   "changed": "The reviewer found the same warning on the listing, again when adding, and again at first open. Now: the listing says \"Runs a program\", adding only lists what it does, and the full warning with the tick comes when the program first runs.",
+   "notice": "Someone adding a page sees less red and yellow. The one warning that stops them is the one at the moment of risk.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/D-add-r2-confirm-meadow-mist.png",
+   "caption": "Adding a page: a list, no second warning"
+  },
+  {
+   "id": "S-e-update",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Updates",
+   "headline": "An unchanged copy gets one Update button. The banner can be put off with Later.",
+   "changed": "The three choices (Update and keep my changes, Replace with the new one, Keep mine) show only when you changed your copy. Later hides the banner until you next open the app; a dot stays on the page in the side list.",
+   "notice": "On a phone the banner is one line, \"Update available\", and opens a sheet with the choices, because three buttons do not fit.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/F-update-r2-changed-meadow-mist.png",
+   "caption": "The banner on a copy you changed"
+  },
+  {
+   "id": "S-e-remove",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Taking a page back",
+   "headline": "A public page has \"Remove from marketplace\" in Page settings.",
+   "changed": "The first drawings had Stop sharing only for private links. Removing takes the listing down for new people. Copies people already added stay theirs and stop getting updates.",
+   "notice": "It cannot pull a page back off someone else's computer. The button says so before you confirm.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-e-merge",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Something the reviewer would postpone",
+   "headline": "\"Update and keep my changes\" stays in this work.",
+   "changed": "The reviewer called it the hardest part and suggested shipping without it at first. You said to build the final state and not redo things, so it stays.",
+   "notice": "It makes the work longer. When the assistant cannot combine the two versions cleanly it says so and offers Replace or Keep mine, as you approved.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-e-bundle",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page inside a bundle",
+   "headline": "A page bundled with a skill or connection is a row under \"What's inside\" that opens.",
+   "changed": "You already decided with the marketplace work that a bundle is a Plugin with parts. This is only how the page's row looks: opened, it shows a preview, what the page can do, and View / Ask the assistant.",
+   "notice": "The layout of the rest of a Plugin's listing belongs to the marketplace work and is not decided here.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
+   "caption": "A Plugin listing with its page row opened"
+  },
+  {
+   "id": "P-e-screens",
+   "page": "The redrawn screens",
+   "intro": "Your picks from the last round with your changes applied. Two still need a choice. Real app, sample content; buttons do nothing yet.",
+   "stage": "design"
+  },
+  {
+   "id": "S-e-publish",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing a page",
+   "headline": "The Share popup, redrawn: what will be shared, who can get it, done.",
+   "changed": "Step 1 lists what the assistant did to the copy, with a tick to include what you typed into the page (off). Step 2 is the one question. Step 3 gives the link with Copy.",
+   "notice": "Three presses to share when nothing needs changing. The private finish also offers Save as a file.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png",
+   "caption": "Step 1 of the Share popup"
+  },
+  {
+   "id": "S-e-settings",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Sharing in Page settings",
+   "headline": "One Sharing row in Page settings that says the state and opens to the controls for it.",
+   "changed": "Not shared: a Share button. Shared with a link: the link, Copy, Save as a file, Make public, Stop sharing. Public: the link, Copy, View in marketplace, Publish changes, Remove from marketplace.",
+   "notice": "Closed, it is one line. Nothing about private links shows on a public page.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "Q-e-listing",
+   "words": true,
+   "surface": "Sharing",
+   "path": "A page's listing",
+   "headline": "Which redrawn listing?",
+   "today": "Your pick from the last round: two columns, which you marked as having too much empty space and permission boxes you could not open.",
+   "checked": "From the app in a practice copy, 2026-12-09.",
+   "problem": "The listing has to show a preview, what the page does, what it can do on your computer, what it needs and what changed, with Install reachable and nothing left empty.",
+   "proposal": "A main column with the preview and description, and a narrow side column for what it can do, what it needs and what changed. Rows open to \"Ask the assistant\" and \"View\".",
+   "picture": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
+   "caption": "Your pick last round",
+   "options": [
+    {
+     "id": "rail",
+     "label": "Main column and side column",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-open-meadow-mist.png",
+     "summary": "Preview and description at the left; what it can do, needs and changes at the right.",
+     "pros": [
+      "The preview is the first thing seen.",
+      "Both columns are full; little scrolling."
+     ],
+     "cons": [
+      "On a phone the side column drops below the description, so permissions come later."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "one",
+     "label": "One column",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c2-open-meadow-mist.png",
+     "summary": "What it can do sits directly under the top card, then the preview and description.",
+     "pros": [
+      "Permissions are read before anything else.",
+      "Same order on computer and phone."
+     ],
+     "cons": [
+      "The preview is pushed below the first screen.",
+      "More scrolling."
+     ]
+    }
+   ],
+   "resolved": "Main column and side column. The empty top card you marked twice is rebuilt: name, labels and buttons on one line, nothing blank. Before and after are on the screens page."
+  },
+  {
+   "id": "Q-e-add",
+   "words": true,
+   "surface": "Pages",
+   "path": "Add a page",
+   "headline": "\"Add a page\": a popup or a small menu?",
+   "today": "Manage pages has a Make a page button that starts a new page with the assistant. Your pick last round was a popup for pasting a link.",
+   "checked": "From the app in a practice copy, 2026-12-09.",
+   "problem": "You asked for one Add a page button with three choices: create a page, browse the marketplace, add a private page from a link or file.",
+   "proposal": "A popup with three large rows, each with a line saying what it does. It works the same on a phone.",
+   "picture": "images/pages-sharing/3-install-install-a-paste-meadow-mist.png",
+   "caption": "Your pick last round",
+   "options": [
+    {
+     "id": "popup",
+     "label": "Popup with three rows",
+     "picture": "images/pages-sharing/r2/D-add-r2-d1-meadow-mist.png",
+     "summary": "The button opens a popup; each choice is a large row with a one-line explanation.",
+     "pros": [
+      "Room to explain each choice.",
+      "Large targets; same on a phone."
+     ],
+     "cons": [
+      "Covers the screen for a three-way choice."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "menu",
+     "label": "Menu under the button",
+     "picture": "images/pages-sharing/r2/D-add-r2-d2-meadow-mist.png",
+     "summary": "The button drops a small menu with the same three choices.",
+     "pros": [
+      "Fastest; the page list stays visible."
+     ],
+     "cons": [
+      "Small text and targets.",
+      "On a phone a menu at the top corner is harder to reach."
+     ]
+    }
+   ],
+   "resolved": "Popup with three rows. The third now reads \"Import a shared page\", as you wrote."
+  },
+  {
+   "id": "S-e-paste",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Adding a private page",
+   "headline": "Add a private page is one box that takes a pasted link or a dropped file.",
+   "changed": "Paste the link, or drop the file on the box, or press Open a file. Then one popup lists what the page connects to and what programs it runs, with Add and Cancel.",
+   "notice": "The strip \"Got a shared page?\" from the first drawings is gone from Manage pages.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png",
+   "caption": "The box for a link or a file"
+  },
+  {
+   "id": "S-e-warning",
+   "words": true,
+   "surface": "Sharing",
+   "path": "The program warning",
+   "headline": "The tick is inside the yellow box, and the words fit any shared page.",
+   "changed": "It reads: \"Nobody has reviewed this program. It can do anything you can do on this computer.\" The tick: \"I understand, and I trust where this page came from.\" Allow and open stays grey until ticked.",
+   "notice": "Asked once for each version of a program. A page whose program changes asks again.",
+   "yes": "Holds",
+   "no": "Fails",
+   "picture": "images/pages-sharing/r2/E-firstrun-r2-default-meadow-mist.png",
+   "caption": "Before ticking"
+  },
+  {
+   "id": "P-b-asked",
+   "page": "What you asked for, and what you will get",
+   "intro": "One row per thing you asked for, in your words. Tick a row that is right; use the pencil on one that is not.",
+   "stage": "before"
+  },
+  {
+   "id": "W-b-asked",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Everything you asked for",
+   "headline": "What you asked for, and what you will get",
+   "calls": [
+    {
+     "id": "whole",
+     "call": "Public and private sharing, and the safer web address, are built together and released together.",
+     "why": "Nothing is staged and nothing is rebuilt later.",
+     "decided": "we should build this entire thing in its final state. dont want to wait around or redo things layter",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Nothing is staged and nothing is rebuilt later."
+     }
+    },
+    {
+     "id": "market-first",
+     "call": "Every screen and sentence is written for the marketplace first, private sharing second.",
+     "why": "No screen assumes a page was \"sent\" by someone.",
+     "decided": "the whole point is for pages to be shareable EITHER privately OR (and primarily) in the marketplace",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "No screen assumes a page was \"sent\" by someone."
+     }
+    },
+    {
+     "id": "two",
+     "call": "Share asks \"Who can get this?\": Everyone, in the marketplace, or Only people I send it to.",
+     "why": "A file is a button on the private finish, not a third kind of sharing.",
+     "decided": "please work with an independent reviewer to see where we're overcomplicating",
+     "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A file is a button on the private finish, not a third kind of sharing."
+     }
+    },
+    {
+     "id": "nolist",
+     "call": "The app keeps no list of who you shared a page with.",
+     "why": "Stop sharing ends the link for everyone at once.",
+     "decided": "just drop the list",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Stop sharing ends the link for everyone at once."
+     }
+    },
+    {
+     "id": "label",
+     "call": "Anything nobody has reviewed is labelled \"Not reviewed\", once per screen.",
+     "why": "The same words the marketplace will use for every kind of thing.",
+     "decided": "Not reviewed",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same words the marketplace will use for every kind of thing."
+     }
+    },
+    {
+     "id": "public-link",
+     "call": "A page in the marketplace shows a public link. Its private link ends and is not shown.",
+     "why": "People who added it from the old link keep it and get updates from the listing.",
+     "decided": "there will be no need for private link sharing if a page has been uploaded/shared to the broader marketplace. at that point, private link can be replaced with a public link",
+     "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "People who added it from the old link keep it and get updates from the listing."
+     }
+    },
+    {
+     "id": "filever",
+     "call": "A saved file carries a version number the app counts itself.",
+     "why": "It goes up only when the page changed since the last save.",
+     "decided": "\"save as file\" variants should still have a way to count versions if i change the page and re-download later",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "It goes up only when the page changed since the last save."
+     }
+    },
+    {
+     "id": "settings",
+     "call": "Sharing in Page settings is one large row.",
+     "why": "It reads Not shared, Shared with a link, or Public in the marketplace, and opens the Sharing page.",
+     "decided": "i think we can clean up/simplify this ux a bit",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-meadow-mist.png",
+     "before": "images/pages-sharing/6-settings-settings-b-meadow-mist.png",
+     "more": {
+      "today": "Page settings has nothing about sharing.",
+      "change": "It reads Not shared, Shared with a link, or Public in the marketplace, and opens the Sharing page."
+     }
+    },
+    {
+     "id": "deadspace",
+     "call": "The listing has no full-width top card. The name, labels and buttons sit in a narrow card beside the preview.",
+     "why": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right.",
+     "decided": "dead space. you ignored my previous comments on this.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
+     "before": "images/pages-sharing/2-listing-listing-a-meadow-mist.png",
+     "more": {
+      "today": "A skill's details popup has a tall top card with its buttons on a row of their own.",
+      "change": "Laid out like the app's Theme details popup: the picture at the left, the name card and the facts stacked at the right."
+     }
+    },
+    {
+     "id": "openrows",
+     "call": "Every row under \"What this can do\" and \"Needs\" opens, with Ask the assistant and View.",
+     "why": "Ask the assistant comes first: it explains the item in plain words. View shows the item itself.",
+     "decided": "like skills pages, i should be able to click some of these subcomponenets and view them myself or ask the assistant about them",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-open-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Ask the assistant comes first: it explains the item in plain words. View shows the item itself."
+     }
+    },
+    {
+     "id": "bundle",
+     "call": "A page bundled with a skill or connection is a row under \"What's inside\" that opens the same way.",
+     "why": "The rest of a bundle's listing is the marketplace work's to lay out.",
+     "decided": "a page can be bundled with a plugin/mcp/etc in theory in the marketplace, so we need to think through how that ux looks/feels",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The rest of a bundle's listing is the marketplace work's to lay out."
+     }
+    },
+    {
+     "id": "add",
+     "call": "\"Make a page\" and \"Create a page\" become \"Add a page\", opening three choices.",
+     "why": "Create a page, Browse the marketplace, Import a shared page.",
+     "decided": "i think \"create a page\" should become \"add a page\" with a new menu/popup that lets you choose to 1) create a page, 2) browse pages on the marketplace, 3) add a private page via a link/file download.",
+     "picture": "images/pages-sharing/r2/D-add-r2-d1-meadow-mist.png",
+     "before": "images/pages-sharing/before/pages-library-meadow-mist.png",
+     "more": {
+      "today": "Manage pages has a Make a page button; the side list has Create a page. Both only start a new page.",
+      "change": "Create a page, Browse the marketplace, Import a shared page."
+     }
+    },
+    {
+     "id": "import",
+     "call": "The third choice reads \"Import a shared page\".",
+     "why": "One box takes a pasted link or a dropped file.",
+     "decided": "import a shared page",
+     "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One box takes a pasted link or a dropped file."
+     }
+    },
+    {
+     "id": "tick",
+     "call": "The program warning's tick sits inside the yellow box.",
+     "why": "Allow and open stays grey until it is ticked.",
+     "decided": "put the tickbox inside the yellow warning card.",
+     "picture": "images/pages-sharing/r2/E-firstrun-r2-default-meadow-mist.png",
+     "before": "images/pages-sharing/5-firstrun-firstrun-b-meadow-mist.png",
+     "more": {
+      "today": "A page that runs a program shows an approval card with Allow and open; there is no tick.",
+      "change": "Allow and open stays grey until it is ticked."
+     }
+    },
+    {
+     "id": "popup",
+     "call": "Sharing happens in a three-step popup opened from a Share button on the page.",
+     "why": "What will be shared, who can get it, done.",
+     "decided": "Stepped popup",
+     "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "What will be shared, who can get it, done."
+     }
+    },
+    {
+     "id": "banner",
+     "call": "An update shows as a banner on the open page, with a dot on the page in the side list.",
+     "why": "Unchanged copy: Update and Later. Changed copy: the three choices and Later.",
+     "decided": "Banner on the page",
+     "picture": "images/pages-sharing/r2/F-update-r2-changed-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Unchanged copy: Update and Later. Changed copy: the three choices and Later."
+     }
+    },
+    {
+     "id": "merge",
+     "call": "\"Update and keep my changes\" is built now, not postponed.",
+     "why": "When the two versions cannot be combined cleanly the assistant says so and offers Replace or Keep mine.",
+     "decided": "Holds",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "When the two versions cannot be combined cleanly the assistant says so and offers Replace or Keep mine."
+     }
+    },
+    {
+     "id": "remove",
+     "call": "A public page can be taken down with \"Remove from marketplace\".",
+     "why": "Copies people already added stay theirs.",
+     "decided": "Holds",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Copies people already added stay theirs."
+     }
+    },
+    {
+     "id": "guide",
+     "call": "Sharing in Page settings is one large row, like the Add a page rows, that opens a Sharing page of the same rows.",
+     "why": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot.",
+     "decided": "you're still ignoring our design guide and existing references",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Copy link, Save as a file, Share in the marketplace as rows; Stop sharing as the red button at the foot."
+     },
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png"
+    },
+    {
+     "id": "nodash",
+     "call": "Import a shared page has no dashed drop box.",
+     "why": "It is the same popup as Rename session.",
+     "decided": "i dont like the new outer dashed box, thats an unapproved unique design element",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "It is the same popup as Rename session."
+     },
+     "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png"
+    },
+    {
+     "id": "entries",
+     "call": "The include question names what is in the page.",
+     "why": "\"Your entries: your 14 bills and 3 accounts. Off: the page arrives empty.\"",
+     "decided": "should more clearly/tangibly help a user understand what they're including or skipping",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "\"Your entries: your 14 bills and 3 accounts. Off: the page arrives empty.\""
+     },
+     "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png"
+    },
+    {
+     "id": "nosheet",
+     "call": "No slide-up sheet on phones.",
+     "why": "The update choices open in a normal popup on every size.",
+     "decided": "i dont like this unique styl8ng",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The update choices open in a normal popup on every size."
+     },
+     "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist-phone.png"
+    }
+   ],
+   "reopened": "You marked the listing's top card as a poor use of space, and asked for sharing in Page settings to follow the Add a page menu."
+  },
+  {
+   "id": "P-b-screens",
+   "page": "Every screen that changes",
+   "intro": "All the pictures in one place. Real app, sample content. Drag on a picture to comment on a part.",
+   "stage": "before"
+  },
+  {
+   "id": "W-b-screens",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Every screen",
+   "headline": "Every screen that changes",
+   "calls": [
+    {
+     "id": "s-share",
+     "call": "Share popup, step 1",
+     "why": "What the assistant did, then one switch, \"Your entries\", naming what is in the page. Modelled on Submit a ticket.",
+     "picture": "images/pages-sharing/r2/A-publish-r2-summary-meadow-mist.png",
+     "before": "images/pages-sharing/before/marketplace-theme-share-meadow-mist.png",
+     "more": {
+      "today": "Themes have a Publish popup; pages have none.",
+      "change": "What the assistant did, then one switch, \"Your entries\", naming what is in the page. Modelled on Submit a ticket."
+     }
+    },
+    {
+     "id": "s-who",
+     "call": "Share popup, step 2",
+     "why": "Two large rows like the Add a page popup. Pressing one goes on; the arrow by the title goes back.",
+     "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Two large rows like the Add a page popup. Pressing one goes on; the arrow by the title goes back."
+     }
+    },
+    {
+     "id": "s-done-pub",
+     "call": "Share popup, finished, public",
+     "why": "The public link, Copy, View in marketplace.",
+     "picture": "images/pages-sharing/r2/A-publish-r2-done-public-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The public link, Copy, View in marketplace."
+     }
+    },
+    {
+     "id": "s-done-priv",
+     "call": "Share popup, finished, private",
+     "why": "The link and Save as a file as ordinary rows, each with one button.",
+     "picture": "images/pages-sharing/r2/A-publish-r2-done-private-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The link and Save as a file as ordinary rows, each with one button."
+     }
+    },
+    {
+     "id": "s-set-row",
+     "call": "Page settings, a page shared with a link",
+     "why": "The Sharing row reads \"Shared with a link\" with the link under it.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-meadow-mist.png",
+     "more": {
+      "today": "Page settings has nothing about sharing.",
+      "change": "One large row under a Sharing label."
+     }
+    },
+    {
+     "id": "s-set",
+     "call": "Page settings, the Sharing page",
+     "why": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-link-open-meadow-mist.png",
+     "before": "images/pages-sharing/before/pages-library-settings-meadow-mist.png",
+     "more": {
+      "today": "Page settings has nothing about sharing.",
+      "change": "Opened from the Sharing row: large rows for Copy link, Save as a file, Share in the marketplace; Stop sharing at the foot in red."
+     }
+    },
+    {
+     "id": "s-set-pub",
+     "call": "Page settings, the Sharing page for a public page",
+     "why": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-public-open-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Copy link, View in the marketplace, Publish changes; Remove from marketplace at the foot in red."
+     }
+    },
+    {
+     "id": "s-set-none",
+     "call": "Page settings, the Sharing row",
+     "why": "One large row. Here: Not shared. Pressing it opens the Share popup.",
+     "picture": "images/pages-sharing/r2/B-settings-r2-none-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One large row. Here: Not shared. Pressing it opens the Share popup."
+     }
+    },
+    {
+     "id": "s-listing",
+     "call": "A page's listing",
+     "why": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist.png",
+     "before": "images/pages-sharing/before/marketplace-detail-caution-meadow-mist.png",
+     "more": {
+      "today": "The marketplace's details popup for a skill.",
+      "change": "Preview at the left; at the right a narrow card with the name, labels, description and buttons, then what it can do and what it needs."
+     }
+    },
+    {
+     "id": "s-listing-open",
+     "call": "A listing row opened",
+     "why": "Ask the assistant, and View.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-open-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Ask the assistant, and View."
+     }
+    },
+    {
+     "id": "s-bundle",
+     "call": "A page inside a bundle",
+     "why": "The same right-hand name card; the page is an opened row under What's inside.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c3-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same right-hand name card; the page is an opened row under What's inside."
+     }
+    },
+    {
+     "id": "s-add",
+     "call": "Add a page",
+     "why": "Three choices.",
+     "picture": "images/pages-sharing/r2/D-add-r2-d1-meadow-mist.png",
+     "before": "images/pages-sharing/before/pages-library-meadow-mist.png",
+     "more": {
+      "today": "Manage pages with its Make a page button.",
+      "change": "Three choices."
+     }
+    },
+    {
+     "id": "s-import",
+     "call": "Import a shared page",
+     "why": "The same one-box popup as Rename session: the link box, Continue, Open a file. No dashed box.",
+     "picture": "images/pages-sharing/r2/D-add-r2-paste-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same one-box popup as Rename session: the link box, Continue, Open a file. No dashed box."
+     }
+    },
+    {
+     "id": "s-confirm",
+     "call": "Before a page is added",
+     "why": "What it connects to and what programs it runs. Add or Cancel.",
+     "picture": "images/pages-sharing/r2/D-add-r2-confirm-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "What it connects to and what programs it runs. Add or Cancel."
+     }
+    },
+    {
+     "id": "s-warn",
+     "call": "First run of a program",
+     "why": "The warning with the tick inside.",
+     "picture": "images/pages-sharing/r2/E-firstrun-r2-default-meadow-mist.png",
+     "before": "images/pages-sharing/before/pages-page-page-work-board-meadow-mist.png",
+     "more": {
+      "today": "The approval card a page with a program shows today.",
+      "change": "The warning with the tick inside."
+     }
+    },
+    {
+     "id": "s-upd",
+     "call": "Update banner, unchanged copy",
+     "why": "One slim notice: the sentence and two buttons on one line.",
+     "picture": "images/pages-sharing/r2/F-update-r2-plain-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One slim notice: the sentence and two buttons on one line."
+     }
+    },
+    {
+     "id": "s-upd-ch",
+     "call": "Update banner, changed copy",
+     "why": "The same notice, with Later and Review update.",
+     "picture": "images/pages-sharing/r2/F-update-r2-changed-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same notice, with Later and Review update."
+     }
+    },
+    {
+     "id": "s-upd-review",
+     "call": "Review update",
+     "why": "A normal small popup with the three choices, the same on computer and phone.",
+     "picture": "images/pages-sharing/r2/F-update-r2-review-meadow-mist.png",
+     "more": {
+      "today": "Pages have no updates today.",
+      "change": "Review update on the notice opens this popup."
+     }
+    },
+    {
+     "id": "s-dot",
+     "call": "Update dot in the side list",
+     "why": "A small dot on the page's name.",
+     "picture": "images/pages-sharing/r2/F-update-r2-dot-meadow-mist.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A small dot on the page's name."
+     }
+    },
+    {
+     "id": "s-phone-share",
+     "call": "Phone: Share popup",
+     "why": "The same two rows.",
+     "picture": "images/pages-sharing/r2/A-publish-r2-who-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same two rows."
+     }
+    },
+    {
+     "id": "s-phone-listing",
+     "call": "Phone: listing",
+     "why": "One column: top card, preview, description, then what it can do.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One column: top card, preview, description, then what it can do."
+     }
+    },
+    {
+     "id": "s-phone-add",
+     "call": "Phone: Add a page",
+     "why": "The same three rows.",
+     "picture": "images/pages-sharing/r2/D-add-r2-d1-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same three rows."
+     }
+    },
+    {
+     "id": "s-phone-upd",
+     "call": "Phone: update",
+     "why": "The same notice; on a phone its two buttons wrap under the sentence. The slide-up sheet is gone.",
+     "picture": "images/pages-sharing/r2/F-update-r2-banner-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The same notice; on a phone its two buttons wrap under the sentence. The slide-up sheet is gone."
+     }
+    }
+   ],
+   "gallery": true,
+   "reopened": "You wrote \"change row\" on the Page settings picture and marked the Share popup's rows as the style to reuse.",
+   "reframed": "I read \"change row\" as: make it one large row like Add a page. If you meant something else, write it on that row."
+  },
+  {
+   "id": "P-b-behind",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen, in order.",
+   "stage": "before"
+  },
+  {
+   "id": "W-b-behind",
+   "words": true,
+   "surface": "Sharing",
+   "path": "What happens with no screen",
+   "headline": "Behind the scenes, in order",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "You press Share. The assistant makes a separate copy of the page and works only on that copy.",
+     "why": "Your own page is never changed by sharing.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Your own page is never changed by sharing."
+     }
+    },
+    {
+     "id": "b2",
+     "call": "It removes what you typed, your keys, sign-ins and permission answers from the copy, and writes setup steps for the next person's assistant.",
+     "why": "Keys and sign-ins can never be ticked back in. What you typed can, with the tick.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Keys and sign-ins can never be ticked back in. What you typed can, with the tick."
+     }
+    },
+    {
+     "id": "b3",
+     "call": "The app takes a fingerprint of the copy's files.",
+     "why": "The fingerprint is how the app knows later whether anything changed. Version numbers are only for people to read.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The fingerprint is how the app knows later whether anything changed. Version numbers are only for people to read."
+     }
+    },
+    {
+     "id": "b4",
+     "call": "Everyone: the copy goes to the public list of pages on GitHub and appears in the marketplace.",
+     "why": "Publishing needs your GitHub sign-in for now, like themes.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Publishing needs your GitHub sign-in for now, like themes."
+     }
+    },
+    {
+     "id": "b5",
+     "call": "Only people I send it to: the copy goes to an unlisted place on your own GitHub and you get its link. Save as a file writes the same copy to a file.",
+     "why": "Anyone holding the link can open it. Nothing records who.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Anyone holding the link can open it. Nothing records who."
+     }
+    },
+    {
+     "id": "b6",
+     "call": "Someone adds the page. The app fetches the copy, shows what it connects to and what programs it runs, and adds it only after they press Add.",
+     "why": "Nothing in it runs before that.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Nothing in it runs before that."
+     }
+    },
+    {
+     "id": "b7",
+     "call": "Pages, and files you preview, are shown from a separate web address that cannot reach YouCoded's own site, accounts or your other pages.",
+     "why": "A harmful page is boxed in even if someone clicks through every warning. This is the safer address you chose to build now.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A harmful page is boxed in even if someone clicks through every warning. This is the safer address you chose to build now."
+     }
+    },
+    {
+     "id": "b8",
+     "call": "The first time a page's program would run, the warning asks for the tick. The answer is remembered for that exact version of the program.",
+     "why": "A changed program asks again.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A changed program asks again."
+     }
+    },
+    {
+     "id": "b9",
+     "call": "When the app starts, and once a day, it checks each added page's listing or link for a new fingerprint.",
+     "why": "A file cannot be checked; the person has to be sent a new one.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A file cannot be checked; the person has to be sent a new one."
+     }
+    },
+    {
+     "id": "b10",
+     "call": "Update on a changed copy: the assistant carries your changes onto the new version, shows a preview, and can be undone. Your old version stays in the page's history.",
+     "why": "An update that wants a new connection or program asks first.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "An update that wants a new connection or program asks first."
+     }
+    },
+    {
+     "id": "b11",
+     "call": "Stop sharing deletes the private copy on your GitHub. Remove from marketplace takes the listing down.",
+     "why": "Copies already on other people's computers stay there and stop getting updates.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Copies already on other people's computers stay there and stop getting updates."
+     }
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-b-choices",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking. Defaults and phone first, then what happens when something fails.",
+   "stage": "before"
+  },
+  {
+   "id": "W-b-choices",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Things I decided",
+   "headline": "Choices I made that you could notice",
+   "calls": [
+    {
+     "id": "c-default-tick",
+     "call": "\"Your entries\" starts switched off.",
+     "why": "The switch says what is in this page, such as \"Your 14 bills and 3 accounts. Off: the page arrives empty.\"",
+     "more": {
+      "today": "There is no sharing today.",
+      "change": "A switch on step 1 of the Share popup that counts and names the page's real contents."
+     }
+    },
+    {
+     "id": "c-default-who",
+     "call": "\"Who can get this?\" starts on Everyone, in the marketplace.",
+     "why": "You said the marketplace is the main way to share.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The first answer is preselected; the second is one press away."
+     }
+    },
+    {
+     "id": "c-auto",
+     "call": "Automations travel with a page switched off, as suggestions.",
+     "why": "Nobody should get a job running on their computer because they added a page.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The person who adds the page sees its automations listed and turns on the ones they want."
+     }
+    },
+    {
+     "id": "c-phone-listing",
+     "call": "On a phone the listing is one column, and what it can do comes after the description.",
+     "why": "The side column has nowhere to sit on a narrow screen.",
+     "picture": "images/pages-sharing/r2/C-listing-r2-c1-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The top card carries the one line \"Runs a program\", so the risk is seen without scrolling."
+     }
+    },
+    {
+     "id": "c-phone-update",
+     "call": "On a phone the update notice's buttons wrap under its sentence.",
+     "why": "The sentence and two buttons do not fit on one line at phone width.",
+     "picture": "images/pages-sharing/r2/F-update-r2-banner-meadow-mist-phone.png",
+     "more": {
+      "today": "Pages have no updates today.",
+      "change": "The slide-up sheet is gone; the phone uses the same notice and the same popup as the computer."
+     }
+    },
+    {
+     "id": "c-later",
+     "call": "Later hides the update banner until the app is next opened.",
+     "why": "A banner that returns every time you open the page would nag.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The dot in the side list stays until you decide."
+     }
+    },
+    {
+     "id": "c-nogithub",
+     "call": "Sharing without a GitHub sign-in: the Share popup offers Save as a file only, and says why.",
+     "why": "Public and link sharing need GitHub for now.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A person with no GitHub account can still pass a page along as a file."
+     }
+    },
+    {
+     "id": "c-fail-publish",
+     "call": "If publishing fails, the popup stays open with what went wrong and Try again.",
+     "why": "Nothing is half-published.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The prepared copy is kept so trying again does not start over."
+     }
+    },
+    {
+     "id": "c-fail-link",
+     "call": "A link that no longer works says \"This page is no longer shared\".",
+     "why": "The person who stopped sharing is not named.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A plain message in the Import box, with nothing added."
+     }
+    },
+    {
+     "id": "c-fail-old",
+     "call": "A page made for a newer YouCoded says so and offers to update the app.",
+     "why": "Adding it anyway could show a broken page.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A message before Add, with Add disabled."
+     }
+    },
+    {
+     "id": "c-same",
+     "call": "Importing a page you already have asks: update the one you have, or add a second copy.",
+     "why": "Two pages with one name would be confusing.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "One extra question, only in that case."
+     }
+    },
+    {
+     "id": "c-remove-words",
+     "call": "Remove from marketplace and Stop sharing both ask once before acting and say that other people's copies stay.",
+     "why": "They cannot be undone for people who rely on the link.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "A confirmation with the consequence in one sentence."
+     }
+    },
+    {
+     "id": "c-size",
+     "call": "A shared page can be at most 20 MB.",
+     "why": "Larger ones are almost always carrying data by mistake.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "The Share popup says which files are large before it refuses."
+     }
+    },
+    {
+     "id": "c-own",
+     "call": "\"Create your own\" on a listing adds a copy under a new name that you own, marked \"Originally forked from\".",
+     "why": "As you approved earlier.",
+     "more": {
+      "today": "Pages cannot be shared at all today.",
+      "change": "Your copy no longer gets the original's updates unless you ask for them."
+     }
+    }
+   ],
+   "reopened": "You said the wording of the include question was far too vague."
+  },
+  {
+   "id": "P-b-checks",
+   "page": "Checks",
+   "intro": "What will be checked once it is built. Switch any off, or write on a row to add something for that checker to look at.",
+   "stage": "before"
+  },
+  {
+   "id": "W-b-checks",
+   "words": true,
+   "surface": "Sharing",
+   "path": "Checks",
+   "headline": "Checks for this build",
+   "calls": [
+    {
+     "id": "k-review",
+     "call": "Code review by a fresh reviewer",
+     "why": "Sharing sends files to other people and runs other people's programs; a mistake here is costly.",
+     "result": "run",
+     "more": {
+      "does": "A reviewer that did not write the code reads every change and looks for mistakes and for things it could break elsewhere.",
+      "why": "Sharing sends files to other people and runs other people's programs; a mistake here is costly.",
+      "returns": "Each finding as its own row, fixed or explained."
+     }
+    },
+    {
+     "id": "k-trace",
+     "call": "Tracing every row to your words",
+     "why": "So nothing you asked for is quietly dropped.",
+     "result": "run",
+     "more": {
+      "does": "Every row on \"Everything you asked for\" is matched to what was built, with a picture.",
+      "why": "So nothing you asked for is quietly dropped."
+     }
+    },
+    {
+     "id": "k-grader",
+     "call": "Fresh grader",
+     "why": "It catches what I would wave through.",
+     "result": "run",
+     "more": {
+      "does": "A checker with no knowledge of this work uses the built screens and marks each row done or not.",
+      "why": "It catches what I would wave through."
+     }
+    },
+    {
+     "id": "k-gate",
+     "call": "The done gate",
+     "why": "It is the finish line.",
+     "result": "run",
+     "more": {
+      "does": "A script that refuses to call the work finished until every request has a result and you changed nothing.",
+      "why": "It is the finish line."
+     }
+    },
+    {
+     "id": "k-security",
+     "call": "Security review of sharing and the separate address",
+     "why": "This is the first feature where strangers' code arrives on people's computers.",
+     "result": "run",
+     "more": {
+      "does": "A second fresh reviewer tries to make a shared page reach the app's own site, read another page's data, run a program without the tick, or smuggle keys into a copy.",
+      "why": "This is the first feature where strangers' code arrives on people's computers.",
+      "returns": "Each attempt, and whether it was stopped."
+     }
+    },
+    {
+     "id": "k-two",
+     "call": "Two practice copies sharing with each other",
+     "why": "Sharing only proves itself between two separate installs.",
+     "result": "run",
+     "more": {
+      "does": "One practice copy publishes a page; a second adds it, runs it, gets an update, and has its link stopped.",
+      "why": "Sharing only proves itself between two separate installs.",
+      "returns": "Pictures of each step."
+     }
+    },
+    {
+     "id": "k-ux",
+     "call": "Context-free tester",
+     "why": "Off unless you want it; say so on this row and it runs.",
+     "result": "skip",
+     "more": {
+      "does": "A tester who has never seen the app is handed the screens and asked to share and add a page, saying aloud where they hesitate.",
+      "why": "Off unless you want it; say so on this row and it runs."
+     }
+    },
+    {
+     "id": "k-phone",
+     "call": "Android",
+     "why": "Phone layouts were drawn but never run on a phone.",
+     "result": "run",
+     "more": {
+      "does": "The same flow on the Android practice app, if this computer can build it that day; otherwise reported as not run.",
+      "why": "Phone layouts were drawn but never run on a phone."
+     }
+    }
+   ]
+  }
+ ],
+ "notes_handled": {}
+}
