@@ -90,7 +90,10 @@ class ReopenDiff(unittest.TestCase):
         old = lst([row('a', 'One.', more={'today': 'x'})])
         self.answered([old], {'v': 'yes', 'ok': {'a': True}}, 'L-1')
         d, _ = compute(self.now([lst([row('a', 'One.', more={'today': 'y'})], reopened='again')]))
-        self.assertEqual(d['L-1']['rows']['a'], {'tag': 'changed', 'parts': ['Details changed']})
+        self.assertEqual(d['L-1']['rows']['a'], {'tag': 'changed', 'parts': ['Updated under More']})
+        # When `why` changes with the same title, show the old `why` directly in `before` instead of a vague note.
+        d2, _ = compute(self.now([lst([row('a', 'One.', why='Updated reason.', more={'today': 'x'})], reopened='again')]))
+        self.assertEqual(d2['L-1']['rows']['a'], {'tag': 'changed', 'parts': [], 'before': 'Because.'})
 
     def test_a_question_says_what_he_picked_and_marks_options(self):
         old = pick([opt('a', 'Alpha'), opt('b', 'Beta')])

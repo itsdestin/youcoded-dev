@@ -64,15 +64,20 @@ def _list_diff(st, old_st, old_a):
             n_new += 1
             continue
         call_changed = o.get('call') != c.get('call')
-        pic_changed = o.get('picture') != c.get('picture')
-        # why/more are the row's other words: a change there with the same bold line and picture is still a change he should hear about.
-        more_changed = not _same(o, c, ('why', 'more', 'decided', 'before'))
+        why_changed = o.get('why') != c.get('why')
+        pic_changed = o.get('picture') != c.get('picture') or o.get('before') != c.get('before')
+        more_changed = not _same(o, c, ('more', 'decided'))
         said = _row_said(old_st, old_a, cid)
-        if call_changed or pic_changed or more_changed:
-            parts = (['New picture'] if pic_changed else []) + (['Details changed'] if more_changed and not call_changed else [])
+        if call_changed or why_changed or pic_changed or more_changed:
+            # WHY specific diff labels (Destin, Dec 21: "this random little 'details changed' note is unclear and confusing"):
+            # when the title or description changed, show the actual old text in `before`; otherwise name the exact piece
+            # that changed ("New picture", "Updated under More") instead of a vague "Details changed".
+            parts = (['New picture'] if pic_changed else []) + (['Updated under More'] if more_changed and not (call_changed or why_changed) else [])
             row = {'tag': 'changed', 'parts': parts}
             if call_changed:
                 row['before'] = _clip(o.get('call'))
+            elif why_changed:
+                row['before'] = _clip(o.get('why'))
             n_changed += 1
         else:
             # Unchanged: what he settled stays settled (a tick carries; a comment on an unchanged row is shown, not carried).

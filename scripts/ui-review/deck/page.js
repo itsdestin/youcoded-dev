@@ -1401,9 +1401,14 @@
   function afterPageDrawn() {
     $$('#cards article.q').forEach(art => art.querySelectorAll('.ans').forEach(b => b.dataset.id = art.dataset.id));
     if (state.submitted) $$('#cards .ans,#cards .note,#cards .ans-write').forEach(e => e.disabled = true);   // WHY .ans-write too (review 2026-11-10): the typed-answer box stayed live after Submit and looked saved
-    // WHY said once (Destin: the wording page repeated "Click any words… retype them" three times): the sentence is drawn on the page's FIRST screen card
-    // only, and not at all when the page's own intro line already says it. Later cards keep the element (the mode switch rewrites its text) but hide it.
-    { const said = /retype/i.test((PAGES[cur] || {}).intro || ''); $$('#cards .screenbar .hint').forEach((h, i) => h.classList.toggle('said', said || i > 0)); }
+    // WHY said once (Destin: the wording page repeated "Click any words… retype them" three times; Dec 21: also when
+    // the page intro or the card's own headline already says "click any text/words to edit"): suppress the redundant hint.
+    { const editRe = /retype|click any (?:words|text)|edit (?:app )?(?:wording|text)/i;
+      const said = editRe.test((PAGES[cur] || {}).intro || '');
+      $$('#cards .screenbar .hint').forEach((h, i) => {
+        const qh = ((h.closest('article.q') && h.closest('article.q').querySelector('.qh')) || {}).textContent || '';
+        h.classList.toggle('said', said || i > 0 || editRe.test(qh));
+      }); }
     layout(); paintState(); paintLocked(); addMics(); wireMarks();
   }
   // ── growing decks: a topic's past, the Answered list, Reopen ───────────────────────────────
