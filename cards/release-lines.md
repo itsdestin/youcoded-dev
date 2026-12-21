@@ -206,3 +206,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#870 fixes | Big Word, Excel and PowerPoint files, long PDFs and chats with many pictures open and save without freezing; phones load files faster.
 - youcoded#872 new | Chat with Google's Antigravity using your Google AI subscription: install it, sign in and pick its models without leaving YouCoded.
 - youcoded#872 new | On another device's web browser, links to outside websites now open in a new tab instead of doing nothing.
+- youcoded#874 fixes | Previewing a web page file with many pictures no longer freezes the app.
+- youcoded#874 fixes | Taking a buddy screenshot, or pasting or copying a large picture, no longer makes the app hang.
