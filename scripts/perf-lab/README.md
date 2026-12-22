@@ -685,10 +685,10 @@ running animations, programs started); `--real-look` adds the real theme and plu
 `docs/active/investigations/2026-09-26-startup-resume-real-scale.md`.
 
 ### `scenario-history.mjs` — how long a conversation takes to come back
-Resumes each of the three fixture transcripts and splits the cost so you know which
-side to fix: `ipcLast10Ms` / `ipcAllMs` are main-process cost (read the `.jsonl`, parse
-it, ship it over IPC); `resumeFirstMessageMs` / `resumeStableMs` are renderer cost
-(first bubble on screen / timeline stopped growing).
+Resumes each of the three fixture transcripts and times what a person waits for:
+`resumeFirstMessageMs` (first bubble on screen) and `resumeStableMs` (timeline stopped
+growing). Before each resume it pages through the whole transcript, untimed, and aborts
+if the app did not read every turn.
 **Look first at `history.medium.median.resumeStableMs`** — medium is ordinary usage.
 A run that never stabilised reports `resumeStableMs: null` — **never 0** — with a
 warning the Markdown surfaces.
@@ -1015,12 +1015,6 @@ A 5,000-message conversation is **ordinary usage** and it stalls the whole app ~
 rig's standards, and **it has not yet produced numbers of its own**. The 50,000-message
 row is also no longer reproducible by default: `huge` was recalibrated to 3,500 turns
 (see *The fixture* below), so today's `huge` is 7,000 messages.
-
-**Mechanism, for the record:** `TranscriptWatcher.getHistory()`
-(`youcoded/desktop/src/main/transcript-watcher.ts:451-488`) does a synchronous
-`fs.readFileSync` of the entire transcript plus a full parse of every line, called from
-an IPC handler (`main/ipc/session.ts, the session:history entry`). The main process is single-threaded and serves
-IPC for every session, so while it runs, nothing anywhere in the app can respond.
 
 ### Startup (status doc §3.4)
 

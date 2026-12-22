@@ -91,8 +91,8 @@ const base = {
   history: {
     medium: { runs: [{ resumeStableMs: 300 }, { resumeStableMs: 310 }], median: { resumeStableMs: 300 } },
     huge: {
-      runs: [{ ipcLast10Ms: 200, resumeStableMs: 2000 }, { ipcLast10Ms: 210, resumeStableMs: 2100 }],
-      median: { ipcLast10Ms: 200, resumeStableMs: 2000 },
+      runs: [{ resumeStableMs: 2000 }, { resumeStableMs: 2100 }],
+      median: { resumeStableMs: 2000 },
     },
   },
   workload: {
@@ -254,7 +254,7 @@ test('a phase NEITHER report ran is out of scope, but a phase only one ran still
   }, ['projects']);
   const v = verdict(onlyProjects(7101, 192), onlyProjects(0, 161), { target: 'projects.median.thrash.ipcStallMs', screens: {} });
   assert.equal(v.keep, true, v.reasons.join('; '));
-  assert.equal(v.notRun.length, 30);
+  assert.equal(v.notRun.length, 29);
   assert.deepEqual(v.missing, []);
 
   // Asymmetric is the dangerous shape and still rejects: the baseline measured
@@ -486,7 +486,7 @@ test('runsFor resolves the startup.median.<key> shape', () => {
   assert.deepEqual(runsFor(base, 'startup.median.sessionsListed'), [1000, 1050, 980]);
 });
 test('runsFor resolves the history.<size>.median.<key> shape', () => {
-  assert.deepEqual(runsFor(base, 'history.huge.median.ipcLast10Ms'), [200, 210]);
+  assert.deepEqual(runsFor(base, 'history.huge.median.resumeStableMs'), [2000, 2100]);
 });
 test('runsFor resolves the workload.median.<nested> shape', () => {
   assert.deepEqual(runsFor(base, 'workload.median.probe.longtaskTotalMs'), [100, 130]);

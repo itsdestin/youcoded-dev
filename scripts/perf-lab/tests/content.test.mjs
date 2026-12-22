@@ -4,7 +4,7 @@
 // NOTE: `node --test <dir>/` fails on this Node — always name the file or use a glob.
 //
 // The load-bearing test in here is `real parser` below: it imports the app's
-// OWN COMPILED loadHistory and runs it against a transcript this generator
+// OWN COMPILED transcript pager and runs it against a transcript this generator
 // wrote. Everything else can pass while the fixture is silently rejected by the
 // app, which is the exact failure mode this file exists to prevent.
 import { test, describe } from 'node:test';
@@ -128,8 +128,8 @@ describe('block shapes', () => {
           assert.fail(`${kind}: unexpected block type ${b.type}`);
         }
       }
-      // Every kind must carry at least one non-empty text block, or loadHistory
-      // drops the whole message (session-browser.ts:714).
+      // Every kind must carry at least one non-empty text block, or the
+      // answer shows nothing.
       assert.ok(blocks.some((b) => b.type === 'text' && b.text.trim()), `${kind} has no text block`);
     }
   });
@@ -298,8 +298,7 @@ describe('turn structure and uuids', () => {
       assert.equal(endTurns.length, 1, `turn ${i} had ${endTurns.length} end_turn lines`);
       assert.equal(prompts.length, 1, `turn ${i} had ${prompts.length} prompt lines`);
       // Every non-final assistant line must be stop_reason 'tool_use', or
-      // loadHistory would count it and transcript-watcher would fire a bogus
-      // turn-complete (transcript-watcher.ts:219).
+      // transcript-watcher would fire a bogus turn-complete.
       for (const p of parsed.filter((x) => x.type === 'assistant')) {
         assert.ok(['end_turn', 'tool_use'].includes(p.message.stop_reason));
       }
@@ -308,8 +307,7 @@ describe('turn structure and uuids', () => {
   });
 
   test('every line is valid JSON on ONE line with no NUL bytes', () => {
-    // loadHistory splits on '\n' and discards any line containing \x00
-    // (session-browser.ts:676-678). A newline inside a line would corrupt the file.
+    // The app reads one JSONL line per '\n'; a newline inside one would corrupt it.
     for (let i = 0; i < 300; i++) {
       for (const line of realisticTurn(turnArgs(i)).lines) {
         assert.equal(line.includes('\n'), false, 'a JSONL line contains a raw newline');
@@ -330,57 +328,47 @@ describe('turn structure and uuids', () => {
 // ---------------------------------------------------------------------------
 // The real parser.
 // ---------------------------------------------------------------------------
-describe('real parser (youcoded/desktop/dist/main/session-browser.js)', () => {
+describe('real parser (youcoded/desktop/dist/main/transcript-page.js)', () => {
   const DIST = path.resolve(
     new URL('../../..', import.meta.url).pathname,
-    'youcoded/desktop/dist/main/session-browser.js',
+    'youcoded/desktop/dist/main/transcript-page.js',
   );
 
-  test('loadHistory returns exactly 2 x turns messages, in order, with our content', async (t) => {
+  test('paging the whole transcript returns 2 x turns messages, in order, with our content', async (t) => {
     if (!fs.existsSync(DIST)) {
-      t.skip(`compiled parser absent at ${DIST} — cannot run the REAL loadHistory`);
+      t.skip(`compiled parser absent at ${DIST} — cannot run the REAL readTranscriptPage`);
       return;
     }
-    // PROJECTS_DIR is computed at module load from os.homedir(), which honours
-    // $HOME on POSIX (dist/main/session-browser.js:11-12). Point HOME at a temp
-    // dir BEFORE requiring, so this test never reads or writes the real
-    // ~/.claude — a live perf-lab measurement run must not be disturbed.
-    const home = fs.mkdtempSync(path.join(os.tmpdir(), 'perf-content-'));
-    const realHome = process.env.HOME;
-    process.env.HOME = home;
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'perf-content-'));
     try {
-      const cwd = path.join(home, 'projects', 'alpha');
-      const slug = cwd.replace(/[^a-zA-Z0-9]/g, '-');   // ccProjectSlug, fixture.mjs:52
-      const dir = path.join(home, '.claude', 'projects', slug);
-      fs.mkdirSync(dir, { recursive: true });
-
       const turns = 200;
-      const body = realisticTranscriptLines({ sessionId: SESSION, cwd, turns, startedAt: STARTED }).join('\n') + '\n';
-      fs.writeFileSync(path.join(dir, `${SESSION}.jsonl`), body);
+      const jsonlPath = path.join(dir, `${SESSION}.jsonl`);
+      fs.writeFileSync(jsonlPath, realisticTranscriptLines({ sessionId: SESSION, cwd: CWD, turns, startedAt: STARTED }).join('\n') + '\n');
+      const { readTranscriptPage } = createRequire(import.meta.url)(DIST);
 
-      const require = createRequire(import.meta.url);
-      const { loadHistory } = require(DIST);
+      // Newest page first, then back to the start — the app's own walk.
+      const events = [];
+      let endOffset = null;
+      do {
+        const page = await readTranscriptPage({ jsonlPath, sessionId: SESSION, endOffset });
+        events.unshift(...page.events);
+        if (page.hasMore) assert.ok(endOffset === null || page.cursor.offset < endOffset, 'paging did not move back');
+        endOffset = page.hasMore ? page.cursor.offset : null;
+      } while (endOffset !== null);
 
-      const all = await loadHistory(SESSION, slug, 0, true);
-      assert.equal(all.length, messagesPerTurn * turns,
-        `the REAL loadHistory kept ${all.length} of ${messagesPerTurn * turns} expected messages`);
+      // One prompt then one completed turn, alternating, in file order.
+      const marks = events.filter((e) => e.type === 'user-message' || e.type === 'turn-complete');
+      assert.equal(marks.length, messagesPerTurn * turns,
+        `the REAL parser kept ${marks.length} of ${messagesPerTurn * turns} expected messages`);
+      marks.forEach((e, i) => assert.equal(e.type, i % 2 === 0 ? 'user-message' : 'turn-complete', `message ${i}`));
 
-      // Alternating user/assistant, in file order.
-      for (let i = 0; i < all.length; i++) {
-        assert.equal(all[i].role, i % 2 === 0 ? 'user' : 'assistant', `message ${i} had role ${all[i].role}`);
-        assert.ok(all[i].content.trim().length > 0);
-      }
       // The parser must have carried our EXPENSIVE content through, not just prose.
-      const assistantText = all.filter((m) => m.role === 'assistant').map((m) => m.content).join('\n');
-      assert.ok(assistantText.includes('```'), 'no fenced code survived loadHistory');
+      const assistantText = events.filter((e) => e.type === 'assistant-text').map((e) => e.data.text).join('\n');
+      assert.ok(assistantText.includes('```'), 'no fenced code survived the parser');
       assert.ok(/```(ts|tsx|js|json|bash|python)\n/.test(assistantText), 'no language-tagged fence survived');
       assert.ok(assistantText.includes('```diff'), 'no diff fence survived');
-
-      const last10 = await loadHistory(SESSION, slug, 10, false);
-      assert.equal(last10.length, 10);
     } finally {
-      if (realHome === undefined) delete process.env.HOME; else process.env.HOME = realHome;
-      fs.rmSync(home, { recursive: true, force: true });
+      fs.rmSync(dir, { recursive: true, force: true });
     }
   });
 });

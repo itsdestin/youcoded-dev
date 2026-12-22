@@ -11,17 +11,11 @@
 //   5,000 msgs               3,353 ms                    3,257 ms
 //   50,000 msgs              3,190 ms                   24,329 ms
 //
-// 5,000 messages is ordinary use, and it froze the WHOLE app for ~3.3 s. The
-// mechanism is in the source: TranscriptWatcher.getHistory
-// (youcoded/desktop/src/main/transcript-watcher.ts:451-488) does a synchronous
-// fs.readFileSync of the entire transcript plus a full parse of every line, and it
-// is called from an IPC handler (main/ipc/session.ts, the session:history entry). The main process is
-// single-threaded and serves IPC for EVERY session, so while that runs, nothing in
-// the app can respond — not the conversation being resumed, not the other five.
+// 5,000 messages is ordinary use. The main process is single-threaded and serves
+// IPC for EVERY session, so whatever a resume does there holds up all of them.
 //
-// That diagnostic was a throwaway script. This is the same measurement hardened to
-// the rig's standards (repeats + medians, null-never-zero, cleanup in `finally`,
-// real error text) so the regression class is caught automatically forever.
+// This measures that to the rig's standards (repeats + medians, null-never-zero,
+// cleanup in `finally`, real error text), so a regression is caught automatically.
 //
 // WHAT MAKES THIS SCENARIO DIFFERENT FROM scenario-history: history asks "how long
 // until the conversation is on screen?" — a cost the user asked for. This asks "how
