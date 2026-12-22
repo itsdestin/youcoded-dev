@@ -8,6 +8,13 @@ revision: 4 (after review rounds 1-3 in docs/archive/reviews/2026-12-13-media-cr
 
 # Make pictures, read-aloud and video from a chat — technical design
 
+> **Shipped 2026-12-21** (youcoded#871 and #885). Where a section and an "Adjusted while building" note disagree, the later note is
+> what was built. §9's Piper, Kokoro and eSpeak voices were all dropped. The "Open for Destin" line below was answered on the deck.
+> Built after this document's last note: the basic voice speaks eight languages (KittenTTS nano for English, KittenTTS 2 nano for
+> Spanish, French, German, Italian, Portuguese, Russian and Hindi). The message's language is detected and that language's last-chosen
+> voice is used; if unsure, the person's own voice. At most two languages stay loaded. The speed slider is hidden for cloud voices that
+> cannot change speed. Not built: word highlighting (#379), iPhone read aloud (#381), media making in Antigravity chats (#382).
+
 The approved deck is the contract: every behaviour traces to a before-build row (`WB-*`) or a settled design topic.
 Anything that would change what he sees is a reopen in the deck. Paths are under `youcoded/desktop/src/`.
 **Open for Destin (deck, page "Three things found while planning"):** the phone's voice (`Q-b-phone-voice`), what a
