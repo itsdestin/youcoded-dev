@@ -426,9 +426,7 @@
             "One more thing to set on every chat."
           ]
         }
-      ],
-      "reopened": "You were unsure when this would happen and what causes it.",
-      "reframed": "It now shows the four real causes, says what you'd see for each, and only asks what happens next."
+      ]
     },
     {
       "id": "P-5",
@@ -497,7 +495,8 @@
           "picture": "pictures/layout-split.png",
           "shows": "proposed"
         }
-      ]
+      ],
+      "resolved": "One open at a time, as you picked. Every card is rewritten for someone who remembers nothing. The new cards are on the page after this."
     },
     {
       "id": "E-2",
@@ -569,6 +568,169 @@
             "change": "You can answer a waiting chat from anywhere."
           },
           "picture": "pictures/inbox-phone.png",
+          "shows": "proposed",
+          "visual": true
+        }
+      ]
+    },
+    {
+      "id": "P-6",
+      "page": "Cards that explain themselves",
+      "intro": "Written as if you'd been away for five weeks and forgotten everything.",
+      "stage": "design"
+    },
+    {
+      "id": "E-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "How should a card bring you up to speed?",
+      "today": "Chats ask their question as if you'd been following along. You have to work out which job it belongs to and why it matters.",
+      "checked": "Seen in your note and the app's current code on December 22. The pictures are drawings with made-up work; nothing in them works yet.",
+      "problem": "With several jobs running, some closely related, you can't tell what a question is about, how urgent it is, or how much thought it needs.",
+      "proposal": "Each card starts with the bigger job, in the words you used. It says why it exists, where it is now, what each choice leads to, how long it takes, and what's waiting on it.",
+      "reuse": {
+        "from": [
+          "The Inbox from your last round",
+          "The app's cards, chips and status labels"
+        ],
+        "new": [
+          "The catch-up parts of the card",
+          "Choices that say what they lead to"
+        ]
+      },
+      "options": [
+        {
+          "id": "jobs",
+          "label": "Grouped by job",
+          "pros": [
+            "Related questions sit together, so you catch up once and answer them all.",
+            "You always know which job you're in."
+          ],
+          "cons": [
+            "An urgent question in another job can sit further down. The most held-up job goes first."
+          ],
+          "picture": "pictures/card-jobs.png",
+          "shows": "proposed",
+          "recommended": true
+        },
+        {
+          "id": "full",
+          "label": "Most urgent first",
+          "pros": [
+            "The top card is always the one holding up the most."
+          ],
+          "cons": [
+            "Two questions about the same job can be far apart, so you catch up twice."
+          ],
+          "picture": "pictures/card-full.png",
+          "shows": "proposed"
+        },
+        {
+          "id": "short",
+          "label": "Short, with Catch me up",
+          "pros": [
+            "Quicker when you do remember.",
+            "More fits on the screen."
+          ],
+          "cons": [
+            "When you don't remember, it's one more press on every card."
+          ],
+          "picture": "pictures/card-short.png",
+          "shows": "proposed"
+        }
+      ]
+    },
+    {
+      "id": "E-4",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "What makes sure every card is this clear",
+      "calls": [
+        {
+          "id": "parts",
+          "call": "A card can't appear with parts missing",
+          "why": "The app checks for every part, and sends the chat back to fill the gaps.",
+          "more": {
+            "today": "How clear a question is depends on the chat that wrote it.",
+            "problem": "One rushed chat leaves you guessing.",
+            "change": "A card may take a few seconds longer to arrive, but it's always complete."
+          }
+        },
+        {
+          "id": "reader",
+          "call": "A fresh reader checks it first",
+          "why": "A helper that knows nothing reads the card. If it can't tell what's being asked, the chat rewrites it.",
+          "more": {
+            "today": "Nobody checks a question before you see it.",
+            "problem": "A chat deep in its work can't tell what you've forgotten.",
+            "change": "It uses a little of your plan for each question. Simple permission requests skip it."
+          }
+        },
+        {
+          "id": "effort",
+          "call": "It says how much thought it needs",
+          "why": "Quick, needs thought, or set time aside, with a rough number of minutes.",
+          "more": {
+            "today": "Every question looks equally important.",
+            "problem": "You can't tell what fits in two spare minutes.",
+            "change": "You can clear the quick ones first. The minutes are a guess, so they'll sometimes be wrong."
+          }
+        },
+        {
+          "id": "stakes",
+          "call": "It says if you can change your mind",
+          "why": "Easy to change later, hard to change, or can't be undone.",
+          "more": {
+            "today": "You have to work this out yourself.",
+            "problem": "You could agonise over something small, or rush something permanent.",
+            "change": "You know which ones deserve care."
+          }
+        },
+        {
+          "id": "away",
+          "call": "A catch-up shows after a few days away",
+          "why": "What finished, what's waiting, and where to start. It appears after three days.",
+          "more": {
+            "today": "You open each chat to find out where things stand.",
+            "problem": "Coming back to a pile of cards is overwhelming.",
+            "change": "One short summary at the top, with one button to start."
+          },
+          "picture": "pictures/card-away.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "ask",
+          "call": "You can ask about a card",
+          "why": "\"Ask about this\" opens the manager with that card already in front of it.",
+          "more": {
+            "today": "You'd open the chat and scroll back.",
+            "problem": "You may just need one thing explained.",
+            "change": "You get your answer without losing your place."
+          }
+        },
+        {
+          "id": "later",
+          "call": "You can put a card off",
+          "why": "\"Later\" moves it down until tomorrow. It never disappears.",
+          "more": {
+            "today": "A question stays open until you answer it.",
+            "problem": "A big question can block your view of the quick ones.",
+            "change": "What it's holding up keeps waiting, and the card says so."
+          }
+        },
+        {
+          "id": "phone",
+          "call": "Phones show the same card",
+          "why": "Everything stacks, and nothing is left out.",
+          "more": {
+            "today": "Questions already work on a phone.",
+            "problem": "The full card is long on a small screen.",
+            "change": "You scroll a little to reach the choices."
+          },
+          "picture": "pictures/card-phone.png",
           "shows": "proposed",
           "visual": true
         }
@@ -845,5 +1007,8 @@
         }
       ]
     }
-  ]
+  ],
+  "notes_handled": {
+    "P-4": "You had to go, so nothing here has changed. The three questions are still open, whenever you want them."
+  }
 }
