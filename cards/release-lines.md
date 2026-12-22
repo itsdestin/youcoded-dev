@@ -222,3 +222,6 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#871 new | Attach a voice recording to a message.
 - youcoded#885 behind | Nothing visible.
 - youcoded#884 fixes | On Windows, YouCoded now asks first when a command hidden inside cmd or PowerShell would delete an important folder or open a secret file.
+- youcoded#883 new | Claude, GPT and Antigravity can put their own short words on a conversation's light, such as Draft ready.
+- youcoded#883 new | Red now only means a conversation is stopped until you act, and each new request sounds the alert once.
+- youcoded#883 new | Amber says May need you when Claude Code shows something the app can't read, or when a reply failed and you haven't seen it.
