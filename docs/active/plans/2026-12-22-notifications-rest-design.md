@@ -10,23 +10,23 @@ One build, one review, one merge (owner, 2026-12-21). Builds on `docs/archive/pl
 
 ## 1. One rule for every screen
 The computer decides the colour, label and sound; screens draw the summary. Today red is worked out by each window from its own chat state, and by the phone from the summary.
-- `SessionSummary` gains `light: 'red'|'amber'|'blue'|'green'|'gray'` and `label?` (24 characters at most). `awaitingCount`, `ready`, `holding` stay for older phones.
+- As built: no `light` field. `SessionSummary` gains the facts (`haltedCount`, `alerts`, `mayNeedYou`, `failed`, `note`); `useSessionAttention.ts` `lightOf` is the one order, used by windows and phones. A window keeps its own reading of approvals, which it sees first.
 - Order: red, amber, an assistant's unseen notification (blue), green, blue, gray. A checkpoint therefore shows over green until seen.
 
 ## 2. Red: halted until the person acts
 Record facts that count (`main/session-record.ts:901`): asks, password asks, `browserAsk`, `prompts` (Claude Code notices), a failed `native-startup`, and the assistant's "Needs your answer". The media price card counts if #871 lands first.
 - `endTurn` (:951) clears every ask; a helper's ask must outlive the parent's turn (the window's reducer already keeps it, `chat-reducer.ts:448`).
 - `background-status.ts` and the buddy's `anyNeedsAttention` (`main.ts:564`) read the same light.
-- Alert sound: once per card id, central, sent like the blue chime (one window plus phones). Replaces `useAttentionSound` (per colour change, so a second card is silent today).
+- Alert sound: `useAttentionSound` counts `alerts`, one per card, instead of the colour changing.
 
 ## 3. Amber: "May need you", no sound
 - A prompt on Claude Code's screen that the app cannot read: `inputBlock` = popup with no card or ask open, held 2 s (a card takes 0.35-1 s to appear). `other-view` (history search, agents view) is something the person opened: no amber.
-- Unseen failures: `withFailureDots` goes; failures join the saved unseen record, so every screen agrees and seeing clears them. Feed it `not-sent` as well as the three skill failures (`state/native-slash-actions.ts:199,212,214`).
-- `error` and `stalled` (a reply that broke off or is parked) are failures, not halts: amber, cleared by seeing. `stuck` stays amber.
+- Unseen failures: A failed REPLY joins the saved unseen record: every screen agrees, seeing clears it. A failed skill or a message that was not sent stays with the window it happened in (`withFailureDots`, now amber): the notice it points at exists only there.
+- `stalled` stays red: the reply is parked on Retry or Stop. `stuck` stays amber.
 
 ## 4. The assistant's notifications
 - Tool `NotifyUser { label, message?, needs_answer? }`. Main assistant, cloud models only. Cloud = not `local-engine` and not a custom endpoint `onThisComputer`; worked out again when the model changes.
-- Native: beside `syncBrowserTools` (`harness-session.ts:1842`); instruction in `sharedDoctrine`. Claude Code: second tool on the `youcoded` server (`claude-code-mcp.ts:136,185`) with `alwaysLoad`, allowed by name; instruction through `attachAppTools`, only when the tool is attached. Antigravity: same server list (`agy/app-tools.ts:48,80`), instruction via `agy/host.ts:231`; helper calls refused in `judge`.
+- Native: beside `syncBrowserTools` (`harness-session.ts:1842`); instruction in `sharedDoctrine`. Claude Code: second tool on the `youcoded` server (`claude-code-mcp.ts:136,185`) with `alwaysLoad`, allowed by name; instruction through `attachAppTools`, only when the tool is attached. Antigravity: same server list (`agy/app-tools.ts:48,80`), instruction via `agy/host.ts:231`; a helper's call is ignored by the record and the chat.
 - Record: `tool-use` case (:1076) sets `note { label, message, colour, at, replyId }`; a newer one replaces it; cleared when the person sends a message. Calls older than 5 minutes (replay) set nothing.
 - Judge: a note raised while watched is seen at once, no sound. Unseen notes are saved with label and colour. At the reply's real end the app adds "Response ready" only when the assistant did not notify after its last piece of work; a mid-job checkpoint never silences the end (owner, S-2: "if its the last message and there's no background work, i should always get a notification").
 - `needs_answer` turns red only once the assistant has stopped and nothing is held; until then it shows blue. Red clears when the person answers, not by looking.
