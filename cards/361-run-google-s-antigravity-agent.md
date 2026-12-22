@@ -10,8 +10,8 @@ created: 2026-12-14
 why: Destin, 2026-12-13: 'i think i'm primarily interested in pulling in full agy as a separate session provider.' Shape chosen: the agent is Antigravity's and YouCoded draws it, the way it does for Claude Code, over agy's documented ACP or headless interface; never a model backend for YouCoded's own tool loop.
 ---
 Progress
-Done: Reviewed the whole branch against real Antigravity 1.5.32; plan rewritten and agreed with Destin 2026-12-16. Chat, model picker and skills already built.
-Next: Build tasks 1 to 14 in docs/active/plans/2026-12-14-agy-session-provider-build.md on session/agy-provider-mapping, then the walkthrough deck.
+Done: Merged 2026-12-21 (youcoded#872, youcoded-dev#445). Windows and Mac follow-ups merged the same day (youcoded#879, #882, #884). Destin signed in with a real Google account.
+Next: Nothing left to build. How it works: youcoded/docs/antigravity.md. Never tried with a real account: a chat on Windows or Mac, and automatic compaction.
 Blocked: nothing.
 
 Chats

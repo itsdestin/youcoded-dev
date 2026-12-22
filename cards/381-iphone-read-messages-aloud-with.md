@@ -10,7 +10,7 @@ why: Pressing Read aloud in the iPhone app says it is not built yet. Destin, 202
 ---
 Progress
 Done: nothing yet.
-Next: plan it.
+Next: Build the iOS side of the speech:status / speech:speak / speech:stop calls with AVSpeechSynthesizer. The contract is already written: youcoded/docs/android-runtime.md, 'Device voice host contract'; Android's PhoneVoice.kt is the working example.
 Blocked: nothing.
 
 Chats

@@ -11,7 +11,7 @@ why: Destin, 2026-12-21: i kinda want to completely rebuild our permissions clas
 ---
 Progress
 Done: Investigated in the 2026-12-21 codebase review: nine separate readers of command text that disagree with each other, and protected-path lists written three or four times that have drifted. One good command reader already exists (shell-words.ts) and could replace most of them.
-Next: Compare how Claude Code's auto mode, OpenCode, Hermes and Pi decide, then plan one simpler checker. Evidence is on Destin's Z13 in Documents/youcoded-slimdown-2026-12-21/permission-checker-findings.md, kept out of this public repo.
+Next: Compare how Claude Code's auto mode, OpenCode, Hermes and Pi decide, then plan one simpler checker. Evidence is on Destin's Z13 in Documents/youcoded-slimdown-2026-12-21/: permission-checker-findings.md, and windows-hidden-command-gaps.md (what the Windows checks read since youcoded#884 and what they still miss). Both kept out of this public repo.
 Blocked: nothing.
 
 Chats

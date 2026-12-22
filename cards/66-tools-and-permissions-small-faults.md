@@ -15,7 +15,7 @@ work: session/66-passwordless-admin, session/66-search-root, session/66-image-ca
 ---
 Progress
 Done: Harness review 2026-12-07 merged (app PR #816, dc756d92e): empty-old_string Edit refused, UTF-8 Bash/Grep output, cut Reads no longer remembered as served, capacity refusals no longer spend the helper budget, Glob skips venv/__pycache__; lookups in one step now run together. (c) normalisation already shipped in d8d04af8c
-Next: Remaining items: (a), (b), (d), (e), (f) leftovers, and the 2026-12-07 additions (g)-(j)
+Next: Remaining items: (a), (b), (d), (e), (f) leftovers, the 2026-12-07 additions (g)-(j), and (k): on Windows, when commands run through PowerShell, the card for a download still offers "Always allow downloads from <website> only", but that answer never applies, so the next download asks again (shared/subject-glob.ts skips it for PowerShell; ToolCard.tsx still offers it). Antigravity chats already hide it (shared/agy-grant-options.ts); do the same here.
 Blocked: Nothing
 
 Chats
