@@ -69,8 +69,9 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | All screen components, hooks, styles, themes, games (comments) | on the branch, reviewed | |
 | Chat screen (SessionStrip 2,940 to 694, its drag rules split per file) | on the branch, reviewed; 64 random drags land the same as before, touch and mouse sweeps clean | |
 | Damaged-file notice for every saved file; browser settings and favorites protected | on the branch | |
-| Unused names (about 700), then `noUnusedLocals` on | in progress | |
-| Test comments (moderate, #865 rebuilds the suite), final checks, pictures, deck of visible changes | to do | |
+| Unused names: 530 removed, `noUnusedLocals` on; 230 unneeded exports dropped, the knip baseline and its script deleted, any unused export now fails | on the branch, types and 4,598 tests pass | |
+| Test and leftover app comments (1,360 files, about -20,500 lines net) | on the branch, proven comment-only | |
+| Final checks, pictures, deck of visible changes | to do | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
