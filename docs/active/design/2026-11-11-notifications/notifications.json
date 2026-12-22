@@ -1478,8 +1478,8 @@
         {
           "id": "tests",
           "call": "New tests pin the rules, and the app's full set of checks passes.",
-          "why": "PENDING",
-          "result": "todo"
+          "why": "Every test, every screen and the saved click-throughs passed, on this computer and on GitHub, together with today's picture and video making.",
+          "result": "pass"
         },
         {
           "id": "real",
