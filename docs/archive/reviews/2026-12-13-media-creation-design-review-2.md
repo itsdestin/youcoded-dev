@@ -1,6 +1,6 @@
 # Media creation technical design: adversarial review, round 2
 
-Reviewed: docs/active/design/2026-11-18-media-creation/technical-design.md (revision 2) against media-creation.json and the code under youcoded/desktop/src (paths below are relative to that folder unless stated). Round 1 and its triage: docs/active/reviews/2026-12-13-media-creation-design-review-1.md. The three questions still open for the owner (Q-b-phone-voice, Q-b-paired-phone, L-b-failure) are not decided here; finding 14 says whether the design copes with each answer.
+Reviewed: docs/archive/design/2026-11-18-media-creation/technical-design.md (revision 2) against media-creation.json and the code under youcoded/desktop/src (paths below are relative to that folder unless stated). Round 1 and its triage: docs/archive/reviews/2026-12-13-media-creation-design-review-1.md. The three questions still open for the owner (Q-b-phone-voice, Q-b-paired-phone, L-b-failure) are not decided here; finding 14 says whether the design copes with each answer.
 
 ## Round-1 fixes: does each hold against the code?
 

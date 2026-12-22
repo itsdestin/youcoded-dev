@@ -1,9 +1,9 @@
 ---
-status: active
+status: shipped
 card: 267
 branch: session/267-media-creation (youcoded, youcoded-dev)
 approved-ui: media-creation.json (growing deck, stage before)
-revision: 4 (after review rounds 1-3 in docs/active/reviews/2026-12-13-media-creation-design-review-{1,2,3}.md; every finding triaged there; round 3 was the last)
+revision: 4 (after review rounds 1-3 in docs/archive/reviews/2026-12-13-media-creation-design-review-{1,2,3}.md; every finding triaged there; round 3 was the last)
 ---
 
 # Make pictures, read-aloud and video from a chat — technical design

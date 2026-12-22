@@ -1,6 +1,6 @@
 # Media creation technical design: adversarial review, round 1
 
-Reviewed: docs/active/design/2026-11-18-media-creation/technical-design.md against media-creation.json (WB-*, L-*) and the code in youcoded/desktop/src. Paths below are under that folder unless stated.
+Reviewed: docs/archive/design/2026-11-18-media-creation/technical-design.md against media-creation.json (WB-*, L-*) and the code in youcoded/desktop/src. Paths below are under that folder unless stated.
 
 ## Blockers
 
