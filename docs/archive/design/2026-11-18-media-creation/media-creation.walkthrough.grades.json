@@ -1,0 +1,269 @@
+{
+ "WB-asked/all-together": {
+  "verdict": "built",
+  "proof": "one branch session/267-media-creation builds pictures, read-aloud, sound, video, recording together; vitest run of 43 media / read-aloud / recording / tts test files: 789 passed"
+ },
+ "WB-asked/any-chat": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/claude-code-media-mcp.ts:111 (Claude Code chats get the tools through the relay); youcoded/desktop/src/main/harness/tools/media.ts (native chats); tests/claude-code-media-mcp.test.ts passes"
+ },
+ "WB-asked/ask-first": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/instructions.ts:7-12 (only when clearly asked; free ways SVG/code/Blender with what each gives up)"
+ },
+ "WB-asked/studio": {
+  "verdict": "built",
+  "proof": "cards/271-a-separate-studio-for-making.md exists (stage explore, related 267); no studio code"
+ },
+ "WB-asked/full-auto": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/runner.ts:37 holds his exact sentence 'Has the user explicitly approved the use of image/video/audio generation tools...'; tests/media-runner.test.ts passes"
+ },
+ "WB-asked/allow-chat": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/ledger.ts:366 (allowChat stored in the ledger); scratch/shoot/20261213-175526/chat#media-ask-approve/meadow-mist.png shows Allow for this chat"
+ },
+ "WB-asked/limit": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/ledger.ts:26-27 (default 5, step 5), :376-378 (offers 5-dollar steps), saved by the ledger; tests/media-ledger.test.ts passes"
+ },
+ "WB-asked/limit-words": {
+  "verdict": "built differently",
+  "what": "card says 'This chat has reached its $5 spending limit for image, video and audio generation.' (no comma before 'and audio'; header 'Spending limit reached' above it). The approved picture design3-media-limit-card-ask-slim / design5-media-phone-adjusted shows the same text.",
+  "why": "the approved drawing was built exactly; his quoted sentence had a comma and the deck row copied it. Reason not found beyond that.",
+  "proof": "youcoded/desktop/src/renderer/components/media/media-copy.ts:57; scratch/shoot/20261213-175526/chat#media-ask-limit/meadow-mist.png"
+ },
+ "WB-asked/label": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/label/xmp.ts:4,37 (IPTC DigitalSourceType trainedAlgorithmicMedia inside the file), label/embed.ts, label/mp4.ts, label/read.ts; tests/media-label.test.ts passes"
+ },
+ "WB-asked/folder": {
+  "verdict": "built",
+  "proof": "His typed change 'generate media' was resolved on the deck as 'Generated Media'. youcoded/desktop/src/main/media/runner.ts:302,530 save to <project>/Generated Media (home folder chats go to Pictures/YouCoded); instructions.ts:12 tells the model the same"
+ },
+ "WB-asked/chatgpt": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/media/media-copy.ts:47 and MediaAskCard.tsx:21,69 (Open chatgpt.com); scratch/shoot/20261213-175526/chat#media-ask-chatgpt-only/meadow-mist.png"
+ },
+ "WB-asked/claude-code-none": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/runner.ts:434-438 noProvider() raises exactly one of chatgpt-only / no-provider for every chat kind; scratch/shoot/20261213-175526/chat#media-ask-no-provider/meadow-mist.png (Connect a provider button)"
+ },
+ "WB-asked/native-card": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-approve/meadow-mist.png beside pictures/design3-media-approval-b-header-light.png: same layout (maker + price in top line, Approve / Allow for this chat / Decline), no orange"
+ },
+ "WB-asked/full-size": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-picture/meadow-mist.png beside pictures/design2-media-picture-result-row.png: full-width picture, file box under it"
+ },
+ "WB-asked/picture-menu": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/context-menu/build-menu.ts:370-378 (Copy image, Save image as, Open file, View in folder, Ask about this); tests/media-results.test.tsx passes. Long-press on phone not shot (menu host is the app's own)."
+ },
+ "WB-asked/video": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/media/MediaVideo.tsx:3,71 (one-line progress with Stop, then small card); scratch/shoot/20261213-175526/chat#media-video-done/meadow-mist.png beside pictures/design4-media-video-card-making-then-small.png; tests/MediaVideo.test.tsx passes"
+ },
+ "WB-asked/same-buttons": {
+  "verdict": "built",
+  "proof": "shared youcoded/desktop/src/renderer/components/media/MediaOpenButtons.tsx used by picture, sound and video boxes; shots chat#media-picture, chat#media-sound-here, chat#media-video-done all show the same open + folder pair"
+ },
+ "WB-asked/sound": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-sound-here/meadow-mist.png beside pictures/design3-media-sound-card-a-two-lines.png: own box inside the bubble, two lines, play, wave, time; recordings use MediaRecording.tsx (tests/MediaRecording.test.tsx passes) and scratch/shoot/20261213-175526/chat#recording-sent/meadow-mist.png"
+ },
+ "WB-asked/read-menu": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/context-menu/build-menu.ts:639-645 (Read aloud on messages, becomes Stop reading while reading)"
+ },
+ "WB-asked/voices": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/assistant-settings/pages.tsx:307 puts ReadAloudVoice beside SessionNaming; scratch/shoot/20261213-175526/settings/assistant/general#read-aloud-voice/meadow-mist.png; first-time download: scratch/shoot/20261213-175526/chat#read-aloud-first-time/meadow-mist.png; main/voice/tts-pin.ts (about 64 MB)"
+ },
+ "WB-asked/reading-chip": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/read-aloud/ReadAloudChip.tsx:41,54 (CHIP_H = 20, top outline, right, Pause and Stop); scratch/shoot/20261213-175526/chat#read-aloud/meadow-mist.png beside pictures/design15-media-read-aloud-h20.png"
+ },
+ "WB-asked/mic": {
+  "verdict": "built differently",
+  "what": "The microphone menu has a THIRD item, 'Voice hints', under Speech to text and Attach a recording. The approved picture shows two items. Wording 'Speech to text' / 'Attach a recording' is his.",
+  "why": "the old right-click used to open the Voice hints editor directly; the session kept it as the menu's last item (VoiceButton.tsx:501). Not in any deck row.",
+  "proof": "scratch/shoot/20261213-175526/chat/voice/menu/meadow-mist.png vs pictures/design5-media-send-recording-mic-menu.png; youcoded/desktop/src/renderer/components/VoiceButton.tsx:498-502"
+ },
+ "WB-asked/recording-models": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/recording/useRecorder.ts:132 (built-in speech to text writes the words), useComposerRecording.ts:18 (says so when it is not set up), InputBar.tsx:248; tests/useRecorder.test.ts, tests/useComposerRecording.test.ts pass"
+ },
+ "WB-asked/services": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/account.ts (OpenRouter, OpenAI, Google keys; the chat's own key pays); tests/media-account.test.ts passes"
+ },
+ "WB-asked/price": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/media/catalog.ts:132 estimate, format.ts:4 'price unknown' (never free); shot chat#media-picture shows real cost under the finished file"
+ },
+ "WB-asked/no-comfy": {
+  "verdict": "built",
+  "proof": "rg -i comfy in youcoded/desktop/src/main/media: no matches"
+ },
+ "WB-asked/github": {
+  "verdict": "not built",
+  "proof": "no code can implement it: it is a release-time step (reply to GitHub #698 when it ships). cards/267-make-pictures-read-aloud-and.md names #698; nothing has been posted, which is what the row promises until then.",
+  "reason": "belongs to the release, not the build; still open"
+ },
+ "WB-screens/approval": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-approve/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/edit": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-edit/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/chatgpt-only": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-chatgpt-only/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/no-provider": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-no-provider/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/picture": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-picture/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/sound": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-sound-here/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/sent": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#recording-sent/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/video": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-video-making/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/limit": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-limit/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/first-voice": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#read-aloud-first-time/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/reading": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#read-aloud/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/voice-setting": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/settings/assistant/general#read-aloud-voice/meadow-mist.png (also halftone-dimension.png) beside the approved picture in pictures/"
+ },
+ "WB-screens/picture-menu": {
+  "verdict": "built",
+  "proof": "build-menu.ts:370-378 (same five items); the menu is the app's own context menu, not shot here"
+ },
+ "WB-screens/read-menu": {
+  "verdict": "built",
+  "proof": "build-menu.ts:639-645"
+ },
+ "WB-screens/mic-menu": {
+  "verdict": "built differently",
+  "what": "The microphone menu has a THIRD item, 'Voice hints', under Speech to text and Attach a recording. The approved picture shows two items. Wording 'Speech to text' / 'Attach a recording' is his.",
+  "why": "the old right-click used to open the Voice hints editor directly; the session kept it as the menu's last item (VoiceButton.tsx:501). Not in any deck row.",
+  "proof": "scratch/shoot/20261213-175526/chat/voice/menu/meadow-mist.png vs pictures/design5-media-send-recording-mic-menu.png; youcoded/desktop/src/renderer/components/VoiceButton.tsx:498-502"
+ },
+ "WB-screens/phone": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261213-175526/chat#media-ask-approve-phone/meadow-mist.png beside pictures/design5-media-phone-adjusted.png: maker picker under the request, buttons wrap below"
+ },
+ "WB-behind/b1": {
+  "verdict": "built",
+  "proof": "instructions.ts:7-9"
+ },
+ "WB-behind/b2": {
+  "verdict": "built",
+  "proof": "runner.ts:37 and ledger.ts:366; card shot chat#media-ask-approve"
+ },
+ "WB-behind/b3": {
+  "verdict": "built",
+  "proof": "main/media/providers/*.ts send with the chat's key; tests/media-picture-providers.test.ts passes"
+ },
+ "WB-behind/b4": {
+  "verdict": "built",
+  "proof": "runner.ts:302,525-530 save with label; real cost under the file (shot chat#media-picture)"
+ },
+ "WB-behind/b5": {
+  "verdict": "built",
+  "proof": "ledger.ts saved total; limit card chat#media-ask-limit"
+ },
+ "WB-behind/b6": {
+  "verdict": "built",
+  "proof": "main/media/jobs.ts:158 re-tells a chat's windows about a video still being made when the chat is opened; tests/media-jobs.test.ts passes"
+ },
+ "WB-behind/b7": {
+  "verdict": "built",
+  "proof": "main/media/read-aloud.ts:169 (cloud read-aloud counts toward the limit); main/voice/tts-service.ts runs the built-in voice locally"
+ },
+ "WB-behind/b8": {
+  "verdict": "built",
+  "proof": "recording-store.ts keeps the recording; useRecorder.ts:132 writes words for models that cannot hear"
+ },
+ "WB-choices/one-reading": {
+  "verdict": "built",
+  "proof": "read-aloud/store.ts:120 starting another awaits stop of the first; tests/read-aloud-store.test.ts passes"
+ },
+ "WB-choices/skip-code": {
+  "verdict": "built",
+  "proof": "read-aloud/speakable.ts:15-16 'Code skipped.' / 'Table skipped.'"
+ },
+ "WB-choices/voice-size": {
+  "verdict": "built",
+  "proof": "main/voice/tts-pin.ts:8-9 about 64 MB, under 100 MB; Remove voice button in the settings shot"
+ },
+ "WB-choices/no-rows-label": {
+  "verdict": "built",
+  "proof": "rg for a label filter in renderer: none added (as the row says)"
+ },
+ "WB-choices/cost-currency": {
+  "verdict": "built",
+  "proof": "main/media/format.ts rounds to the cent in dollars"
+ },
+ "WB-choices/limit-scope": {
+  "verdict": "built",
+  "proof": "ledger counts only media charges; no hook into ordinary chat cost"
+ },
+ "Q-b-phone-voice/phone-voice": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/runtime/PhoneVoice.kt (Android TextToSpeech, offline); scratch/shoot/20261213-175526/chat#read-aloud-phone/meadow-mist.png; app/src/test/.../PhoneVoiceTest.kt exists (Android tests not run here)"
+ },
+ "Q-b-paired-phone/allow": {
+  "verdict": "built",
+  "proof": "tests/media-phone-policy.test.ts passes; shots chat#media-picture-phone-paired, chat#media-sound-phone-paired, chat#media-video-done-phone-paired; media.ts read(opts.remote)"
+ },
+ "L-b-failure/F-not-set-up": {
+  "verdict": "built",
+  "proof": "runner.ts:504 \"This account isn't set up for <maker> yet\"; shot chat#media-not-set-up"
+ },
+ "L-b-failure/account-on-card": {
+  "verdict": "built",
+  "proof": "media-copy.ts:21,34 account label after the maker"
+ },
+ "L-b-failure/allow-stays": {
+  "verdict": "built",
+  "proof": "ledger.ts:112,366 allowChat is saved with the ledger"
+ },
+ "L-b-failure/maybe-charged": {
+  "verdict": "built",
+  "proof": "MaybeChargedLine.tsx with Clear; shot chat#media-maybe-charged"
+ },
+ "L-b-failure/busy": {
+  "verdict": "built",
+  "proof": "shot chat#media-busy"
+ },
+ "L-b-failure/not-here": {
+  "verdict": "built",
+  "proof": "media-mock/media.ts 'not on this computer'; shot chat#media-not-here"
+ }
+}
