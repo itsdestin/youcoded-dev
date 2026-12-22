@@ -1,0 +1,82 @@
+{
+ "deck": "manager-chat",
+ "started": "2026-12-22T06:09:20.731Z",
+ "submitted": "2026-12-22T06:14:46Z",
+ "cur": 1,
+ "answers": {
+  "U-1": {
+   "v": "yes",
+   "t": 1797919870936,
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "U-2": {
+   "v": "yes",
+   "t": 1797919870936,
+   "note": "",
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "U-3": {
+   "v": "other",
+   "t": 1797919870936,
+   "note": "idk what this means exactly. or where the benefits/differences are opposed to how app currently works",
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "page",
+   "t": 1797920085618,
+   "note": "we should ensure this is fully based on/integrated with the currently acitve/ongoing pages rebuild tho. and we should try to make any new abilites as generally/broadly useful as they can be.",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1797920085618,
+   "note": "but with permissions and appropriate guidance tuned to my preferences.",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "other",
+   "t": 1797920085618,
+   "note": "still kinda confused about this generally. unsure how the questions would be formatted, how we'd decide what to show, etc",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "other",
+   "t": 1797920085618,
+   "note": "idk. need clarity on what each would actually look like and how they'd differ.",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "wrote",
+   "text": "just as a general note, i'd want to be very thoughtful about how these \"manager chats\" work. how do we manage context, goals, etc. is it a new chat each time, or one kinda infinite ongoing chat? etc.\n",
+   "t": 1797920085618,
+   "seconds": 43,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-22T05:42:37Z",
+  "branch": "session/workflow-review",
+  "commit": "fdde5c10d19bb76fc8d650cbe0e72280c89ac0ba",
+  "spec_sha256": "8a39da7220a32951753559f9f566753d3e4225f76cd7e1ece56cd7cb21764670",
+  "spec_dirty": true,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5"
+  ]
+ }
+}

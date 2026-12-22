@@ -1,0 +1,247 @@
+{
+  "title": "A manager for your chats",
+  "key": "manager-chat",
+  "out": "manager-chat.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "understanding",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "steps": [
+    {
+      "id": "P-1",
+      "page": "How I understand this",
+      "intro": "Mark what holds and what fails. Nothing is drawn or built yet.",
+      "stage": "understanding"
+    },
+    {
+      "id": "U-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "There are two parts: an inbox that shows what needs you, and a manager chat that runs the others.",
+      "changed": "The inbox lists every chat that is waiting on you, with its question. The manager is a chat you give ideas to. It starts other chats, passes on messages and tells you how things are going.",
+      "notice": "Each part is useful without the other. You can still open, read and steer any chat yourself, exactly as you do now.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "U-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The app already knows which chats need you, but nothing puts their questions in one place.",
+      "changed": "The app can tell when a chat is working, waiting for you, stuck or closed. You see that as a coloured light. The question itself is only inside the chat.",
+      "notice": "Today no chat can start another one. Claude chats can message each other, but some of those messages wait for your approval first.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "U-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The app should notice stopped chats, not the manager.",
+      "changed": "Other products that let an assistant do the watching have the same complaint: it forgets to look, or says all is well when a chat has been stuck for hours.",
+      "notice": "A stopped chat would show up in the inbox even if the manager missed it, or if you never use the manager at all.",
+      "yes": "Holds",
+      "no": "Fails"
+    },
+    {
+      "id": "P-2",
+      "page": "What it is, and what it may do",
+      "intro": "These decide the shape. How it looks comes next, as drawings.",
+      "stage": "understanding"
+    },
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "Should this be built into YouCoded, or be a page?",
+      "today": "Pages are small apps inside YouCoded that anyone can build and change. A page can already list your chats, but can't see which ones need you. It can't start one without you pressing Start.",
+      "checked": "Read in the app's current code on December 21.",
+      "problem": "Built in, everyone gets it, including people who only ever use one chat. As a page only for us, nobody else benefits, and it can't do much with what pages are allowed today.",
+      "proposal": "Give pages and chats the missing abilities, each needing your permission. Then build our inbox as a page that uses them. The manager is a normal chat with permission to run others.",
+      "options": [
+        {
+          "id": "page",
+          "label": "A page, on new abilities",
+          "pros": [
+            "Shows people what they can build with YouCoded.",
+            "You can reshape it without waiting for an app update.",
+            "We can share it as a template later."
+          ],
+          "cons": [
+            "The new abilities have to be made safe for anyone's page, which takes longer.",
+            "New users won't see it unless they go looking."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "core",
+          "label": "Built into the app",
+          "pros": [
+            "Works for everyone straight away.",
+            "It can sit right beside your chat list."
+          ],
+          "cons": [
+            "Adds clutter for people with one or two chats.",
+            "Every change to it needs an app update."
+          ]
+        },
+        {
+          "id": "ours",
+          "label": "A page just for us",
+          "pros": [
+            "The quickest to get working."
+          ],
+          "cons": [
+            "It could show some Claude chats, but not your other chats.",
+            "It can't start or restart anything by itself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "What may the manager do without asking you?",
+      "today": "Pages were built so they can never start a chat by themselves: you always press Start. Chats can't start other chats at all.",
+      "checked": "Read in the app's current code on December 21.",
+      "problem": "If it must ask about everything, you're back to running the chats yourself. If it may do anything, one misunderstanding could spread to many chats and use up your Claude plan.",
+      "proposal": "Whatever you pick, it never merges work, never approves a permission request, and never answers a design question for you. You'd see which chats it started, and you could stop it at any time.",
+      "options": [
+        {
+          "id": "start",
+          "label": "Start, message and restart",
+          "pros": [
+            "Work keeps moving while you're away.",
+            "It still asks before stopping or closing a chat."
+          ],
+          "cons": [
+            "It could start work you didn't mean, so there'd be a limit on how many chats run at once."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "suggest",
+          "label": "Suggest only",
+          "pros": [
+            "Nothing happens without your click."
+          ],
+          "cons": [
+            "Stopped chats stay stopped until you're back."
+          ]
+        },
+        {
+          "id": "all",
+          "label": "Everything, including closing chats",
+          "pros": [
+            "The least for you to do."
+          ],
+          "cons": [
+            "It could close a chat you still wanted open."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "May the inbox show what each chat asked you?",
+      "today": "Pages may see a chat's name, dates and tags, but never what was said in it. That rule protects your private chats from pages other people made.",
+      "checked": "Read in the app's current code on December 21.",
+      "problem": "Without the question, the inbox can only say \"this chat needs you\". You'd still have to open each one to find out why.",
+      "proposal": "Relax the rule for this one thing, and only for pages you've allowed.",
+      "options": [
+        {
+          "id": "question",
+          "label": "Show the question only",
+          "pros": [
+            "You can see what matters and answer it right there.",
+            "The rest of the chat stays private."
+          ],
+          "cons": [
+            "A page you allow could read questions from private chats too. You could limit it to one project."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "light",
+          "label": "Only that it needs you",
+          "pros": [
+            "Nothing said in a chat ever reaches a page."
+          ],
+          "cons": [
+            "You open every chat to find out what it wants."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "Which part should come first?",
+      "today": "The Notifications work adds clearer lights for \"stopped until you answer\" and \"may need you\". It isn't merged yet. The inbox would use those lights.",
+      "checked": "Read in the app's current code on December 21.",
+      "problem": "Building both at once takes longer before you can use anything, and the manager is the riskier half.",
+      "proposal": "Pick what you want in your hands first. Drawings for both can still be made together.",
+      "options": [
+        {
+          "id": "inbox",
+          "label": "The inbox",
+          "pros": [
+            "Useful sooner, even if you never use a manager.",
+            "We learn what you really need before letting a chat run others."
+          ],
+          "cons": [
+            "You still start and restart chats yourself for a while."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "manager",
+          "label": "The manager chat",
+          "pros": [
+            "Saves you more work once it's good."
+          ],
+          "cons": [
+            "A longer wait, and mistakes are harder to spot without the inbox."
+          ]
+        },
+        {
+          "id": "both",
+          "label": "Both together",
+          "pros": [
+            "They're designed to fit from the start."
+          ],
+          "cons": [
+            "The longest wait before you can try anything."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "How do you picture using this? Skip it if nothing comes to mind.",
+      "answer": "words",
+      "prompt": "What you'd see when you open it, where it lives, what annoys you today…",
+      "today": "There is no screen like this in the app. The closest are the coloured lights in your chat list and the Today tab on your Work board.",
+      "checked": "Read in the app's current code on December 21.",
+      "problem": "If I draw it without your picture of it, the first drawings may miss what you want.",
+      "proposal": "Anything you write guides the first drawings. If you skip it, I'll draw two to four different ideas for you to choose between."
+    }
+  ]
+}
