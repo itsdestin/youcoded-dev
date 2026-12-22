@@ -7,7 +7,6 @@ paths:
   - "**/desktop/src/main/transcript-watcher.ts"
   - "**/desktop/src/main/subagent-watcher.ts"
   - "**/desktop/src/shared/attention-classifier.ts"
-  - "**/desktop/src/renderer/hooks/usePtyRawBytes.ts"
   - "**/shared-fixtures/**"
 last_verified: 2026-11-19
 verify:
