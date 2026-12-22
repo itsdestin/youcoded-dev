@@ -415,10 +415,8 @@ clear it with a fresh profile or no flag), `?localApps=found` (first-run Local M
 model apps already detected running, vs. the default empty),
 `?screenFrame=cards|sheet|rail|bleed` (how the page view's panel and frame sit on a wallpaper
 in floating chrome — the Pages floating-theme round, 2026-09-17; `cards` is what ships),
-`?pagesHome=<view>` (the practice home-devices Page: `refused` puts a website in its device
-address box so the refusal shows; `connected`, `edit`, `remote`, `group`, `device`, `camera`,
-`camera-events`, `camera-limited`, `view-<tab>`, `chips-<style>`, `settings`… open that state —
-the list is the comments at `pagesHome` in `dev/workbench/mock-shim.ts`),
+`?pagesHome=connected|refused` (the practice Home page: already allowed at its device, or a website
+in its device address box so the refusal shows),
 `?vocabulary=empty|stress` (the voice vocabulary list: none, or 1 200 phrases; it otherwise
 follows `?scenario=`).
 

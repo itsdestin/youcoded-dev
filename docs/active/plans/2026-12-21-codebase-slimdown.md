@@ -61,7 +61,8 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Models, providers and first-run setup | on the branch, reviewed | |
 | Everyday-path tests for App.tsx | on the branch; one being repaired after #877 | |
 | Sync and conversations | second fix: the undo of a half-finished sync must never lose text | |
-| App.tsx; main-process shell; Home page moved to the private home repo | building | |
+| Home page moved to the private home repo (branch session/home-page), Maple House in its place | on the branch, reviewed | -11,700 |
+| App.tsx; main-process shell | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
