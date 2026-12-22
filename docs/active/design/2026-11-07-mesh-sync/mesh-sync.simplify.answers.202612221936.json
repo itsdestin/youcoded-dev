@@ -1,0 +1,105 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-22T19:31:05.098Z",
+ "submitted": "2026-12-22T19:36:04Z",
+ "cur": 9,
+ "answers": {
+  "L-1": {
+   "ok": {
+    "match": true,
+    "mode": true,
+    "unsent": true,
+    "taken": true,
+    "anti": true,
+    "over": true,
+    "hold": true
+   },
+   "t": 1797967936821,
+   "v": "yes",
+   "seconds": 36,
+   "theme": "youcoded"
+  },
+  "F-3": {
+   "v": "skip",
+   "seconds": 36,
+   "theme": "youcoded",
+   "t": 1797967936821
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "swap",
+   "t": 1797967975797,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "note": "i feel like there's no possible reason for this to be this complicated. if it is, you're overengineering. pairing two sets of devices should pair all devices in both sets. it shouldn't lose devices randomly.",
+   "t": 1797968046803,
+   "v": "other",
+   "seconds": 67,
+   "theme": "youcoded"
+  },
+  "Q-9": {
+   "v": "pick",
+   "seconds": 22,
+   "theme": "youcoded",
+   "t": 1797968065762,
+   "pick": "stay"
+  },
+  "Q-10": {
+   "v": "pick",
+   "pick": "open",
+   "t": 1797968083355,
+   "seconds": 14,
+   "theme": "youcoded"
+  },
+  "Q-11": {
+   "v": "pick",
+   "seconds": 33,
+   "theme": "youcoded",
+   "t": 1797968112280,
+   "pick": "super",
+   "note": "any computer with the \"keep old chats\" enabled should."
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "small",
+   "t": 1797968125267,
+   "seconds": 13,
+   "theme": "youcoded"
+  },
+  "Q-12": {
+   "v": "pick",
+   "pick": "gone",
+   "t": 1797968163350,
+   "note": "i still feel like this is much more complicated than it needs to be? but your explanations have also been quite bad tbh.",
+   "seconds": 38,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-22T11:46:54Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "612adbfe67f514a2eb2790837401f1ec5baa3a4f",
+  "spec_sha256": "8cb903992885fb6d1193641f40dd0fb62effd1e5704f6de25ef17fc98a60f852",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12"
+  ]
+ }
+}
