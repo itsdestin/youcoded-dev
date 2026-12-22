@@ -22,3 +22,15 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - "That device did not answer" for a device that is on but silent
 - Mode, model, effort and Fast don't respond during a move (no message yet: is that enough?)
 - A resume just after launch can wait up to 10 s; a stale Resume or Try again opens the chat as a view
+
+## Projects, Personal folder, tags
+- The Personal folder keeps travelling between devices; hidden files in it (except `.gitignore`) don't, nor a top-level file named like an app folder
+- Add/import project windows say "Sync is currently turned off..." to a Mesh user without GitHub: wrong for them, needs new words
+- A project synced through GitHub continues by itself; a renamed repository still shows as two projects
+- A chat can't bring its project when an unrelated folder is already in that place ("Is this the same project?" is decided but not built)
+- A note cleared while the Mesh was off comes back
+
+## Removed devices
+- Its chats keep names and history and open on devices added later; a split with it shows both copies instead of "checking"
+- No limit of 4 additions and 8 removals per device
+- A project update that would leave under 1 GB free waits (not yet shown on any screen, being checked)
