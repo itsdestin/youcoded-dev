@@ -21,7 +21,7 @@ seal/hold parts of `2026-12-16-mesh-one-writer.md`. "Leaving", "owner" and the r
    | another device | no: open it as a view of that device | ended, with retry |
    | me again, but another device had it since this session began | yes, fresh | ended (a session belongs to the entry it began under) |
    | unsettled | only by Continue here | stays, unless two Continue-heres conflict: takes no new messages |
-   | not loaded yet | wait 10 s, then say so and offer Open anyway, checked once it loads | stays |
+   | not loaded yet | waits up to 10 s (the ordinary "starting" state), then starts: no popup, no new words; a damaged Mesh never locks anyone out | looked at again once the log loads: ended (and opened as a view) if another device has the chat |
    | Mesh off, or a new chat | yes | stays |
 
    Device-list news is applied before a chat's log ends anything. A device its own log names may start after 10 s without news

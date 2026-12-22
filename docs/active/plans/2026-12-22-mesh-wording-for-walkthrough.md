@@ -1,0 +1,24 @@
+---
+status: active
+---
+# New or changed words and behaviour to show Destin (after-build walkthrough, #64)
+Collected as built; nothing here is approved until it is on the walkthrough.
+
+## From before 2026-12-22
+- "This chat moved to another device, so it can't take messages here." + Open chat
+- "Can't tell if your message was sent. Check the chat before sending it again."; the not-sent sentence now stays
+- "This device couldn't start this chat." / "Couldn't start this chat on this device." / "Couldn't bring the chat here."
+- "Couldn't show the chat on the other device (open it from the Resume list)."
+- "This conversation is not ready to send yet. Your message is still here." (new case)
+- "Claude Code is not installed" + Install (new place)
+- A leftover tab closes with no prompt; Rename window; "Catching up"; tray text; Resume's Skip switch shows the chat's own mode;
+  a stopped message goes back to the box or stays "Paused"; phone channel `session:resume-mode`
+
+## Super-host setup (terminal)
+- All lines in `desktop/src/main/headless/superhost-*.ts`; asks before taking the role; waits up to 15 minutes for a slow start
+
+## Move rebuild
+- Proposed: "A message in this chat was never confirmed. Check or dismiss it, then move the chat." (today it reuses "still waiting to be sent")
+- "That device did not answer" for a device that is on but silent
+- Mode, model, effort and Fast don't respond during a move (no message yet: is that enough?)
+- A resume just after launch can wait up to 10 s; a stale Resume or Try again opens the chat as a view
