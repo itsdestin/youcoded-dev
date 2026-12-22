@@ -42,3 +42,12 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 
 ## Super-host screen
 - "Catching up" (approved earlier) can't appear any more, because nothing sets it since every device keeps every chat: remove the words or give it a real meaning
+
+## Added 2026-12-22 (evening): pairing now needs a yes on both devices
+
+- The new device shows the number and asks its own person too, on every pairing. The look follows Q-13 on the deck.
+- "Combine your devices?" shows the number as well.
+- The device that is adding keeps showing the number while it waits.
+- Super-host setup in a terminal (placeholder words): "Did the other device show 47 29? Type yes:" and "Cancelled."
+- Test builds from before and after this change cannot pair with each other.
+- Folders of a person's own called Leases, Devices, Tags, Handoffs or Conversations now sync and back up (told to Destin in chat).
