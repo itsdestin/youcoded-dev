@@ -1,0 +1,84 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-22T10:35:08.767Z",
+ "submitted": "2026-12-22T10:44:51Z",
+ "cur": 1,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "rebuild",
+   "t": 1797936286451,
+   "note": "but before you rebuild, debate the design a bit with gemini neon (via antigravity cli) to ensure we have the simplest, most reliable, most robust design before we start building.",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "note": "slightly confused.",
+   "t": 1797936286451,
+   "v": "other",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "other",
+   "t": 1797936286451,
+   "note": "also slightly confused. i think i need more examples/intuiton for this\n",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1797936286451,
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "wait",
+   "t": 1797936286451,
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "after",
+   "t": 1797936286451,
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-7": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1797936286451,
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-8": {
+   "note": "we don't really have the funding for that. u can use both claude opus and gemini neon (via antigravity cli) to conduct an independent non-claude security review.",
+   "t": 1797936289058,
+   "v": "other",
+   "seconds": 72,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-22T07:59:24Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "109d27580dc926c35b9d82ee7eb9c31d1570a05d",
+  "spec_sha256": "1801718ca455360846504baf6db426a3cafdb6f6cfc15a17e249d720ad44a250",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8"
+  ]
+ }
+}
