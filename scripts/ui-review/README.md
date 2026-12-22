@@ -420,7 +420,7 @@ in its device address box so the refusal shows),
 `?vocabulary=empty|stress` (the voice vocabulary list: none, or 1 200 phrases; it otherwise
 follows `?scenario=`).
 
-States a screen entry already uses (documented 2026-10-06; each lives in `dev/workbench/mock-shim.ts`):
+States a screen entry already uses (documented 2026-10-06; each lives in `dev/workbench/mock/`):
 `?sync=ok|auth-error|oversize|removed` (Backup & sync: every space synced, GitHub sign-in
 expired, files too big, or two projects removed from every device — the default is the
 failing-sync state), `?announcement=1` (a current announcement, so the status bar's

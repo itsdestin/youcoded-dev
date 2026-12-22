@@ -1,6 +1,7 @@
 ---
 paths:
   - "**/desktop/src/renderer/state/chat-reducer.ts"
+  - "**/desktop/src/renderer/state/reducer/*.ts"
   - "**/desktop/src/renderer/state/chat-types.ts"
   - "**/desktop/src/renderer/components/ChatView.tsx"
   - "**/desktop/src/main/transcript-watcher.ts"
@@ -11,7 +12,7 @@ paths:
 last_verified: 2026-11-19
 verify:
   - path: youcoded/desktop/src/renderer/state/chat-reducer.ts
-  - path: youcoded/desktop/src/renderer/state/chat-reducer.ts
+  - path: youcoded/desktop/src/renderer/state/reducer/turns.ts
     contains: "NATIVE_PARTS_DROPPED"
   - path: youcoded/desktop/src/renderer/state/chat-types.ts
     contains: "stalledSince"
@@ -43,7 +44,7 @@ verify:
 
 **Depth + why: `youcoded/docs/chat-reducer.md`; guards = frontmatter `verify:`.**
 
-## Reducer state (`chat-reducer.ts`)
+## Reducer state (`chat-reducer.ts`, `reducer/`)
 - **Current-turn status checks use `activeTurnToolIds` (a Set), not the `toolCalls` Map** — the Map never clears.
 - **Always use the `endTurn()` helper** on turn-ending paths — fails orphaned tools (except ones that launched background work on an interrupt), resets turn state. Only `SESSION_PROCESS_EXITED`/`NATIVE_SESSION_ERROR` (and `TRANSCRIPT_REPLAY_COMPLETE`) spread-then-override.
 - **`AttentionState` is `'ok'|'stuck'|'session-died'|'error'|'stalled'` — five reachable states, each with a writer.** `stalled` = a PARKED native turn; a stall WARNING is `'stuck'`, the ONLY amber state. **`stalledSince` is stamped once and held, ONLY while already `'stalled'`** — twelve `'ok'` writers never clear it; the guard sits at the WRITE site.
