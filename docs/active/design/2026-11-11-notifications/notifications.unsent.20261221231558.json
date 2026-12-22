@@ -1,0 +1,81 @@
+{
+ "deck": "notifications",
+ "started": "2026-12-21T22:47:57.517Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "seen": true,
+    "hold": true,
+    "local": true,
+    "quiet": true,
+    "burst": true
+   },
+   "t": 1797893277546
+  }
+ },
+ "built": {
+  "at": "2026-12-21T22:47:56Z",
+  "branch": "session/232-notifications-design",
+  "commit": "98ff6c9b43b6809b6b65692477fd8fba9de248c2",
+  "spec_sha256": "9b2857945c255bb1eb718db1d4c13217c6b8057ed47cfea59ab743f9092a28df",
+  "spec_dirty": true,
+  "ids": [
+   "e1-S-1",
+   "e1-Q-1",
+   "e1-Q-2",
+   "e1-Q-3",
+   "e1-Q-4",
+   "e1-Q-5",
+   "e1-Q-6",
+   "e1-S-2",
+   "e1-S-3",
+   "e1-Q-7",
+   "e1-S-4",
+   "e1-Q-8",
+   "e1-Q-9",
+   "e1-Q-10",
+   "e1-Q-11",
+   "e1-Q-12",
+   "e1-Q-13",
+   "e2-R-1",
+   "e2-R-2",
+   "e2-R-3",
+   "e2-R-4",
+   "e2-R-5",
+   "e2-R-6",
+   "e2-R-12",
+   "e2-R-7",
+   "e2-R-8",
+   "e2-R-9",
+   "e2-R-10",
+   "e2-R-11",
+   "e3-C-1",
+   "e4-S-1",
+   "B-1",
+   "B-2",
+   "B-3",
+   "B-4",
+   "B-7",
+   "B-5",
+   "B-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7"
+  ]
+ },
+ "carried": {
+  "A-1": [
+   "seen",
+   "hold",
+   "local",
+   "quiet",
+   "burst"
+  ]
+ }
+}

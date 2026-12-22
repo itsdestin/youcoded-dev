@@ -367,20 +367,26 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       const label = (ls) => ls.map((l) => `${l.kind} "${l.name}"`);
       // WHY wait (2026-10-21): a Page's demo menu (`pagesMenu`) opens on the frame's own `load`, after the screen's
       // mark shows; on a busy machine Escape landed first and closed the panel instead of the menu.
-      // WHY the page's own word and not "the iframe has focus" (2026-12-19): this tool focuses the iframe itself (above), so
-      // that test was always true and waited for nothing. The page says it while its list is open and can hear Escape
-      // (fixtures/kit-pieces-page.ts). WHY blur then focus, repeated: a focus given before Chrome has attached the frame's own
-      // process is lost (traced: 3 of 19 runs under load), and a plain second focus() does nothing, since the app already counts
-      // the iframe as focused. It stops at the page's first word. A menu that never opens is reported as that, never as a wrong Escape.
+      // WHY a harmless key and not the page's word that its list is open (2026-12-21, reproduced 3/3): a focus handed over just as that word
+      // was on its way left the page believing it held the keyboard while keys went to the app, and Escape closed the whole page. So F13 is
+      // pressed until the page answers two in a row with its list open (fixtures/kit-pieces-page.ts); Escape then takes the same road. WHY
+      // blur then focus when it stays silent: a focus given before Chrome attached the frame's own process is lost, and a plain second
+      // focus() does nothing. A menu that never opens is reported as that, never as a wrong Escape.
       if (screen.params?.pagesMenu) {
-        const open = await tab.evaluate(`new Promise((done) => {
-          const heard = (e) => { if (e.data?.demoMenuOpen) end(true); };
-          const end = (v) => { removeEventListener('message', heard); clearTimeout(t); clearInterval(again); done(v); };
-          const t = setTimeout(() => end(false), 30000);
-          addEventListener('message', heard);
-          const again = setInterval(() => { const f = document.querySelector('iframe'); f?.blur(); f?.focus(); }, 1000);
-        })`, 35_000);
-        if (!open) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened within 30 s, so the Escape check could not run`);
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        await tab.evaluate(`void addEventListener('message', (e) => { if (e.data?.demoMenuHeard) window.__demoMenuHeard = (window.__demoMenuHeard ?? 0) + 1; if (e.data?.demoMenuOpen && !e.data.answersKeys) window.__demoMenuOld = true; })`);
+        let inARow = 0, silent = 0;
+        for (const until = Date.now() + 30_000; inARow < 2 && Date.now() < until;) {
+          await tab.evaluate('void (window.__demoMenuHeard = 0)');
+          for (const type of ['rawKeyDown', 'keyUp']) await tab.send('Input.dispatchKeyEvent', { type, key: 'F13', code: 'F13', windowsVirtualKeyCode: 124 });
+          await wait(150);
+          if (await tab.evaluate('window.__demoMenuHeard > 0')) { inARow++; silent = 0; continue; }
+          // An app checkout from before this answers no key; its word that the list is open has to do, as it did then.
+          if (await tab.evaluate('!!window.__demoMenuOld')) { inARow = 2; break; }
+          inARow = 0;
+          if (++silent % 6 === 0) { await tab.evaluate(`(() => { const f = document.querySelector('iframe'); f?.blur(); f?.focus(); })()`); await wait(300); }
+        }
+        if (inARow < 2) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened with the keyboard in it within 30 s, so the Escape check could not run`);
       }
       const beforeLs = await layersNow();
       const before = label(beforeLs);

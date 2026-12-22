@@ -1,0 +1,80 @@
+{
+ "deck": "notifications-rules-questions",
+ "started": "2026-12-13T11:13:56.108Z",
+ "submitted": "2026-12-13T11:15:29Z",
+ "cur": 0,
+ "answers": {
+  "R-1": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-2": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-3": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-4": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-5": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-6": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-12": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-7": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-8": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-9": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-10": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "R-11": {
+   "v": "yes",
+   "t": 1797160528541,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  }
+ }
+}

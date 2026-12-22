@@ -206,3 +206,14 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#870 fixes | Big Word, Excel and PowerPoint files, long PDFs and chats with many pictures open and save without freezing; phones load files faster.
 - youcoded#872 new | Chat with Google's Antigravity using your Google AI subscription: install it, sign in and pick its models without leaving YouCoded.
 - youcoded#872 new | On another device's web browser, links to outside websites now open in a new tab instead of doing nothing.
+- youcoded#874 fixes | Previewing a web page file with many pictures no longer freezes the app.
+- youcoded#874 fixes | Taking a buddy screenshot, or pasting or copying a large picture, no longer makes the app hang.
+- youcoded#879 behind | Nothing visible.
+- youcoded#878 fixes | "Back up now" copies everything, conversations included, and a partly failed backup shows a warning instead of a green light.
+- youcoded#878 fixes | Signing in to Google Drive again repairs your backup instead of adding a second one, and a damaged backup settings file repairs itself.
+- youcoded#878 fixes | Android no longer offers extra Google Drive and GitHub backups, which never worked there.
+- youcoded#881 behind | Nothing visible.
+- youcoded#877 fixes | Blue lights stay gone once you have read a reply, on every window and your phone, even after a restart
+- youcoded#877 fixes | One chime when several conversations finish together, and none for the one you are watching
+- youcoded#877 fixes | Idle conversations show how long since the last message, like 10m Idle
+- youcoded#882 fixes | On Windows, the assistant now asks before a command with a quoted path or a list of files reaches your private keys, sign-in files or whole home folder.
