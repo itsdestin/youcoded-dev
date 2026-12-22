@@ -10,7 +10,7 @@ why: Rounds 1-5 of design answered on decks (docs/active/design/2026-10-26-notif
 work: session/user-notify, session/232-notifications-design
 ---
 Progress
-Done: Blue lights, chimes, green while background work runs and idle times are built and approved (youcoded#877); merging after the backup fixes (#878)
+Done: Blue lights, chimes, green while background work runs and idle times merged (youcoded#877)
 Next: Build everything that is left as ONE piece, shown once: red only when halted, amber for unreadable prompts and unseen failures, notifications sent by cloud assistants (Destin 2026-12-21: one feature, no more parts)
 Blocked: nothing.
 
