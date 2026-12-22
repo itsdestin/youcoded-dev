@@ -1135,8 +1135,8 @@
           "call": "When making videos arrives, a video still being made keeps the light green.",
           "why": "That feature is not in the app yet; this settles the rule before it lands.",
           "more": {
-            "today": "Making videos is separate work that has not landed.",
-            "problem": "A video can take minutes, and blue would say it was finished.",
+            "today": "Green while the assistant works, then Response ready as soon as it stops.",
+            "problem": "It would say ready minutes before your video is.",
             "change": "Treat a video being made like a helper: green until it is done."
           }
         }
@@ -1268,6 +1268,341 @@
       },
       "changed": "A test copy beside your own app, with its own empty list of conversations. Your real app and conversations are not touched.",
       "notice": "Green while it works, then blue and one chime when it finishes. Open it: the blue goes and stays gone when you look away. Watch a reply land: no blue, no chime.",
+      "risk": "It uses your real sign-ins, so messages you send there count toward your usage.",
+      "yes": "Yes, it works",
+      "no": "No, something is off"
+    },
+    {
+      "id": "D-P1",
+      "page": "Red, amber, and the assistant's own words",
+      "intro": "The rest of what you asked for, built as one piece.",
+      "stage": "after"
+    },
+    {
+      "id": "D-1",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Every conversation's light, on every screen",
+      "headline": "What it does now",
+      "calls": [
+        {
+          "id": "red",
+          "call": "Red means one thing: this conversation is halted until you act.",
+          "why": "A permission, a question, a plan, a password, a helper's request, the Browser asking, a price to approve for a picture, sound or video, a failed start, or a reply waiting on Retry or Stop.",
+          "decided": "red is solely reserved for 'this session is entirely halted until you provide feedback'"
+        },
+        {
+          "id": "alert",
+          "call": "The alert plays once for each red card, even a second one in a conversation that is already red.",
+          "why": "Before, a second question in a red conversation was silent.",
+          "decided": "once per card, even while in the conversation"
+        },
+        {
+          "id": "amber",
+          "call": "Amber says May need you, silently, when Claude Code shows something the app cannot read.",
+          "why": "It used to say Needs a look.",
+          "decided": "amber with May need you, and no sound"
+        },
+        {
+          "id": "fail",
+          "call": "A failure you have not seen is amber, silent, and clears when you look.",
+          "why": "It used to be red, as if the conversation were waiting for you. This covers Claude Code's own errors too, such as Login expired.",
+          "decided": "unseen failures go to amber"
+        },
+        {
+          "id": "own",
+          "call": "Claude, GPT and Antigravity can notify you with a short label of their own, such as Draft ready.",
+          "why": "Blue even while they keep working, then back to green once you have looked. Helpers cannot, and neither can models on your own computer.",
+          "decided": "just let the assistant decide how to denote"
+        },
+        {
+          "id": "net",
+          "call": "If the assistant finishes without notifying you, the app still says Response ready.",
+          "why": "So a finished reply is never missed.",
+          "decided": "if its the last message and there's no background work, i should always get a notification"
+        },
+        {
+          "id": "answer",
+          "call": "When the assistant cannot go on without you, it can turn the light red with Needs your answer.",
+          "why": "It is told to use this rarely. While its helpers still run, the light is blue instead.",
+          "decided": "Red, labelled Needs your answer"
+        }
+      ]
+    },
+    {
+      "id": "D-P2",
+      "page": "Every screen that changed since",
+      "intro": "Photographed from the finished build with made-up conversations.",
+      "stage": "after"
+    },
+    {
+      "id": "D-2",
+      "words": true,
+      "surface": "Session list and chat",
+      "path": "The sessions menu, and a reply that notified you",
+      "headline": "What you will see",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "list",
+          "call": "The sessions menu",
+          "why": "The assistant's own words on blue, Needs your answer on red, May need you on amber.",
+          "visual": true,
+          "picture": "pictures/rest-list.png",
+          "shows": "built"
+        },
+        {
+          "id": "chat",
+          "call": "A reply that notified you",
+          "why": "The outline and tab you approved in October, in blue.",
+          "visual": true,
+          "picture": "pictures/rest-chat.png",
+          "shows": "built"
+        },
+        {
+          "id": "red",
+          "call": "A reply that cannot go on without you",
+          "why": "The same look in red. You have not seen this one before.",
+          "visual": true,
+          "picture": "pictures/rest-answer.png",
+          "shows": "built"
+        },
+        {
+          "id": "phone",
+          "call": "The same on the phone",
+          "why": "When the words do not fit on one line, they sit in a small card inside the reply, as you approved.",
+          "visual": true,
+          "picture": "pictures/rest-phone.png",
+          "shows": "built"
+        }
+      ]
+    },
+    {
+      "id": "D-P3",
+      "page": "Choices to check",
+      "intro": "Things you could notice that I decided along the way. Change any of them.",
+      "stage": "after"
+    },
+    {
+      "id": "D-3",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Lights, sounds and the outline",
+      "headline": "Choices I made",
+      "calls": [
+        {
+          "id": "fixed",
+          "call": "When the assistant turns the light red, the label is always Needs your answer, never its own words.",
+          "why": "Permissions, questions and other reds still say Needs input.",
+          "more": {
+            "today": "Red says Needs input.",
+            "problem": "If the assistant could write anything on red, you could not trust it at a glance.",
+            "change": "Fixed words for red, its own words only on blue."
+          }
+        },
+        {
+          "id": "device",
+          "call": "The outline on a reply is remembered on each device separately.",
+          "why": "The light in the list clears everywhere at once. The outline stays on each device until you tap it there, send a message, or a newer notification comes.",
+          "more": {
+            "today": "Each device tracks its own, as in the October look.",
+            "problem": "A reply handled on the computer still has its outline on the phone.",
+            "change": "Leave it. Sharing it would mean allowing phones to tell the computer one more thing."
+          }
+        },
+        {
+          "id": "agy",
+          "call": "Antigravity conversations you already have may not use their own labels.",
+          "why": "It can only be told about this when a conversation starts. The app's Response ready still works in them.",
+          "more": {
+            "today": "Antigravity has no way to notify you.",
+            "problem": "It takes instructions only at the start of a conversation.",
+            "change": "New Antigravity conversations are told; old ones may not be."
+          }
+        },
+        {
+          "id": "menu",
+          "call": "A Claude Code menu you left open yourself also shows amber.",
+          "why": "The app cannot tell your menu from one Claude Code opened, and either one blocks the conversation.",
+          "more": {
+            "today": "It shows nothing.",
+            "problem": "A conversation stuck behind an open menu looks fine.",
+            "change": "Amber after two seconds, cleared when the menu closes."
+          }
+        },
+        {
+          "id": "together",
+          "call": "Questions that arrive at the same instant make one alert, even in different conversations.",
+          "why": "Two sounds on top of each other would just be louder.",
+          "more": {
+            "today": "One alert each time a conversation turns red.",
+            "problem": "Playing both at once is one loud noise.",
+            "change": "One sound; every card still shows."
+          }
+        },
+        {
+          "id": "phonewords",
+          "call": "The phone's notice says what a red conversation is waiting for.",
+          "why": "It could say Waiting for your approval when there was nothing to approve.",
+          "more": {
+            "today": "Anything that is not a question reads as an approval.",
+            "problem": "Wrong for a failed start or an open question.",
+            "change": "Needs your answer, Waiting for your password, or Waiting for you."
+          }
+        },
+        {
+          "id": "video",
+          "call": "While a video is being made, the light stays green. It turns blue when the video is in the chat, or if it failed.",
+          "why": "Making pictures, sound and video joined the app this week. The assistant has stopped by then, but your video is not ready.",
+          "more": {
+            "today": "Green while the assistant works, then Response ready as soon as it stops.",
+            "problem": "It would say ready minutes before your video is.",
+            "change": "Green until the video is there, then Response ready."
+          }
+        }
+      ]
+    },
+    {
+      "id": "D-P4",
+      "page": "Checks on the rest",
+      "intro": "What each check showed, and what is left for you to try.",
+      "stage": "after"
+    },
+    {
+      "id": "D-4",
+      "words": true,
+      "surface": "Checks",
+      "path": "Red, amber and the assistant's own words",
+      "headline": "Checks I ran",
+      "calls": [
+        {
+          "id": "tests",
+          "call": "New tests pin the rules, and the app's full set of checks passes.",
+          "why": "Every test, every screen and the saved click-throughs passed, on this computer and on GitHub, together with today's picture and video making.",
+          "result": "pass"
+        },
+        {
+          "id": "real",
+          "call": "I gave a real Claude the new tool and two jobs.",
+          "why": "Asked to flag the first of two poems, it notified me with Rain poem ready and kept writing. Asked a quick sum, it stayed quiet. That is one try of each, not proof it always will.",
+          "result": "pass"
+        },
+        {
+          "id": "review",
+          "call": "A fresh reviewer read the finished change.",
+          "why": "It listed 14 points: 10 are fixed below, 3 are on the choices page, and 1 cannot happen.",
+          "result": "pass",
+          "check": "code-review"
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader checked every line here against what was built.",
+          "why": "It found one serious fault, listed first below, and some lines that were not quite true. The faults are fixed and the lines reworded.",
+          "result": "pass"
+        },
+        {
+          "id": "gpt",
+          "call": "GPT and Antigravity were not tried for real.",
+          "why": "They get the same tool and the same words, but how often each uses it is unknown.",
+          "result": "unclear"
+        },
+        {
+          "id": "phone",
+          "call": "The Android app was not built or tried on a real phone.",
+          "why": "No Android-only code changed. The phone screens were checked in a phone-sized window.",
+          "result": "unclear"
+        }
+      ]
+    },
+    {
+      "id": "D-5",
+      "words": true,
+      "surface": "Status lights",
+      "path": "Red, amber and the assistant's own words",
+      "headline": "Found in review and fixed",
+      "list": "found-in-review",
+      "calls": [
+        {
+          "id": "g1",
+          "call": "With YouCoded minimised, a new red card made no sound.",
+          "why": "Fixed: it sounds, minimised or not."
+        },
+        {
+          "id": "g2",
+          "call": "Claude Code's own errors, such as Login expired, showed as Response ready.",
+          "why": "Fixed: amber until you look."
+        },
+        {
+          "id": "g3",
+          "call": "The phone's notice was wrong for passwords and for replies waiting on Retry or Stop.",
+          "why": "Fixed: both are named as waiting for you."
+        },
+        {
+          "id": "f1",
+          "call": "Some models on your own computer would have been given the notify tool.",
+          "why": "Fixed: none are."
+        },
+        {
+          "id": "f2",
+          "call": "A reply waiting on Retry or Stop turned red without a sound.",
+          "why": "Fixed: it alerts like any other red."
+        },
+        {
+          "id": "f3",
+          "call": "A failure while a helper was still running never showed.",
+          "why": "Fixed: amber once the helper is done."
+        },
+        {
+          "id": "f4",
+          "call": "Pressing Stop could still leave the light red with Needs your answer.",
+          "why": "Fixed: stopping clears it."
+        },
+        {
+          "id": "f5",
+          "call": "A failure in a conversation that was doing nothing showed no light.",
+          "why": "Fixed: amber until you look."
+        },
+        {
+          "id": "f6",
+          "call": "A phone connected to a much older computer lost the alert sound.",
+          "why": "Fixed: it plays when the light turns red."
+        },
+        {
+          "id": "f8",
+          "call": "A red light could carry the words of an earlier blue one.",
+          "why": "Fixed: red never shows the assistant's own words."
+        },
+        {
+          "id": "f10",
+          "call": "A request from a helper that had gone away could keep the light red.",
+          "why": "Fixed: the light follows what the chat shows."
+        },
+        {
+          "id": "f12",
+          "call": "A notification with no label lit the conversation blue.",
+          "why": "Fixed: it does nothing."
+        },
+        {
+          "id": "f13",
+          "call": "A notification you had seen could come back and chime again.",
+          "why": "Fixed: Claude Code repeating the same one is ignored."
+        }
+      ]
+    },
+    {
+      "id": "D-6",
+      "words": true,
+      "surface": "Status lights",
+      "path": "A separate test copy of the app",
+      "headline": "Ask Claude for something in two steps, look at another conversation, and see what the lights say.",
+      "dev": {
+        "worktree": "session/232-notifications-design",
+        "label": "Notifications",
+        "offset": 140,
+        "profile": "notif232"
+      },
+      "changed": "A test copy beside your own app, with its own empty list of conversations. Your real app and conversations are not touched.",
+      "notice": "Ask it to tell you when the first step is done. The light should turn blue with its own words while it keeps working, and go green once you look.",
       "risk": "It uses your real sign-ins, so messages you send there count toward your usage.",
       "yes": "Yes, it works",
       "no": "No, something is off"

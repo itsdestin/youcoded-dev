@@ -1785,10 +1785,10 @@
       .then(r => r.json().then(d => ({ ok: r.ok, d })))
       .then(({ ok, d }) => {
         if (!ok) throw new Error(d.error || 'it did not start');
-        btn.textContent = d.already ? 'Already open' : 'Opening — watch for the window';
+        btn.textContent = d.already ? 'Already started' : 'Opening — watch for the window';
         note.textContent = d.already
-          ? 'The window this slide opened is still running. Find it in your taskbar; close it when you are done.'
-          : 'It takes a few seconds to appear, and it is a separate window from your own app. Close it when you are done.';
+          ? 'You already started this window. If it is not in your taskbar yet, it is still starting: that can take two minutes when the computer is busy.'
+          : 'It can take two minutes to appear when the computer is busy. You can submit and it will still open. It is a separate window from your own app; close it when you are done.';
         // Re-enabled so a window he closed can be opened again without reloading the deck.
         setTimeout(() => { btn.disabled = false; btn.textContent = 'Open the dev window'; }, 8000);
       })
