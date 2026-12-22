@@ -1,15 +1,19 @@
 ---
 paths:
   - "**/desktop/src/renderer/components/SessionStrip.tsx"
+  - "**/desktop/src/renderer/components/header/use-pill-drag.ts"
+  - "**/desktop/src/renderer/components/header/use-pill-packing.ts"
+  - "**/desktop/src/renderer/components/header/pill-flow.ts"
+  - "**/desktop/src/renderer/components/header/SessionMenuLists.tsx"
   - "**/desktop/src/renderer/components/header/drag-order.ts"
   - "**/desktop/src/renderer/components/header/pack-sessions.ts"
   - "**/desktop/src/renderer/components/header/pill-metrics.ts"
   - "**/desktop/src/renderer/components/header/pill-label-style.ts"
 last_verified: 2026-11-19
 verify:
-  - path: youcoded/desktop/src/renderer/components/SessionStrip.tsx
+  - path: youcoded/desktop/src/renderer/components/header/use-pill-drag.ts
     contains: "setDragActive. = useState[(]false[)]"
-  - path: youcoded/desktop/src/renderer/components/SessionStrip.tsx
+  - path: youcoded/desktop/src/renderer/components/header/use-pill-drag.ts
     contains: "if [(]dotIdsRef.current.has[(]id[)][)] continue;"
   - path: youcoded/desktop/src/renderer/components/header/drag-order.ts
     contains: "margin: -12"
@@ -49,7 +53,7 @@ pill (R10); a closing ex-active pill flowed as a dot drew a ghost of its name.
 **Guard:** ast-grep `session-strip-dot-flows-never-touches`, `session-strip-drop-never-glides-dot`.
 
 ## The packer packs the room it has; a reserved width is a rendered width
-**Invariant:** `stripBudget()` subtracts the strip's padding; `packSessions` reserves the
+**Invariant:** `stripBudget()` (`use-pill-packing.ts`) subtracts the strip's padding; `packSessions` reserves the
 "+N" chip once anything overflows and reports `pillBudget`; `expandedWidth` is exactly
 text + tail + chrome; a hover peek opens only into free room, after `PEEK_DWELL_MS`, never
 for touch, and never after a drop until the cursor leaves the strip.

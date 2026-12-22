@@ -51,7 +51,6 @@ ignores:
   # exemption-table: TOGGLES_OUTSIDE_A_ROW — exact counts kept as a text read in
   # tests/setting-row-authority.test.tsx; check.sh fails if this block and that table differ.
   - "**/components/NewSessionForm.tsx"
-  - "**/components/SessionStrip.tsx"
   - "**/components/SoundSettings.tsx"
   - "**/components/settings-toggle.tsx"
   - "**/components/SyncMainBackup.tsx"
