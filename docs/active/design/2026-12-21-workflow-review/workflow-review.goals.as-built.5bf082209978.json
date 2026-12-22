@@ -1,0 +1,238 @@
+{
+  "title": "What should feel different for you",
+  "key": "workflow-review-goals",
+  "one_off": "These are choices about how all the chats work together, so they belong to no single feature.",
+  "out": "workflow-review.goals.html",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "steps": [
+    {
+      "id": "S-1",
+      "words": true,
+      "surface": "The goal",
+      "path": "How you and the chats work together",
+      "headline": "You want to spend your time on ideas and design, not on running the chats.",
+      "changed": "My last deck asked about behind-the-scenes fixes. What you first asked for was less checking and correcting, chats that know the app, several features at once, and a workspace that improves itself.",
+      "notice": "Every question below is about something you do by hand today that you could stop doing. If I have the goal wrong, press Not quite and tell me what's missing.",
+      "yes": "That's it",
+      "no": "Not quite"
+    },
+    {
+      "id": "G-1",
+      "words": true,
+      "surface": "Running several chats",
+      "path": "How you and the chats work together",
+      "headline": "Should one chat always manage the others for you?",
+      "today": "You often ask chats how it's going. Today you gave one chat the job of watching the others. It tells you what's finished, what needs you, and what comes next.",
+      "checked": "Read in that chat and your other open chats on December 21.",
+      "problem": "It's temporary, and it only looks when you ask. If a chat quietly stops, you're usually the one who finds out. You also still copy its instructions into other chats yourself.",
+      "proposal": "Make the manager permanent. You bring it ideas. It starts the chats, notices when one stops, gets it going again, and tells you only when something needs you.",
+      "options": [
+        {
+          "id": "manager",
+          "label": "One manager chat",
+          "pros": [
+            "You talk to one chat instead of ten.",
+            "Stopped work gets noticed without you.",
+            "You could run more features at once."
+          ],
+          "cons": [
+            "It uses some of your Claude plan all day.",
+            "If it misunderstands you, that mistake reaches several chats. You could still talk to any chat directly."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "list",
+          "label": "Only a list",
+          "pros": [
+            "One page shows what needs you and what has stopped.",
+            "Nothing acts without you."
+          ],
+          "cons": [
+            "You still restart chats and pass messages between them."
+          ]
+        },
+        {
+          "id": "same",
+          "label": "Leave it as it is",
+          "pros": [
+            "Nothing new to learn."
+          ],
+          "cons": [
+            "You stay the one holding it all together."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-2",
+      "words": true,
+      "surface": "Work handed to you",
+      "path": "How you and the chats work together",
+      "headline": "Should a separate tester use every visible change before you see it?",
+      "today": "Before you see finished work, automatic tests run and another chat reviews the code. A tester who uses the feature like a person would is off unless you ask for it.",
+      "checked": "Read in the current working rules on December 21.",
+      "problem": "You often find the faults yourself: a button that does nothing, a layout that's off, or something you asked for that's missing.",
+      "proposal": "The tester would get your original request and a test copy of the app, then try everything you asked for. The chat fixes what it finds before showing you.",
+      "options": [
+        {
+          "id": "always",
+          "label": "Every visible change",
+          "pros": [
+            "You should find far fewer obvious faults.",
+            "You get proof that each thing you asked for was tried."
+          ],
+          "cons": [
+            "Even small changes take longer to reach you.",
+            "It uses more of your Claude plan."
+          ]
+        },
+        {
+          "id": "features",
+          "label": "New features only",
+          "pros": [
+            "Covers the work where most can go wrong.",
+            "Small changes still reach you quickly."
+          ],
+          "cons": [
+            "You may still find faults in small changes."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "same",
+          "label": "Leave it as it is",
+          "pros": [
+            "Work reaches you soonest."
+          ],
+          "cons": [
+            "You keep being the tester."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-2",
+      "page": "How much you want to be asked",
+      "intro": "These decide how often a chat stops to wait for you."
+    },
+    {
+      "id": "G-3",
+      "words": true,
+      "surface": "Small visible changes",
+      "path": "How you and the chats work together",
+      "headline": "For small visible changes, should chats build first and show you the finished result?",
+      "today": "Even a small change can come to you twice: once as a plan before it's built, and again once it's finished.",
+      "checked": "Read in the current working rules on December 21.",
+      "problem": "Work stops until you answer, and it's hard to judge something you can't try yet.",
+      "proposal": "For small changes you've asked for, the chat would build it, test it, and show you the working result once. Big features would still start with designs. Nothing visible merges without your yes.",
+      "options": [
+        {
+          "id": "build-first",
+          "label": "Build it, then show me",
+          "pros": [
+            "One review instead of two.",
+            "You judge the real thing, not a description."
+          ],
+          "cons": [
+            "Sometimes it will guess wrong and need redoing."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "ask-first",
+          "label": "Ask me before building",
+          "pros": [
+            "You can catch a wrong idea before any work is done."
+          ],
+          "cons": [
+            "More questions, and more waiting on you."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "G-4",
+      "words": true,
+      "surface": "Repeated questions",
+      "path": "How you and the chats work together",
+      "headline": "When you've already answered something, should chats follow that answer without asking again?",
+      "today": "Your past answers are saved across decks and old chats. A new chat doesn't reliably look for them.",
+      "checked": "Found in two months of your chats, reviewed on December 21.",
+      "problem": "You end up explaining the same preference more than once, or a new chat undoes something you'd already settled.",
+      "proposal": "Before asking you anything, a chat would search your past answers. If it finds a clear one, it follows it and tells you which one it used.",
+      "options": [
+        {
+          "id": "follow",
+          "label": "Follow it and tell me",
+          "pros": [
+            "Fewer repeat questions.",
+            "You can correct it if you've changed your mind."
+          ],
+          "cons": [
+            "It might follow an old answer you no longer agree with."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "confirm",
+          "label": "Check with me first",
+          "pros": [
+            "An old answer never gets used by surprise."
+          ],
+          "cons": [
+            "You still get asked, just with your old answer attached."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "What your last answers changed",
+      "intro": "Two of my questions weren't clear. Here is what they meant and what happens to them."
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Last deck",
+      "path": "How you and the chats work together",
+      "headline": "Where each of your last answers went",
+      "context": true,
+      "calls": [
+        {
+          "id": "order",
+          "call": "Simplification merges before the test rebuild",
+          "why": "Settled, as you picked."
+        },
+        {
+          "id": "pictures",
+          "call": "New work folders skip the old review pictures",
+          "why": "Settled, as you picked. Nothing gets deleted."
+        },
+        {
+          "id": "approve",
+          "call": "You still approve every bigger change before it merges",
+          "why": "Settled, as you picked. Only small invisible fixes merge without you."
+        },
+        {
+          "id": "rules",
+          "call": "“Rules that always arrive” meant chats knowing how the app works",
+          "why": "We have written notes about each part of the app. Most chats that changed the app never saw them, so they repeated known mistakes. Not started."
+        },
+        {
+          "id": "gate",
+          "call": "“Merge gate” meant testing on Windows and Mac before work joins the app",
+          "why": "Today those tests run afterwards, so a change can break the Windows or Mac version before anyone knows. Not started."
+        },
+        {
+          "id": "decks",
+          "call": "The question about the deck tool is gone",
+          "why": "It was confusing, and you don't need to decide it. Decks keep working as they do now."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,56 @@
+{
+ "deck": "workflow-review-goals",
+ "started": "2026-12-22T05:31:41.687Z",
+ "submitted": "2026-12-22T05:34:47Z",
+ "cur": 2,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1797917669745,
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "G-1": {
+   "v": "pick",
+   "t": 1797917669745,
+   "note": "i  think this sounds like a really cool/interesting concept, but i think i'd also like to maintain my the capacity to directly manage chats myself. I also think this might be something that could be That could make more sense as a page, maybe. we'll definitely need to explore the ui/ux for this, but i've definitely heard a lot of talk of \"decision inboxes\" and other primitives for ai agent management. idk if this would make most sense as a core app feature, or something that we build just for ourselves or as a kind of template to show the cool ways youcoded allows you to use its internals in whatever way you want to build/manage your own agent setups? idk",
+   "pick": "manager",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "G-2": {
+   "v": "pick",
+   "pick": "features",
+   "t": 1797917669745,
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "G-3": {
+   "v": "pick",
+   "pick": "build-first",
+   "t": 1797917685228,
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "G-4": {
+   "v": "pick",
+   "pick": "follow",
+   "t": 1797917685228,
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "L-1": {
+   "v": "skip",
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1797917687102
+  }
+ },
+ "built": {
+  "at": "2026-12-22T05:24:16Z",
+  "branch": "session/workflow-review",
+  "commit": "a720d9cf941f8bfd274551d4d62bdde4ee12bd5c",
+  "spec_sha256": "5bf082209978118761f73a736edbda8b9b03df056f28afb2e6d91577cb399829",
+  "spec_dirty": true
+ }
+}
