@@ -54,12 +54,14 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
 | Host fixes (takeover, queue, version check, close) | on the branch, reviewed twice | +300 |
 | Unused bridge channels | on the branch, reviewed | -2,300 |
-| Shared new-chat form, memory editor protection | built, in review | |
-| Bridge written once, share link and review channels, buddy screenshot | building | |
+| Bridge written once, share link and review channels, buddy screenshot | on the branch, reviewed | |
 | Chat host split (5,943 to 2,222 lines, five modules) | on the branch, reviewed | -2,200 |
 | One new-chat form, memory editor protection; one set of document comment tools | on the branch, reviewed | |
 | harness-session.ts (4,794 to 2,872 lines) and four modules | on the branch, reviewed | -1,550 |
-| Bridge, App.tsx scenario tests, models and providers, sync and conversations | building | |
+| Models, providers and first-run setup | on the branch, reviewed | |
+| Everyday-path tests for App.tsx | on the branch; one being repaired after #877 | |
+| Sync and conversations | second fix: the undo of a half-finished sync must never lose text | |
+| App.tsx; main-process shell; Home page moved to the private home repo | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).

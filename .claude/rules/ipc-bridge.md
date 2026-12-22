@@ -37,11 +37,10 @@ verify:
 Desktop, Android and remote browsers run the same React UI over one JSON protocol. Depth: `youcoded/docs/shared-ui-architecture.md`. Drift guard: `ipc-channels.test.ts`.
 
 - **`preload.ts` and `remote-shim.ts` expose the same `window.claude` shape**, typed by `Window['claude']` in `shared/backend-contract.ts`; a missing shared API crashes React. Exceptions only: `window.claude.window`, `window.claude.android`, `voice.sendAudio`, `voice.micAccess` and the `voice` namespace in a plain browser.
-- **Message type strings are identical on every surface.**
 - **The phone runs the desktop backend:** the app's own page is the local OWNER, so `desktopOnly`/`remoteAllowed:false` refuse only visiting phones; phone-only calls go through `invokeAndroidHost` and `HostJsBridge.kt`.
 - **Electron loads the bundled preload** (`npm run build:main`). A bare `tsc` leaves one that cannot load, and the window has no `window.claude`.
 - **A desktop-only channel REJECTS elsewhere:** add it to `REJECT_ON_NOT_OK` or an array caller gets an object.
-- **One feature = one table entry:** (1) `ChannelTypes` and `IPC` names in `backend-contract.ts`; (2) `defineChannel` in `main/ipc/<family>.ts`, listed in `channel-table.ts`; (3) the method, once, in `shared/bridge-methods.ts`; only a method whose payload, reply or timeout differs between the window and a phone is written in `preload.ts` and `remote-shim.ts`. No hand-written `ipcMain.handle` or `remote-server.ts` case (`channel-table-complete.test.ts`).
+- **One feature = one table entry:** (1) `ChannelTypes` and `IPC` names in `backend-contract.ts`; (2) `defineChannel` in `main/ipc/<family>.ts`, listed in `channel-table.ts`; (3) the method in `shared/bridge-methods.ts`, or in `preload.ts` and `remote-shim.ts` only where the two differ. No hand-written `ipcMain.handle` or `remote-server.ts` case (`channel-table-complete.test.ts`).
 - **Phone policy lives on the entry**; what a phone may call is pinned in `phone-open-set.test.ts`, and changing it is Destin's decision.
 - **Claude Code coupling** (parsing its output, files or behaviour) gets an entry in `youcoded/docs/cc-dependencies.md`.
 - **Android packaging needs the web bundle** (`bundleWebUi` / `scripts/build-web-ui.sh`) or the WebView is blank; `transcript-watcher.ts` is the only transcript parser.
@@ -49,4 +48,3 @@ Desktop, Android and remote browsers run the same React UI over one JSON protoco
 ## Settings → Development
 - `dev:*` types come from `IPC`; setup, install-workspace and open-session-in are desktop-only.
 - `submitIssue` sends `{kind, title, summary, description, log?, label}`; main builds the body (`buildIssueBody()`), not the renderer. Keep its GitHub labels on `itsdestin/youcoded`.
-- An existing `~/youcoded-dev` gets `git pull` and `bash setup.sh`. The summarizer pipes the prompt to `claude -p` via stdin.
