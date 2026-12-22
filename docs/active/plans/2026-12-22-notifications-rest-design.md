@@ -25,12 +25,12 @@ Record facts that count (`main/session-record.ts:901`): asks, password asks, `br
 - `stalled` stays red: the reply is parked on Retry or Stop. `stuck` stays amber.
 
 ## 4. The assistant's notifications
-- Tool `NotifyUser { label, message?, needs_answer? }`. Main assistant, cloud models only. Cloud = not `local-engine` and not a custom endpoint `onThisComputer`; worked out again when the model changes.
+- Tool `NotifyUser { label, needs_answer? }`. Main assistant, cloud models only. Cloud = not `local-engine` and not a custom endpoint `onThisComputer`; worked out again when the model changes.
 - Native: beside `syncBrowserTools` (`harness-session.ts:1842`); instruction in `sharedDoctrine`. Claude Code: second tool on the `youcoded` server (`claude-code-mcp.ts:136,185`) with `alwaysLoad`, allowed by name; instruction through `attachAppTools`, only when the tool is attached. Antigravity: same server list (`agy/app-tools.ts:48,80`), instruction via `agy/host.ts:231`; a helper's call is ignored by the record and the chat.
 - Record: `tool-use` case (:1076) sets `note { label, message, colour, at, replyId }`; a newer one replaces it; cleared when the person sends a message. Calls older than 5 minutes (replay) set nothing.
 - Judge: a note raised while watched is seen at once, no sound. Unseen notes are saved with label and colour. At the reply's real end the app adds "Response ready" only when the assistant did not notify after its last piece of work; a mid-job checkpoint never silences the end (owner, S-2: "if its the last message and there's no background work, i should always get a notification").
 - `needs_answer` turns red only once the assistant has stopped and nothing is held; until then it shows blue. Red clears when the person answers, not by looking.
-- Chat look: `NotifyCard`, `notify.css`, jump button as approved in October; colour becomes a prop.
+- Chat look: none. Dropped 2026-12-21 (Destin: "we should just drop the outline and words on the message bubble altogether"): the call is not drawn in the chat, and `message` left the tool with it.
 
 ## 5. Instruction wording
 Rewritten: the app announces the end of the work, so call the tool only to say something more specific, to flag a checkpoint, or because no progress is possible without an answer. October's measured wording encoded a rejected rule, so its scores do not carry over. A new measurement costs money: ask first.

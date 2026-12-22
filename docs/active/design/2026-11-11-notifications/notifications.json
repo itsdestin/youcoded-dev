@@ -1338,8 +1338,8 @@
     {
       "id": "D-2",
       "words": true,
-      "surface": "Session list and chat",
-      "path": "The sessions menu, and a reply that notified you",
+      "surface": "Session list",
+      "path": "The sessions menu",
       "headline": "What you will see",
       "gallery": true,
       "calls": [
@@ -1349,30 +1349,6 @@
           "why": "The assistant's own words on blue, Needs your answer on red, May need you on amber.",
           "visual": true,
           "picture": "pictures/rest-list.png",
-          "shows": "built"
-        },
-        {
-          "id": "chat",
-          "call": "A reply that notified you",
-          "why": "The outline and tab you approved in October, in blue.",
-          "visual": true,
-          "picture": "pictures/rest-chat.png",
-          "shows": "built"
-        },
-        {
-          "id": "red",
-          "call": "A reply that cannot go on without you",
-          "why": "The same look in red. You have not seen this one before.",
-          "visual": true,
-          "picture": "pictures/rest-answer.png",
-          "shows": "built"
-        },
-        {
-          "id": "phone",
-          "call": "The same on the phone",
-          "why": "When the words do not fit on one line, they sit in a small card inside the reply, as you approved.",
-          "visual": true,
-          "picture": "pictures/rest-phone.png",
           "shows": "built"
         }
       ]
@@ -1387,7 +1363,7 @@
       "id": "D-3",
       "words": true,
       "surface": "Status lights",
-      "path": "Lights, sounds and the outline",
+      "path": "Lights and sounds",
       "headline": "Choices I made",
       "calls": [
         {
@@ -1401,14 +1377,10 @@
           }
         },
         {
-          "id": "device",
-          "call": "The outline on a reply is remembered on each device separately.",
-          "why": "The light in the list clears everywhere at once. The outline stays on each device until you tap it there, send a message, or a newer notification comes.",
-          "more": {
-            "today": "Each device tracks its own, as in the October look.",
-            "problem": "A reply handled on the computer still has its outline on the phone.",
-            "change": "Leave it. Sharing it would mean allowing phones to tell the computer one more thing."
-          }
+          "id": "nochat",
+          "call": "A reply that notified you looks like any other reply.",
+          "why": "The outline, the label on the reply and the Jump to notification button are gone. The light, its words in the list and the sound stay.",
+          "decided": "we should just drop the outline and words on the message bubble altogether"
         },
         {
           "id": "agy",
@@ -1460,7 +1432,8 @@
             "change": "Green until the video is there, then Response ready."
           }
         }
-      ]
+      ],
+      "resolved": "The outline is gone altogether, along with the words on the reply, as you asked afterwards."
     },
     {
       "id": "D-P4",
@@ -1605,7 +1578,8 @@
       "notice": "Ask it to tell you when the first step is done. The light should turn blue with its own words while it keeps working, and go green once you look.",
       "risk": "It uses your real sign-ins, so messages you send there count toward your usage.",
       "yes": "Yes, it works",
-      "no": "No, something is off"
+      "no": "No, something is off",
+      "resolved": "The window did open, almost two minutes later, because the computer was busy. The button now says it can take that long."
     }
   ],
   "notes_handled": {
