@@ -1,0 +1,50 @@
+{
+ "deck": "workflow-review-questions",
+ "started": "2026-12-22T05:21:00.248Z",
+ "submitted": "2026-12-22T05:23:12Z",
+ "cur": 1,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "simplify-first",
+   "t": 1797916923679,
+   "seconds": 32,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "note": "idk if any of these are really what i'm looking for? i also dont really understand b/c here, not enough context.",
+   "t": 1797916923679,
+   "v": "other",
+   "seconds": 32,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "small-only",
+   "t": 1797916990943,
+   "seconds": 22,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "leave-out",
+   "t": 1797916990943,
+   "seconds": 22,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "other",
+   "t": 1797916990943,
+   "note": "confused.",
+   "seconds": 22,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-22T05:20:33Z",
+  "branch": "session/workflow-review",
+  "commit": "d32f6f8380516af79fdb0411fef6a40616165655",
+  "spec_sha256": "b522e778fda0c7c5d62ce7a9b687e57456d370b8b63c1964788e3fb5d13eac09",
+  "spec_dirty": true
+ }
+}

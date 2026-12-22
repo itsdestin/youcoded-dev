@@ -1,0 +1,252 @@
+{
+  "title": "What can start now",
+  "key": "workflow-review-questions",
+  "one_off": "These are choices about how all the chats work together, so they belong to no single feature.",
+  "out": "workflow-review.questions.html",
+  "themes": [
+    "midnight",
+    "light"
+  ],
+  "steps": [
+    {
+      "id": "Q-1",
+      "words": true,
+      "surface": "Merge order",
+      "path": "How the chats work, not the app itself",
+      "headline": "Which big piece should merge first: the code simplification or the test rebuild?",
+      "today": "Two big pieces of work are waiting. The simplification makes the app's code smaller and is still being built. The test rebuild replaces the app's automatic tests. It passed its checks on December 20 and has been paused since.",
+      "checked": "Trial merges on December 21 that changed nothing.",
+      "problem": "They clash in 226 files. The test rebuild also clashes with today's app in 75 files, while the simplification clashes in none. Whichever merges second has to sort out the overlap.",
+      "proposal": "Pick the order. The triage chat suggested doing the test rebuild next, and the simplification plan expected to build on it, so the first answer changes both.",
+      "options": [
+        {
+          "id": "simplify-first",
+          "label": "Simplification first",
+          "pros": [
+            "The paused work catches up once, instead of twice.",
+            "The simplification can keep going without stopping to absorb 226 clashes."
+          ],
+          "cons": [
+            "The better tests arrive later.",
+            "The simplification is protected only by today's tests, plus the ones it adds."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "tests-first",
+          "label": "Test rebuild first",
+          "pros": [
+            "The simplification would be checked by the newer, better tests."
+          ],
+          "cons": [
+            "The test rebuild must catch up with today's app now.",
+            "The simplification then has to stop and sort out the 226 clashes."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-2",
+      "words": true,
+      "surface": "Safe to start",
+      "path": "How the chats work, not the app itself",
+      "headline": "Which of these three pieces should I start now?",
+      "today": "Full test runs already wait their turn, but nothing caps their memory. Most chats that changed app code never received our rules for it. Work can merge into the app after only the Linux check.",
+      "checked": "Checked the current tools, the merge settings and two months of chats on December 21.",
+      "problem": "One runaway test has crashed the computer three times. Chats repeat mistakes our rules already cover. Windows and Mac faults show up only after merging.",
+      "proposal": "No other open chat is building these. People using the app won't notice them. I'd show you test results before anything merges. I recommend all three; pick as many as you like.",
+      "options": [
+        {
+          "id": "memory",
+          "label": "Memory limit on tests",
+          "pros": [
+            "A runaway test gets stopped before it takes down every chat."
+          ],
+          "cons": [
+            "Set too low, it could stop a good test. I'd try it on full runs first."
+          ]
+        },
+        {
+          "id": "rules",
+          "label": "Rules that always arrive",
+          "pros": [
+            "Each chat gets the right rules for the files it changed, however it changed them.",
+            "Fewer repeated mistakes for you to catch."
+          ],
+          "cons": [
+            "Chats have slightly more to read as they work."
+          ]
+        },
+        {
+          "id": "gate",
+          "label": "Merge gate, switched off",
+          "pros": [
+            "It's ready to turn on at a quiet moment, without holding up today's merges."
+          ],
+          "cons": [
+            "It protects nothing until you switch it on.",
+            "Once on, each merge takes longer because of the Windows and Mac checks."
+          ]
+        }
+      ],
+      "pick": "several"
+    },
+    {
+      "id": "P-2",
+      "page": "How work gets merged and stored",
+      "intro": "Two habits that would change for every chat."
+    },
+    {
+      "id": "Q-3",
+      "words": true,
+      "surface": "Merging",
+      "path": "How the chats work, not the app itself",
+      "headline": "Once the merge gate has proved itself, can work you can't see merge without asking you?",
+      "today": "Small invisible fixes can already merge by themselves after a separate review and a full check. Bigger invisible work waits for your yes.",
+      "checked": "Read in the current working rules on December 21.",
+      "problem": "You get asked to approve work you have no way to judge by looking, and finished work waits until you're back.",
+      "proposal": "Anything you could see or feel would still wait for you. This is only about work with no visible effect.",
+      "options": [
+        {
+          "id": "after-gate",
+          "label": "Yes, once it's proven",
+          "pros": [
+            "Fewer approvals for you.",
+            "Finished work stops going stale while it waits."
+          ],
+          "cons": [
+            "A hidden mistake could merge before you hear about it. You'd be told afterwards."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "small-only",
+          "label": "Keep it to small fixes",
+          "pros": [
+            "You hear about every bigger change before it merges."
+          ],
+          "cons": [
+            "You keep approving work you can't check yourself."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-4",
+      "words": true,
+      "surface": "Storage",
+      "path": "How the chats work, not the app itself",
+      "headline": "Should new work folders leave out the old review pictures?",
+      "today": "Every chat that builds something gets its own full copy of the workspace. That includes about 16,000 archived pictures and pages from finished reviews.",
+      "checked": "Measured on December 21: 2.8 GB of the 3.8 GB in each copy.",
+      "problem": "Each new folder uses 2.8 GB on files that are almost never opened. A full disk has already caused one crash.",
+      "proposal": "This replaces my earlier idea of removing the old pictures. Nothing gets deleted: the main folder and the online copy keep everything.",
+      "options": [
+        {
+          "id": "leave-out",
+          "label": "Leave them out",
+          "pros": [
+            "Each new folder is about 2.8 GB smaller and quicker to make.",
+            "Nothing is deleted, and it's easy to undo."
+          ],
+          "cons": [
+            "A chat that needs an old picture must fetch it first.",
+            "Folders that already exist stay the same size."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "keep",
+          "label": "Keep copying them",
+          "pros": [
+            "Every old picture is always at hand in every folder."
+          ],
+          "cons": [
+            "The disk keeps filling as you run more chats."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Q-5",
+      "words": true,
+      "surface": "Review decks",
+      "path": "How the chats work, not the app itself",
+      "headline": "What should happen to the review deck tool, the thing you're using now?",
+      "today": "Decks are how chats show you designs and ask groups of questions. The tool itself has been reworked many times over the last two months.",
+      "checked": "Read its history and rules on December 21.",
+      "problem": "Work on the tool takes time away from the app. But when a deck is confusing or badly laid out, you're the one who pays for it.",
+      "proposal": "Gemini and I disagreed here, so it's your call. Either way, decks keep working as they do now.",
+      "options": [
+        {
+          "id": "fix-only",
+          "label": "Fix problems only",
+          "pros": [
+            "Layout faults you point out still get fixed.",
+            "No more time goes into new deck features."
+          ],
+          "cons": [
+            "Ideas already filed, such as deck links that never go dead, would wait."
+          ],
+          "recommended": true
+        },
+        {
+          "id": "freeze",
+          "label": "Freeze it completely",
+          "pros": [
+            "All of that time goes to the app.",
+            "This was Gemini's pick."
+          ],
+          "cons": [
+            "Layout problems you notice would stay."
+          ]
+        },
+        {
+          "id": "improve",
+          "label": "Keep improving it",
+          "pros": [
+            "Links that never go dead could come sooner."
+          ],
+          "cons": [
+            "The tool keeps competing with the app for time."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "P-3",
+      "page": "What I'm leaving to other chats",
+      "intro": "Nothing to answer here. This is how I'd avoid doing the same work twice."
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Other chats",
+      "path": "How the chats work, not the app itself",
+      "headline": "These parts of my plan wait, or belong to another chat",
+      "context": true,
+      "calls": [
+        {
+          "id": "startup",
+          "call": "Shorter rules and start-up reading",
+          "why": "The simplification chat has already done this on its branch. It merges with the rest of that work."
+        },
+        {
+          "id": "order",
+          "call": "Merge order, and how many big projects run at once",
+          "why": "The triage chat manages this. I dropped my idea of pausing new projects."
+        },
+        {
+          "id": "needs",
+          "call": "One list of everything that needs you",
+          "why": "The triage chat does this by hand for now. Two other chats are changing the Work board, so I'd wait for them, then show you designs."
+        },
+        {
+          "id": "lessons",
+          "call": "Turning repeated lessons into automatic checks",
+          "why": "Work items for this already exist. I'd use those later, and you'd see each batch first."
+        }
+      ]
+    }
+  ]
+}
