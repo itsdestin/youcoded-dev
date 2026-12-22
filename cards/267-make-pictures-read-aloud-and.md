@@ -1,7 +1,7 @@
 ---
 id: 267
 title: Make pictures, read-aloud and video from a chat
-stage: explore
+stage: merged
 tags: feature, user-interface
 related: 145
 vision: chat.converse.cloud, chat.files.drawer, yours.model.any
