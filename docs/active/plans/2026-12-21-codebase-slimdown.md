@@ -13,7 +13,7 @@ Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `
 3. **One owner per job.** Bridge calls, comment tools, safe file writer, per-chat state, repeated forms and toolbars.
 4. **Stop losing work.** FINDINGS section 3.
 5. **Trim comments** area by area, in commits separate from logic.
-6. **Tests:** build on #865. Add the App.tsx scenario test before touching App.tsx. Port its 39 missing cases first.
+6. **Tests:** this branch lands before the test rebuild (#865; Destin's order). It keeps today's tests plus the ones it adds, App.tsx scenario tests first. #865 then rebuilds on top.
 7. **Split the big files (card #60)**, deleting before moving.
 
 ## Decisions (Destin, 2026-12-21; deck `docs/active/design/2026-12-21-slimdown/`)
@@ -59,12 +59,11 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | One new-chat form, memory editor protection; one set of document comment tools | on the branch, reviewed | |
 | harness-session.ts (4,794 to 2,872 lines) and four modules | on the branch, reviewed | -1,550 |
 | Models, providers and first-run setup | on the branch, reviewed | |
-| Everyday-path tests for App.tsx | on the branch; one being repaired after #877 | |
+| Everyday-path tests for App.tsx | on the branch, all pass | |
 | Sync and conversations | second fix: the undo of a half-finished sync must never lose text | |
 | Home page moved to the private home repo (branch session/home-page), Maple House in its place | on the branch, reviewed | -11,700 |
 | Main-process shell: one launch list for computer and phone, main.ts 2,111 to 850, ipc-handlers.ts 2,703 to 1,362, downloads give up when stalled | on the branch, reviewed | -2,100 |
-| Settings screens (SettingsPanel 2,916 to 161) | in review | |
-| App.tsx; chat-side components | building | |
+| Settings screens (SettingsPanel 2,916 to 161); App.tsx (5,241 to 2,835); chat-side components (SessionStrip 2,940 to 694) | built, in review | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
