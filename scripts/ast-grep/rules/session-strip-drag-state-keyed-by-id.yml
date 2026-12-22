@@ -2,40 +2,72 @@ id: session-strip-drag-state-keyed-by-id
 language: tsx
 severity: error
 message: >-
-  Drag state is keyed by session id, never by index (no dragIdx/overIdx —
-  see drag-order.ts's header). Each pill still carries BOTH data-session-
-  id={s.id} and data-session-idx={idx}: the idx attribute is read from
-  outside the renderer (main.ts torn-off placement, scripts/perf-lab), which
-  fail silently on a rename.
-note: |
-  Invariant source: tests/animation-frame-budget.test.ts (Plan B t6a review fix, 2026-09-16; the TSX half of "keys drag state by session id, never by index").
-files:
-  - "**/src/renderer/components/SessionStrip.tsx"
-  - "**/fixtures/session-strip-drag-state-keyed-by-id.tsx"
+  Drag state is keyed by session id, never by index (no dragIdx/overIdx — see drag-order.ts's header). Each pill still carries BOTH
+  data-session- id={s.id} and data-session-idx={idx}: the idx attribute is read from outside the renderer (main.ts torn-off placement,
+  scripts/perf-lab), which fail silently on a rename.
+files: ['**/src/renderer/components/SessionStrip.tsx', '**/src/renderer/components/header/SessionMenuLists.tsx', '**/fixtures/session-strip-drag-state-keyed-by-id.tsx']
+rule:
+  matches: code-leaf
+  regex: \bdragIdx\b|\boverIdx\b
+  not:
+    has: {regex: \bdragIdx\b|\boverIdx\b}
 utils:
-  # A leaf token of the file as the retired test's `read()` saw it: every
-  # string/template fragment, JSX text, identifier kind and LINE comment.
-  # Block comments are excluded — read() deleted them before matching.
   code-leaf:
     any:
-      - kind: string_fragment
-      - kind: jsx_text
-      - kind: identifier
-      - kind: property_identifier
-      - kind: shorthand_property_identifier
-      - kind: shorthand_property_identifier_pattern
-      - kind: type_identifier
-      - kind: statement_identifier
-      - kind: regex_pattern
-      - all:
-          - kind: comment
-          - not: { regex: "^/\\*" }
+    - {kind: string_fragment}
+    - {kind: jsx_text}
+    - {kind: identifier}
+    - {kind: property_identifier}
+    - {kind: shorthand_property_identifier}
+    - {kind: shorthand_property_identifier_pattern}
+    - {kind: type_identifier}
+    - {kind: statement_identifier}
+    - {kind: regex_pattern}
+    - all:
+      - {kind: comment}
+      - not: {regex: ^/\*}
+---
+id: session-strip-drag-state-keyed-by-id-ts
+language: typescript
+severity: error
+message: >-
+  Drag state is keyed by session id, never by index (no dragIdx/overIdx — see drag-order.ts's header). Each pill still carries BOTH
+  data-session- id={s.id} and data-session-idx={idx}: the idx attribute is read from outside the renderer (main.ts torn-off placement,
+  scripts/perf-lab), which fail silently on a rename.
+files: ['**/src/renderer/components/header/use-pill-drag.ts', '**/src/renderer/components/header/use-pill-packing.ts', '**/src/renderer/components/header/pill-flow.ts',
+  '**/fixtures/session-strip-drag-state-keyed-by-id.ts']
 rule:
+  matches: code-leaf
+  regex: \bdragIdx\b|\boverIdx\b
+  not:
+    has: {regex: \bdragIdx\b|\boverIdx\b}
+utils:
+  code-leaf:
+    any:
+    - {kind: string_fragment}
+    - {kind: identifier}
+    - {kind: property_identifier}
+    - {kind: shorthand_property_identifier}
+    - {kind: shorthand_property_identifier_pattern}
+    - {kind: type_identifier}
+    - {kind: statement_identifier}
+    - {kind: regex_pattern}
+    - all:
+      - {kind: comment}
+      - not: {regex: ^/\*}
+---
+id: session-strip-drag-state-keyed-by-id-strip
+language: tsx
+severity: error
+message: >-
+  Drag state is keyed by session id, never by index (no dragIdx/overIdx — see drag-order.ts's header). Each pill still carries BOTH
+  data-session- id={s.id} and data-session-idx={idx}: the idx attribute is read from outside the renderer (main.ts torn-off placement,
+  scripts/perf-lab), which fail silently on a rename.
+files: ['**/src/renderer/components/SessionStrip.tsx', '**/fixtures/session-strip-empty.tsx']
+rule:
+  kind: program
   any:
-    - matches: code-leaf
-      regex: "\\bdragIdx\\b|\\boverIdx\\b"
-      not: { has: { regex: "\\bdragIdx\\b|\\boverIdx\\b" } }
-    - kind: program
-      any:
-        - not: { has: { stopBy: end, kind: jsx_attribute, regex: "^data-session-id=\\{s\\.id\\}$" } }
-        - not: { has: { stopBy: end, kind: jsx_attribute, regex: "^data-session-idx=\\{idx\\}$" } }
+  - not:
+      has: {stopBy: end, kind: jsx_attribute, regex: '^data-session-id=\{s\.id\}$'}
+  - not:
+      has: {stopBy: end, kind: jsx_attribute, regex: '^data-session-idx=\{idx\}$'}

@@ -15,32 +15,19 @@
 // import-only: the controller wires it into fixture.mjs. Nothing here reads the
 // clock or the entropy pool.
 //
-// THE TWO CONSUMERS (both must accept every line we write)
-// -------------------------------------------------------
-// 1. session-browser.ts `loadHistory()` (src/main/session-browser.ts:660-721) —
-//    the session-list preview + the rig's `ipcAllMs` metric. It is BRUTALLY
-//    narrow: it keeps only
-//      user      → has `uuid`, has `promptId`, NOT `isMeta`, non-empty text
-//      assistant → `message.stop_reason === 'end_turn'`, non-empty `text` blocks
-//    It drops `tool_use` and `tool_result` blocks entirely
-//    (session-browser.ts:702, :714 both filter `b.type === 'text'`).
-//
-// 2. transcript-watcher.ts `parseTranscriptLine()` (src/main/transcript-watcher.ts:18)
-//    — the RESUME path, which is what `resumeStableMs` measures. This one does
-//    render tool cards and diffs. Its rules differ from loadHistory's in ways
-//    that matter here (see the per-shape notes below).
+// THE CONSUMER (it must accept every line we write)
+// --------------------------------------------------
+// transcript-watcher.ts `parseTranscriptLine()`, which the resume path pages the
+// file through (transcript-page.ts) and `resumeStableMs` therefore measures. It
+// renders tool cards and diffs.
 //
 // THE INVARIANT THE RIG DEPENDS ON
 // --------------------------------
-// scenario-history.mjs:184 asserts `loadHistory(all).length === 2 * turns` and
-// aborts the whole run if it disagrees. So EVERY turn this module emits
-// contributes EXACTLY TWO loadHistory-visible messages — one user prompt and one
-// final `end_turn` assistant message — no matter how many intermediate tool
-// lines it writes. Intermediate lines are invisible to loadHistory by
-// construction (assistant tool turns carry `stop_reason: 'tool_use'`; tool_result
-// user lines carry no `promptId`), which is also exactly how real Claude Code
-// JSONL behaves. `messagesPerTurn` below is that count, exported so the
-// controller never has to re-derive it.
+// scenario-history.mjs aborts the run unless the app reads exactly one user
+// prompt and one completed turn per generated turn, however many tool lines a
+// turn writes: tool turns carry `stop_reason: 'tool_use'` (no turn-complete) and
+// tool_result user lines carry no `promptId` (no user message), as real Claude
+// Code JSONL does. `messagesPerTurn` is that count of 2.
 
 // WHAT ACTUALLY MAKES A TRANSCRIPT EXPENSIVE TO RENDER (measured from the code)
 // ----------------------------------------------------------------------------
@@ -104,8 +91,8 @@
 //     memo saves nothing and the full cost above is paid for all N turns at once.
 //     => That is the freeze the rig is trying to size.
 
-/** loadHistory-visible messages produced per turn. See the note above — the rig
- *  asserts on this, so it is a contract, not a coincidence. */
+/** Conversation messages (prompt + final answer) per turn. The rig asserts on
+ *  this (see above), so it is a contract, not a coincidence. */
 export const messagesPerTurn = 2;
 
 // ---------------------------------------------------------------------------
@@ -623,17 +610,12 @@ function kindForIndex(seed, index) {
  * Block shapes, and the code that proves each one survives:
  *
  *  { type: 'text', text }
- *      loadHistory keeps it (session-browser.ts:714 filters `b.type === 'text'`
- *      and reads `b.text`). transcript-watcher emits `assistant-text`
- *      (transcript-watcher.ts:156-166), skipping the block if the text is empty
- *      after `stripSystemTags` — so `text` is never blank here.
+ *      transcript-watcher emits `assistant-text`, skipping the block if the text is
+ *      empty after `stripSystemTags` — so `text` is never blank here.
  *
  *  { type: 'tool_use', id, name, input }
  *      transcript-watcher.ts:169-186 reads exactly `block.id` -> toolUseId,
- *      `block.name` -> toolName, `block.input` -> toolInput. loadHistory DROPS
- *      this block (it is not `type: 'text'`), which is why a tool turn also
- *      carries a text block and why tool turns are not counted as history
- *      messages.
+ *      `block.name` -> toolName, `block.input` -> toolInput.
  *
  * Callers who want the matching tool_result use `toolResultContentBlocks()`
  * below — in Claude Code JSONL a tool_result is NOT an assistant block, it comes
@@ -653,10 +635,8 @@ export function assistantContentBlocks(kind, seed) {
 
     case 'code': {
       // Intro prose, one or two fenced blocks, closing prose. WHY put the code
-      // in the ASSISTANT TEXT rather than in a tool result: loadHistory only
-      // ever returns text blocks, so code in a tool result would leave the
-      // `ipcAllMs` / session-preview path measuring plain prose. Code in the
-      // answer makes BOTH measured paths pay realistic cost.
+      // in the ASSISTANT TEXT rather than in a tool result: tool results are
+      // collapsed and cost almost nothing on resume (note 3 above).
       const blocks = [];
       const parts = [markdownProse(rng), fencedCode(rng)];
       if (rng() < 0.35) {
@@ -790,9 +770,7 @@ function grepHits(rng, n) {
  *   block.content      -> extractToolResultContent (:91, string | text-block array)
  *   block.is_error     -> event.data.isError, default false (:92)
  * This scan runs BEFORE the `promptId` gate at :103, which is why a tool_result
- * line legitimately has no promptId — and why loadHistory (which REQUIRES
- * promptId, session-browser.ts:696) drops it. That asymmetry is what keeps the
- * per-turn history count at exactly 2 while the resume path still renders cards.
+ * line legitimately has no promptId, and so is not counted as a user message.
  */
 export function toolResultContentBlocks(toolUseIdValue, resultText, { isError = false } = {}) {
   return [{ type: 'tool_result', tool_use_id: toolUseIdValue, content: resultText, is_error: isError }];
@@ -839,11 +817,9 @@ function envelope(sessionId, cwd, iso) {
  *   4. final assistant answer, `stop_reason: 'end_turn'`            [history: +1]
  *
  * WHY step 2 uses stop_reason 'tool_use': that is what real CC writes, AND it is
- * load-bearing twice over — loadHistory only keeps `end_turn` assistant lines
- * (session-browser.ts:707), and transcript-watcher only fires `turn-complete`
- * when `stop_reason && stop_reason !== 'tool_use'` (transcript-watcher.ts:219).
- * Getting this wrong would both break the rig's 2x-turns assertion and make the
- * app think every tool call ended a turn.
+ * load-bearing: transcript-watcher only fires `turn-complete` when
+ * `stop_reason && stop_reason !== 'tool_use'`. Getting this wrong would break the
+ * rig's turn count and make the app think every tool call ended a turn.
  *
  * @param {object} args
  * @param {number} args.index         0-based turn number
@@ -934,7 +910,7 @@ export function realisticTurn({ index, seed, cwd, sessionId, parentUuid = null, 
     const resultLine = {
       type: 'user', uuid: resultUuid, parentUuid: parent,
       // NO promptId on purpose — see toolResultContentBlocks()'s note. Real CC
-      // omits it here too, and it is what keeps loadHistory's count at 2/turn.
+      // omits it here too, and it is what keeps the count at one user message per turn.
       ...envelope(sessionId, cwd, iso(6000)),
       message: { role: 'user', content: toolResultContentBlocks(tid, resultText) },
     };

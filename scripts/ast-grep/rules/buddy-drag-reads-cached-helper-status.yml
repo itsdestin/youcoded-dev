@@ -16,7 +16,7 @@ note: |
   and any comments inside it); a whole-file branch fires when the property
   is gone (the retired slice then read nothing and failed).
 files:
-  - "**/src/main/main.ts"
+  - "**/src/main/buddy-boot.ts"
   - "**/fixtures/buddy-drag-reads-cached-helper-status.ts"
 rule:
   any:

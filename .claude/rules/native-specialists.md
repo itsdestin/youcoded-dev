@@ -16,7 +16,7 @@ verify:
   - path: youcoded/desktop/src/main/harness/specialists/delegation-ledger.ts
     contains: "A CLAIM IS A LEASE"
   - path: youcoded/desktop/src/main/harness/specialists/child-ask-router.ts
-    contains: "No timeout options"
+    contains: "wait with no time limit"
   - path: youcoded/desktop/src/main/harness/specialists/delegation-ledger.ts
     contains: "private async mutate"
   - path: youcoded/desktop/src/main/harness/specialists/catalog.ts

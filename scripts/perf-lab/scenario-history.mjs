@@ -1,14 +1,9 @@
 // scripts/perf-lab/scenario-history.mjs — how long does a conversation's history
 // take to come back?
 //
-// WHY this module exists: "history reload feels slow" has TWO possible causes and
-// they live in different files. This scenario separates them with numbers:
-//   * ipcLast10Ms / ipcAllMs  — main-process cost: read the .jsonl off disk, parse
-//     it, ship the messages over IPC (session-browser.ts → ipc-handlers.ts).
-//   * resumeFirstMessageMs / resumeStableMs — renderer cost: how long until the
-//     first bubble is on screen, and until the timeline stops growing (ChatView.tsx).
-// A big ipcAllMs with a small resumeStableMs means optimize the main process; the
-// reverse means optimize the renderer. Reporting one number would hide which.
+// The two clocks are what a person waits for after resuming: resumeFirstMessageMs
+// (first bubble on screen) and resumeStableMs (the timeline stops growing). Before
+// them, the transcript is paged through untimed to prove the app reads all of it.
 //
 // Each size is measured `repeats` times inside ONE app boot (a few seconds each),
 // because compare.mjs judges a change against the run-to-run SPREAD — a single
@@ -56,7 +51,6 @@ export const MESSAGE_COUNT_EXPR =
 
 /** The fields compare.mjs may take a median of. Everything else on a run is diagnostics. */
 export const NUMERIC_KEYS = [
-  'ipcLast10Ms', 'ipcAllMs', 'ipcAllCount',
   'resumeFirstMessageMs', 'resumeStableMs', 'resumeMessageCount',
 ];
 
@@ -134,8 +128,6 @@ export const MEASURES = {
     'three sizes: small, medium, huge',
   ],
   clocks: {
-    ipcLast10Ms: 'the loadHistory IPC call for the last 10 messages',
-    ipcAllMs: 'the loadHistory IPC call for the whole transcript',
     resumeStableMs: 'resume -> the rendered entry count stops changing',
   },
   blindTo: [
@@ -208,62 +200,55 @@ async function measureOnce(app, fixture, size, rep) {
   if (!t) throw new Error(`fixture has no '${size}' transcript (has: ${Object.keys(fixture.transcripts).join(', ')})`);
   const warnings = [];
 
-  // ---- 1. IPC/disk cost -----------------------------------------------------
-  // Both calls are timed with performance.now() INSIDE the page, so the number is
-  // the renderer's real await time and excludes our own CDP round-trip.
-  //
-  // Note on what these two actually compare: loadHistory (session-browser.ts:660)
-  // has no partial-read fast path — it reads and parses the WHOLE file either way
-  // and only then does `messages.slice(-count)`. So ipcLast10Ms is not a cheap tail
-  // read; the delta between the two is dominated by IPC serialization of 2×turns
-  // messages vs 10. Also: repeats 2..N read a file the OS page cache is already
-  // holding, so these are warm-cache costs by construction.
-  //
-  // The literal `0` for count is intentional even though preload.ts:392 rewrites it
-  // to `count || 10` — `all: true` makes count irrelevant, and 0 says "everything".
-  const ipc = await withTimeout(app.cdp.evaluate(`(async () => {
+  // ---- 1. Read the whole transcript through the app --------------------------
+  // WHY: the screen shows only the newest page, so it cannot prove the app reads
+  // this file in full. Page back to the start and count. A baseline build without
+  // paging answers through loadHistory instead. Untimed.
+  const load = await withTimeout(app.cdp.evaluate(`(async () => {
     try {
-      const t0 = performance.now();
-      const last = await window.claude.session.loadHistory(${JSON.stringify(t.sessionId)}, ${JSON.stringify(t.slug)}, 10, false);
-      const t1 = performance.now();
-      const all = await window.claude.session.loadHistory(${JSON.stringify(t.sessionId)}, ${JSON.stringify(t.slug)}, 0, true);
-      const t2 = performance.now();
-      return { ok: true, ipcLast10Ms: Math.round(t1 - t0), ipcAllMs: Math.round(t2 - t1), ipcAllCount: all.length, last10: last.length };
+      const id = ${JSON.stringify(t.sessionId)}, slug = ${JSON.stringify(t.slug)};
+      let prompts = 0, answers = 0;
+      if (window.claude.detach?.requestTranscriptPage) {
+        let cursor = null;
+        do {
+          const page = await window.claude.detach.requestTranscriptPage({ sessionId: id, claudeSessionId: id, projectSlug: slug, beforeCursor: cursor, toEnd: true });
+          if (!page || page.unresolved) return { ok: false, error: 'requestTranscriptPage could not find the transcript' };
+          for (const ev of page.events) {
+            if (ev.type === 'user-message') prompts++;
+            else if (ev.type === 'turn-complete') answers++;
+          }
+          if (page.hasMore && (!page.cursor || (cursor && page.cursor.offset >= cursor.offset))) {
+            return { ok: false, error: 'requestTranscriptPage did not move back a page' };
+          }
+          cursor = page.hasMore ? page.cursor : null;
+        } while (cursor);
+      } else if (window.claude.session.loadHistory) {
+        for (const m of await window.claude.session.loadHistory(id, slug, 0, true)) {
+          if (m.role === 'user') prompts++; else answers++;
+        }
+      } else {
+        return { ok: false, error: 'this build has neither requestTranscriptPage nor loadHistory' };
+      }
+      return { ok: true, prompts, answers };
     } catch (e) {
       return { ok: false, error: (e && e.message) ? e.message : String(e) };
     }
-  })()`), 120000, `loadHistory(${size})`);
+  })()`), 120000, `transcript read (${size})`);
 
-  if (!ipc.ok) {
+  if (!load.ok) {
     // Report what the app itself said — never a guessed cause.
-    throw new Error(`loadHistory failed for '${size}' (sessionId=${t.sessionId}, slug=${t.slug}): ${ipc.error}`);
+    throw new Error(`reading the transcript failed for '${size}' (sessionId=${t.sessionId}, slug=${t.slug}): ${load.error}`);
   }
 
   // ---- 2. Assert the app and the fixture agree about this transcript --------
-  // WHY assert at all: if these disagree, the app is reading a different (or partly
-  // rejected) file and EVERY downstream number is measuring the wrong thing. Better
-  // to stop with both numbers on screen than to publish a quietly wrong count.
-  //
-  // The relationship is exactly 2 × turns. fixture.mjs's transcriptLines writes two
-  // JSONL lines per turn — a user line with `promptId`, `isMeta:false` and non-empty
-  // string content, and an assistant line with `stop_reason:'end_turn'` and one
-  // non-empty text block — and those are precisely the two shapes loadHistory keeps
-  // (session-browser.ts:686-720). Nothing merges: dedup is by `uuid` and every uuid
-  // is a fresh randomUUID, so no line is collapsed into another.
-  const expectedAll = 2 * t.turns;
-  if (ipc.ipcAllCount !== expectedAll) {
+  // If these disagree, the app is reading a different or partly rejected file and
+  // every number below measures the wrong thing. Each fixture turn is one prompt
+  // and one final answer.
+  if (load.prompts !== t.turns || load.answers !== t.turns) {
     throw new Error(
-      `history size mismatch for '${size}': loadHistory(all) returned ${ipc.ipcAllCount} messages, ` +
-      `fixture wrote ${t.turns} turns = ${expectedAll} messages (${t.slug}/${t.sessionId}.jsonl). ` +
-      `The app and the fixture disagree about this transcript, so no number from this run is trustworthy.`,
-    );
-  }
-  // count=10 returns slice(-10), so a short transcript legitimately returns fewer.
-  const expectedLast10 = Math.min(10, expectedAll);
-  if (ipc.last10 !== expectedLast10) {
-    throw new Error(
-      `loadHistory(count=10) returned ${ipc.last10} messages for '${size}', expected ${expectedLast10} — ` +
-      `the fixture's line shape or project slug does not match what session-browser.ts accepts.`,
+      `history size mismatch for '${size}': the app read ${load.prompts} prompts and ${load.answers} answers, ` +
+      `fixture wrote ${t.turns} turns (${t.slug}/${t.sessionId}.jsonl). ` +
+      `No number from this run is trustworthy.`,
     );
   }
 
@@ -413,9 +398,6 @@ async function measureOnce(app, fixture, size, rep) {
   }
 
   return {
-    ipcLast10Ms: ipc.ipcLast10Ms,
-    ipcAllMs: ipc.ipcAllMs,
-    ipcAllCount: ipc.ipcAllCount,
     resumeFirstMessageMs: watch.firstMs,
     resumeStableMs: watch.stableMs,
     resumeMessageCount: watch.count,

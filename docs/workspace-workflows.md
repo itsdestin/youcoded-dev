@@ -243,17 +243,6 @@ See `docs/build-and-release.md` for full build order, release flows, and version
 
 Why offer at all: four live rounds found **nine** real defects that 4,500 passing tests did not — Bash returning 27,966 chars from one command, Grep reporting a 500-match cap as a true total, Glob treating `{ts,kt}` as literal text, a provider 402 rendered as `[object Object]`. Unit tests here drive scripted fake models; only a real model spending a real turn exercises the judgment these tools are built for. Rule: `.claude/rules/harness-evaluator.md` (auto-loads on `harness/tools/**` too).
 
-### Measuring prompt-cache reuse (Luna rig)
-
-When a change could move how much input a provider serves from cache (request headers, prompt
-order, history rebuild, compaction, resume), measure it on real ChatGPT-plan requests with
-`scripts/luna/` — the harness evaluator grades behaviour through OpenRouter and cannot see the
-ChatGPT backend's cache. It spends plan quota: ask Destin, state the request cap, and alternate
-client order across rounds. Pick the runner by question (plain turns, tool loops, or restart +
-compaction); read `scripts/luna/README.md` for the isolation model before the first run.
-Deterministic prompt shape stays pinned by unit tests (`prompt-assembly.test.ts`,
-`prompt-cache.test.ts`, `chatgpt-model.test.ts`), not by the rig.
-
 ## Morning report
 
 Runs on GitHub, not on any computer: `.github/workflows/morning-report.yml`, daily about 13:30 UTC (6:30 a.m. Arizona), or on demand from the Actions tab. `scripts/morning-report.mjs` reads each repo's scheduled workflows from GitHub (one `event=schedule` query per workflow, so pull-request runs cannot hide a daily check), then runs the doc check (`audit-anchors.mjs`) and the cards check. The full report is the run's summary page. A separate job sends the phone message (counts only, high priority when red or when the report could not run) using the `NTFY_TOPIC` secret. A red finding does not fail the run: each failed check already emailed the owner from its own run. Only a crash of the report, or a phone message that could not be sent (such as a missing `NTFY_TOPIC` secret), fails it. Any check that cannot run is yellow, never green; the doc check says when it skipped anchors into the private repo. The default token cannot read private repos: `youcoded-admin` shows yellow "could not check" until the workflow is given a token that can. Device-only things (unsaved work, disk, shared checkouts) are deliberately not here; session start covers them. Try it locally without sending anything: `node scripts/morning-report.mjs`.

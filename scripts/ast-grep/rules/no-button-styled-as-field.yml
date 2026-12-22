@@ -22,8 +22,8 @@ note: |
   DELIBERATE DIFFERENCE: the raw scan's "nearest `<`" was fooled by an
   earlier attribute holding a `<` (`icon={<X/>}` or `a < b`) and then missed
   the button; here the attribute's own tag is used.
-  SCOPING mirrors tests/helpers/guard-scope.ts's inScopeFiles(), as in
-  no-hand-rolled-setting-row (see its note for the subdirectory list).
+  SCOPING mirrors tests/helpers/guard-scope.ts's inScopeFiles(). `*` crosses
+  `/` here, so every other components/ subdirectory is listed under ignores:.
 files:
   - "**/src/renderer/App.tsx"
   - "**/src/renderer/components/*.tsx"

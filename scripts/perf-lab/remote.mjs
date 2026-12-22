@@ -198,7 +198,6 @@ R=${R}
 cd "$R/builds/${side}/desktop"
 # A separate clone with its own node_modules: nothing is shared with the desktop's own checkout.
 nice -n 10 npm ci --no-audit --no-fund
-nice -n 10 node scripts/generate-preload-channels.mjs
 # A hung install or build fails after an hour instead of holding the run forever (review 2026-11-30).
 timeout 3600 nice -n 10 node "$R/ws/scripts/perf-lab/build.mjs" "$R/builds/${side}" > "$R/out/build-${side}.json"
 test -x "$R/builds/${side}/desktop/release/linux-unpacked/youcoded"

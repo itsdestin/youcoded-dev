@@ -138,7 +138,7 @@ export async function buildApp(checkout = join(ROOT, 'worktrees', 'perf-lab'), {
   checkSpace(desktop, { additionalBytes: 2 * 1024 ** 3 });
   const t0 = Date.now();
   const node = (js, step) => exec('node', ['-e', js], desktop, step);
-  await exec('npx', ['tsc'], desktop, 'tsc');
+  await exec('npm', ['run', 'build:main'], desktop, 'build:main');
   await node("require('fs').cpSync('src/main/pty-worker.js','dist/main/pty-worker.js')", 'copy pty-worker.js');
   await node("require('fs').mkdirSync('dist/renderer/data',{recursive:true})", 'mkdir dist/renderer/data');
   await node("require('fs').cpSync('src/renderer/data/skill-registry.json','dist/renderer/data/skill-registry.json')", 'copy skill-registry.json');

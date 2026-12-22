@@ -132,15 +132,13 @@ function prose(seed, words) {
 /**
  * One JSONL line per message, in the exact shape session-browser.ts keeps.
  *
- * Verified against loadHistory (session-browser.ts:660-721) — it keeps a line
- * ONLY if it has `uuid` and `type` of 'user'/'assistant', plus:
+ * The parser (transcript-watcher.ts parseTranscriptLine) needs `uuid` and `type`, plus:
  *   user      → `message` present, NOT `isMeta`, HAS `promptId`, non-empty text
  *   assistant → `message.stop_reason === 'end_turn'` and non-empty text blocks
- * Anything else is silently dropped, which would make a history measurement read
- * zero messages. The same gate re-appears in readSessionTranscriptMeta
- * (session-browser.ts:322-347) for the session-list title, which additionally
- * skips a first prompt whose text starts with '<' — hence the "Turn N:" prefix.
- * `message.model` on the assistant line is what that scan reports as lastUsedModel.
+ * Anything else would not count, and a history run would abort. The session-list
+ * title scan (readSessionTranscriptMeta) additionally skips a first prompt whose
+ * text starts with '<' — hence the "Turn N:" prefix. `message.model` on the
+ * assistant line is what that scan reports as lastUsedModel.
  */
 export function transcriptLines({ sessionId, cwd, turns, startedAt }) {
   const lines = [];
@@ -264,14 +262,11 @@ const CONTENT_MODES = ['realistic', 'plain'];
 /**
  * The JSONL body for one transcript, in whichever content mode was asked for.
  *
- * THE INVARIANT THIS MUST HOLD: scenario-history.mjs:184 aborts the whole run
- * unless `loadHistory(all).length === 2 * turns`. Both modes hold it — plain
- * writes exactly 2 history-visible lines per turn, and realistic writes 2
- * history-visible lines plus tool lines that loadHistory drops by construction
- * (its tool-call assistant line carries stop_reason 'tool_use', its tool_result
- * user line carries no promptId; loadHistory requires 'end_turn' and a
- * promptId respectively). `messagesPerTurn` is content.mjs's exported name for
- * that 2.
+ * THE INVARIANT THIS MUST HOLD: scenario-history.mjs aborts the run unless the
+ * app reads one user prompt and one completed turn per turn. Both modes hold it —
+ * realistic content's extra tool lines add neither (its tool-call assistant line
+ * carries stop_reason 'tool_use', its tool_result user line no promptId).
+ * `messagesPerTurn` is content.mjs's exported name for the resulting 2.
  */
 export function transcriptBody({ content = 'realistic', sessionId, cwd, turns, startedAt, seed = CONTENT_SEED }) {
   // Throw rather than fall back: a typo'd mode must not silently produce the

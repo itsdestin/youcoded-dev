@@ -23,8 +23,8 @@ thin shell. **Full context: `youcoded/docs/android-runtime.md` — read before n
   phone bugs lived (deleted 2026-10-14).
 - **A new phone-only page call** is a type in BOTH `invokeAndroidHost(...)` (shim) and `HostJsBridge.TYPES` + its
   `when` arm. **Guard:** `desktop/tests/android-host-channels.test.ts`.
-- **`headless-boot.ts` mirrors `main.ts`'s backend half.** A service main.ts starts that a phone should have
-  belongs in both. **Guard:** none — candidate.
+- **A launch step the phone needs too goes in `launch-chores.ts`,** which `main.ts` and `headless-boot.ts` both run.
+  **Guard:** `desktop/tests/launch-chores.test.ts` (order).
 
 ## Bundled programs (`app/runtime/`)
 - **Every executable ships as `jniLibs/arm64-v8a/lib<name>.so`** (Android executes nothing in the data folder). A new
