@@ -254,3 +254,13 @@ Source: deck `mesh-sync.remote` (answers file `mesh-sync.remote.answers.json`). 
 - **Skipped:** the "how do you picture it" box. [Q-8]
 - **Known building facts for later** (from the research on 2026-12-19): a visit today lists only the one computer's own chats, because every Mesh chat action (list, open, type, continue) is refused to a browser (`desktop/src/main/ipc/mesh.ts` 86-101) and delivery of other-device chats is addressed to a window (`mesh-remote-chats.ts` 606), which a browser lacks.
 - **Pi Office row (c4) withdrawn, 2026-12-20.** He was confused by "ships without Office"; in chat he asked why a Pi could not edit Word files at all. The claim "no ARM converter exists" is unverified (the upstream office suite is believed to ship ARM builds). Not asked again: before the Raspberry Pi build phase, check whether our converter can be built for Linux ARM; if yes the Pi gets the editor like every other computer, if no bring the finding back to him then.
+
+## 17. Simplifying before the merge (deck answered 2026-12-22)
+Source: `mesh-sync.simplify.answers.json`. The plan is `docs/active/reviews/2026-12-22-mesh-simplicity/SUMMARY.md`.
+- **Rebuild how a chat moves, before merging.** First debate the design with Gemini Neon through the Antigravity CLI: "to ensure we have the simplest, most reliable, most robust design before we start building." [Q-1]
+- **Phones keep every chat in the first release.** SUPERSEDES "phones keep recent chats"; a space-saving choice comes later with its own screen. [Q-4 "all"]
+- **A chat's second version: wait.** Kept on disk, no screen yet. [Q-5 "wait"]
+- **Delete a chat everywhere: right after the first release.** [Q-6 "after"]
+- **Syncing directly over home wifi: IN the first release.** Against the recommendation; the three-route choice stands. [Q-7 "now"]
+- **No paid outside security check** ("we don't really have the funding for that"). Claude Opus and Gemini Neon (Antigravity CLI) each review it independently instead. [Q-8]
+- **OPEN:** which device joins which when pairing, and how a left-behind device comes along. He was confused by both and asked for examples. [Q-2, Q-3]

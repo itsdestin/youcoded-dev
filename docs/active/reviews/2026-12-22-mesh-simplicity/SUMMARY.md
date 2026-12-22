@@ -17,8 +17,8 @@ Five independent reviews of app commit `3104807a6` (`moves`, `store`, `files`, `
 | 5 | Joining two groups of devices | Finish or drop | devices 1, glue 1 | yes |
 | 6 | Connect history repair; flags into records; records and Pages sync right after first pairing | Fix | files 1, 2, bug 4 | no |
 | 7 | Stuck syncing said on screen; second copies reachable | Finish | store C, D | second copies: yes |
-| 8 | Delete what nothing reaches: extras, parked writes, arbiter, local meeting, old keeper marker, QR pairing mode, continue-in-new-chat, older-build allowances, main-versions writer; move test-only code out | Delete | all | no |
-| 9 | Let old chats leave a device; start over; same-wifi path; delete everywhere | Delete / park / build | store 1, 4; devices 2; moves 5 | yes |
+| 8 | Delete what nothing reaches: parked writes, (NOT extras, and NOT arbiter or local meeting until the home-wifi work says so), old keeper marker, QR pairing mode, continue-in-new-chat, older-build allowances, main-versions writer; move test-only code out | Delete | all | no |
+| 9 | Answered 2026-12-22: letting old chats leave a device is DELETED; same-wifi path is FINISHED and ships in release 1; delete everywhere comes right after it; start over still to raise | Delete / build | store 1, 4; devices 2; moves 5 | answered |
 | 10 | Permission mode inside the hand-over entry; one membership value; relay attached without a restart; split service.ts by owner | Simplify | files 3; devices 4, 5; glue 2 | no |
 | 11 | Catch up with the code cleanup once it lands, then the joins (tab replaced, forwarding, send gate, one status) | Simplify | glue 4, 5 | no |
 
