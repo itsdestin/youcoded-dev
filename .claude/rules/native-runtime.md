@@ -14,9 +14,9 @@ verify:
   - test: youcoded/desktop/tests/harness-compaction.test.ts
   - test: youcoded/desktop/tests/native-switch-model.test.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
-  - path: youcoded/desktop/src/main/harness/harness-session.ts
+  - path: youcoded/desktop/src/main/harness/step-stream.ts
     contains: "sawFirstChunk .. this.turnEverParked. && !willRetry"
-  - path: youcoded/desktop/src/main/harness/harness-session.ts
+  - path: youcoded/desktop/src/main/harness/step-stream.ts
     contains: "const willRetry = !emittedAny && isFirstAttempt"
   - path: youcoded/desktop/src/main/harness/session-store.ts
     contains: "dropPart"
