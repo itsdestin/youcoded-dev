@@ -63,7 +63,9 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Sync and conversations | second fix: the undo of a half-finished sync must never lose text | |
 | Home page moved to the private home repo (branch session/home-page), Maple House in its place | on the branch, reviewed | -11,700 |
 | Main-process shell: one launch list for computer and phone, main.ts 2,111 to 850, ipc-handlers.ts 2,703 to 1,362, downloads give up when stalled | on the branch, reviewed | -2,100 |
-| Settings screens (SettingsPanel 2,916 to 161); App.tsx (5,241 to 2,835); chat-side components (SessionStrip 2,940 to 694) | built, in review | |
+| Settings screens (SettingsPanel 2,916 to 160); App.tsx (5,241 to 2,831) | on the branch | one list of settings for every device; code-shape rules 190 to 163 |
+| Chat-side components (SessionStrip 2,940 to 694); sync; build and phones; own agent runtime | built, in review | the undo of an interrupted sync was dropped: it lost text three times in review. Needs its own project |
+| Chat state and workbench; rest of the main process | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).

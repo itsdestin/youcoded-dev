@@ -3,7 +3,7 @@ language: tsx
 severity: error
 message: >-
   ThemeScreen renders <SettingsExplainer> inside a Dialog it does not own, so
-  its showInfo flag must be LIFTED — taken as a prop from SettingsPanel, which
+  its showInfo flag must be LIFTED — taken as a prop from AppearanceSettings, which
   wires the Dialog's onBack. Without it, the Appearance explainer is a view you
   cannot back out of.
 note: |

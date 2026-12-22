@@ -121,13 +121,13 @@ Four files are too big to read whole, so search them by symbol: `youcoded/deskto
 | resume browser and conversation preview | `youcoded/desktop/src/renderer/components/ResumeBrowser.tsx` (a card that reads new state adds it to `rowDeps`), `youcoded/desktop/src/renderer/components/SessionPreviewPane.tsx`, `youcoded/desktop/src/renderer/components/PreviewTimeline.tsx` (must mirror ChatView's timeline), `youcoded/desktop/src/main/chatsearch-index/refs-service.ts` |
 | Welcome back and the quit warning | `youcoded/desktop/src/main/welcome-back-store.ts` (a session is untracked only by its own close, a declined quit, a handoff or a failed resume, never in `destroySession`), `youcoded/desktop/src/main/close-request-manager.ts`, `youcoded/desktop/src/renderer/components/QuitSessionsPrompt.tsx` |
 | what a new or resumed conversation launches on | `youcoded/desktop/src/shared/session-create-args.ts`, `youcoded/desktop/src/renderer/state/resume-lease-gate.ts` (use these; never hand-copy) |
-| Settings | `youcoded/desktop/src/renderer/components/SettingsPanel.tsx` |
+| Settings | `youcoded/desktop/src/renderer/components/SettingsPanel.tsx` (the drawer), `youcoded/desktop/src/renderer/components/SettingsBody.tsx` (every row, on every device); each row's popup is its own file |
 | Help & feedback, report a bug, contribute | `youcoded/desktop/src/renderer/components/HelpPopup.tsx`, `youcoded/desktop/src/renderer/components/development/ReportDesign.tsx`, `youcoded/desktop/src/renderer/components/development/ContributionDesign.tsx`, `youcoded/desktop/src/main/dev-tools.ts` |
 | Assistant settings and its pages | `youcoded/desktop/src/renderer/components/assistant-settings/AssistantSettings.tsx`, `youcoded/desktop/src/renderer/components/assistant-settings/pages.tsx` |
 | greyed model rows and why | `youcoded/desktop/src/renderer/components/model/availability.ts` |
 | themes screen; Appearance layout choices | `youcoded/desktop/src/renderer/components/ThemeScreen.tsx`, `youcoded/desktop/src/renderer/themes/look-overrides.ts`, `youcoded/desktop/src/renderer/components/appearance/LookSettings.tsx`, `youcoded/desktop/src/renderer/state/theme-context.tsx`, `youcoded/desktop/src/main/ipc/appearance.ts` |
 | model picker | `youcoded/desktop/src/renderer/components/model/ModelPicker.tsx` |
-| local models screen and engine card | `youcoded/desktop/src/renderer/components/LocalModelsSection.tsx`, `youcoded/desktop/src/renderer/components/EngineCard.tsx` |
+| local models screen and engine card | `youcoded/desktop/src/renderer/components/LocalModelsSection.tsx`, `youcoded/desktop/src/renderer/components/LocalModelBrowser.tsx`, `youcoded/desktop/src/renderer/components/LocalModelRow.tsx`, `youcoded/desktop/src/renderer/components/EngineCard.tsx` |
 | file/artifact panel | `youcoded/desktop/src/renderer/components/artifact-views/ActiveArtifactView.tsx` |
 | projects page and context editor | `youcoded/desktop/src/renderer/components/project-view/` |
 | marketplace screen | `youcoded/desktop/src/renderer/components/marketplace/` |
