@@ -2565,7 +2565,7 @@
         }
       ],
       "gallery": true,
-      "reopened": "The voice setting row still named the Remove voice button you had removed."
+      "resolved": "You accepted this on 2026-12-22; nothing on it has changed since."
     },
     {
       "id": "PA-behind",
@@ -2712,8 +2712,8 @@
         },
         {
           "id": "c12",
-          "call": "The YouCoded basic voice is English only: a download of about 75 MB with eight voices (four men, four women).",
-          "why": "You picked all eight Kitten voices after hearing them; the earlier no-AI voices were too hard to understand.",
+          "call": "The YouCoded basic voice speaks eight languages. English is about 64 MB; Spanish, French, German, Italian, Portuguese, Russian and Hindi are about 20 MB each, downloaded only when wanted. The app picks the language from the message.",
+          "why": "You asked for more languages here, and said choosing the language automatically is fine. If the app cannot tell, your own voice reads the message.",
           "built": "adjusted"
         },
         {
@@ -2808,8 +2808,8 @@
         },
         {
           "id": "c28",
-          "call": "Most cloud voices ignore the talking speed.",
-          "why": "Only some OpenAI voices accept a speed; the others read at their own pace.",
+          "call": "The talking speed slider is hidden for a cloud voice that cannot change speed.",
+          "why": "You asked for this here: it looked like it did something and silently did not.",
           "built": "adjusted"
         },
         {
@@ -2850,7 +2850,7 @@
         }
       ],
       "list": "changed-while-building",
-      "reopened": "You accepted this list earlier; the new and changed rows cover the voices, the speed, recordings, the red dot, Antigravity and the iPhone."
+      "reopened": "The two rows you asked to change are done: more languages for the basic voice, and no speed slider where it does nothing."
     },
     {
       "id": "WA-choices",
@@ -3058,7 +3058,7 @@
         }
       ],
       "list": "found-in-review",
-      "reopened": "You accepted this list in round 18; rows f14-f17 are new, found in the latest review."
+      "resolved": "You accepted this on 2026-12-22; nothing on it has changed since."
     },
     {
       "id": "PA-decide",
