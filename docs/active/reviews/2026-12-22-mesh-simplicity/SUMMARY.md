@@ -25,6 +25,14 @@ Five independent reviews of app commit `3104807a6` (`moves`, `store`, `files`, `
 **After release:** one project repository instead of two; one file transfer; dropping two-way GitHub sync; the high-water file.
 **Before release:** an outside review of the pairing and message formats (Destin decides; may cost money).
 
+## Corrections after checking the facts (2026-12-22)
+- **Missed by all five reviews:** helpers' working records, long saved results, plans and to-do lists don't travel with a chat, though DECISIONS says helpers' transcripts must. New step **4b: build it**, before step 8. Step 8 must NOT delete the store's "extras" until that is designed: it may be their home.
+- `setRelayHolding` stays: Destin chose the server's holding of chats "with a switch"; the switch has no button yet. Raise it with him.
+- "Start this chat over": approved, no button. Raise it with him before deleting (step 9).
+- The super-host is reached through our server, not by a separate route.
+- Changes that apply with the Mesh off (glue 6) could be released separately. His call; ask when the catch-up is planned.
+- Questions for Destin: `design/2026-11-07-mesh-sync/mesh-sync.simplify.json`.
+
 ## Rules for the work
 - Public names used outside `mesh/` stay as they are until step 11.
 - The random move simulator (movefix2) is the safety net for 1 to 3 and must exist first. Every past failure in moves.md's table stays a test.
