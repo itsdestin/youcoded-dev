@@ -49,7 +49,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Shorter map (13,800 to 3,150 words), 15 rules, session-start report (45 KB to 2 KB) | on the branch, reviewed | -780 |
 | Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
 | Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice; the notice is not shown yet | +580 |
-| Home details (own branch, youcoded #880) | final checks running; merging republishes the website | |
+| Home details (youcoded #880, already on this branch) | done; Destin: merge it with the whole cleanup, not before. Needs a merge commit, not a squash (site-deploy.yml reads 202eda32b); then check the live site | |
 | Dead screens and design rounds | on the branch, reviewed | -13,000 |
 | Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
 | Host fixes (takeover, queue, version check, close) | on the branch, reviewed twice | +300 |
