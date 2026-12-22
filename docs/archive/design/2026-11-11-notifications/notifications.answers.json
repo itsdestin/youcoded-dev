@@ -1,0 +1,166 @@
+{
+ "deck": "notifications",
+ "started": "2026-12-22T04:15:10.558Z",
+ "submitted": "2026-12-22T04:19:45Z",
+ "cur": 4,
+ "answers": {
+  "A-1": {
+   "ok": {
+    "seen": true,
+    "hold": true,
+    "local": true,
+    "quiet": true,
+    "burst": true
+   },
+   "t": 1797912910587
+  },
+  "D-1": {
+   "ok": {
+    "red": true,
+    "alert": true,
+    "amber": true,
+    "fail": true,
+    "own": true,
+    "net": true,
+    "answer": true
+   },
+   "t": 1797912960797,
+   "v": "yes",
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "D-2": {
+   "v": "yes",
+   "seconds": 59,
+   "theme": "youcoded",
+   "t": 1797913015420,
+   "ok": {
+    "list": true,
+    "chat": true,
+    "red": true,
+    "phone": true
+   }
+  },
+  "D-3": {
+   "ok": {
+    "fixed": true,
+    "agy": true,
+    "menu": true,
+    "together": true,
+    "phonewords": true,
+    "video": true
+   },
+   "t": 1797913099418,
+   "v": "other",
+   "changes": {
+    "device": "no this doesnt make sense. it should work like the lights in the list."
+   },
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "D-5": {
+   "ok": {
+    "g1": true,
+    "g2": true,
+    "g3": true,
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f8": true,
+    "f10": true,
+    "f12": true,
+    "f13": true
+   },
+   "t": 1797913184634,
+   "v": "yes",
+   "seconds": 28,
+   "theme": "youcoded"
+  },
+  "D-6": {
+   "note": "i presssed open window and it didnt open dev window.",
+   "t": 1797913184634,
+   "v": "other",
+   "seconds": 28,
+   "theme": "youcoded"
+  },
+  "D-4": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 28,
+   "theme": "youcoded",
+   "t": 1797913184634
+  }
+ },
+ "built": {
+  "at": "2026-12-22T03:07:38Z",
+  "branch": "session/232-notifications-design",
+  "commit": "68ce38d612281d4e90acdcb6f6d33d001556d580",
+  "spec_sha256": "b02fc2bb8a34f9b64652b787459d98642126617947481eb627187636df577989",
+  "spec_dirty": false,
+  "ids": [
+   "e1-S-1",
+   "e1-Q-1",
+   "e1-Q-2",
+   "e1-Q-3",
+   "e1-Q-4",
+   "e1-Q-5",
+   "e1-Q-6",
+   "e1-S-2",
+   "e1-S-3",
+   "e1-Q-7",
+   "e1-S-4",
+   "e1-Q-8",
+   "e1-Q-9",
+   "e1-Q-10",
+   "e1-Q-11",
+   "e1-Q-12",
+   "e1-Q-13",
+   "e2-R-1",
+   "e2-R-2",
+   "e2-R-3",
+   "e2-R-4",
+   "e2-R-5",
+   "e2-R-6",
+   "e2-R-12",
+   "e2-R-7",
+   "e2-R-8",
+   "e2-R-9",
+   "e2-R-10",
+   "e2-R-11",
+   "e3-C-1",
+   "e4-S-1",
+   "B-1",
+   "B-2",
+   "B-3",
+   "B-4",
+   "B-7",
+   "B-5",
+   "B-6",
+   "A-1",
+   "A-2",
+   "A-3",
+   "A-4",
+   "A-5",
+   "A-6",
+   "A-7",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "D-5",
+   "D-6"
+  ]
+ },
+ "carried": {
+  "A-1": [
+   "seen",
+   "hold",
+   "local",
+   "quiet",
+   "burst"
+  ]
+ }
+}

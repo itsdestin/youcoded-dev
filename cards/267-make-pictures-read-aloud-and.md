@@ -11,9 +11,9 @@ why: Destin 2026-09-29 (conversation 6589f34b, 'App AI Generation Roadmap'): 'st
 work: session/267-media-creation
 ---
 Progress
-Done: Built and passing its checks (draft PR #871): pictures, sound and video from a chat with a price card and a per-chat limit; read aloud with the YouCoded basic voice, device voices and cloud voices, a talking-speed slider and a grouped voice list; recordings kept with the chat. Up to date with Antigravity.
-Next: Destin goes through the review page (After build): corrected rows, privacy and website wording, and whether iPhone read aloud becomes its own card. Open: should Antigravity chats get YouCoded's media making.
-Blocked: nothing.
+Done: Merged 2026-12-21 (youcoded#871, Windows test fixes youcoded#885, records youcoded-dev#448): pictures, sound and video from a chat with a price card and a per-chat limit; read aloud with device, YouCoded basic (KittenTTS, eight languages, picked automatically) and cloud voices; recordings kept with the chat. Destin approved the voices. Design and reviews: docs/archive/design/2026-11-18-media-creation/ and docs/archive/reviews/.
+Next: Only at the release that ships this: reply on GitHub itsdestin/youcoded#698. Follow-ups are their own cards: #379 word highlighting, #381 iPhone, #382 Antigravity, #271 studio, #309 (deleting a chat must also delete its recordings).
+Blocked: nothing
 
 Chats
 - 2026-11-18 session/267-media-creation: chat started

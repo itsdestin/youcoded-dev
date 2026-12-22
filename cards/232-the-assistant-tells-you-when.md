@@ -1,7 +1,7 @@
 ---
 id: 232
 title: The assistant tells you when it needs you (notify user)
-stage: build
+stage: merged
 tags: native-harness, user-interface, feature
 branch: 232-the-assistant-tells-you-when
 finish: When the assistant needs an answer or has finished, you are told in the way the round-4 design approved, and the instruction wording that tested best in Claude Code is the one shipped.
