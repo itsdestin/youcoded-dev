@@ -1,0 +1,511 @@
+{
+ "title": "The cleanup: what you would notice",
+ "key": "slimdown-after",
+ "one_off": "A code cleanup across the whole workspace; it belongs to no single feature.",
+ "build": "after",
+ "out": "slimdown.walkthrough.after.html",
+ "themes": [
+  "youcoded",
+  "halftone-dimension"
+ ],
+ "steps": [
+  {
+   "id": "p1",
+   "page": "What you would see",
+   "intro": "Every change a person can see, with its words. Tick what is fine; use the pencil for anything you want different."
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "The six fixes you picked",
+   "calls": [
+    {
+     "id": "damaged",
+     "call": "A damaged settings file is kept, and you are told.",
+     "why": "\"Your saved folders couldn't be read, so YouCoded reset them. The old version is saved in a file.\" The first words change with the file. Phones get no Show file button.",
+     "picture": "pics/damaged-file.png"
+    },
+    {
+     "id": "page-save",
+     "call": "Pages save up to 5 MB, so a normal page never loses its newest entries.",
+     "why": "You asked for it to stop happening rather than show a message. There is nothing to see.",
+     "decided": "i feel like we should just stop this from happening in the first place"
+    },
+    {
+     "id": "memory-discard",
+     "call": "Leaving the instructions editor with unsaved words asks first.",
+     "why": "Save, Discard or Keep editing. Before, Escape threw the words away.",
+     "picture": "pics/memory-discard.png"
+    },
+    {
+     "id": "memory-conflict",
+     "call": "If the file changed while you were typing, you choose which version stays.",
+     "why": "View diff, Use disk version or Keep mine. Before, Save could overwrite the newer one.",
+     "picture": "pics/memory-conflict.png"
+    },
+    {
+     "id": "memory-phone",
+     "call": "On a phone, the editor's buttons are no longer covered by the header.",
+     "why": "All of them can be pressed.",
+     "picture": "pics/memory-phone.png"
+    },
+    {
+     "id": "warnings",
+     "call": "The buddy and Pages new-chat forms warn about Skip permissions like the main form.",
+     "why": "They now ask before it turns on, and have the small explainer.",
+     "picture": "pics/new-chat-buddy.png",
+     "before": "pics/new-chat-buddy-before.png"
+    },
+    {
+     "id": "buddy-shot",
+     "call": "The buddy's screenshot button attaches the picture to the chat it is showing.",
+     "why": "On the buddy's welcome screen there is no chat, so nothing is attached."
+    },
+    {
+     "id": "copy",
+     "call": "Copy works from a phone's browser, or says it could not.",
+     "why": "Before, it could claim to have copied when it had not."
+    }
+   ],
+   "tickable": true
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "Things you asked to remove",
+   "calls": [
+    {
+     "id": "share",
+     "call": "Share offers only Publish to Marketplace.",
+     "why": "The link and QR code are gone.",
+     "picture": "pics/share-window.png",
+     "before": "pics/share-window-before.png"
+    },
+    {
+     "id": "stars",
+     "call": "The unused star reviews are gone behind the scenes.",
+     "why": "Plugin pages look the same as before."
+    },
+    {
+     "id": "encryption",
+     "call": "The practice drawing of browser encryption is gone.",
+     "why": "It was never in the real app. The approved design stays in the project's history, and item 115 will point to it."
+    },
+    {
+     "id": "theme-options",
+     "call": "Theme settings that did nothing are gone.",
+     "why": "No theme looks different."
+    }
+   ],
+   "tickable": true
+  },
+  {
+   "id": "W-3",
+   "words": true,
+   "surface": "Website demo",
+   "path": "The Home and Money pages in the demo",
+   "headline": "Your Home page is out of the app, and the demo is made up",
+   "calls": [
+    {
+     "id": "money",
+     "call": "The Money demo uses made-up bank names.",
+     "why": "Before, it named real banks."
+    },
+    {
+     "id": "home",
+     "call": "The website demo shows a made-up home, Maple House, in place of yours.",
+     "why": "It appears on the website only at the next release. Your real page is now in your private home project.",
+     "picture": "pics/home-page-midnight.png"
+    }
+   ],
+   "tickable": true
+  },
+  {
+   "id": "p2",
+   "page": "Smaller things you might notice",
+   "intro": "These came from making the app more reliable."
+  },
+  {
+   "id": "W-4",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "Messages",
+   "calls": [
+    {
+     "id": "stop-sync",
+     "call": "If a project cannot stop syncing, the reason is shown.",
+     "why": "\"Couldn't stop syncing this project. Try again.\" There are two rarer reasons: the name can't be used, or sync is still starting.",
+     "picture": "pics/stop-sync-failed.png"
+    },
+    {
+     "id": "stalled",
+     "call": "A plugin or theme download that freezes now gives up.",
+     "why": "\"The download stopped responding. Try again.\" Before, it could wait forever.",
+     "picture": "pics/download-stalled.png"
+    }
+   ],
+   "tickable": true
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "Behaviour",
+   "calls": [
+    {
+     "id": "sync-stuck",
+     "call": "Sync no longer gets stuck when a file on one device became a folder on another.",
+     "why": "Before, that device stopped syncing for good."
+    },
+    {
+     "id": "diverged",
+     "call": "If one chat was continued on two devices, the other version is kept as an extra file.",
+     "why": "Nothing is lost. The extra file has \"diverged\" in its name."
+    },
+    {
+     "id": "retry",
+     "call": "A chat list that fails to load at start is tried again.",
+     "why": "Before, it stayed empty until a restart."
+    },
+    {
+     "id": "settings",
+     "call": "Settings no longer flash an old value after you change something.",
+     "why": "Defaults also show at once."
+    },
+    {
+     "id": "specialists",
+     "call": "On a phone, Specialists opens when asked and lists the project's own.",
+     "why": "Before, it could do nothing."
+    },
+    {
+     "id": "disconnect",
+     "call": "If a phone cannot disconnect, it says why and you can try again.",
+     "why": "Before, it stayed silent."
+    },
+    {
+     "id": "remote-open",
+     "call": "Remote access stays open behind a bug report you opened from it.",
+     "why": "Closing the report puts you back where you were."
+    },
+    {
+     "id": "chatgpt",
+     "call": "Cancel works while the ChatGPT sign-in page is still opening.",
+     "why": "Before, the sign-in carried on."
+    },
+    {
+     "id": "word",
+     "call": "Deleting a Word comment keeps the text and also cleans footnotes and headers.",
+     "why": "The document still opens in Word."
+    },
+    {
+     "id": "connect4",
+     "call": "A new Connect 4 game starts with an empty board.",
+     "why": "Before, the old pieces could stay."
+    },
+    {
+     "id": "mac",
+     "call": "After an update on a Mac, the app reopens as you, not as the administrator.",
+     "why": "I could not try this on a real Mac."
+    },
+    {
+     "id": "engine",
+     "call": "On Mac and Windows, if an older version crashed and left a local model running, one computer restart may be needed.",
+     "why": "The app now stops only what it started itself, so it can never close another program by mistake."
+    },
+    {
+     "id": "installer",
+     "call": "The installer is smaller.",
+     "why": "Files the app never used are no longer packed in."
+    }
+   ],
+   "tickable": true
+  },
+  {
+   "id": "p3",
+   "page": "Problems I found but did not touch",
+   "intro": "They were there before the cleanup, so fixing them is your call."
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Older problems",
+   "path": "First setup, Projects, phone, Git, Appearance",
+   "headline": "Which of these should I also fix?",
+   "today": "The app has these problems today, and the cleanup did not cause them.",
+   "checked": "The first two and the phone ones happened while I was using the app. The others were read in the code.",
+   "problem": "The first two are the serious ones. The rest are small.",
+   "proposal": "I recommend all seven. I can do them on this same branch and show you each one before anything merges.",
+   "pick": "several",
+   "options": [
+    {
+     "id": "stuck",
+     "label": "Free local model: a new person cannot start their first chat",
+     "pros": [
+      "Today the downloaded model is not listed. If you search for it and pick it, nothing happens, and Start stays grey until a restart."
+     ],
+     "cons": [
+      "Your downloaded models would appear at the top of the model list."
+     ]
+    },
+    {
+     "id": "missing",
+     "label": "Projects: some chats are missing",
+     "pros": [
+      "Today chats with YouCoded's own assistant do not show if the folder has a dot or underscore in its path, like my_app."
+     ],
+     "cons": [
+      "Some projects would suddenly show more chats."
+     ]
+    },
+    {
+     "id": "setup",
+     "label": "First setup: offer Try again when the suggested model can't load",
+     "pros": [
+      "Today a new person sees no message and no way forward."
+     ],
+     "cons": [
+      "One new message."
+     ]
+    },
+    {
+     "id": "covered",
+     "label": "Phone: file viewer and past-chat preview sit under the header",
+     "pros": [
+      "Today the top of both is covered."
+     ],
+     "cons": [
+      "None that I know of."
+     ]
+    },
+    {
+     "id": "title",
+     "label": "Phone: editor title is cut to \"C…\"",
+     "pros": [
+      "You could see which file you are editing."
+     ],
+     "cons": [
+      "The buttons move to their own line."
+     ]
+    },
+    {
+     "id": "git",
+     "label": "Say so when a Git stage or commit fails",
+     "pros": [
+      "Today nothing happens and nothing is said."
+     ],
+     "cons": [
+      "One new message."
+     ]
+    },
+    {
+     "id": "glass",
+     "label": "Fine-tune glass sliders start where the theme really is",
+     "pros": [
+      "On some wallpaper themes they may start in the wrong place, so the first touch jumps."
+     ],
+     "cons": [
+      "I have only read this in the code. I would confirm it first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Sync",
+   "path": "Behind the scenes",
+   "headline": "Should I save a separate project for syncs that get cut off halfway?",
+   "today": "If the app closes in the middle of a sync, some files can be left half updated until the next sync.",
+   "checked": "Read in the code, and tried three times on this branch.",
+   "problem": "My three attempts to undo a cut-off sync each risked losing text, so I took them out.",
+   "proposal": "Save it as its own item, with the design I wrote. It would not hold up this cleanup.",
+   "options": [
+    {
+     "id": "file",
+     "label": "Save it as its own item",
+     "pros": [
+      "The findings are kept, and it gets proper care."
+     ],
+     "cons": [
+      "The gap stays until someone builds it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "drop",
+     "label": "Leave it",
+     "pros": [
+      "Nothing more to track."
+     ],
+     "cons": [
+      "The next person has to find it again."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "page": "How it was built and checked",
+   "intro": "What moved from the plan, what reviewers found, and what is left for you to try."
+  },
+  {
+   "id": "W-6",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "The seven moves are done.",
+     "why": "As you approved.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "The undo for a cut-off sync was left out.",
+     "why": "It lost text in review three times.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "Repairing chats started in a plain terminal was kept.",
+     "why": "Removing it risked hiding some of your chats.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b4",
+     "call": "Four large files were not split.",
+     "why": "They each do one job, and splitting them would only have moved code around.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b5",
+     "call": "The permission checker was left alone.",
+     "why": "You want to rebuild it, so it has its own item, number 380.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building",
+   "tickable": true
+  },
+  {
+   "id": "W-7",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "Checks",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "The app's full tests, on GitHub.",
+     "why": "All four parts passed. They run once more on the final version before anything merges.",
+     "result": "pass"
+    },
+    {
+     "id": "c2",
+     "call": "Every screen still opens, and the saved click paths still work.",
+     "why": "All 872 screens opened.",
+     "result": "pass"
+    },
+    {
+     "id": "c3",
+     "call": "Every screen compared with the old version, picture by picture.",
+     "why": "All 872 matched up, and 841 look the same. I looked at the rest: the changes on this page, demo data, or a moment of loading.",
+     "result": "pass"
+    },
+    {
+     "id": "c4",
+     "call": "Everyday use in the real app, on a separate test copy.",
+     "why": "First setup, downloading a model, chatting, making a file, stopping a reply, closing and resuming, a second chat, editing a file, changing theme, Settings, Marketplace.",
+     "result": "pass"
+    },
+    {
+     "id": "c5",
+     "call": "Reviewers who did not write the code read each batch.",
+     "why": "What they found is listed below. Everything they found was fixed or taken out.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "c6",
+     "call": "A chat through your Claude plan, a Mac, a Windows computer and an iPhone.",
+     "why": "I do not use your sign-in, and I have none of those devices here. The Claude chat is on your list below.",
+     "result": "unclear"
+    }
+   ]
+  },
+  {
+   "id": "W-8",
+   "words": true,
+   "surface": "The cleanup",
+   "path": "The whole app",
+   "headline": "What reviewers found",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "Two sync fixes could lose text in rare cases.",
+     "why": "One was corrected and checked again. The other was taken out."
+    },
+    {
+     "id": "f2",
+     "call": "A few damaged files were still being replaced without a copy.",
+     "why": "Your favorites and browser settings are now protected too."
+    },
+    {
+     "id": "f3",
+     "call": "The damaged-file notice could repeat forever if the computer gave an odd answer.",
+     "why": "It now stops at the first answer it does not understand."
+    },
+    {
+     "id": "f4",
+     "call": "Some checks that guard chat dragging would have passed without looking at anything.",
+     "why": "They now follow the new files, and I broke the code on purpose to prove they fail."
+    },
+    {
+     "id": "f5",
+     "call": "Tag colors could have appeared late in the buddy's chat list.",
+     "why": "One line had been removed by mistake. It is back."
+    }
+   ],
+   "list": "found-in-review",
+   "tickable": true
+  },
+  {
+   "id": "W-9",
+   "words": true,
+   "surface": "Your turn",
+   "path": "In a test copy I open for you",
+   "headline": "For you to try before it merges",
+   "calls": [
+    {
+     "id": "t1",
+     "call": "Drag chats along the strip, pull one out into its own window, and drop it on another.",
+     "why": "Press Escape in the middle of a drag too."
+    },
+    {
+     "id": "t2",
+     "call": "Send a message in a chat on your Claude plan, and allow one request.",
+     "why": "I could not test this without your sign-in."
+    },
+    {
+     "id": "t3",
+     "call": "Hold Space to talk, and scroll up a long chat.",
+     "why": "I can check the results of these but not how they feel."
+    },
+    {
+     "id": "t4",
+     "call": "Play one Connect 4 and one chess challenge.",
+     "why": "They need a second person."
+    }
+   ],
+   "tickable": true
+  }
+ ]
+}

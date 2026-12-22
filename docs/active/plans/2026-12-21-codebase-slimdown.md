@@ -88,3 +88,7 @@ Waiting: native-session-host leftovers (engine-core-9, -10) after the host fixes
 - Comments margin: the narrow-rail case (that rail was never drawn).
 - Chat screen: tests of the unused Claude send path and its type overloads.
 - Slow tests: the streamed-list test redraws a quarter as often and gained two cases; proven by breaking the code seven ways.
+
+## When it merges
+
+- Card #115: say that the live mockup of browser encryption was removed from the app code and can be read at youcoded commit `aca707e55`.
