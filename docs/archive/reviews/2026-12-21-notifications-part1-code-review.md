@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 ---
 
 # Code review — notifications part 1 (card #232)
