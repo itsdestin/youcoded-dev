@@ -263,4 +263,14 @@ Source: `mesh-sync.simplify.answers.json`. The plan is `docs/active/reviews/2026
 - **Delete a chat everywhere: right after the first release.** [Q-6 "after"]
 - **Syncing directly over home wifi: IN the first release.** Against the recommendation; the three-route choice stands. [Q-7 "now"]
 - **No paid outside security check** ("we don't really have the funding for that"). Claude Opus and Gemini Neon (Antigravity CLI) each review it independently instead. [Q-8]
-- **OPEN:** which device joins which when pairing, and how a left-behind device comes along. He was confused by both and asked for examples. [Q-2, Q-3]
+- (The pairing questions left open here were answered in round 2, below.)
+
+### Round 2 (answered 2026-12-22; ids are the deck's)
+- **Pairing two groups joins every device of both.** "i feel like there's no possible reason for this to be this complicated. if it is, you're overengineering. pairing two sets of devices should pair all devices in both sets. it shouldn't lose devices randomly." Neither offered option (pair again / one tap) stands. SUPERSEDES "the absent device is asked". [Q-3]
+- **Code shown on the lone device:** he picked the "show it on the other one" message, answered before Q-3. If joining always brings everyone, the direction stops mattering and the message may not be needed; tell him if it goes. [Q-2 "swap"]
+- **A chat that can't start after a move stays there**, says why, with Try again and "Send back to <device>". [Q-9 "stay"]
+- **Helpers' work on phones:** downloaded when the chat is opened. [Q-10 "open"]
+- **Helpers' work for old chats:** the super-host keeps a copy, and "any computer with the "keep old chats" enabled should." No such setting exists yet: read as one switch per computer, on for the super-host, off elsewhere; to be drawn. [Q-11 "super" + note]
+- **A chat's second version:** a small read-only way in. SUPERSEDES round 1's "wait". [Q-5 "small"]
+- **A removed device is gone for good.** "i still feel like this is much more complicated than it needs to be? but your explanations have also been quite bad tbh." On screen: press Remove, it is gone; nothing else is asked. [Q-12 "gone"]
+- **All seven "unless you object" rows stand:** the new device confirms the number too; mode and model locked during a move; a move refused while a message is unconfirmed; unsent messages of a taken-over chat show "not sent" with Send here / Discard; Antigravity chats stay on one device and the setup screen says so; "Start this chat over" is out of the first release; the switch to stop our server holding chats gets a button, drawn first. [L-1]
