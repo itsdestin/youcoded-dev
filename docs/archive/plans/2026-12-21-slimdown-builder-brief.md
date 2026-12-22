@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 date: 2026-12-21
 ---
 # Builder brief (codebase slimdown)

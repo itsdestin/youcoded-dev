@@ -1,10 +1,10 @@
 ---
-status: active
+status: shipped
 date: 2026-12-21
 ---
 # Plan: codebase slimdown (approved 2026-12-21)
 
-Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `session/codebase-slimdown` in each repo.
+Evidence: `docs/archive/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `session/codebase-slimdown` in each repo.
 
 ## Moves
 1. **Stop the cause.** Replace the WHY-comment rule in every copy; cut MAP to entry points; fix the session-start
@@ -16,7 +16,7 @@ Evidence: `docs/active/investigations/2026-12-21-slimdown/FINDINGS.md`. Branch `
 6. **Tests:** this branch lands before the test rebuild (#865; Destin's order). It keeps today's tests plus the ones it adds, App.tsx scenario tests first. #865 then rebuilds on top.
 7. **Split the big files (card #60)**, deleting before moving.
 
-## Decisions (Destin, 2026-12-21; deck `docs/active/design/2026-12-21-slimdown/`)
+## Decisions (Destin, 2026-12-21; deck `docs/archive/design/2026-12-21-slimdown/`)
 - All seven moves approved. Big files are split now, not after Pages and Mesh.
 - New comment rule approved for every copy. `~/system/global.md` changes when this branch merges, so copies never disagree.
 - Own small branches now: made-up home details in public code; marketplace report alerts.
@@ -60,7 +60,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | harness-session.ts (4,794 to 2,872 lines) and four modules | on the branch, reviewed | -1,550 |
 | Models, providers and first-run setup | on the branch, reviewed | |
 | Everyday-path tests for App.tsx | on the branch, all pass | |
-| Sync and conversations | second fix: the undo of a half-finished sync must never lose text | |
+| Sync and conversations | on the branch, reviewed | the undo of a half-finished sync is its own item, #384 |
 | Home page moved to the private home repo (branch session/home-page), Maple House in its place | on the branch, reviewed | -11,700 |
 | Main-process shell: one launch list for computer and phone, main.ts 2,111 to 850, ipc-handlers.ts 2,703 to 1,362, downloads give up when stalled | on the branch, reviewed | -2,100 |
 | Settings screens (SettingsPanel 2,916 to 160); App.tsx (5,241 to 2,831) | on the branch | one list of settings for every device; code-shape rules 190 to 163 |
@@ -71,7 +71,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Damaged-file notice for every saved file; browser settings and favorites protected | on the branch | |
 | Unused names: 530 removed, `noUnusedLocals` on; 230 unneeded exports dropped, the knip baseline and its script deleted, any unused export now fails | on the branch, types and 4,598 tests pass | |
 | Test and leftover app comments (1,360 files, about -20,500 lines net) | on the branch, proven comment-only | |
-| Final checks, pictures, deck of visible changes | to do | |
+| Final checks, pictures, deck, four fresh reviewers, five older problems and the stuck-drag freeze | done; `verify.sh --final` passed at youcoded 955153f43 | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
@@ -89,6 +89,9 @@ Waiting: native-session-host leftovers (engine-core-9, -10) after the host fixes
 - Chat screen: tests of the unused Claude send path and its type overloads.
 - Slow tests: the streamed-list test redraws a quarter as often and gained two cases; proven by breaking the code seven ways.
 
-## When it merges
+## Left undone
 
-- Card #115: say that the live mockup of browser encryption was removed from the app code and can be read at youcoded commit `aca707e55`.
+- Not split: engine-manager, chatgpt-auth, remote-server, ModelPicker (card #60).
+- Interrupted sync: card #384, `docs/active/specs/2026-12-22-interrupted-sync.md`. Permission checker: card #380.
+- Shown to Destin and not picked: the phone file editor's title is cut short; a failed Git stage or commit shows nothing.
+- `youcoded/docs/readme/home.webp` still shows the old Home page.

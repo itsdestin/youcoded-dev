@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 date: 2026-12-21
 ---
 # Reader brief: codebase slimdown review
@@ -51,7 +51,7 @@ If code is odd for a reason that still holds, say so and drop it.
 deliberate, a bug that would return if "simplified", an outside system's quirk, a limit that is not obvious.
 Remove narration, history, dates, card/plan numbers, repeated explanations, anything a name or type says.
 
-**Write** W/docs/active/investigations/2026-12-21-slimdown/findings/<your-name>.md with these parts:
+**Write** W/docs/archive/investigations/2026-12-21-slimdown/findings/<your-name>.md with these parts:
 1. `Verdict`: 3-6 sentences on the health of the area.
 2. `Findings`, biggest first. For each: id (<name>-1…), title; kind (reduce / reliability / agent-friction /
    comments / tests); where (path:line, checked today); what the code does today; the simpler version; net lines

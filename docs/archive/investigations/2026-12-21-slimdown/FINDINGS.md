@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 date: 2026-12-21
 topic: Why the YouCoded codebase keeps growing, what can safely go, and where it can fail
 ---
@@ -8,7 +8,7 @@ topic: Why the YouCoded codebase keeps growing, what can safely go, and where it
 25 read-only reviewers, app at c8f6295d4. The lead re-read the code behind the major findings. Nothing was run in
 the app; line counts marked ~ are estimates. Details: `findings/`. Five files (engine-tools, dev-tooling, worker,
 phones-ci, x-prior-status) are held outside this public repo until the weaknesses they describe are fixed.
-Plan: `docs/active/plans/2026-12-21-codebase-slimdown.md`.
+Plan: `docs/archive/plans/2026-12-21-codebase-slimdown.md`.
 
 ## 1. Why it keeps growing (21 Aug to 21 Dec)
 | | Aug | Dec | Added | Share |
