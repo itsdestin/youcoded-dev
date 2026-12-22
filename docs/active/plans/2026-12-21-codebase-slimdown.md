@@ -48,7 +48,7 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Luna tools (workspace) | on the branch | -2,605 |
 | Shorter map (13,800 to 3,150 words), 15 rules, session-start report (45 KB to 2 KB) | on the branch, reviewed | -780 |
 | Dead engine code, Luna switches | on the branch, reviewed | -1,756 |
-| Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice; the notice is not shown yet | +580 |
+| Damaged files and page saves (5 MB page limit) | on the branch, reviewed twice | +580 |
 | Home details (youcoded #880, already on this branch) | done; Destin: merge it with the whole cleanup, not before. Needs a merge commit, not a squash (site-deploy.yml reads 202eda32b); then check the live site | |
 | Dead screens and design rounds | on the branch, reviewed | -13,000 |
 | Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
@@ -64,8 +64,13 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Home page moved to the private home repo (branch session/home-page), Maple House in its place | on the branch, reviewed | -11,700 |
 | Main-process shell: one launch list for computer and phone, main.ts 2,111 to 850, ipc-handlers.ts 2,703 to 1,362, downloads give up when stalled | on the branch, reviewed | -2,100 |
 | Settings screens (SettingsPanel 2,916 to 160); App.tsx (5,241 to 2,831) | on the branch | one list of settings for every device; code-shape rules 190 to 163 |
-| Chat-side components (SessionStrip 2,940 to 694); sync; build and phones; own agent runtime | built, in review | the undo of an interrupted sync was dropped: it lost text three times in review. Needs its own project |
-| Chat state and workbench; rest of the main process | building | |
+| Sync, build and phones, own agent runtime | on the branch, reviewed | the undo of an interrupted sync was dropped: it lost text three times in review. Needs its own project |
+| Chat state and workbench; feature folders; rest of the main process (comments -11,000) | on the branch, reviewed | |
+| All screen components, hooks, styles, themes, games (comments) | on the branch, reviewed | |
+| Chat screen (SessionStrip 2,940 to 694, its drag rules split per file) | on the branch, reviewed; 64 random drags land the same as before, touch and mouse sweeps clean | |
+| Damaged-file notice for every saved file; browser settings and favorites protected | on the branch | |
+| Unused names (about 700), then `noUnusedLocals` on | in progress | |
+| Test comments (moderate, #865 rebuilds the suite), final checks, pictures, deck of visible changes | to do | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
@@ -78,3 +83,7 @@ Waiting: native-session-host leftovers (engine-core-9, -10) after the host fixes
 - Engine: tests of the Luna switches, the prune stage, the cost log line and `appendReview`; each went with its code.
 - Screens: tests of deleted mock-ups, the stuck classifier, the preview-only Remote access stages, theme icon and cursor options.
 - Pre-1.3.3: tests of each deleted repair (lease folder, phantom records, symlinks, theme layout, skills config, old phone page).
+- Sync: 8 cases in `sync-error-classifier.test.ts` for GitHub messages that can no longer arrive; two home-isolation files' 7 cases became 4 covering the same.
+- Comments margin: the narrow-rail case (that rail was never drawn).
+- Chat screen: tests of the unused Claude send path and its type overloads.
+- Slow tests: the streamed-list test redraws a quarter as often and gained two cases; proven by breaking the code seven ways.
