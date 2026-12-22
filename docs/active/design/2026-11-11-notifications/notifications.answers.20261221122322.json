@@ -1,0 +1,116 @@
+{
+ "deck": "notifications",
+ "started": "2026-12-21T12:17:06.520Z",
+ "submitted": "2026-12-21T12:23:22Z",
+ "cur": 5,
+ "answers": {
+  "B-1": {
+   "ok": {
+    "seen": true,
+    "idle": true,
+    "safety": true,
+    "hold": true,
+    "local": true,
+    "quiet": true,
+    "burst": true,
+    "idlepill": true
+   },
+   "t": 1797855529172,
+   "v": "yes",
+   "seconds": 103,
+   "theme": "golden-sunbreak"
+  },
+  "B-2": {
+   "changes": {
+    "g-idle": "i actually dont think i love this styling. maybe just put the m/d in the same style as the idle text but right before. so it reads like 10m idle, 2d idle, etc",
+    "g-bg": "maybe just leave working."
+   },
+   "v": "other",
+   "ok": {},
+   "t": 1797855663877,
+   "seconds": 135,
+   "theme": "golden-sunbreak"
+  },
+  "B-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1797855708142,
+   "v": "yes",
+   "seconds": 44,
+   "theme": "golden-sunbreak"
+  },
+  "B-4": {
+   "changes": {
+    "c-bgword": "just working is fine",
+    "c-minute": "maybe just show 1m immediately? no bare idle or 0m"
+   },
+   "v": "other",
+   "ok": {
+    "c-three": true,
+    "c-burst": true,
+    "c-units": true
+   },
+   "t": 1797855793518,
+   "seconds": 85,
+   "theme": "golden-sunbreak"
+  },
+  "B-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "golden-sunbreak",
+   "t": 1797855800796
+  }
+ },
+ "built": {
+  "at": "2026-12-21T12:14:11Z",
+  "branch": "session/232-notifications-design",
+  "commit": "5c2b3aabbf6b33c2673a694c46694e35da01bbd8",
+  "spec_sha256": "e5ae364a64d5b06d7e092b8a64118ba393048148ad9f369f79460f251d8efed8",
+  "spec_dirty": true,
+  "ids": [
+   "e1-S-1",
+   "e1-Q-1",
+   "e1-Q-2",
+   "e1-Q-3",
+   "e1-Q-4",
+   "e1-Q-5",
+   "e1-Q-6",
+   "e1-S-2",
+   "e1-S-3",
+   "e1-Q-7",
+   "e1-S-4",
+   "e1-Q-8",
+   "e1-Q-9",
+   "e1-Q-10",
+   "e1-Q-11",
+   "e1-Q-12",
+   "e1-Q-13",
+   "e2-R-1",
+   "e2-R-2",
+   "e2-R-3",
+   "e2-R-4",
+   "e2-R-5",
+   "e2-R-6",
+   "e2-R-12",
+   "e2-R-7",
+   "e2-R-8",
+   "e2-R-9",
+   "e2-R-10",
+   "e2-R-11",
+   "e3-C-1",
+   "e4-S-1",
+   "B-1",
+   "B-2",
+   "B-3",
+   "B-4",
+   "B-5",
+   "B-6"
+  ]
+ }
+}

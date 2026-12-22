@@ -1,0 +1,72 @@
+{
+ "deck": "notifications",
+ "started": "2026-12-21T21:48:52.521Z",
+ "submitted": "2026-12-21T21:50:01Z",
+ "cur": 0,
+ "answers": {
+  "B-7": {
+   "ok": {
+    "p-front": true,
+    "p-oneidle": true,
+    "p-cc5": true,
+    "p-wait": true,
+    "p-ccwait": true,
+    "p-second": true,
+    "p-linux": true,
+    "p-phone": true,
+    "p-empty": true
+   },
+   "t": 1797889796104,
+   "v": "yes",
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T12:47:44Z",
+  "branch": "session/232-notifications-design",
+  "commit": "8a7b8bd2435600cca35f44023f10def92594a9e0",
+  "spec_sha256": "27abea21aca595ee4efa9868883370576e310dfaa6041fa533491bf526cfe9d7",
+  "spec_dirty": true,
+  "ids": [
+   "e1-S-1",
+   "e1-Q-1",
+   "e1-Q-2",
+   "e1-Q-3",
+   "e1-Q-4",
+   "e1-Q-5",
+   "e1-Q-6",
+   "e1-S-2",
+   "e1-S-3",
+   "e1-Q-7",
+   "e1-S-4",
+   "e1-Q-8",
+   "e1-Q-9",
+   "e1-Q-10",
+   "e1-Q-11",
+   "e1-Q-12",
+   "e1-Q-13",
+   "e2-R-1",
+   "e2-R-2",
+   "e2-R-3",
+   "e2-R-4",
+   "e2-R-5",
+   "e2-R-6",
+   "e2-R-12",
+   "e2-R-7",
+   "e2-R-8",
+   "e2-R-9",
+   "e2-R-10",
+   "e2-R-11",
+   "e3-C-1",
+   "e4-S-1",
+   "B-1",
+   "B-2",
+   "B-3",
+   "B-4",
+   "B-7",
+   "B-5",
+   "B-6"
+  ]
+ }
+}

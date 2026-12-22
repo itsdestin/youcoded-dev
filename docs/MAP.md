@@ -169,6 +169,8 @@ Runtime locations, not repo paths. **Defined in** is the file that decides each.
 | downloaded Office add-on | dev and installer copies, gitignored | `youcoded/desktop/scripts/fetch-office.mjs` |
 | `~/.youcoded/config.json` | native settings; `engine` is per machine, never synced | `youcoded/desktop/src/main/native-home.ts`, `youcoded/desktop/src/main/engine/engine-config.ts` |
 | `~/.youcoded/engine/models.ini` | per-model engine settings; rewritten before each start | `youcoded/desktop/src/main/engine/model-presets.ts` |
+| `<userData>/unseen-replies.json` | finished replies nobody has seen (blue light) | `youcoded/desktop/src/main/create-runtime.ts` |
+| `~/.claude/toolkit-state/config.json` (`.good`, `.recovered.json` beside it) | backup destinations and `setup_completed`; one owner, repairs itself | `youcoded/desktop/src/main/backup-config.ts` |
 | `~/.youcoded/providers.json` | provider entries; secrets are `secretRef`s only | `youcoded/desktop/src/main/providers/provider-registry.ts` |
 | `<userData>/private-continuation/` | private accepted-history checkpoint; never synced, exported or attached to reports | `youcoded/desktop/src/main/harness/accepted-history-store.ts` |
 | `<userData>/image-cache/` | shrunk pictures; safe to delete | `youcoded/desktop/src/main/harness/image-prepare.ts` |

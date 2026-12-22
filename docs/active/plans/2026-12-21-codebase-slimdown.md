@@ -58,7 +58,8 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Bridge written once, share link and review channels, buddy screenshot | building | |
 | Chat host split (5,943 to 2,222 lines, five modules) | on the branch, reviewed | -2,200 |
 | One new-chat form, memory editor protection; one set of document comment tools | on the branch, reviewed | |
-| harness-session.ts, bridge, App.tsx scenario tests, models and providers | building | |
+| harness-session.ts (4,794 to 2,872 lines) and four modules | on the branch, reviewed | -1,550 |
+| Bridge, App.tsx scenario tests, models and providers, sync and conversations | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).

@@ -212,3 +212,8 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#878 fixes | "Back up now" copies everything, conversations included, and a partly failed backup shows a warning instead of a green light.
 - youcoded#878 fixes | Signing in to Google Drive again repairs your backup instead of adding a second one, and a damaged backup settings file repairs itself.
 - youcoded#878 fixes | Android no longer offers extra Google Drive and GitHub backups, which never worked there.
+- youcoded#881 behind | Nothing visible.
+- youcoded#877 fixes | Blue lights stay gone once you have read a reply, on every window and your phone, even after a restart
+- youcoded#877 fixes | One chime when several conversations finish together, and none for the one you are watching
+- youcoded#877 fixes | Idle conversations show how long since the last message, like 10m Idle
+- youcoded#882 fixes | On Windows, the assistant now asks before a command with a quoted path or a list of files reaches your private keys, sign-in files or whole home folder.
