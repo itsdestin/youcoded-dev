@@ -36,7 +36,7 @@ verify:
 
 Desktop, Android and remote browsers run the same React UI over one JSON protocol. Depth: `youcoded/docs/shared-ui-architecture.md`. Drift guard: `ipc-channels.test.ts`.
 
-- **`preload.ts` and `remote-shim.ts` expose the same `window.claude` shape**, typed by `Window['claude']` in `shared/backend-contract.ts`; a missing shared API crashes React. Exceptions only: `window.claude.window`, `window.claude.android`, `voice.sendAudio`, `voice.micAccess` and the `voice` namespace in a plain browser.
+- **`preload.ts` and `remote-shim.ts` expose the same `window.claude` shape**, typed by `Window['claude']` in `shared/backend-contract.ts`; a missing shared API crashes React. Exceptions: `window.claude.window`, `window.claude.android`, `voice.sendAudio`, `voice.micAccess` and the `voice` namespace in a plain browser.
 - **The phone runs the desktop backend:** the app's own page is the local OWNER, so `desktopOnly`/`remoteAllowed:false` refuse only visiting phones; phone-only calls go through `invokeAndroidHost` and `HostJsBridge.kt`.
 - **Electron loads the bundled preload** (`npm run build:main`). A bare `tsc` leaves one that cannot load, and the window has no `window.claude`.
 - **A desktop-only channel REJECTS elsewhere:** add it to `REJECT_ON_NOT_OK` or an array caller gets an object.
