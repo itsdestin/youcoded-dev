@@ -7,6 +7,7 @@ import { execFileSync } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { formatBriefing, syncWorkspace, verifyWorkspaceIdentity } from './workspace-sync.mjs';
 import { sweep, formatSweep, isMergedInto } from './prune-worktrees.mjs';
+import { checkoutWithoutArchivePictures } from './lib/archive-pictures.mjs';
 import { tryAcquireLock } from './lib/lock.mjs';
 import { markTeamDevice, teamDeviceFile } from './team-device.mjs';
 
@@ -519,7 +520,10 @@ export function startWorkspace({ root, session, repos = [] }) {
         // (-f overrides that) and the merged branch still exists (-B moves it to the fresh base). Both are
         // only reachable after missingWorktreeIsSafeToForget proved no commit is lost.
         const addArgs = recreate.has(name) ? ['-f', '-B'] : ['-b'];
-        git(source, '-c', `core.hooksPath=${hooks}`, 'worktree', 'add', ...addArgs, branch, destination, base);
+        // The workspace is filled in a second step so archived pictures can be left out (lib/archive-pictures.mjs).
+        const partial = name === 'workspace' ? ['--no-checkout'] : [];
+        git(source, '-c', `core.hooksPath=${hooks}`, 'worktree', 'add', ...partial, ...addArgs, branch, destination, base);
+        const archiveSkipped = name === 'workspace' && checkoutWithoutArchivePictures(destination, hooks);
         state.repositories[name] = { path: destination, branch, commonDir: commonDir(source), base };
         // Record each successful component immediately: later failures preserve work and
         // a retry resumes what succeeded. A crash before this save fails closed on collision.
@@ -527,7 +531,7 @@ export function startWorkspace({ root, session, repos = [] }) {
         // After the manifest is saved: dependency provisioning is a convenience on
         // top of a committed worktree, so its failures must not roll the worktree back.
         const provisioned = provisionNodeModules(name, source, destination);
-        result.repositories[name] = { path: destination, branch, status: recreate.has(name) ? 'recreated' : 'created', ...(provisioned.length ? { provisioned } : {}), ...(refreshed ? { shared: refreshed } : {}) };
+        result.repositories[name] = { path: destination, branch, status: recreate.has(name) ? 'recreated' : 'created', ...(archiveSkipped ? { archiveSkipped } : {}), ...(provisioned.length ? { provisioned } : {}), ...(refreshed ? { shared: refreshed } : {}) };
       }
       return result;
     } catch (error) {
@@ -562,6 +566,7 @@ function main(args) {
     for (const [name, repo] of Object.entries(result.repositories)) {
       console.log(`${name} (${repo.status}): ${repo.path}`);
       for (const note of repo.provisioned ?? []) console.log(`  deps: ${note}`);
+      if (repo.archiveSkipped) console.log(`  archived pictures left out to save disk; view them under ${path.join(opts.root, 'docs', 'archive')}, or bring all back here: git -C ${repo.path} sparse-checkout disable`);
       const shared = repo.shared;
       if (shared && shared.status === 'fast-forwarded') console.log(`  shared checkout: fast-forwarded ${shared.from} -> ${shared.to}`);
       else if (shared && shared.status === 'diverged') console.log(`  shared checkout: DIVERGED — ${shared.detail}`);

@@ -512,3 +512,26 @@ test('a fresh install replaces a hardlinked node_modules without touching the sh
   assert.equal(fs.existsSync(path.join(component, 'node_modules', 'fresh', 'index.js')), true);
   assert.deepEqual(fs.readdirSync(path.join(dir, 'wt')), ['desktop']);
 });
+
+test('a new workspace leaves out archived pictures, keeps the words, and can still archive its own', t => {
+  const f = fixture(t);
+  const put = (rel, text) => { const p = path.join(f.workspace.seed, rel); fs.mkdirSync(path.dirname(p), { recursive: true }); fs.writeFileSync(p, text); };
+  put('docs/archive/design/old round/pictures/a.png', 'old');
+  put('docs/archive/design/old round/deck.answers.json', '{}');
+  put('docs/active/design/now/b.png', 'current');
+  git(f.workspace.seed, 'add', '.'); git(f.workspace.seed, 'commit', '-m', 'decks'); git(f.workspace.seed, 'push', 'origin', 'master');
+  const out = f.ok('alpha'), at = rel => path.join(out.workspace, rel);
+  assert.equal(out.repositories.workspace.archiveSkipped, true);
+  assert.equal(fs.existsSync(at('docs/archive/design/old round/pictures/a.png')), false);
+  assert.equal(fs.existsSync(at('docs/archive/design/old round/deck.answers.json')), true);
+  assert.equal(fs.existsSync(at('docs/active/design/now/b.png')), true);
+  assert.equal(git(out.workspace, 'status', '--porcelain'), '', 'a left-out picture must not look deleted');
+  // The shared checkout keeps every picture: leaving out is per worktree.
+  assert.equal(fs.existsSync(path.join(f.root, 'docs/archive/design/old round/pictures/a.png')), true);
+  // Close-out moves a finished deck into a NEW archive folder; git must accept its pictures.
+  fs.mkdirSync(at('docs/archive/design'), { recursive: true });
+  git(out.workspace, 'mv', 'docs/active/design/now', 'docs/archive/design/now');
+  git(out.workspace, 'commit', '-m', 'archive');
+  assert.match(git(out.workspace, 'ls-tree', '-r', '--name-only', 'HEAD'), /old round\/pictures\/a\.png/);
+  assert.equal(fs.existsSync(at('docs/archive/design/now/b.png')), true);
+});
