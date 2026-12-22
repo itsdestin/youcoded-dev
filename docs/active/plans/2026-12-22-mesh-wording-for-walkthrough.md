@@ -34,3 +34,8 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Its chats keep names and history and open on devices added later; a split with it shows both copies instead of "checking"
 - No limit of 4 additions and 8 removals per device
 - A project update that would leave under 1 GB free waits (not yet shown on any screen, being checked)
+- "Not enough room": during ordinary syncing no screen shows it yet (needs a place and words); a first project copy now says it's out of space
+- Files whose names Windows can't write are left out on that computer (needs a place and words)
+
+## Release order
+- The relay (wecoded-marketplace c9a2593: no lifetime limit on adding devices) must be live BEFORE the app that relies on it, or pairing fails after one device has added four
