@@ -1,0 +1,87 @@
+{
+ "deck": "manager-chat",
+ "started": "2026-12-22T06:33:38.834Z",
+ "submitted": "2026-12-22T06:43:36Z",
+ "cur": 1,
+ "answers": {
+  "D-1": {
+   "v": "pick",
+   "pick": "brief",
+   "t": 1797921652844,
+   "note": "we'll need to work on this ui a bit though. both for utility and prettiness/polish",
+   "seconds": 145,
+   "theme": "youcoded"
+  },
+  "D-2": {
+   "v": "pick",
+   "pick": "inbox",
+   "t": 1797921652844,
+   "note": "inbox should probably be a built in page? and maybe come pre-pinned? but idk",
+   "seconds": 145,
+   "theme": "youcoded"
+  },
+  "D-3": {
+   "note": "confused about when this would actually be encountered and what would cause this? this ux is unclear at the very least.",
+   "t": 1797921652844,
+   "v": "other",
+   "seconds": 145,
+   "theme": "youcoded"
+  },
+  "M-1": {
+   "v": "pick",
+   "pick": "project",
+   "t": 1797921815463,
+   "note": "i think b at least, maybe A + B?  i still think we need to be more thoughtful about how context is managed/refreshed and how it keeps up to date. along with when we should clear/reset context if ever.",
+   "seconds": 54,
+   "theme": "youcoded"
+  },
+  "M-2": {
+   "ok": {
+    "goals": true,
+    "chats": true,
+    "prefs": true,
+    "log": true
+   },
+   "t": 1797921815463,
+   "v": "yes",
+   "seconds": 54,
+   "theme": "youcoded"
+  },
+  "M-3": {
+   "ok": {
+    "merge": true,
+    "perm": true,
+    "design": true,
+    "many": true,
+    "close": true
+   },
+   "t": 1797921815463,
+   "v": "yes",
+   "seconds": 54,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-22T06:26:10Z",
+  "branch": "session/workflow-review",
+  "commit": "0884d18074fd19cebd0cb697e6c59705630f5b41",
+  "spec_sha256": "fc91c38b59f29e838f235f4b1a0297b3b206a13da06434eaa99197c397c024e0",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "M-1",
+   "M-2",
+   "M-3"
+  ]
+ }
+}
