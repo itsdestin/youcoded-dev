@@ -1,0 +1,1134 @@
+{
+ "title": "Simplifying the Mesh before it merges",
+ "key": "mesh-simplify",
+ "out": "mesh-sync.simplify.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What the review found",
+   "stage": "understanding",
+   "intro": "The Mesh lets your own devices share chats and projects. All of this comes from reading the code; nothing was run or released."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Where the Mesh stands.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "The foundations are sound",
+     "why": "It is not being rewritten."
+    },
+    {
+     "id": "b",
+     "call": "Moving a chat between devices should be rebuilt, more simply",
+     "why": "It takes many messages back and forth, and has needed fix after fix."
+    },
+    {
+     "id": "c",
+     "call": "Pairing two groups of devices can leave one behind",
+     "why": "For example, your phone stops getting your laptop's chats and nothing says so."
+    },
+    {
+     "id": "d",
+     "call": "Helpers' own work and long saved results don't travel with a chat",
+     "why": "You said they must. After a move the chat and each helper's final report are there, but not its working records."
+    },
+    {
+     "id": "e",
+     "call": "Projects you already sync through GitHub stop syncing between devices",
+     "why": "There is no way to turn it back on."
+    },
+    {
+     "id": "f",
+     "call": "Some failures are silent",
+     "why": "A chat can stop reaching your other devices with nothing on screen. Damaged project history is never repaired. Tags and pins can revert."
+    },
+    {
+     "id": "g",
+     "call": "Some built parts can't be reached by anyone",
+     "why": "Deleting a chat everywhere, syncing over home wifi, and opening a chat's second version."
+    },
+    {
+     "id": "h",
+     "call": "It is not switched on for anyone",
+     "why": "The Mesh is off, and the app doesn't yet have our server's address."
+    }
+   ]
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What I will do without asking you.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "One check before any chat starts",
+     "why": "So two devices can't both run it. If another device has it, it opens for watching, as you already approved."
+    },
+    {
+     "id": "b",
+     "call": "Projects synced through GitHub will be recognised as the same project",
+     "why": "“Turn on sync” will sync between your devices. You see any changed screen first."
+    },
+    {
+     "id": "c",
+     "call": "Make helpers' work and long results travel with a chat",
+     "why": "As you already decided."
+    },
+    {
+     "id": "d",
+     "call": "Fix the silent failures",
+     "why": "Repair project history, keep tags and pins, and say when a chat stops syncing. You approve where and how that is said."
+    },
+    {
+     "id": "e",
+     "call": "Remove leftover code nothing uses, and tidy the rest",
+     "why": "Nothing you can see changes."
+    },
+    {
+     "id": "f",
+     "call": "Then run all the tests again",
+     "why": "Including the two-computer and super-host tests. Earlier passes don't count."
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "Settled last time",
+   "stage": "understanding",
+   "intro": "Nothing to do on this page."
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Before merging, should I rebuild how a chat moves from one device to another?",
+   "today": "You tap the device chip and pick another device. The two devices then pass messages back and forth: the new one takes the chat while the old one is only asked to pause.",
+   "problem": "If the running device takes over 4 seconds to answer, the move goes ahead anyway, and a reply being written can be cut off. The cut part is saved, but you can't open it.",
+   "proposal": "The device running the chat hands it over itself, in one step, after any reply has finished and the new device says it is ready.",
+   "checked": "Read in the app code on 2026-12-22, not run: the pause request is tried once with a 4-second limit.",
+   "options": [
+    {
+     "id": "rebuild",
+     "label": "Rebuild it now",
+     "pros": [
+      "Much less that can get out of step.",
+      "Nothing is released, so there are no older versions to stay compatible with."
+     ],
+     "cons": [
+      "The riskiest part: all its tests run again, so it takes longer.",
+      "If the new device can't start the chat, the old one closes it, then reopens it. Today it usually just stays open."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "patch",
+     "label": "Patch it, rebuild later",
+     "pros": [
+      "Merge sooner."
+     ],
+     "cons": [
+      "Keeps the complicated version, so more surprises are likely.",
+      "Rebuilding after release must also work with older installed versions."
+     ]
+    }
+   ],
+   "resolved": "Gemini and I debated it in three rounds. We agreed on one simpler way to move a chat, described in this round."
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "In the first release, should a phone keep every chat, or only recent ones?",
+   "today": "A phone first downloads every chat. After 30 days unused, it drops the older ones once another device has them. Nothing on screen says so or changes it. Chats run on the phone are always kept.",
+   "problem": "A dropped chat shows a download bar that never finishes, with no Resume button, while its computer is on. For scale: your chats on this computer are about 10 GB, 2.5 GB from the last month.",
+   "proposal": "Every device keeps every conversation for now; a space-saving choice comes later, with its own screen. Helpers' records for old chats still download only when opened. This changes your choice that phones keep recent chats.",
+   "checked": "Read in the app code on 2026-12-22, not run on a phone. Sizes are the chat files on this computer, without helpers' records, which would add more.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Every chat, for now",
+     "pros": [
+      "Any chat opens, even with your computers off.",
+      "Nothing is ever removed from a phone."
+     ],
+     "cons": [
+      "Uses more phone space, about 10 GB for you today, and it keeps growing."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fetch",
+     "label": "Recent, fetch on opening",
+     "pros": [
+      "Your original choice. Frees space on the phone after a month."
+     ],
+     "cons": [
+      "An old chat opens only if a device that has it is on.",
+      "Doesn't shrink the first download. More to finish and test before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should deleting a chat everywhere, with 30 days in “Recently deleted”, be in the first release?",
+   "today": "YouCoded has no way to delete a chat, with or without the Mesh. You approved delete-everywhere. Some inner workings exist, but no button, no “Recently deleted” list, and no clean-up after 30 days.",
+   "problem": "With the Mesh, a chat you would rather not keep is copied to every device, and you can't remove it from any of them in the app.",
+   "proposal": "Leave it for right after the first release, designed on drawings.",
+   "checked": "Searched the app on 2026-12-22: no delete button for chats, and nothing calls the inner delete.",
+   "options": [
+    {
+     "id": "after",
+     "label": "After the first release",
+     "pros": [
+      "Release isn't delayed, and nothing you can do today is lost.",
+      "Deleting is hard to undo, so it gets proper design and testing."
+     ],
+     "cons": [
+      "Until then chats can't be removed through the app."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Build it now",
+     "pros": [
+      "You can remove a chat from every device from day one."
+     ],
+     "cons": [
+      "More design, building and testing before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should syncing directly over your home wifi wait until after the first release?",
+   "today": "You approved three routes: home wifi, your own super-host, and our server (the YouCoded mesh relay). The wifi route is built but switched off. A super-host is currently reached through our server too.",
+   "problem": "Without it, devices side by side send everything over the internet, and nothing syncs when the internet is down.",
+   "proposal": "Leave it out of the first release and add it later.",
+   "checked": "Read in the app code on 2026-12-22: only test setups switch the wifi route on.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Add it later",
+     "pros": [
+      "One route to get right.",
+      "No “allow network access” questions from Windows or Mac."
+     ],
+     "cons": [
+      "Changes your three-route choice.",
+      "All syncing crosses our server, which may cost us more, and needs internet."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Include it now",
+     "pros": [
+      "What you approved: faster at home and works without internet."
+     ],
+     "cons": [
+      "Much more to test on every system, which delays release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should an outside security expert check pairing and encryption?",
+   "today": "Pairing and encryption were assembled by us from standard parts. AI reviewers checked them, including mock attacks. No outside person has. A paired device can run commands on your others.",
+   "problem": "AI reviewers can share blind spots, a flaw here could let a stranger into your devices, and the app will say “end-to-end encrypted”.",
+   "proposal": "I find out prices and timing before release, and you decide whether to pay once you see them.",
+   "checked": "Checked the project's review records on 2026-12-22: none is by an outside person.",
+   "options": [
+    {
+     "id": "before",
+     "label": "Before release",
+     "pros": [
+      "A flaw is found before anyone relies on it."
+     ],
+     "cons": [
+      "Costs money; I don't know how much yet.",
+      "Release waits for their schedule."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "after",
+     "label": "Soon after release",
+     "pros": [
+      "Release isn't held up."
+     ],
+     "cons": [
+      "Same cost, and any flaw is already on people's devices."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Not at all",
+     "pros": [
+      "Costs nothing."
+     ],
+     "cons": [
+      "We rely only on our own checks."
+     ]
+    }
+   ],
+   "resolved": "Gemini and Claude each reviewed the security on their own. No money spent. What they found is described in this round."
+  },
+  {
+   "id": "P-3",
+   "page": "What changed, and small choices",
+   "intro": "Read the news, then the small choices: they stand unless you change one.",
+   "stage": "understanding"
+  },
+  {
+   "id": "F-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What changed since your last answers.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "Gemini and Claude agreed on a simpler way to move a chat",
+     "why": "1. Your laptop checks the desktop is ready. 2. It closes the chat. 3. It records “this is the desktop’s now”. 4. The desktop starts it."
+    },
+    {
+     "id": "b",
+     "call": "Both checked the security: the encryption is sound",
+     "why": "The rules for removing and adding devices need fixing first."
+    },
+    {
+     "id": "c",
+     "call": "Removing an old laptop today loses things. I’m fixing it",
+     "why": "Chat names typed on it can vanish, and its chats arrive empty on a device you pair later."
+    },
+    {
+     "id": "d",
+     "call": "One device can only ever add four others. I’m fixing it",
+     "why": "Pairing the same device again counts too."
+    }
+   ]
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "I will do these unless you object.",
+   "calls": [
+    {
+     "id": "match",
+     "call": "The new device also asks “do both screens show 123 456?”",
+     "why": "One extra tap when pairing.",
+     "more": {
+      "today": "The new device shows the number but does not wait for you to confirm it.",
+      "change": "It waits for your yes. This closes a gap the security check found."
+     }
+    },
+    {
+     "id": "mode",
+     "call": "Mode and model can’t be changed while a chat is moving",
+     "why": "For the few moments a move takes.",
+     "more": {
+      "today": "Nothing stops you changing them in the middle of a move.",
+      "change": "The controls refuse until the move ends."
+     }
+    },
+    {
+     "id": "unsent",
+     "call": "A move is refused while a message isn’t confirmed as sent",
+     "why": "The app says why.",
+     "more": {
+      "today": "It stops waiting for confirmation after 10 seconds.",
+      "change": "It waits until it knows, so a chat may stay put until you sort that message out."
+     }
+    },
+    {
+     "id": "taken",
+     "call": "If a chat is taken over, unsent messages show as “not sent”",
+     "why": "With Send here and Discard. Nothing is sent by itself.",
+     "more": {
+      "today": "Messages waiting on the old device have no clear way out.",
+      "change": "You decide what happens to each one."
+     }
+    },
+    {
+     "id": "anti",
+     "call": "Antigravity chats stay on one device in the first release",
+     "why": "The Mesh setup screen says so.",
+     "more": {
+      "today": "They are not copied between devices, and nothing says so.",
+      "change": "Same behaviour, but you are told."
+     }
+    },
+    {
+     "id": "over",
+     "call": "“Start this chat over” stays out of the first release",
+     "why": "You approved it once; it has no button.",
+     "more": {
+      "today": "The inner part exists, but nothing on screen reaches it.",
+      "change": "It waits for a later release."
+     }
+    },
+    {
+     "id": "hold",
+     "call": "The switch that stops our server holding chats gets a button",
+     "why": "You asked for this switch. I draw it for you first.",
+     "more": {
+      "today": "The inner part exists, but there is no button.",
+      "change": "A switch you can reach, shown on drawings before it is built."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-4",
+   "page": "Pairing a new desktop",
+   "intro": "Your laptop is already paired with your phone. You get a new desktop, and type the code on the desktop’s screen into your laptop.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What should the laptop do?",
+   "today": "The laptop leaves to join the desktop. Your phone is left behind and nothing says so.",
+   "problem": "The phone stops getting chats. It’s easy to do: the desktop’s screen says to type its code “on the new device”.",
+   "proposal": "I’ve changed my advice from “the app sorts it out”, which needs far more work. Instead the laptop asks you to show the code on it. A new device’s Add a device screen starts: “Already have YouCoded on another device? Show the code there and type it here.”",
+   "checked": "Read in the app code: the screen says “On the new device, open YouCoded… Join. Scan this code.” The security check covered both options.",
+   "options": [
+    {
+     "id": "swap",
+     "label": "Ask you to swap",
+     "pros": [
+      "The secure pairing steps don’t change.",
+      "Your phone stays, and most people should never see the message."
+     ],
+     "cons": [
+      "If you do meet it, you start again, maybe after already saying yes on the desktop."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "auto",
+     "label": "App sorts it out",
+     "pros": [
+      "The desktop joins your group. No second try."
+     ],
+     "cons": [
+      "About six times the work, a new step in the secure pairing, and an extra confirmation."
+     ]
+    }
+   ],
+   "resolved": "Likely not needed now: everyone joins whichever device shows the code. Listed in this round."
+  },
+  {
+   "id": "P-5",
+   "page": "Two pairs of devices",
+   "intro": "Laptop and phone are paired. So are desktop and tablet. You type the desktop’s code into the laptop.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "How should your phone come along?",
+   "today": "Only the laptop moves to the desktop’s group. The phone is told nothing.",
+   "problem": "The phone stops getting chats and you don’t know why. You once chose that it gets asked and can refuse.",
+   "proposal": "The phone is told, and rejoins.",
+   "checked": "Read in the app code on 2026-12-22: the question is prepared inside the app, but no screen shows it.",
+   "options": [
+    {
+     "id": "notice",
+     "label": "Notice, pair again",
+     "pros": [
+      "Uses the pairing you already know.",
+      "Far less hidden machinery to go wrong."
+     ],
+     "cons": [
+      "A code for each left-behind device."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "tap",
+     "label": "Ask, one tap",
+     "pros": [
+      "No code to type. What you chose before."
+     ],
+     "cons": [
+      "Much hidden machinery to keep working and testing."
+     ]
+    }
+   ],
+   "resolved": "Changed: pairing now brings every device of both, by itself. The new screens are in this round."
+  },
+  {
+   "id": "P-6",
+   "page": "A move that fails",
+   "intro": "You move a chat from laptop to desktop. The desktop says it’s ready, but its Claude sign-in has just expired, so the chat won’t start.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-9",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Where should the chat end up?",
+   "today": "The app tries to give the chat back to the laptop by itself.",
+   "problem": "That is a second move you didn’t ask for, and it can fail too.",
+   "proposal": "The chat stays on the desktop and says why, with Try again and “Send back to Laptop”.",
+   "checked": "Read in the app code. Gemini and Claude both recommend the first answer.",
+   "options": [
+    {
+     "id": "stay",
+     "label": "Stay and ask",
+     "pros": [
+      "Simpler. The chat never moves by itself."
+     ],
+     "cons": [
+      "If you’ve walked away, it waits there until you come back."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "back",
+     "label": "Go back by itself",
+     "pros": [
+      "The chat is usable on the laptop again without you."
+     ],
+     "cons": [
+      "It moves on its own, and there is more that can go wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "Helpers, and your phone",
+   "intro": "On your desktop, three helpers researched something. Later, on the bus, you pick up your phone.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-10",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "When should your phone download the helpers’ work?",
+   "today": "Helpers’ work records aren’t copied between devices yet. You said they must be.",
+   "problem": "They are big: about 10 GB for a month of heavy use like yours.",
+   "proposal": "The phone downloads them when you open the chat. This is an exception to “a phone syncs everything”.",
+   "checked": "Read in the app code: only the main chat file is copied. Sizes measured on this computer on 2026-12-22.",
+   "options": [
+    {
+     "id": "open",
+     "label": "When you open it",
+     "pros": [
+      "Saves gigabytes of space and mobile data."
+     ],
+     "cons": [
+      "If the desktop is off, the phone can’t show the helpers’ steps."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "always",
+     "label": "Always",
+     "pros": [
+      "There even when the desktop is off."
+     ],
+     "cons": [
+      "Could be about 10 GB on your phone and data plan."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "An old chat’s helpers",
+   "intro": "A chat from last spring used helpers on your desktop. Nobody has opened it since. One day the desktop dies.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-11",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Who should keep a spare copy of old helpers’ work?",
+   "today": "You were told old records download only when opened. The chat itself is on every device.",
+   "problem": "Until then only the desktop has the helpers’ work, so it may be lost with the desktop.",
+   "proposal": "Your super-host quietly keeps a copy.",
+   "checked": "Measured on this computer on 2026-12-22: about 20 GB of helpers’ work and saved results in all.",
+   "options": [
+    {
+     "id": "super",
+     "label": "The super-host",
+     "pros": [
+      "One spare copy, with nothing to do."
+     ],
+     "cons": [
+      "About 20 GB there for you today. Without a super-host there is no spare."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "every",
+     "label": "Every computer",
+     "pros": [
+      "Safe even without a super-host."
+     ],
+     "cons": [
+      "About 20 GB on every computer."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Nobody",
+     "pros": [
+      "No extra space."
+     ],
+     "cons": [
+      "Old helpers’ work can be lost with one computer."
+     ]
+    }
+   ],
+   "resolved": "Drawn this round: one switch per computer, on for the super-host, off elsewhere."
+  },
+  {
+   "id": "P-9",
+   "page": "Two versions of a chat",
+   "intro": "Your desktop did an hour of work, then went off before your laptop got it. On the laptop you press “Continue here”.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should you be able to open the desktop’s version?",
+   "today": "You see the laptop’s version. The desktop’s extra work is kept, but nothing opens it.",
+   "problem": "Under the new way of moving, the version you continued always wins, so the hidden one can hold more work.",
+   "proposal": "One small way to open the other version and read it, drawn for you first.",
+   "checked": "The new move design says a version you pressed Continue here on wins, however short it is.",
+   "options": [
+    {
+     "id": "small",
+     "label": "Small read-only way",
+     "pros": [
+      "Nothing you did is out of reach."
+     ],
+     "cons": [
+      "Read only. A little more to build."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Keep waiting",
+     "pros": [
+      "Your earlier answer; nothing new to build."
+     ],
+     "cons": [
+      "That work stays invisible."
+     ]
+    }
+   ],
+   "resolved": "Drawn this round: two ways to find it."
+  },
+  {
+   "id": "P-10",
+   "page": "A stolen laptop",
+   "intro": "Your old laptop is stolen. You remove it using your phone.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-12",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Which should the app protect?",
+   "today": "The rules for removing a device have faults that must be fixed, and the fix has a trade-off.",
+   "problem": "No automatic rule can both never ask you anything and never let the thief disturb your other devices.",
+   "proposal": "Removed means gone for good.",
+   "checked": "From the two security reviews.",
+   "options": [
+    {
+     "id": "gone",
+     "label": "Gone for good",
+     "pros": [
+      "A thief with the stolen laptop can’t get back in.",
+      "No new screens."
+     ],
+     "cons": [
+      "At worst the thief could make you pair your other devices again. Chats stay.",
+      "Two devices that remove each other while apart are both removed."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Ask me which",
+     "pros": [
+      "No device is dropped without your say."
+     ],
+     "cons": [
+      "A new screen a thief could trigger repeatedly, and your devices disagree until you answer."
+     ]
+    }
+   ],
+   "resolved": "Removed is gone for good. The one limit is now said plainly in this round."
+  },
+  {
+   "id": "P-11",
+   "page": "Pairing two groups",
+   "intro": "Laptop and Phone are paired. So are Desktop and Tablet. You pair Laptop with Desktop. All of them end up together.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-13",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "How should the pairing screen say who ends up together?",
+   "today": "Both screens show a number. Nothing says which devices are about to join.",
+   "problem": "You could bring in a device you forgot about.",
+   "proposal": "List them under the number, on both screens. The new device now confirms too.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "line",
+     "label": "One sentence",
+     "picture": "images-simplify/pair-line.png",
+     "pros": [
+      "Short. Fits without scrolling."
+     ],
+     "cons": [
+      "Names run together."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "rows",
+     "label": "One per line",
+     "picture": "images-simplify/pair-rows.png",
+     "pros": [
+      "Easy to check name by name. Marks the super-host."
+     ],
+     "cons": [
+      "Taller: on a computer you scroll to see the last line."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Devices → Add a device"
+    ],
+    "new": [
+     "the list of names",
+     "the new device’s yes button"
+    ]
+   }
+  },
+  {
+   "id": "Q-14",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "What should your phone say when this happens?",
+   "today": "You did not touch your phone. It was in your pocket.",
+   "problem": "It now shares with devices it never saw. You should know which.",
+   "proposal": "It joins by itself and tells you once, with names. No question. A computer that follows shows the same.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "line",
+     "label": "Small notice",
+     "picture": "images-simplify/note-line.png",
+     "pros": [
+      "Out of your way. Stays until you close it."
+     ],
+     "cons": [
+      "Names are inside a sentence."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "list",
+     "label": "A window",
+     "picture": "images-simplify/note-list.png",
+     "pros": [
+      "Each name on its own line."
+     ],
+     "cons": [
+      "Covers what you were doing."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the notice for “Phone added Laptop”",
+     "small one-button windows"
+    ],
+    "new": [
+     "the words"
+    ]
+   }
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "away",
+     "call": "Away more than three months, and nobody found: pair again",
+     "why": "A computer says “This computer”.",
+     "visual": true,
+     "picture": "images-simplify/away.png"
+    },
+    {
+     "id": "code",
+     "call": "The “show the code on your other device” message is dropped",
+     "why": "You picked it. Not needed now: everyone joins whichever device shows the code."
+    },
+    {
+     "id": "count",
+     "call": "The screen that counts chats and projects still follows the number",
+     "why": "So the device showing the code presses yes twice, as today."
+    },
+    {
+     "id": "stolen",
+     "call": "Know this: remove a stolen laptop soon",
+     "why": "Until you do, it counts as yours and could take another of your devices with it. You’d pair that one again."
+    }
+   ]
+  },
+  {
+   "id": "P-12",
+   "page": "Two new switches",
+   "intro": "Both live in Settings, under Devices.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-15",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Where should the server switch go?",
+   "today": "Our server holds chats for a device that is away. You cannot turn that off.",
+   "problem": "You asked for a button to stop it.",
+   "proposal": "A switch, on to start. Off: a device that was away gets nothing until another device with the news is on too.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "bottom",
+     "label": "Under devices",
+     "picture": "images-simplify/relay-bottom.png",
+     "pros": [
+      "Sits with the home wifi switch. Your devices stay first."
+     ],
+     "cons": [
+      "On a computer you may scroll to reach it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "top",
+     "label": "At top",
+     "picture": "images-simplify/relay-top.png",
+     "pros": [
+      "Seen at once."
+     ],
+     "cons": [
+      "Pushes your devices down for a switch you rarely touch."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Devices → the home wifi switch"
+    ],
+    "new": [
+     "the switch and its words"
+    ]
+   }
+  },
+  {
+   "id": "Q-16",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Where should “keep old helpers’ work” go?",
+   "today": "Old helpers’ work downloads only when you open the chat. There is no switch.",
+   "problem": "You said any computer with this turned on should keep it.",
+   "proposal": "One switch per computer: on for the super-host, off elsewhere. I read your “keep old chats” as this.",
+   "checked": "Measured on your computer on 2026-12-22: older helpers’ work is about 10 GB.",
+   "options": [
+    {
+     "id": "row",
+     "label": "A row",
+     "picture": "images-simplify/help-row.png",
+     "pros": [
+      "Visible, with the space it takes."
+     ],
+     "cons": [
+      "One more row in Devices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "gear",
+     "label": "Behind the gear",
+     "picture": "images-simplify/help-cog.png",
+     "pros": [
+      "The list stays as it is."
+     ],
+     "cons": [
+      "Hard to find. You can’t see if it’s on."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the Devices rows",
+     "the gear menu"
+    ],
+    "new": [
+     "the switch and its words"
+    ]
+   }
+  },
+  {
+   "id": "P-13",
+   "page": "When something is off",
+   "intro": "A chat you moved won’t start, or a chat has two versions.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-17",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "A moved chat will not start. Where do you see that?",
+   "today": "Not built: the chat should stay where you moved it, with two ways out.",
+   "problem": "Claude may be signed out there. You need the reason and a way back.",
+   "proposal": "Say the reason, with Try again and Send back to Laptop.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "strip",
+     "label": "Above message box",
+     "picture": "images-simplify/fail-strip.png",
+     "pros": [
+      "Stays until dealt with. You can still read the chat."
+     ],
+     "cons": [
+      "Easy to overlook on a big screen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "popup",
+     "label": "A window",
+     "picture": "images-simplify/fail-popup.png",
+     "pros": [
+      "Cannot be missed."
+     ],
+     "cons": [
+      "Closing it leaves a chat that won’t answer, with no reason shown."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the “Laptop is offline · Continue here” strip",
+     "the move window"
+    ],
+    "new": [
+     "the words"
+    ]
+   }
+  },
+  {
+   "id": "Q-18",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "How should you find a chat’s second version?",
+   "today": "The second version is kept, with no way to see it.",
+   "problem": "You asked for a small way to read it.",
+   "proposal": "A “Read it” button.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "card",
+     "label": "In Resume",
+     "picture": "images-simplify/ver-card.png",
+     "pros": [
+      "Quiet: seen only when you go looking."
+     ],
+     "cons": [
+      "You may never notice it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "strip",
+     "label": "In the chat",
+     "picture": "images-simplify/ver-strip.png",
+     "pros": [
+      "You learn of it straight away."
+     ],
+     "cons": [
+      "Sits above your message box every time."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the Resume list card",
+     "the strip above the message box"
+    ],
+    "new": [
+     "the line and button"
+    ]
+   }
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "open",
+     "call": "Read it opens this. You get back with the ✕",
+     "why": "Read only: you cannot type in it.",
+     "visual": true,
+     "picture": "images-simplify/ver-open.png"
+    },
+    {
+     "id": "why",
+     "call": "A reason is shown only when the app truly knows it",
+     "why": "Otherwise it just says the chat didn’t start, with the same two buttons."
+    }
+   ]
+  },
+  {
+   "id": "P-14",
+   "page": "Two bits of wording",
+   "intro": "The setup screen, and adding a project.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-19",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "What should “Move and sync this folder?” say without GitHub?",
+   "today": "It says “Sync is currently turned off” and tells you to turn on Sync.",
+   "problem": "With paired devices and no GitHub, that is wrong.",
+   "proposal": "Say when your other devices get it.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "new",
+     "label": "New line",
+     "picture": "images-simplify/sync-new.png",
+     "pros": [
+      "Tells you what will happen."
+     ],
+     "cons": [
+      "One more thing to read."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "none",
+     "label": "No line",
+     "picture": "images-simplify/sync-none.png",
+     "pros": [
+      "Shorter."
+     ],
+     "cons": [
+      "“Sync across your devices” above it sounds instant."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Projects → Move and sync"
+    ],
+    "new": [
+     "the line"
+    ]
+   },
+   "picture": "images-simplify/sync-today.png",
+   "caption": "Today"
+  },
+  {
+   "id": "L-4",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "anti",
+     "call": "The setup screen says Antigravity chats stay on one device",
+     "why": "Shown to everyone, even if you never use Antigravity.",
+     "visual": true,
+     "picture": "images-simplify/anti.png"
+    },
+    {
+     "id": "hold",
+     "call": "The server switch counts for all your devices",
+     "why": "Press it on one. Today only hidden code can do this; making it reach every device is still to build."
+    },
+    {
+     "id": "phone",
+     "call": "Phones get no “keep old helpers’ work” switch",
+     "why": "A phone downloads it when you open the chat."
+    }
+   ]
+  }
+ ]
+}
