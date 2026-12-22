@@ -11,7 +11,7 @@ why: Destin 2026-12-21, after #267 merged: 'we should at least create a card to 
 ---
 Progress
 Done: nothing yet.
-Next: plan it.
+Next: Explore first: which tools Antigravity has of its own (it makes pictures), how each shows in the chat today, and which YouCoded tools (sound, video, price card, limit) fill the gaps. YouCoded's media tools are deliberately left out of Antigravity chats today.
 Blocked: nothing.
 
 Chats
