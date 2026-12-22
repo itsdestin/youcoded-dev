@@ -464,7 +464,8 @@ if [[ $RUN_FULL -eq 1 ]]; then
 elif [[ ${#RETRY_TESTS[@]} -gt 0 ]]; then
   start tests "tests (only what failed last time)" npx vitest run --maxWorkers="$WORKERS" "${REL[@]}"
 elif [[ ${#REL[@]} -gt 0 ]]; then
-  start tests "tests (related)" npx vitest related --run --maxWorkers="$WORKERS" "${REL[@]}"
+  # Not npx: it joins the file list into ONE argument, and Linux refuses one over 128 KB, so a very large branch ran no tests.
+  start tests "tests (related)" node node_modules/vitest/vitest.mjs related --run --maxWorkers="$WORKERS" "${REL[@]}"
 fi
 
 # ast-grep runs against the checkout being verified, NOT the main one — a
