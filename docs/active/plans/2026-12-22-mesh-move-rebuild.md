@@ -1,79 +1,101 @@
 ---
-status: draft
+status: active
 ---
 # Moving a chat: the rebuilt design (card #64)
 
 Destin approved rebuilding before the merge (2026-12-22, deck `mesh-sync.simplify` Q-1), after a debate with Gemini Neon.
-Two blind designs, then each attacked both (`docs/active/reviews/2026-12-22-mesh-simplicity/move-debate/`). They started
-opposed on who makes a move official and both ended at the same answer: **the device running the chat**. This is the merged
-result. It replaces the seal/hold parts of `2026-12-16-mesh-one-writer.md`.
+Three rounds: two blind designs, each attacking both, then both attacking the merged one
+(`docs/active/reviews/2026-12-22-mesh-simplicity/move-debate/`; the r3 files hold the full event sequences and code lines).
+Both agree **the device running the chat makes a move official**. This version holds round 3's fixes. It replaces the
+seal/hold parts of `2026-12-16-mesh-one-writer.md`. "Leaving", "owner" and the rest are code words, never screen words.
 
 ## The rules
 1. **One owner, named by the chat's log.** Whether its program is up is only the owner's live report.
-2. **Only the owner gives a chat away**, and only after its program has provably exited, its file is read to the end, and the
-   target has said it holds that last line. One disk write is the move. Otherwise a person presses Continue here.
-3. **One start gate.** Every start asks: does the log name me (or nobody), is the chat not leaving, is its file placed? Mesh on
-   but not ready yet: wait. Mesh off: allow. Whenever the log changes or a session appears, a session the log gives to another
-   device is ended, with retry.
-4. **No timer ever lets a message or a start of someone else's chat through.** A timer may only cancel, or change what the
-   screen says. The one exception: Continue here after the other device stayed silent, by a person's choice.
-5. **Not proven means unknown.** A message handed to the program but not found in its file is never sent again by itself.
+2. **Only the owner gives a chat away**, only after its program has provably exited, its file is read to the end, and the
+   target has said it holds that exact last line. One disk write is the move. Otherwise a person presses Continue here.
+3. **One start gate for every start**, and one rule that ends what isn't ours, run whenever the log changes or a session appears.
+
+   | The log says | A start | A session already open |
+   |---|---|---|
+   | me, or nobody, and not leaving, file placed, last run's program gone | yes | stays |
+   | another device | no: open it as a view of that device | ended, with retry |
+   | me again, but another device had it since this session began | yes, fresh | ended (a session belongs to the entry it began under) |
+   | unsettled | only by Continue here | stays, unless two Continue-heres conflict: takes no new messages |
+   | not loaded yet | wait 10 s, then say so and offer Open anyway, checked once it loads | stays |
+   | Mesh off, or a new chat | yes | stays |
+
+   Device-list news is applied before a chat's log ends anything. A device its own log names may start after 10 s without news
+   from the others; it stops when it hears. Until step 7 this rule must not end the giver's session during an old-style move.
+4. **No timer ever lets a message through.** Timers cancel, or change what the screen says. Rule 3's 10 s are the only waits
+   that let a start go ahead.
+5. **Not proven means unknown.** A message handed to the program but not found in its file is never sent again by itself, and
+   never stops counting as unconfirmed because time passed (today: after 10 s).
 6. **Online but silent is not off.** It is "not answering, try again".
+7. **Exit not proven: nothing is reopened and nothing is given away.** Force it to end, say it couldn't stop, keep trying.
 
-## The one new log entry, written only by the owner
-`hand-over { parent, to, version, lines, hash, mode, reason: moved | start-failed }`. It is the move, the last line and the
-permission mode in one. It replaces the seal, `sealedMode`, holds and renewals. `takeover` stays, for Continue here only.
+## The new log entry
+`hand-over { parent, to, version, lines, hash, mode }`, valid only when signed by the owner its parent names. It is the move,
+the last line and the permission mode in one, and replaces the seal, `sealedMode`, holds and renewals. `takeover` stays: for
+Continue here, and as B's receipt (reason `received`, same line) written before B starts, so the chat stays B's if A is later
+removed, and A knows B has it. (Whether the receipt is still needed waits for the security work's removal rule.)
 
-## The messages: two questions and an answer
-- `give` (asker to owner): run this chat on B. With `check`, only ask. Quotes a one-use number from the owner's latest `check`
-  answer, forgotten at restart or when the owner changes, so a late request does nothing and no clocks are compared.
-- `ready` (owner to target): can you run this (installed, signed in, project, model, this exact mode), and do you hold it to
-  line N?
+## The messages
+- `give` (asker to owner): run this chat on B. With `check`, only ask; the answer carries a number the owner made up. The number
+  names the request: valid 2 minutes by the owner's own clock, several may be open, a repeat gets the same answer or "in
+  progress". A late request does nothing, and no two clocks are compared.
+- `ready` (owner to target): can you run this (installed, signed in, project, model, this exact mode), and do you hold THIS
+  version to line N with this hash, readable here? No while an old session of the chat is open. A yes covers that one entry for
+  2 minutes; a phone says yes only while it holds its wake lock. The fetch reports progress; there is a total cap.
 - `answer`: yes, or a named reason.
+- The owner's live state (starting, running, stopped and why) goes to the asker and watchers through today's watch traffic.
 
 ## A move, A to B, whoever asks
-1. A marks the chat *leaving*: sends are refused and stay in the sender's box. A reply running, or a message waiting or
-   unconfirmed: clear the mark and refuse by name.
-2. A brings its store up to its file and asks B `ready`. A's program is still open; no answer or a no ends it, nothing changed.
-3. A checks again that nothing is running, closes the program with proof of exit, reads the file to the end, asks `ready` for
-   the final line and mode. No answer: A reopens the chat, "not moved".
-4. **A writes the hand-over to disk.** A is no longer the owner.
-5. B starts by itself only if this same run of its app answered `ready`. Heard days later, it starts nothing until opened.
-6. Screens say "Moved" only when B reports it is running; until then that it was handed to B and is starting, or is not known.
-7. Failed start on B: B makes the same move back with `start-failed`. That is never bounced again. If A does not answer, B
-   keeps it and says why; Try again and Move work.
+1. A marks the chat *leaving*: sends AND changes of mode, model, effort and fast are refused; a message stays in the sender's box.
+   Refuse the move by name if a reply runs, a start is under way, a mode change is settling, or a message is waiting or
+   unconfirmed.
+2. A brings its store up to its file and asks B `ready`. A's program is still open: a no or silence ends it, nothing changed.
+3. A checks step 1 again, notes the mode, closes the program with proof of exit, reads the file to the end, asks `ready` for the
+   final line. Watchers are told "moving". A no: A reopens the chat if it was open before, "not moved".
+4. **A writes the hand-over to disk.** A stays awake and repeats it until B's receipt, saying to keep the device open.
+5. B writes its receipt and starts by itself only if its own `ready` for this entry is under 2 minutes old. Otherwise it reports
+   "stopped" at once and starts when opened.
+6. Screens say "Moved" only when B reports running. An asker that slept reads the log and B's state first.
+7. **Failed start:** B keeps the chat and says why, with Try again and "Send back to A" (an ordinary move). No automatic move
+   back [DESTIN: on the deck; both designers recommend this].
 
-**Continue here** (owner silent and not connected): today's flow and `pointToKeep`, with the warning. Allowed while two entries
-are unsettled. The old owner stops when it hears; what it wrote after the cut is a second version.
+A closed chat moves the same way without step 3's closing; its mode is its last one.
 
-**Order** (`decide.ts`): among entries from the same root, the line with more Continue-heres wins, counted from the entries. So
-a person's Continue here beats a hand-over it did not know of. Ties keep today's rule. Removals keep today's rules (union of
-the remaining devices' cut-offs, plus backing): both debaters' own removal rules were broken by the other.
+**Continue here** (owner silent and not connected): today's flow and `pointToKeep`, with the warning, also while unsettled (it
+names every tip, and each unchosen line is kept in full from where it differs).
 
-## Size
-States 5 (today about 27 sets and flags), move messages 3 (6), timers 5 (about 20): news before a start or take 10 s, `ready`
-without progress 20 s with a total cap, closing 15 s, starting 60 s, the asker's wait 90 s.
+**Order** (`decide.ts`), for lines that split from the same entry: if exactly one of them has a person's Continue here since the
+split, it wins, at any length; otherwise today's rule. Only `continue` counts, never `chip` or `received`. This is
+deliberately less than "most Continue-heres wins", which could go in circles and flip on removals. It only chooses the main
+chat: the other line is kept in full as a second version (r3-gemini 3a and 7b show how today's tail sums lose it).
+Hand-overs carry an import's `combine` like claims do, and rank above a claim of the same length.
+
+**A device that was taken over** shows its waiting, stopped and unconfirmed messages as "not sent" or "not known", with Send
+here and Discard. Never sent by themselves.
 
 ## Kept
 Store, replicator, versions, tails, the message queue and send ids, held (stopped) messages, drafts, control-log transport,
-removals, relations for imports, `real-prompt.ts`, `watch/`, `open-watch.ts`, `ensureRunning`, feed catch-up.
+relations for imports, `real-prompt.ts`, `watch/`, `open-watch.ts`, `ensureRunning`, feed catch-up.
 
 ## Build order (the app works, and the random simulator passes, after each)
-1. Simulator: wrong clocks, a device lost for good, late frames, a kill between any two writes, slow exit, a lost `ready`.
-2. The start gate and the continuous rule.
-3. Repairs worth having alone: proof of exit (`stopSessionForHandoff`; native chats need their own), no clock comparison
-   (`STALE_MS`), online-but-silent is not off.
-4. The ordering rule, and Continue here while unsettled. Re-run the decide fuzz tests.
-5. Every reader learns the hand-over entry; nobody writes it yet.
-6. Moves switch to `give` / `ready`. Two-computer run.
-7. Delete the old path: seals, hold/release/cancel, renewals, limbo, take-back, `handed-*.json`, `#newsPending`.
-8. One record per chat for its file here: `{file, resume id, entry}`.
+1. Simulator: clocks, lost devices, late frames, a kill between any two writes, slow exit, lost answers, removing the giver after a
+   move, returning to a device with an old session, a queue left behind, two offline Continue-heres.
+2. The start gate and the ending rule (table above).
+3. Repairs worth having alone: proof of exit (native chats need their own); online-but-silent is not off; unconfirmed messages
+   don't expire; mode and model changes blocked while a chat is leaving. `STALE_MS` stays until step 7: old moves need it.
+4. One record per chat for its file: `{file, resume id, entry it began under, process}`.
+5. The order rule, full second versions, Continue here while unsettled. Re-run the decide fuzz tests.
+6. Readers learn the hand-over and the receipt; then moves switch to `give` / `ready`. All test devices update together; no Mesh
+   build is released before this. Two-computer run.
+7. Delete the old path: seals, hold/release/cancel, renewals, limbo, take-back, `STALE_MS`, `handed-*.json`, `#newsPending`.
+
+**Stop and rethink** if the simulator can't pass "remove the giver" or "the losing line is kept in full".
 
 ## Must be tested against the real program
 Lines written while closing or after exit; helpers that outlive it; a program left behind when the app is killed; file changes
-without a report; start time of long chats; how often a start fails after a good `ready` (if often, reconsider who commits);
-messages unconfirmed past 10 s (today they stop counting as "running").
-
-## Destin sees (asked on the deck)
-After a rare failed start the old chat closes and reopens; a stale Resume or Try again opens the chat as a view of the device
-that has it; a move is refused while a message is unconfirmed.
+without a report; start time of long chats, and an expired sign-in that hangs instead of failing; how often a start fails after a
+good `ready`; Stop pressed just after sending, then a move.
