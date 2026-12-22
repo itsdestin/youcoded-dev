@@ -16,7 +16,7 @@ vision: everywhere.added.remoteenc, chat.converse.voice
 ---
 Progress
 Done: Design approved 2026-09-10 (Destin). A Settings placeholder screen for the optional encrypted level exists in the code, but there is no backend behind it, so nothing is encrypted yet.
-Next: Start the technical design (certificate, name, how paired phones move to the new address). Decide first whether it is worth it: the 2026-10-22 note says not for speed alone, but worth it for phone voice typing (#117), a home-screen app and phone notifications.
+Next: The live mockup of browser encryption was removed from the app code; read it at youcoded commit aca707e55
 Blocked: nothing, but card 117 waits on this one.
 
 See also #117: 115's encrypted browser connection is exactly what would give a phone browser the microphone that 117(a) is missing.

@@ -12,15 +12,17 @@ area: Devices & sync
 side: both
 platform: Phone and web
 vision: sync.follow.remote, everywhere.platforms.web
+work: session/112-remote-parity
 ---
 Progress
-Done: Phones now share the computer's engine via the Android rebuild (#604, #625). Phone remote access was made faster and steadier (#688, 2026-10-23). Phone attach-file button works (uploads land on the computer). Game lobby channels are bridged to phones (needs a real-phone check).
-Next: Destin decides whether a phone may change provider keys. Destin decides whether slow buttons for a busy chat, question answers and Esc stop are acceptable. Decide if editing files from a phone is wanted. Real-phone pass to confirm the lobby and speed.
+Done: Files over remote access: open any file from a chat, save, rename, search (private files stay blocked). Attach works in a browser again. Destin approved the order: files, browsing the computer, everyday extras, bigger builds; sign-ins, remote password and paired devices stay on the computer.
+Next: His picks on the file-picker design deck, then build it. Attach offers this device or the computer; project folders show only the computer.
 Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
 Chats
+- 2026-12-22 session/112-remote-parity: chat started
 
 From the old roadmap (remote-access › one-core, status confirmed, seen on remote, last checked 2026-09-11)
 Phone and computer parity: what is still missing after one-core (youcoded#604), four things. (a) Remote protocol: versioned API and event record delivered; Android joining the same protocol (A2–A4), and documenting the API, remain (blocked; sequence with the Android runtime work). (b) Native sessions work from a phone now. Destin (2026-09-11: "native sessions should work fine in remote access, no? remote access should be identical to the desktop?") still has to decide whether a phone may add or change provider keys. (c) Buttons wait for the computer before changing (Destin: "i [want] all buttons to feel as close to instantaneous as possible"): Stop, permission answer, Close, idle native send and mode chip are now instant; a native send into a busy chat, AskUserQuestion answers and keyboard Esc stop still wait. (d) Still missing over remote: the game lobby stays empty, files cannot be uploaded or edited from a phone, other unopened namespaces — each a one-line switch, Destin's call (report: docs/archive/investigations/2026-09-01-remote-unbridged-channels.md).
