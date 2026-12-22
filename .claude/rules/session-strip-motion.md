@@ -31,8 +31,7 @@ verify:
 ---
 # Session strip motion — the switcher's press, drag and drop
 
-Eleven review rounds (2026-08-31 → 09-03), signed off on round 11. Each rule below is
-explained at its edit site; the pins are the `session-strip-*` ast-grep rules
+Each rule below is explained at its edit site; the pins are the `session-strip-*` ast-grep rules
 (`scripts/ast-grep/rules/`) and the header unit tests.
 
 ## The drag visuals are state until the drop lands
