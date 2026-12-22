@@ -35,9 +35,12 @@ seal/hold parts of `2026-12-16-mesh-one-writer.md`. "Leaving", "owner" and the r
 
 ## The new log entry
 `hand-over { parent, to, version, lines, hash, mode }`, valid only when signed by the owner its parent names. It is the move,
-the last line and the permission mode in one, and replaces the seal, `sealedMode`, holds and renewals. `takeover` stays: for
-Continue here, and as B's receipt (reason `received`, same line) written before B starts, so the chat stays B's if A is later
-removed, and A knows B has it. (Whether the receipt is still needed waits for the security work's removal rule.)
+the last line and the permission mode in one, and replaces the seal, `sealedMode`, holds and renewals. `takeover` stays,
+for Continue here only.
+
+**Removed devices (settled 2026-12-22 by the security work, scratch/64-secure 1e05b3f8f):** every entry a member holds counts for
+ever, also when its writer is removed later; a removed device can hand over nothing new. So the giver being removed does not
+undo a move, and B needs no signed receipt. B still answers with a plain "got it", so A can say when it is safe to close.
 
 ## The messages
 - `give` (asker to owner): run this chat on B. With `check`, only ask; the answer carries a number the owner made up. The number
@@ -56,8 +59,8 @@ removed, and A knows B has it. (Whether the receipt is still needed waits for th
 2. A brings its store up to its file and asks B `ready`. A's program is still open: a no or silence ends it, nothing changed.
 3. A checks step 1 again, notes the mode, closes the program with proof of exit, reads the file to the end, asks `ready` for the
    final line. Watchers are told "moving". A no: A reopens the chat if it was open before, "not moved".
-4. **A writes the hand-over to disk.** A stays awake and repeats it until B's receipt, saying to keep the device open.
-5. B writes its receipt and starts by itself only if its own `ready` for this entry is under 2 minutes old. Otherwise it reports
+4. **A writes the hand-over to disk.** A stays awake and repeats it until B's "got it", saying to keep the device open.
+5. B answers "got it" and starts by itself only if its own `ready` for this entry is under 2 minutes old. Otherwise it reports
    "stopped" at once and starts when opened.
 6. Screens say "Moved" only when B reports running. An asker that slept reads the log and B's state first.
 7. **Failed start:** B keeps the chat and says why, with Try again and "Send back to A" (an ordinary move). No automatic move
@@ -69,7 +72,7 @@ A closed chat moves the same way without step 3's closing; its mode is its last 
 names every tip, and each unchosen line is kept in full from where it differs).
 
 **Order** (`decide.ts`), for lines that split from the same entry: if exactly one of them has a person's Continue here since the
-split, it wins, at any length; otherwise today's rule. Only `continue` counts, never `chip` or `received`. This is
+split, it wins, at any length; otherwise today's rule. Only `continue` counts, never `chip`. This is
 deliberately less than "most Continue-heres wins", which could go in circles and flip on removals. It only chooses the main
 chat: the other line is kept in full as a second version (r3-gemini 3a and 7b show how today's tail sums lose it).
 Hand-overs carry an import's `combine` like claims do, and rank above a claim of the same length.
@@ -89,7 +92,7 @@ relations for imports, `real-prompt.ts`, `watch/`, `open-watch.ts`, `ensureRunni
    don't expire; mode and model changes blocked while a chat is leaving. `STALE_MS` stays until step 7: old moves need it.
 4. One record per chat for its file: `{file, resume id, entry it began under, process}`.
 5. The order rule, full second versions, Continue here while unsettled. Re-run the decide fuzz tests.
-6. Readers learn the hand-over and the receipt; then moves switch to `give` / `ready`. All test devices update together; no Mesh
+6. Readers learn the hand-over; then moves switch to `give` / `ready`. All test devices update together; no Mesh
    build is released before this. Two-computer run.
 7. Delete the old path: seals, hold/release/cancel, renewals, limbo, take-back, `STALE_MS`, `handed-*.json`, `#newsPending`.
 
