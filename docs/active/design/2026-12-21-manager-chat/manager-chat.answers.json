@@ -1,0 +1,85 @@
+{
+ "deck": "manager-chat",
+ "started": "2026-12-22T07:50:03.511Z",
+ "submitted": "2026-12-22T07:54:45Z",
+ "cur": 2,
+ "answers": {
+  "D-3": {
+   "v": "pick",
+   "pick": "known",
+   "t": 1797925840555,
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "E-1": {
+   "v": "pick",
+   "pick": "list",
+   "t": 1797926055935,
+   "note": "not to be blunt, but like, these cards should basicallyy assume i'm a retard with literally no context who went on vacation for 5 weeks and is just returning. i often am dealing with multiple features/buildouts/etc at once, frequently completed unrelated or very closely related where i may not immediately be able to know what workstream or broader task the question is related to, what i need to know to make decisions, how to prioritize the different questions, how much thought/attention they need from me, etc. ",
+   "seconds": 108,
+   "theme": "youcoded"
+  },
+  "E-2": {
+   "ok": {
+    "built": true,
+    "pin": true,
+    "dot": true,
+    "order": true,
+    "done": true,
+    "phone": true
+   },
+   "t": 1797926055935,
+   "v": "yes",
+   "seconds": 108,
+   "theme": "youcoded"
+  },
+  "M-1": {
+   "v": "skip",
+   "seconds": 6,
+   "theme": "youcoded",
+   "t": 1797926083950
+  },
+  "M-4": {
+   "v": "skip",
+   "seconds": 6,
+   "theme": "youcoded",
+   "t": 1797926083950
+  },
+  "M-5": {
+   "v": "skip",
+   "seconds": 6,
+   "theme": "youcoded",
+   "t": 1797926083950
+  }
+ },
+ "built": {
+  "at": "2026-12-22T07:33:04Z",
+  "branch": "session/workflow-review",
+  "commit": "8833d5a99a622d7e4c08d49b66df211e45a66d11",
+  "spec_sha256": "4e457c754b57a18bf031e30386f0051ba17f08a934c57fa90797eb162046a63a",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "E-1",
+   "E-2",
+   "M-1",
+   "M-4",
+   "M-5",
+   "M-2",
+   "M-3"
+  ]
+ },
+ "pageNotes": {
+  "P-4": "we'll come back to this. gotta go for a sec."
+ }
+}
