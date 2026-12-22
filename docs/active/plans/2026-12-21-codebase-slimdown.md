@@ -53,7 +53,10 @@ write it. Lead reads risky diffs. Tests cover today's behaviour first; removed t
 | Dead screens and design rounds | on the branch, reviewed | -13,000 |
 | Pre-1.3.3 repairs | on the branch, reviewed | -4,500 |
 | Host fixes (takeover, queue, version check, close) | on the branch, reviewed twice | +300 |
-| Dead bridge chains | building | |
+| Unused bridge channels | on the branch, reviewed | -2,300 |
+| Shared new-chat form, memory editor protection | built, in review | |
+| Bridge written once, share link and review channels, buddy screenshot | building | |
+| Chat engine split; document comment tools; App.tsx scenario tests | building | |
 
 Left on purpose: the remote search-order list (lets a broken search service be dropped without a release); three word
 splitters (permission code, waits for #380); the replay, fill and Kotlin golden files (live tests compare against them).
