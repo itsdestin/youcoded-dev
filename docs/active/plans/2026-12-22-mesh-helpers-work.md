@@ -31,7 +31,7 @@ Code read at app commit `8c8232260`. Nothing was run.
 **What.** For Claude Code: the whole `<chat id>/` folder, its task files (not the lock) and the plan files it names. For native: helper chat files (recursively), their reports and the three sidecar files. Native helpers stop being fed as chats. Not copied: `file-history/` (undo, already excluded), `session-env/`.
 
 **When.**
-- Chats used in the last 30 days: after each reply. The host's chat summary gains "side files: count, bytes, fingerprint". A device whose own differ asks.
+- Chats used in the last 30 days: after each reply. The chat summary gains nothing: after each new reply a device asks the chat's device for its list of side files and fetches what differs.
 - Older chats: when opened, read or moved.
 - A super-host: everything (question 2).
 
@@ -42,7 +42,8 @@ Code read at app commit `8c8232260`. Nothing was run.
 **Safety.**
 - Destinations are built from validated ids and an allowed list of file shapes, never a path sent by a peer. No links followed.
 - Each file is checked, written beside, then renamed.
-- An existing file is replaced only if the new one begins with all of it. Otherwise ours stays and theirs is set aside and logged.
+- A file that only grows is replaced only if the new one begins with all of it. A file rewritten whole (to-do lists, plans, helper records, workflow summaries) is replaced if ours has not changed since the two last matched; if both changed, the copy from the device that ran the chat last wins. The other copy is kept aside, a few per file. Nothing is replaced while this device's program for the chat is running.
+- Claude Code's own cleanup deletes old files by their date on disk. Side files of chats not run on this device therefore live in the Mesh's own folder and are copied into Claude's only on open, move or Continue here. A cleanup never travels as a deletion.
 - Nothing is ever deleted because another device lacks it (Claude Code cleans up old files itself).
 - Placed files get today's date, so that cleanup does not take them at once.
 - 2 GB per file; bundles about 256 MB; stop before the disk runs low. A skipped file is shown as missing, never silently dropped.
@@ -55,7 +56,7 @@ Code read at app commit `8c8232260`. Nothing was run.
 1. Stop replies **and background helpers** on the old device, then list its files.
 2. The new chat id and project folder before anything is placed (a move can use a fresh id).
 3. A step "fetch side files" after the chat lines and before the assistant starts, with progress and **Continue without them**.
-4. A move with the old device off never waits. It records what is missing; it arrives later and never overwrites newer files.
+4. A move with the old device off never waits. It records what is missing; it arrives later and does not overwrite files changed here since.
 5. One place to hand the assistant the note, including "helpers' records are not here yet".
 
 ## One alternative
@@ -67,7 +68,7 @@ Extras are not worth reviving: one frozen blob per version, no transfer, a secon
 
 ## Files and rough size
 - New `mesh/side-files/`: `list.ts` (what belongs to a chat), `sync.ts` (when to ask), `apply.ts` (safe placing).
-- Changed: `files/fetch.ts`, `fetch-wire.ts`, `fetcher.ts` (carry a bundle, not only a project), `chat-feed.ts`, `service.ts`, `control/entries.ts`, `become-host.ts`, `devices-ui.ts`, one or two screen files.
+- Changed: `files/fetch.ts`, `fetch-wire.ts`, `fetcher.ts` (carry a bundle, not only a project), `chat-feed.ts`, `service.ts`, `become-host.ts`, `devices-ui.ts`, one or two screen files.
 - About 700–1,000 product lines and 700 test lines (a guess).
 - Relay cost of this traffic is unmeasured. Speed ceiling there is about 9 MB a second.
 
@@ -75,7 +76,7 @@ Extras are not worth reviving: one frozen blob per version, no transfer, a secon
 - Listing, per chat type, from a made-up home: every kind, unknown subfolders included.
 - Two test devices: new, grown and rewritten files; a cut mid-way resumes.
 - Refused: damaged bytes, `..` paths, links, unknown shapes, full disk.
-- A differing local file is never overwritten.
+- A locally changed file is never lost: it either stays or is kept aside.
 - Old chats are not fetched until opened.
 - Move with old device on, off, and dying part-way; late arrival after new work.
 - Different home folder: note sent once, task list and a helper follow-up work.
