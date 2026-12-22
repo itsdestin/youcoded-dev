@@ -1,5 +1,5 @@
 ---
-status: draft
+status: active
 ---
 # Mesh: helpers' work travels with the chat
 
@@ -87,7 +87,7 @@ Extras are not worth reviving: one frozen blob per version, no transfer, a secon
 - Occasionally: "Helpers' work is still on Desktop. It arrives when Desktop is on." (on a helper card and after a move). Wording and placement need Destin's approval.
 - Stray "helper" entries disappear from the chat list.
 
-## Questions for Destin
+## Questions for Destin (ANSWERED 2026-12-22, DECISIONS.md section 17 round 2: phones on opening; super-host and any computer with "keep old chats" on keep everything; Antigravity not yet)
 1. **Phones:** fetch recent chats' helper records automatically, or only when a chat is opened or moved there? *Recommended: on open or move.* It saves gigabytes of storage and mobile data; the cost is that a phone cannot show a helper's steps while the computer is off. This departs from "on mobile data a phone syncs everything, always".
 2. **Old chats:** you were told these download only when opened. Then each may exist on one computer for months, and is lost if it dies. Should a super-host (or also other computers) collect them quietly? *Recommended: super-host yes, others on opening.* Costs about 20 GB there; without a super-host the risk remains.
 3. **Antigravity chats:** in the Mesh for the first release? They are not today. *Recommended: not yet*, but say so where the Mesh is set up; it is separate work.

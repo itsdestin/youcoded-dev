@@ -39,3 +39,6 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 
 ## Release order
 - The relay (wecoded-marketplace c9a2593: no lifetime limit on adding devices) must be live BEFORE the app that relies on it, or pairing fails after one device has added four
+
+## Super-host screen
+- "Catching up" (approved earlier) can't appear any more, because nothing sets it since every device keeps every chat: remove the words or give it a real meaning
