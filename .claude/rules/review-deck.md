@@ -28,7 +28,7 @@ Never a separate deck per question, round or step; `templates/<kind>.json` only 
 **Why:** "sticky note" (round 8). **Guard:** `test_grows.py`, `test_rethink.py`, `test_hands_off.py`, `deck-render.test.mjs`.
 
 ## Few questions, never the same one twice
-**Invariant:** one card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; the stage moves only when finished (AUTHORING "Few, never twice").
+**Invariant:** search first (`scripts/find-answers.mjs`): follow a clear past answer and name it. One card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; the stage moves only when finished (AUTHORING "Few, never twice").
 **Why:** "far too many and often duplicative questions" (2026-12-13). **Guard:** `test_round18_checks.py`, `test_import_earlier.py`.
 
 ## Lists: one kind of row per card

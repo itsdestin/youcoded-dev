@@ -143,7 +143,7 @@ jobs:
       # The real-gitleaks case skips itself on this runner (gitleaks not installed); the rest use a stub.
       - name: Test safe-push
         if: ${{ !cancelled() }}
-        run: node --test scripts/safe-push.test.mjs
+        run: node --test scripts/safe-push.test.mjs scripts/find-answers.test.mjs
 
       # prune-worktrees.mjs is the tool that decides which of the ~60 accumulated worktrees
       # are safe to delete — a wrong "safe" verdict here destroys someone's unpushed work, so

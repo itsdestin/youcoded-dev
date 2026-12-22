@@ -21,8 +21,9 @@ built branch, after the code reviewer, **before the grader**. The review files a
 run — `docs/active/reviews/<date>-<feature>-ux-review-1.md` and `…-ux-review-2.md` — so the
 two never overwrite each other and the first run's triage counts survive. Only the second
 run's accepted findings become rows on the after-build walkthrough ("found in review").
-**Offered, not automatic:** on a design deck it is on the checks menu, off unless Destin asks
-(round 9, S-2). If he commented on its row, add his words to the briefing as "also check
+**When it runs** (Destin, 2026-12-21: "New features only"): the built-copy run is ON for every new
+feature, before he sees the finished work, and what it finds is fixed first. On a design deck, and
+for small changes, it stays off unless he asks. If he commented on its row, add his words to the briefing as "also check
 this:" and have the review file say what was found on each.
 
 **After it reports:** mark every finding `accepted`, `rejected` or `already handled` on its
@@ -41,6 +42,10 @@ nothing about how it is built.
 **Your task:** <what a user would be trying to do with this feature, in one or two plain
 sentences — e.g. "Ask the assistant to research three files at once, watch the helpers work,
 and read their combined report">.
+
+**What was asked for** (built copy only): <every thing Destin asked for, one plain line each, from
+the "asked for" rows of the deck>. Try each one and write `works`, `does not work` or `could not
+try` beside it, with a screenshot, in a list at the top of your findings file.
 
 **Where:** <**the practice app** — open it with `node scripts/shoot/explore.mjs start
 --scenario <scenario>` (add `--params <switches>` if given). The assistant, files and other
