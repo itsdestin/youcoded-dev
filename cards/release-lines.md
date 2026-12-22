@@ -221,3 +221,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#871 new | Right-click any message and choose Read aloud. The free voice speaks eight languages and picks the right one by itself.
 - youcoded#871 new | Attach a voice recording to a message.
 - youcoded#885 behind | Nothing visible.
+- youcoded#884 fixes | On Windows, YouCoded now asks first when a command hidden inside cmd or PowerShell would delete an important folder or open a secret file.
