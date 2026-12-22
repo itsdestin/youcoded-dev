@@ -43,3 +43,19 @@ Run by the reviewer: a throwaway probe outside the repo driving `SessionRecords`
 ## Not covered
 - `notify.css`, workbench fixtures/mock shim, the branch's tests (not audited for whether they pin the promises), render measurements.
 - Android build and on-device behaviour.
+
+## Second review, before the merge (2026-12-21, two fresh reviewers over the whole change)
+
+Merged as youcoded#883 (`efcfe3d96`). Fixed in `c1e1b4482`, which one of the reviewers read again with nothing new found:
+
+- An unseen "Needs your answer" was lost on a restart: fixed (it comes back blue).
+- Red and its alert fired before the assistant had picked up its helpers' work: fixed (two seconds' grace).
+- Red stayed after a question card had answered it: fixed.
+- With the windows minimised, the buddy could keep a red that was answered: fixed (every light change is delivered).
+- A helper's notification showed in its card and counted as a step: fixed.
+- An Antigravity helper's call could light the chat before anybody said whose it was: guarded.
+- A chat whose process died stays amber: cannot be seen, the chat leaves the list.
+- Switching a chat between a cloud and a local model does not update its starting instruction: left, filed as a work item.
+
+The deck's own finishing check was not re-run to green: Destin approved the last change (no outline or label in the chat) in conversation, not on the deck.
+

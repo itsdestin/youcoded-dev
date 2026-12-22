@@ -1,5 +1,5 @@
 ---
-status: draft
+status: superseded
 ---
 
 # Notify user: status and handoff (PAUSED)
