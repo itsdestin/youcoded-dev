@@ -11,8 +11,7 @@ message: >-
 note: |
   Invariant source: tests/animation-frame-budget.test.ts (Plan B t6a review fix, 2026-09-16; the TSX half of "never draws a dot touching the pill in hand — veiled by proximity, moved while hidden").
   The stylesheet half of that case (.session-pill--veiled, no pill-hop/data-yield)
-  stays a text read there; pill-label-style.ts's reveal transition is
-  pill-label-reveals-with-motion-tokens. The old regex also required
+  stays a text read there. The old regex also required
   `if (!flowActive) return;` to be the effect's FIRST statement — the pattern
   below keeps that ($$$ only after it). The "direction-blind" ban is a statement
   ending in `travel.current.dir` immediately followed by `const barL…`, exactly

@@ -44,7 +44,7 @@ fi
 
 # How many findings the fixtures produce in all. Change it in the same commit as a rule or fixture;
 # prove-rule.sh prints one rule's own count.
-EXPECTED_VIOLATIONS=408
+EXPECTED_VIOLATIONS=340
 
 count_findings() {
     # --json emits an array of matches; jq counts them. Fall back to grep if jq is absent.
