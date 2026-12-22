@@ -11,7 +11,6 @@ summary: Two very large code files (the chat engine and the app shell) are hard 
 area: Chat
 side: behind
 platform: Desktop only
-paused: On hold since 2026-09-18 until other cleanup lands
 ---
 Progress
 Done: youcoded#886 (2026-12-22): chat host 5,943 to 2,222 lines, conversation engine 4,794 to 2,872, App.tsx 5,241 to 2,831, Settings and the session strip split
