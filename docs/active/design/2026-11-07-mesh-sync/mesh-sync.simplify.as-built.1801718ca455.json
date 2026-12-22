@@ -1,0 +1,416 @@
+{
+ "title": "Simplifying the Mesh before it merges",
+ "key": "mesh-simplify",
+ "out": "mesh-sync.simplify.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "understanding",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What the review found",
+   "stage": "understanding",
+   "intro": "The Mesh lets your own devices share chats and projects. All of this comes from reading the code; nothing was run or released."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Where the Mesh stands.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "The foundations are sound",
+     "why": "It is not being rewritten."
+    },
+    {
+     "id": "b",
+     "call": "Moving a chat between devices should be rebuilt, more simply",
+     "why": "It takes many messages back and forth, and has needed fix after fix."
+    },
+    {
+     "id": "c",
+     "call": "Pairing two groups of devices can leave one behind",
+     "why": "For example, your phone stops getting your laptop's chats and nothing says so."
+    },
+    {
+     "id": "d",
+     "call": "Helpers' own work and long saved results don't travel with a chat",
+     "why": "You said they must. After a move the chat and each helper's final report are there, but not its working records."
+    },
+    {
+     "id": "e",
+     "call": "Projects you already sync through GitHub stop syncing between devices",
+     "why": "There is no way to turn it back on."
+    },
+    {
+     "id": "f",
+     "call": "Some failures are silent",
+     "why": "A chat can stop reaching your other devices with nothing on screen. Damaged project history is never repaired. Tags and pins can revert."
+    },
+    {
+     "id": "g",
+     "call": "Some built parts can't be reached by anyone",
+     "why": "Deleting a chat everywhere, syncing over home wifi, and opening a chat's second version."
+    },
+    {
+     "id": "h",
+     "call": "It is not switched on for anyone",
+     "why": "The Mesh is off, and the app doesn't yet have our server's address."
+    }
+   ]
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What I will do without asking you.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "One check before any chat starts",
+     "why": "So two devices can't both run it. If another device has it, it opens for watching, as you already approved."
+    },
+    {
+     "id": "b",
+     "call": "Projects synced through GitHub will be recognised as the same project",
+     "why": "“Turn on sync” will sync between your devices. You see any changed screen first."
+    },
+    {
+     "id": "c",
+     "call": "Make helpers' work and long results travel with a chat",
+     "why": "As you already decided."
+    },
+    {
+     "id": "d",
+     "call": "Fix the silent failures",
+     "why": "Repair project history, keep tags and pins, and say when a chat stops syncing. You approve where and how that is said."
+    },
+    {
+     "id": "e",
+     "call": "Remove leftover code nothing uses, and tidy the rest",
+     "why": "Nothing you can see changes."
+    },
+    {
+     "id": "f",
+     "call": "Then run all the tests again",
+     "why": "Including the two-computer and super-host tests. Earlier passes don't count."
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "Your decisions",
+   "stage": "understanding",
+   "intro": "Eight questions. Where one would change something you already chose, it says so."
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Before merging, should I rebuild how a chat moves from one device to another?",
+   "today": "You tap the device chip and pick another device. The two devices then pass messages back and forth: the new one takes the chat while the old one is only asked to pause.",
+   "problem": "If the running device takes over 4 seconds to answer, the move goes ahead anyway, and a reply being written can be cut off. The cut part is saved, but you can't open it.",
+   "proposal": "The device running the chat hands it over itself, in one step, after any reply has finished and the new device says it is ready.",
+   "checked": "Read in the app code on 2026-12-22, not run: the pause request is tried once with a 4-second limit.",
+   "options": [
+    {
+     "id": "rebuild",
+     "label": "Rebuild it now",
+     "pros": [
+      "Much less that can get out of step.",
+      "Nothing is released, so there are no older versions to stay compatible with."
+     ],
+     "cons": [
+      "The riskiest part: all its tests run again, so it takes longer.",
+      "If the new device can't start the chat, the old one closes it, then reopens it. Today it usually just stays open."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "patch",
+     "label": "Patch it, rebuild later",
+     "pros": [
+      "Merge sooner."
+     ],
+     "cons": [
+      "Keeps the complicated version, so more surprises are likely.",
+      "Rebuilding after release must also work with older installed versions."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "When you pair one new device, should it always be the one that joins, whichever screen showed the code?",
+   "today": "One screen shows a code and the other types or scans it. The one typing joins the other. So if your laptop, already paired with your phone, types a new desktop's code, the laptop leaves to join the desktop.",
+   "problem": "Your phone is left behind without being told. Chats stop syncing to it. Pairing it with the desktop is then refused until you remove the laptop on the phone.",
+   "proposal": "A device with nothing else paired always joins the other side. You can start from either screen. This keeps your rule that pairing combines both sides.",
+   "checked": "Traced in the app code on 2026-12-22, not tried on devices: who joins whom, that no screen mentions the left-behind device, and the refusal.",
+   "options": [
+    {
+     "id": "auto",
+     "label": "Sort it out automatically",
+     "pros": [
+      "Your phone stays. Nothing new to learn."
+     ],
+     "cons": [
+      "I have to change the secure pairing steps and have them checked again. If it can't be done safely, I'll come back to you."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "swap",
+     "label": "Ask you to swap",
+     "pros": [
+      "The secure pairing steps stay as they are."
+     ],
+     "cons": [
+      "The screen says to show the code on the other device instead: an extra go-round that can feel like an error."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "If you combine two groups of already-paired devices, how should the other devices come along?",
+   "today": "Say your laptop and phone are paired, and separately your desktop and tablet. You pair the laptop with the desktop by typing the desktop's code. Those two screens confirm. The phone is told nothing.",
+   "problem": "The phone silently stops syncing. You had chosen that a device that wasn't there gets asked and can refuse, but no screen ever shows that question. If the first answer above is used, this is rare.",
+   "proposal": "Pick how the phone finds out and rejoins. Either way, I fix it so it is never refused.",
+   "checked": "Read in the app code on 2026-12-22: the question is prepared inside the app, but no screen or button reads it.",
+   "options": [
+    {
+     "id": "notice",
+     "label": "Notice, then pair again",
+     "pros": [
+      "Uses the pairing you already know.",
+      "Much less hidden machinery that can go wrong."
+     ],
+     "cons": [
+      "A code and a few taps for each left-behind device, and no new chats there until then.",
+      "Changes your earlier choice of being asked."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "tap",
+     "label": "Ask, join with one tap",
+     "pros": [
+      "What you chose before. No code to type."
+     ],
+     "cons": [
+      "Keeps a large hidden mechanism that can wait up to 400 days for a device, with more places to fail."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "In the first release, should a phone keep every chat, or only recent ones?",
+   "today": "A phone first downloads every chat. After 30 days unused, it drops the older ones once another device has them. Nothing on screen says so or changes it. Chats run on the phone are always kept.",
+   "problem": "A dropped chat shows a download bar that never finishes, with no Resume button, while its computer is on. For scale: your chats on this computer are about 10 GB, 2.5 GB from the last month.",
+   "proposal": "Every device keeps every conversation for now; a space-saving choice comes later, with its own screen. Helpers' records for old chats still download only when opened. This changes your choice that phones keep recent chats.",
+   "checked": "Read in the app code on 2026-12-22, not run on a phone. Sizes are the chat files on this computer, without helpers' records, which would add more.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Every chat, for now",
+     "pros": [
+      "Any chat opens, even with your computers off.",
+      "Nothing is ever removed from a phone."
+     ],
+     "cons": [
+      "Uses more phone space, about 10 GB for you today, and it keeps growing."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fetch",
+     "label": "Recent, fetch on opening",
+     "pros": [
+      "Your original choice. Frees space on the phone after a month."
+     ],
+     "cons": [
+      "An old chat opens only if a device that has it is on.",
+      "Doesn't shrink the first download. More to finish and test before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "When a chat ends up with two different versions, should you be able to open the second one?",
+   "today": "If two devices work on one chat while out of touch (say you press “Continue here” while the other is off), both versions are saved. Only one appears, and nothing opens the other.",
+   "problem": "Work you did can seem to have vanished, though it is saved. You left the versions screens still to be decided.",
+   "proposal": "One small way to open the other version and read it. I draw it for you to choose from before building.",
+   "checked": "Searched the app's screens on 2026-12-22: none of them reads a second version.",
+   "options": [
+    {
+     "id": "small",
+     "label": "Small read-only way in",
+     "pros": [
+      "Nothing you typed is out of reach.",
+      "Small to build."
+     ],
+     "cons": [
+      "Read only: you can't continue or combine it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "full",
+     "label": "Full versions screen now",
+     "pros": [
+      "Switch between, continue and tidy versions."
+     ],
+     "cons": [
+      "A large design and building job before release."
+     ]
+    },
+    {
+     "id": "wait",
+     "label": "Wait",
+     "pros": [
+      "Nothing to design now."
+     ],
+     "cons": [
+      "The other version stays invisible, and nothing tells you it exists."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should deleting a chat everywhere, with 30 days in “Recently deleted”, be in the first release?",
+   "today": "YouCoded has no way to delete a chat, with or without the Mesh. You approved delete-everywhere. Some inner workings exist, but no button, no “Recently deleted” list, and no clean-up after 30 days.",
+   "problem": "With the Mesh, a chat you would rather not keep is copied to every device, and you can't remove it from any of them in the app.",
+   "proposal": "Leave it for right after the first release, designed on drawings.",
+   "checked": "Searched the app on 2026-12-22: no delete button for chats, and nothing calls the inner delete.",
+   "options": [
+    {
+     "id": "after",
+     "label": "After the first release",
+     "pros": [
+      "Release isn't delayed, and nothing you can do today is lost.",
+      "Deleting is hard to undo, so it gets proper design and testing."
+     ],
+     "cons": [
+      "Until then chats can't be removed through the app."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Build it now",
+     "pros": [
+      "You can remove a chat from every device from day one."
+     ],
+     "cons": [
+      "More design, building and testing before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should syncing directly over your home wifi wait until after the first release?",
+   "today": "You approved three routes: home wifi, your own super-host, and our server (the YouCoded mesh relay). The wifi route is built but switched off. A super-host is currently reached through our server too.",
+   "problem": "Without it, devices side by side send everything over the internet, and nothing syncs when the internet is down.",
+   "proposal": "Leave it out of the first release and add it later.",
+   "checked": "Read in the app code on 2026-12-22: only test setups switch the wifi route on.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Add it later",
+     "pros": [
+      "One route to get right.",
+      "No “allow network access” questions from Windows or Mac."
+     ],
+     "cons": [
+      "Changes your three-route choice.",
+      "All syncing crosses our server, which may cost us more, and needs internet."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Include it now",
+     "pros": [
+      "What you approved: faster at home and works without internet."
+     ],
+     "cons": [
+      "Much more to test on every system, which delays release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should an outside security expert check pairing and encryption?",
+   "today": "Pairing and encryption were assembled by us from standard parts. AI reviewers checked them, including mock attacks. No outside person has. A paired device can run commands on your others.",
+   "problem": "AI reviewers can share blind spots, a flaw here could let a stranger into your devices, and the app will say “end-to-end encrypted”.",
+   "proposal": "I find out prices and timing before release, and you decide whether to pay once you see them.",
+   "checked": "Checked the project's review records on 2026-12-22: none is by an outside person.",
+   "options": [
+    {
+     "id": "before",
+     "label": "Before release",
+     "pros": [
+      "A flaw is found before anyone relies on it."
+     ],
+     "cons": [
+      "Costs money; I don't know how much yet.",
+      "Release waits for their schedule."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "after",
+     "label": "Soon after release",
+     "pros": [
+      "Release isn't held up."
+     ],
+     "cons": [
+      "Same cost, and any flaw is already on people's devices."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Not at all",
+     "pros": [
+      "Costs nothing."
+     ],
+     "cons": [
+      "We rely only on our own checks."
+     ]
+    }
+   ]
+  }
+ ]
+}
