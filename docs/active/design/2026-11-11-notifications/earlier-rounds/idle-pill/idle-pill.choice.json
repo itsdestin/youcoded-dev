@@ -1,0 +1,43 @@
+{
+  "title": "Idle pill: how the time since the last message looks",
+  "key": "idle-pill-choice",
+  "out": "idle-pill.choice.html",
+  "images": "images/idle-pill.choice",
+  "runs": { "pick": "runs/pick" },
+  "themes": ["meadow-mist"],
+  "crops": {
+    "idle-a": ["idle", "a", "1185x570+0+0"],
+    "idle-b": ["idle", "b", "1185x570+0+0"],
+    "idle-c": ["idle", "c", "1185x570+0+0"]
+  },
+  "steps": [
+    {
+      "id": "C-1",
+      "surface": "Sessions menu",
+      "path": "The session list on the computer (left) and on the phone (right)",
+      "headline": "Which way should an idle conversation show how long since its last message?",
+      "notice": "Only grey (Idle) pills change. The time counts from the last message from you or the assistant, survives restarts, and reads the same on every screen. Under a minute it shows just Idle.",
+      "risk": "The times in these pictures are made up for the preview; the app does not record them yet.",
+      "variants": [
+        {
+          "id": "inside-dot",
+          "label": "Inside the pill",
+          "crop": "idle-a",
+          "summary": "Idle · 10m, all inside the grey pill. Closest to what you described."
+        },
+        {
+          "id": "beside",
+          "label": "Beside the pill",
+          "crop": "idle-b",
+          "summary": "The pill stays Idle, with the time in faint text just to its left. The pill keeps the same size as every other status."
+        },
+        {
+          "id": "inside-dim",
+          "label": "Inside, time dimmer",
+          "crop": "idle-c",
+          "summary": "Idle 10m inside the pill, with the time in a fainter shade instead of a dot between them."
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+ "deck": "idle-pill-choice",
+ "started": "2026-12-13T11:36:53.234Z",
+ "submitted": "2026-12-13T11:37:46Z",
+ "cur": 0,
+ "answers": {
+  "C-1": {
+   "v": "pick",
+   "pick": "inside-dim",
+   "t": 1797161864996,
+   "note": "i think i want a clearer divider dot thing between the idle text and time",
+   "seconds": 52,
+   "theme": "meadow-mist",
+   "zoom": 1
+  }
+ }
+}
