@@ -83,3 +83,10 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Text in popups now takes the theme's colour everywhere (golden-sunbreak was unreadable; dark and midnight change slightly).
 - Android app: Download button; messages "Saving <name> to this device…", "Saved to Downloads/<name>", "Couldn't download <name>."
 - A big file that a second drive refuses for good (for example over 4 GB on an older stick format) shows "Waiting" and "This carries on by itself.", which is not true then: ask for a better sentence in the wording pass.
+
+## New words waiting for Destin (next deck round)
+- Moves: "<Device> couldn't start this chat." (on the device that asked); missing: the program on this computer won't stop (generic error now; suggestion "Couldn't stop the chat on this computer.").
+- Super-host, on its own screen and seen from other devices: drawings in images-last-open/superhost-*.png; "already on <device>"; "<Device> won't start the super-host again after a restart."; command texts listed in 2026-12-23-mesh-super-host-as-built.md.
+- Past chat on a phone that hasn't arrived: drawings images-last-open/past-chat-*.png.
+- Mac network prompt (not added): "YouCoded uses your network to connect your own devices to each other directly."
+- Defaults told to Destin in chat Dec 23: second device with a taken name becomes "name 2"; the network window appears only once there is a second device; an app super-host's key moves to an owner-only file on Linux; a screenless super-host copies a project whose name is taken as "<name> 2".
