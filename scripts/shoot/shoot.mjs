@@ -403,6 +403,12 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
         if (screen.escapeStepsBack) {
           const kept = afterLs.length === beforeLs.length && afterLs.every((l, i) => l.uid === beforeLs[i].uid);
           if (!kept) throw new Error(`Escape should step back inside ${before[0]} and leave every layer open (${screen.escapeStepsBack}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
+        } else if (screen.escapeShows) {
+          // Another popup lands on top: a confirm over every layer, or (`replaces`) the popup this one was opened from.
+          const { top, replaces, why } = screen.escapeShows;
+          const under = replaces ? beforeLs.slice(1) : beforeLs;
+          const shown = after[0] === top && afterLs.length === under.length + 1 && under.every((l, i) => afterLs[i + 1].uid === l.uid);
+          if (!shown) throw new Error(`Escape should show ${top} (${why}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
         } else {
           const same = afterLs.length === beforeLs.length - 1 && afterLs.every((l, i) => l.uid === beforeLs[i + 1].uid);
           if (!same) throw new Error(`Escape should close ${before[0]} only; open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
