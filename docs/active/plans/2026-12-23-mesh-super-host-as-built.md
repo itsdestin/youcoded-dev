@@ -3,7 +3,7 @@ status: active
 ---
 # Super-host, as built (#64)
 
-Code: app repo, `scratch/64-superhost-live` up to `f478c17f6`. Paths are Linux defaults under `desktop/src/main/`.
+Code: app repo, `scratch/64-superhost-live` up to `307e2a94e` (which includes `scratch/64-integrate` at `d50a3dda4`). Paths are Linux defaults under `desktop/src/main/`.
 A super-host is one always-on computer per device set. It keeps every chat and copies every shared project.
 
 ## How each way starts
@@ -43,7 +43,14 @@ build; `mesh-switch.json` in the data folder turns it on, and the typed setup wr
 
 - **Projects** (`mesh/super-host-projects.ts`): asks each device that is on for its shared projects (answered to the
   super-host only) and copies what it lacks with the "copy this project" job: one at a time, room checked first,
-  continues after a restart. A folder already there is left alone and the project waits.
+  continues after a restart. A folder already there is never touched or joined:
+  - super-host made in the app: the project waits and the app asks on that computer's screen;
+  - typed super-host (nobody to ask): the project is copied beside it as "name 2", then 3. It therefore waits only
+    for room. A plain file at the project's path, or a path inside another synced project, still waits.
+  - Copying starts only after the sweep that finishes interrupted copies, so a restart does not make another. A typed
+    super-host set up afresh over folders that are already there (a wiped data folder, or the same computer's app was
+    super-host before) copies each project again beside the old folder, using that much more disk.
+- **Try again** on a refused start after a restart: asking the super-host to be super-host again retries it.
 - **Status** (set-wide setting `superHostStatus`): waiting projects with reason and source device, and "will not come
   back after a restart", reach every device as `superHostWaiting` / `superHostRestartRefused`. Read-only: another
   device cannot yet answer "same project" for the super-host.
@@ -65,9 +72,10 @@ Fresh Linux virtual machine (2 processors, 3.5 GB), test relay, a laptop test co
 | Quit the app: nothing left running | Pass |
 | Role off: unit removed, key back in the keeper | Pass |
 | Typed setup, then the app opened: app's Mesh off, typed one keeps syncing | Pass |
-| Typed super-host meets an existing project folder: left alone, named in `status` | Pass |
+| Typed super-host meets an existing project folder: left alone, named in `status` | Pass (before "name 2") |
 
 Automated tests only (not run on a machine): linger given back, the status reaching other devices, numbered names,
-removal of the unpacked copy, the changed terminal sentences.
+removal of the unpacked copy, the changed terminal sentences, the typed super-host's "name 2" copy (including a stop as
+the copy starts) and the retry.
 
 Not tested: real hardware, a `.deb` or `.rpm` install, Windows, Mac, and the whole `tests/mesh` folder in one run.
