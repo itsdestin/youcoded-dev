@@ -1,43 +1,22 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T10:06:03.282Z",
- "submitted": "2026-12-23T10:09:37Z",
- "cur": 2,
+ "started": "2026-12-23T10:35:54.346Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "L-output": {
-   "changes": {
-    "closed": "dude what. this completely changed from what i just approved, theres no way you're serious. why is there suddently a solid horizontal line across the entire top of each expanded card. core design principle is no fully bisecting horizontal lines."
-   },
-   "v": "other",
+  "L-last": {
    "ok": {
-    "open": true,
-    "phone": true
+    "outside": true,
+    "password": true
    },
-   "t": 1798020461129,
-   "seconds": 12,
-   "theme": "youcoded"
-  },
-  "D-risk": {
-   "v": "pick",
-   "pick": "whole",
-   "t": 1798020576519,
-   "note": "want to try restyling the triangle icon to better match our existing iconography. better align icon with text, left-align subtext under header fully",
-   "seconds": 19,
-   "theme": "youcoded"
-  },
-  "D-money": {
-   "v": "pick",
-   "pick": "facts",
-   "t": 1798020576519,
-   "seconds": 19,
-   "theme": "youcoded"
+   "t": 1798022154386
   }
  },
  "built": {
-  "at": "2026-12-23T10:03:23Z",
+  "at": "2026-12-23T10:35:53Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "9d63cb6e2e05acbab85294261c3c2f5cc68e829d",
-  "spec_sha256": "2c342d44e2007d9656815e00a6d93ddc8cc01aaedb586e1eff9fd68091286ee2",
+  "commit": "fa0a25dd13bae29347dc6904ee6dd927b96568e7",
+  "spec_sha256": "2458ef092457f466b8d4f3ff0db14cce329e643bfd621073cfe3401d92d0a8c9",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -57,6 +36,8 @@
    "D-rows",
    "D-output",
    "L-output",
+   "D-hidden",
+   "D-back",
    "D-command",
    "D-reasoning",
    "D-steps",
@@ -69,10 +50,18 @@
    "D-small-cards",
    "L-risk-now",
    "D-risk",
+   "D-icon",
+   "L-last",
    "D-money",
    "D-hand",
    "D-plan",
    "L-rest"
+  ]
+ },
+ "carried": {
+  "L-last": [
+   "outside",
+   "password"
   ]
  }
 }

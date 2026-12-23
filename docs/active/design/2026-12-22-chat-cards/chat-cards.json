@@ -702,51 +702,147 @@
    "words": true,
    "surface": "Chat cards",
    "path": "Opening one step",
-   "headline": "Is this the step box you approved, with only the output line changed?",
+   "headline": "Is the output line right now?",
    "gallery": true,
    "calls": [
     {
      "id": "closed",
      "call": "Output, closed",
-     "why": "The box you approved, with one difference: output is now the last line of the command.",
-     "picture": "pictures/v9-steps-outplain.png",
+     "why": "Your version: # where the number would be, then the words, then the arrow.",
+     "picture": "pictures/v10-steps-hash.png",
      "shows": "proposed",
      "picture_name": "Output, closed",
      "more": {
       "today": "Output sits in its own box with its own heading.",
       "problem": "The last drawing colored the lower half, which nobody asked for and which cut the box in two.",
-      "change": "The box is one color again. The only line is the short fading one from the drawing you approved."
+      "change": "A # sits where the line number would be, and the arrow comes after the words. Nothing else changed."
      }
     },
     {
      "id": "open",
      "call": "Output, open",
      "why": "What it printed continues underneath, with the error tinted red.",
-     "picture": "pictures/v9-steps-outplainopen.png",
+     "picture": "pictures/v10-steps-hashopen.png",
      "shows": "proposed",
      "picture_name": "Output, open",
      "more": {
       "today": "A failed command repeats its long text in a red box.",
       "problem": "The error should stay tucked away until you want it.",
-      "change": "The box is one color again, matching the closed one."
+      "change": "A # sits where the line number would be, and the arrow comes after the words. Nothing else changed."
      }
     },
     {
      "id": "phone",
      "call": "Output on a phone",
      "why": "The same layout. Long lines wrap underneath.",
-     "picture": "pictures/v9-steps-outplainopen-phone.png",
+     "picture": "pictures/v10-steps-hashopen-phone.png",
      "shows": "proposed",
      "picture_name": "Output on a phone",
      "more": {
       "today": "The same boxes, squeezed.",
       "problem": "Commands are often wider than a phone.",
-      "change": "The box is one color again, matching the closed one."
+      "change": "A # sits where the line number would be, and the arrow comes after the words. Nothing else changed."
      }
     }
    ],
-   "reopened": "The last drawing added a hard line across every opened step, and no longer matched what you approved.",
-   "reframed": "I had colored the lower half to match your soft box choice, and that color change made the line. The box is now one color, as you approved."
+   "reopened": "You suggested “# 48 lines of output ^” for the output line."
+  },
+  {
+   "id": "D-hidden",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "The closed row under a reply",
+   "headline": "Should the closed row always say when a file was deleted or replaced?",
+   "today": "The closed row names the first two kinds of work, in the order they happened. The rest becomes “+2 more”.",
+   "problem": "In a test chat, “+2 more” was hiding a delete and a replaced recipe. You would only find out by opening the row.",
+   "proposal": "You asked to keep this row exactly as it is, so this is your call. The app can spot ordinary delete commands, but not files deleted from inside another program.",
+   "checked": "Read from the app’s own code. The test chat came from another session.",
+   "variants": [
+    {
+     "id": "words",
+     "label": "Say it first, in words",
+     "summary": "Deletes and replaced files come first. Everything else is as now.",
+     "pros": [
+      "Nothing serious hides behind “more”.",
+      "The row looks the same as today."
+     ],
+     "cons": [
+      "Slightly longer, so it wraps to two lines more often."
+     ],
+     "picture": "pictures/v10-steps-rowwords.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "pills",
+     "label": "Add colored labels",
+     "summary": "The sentence stays as it is, with small red and orange labels beside it.",
+     "pros": [
+      "Stands out most."
+     ],
+     "cons": [
+      "Squeezes the sentence badly on a phone.",
+      "Color for things you may have asked for."
+     ],
+     "picture": "pictures/v10-steps-rowpills.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "keep",
+     "label": "Leave it alone",
+     "summary": "Exactly as today.",
+     "pros": [
+      "Nothing changes."
+     ],
+     "cons": [
+      "A delete can go unnoticed."
+     ],
+     "picture": "pictures/v10-steps-rowtoday.png",
+     "shows": "today"
+    }
+   ]
+  },
+  {
+   "id": "D-back",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "A step that changed or replaced a file",
+   "headline": "Where should you get an earlier version of a file back?",
+   "today": "The step only offers Open. A list of earlier versions is being added to the file viewer, in work that isn’t in your app yet.",
+   "problem": "If the assistant changes the wrong thing, nothing in the chat shows you can undo it.",
+   "proposal": "A shortcut from the step to that list. It appears only when a copy exists: files changed by YouCoded’s own assistant in the last 30 days. Not Claude Code chats, and not files deleted by a command.",
+   "checked": "Read from the code of the work in progress.",
+   "variants": [
+    {
+     "id": "step",
+     "label": "A button in the opened step",
+     "summary": "“Earlier versions” sits beside Open.",
+     "pros": [
+      "Says what it does.",
+      "Closed steps stay clean."
+     ],
+     "cons": [
+      "You must open the step first."
+     ],
+     "picture": "pictures/v10-steps-backstep.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "row",
+     "label": "A small icon on the step",
+     "summary": "A clock icon at the end of the row.",
+     "pros": [
+      "One press, without opening the step."
+     ],
+     "cons": [
+      "An icon alone is easy to misread.",
+      "More clutter in a long list."
+     ],
+     "picture": "pictures/v10-steps-backrow.png",
+     "shows": "proposed"
+    }
+   ]
   },
   {
    "id": "D-command",
@@ -1309,7 +1405,7 @@
   {
    "id": "P-rest",
    "page": "Other cards",
-   "intro": "The warning icon, and the last cards that had no new design.",
+   "intro": "One layout for every card that asks you something.",
    "stage": "design"
   },
   {
@@ -1528,20 +1624,20 @@
    "words": true,
    "surface": "Chat cards",
    "path": "Special cards",
-   "headline": "Do the last special cards look right?",
+   "headline": "Do these cards now follow one layout?",
    "gallery": true,
    "calls": [
     {
      "id": "confirm",
      "call": "Always allowing something dangerous",
-     "why": "A second check, saying what will be remembered and what won’t.",
-     "picture": "pictures/v9-more-lastconfirm.png",
+     "why": "All the copy is under the title, and the buttons are right below the command.",
+     "picture": "pictures/v10-more-ruleconfirm.png",
      "shows": "proposed",
      "picture_name": "Always allowing something dangerous",
      "more": {
       "today": "The buttons are a green “Nevermind, allow once” and a red “Always allow”.",
-      "problem": "Red means No everywhere else.",
-      "change": "Red card, same facts. Always allow is blue, as on every other card. Admin commands keep their three choices of how much to allow."
+      "problem": "The last drawing had copy above and below the command, and the green button had moved to the left.",
+      "change": "Always allow is blue on the left and the green button is on the right, as on every other card."
      }
     },
     {
@@ -1573,56 +1669,71 @@
     {
      "id": "loop",
      "call": "Repeating itself",
-     "why": "A normal card, because nothing is at risk.",
-     "picture": "pictures/v9-more-lastloop.png",
+     "why": "Your wording, with the repeated step in the box.",
+     "picture": "pictures/v10-more-ruleloop.png",
      "shows": "proposed",
      "picture_name": "Repeating itself",
      "more": {
       "today": "Orange words, with Continue and Deny.",
-      "problem": "It looks as serious as deleting files.",
-      "change": "A plain question with Yes and No. Reaching the step limit looks the same."
+      "problem": "The box held the explanation instead of the step.",
+      "change": "The sentence is yours, word for word. The box now shows what it keeps repeating."
      }
     },
     {
      "id": "site",
      "call": "Visiting a website",
-     "why": "A normal card with the full address.",
-     "picture": "pictures/v9-more-lastsite.png",
+     "why": "The explanation moved out. Only the address is in the box.",
+     "picture": "pictures/v10-more-rulesite.png",
      "shows": "proposed",
      "picture_name": "Visiting a website",
      "more": {
       "today": "The website’s name, with the explanation in small print under the buttons.",
-      "problem": "The full address is not on the card.",
-      "change": "The address and what each button covers now sit together."
+      "problem": "The box mixed the address with the explanation.",
+      "change": "What each button covers is under the title."
      }
     },
     {
      "id": "comments",
      "call": "Comments on an outside file",
-     "why": "A normal card with the reason in the panel.",
-     "picture": "pictures/v9-more-lastcomments.png",
+     "why": "Changed to match: only the file is in the box.",
+     "picture": "pictures/v10-more-rulecomments.png",
      "shows": "proposed",
      "picture_name": "Comments on an outside file",
      "more": {
       "today": "One long line of small print under the buttons.",
-      "problem": "Easy to skip.",
-      "change": "Two short lines above the buttons. Word and Excel files also say that comments are saved inside the file."
+      "problem": "The box held the explanation, not the file.",
+      "change": "You had ticked this one. The same words moved under the title so it follows the rule."
      }
     },
     {
      "id": "limit",
      "call": "Spending limit reached",
-     "why": "Laid out like the money card you picked.",
-     "picture": "pictures/v9-more-lastlimit.png",
+     "why": "Changed to match: only the new limit is in the box.",
+     "picture": "pictures/v10-more-rulelimit.png",
      "shows": "proposed",
      "picture_name": "Spending limit reached",
      "more": {
       "today": "A sentence, two buttons and a menu for the new limit.",
-      "problem": "The menu sits after the buttons it affects.",
-      "change": "You choose the new limit first, then continue or stop."
+      "problem": "The box mixed the explanation with the choice.",
+      "change": "You had ticked this one too. The sentence moved under the title."
+     }
+    },
+    {
+     "id": "trust",
+     "call": "Trusting a folder",
+     "why": "Changed to match: only the folder is in the box. No and Yes stay beside the title, as you picked.",
+     "picture": "pictures/v10-more-ruletrust.png",
+     "shows": "proposed",
+     "picture_name": "Trusting a folder",
+     "more": {
+      "today": "A menu from Claude Code, with long button names.",
+      "problem": "The design you picked had the folder and the explanation together in the box.",
+      "change": "The sentence moved under the title. This is the one card with buttons at the top."
      }
     }
-   ]
+   ],
+   "reopened": "You wanted the copy merged under the title, buttons directly below the box, colors staying on one side, and one rule for where text goes.",
+   "reframed": "You were right: the explanation was above, inside or below the box, depending on the card. Now it always sits under the title. The box holds only what you are agreeing to."
   },
   {
    "id": "D-money",
