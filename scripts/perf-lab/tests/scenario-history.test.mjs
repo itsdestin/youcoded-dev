@@ -21,7 +21,7 @@ const fixture = {
 const SIZE_OF_ID = { aaa: 'small', bbb: 'medium', ccc: 'huge' };
 
 /** Fake CDP: parses each emitted expression, then answers with canned data. */
-function fakeApp({ ipc = () => ({}), watch = () => ({}), destroyOk = true } = {}) {
+function fakeApp({ load = () => ({}), watch = () => ({}), destroyOk = true } = {}) {
   let size = 'small';
   return {
     cdp: {
@@ -29,9 +29,9 @@ function fakeApp({ ipc = () => ({}), watch = () => ({}), destroyOk = true } = {}
         // Parse-only check — proves the generated in-page source is valid JS.
         new Function(`return (${expr});`);
         for (const [id, name] of Object.entries(SIZE_OF_ID)) if (expr.includes(`"${id}"`)) size = name;
-        if (expr.includes('loadHistory')) {
+        if (expr.includes('requestTranscriptPage')) {
           const turns = fixture.transcripts[size].turns;
-          return { ok: true, ipcLast10Ms: 5, ipcAllMs: 40, ipcAllCount: 2 * turns, last10: 10, ...ipc(size) };
+          return { ok: true, prompts: turns, answers: turns, ...load(size) };
         }
         if (expr.includes('session.create')) {
           return { ok: true, id: `s-${size}`, samples: 100, maxGapMs: 18, visibility: 'visible', timedOut: false, firstMs: 30, stableMs: 200, count: 100, ...watch(size) };
@@ -54,13 +54,13 @@ test('median ignores nulls and returns null when there is nothing numeric', () =
 
 test('medianRun covers exactly the numeric keys and keeps an all-null field null', () => {
   const runs = [
-    { ipcLast10Ms: 1, ipcAllMs: 10, ipcAllCount: 100, resumeFirstMessageMs: 5, resumeStableMs: null, resumeMessageCount: 50, stability: 'timeout', warnings: ['a'] },
-    { ipcLast10Ms: 3, ipcAllMs: 20, ipcAllCount: 100, resumeFirstMessageMs: 7, resumeStableMs: null, resumeMessageCount: 50, stability: 'timeout', warnings: [] },
+    { resumeFirstMessageMs: 5, resumeStableMs: null, resumeMessageCount: 50, stability: 'timeout', warnings: ['a'] },
+    { resumeFirstMessageMs: 7, resumeStableMs: null, resumeMessageCount: 50, stability: 'timeout', warnings: [] },
   ];
   const m = medianRun(runs);
   assert.deepEqual(Object.keys(m).sort(), [...NUMERIC_KEYS].sort());
   assert.equal(m.resumeStableMs, null);
-  assert.equal(m.ipcAllMs, 20);
+  assert.equal(m.resumeFirstMessageMs, 7);
   assert.ok(!('warnings' in m) && !('stability' in m));
 });
 
@@ -76,17 +76,16 @@ test('happy path produces a run + median per size and emits valid in-page JS', a
   const out = await runHistoryScenario(app, fixture, { repeats: 2 });
   assert.deepEqual(Object.keys(out), ['small', 'medium', 'huge']);
   assert.equal(out.huge.runs.length, 2);
-  assert.equal(out.huge.median.ipcAllCount, 50000);
   assert.equal(out.huge.median.resumeStableMs, 200);
   assert.equal(out.small.stabilizedRuns, 2);
   assert.deepEqual(out.small.warnings, []);
 });
 
 test('a transcript-size disagreement fails loudly with BOTH numbers', async () => {
-  const app = fakeApp({ ipc: () => ({ ipcAllCount: 99 }) });
+  const app = fakeApp({ load: () => ({ answers: 49 }) });
   await assert.rejects(
     () => runHistoryScenario(app, fixture, { repeats: 1 }),
-    /returned 99 messages, fixture wrote 50 turns = 100 messages/,
+    /read 50 prompts and 49 answers, fixture wrote 50 turns/,
   );
 });
 

@@ -22,7 +22,7 @@ export const LEGACY_CONTRACTS = {
   startup: { section: 'startup', count: 'runs', groups: ['startup', 'idle.pssMb', 'idle.cpuPct'],
     finite: ['sessionsListed', 'firstContentfulPaint', 'blankWindowMs', 'idlePssMb', 'idleCpuPct'] },
   history: { section: 'history', count: 'historyRepeats', groups: sizes.map(s => `history.${s}`),
-    finite: ['ipcLast10Ms', 'ipcAllMs', 'resumeFirstMessageMs', 'resumeStableMs'], positive: ['resumeMessageCount'], equals: { stability: 'stable' } },
+    finite: ['resumeFirstMessageMs', 'resumeStableMs'], positive: ['resumeMessageCount'], equals: { stability: 'stable' } },
   workload: { section: 'workload', count: 'workloadRepeats', groups: ['workload'], options: { switchCount: 40 },
     finite: ['switchP95Ms', 'switchPaintedBySize.huge.medianMs', 'probe.longtaskTotalMs', 'pssAfterMb', 'cpuTotalSeconds'],
     equals: { sessionsCreated: 6, failedSwitches: 0, unsettledSwitches: 0, 'probe.longtaskSupported': true }, arrays: [{ path: 'switches', count: 'switchCount', id: 'i', targetCycle: 6, finite: ['ms'], ok: true, painted: true, paintedFirst: 18 }] },

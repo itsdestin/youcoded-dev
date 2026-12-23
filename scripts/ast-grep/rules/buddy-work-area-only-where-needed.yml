@@ -14,7 +14,7 @@ note: |
   (raw text); matched here as code — the conditional construction and the
   `workArea:` property.
 files:
-  - "**/src/main/main.ts"
+  - "**/src/main/buddy-boot.ts"
   - "**/fixtures/buddy-work-area-only-where-needed.ts"
 rule:
   kind: program

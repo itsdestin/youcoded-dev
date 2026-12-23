@@ -15,7 +15,7 @@ note: |
   `\s*` there too, matching that tolerance exactly (a reformat that widened
   the space no longer false-positives as a missing rule).
 files:
-  - "**/src/renderer/components/SessionStrip.tsx"
+  - "**/src/renderer/components/header/SessionMenuLists.tsx"
   - "**/fixtures/session-strip-menu-rows-stepped-hover.tsx"
 rule:
   kind: program

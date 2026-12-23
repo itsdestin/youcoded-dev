@@ -37,8 +37,8 @@ note: |
   `control={` even when the Toggle was not inside it (`<X control={y}>`
   followed by `<Toggle/>` among X's children read as "in a slot"); here the
   Toggle must actually sit inside the attribute.
-  SCOPING mirrors tests/helpers/guard-scope.ts's inScopeFiles(), as in
-  no-hand-rolled-setting-row (see its note for the subdirectory list).
+  SCOPING mirrors tests/helpers/guard-scope.ts's inScopeFiles(). `*` crosses
+  `/` here, so every other components/ subdirectory is listed under ignores:.
 files:
   # App.tsx is in inScopeFiles() but exempted (TOGGLES_OUTSIDE_A_ROW), so not listed.
   - "**/src/renderer/components/*.tsx"
@@ -50,10 +50,10 @@ ignores:
   - "**/components/ui/SettingRow.tsx"
   # exemption-table: TOGGLES_OUTSIDE_A_ROW — exact counts kept as a text read in
   # tests/setting-row-authority.test.tsx; check.sh fails if this block and that table differ.
-  - "**/components/SessionStrip.tsx"
-  - "**/components/SettingsPanel.tsx"
+  - "**/components/NewSessionForm.tsx"
+  - "**/components/SoundSettings.tsx"
   - "**/components/settings-toggle.tsx"
-  - "**/components/SyncPanel.tsx"
+  - "**/components/SyncMainBackup.tsx"
   - "**/components/ProvidersSection.tsx"
   - "**/components/ResumeBrowser.tsx"
   - "**/components/ResumeOptions.tsx"

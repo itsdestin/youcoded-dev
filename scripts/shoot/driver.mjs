@@ -86,11 +86,11 @@ export function markOf(screen) {
   return screen.mark || screen.name.split('#')[0];
 }
 
-/** The screens one side of a before/after takes, and the ones it skips: a state marked
- *  `newIn: 'after'` opens something only the new code has, so the before side cannot show it
- *  (close-session friction, proposal 20). `side` is 'before', 'after' or null (one run). */
-export function splitForSide(screens, side) {
-  if (side !== 'before') return { take: screens, skip: [] };
+/** The screens one side of a before/after takes, and the ones it skips. Only a `--before-file` copy
+ *  (new screen list, one old file) can list a state its code cannot open, marked `newIn: 'after'`.
+ *  A `--before` checkout lists its own screens, so a mark left from an earlier feature is ignored. */
+export function splitForSide(screens, side, beforeIsFileCopy = false) {
+  if (side !== 'before' || !beforeIsFileCopy) return { take: screens, skip: [] };
   return { take: screens.filter((s) => s.newIn !== 'after'), skip: screens.filter((s) => s.newIn === 'after') };
 }
 

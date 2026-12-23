@@ -318,9 +318,6 @@ const startupRun = (i) => ({
 
 /** One history run, shaped as scenario-history.mjs's measureOnce() returns it. */
 const historyRun = (i, { stable = true } = {}) => ({
-  ipcLast10Ms: 30 + i,
-  ipcAllMs: 500 + i,
-  ipcAllCount: 5000,
   resumeFirstMessageMs: 200 + i,
   resumeStableMs: stable ? 1400 + i : null,
   resumeMessageCount: 5000,
@@ -655,7 +652,7 @@ describe('compare.mjs PRIMARY contract', () => {
     // and projects.median.thrash.toConversations.medianMs. The Conversations tab drew every
     // card of a big project on each click (174.8 / 181.6 ms median before, 58.6 / 65.2 after
     // it drew 50 at a time); neither the thrash stall nor the cold open measured it.
-    assert.equal(PRIMARY.length, 34, 'PRIMARY changed size — re-check that run.mjs still produces every path');
+    assert.equal(PRIMARY.length, 33, 'PRIMARY changed size — re-check that run.mjs still produces every path');
     assert.ok(!PRIMARY.includes('nativeStream.median.hidden.taskMs'), 'the hidden-stream busy time is too noisy to gate; it stays in the report');
     assert.ok(!PRIMARY.includes('terminal.median.ipc.totalStallMs'), 'a metric whose baseline is 0 ms can only produce false REJECTs under ZERO_BASELINE_FLOOR');
     assert.ok(PRIMARY.includes('terminal.median.switchPaintedMedianMs'), 'the terminal switch clock is the atlas-heal A/B target and must be judged');
@@ -682,7 +679,7 @@ describe('compare.mjs PRIMARY contract', () => {
     assert.equal(runsFor(report, 'idle.pssMb.median').length, 5);
     assert.equal(runsFor(report, 'idle.cpuPct.median').length, 5);
     assert.equal(runsFor(report, 'history.medium.median.resumeStableMs').length, 5);
-    assert.equal(runsFor(report, 'history.huge.median.ipcLast10Ms').length, 5);
+    assert.equal(runsFor(report, 'history.huge.median.resumeStableMs').length, 5);
     assert.equal(runsFor(report, 'workload.median.switchP95Ms').length, 3);
     assert.equal(runsFor(report, 'workload.median.probe.longtaskTotalMs').length, 3, 'nested probe.* samples must survive into workload.runs[]');
   });

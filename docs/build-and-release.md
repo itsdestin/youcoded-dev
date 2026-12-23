@@ -76,7 +76,7 @@ feature release.
 - **Auto-install shipped (card #183, youcoded#685):** `updates.autoInstall` defaults on; an update installs
   when a person quits, "Restart to update" does it at once, and a release without its signed manifest
   is not offered (the brake). Gradual rollout of new versions is still card #184.
-<!-- verify: {"path": "youcoded/scripts/beta-version.mjs", "contains": "WHY next PATCH"} -->
+<!-- verify: {"path": "youcoded/scripts/beta-version.mjs", "contains": "previews the next PATCH"} -->
 <!-- verify: {"path": "youcoded-admin/skills/hotfix/SKILL.md", "contains": "release/X.Y.x"} -->
 
 ### Worker (wecoded-marketplace)
