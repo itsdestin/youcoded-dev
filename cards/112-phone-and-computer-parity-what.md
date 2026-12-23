@@ -15,9 +15,9 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity
 ---
 Progress
-Done: Git changes, theme wallpapers, friends, integrations, bug reports and reopening closed chats work from a paired phone; draft PR youcoded#889
-Next: Independent review and final check, then Office editing, the assistant's browser and voice
-Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
+Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889
+Next: Office editing from a phone (read session/polish-campaign's Office and file-save changes first), then the assistant's browser, then voice (needs #115)
+Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
