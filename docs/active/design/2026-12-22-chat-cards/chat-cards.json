@@ -639,7 +639,7 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "Neither version worked for you. You hated the flat purple on purple, and wanted more recombinations."
+   "resolved": "Output is no longer its own section. It is now one more line under the command that you can open. See the corrected drawing on this page."
   },
   {
    "id": "D-output",
@@ -694,6 +694,55 @@
      ],
      "picture": "pictures/v7-steps-looktabs.png",
      "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-output",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Opening one step",
+   "headline": "Does an opened step look right now?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "closed",
+     "call": "Output, closed",
+     "why": "It reads as the next line of the command, with a small arrow where the number would be.",
+     "picture": "pictures/v8-steps-outrow.png",
+     "shows": "proposed",
+     "picture_name": "Output, closed",
+     "more": {
+      "today": "Output sits in its own box with its own heading.",
+      "problem": "The last drawing still made it a separate section, with a line above it.",
+      "change": "No dividing line, heading or label. The step’s box simply grows, with the soft color you picked behind the command."
+     }
+    },
+    {
+     "id": "open",
+     "call": "Output, open",
+     "why": "What it printed continues underneath in the same style, with the error tinted red.",
+     "picture": "pictures/v8-steps-outrowopen.png",
+     "shows": "proposed",
+     "picture_name": "Output, open",
+     "more": {
+      "today": "A failed command repeats its long text in a red box.",
+      "problem": "The error should stay tucked away until you want it.",
+      "change": "Long output will scroll inside this area, so one step can’t fill the chat."
+     }
+    },
+    {
+     "id": "phone",
+     "call": "Output on a phone",
+     "why": "The same layout. Long lines wrap underneath.",
+     "picture": "pictures/v8-steps-outrowopen-phone.png",
+     "shows": "proposed",
+     "picture_name": "Output on a phone",
+     "more": {
+      "today": "The same boxes, squeezed.",
+      "problem": "Commands are often wider than a phone.",
+      "change": "Nothing scrolls sideways."
+     }
     }
    ]
   },
@@ -1258,7 +1307,7 @@
   {
    "id": "P-rest",
    "page": "Other cards",
-   "intro": "Risky commands, and two cards corrected from your notes.",
+   "intro": "Dangerous commands, and things that cost money.",
    "stage": "design"
   },
   {
@@ -1273,7 +1322,7 @@
     {
      "id": "plain",
      "call": "Deleting, when it normally asks",
-     "why": "The ordinary card. It shows the command with no warning, though other work in progress is adding one.",
+     "why": "The ordinary card, with no warning. It will now be marked as dangerous, like the ones below.",
      "picture": "pictures/now-plain.png",
      "shows": "today",
      "picture_name": "Deleting, when it normally asks"
@@ -1337,12 +1386,13 @@
     {
      "id": "money",
      "call": "Something that costs money",
-     "why": "Shows the price before making a picture or sound.",
+     "why": "Shows the price before making a picture or sound. New designs for this are on this page.",
      "picture": "pictures/now-money.png",
      "shows": "today",
      "picture_name": "Something that costs money"
     }
-   ]
+   ],
+   "resolved": "Dangerous commands are now marked in every mode, and cards that cost money have their own designs on this page."
   },
   {
    "id": "D-risk",
@@ -1351,68 +1401,123 @@
    "path": "When a command could do harm",
    "headline": "How should risky commands stand out?",
    "today": "Deleting, pushing code, undoing work, admin commands and secret files each have their own warning. In Full auto, the card says “Stopped before…” with colored words.",
-   "problem": "Nine cards share almost the same job, but look different and use different button words. Some put the reason in colored text.",
-   "proposal": "One design for every card in the list at the end of this page. The reasons and rules stay the same. Each picture shows a normal request, then a Full auto stop, in two themes.",
+   "problem": "Outside Full auto, a delete can look like any other request. You said dangerous commands should always stand out.",
+   "proposal": "Dangerous commands are marked in every mode. Each picture shows the normal card you approved, then a delete, then a secret file, in two themes. The warning icon is now the same size as the normal one.",
    "checked": "Read from the app’s own code. It has five kinds of risky command, plus separate stops for secret files and safety settings.",
    "variants": [
     {
-     "id": "tile",
-     "label": "A warning icon by the title",
-     "summary": "A red warning icon beside the title, with the reason underneath. The rest is a normal card.",
+     "id": "top",
+     "label": "Red across the top of the card",
+     "summary": "The red heading you liked, filling the card’s own top edge instead of sitting in a box.",
      "pros": [
-      "Clear without being loud.",
-      "Reason and title read together."
+      "Clear at a glance, with one box fewer.",
+      "The command and buttons match the normal card."
      ],
      "cons": [
-      "The icon is the only strong signal."
+      "A solid block of color."
      ],
-     "picture": "pictures/v7-more-risktile.png",
+     "picture": "pictures/v8-more-risktop.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "band",
-     "label": "A red heading",
-     "summary": "The title and reason sit in a tinted band at the top.",
+     "id": "head",
+     "label": "Red heading in its own box",
+     "summary": "Closest to the one you liked, with the small icon.",
      "pros": [
-      "Impossible to miss.",
-      "The buttons stay on a plain background."
+      "Clear, and separate from the command."
      ],
      "cons": [
-      "Heavier if you see it often."
+      "One more box inside the card."
      ],
-     "picture": "pictures/v7-more-riskband.png",
+     "picture": "pictures/v8-more-riskhead.png",
      "shows": "proposed"
     },
     {
-     "id": "block",
-     "label": "The command itself tinted",
-     "summary": "The reason is attached under the command, in one red box.",
+     "id": "label",
+     "label": "A red label beside the title",
+     "summary": "From last time. A normal card, with the reason in a red label.",
      "pros": [
-      "Points at exactly what is risky."
+      "Smallest, and closest to the normal card.",
+      "Matches the Failed label."
      ],
      "cons": [
-      "Some of these cards have no command to attach it to."
+      "Easiest to miss.",
+      "Only fits a few words, so “Full auto still stops here” is gone."
      ],
-     "picture": "pictures/v7-more-riskblock.png",
+     "picture": "pictures/v8-more-risklabel.png",
      "shows": "proposed"
     },
     {
-     "id": "action",
-     "label": "A red button that says it",
-     "summary": "Yes becomes the action, such as “Delete files”. No is plain.",
+     "id": "whole",
+     "label": "The whole card tinted red",
+     "summary": "From last time, with the tint now filling the card instead of a box inside it.",
      "pros": [
-      "You can’t press it without reading what it does."
+      "Hardest to miss."
      ],
      "cons": [
-      "Breaks your green Yes and red No, so red would mean go ahead here."
+      "The red No button blends into it.",
+      "Heavy if you see it often."
      ],
-     "picture": "pictures/v7-more-riskaction.png",
+     "picture": "pictures/v8-more-riskwhole.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You ruled out the red strip above the buttons, didn’t love the other two, and asked to see what exists now.",
-   "reframed": "A list at the end of this page shows today’s real cards and what sets each one off. These four new designs would cover all of them."
+   "reopened": "You liked the red heading and last time’s designs best, wanted a smaller icon, and wanted to see them beside the normal card."
+  },
+  {
+   "id": "D-money",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When something costs money",
+   "headline": "How should a request that costs money look?",
+   "today": "Making a picture or sound shows what will be made, who makes it, the price and who is charged. The buttons are Approve, Allow for this chat and Decline.",
+   "problem": "You noticed it had no new design. Today the price and the limit are buried in one long sentence.",
+   "proposal": "The same card and buttons as every other request. You can still switch who makes it. An unknown price says so, never $0.",
+   "checked": "Read from the app’s own code, and photographed in the app.",
+   "variants": [
+    {
+     "id": "facts",
+     "label": "Everything listed",
+     "summary": "Picture, maker, cost and limit on their own lines, like the hand-over card you picked.",
+     "pros": [
+      "You see exactly what is charged, and where.",
+      "Works for sounds and videos too."
+     ],
+     "cons": [
+      "The tallest."
+     ],
+     "picture": "pictures/v8-more-moneyfacts.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "label",
+     "label": "Price beside the title",
+     "summary": "The price is an orange label. The rest is one small line.",
+     "pros": [
+      "Shorter, and the price is seen first."
+     ],
+     "cons": [
+      "Who is charged is easy to miss."
+     ],
+     "picture": "pictures/v8-more-moneylabel.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "button",
+     "label": "Price on the button",
+     "summary": "Yes becomes “Yes, about $0.03”.",
+     "pros": [
+      "You can’t say yes without seeing the price."
+     ],
+     "cons": [
+      "Long prices or names make the button crowded."
+     ],
+     "picture": "pictures/v8-more-moneybutton.png",
+     "shows": "proposed"
+    }
+   ]
   },
   {
    "id": "D-hand",
@@ -1575,8 +1680,7 @@
       "change": "Nothing is sent until you press Send on the last question. A single question shows no count at all."
      }
     }
-   ],
-   "reopened": "You wanted “Permission denied” in red, and the plan to scroll inside its white box."
+   ]
   }
  ],
  "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",

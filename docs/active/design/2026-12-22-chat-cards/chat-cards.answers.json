@@ -1,16 +1,67 @@
 {
  "deck": "chat-cards",
  "started": "2026-12-23T09:09:14.648Z",
- "submitted": null,
- "cur": 0,
+ "submitted": "2026-12-23T09:59:26Z",
+ "cur": 2,
  "answers": {
   "L-rest": {
    "ok": {
     "running": true,
     "signin": true,
-    "short": true
+    "short": true,
+    "planbox": true,
+    "saidno": true
    },
-   "t": 1798016954714
+   "t": 1798019958306,
+   "v": "yes",
+   "seconds": 85,
+   "theme": "golden-sunbreak"
+  },
+  "D-rows": {
+   "v": "pick",
+   "pick": "boxes",
+   "t": 1798019532830,
+   "note": "output should not be a separate segment, but should basically look like a 4th line of expandable code after the command",
+   "seconds": 42,
+   "theme": "golden-sunbreak"
+  },
+  "D-output": {
+   "v": "pick",
+   "pick": "soft",
+   "t": 1798019532830,
+   "seconds": 42,
+   "theme": "golden-sunbreak"
+  },
+  "D-risk": {
+   "v": "no",
+   "t": 1798019958306,
+   "note": "and i need to see this in context of the standard approval card designs we've already worked on. still not loving any of these. the onse i like last round plus this b are my favorites so far. definitely dont want the icon to be as big as it is in this b, it should be closer to the small 1-line icon in c",
+   "seconds": 85,
+   "theme": "golden-sunbreak"
+  },
+  "L-risk-now": {
+   "marks": [
+    {
+     "pic": "row plain",
+     "x": 4.3,
+     "y": 13,
+     "w": 68.1,
+     "h": 68.7,
+     "text": "yeah this circumstance and these dangerous dlete/push/etc commands should probably always be distinquished as dangerous/improtant like the full auto versions?"
+    },
+    {
+     "pic": "row money",
+     "x": 0.9,
+     "y": 3.5,
+     "w": 97,
+     "h": 92.1,
+     "text": "seems we haven't done anything for this kind yet?"
+    }
+   ],
+   "v": "other",
+   "t": 1798019958306,
+   "seconds": 85,
+   "theme": "golden-sunbreak"
   }
  },
  "built": {
