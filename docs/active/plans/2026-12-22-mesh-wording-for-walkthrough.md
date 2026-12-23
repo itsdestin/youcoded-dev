@@ -58,3 +58,12 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Pairing two groups: the other devices follow by themselves. Messages still to draw: devices that joined; devices that will also be removed; pair again (left out, or silent for more than 90 days); devices a removed one had invited.
 - New device's number screen reads "Check that the other device shows this number."
 - "Continue here" on a device that was offline beats newer work elsewhere: being rethought; a question for Destin if a safe rule exists.
+
+## Changes from master's cleanup, to list in the after-build walkthrough
+- A second /clear while one runs is refused with "Clear is already running" (it used to join the first).
+- After an unconfirmed /clear, later messages send normally (they used to stay paused).
+- Unsent words carried to a moved chat are added to the box (they used to replace what was in it).
+- Chats opened without project files also get the notify tool.
+
+## Still to draw
+- A watched chat's model list shows this device's models and favourites; picking one the other device lacks says "does not have that model". Decide what a watcher sees, and what "Manage models" does there.

@@ -1,0 +1,227 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-23T02:17:42.451Z",
+ "submitted": "2026-12-23T02:52:28Z",
+ "cur": 3,
+ "answers": {
+  "Q-13": {
+   "t": 1797993088247,
+   "v": "pick",
+   "pick": "rows",
+   "marks": [
+    {
+     "pic": "option rows",
+     "x": 4.6,
+     "y": 19.7,
+     "w": 40.3,
+     "h": 7.8,
+     "text": "Pair (bold *Device name*)? It should should show this number:"
+    },
+    {
+     "pic": "option rows",
+     "x": 55,
+     "y": 18.3,
+     "w": 39.8,
+     "h": 6.4,
+     "text": "Pair (bold *Device name*)? It should should show this number:"
+    },
+    {
+     "pic": "option rows",
+     "x": 3.3,
+     "y": 39.6,
+     "w": 35.3,
+     "h": 4.1,
+     "text": "This will unify additional paired devices into a network consisting of:"
+    },
+    {
+     "pic": "option rows",
+     "x": 3.8,
+     "y": 75.9,
+     "w": 38.7,
+     "h": 8.3,
+     "text": "drop this"
+    },
+    {
+     "pic": "option rows",
+     "x": 2.3,
+     "y": 9,
+     "w": 74,
+     "h": 4.7,
+     "text": "Pair this device?"
+    }
+   ],
+   "seconds": 275,
+   "theme": "youcoded"
+  },
+  "Q-14": {
+   "v": "pick",
+   "pick": "list",
+   "t": 1797993088247,
+   "marks": [
+    {
+     "pic": "option list",
+     "x": 72.7,
+     "y": 32.1,
+     "w": 7.5,
+     "h": 6.2,
+     "text": "paired"
+    }
+   ],
+   "seconds": 275,
+   "theme": "youcoded"
+  },
+  "L-2": {
+   "ok": {
+    "code": true,
+    "count": true,
+    "stolen": true
+   },
+   "t": 1797993088247,
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row away",
+     "x": 13.3,
+     "y": 32.9,
+     "w": 17.2,
+     "h": 5.7,
+     "text": "disconnected from a paired network for (more than 30 days? or whatever threshold is). "
+    },
+    {
+     "pic": "row away",
+     "x": 31.1,
+     "y": 33,
+     "w": 13.5,
+     "h": 13,
+     "text": "You must pair it again to access new chats and files on your other devices. Existing chats and projects remain on this device."
+    }
+   ],
+   "seconds": 275,
+   "theme": "youcoded"
+  },
+  "Q-15": {
+   "v": "pick",
+   "pick": "bottom",
+   "t": 1797993896576,
+   "marks": [
+    {
+     "pic": "option bottom",
+     "x": 55.6,
+     "y": 75.5,
+     "w": 42.4,
+     "h": 10.2,
+     "text": "this sounds scary. \"Enable cloud caching?\" is less privacy-spooky. then description \"Allows your encrpyted messages to be temporarily stored on youcoded's cloud relay until delivery is confirmed. This allows messages to reach all of your devices, even if the device that hosted a chat is offline. All content is deleted immediately upon delivery, and you may disable caching at any time.\" i think that description is accurate? but correct me if i'm wrong."
+    }
+   ],
+   "seconds": 404,
+   "theme": "youcoded"
+  },
+  "Q-16": {
+   "v": "pick",
+   "seconds": 404,
+   "theme": "youcoded",
+   "t": 1797993896576,
+   "pick": "row",
+   "note": "this needs work. copy is ass."
+  },
+  "Q-17": {
+   "v": "pick",
+   "seconds": 82,
+   "theme": "youcoded",
+   "t": 1797994142214,
+   "pick": "strip",
+   "note": "copy is ass. also we should be much smarter about these error cases and try to auto resolve where possible/just eliminate the error, or offer proactive solutions otherwise. like for \"claude isn't signed in on this device\", we should probably offer a signe in button? simple stuff here."
+  },
+  "Q-18": {
+   "v": "other",
+   "seconds": 82,
+   "theme": "youcoded",
+   "t": 1797994142214,
+   "marks": [
+    {
+     "pic": "option card",
+     "x": 25,
+     "y": 38.3,
+     "w": 4.4,
+     "h": 4.3,
+     "text": "just do like a button here that makes sense with a litte popup. your ui skills are kinda struggling lmao"
+    }
+   ]
+  },
+  "L-3": {
+   "v": "yes",
+   "seconds": 82,
+   "theme": "youcoded",
+   "t": 1797994142214,
+   "ok": {
+    "open": true,
+    "why": true
+   }
+  },
+  "Q-19": {
+   "seconds": 105,
+   "theme": "youcoded",
+   "t": 1797994347339,
+   "note": "copy overall is very bad. bolding feels very random. both filepaths should be bolded. not the word move.",
+   "marks": [
+    {
+     "pic": "option none",
+     "x": 2.3,
+     "y": 12.6,
+     "w": 33.8,
+     "h": 5.6,
+     "text": "Move files and enable sync?"
+    }
+   ],
+   "v": "other"
+  },
+  "L-4": {
+   "v": "other",
+   "seconds": 105,
+   "theme": "youcoded",
+   "t": 1797994347339,
+   "ok": {
+    "hold": true,
+    "phone": true
+   },
+   "changes": {
+    "anti": "we should just fix this? antigravity chats should not stay on the device they were made on. we should figure out how to sync. "
+   }
+  }
+ },
+ "built": {
+  "at": "2026-12-22T19:52:34Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "27ca22e060b9e66ea907f499fb1fb590e3f5d62e",
+  "spec_sha256": "dc80996efcf54040ab35bd4dac35e9c919a78ce2e34cb34e0d6537882571014e",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12",
+   "Q-13",
+   "Q-14",
+   "L-2",
+   "Q-15",
+   "Q-16",
+   "Q-17",
+   "Q-18",
+   "L-3",
+   "Q-19",
+   "L-4"
+  ]
+ }
+}
