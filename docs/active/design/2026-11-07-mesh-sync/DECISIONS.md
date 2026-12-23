@@ -317,3 +317,11 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Delete window, words accepted unchanged** [Q-37]: title "Delete this version?"; "It will be deleted from all of your devices. This can't be undone. The original conversation isn't affected."
 - **His popup sentence stays** ("You may read the outdated copy here."). [Q-38 "keep"]
 - **"Save old chats in full" shows the person's real figure** instead of "about 10 GB". [Q-39 "real"]
+
+### Round 7, big files (answered 2026-12-23, 2:34 am; ids are the deck's)
+- **A file that isn't here, and one downloading: "In the picture"** [Q-40], with: "we can tighten this up a bit though. the organization is a bit odd here."
+- **The opened file: redraw** [Q-41]: "these are all a bit odd and dont quite match our design principles or existing app styling."
+- **"Waiting for <device>" and "Not enough room" in the list: approved** [Q-42].
+- **No total still to come, anywhere** [Q-43]: "just unclear and confusing. a user would read a as an error, with no clear way to understand what it actually means or act on it..."
+- **What happens by itself, all approved** [L-9]: a tap downloads at once, also on mobile data; the file opens when done if you're still looking; "Not enough room" continues by itself once there's space; a stopped download stays stopped until tapped; computers get everything by themselves.
+- On the page as a whole: "yeah all of these menus/popups/etc suck."

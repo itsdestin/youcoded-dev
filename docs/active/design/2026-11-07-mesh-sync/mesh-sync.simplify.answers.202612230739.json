@@ -1,0 +1,100 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-23T07:35:10.630Z",
+ "submitted": "2026-12-23T07:39:44Z",
+ "cur": 0,
+ "answers": {
+  "Q-34": {
+   "v": "yes",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "Q-36": {
+   "v": "yes",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "Q-38": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "Q-39": {
+   "v": "pick",
+   "pick": "real",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "Q-35": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 46,
+   "theme": "golden-sunbreak",
+   "t": 1798011583473
+  },
+  "Q-37": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 46,
+   "theme": "golden-sunbreak",
+   "t": 1798011583473
+  }
+ },
+ "built": {
+  "at": "2026-12-23T06:43:40Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "a901a39dcf4ff4fc52cb3f78325ca219084597b4",
+  "spec_sha256": "bb8bf508430353e466839e7758d110621e3489b7b999fee243d8d56119a2648f",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12",
+   "Q-34",
+   "Q-35",
+   "Q-36",
+   "Q-37",
+   "Q-38",
+   "Q-39",
+   "Q-25",
+   "Q-23",
+   "Q-27",
+   "Q-31",
+   "Q-29",
+   "Q-18",
+   "Q-28",
+   "Q-13",
+   "Q-14",
+   "L-2",
+   "Q-22",
+   "Q-24",
+   "Q-15",
+   "Q-16",
+   "Q-17",
+   "Q-26",
+   "L-3",
+   "Q-30",
+   "L-8",
+   "Q-19",
+   "L-4"
+  ]
+ }
+}
