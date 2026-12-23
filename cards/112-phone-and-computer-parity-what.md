@@ -12,7 +12,7 @@ area: Devices & sync
 side: both
 platform: Phone and web
 vision: sync.follow.remote, everywhere.platforms.web
-work: session/112-remote-parity, session/112-settings-folder-check
+work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
 Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891)
@@ -22,6 +22,7 @@ Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, in
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
 Chats
+- 2026-12-23 session/112-office-on-phone: chat started
 - 2026-12-23 session/112-settings-folder-check: chat started
 - 2026-12-22 session/112-remote-parity: chat started
 
