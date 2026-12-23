@@ -1,0 +1,394 @@
+{
+ "screens": [
+  {
+   "picture": "offline.jpg",
+   "screen": "Chat on another device that is off",
+   "sentences": [
+    {
+     "text": "Laptop is offline."
+    },
+    {
+     "text": "Laptop (offline)",
+     "couldGo": "Status chip repeats the bar."
+    }
+   ]
+  },
+  {
+   "picture": "notsent.jpg",
+   "screen": "A message that did not go",
+   "sentences": [
+    {
+     "text": "Not sent. Laptop went offline."
+    }
+   ]
+  },
+  {
+   "picture": "update.jpg",
+   "screen": "This app is older than the other",
+   "sentences": [
+    {
+     "text": "Update YouCoded to keep using this chat."
+    }
+   ]
+  },
+  {
+   "picture": "closed.jpg",
+   "screen": "Chat closed on the other device",
+   "sentences": [
+    {
+     "text": "Phone no longer has this chat open."
+    },
+    {
+     "text": "Continue here"
+    }
+   ]
+  },
+  {
+   "picture": "connecting.jpg",
+   "screen": "Connecting",
+   "sentences": [
+    {
+     "text": "Connecting to Phone…"
+    }
+   ]
+  },
+  {
+   "picture": "chat-off-popup.jpg",
+   "screen": "Continue here window",
+   "sentences": [
+    {
+     "text": "Phone is offline"
+    },
+    {
+     "text": "This chat runs on Phone. Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version.",
+     "couldGo": "The first sentence: the title and the chip already say it."
+    }
+   ]
+  },
+  {
+   "picture": "resume-away.jpg",
+   "screen": "Resume list, chat not on this device",
+   "sentences": [
+    {
+     "text": "This chat isn't on this device yet."
+    }
+   ]
+  },
+  {
+   "picture": "move-here.jpg",
+   "screen": "Move window: what will happen",
+   "sentences": [
+    {
+     "text": "The switch waits for a running reply to end."
+    },
+    {
+     "text": "2 helpers still working on Phone will stop."
+    },
+    {
+     "text": "This project's files are not shared, so files changed on Phone are not on this device."
+    }
+   ]
+  },
+  {
+   "picture": "move-commands.jpg",
+   "screen": "Move window: running work",
+   "sentences": [
+    {
+     "text": "2 commands running in the background will stop."
+    },
+    {
+     "text": "1 helper still working will stop."
+    }
+   ]
+  },
+  {
+   "picture": "move-refused.jpg",
+   "screen": "The other device cannot take the chat",
+   "sentences": [
+    {
+     "text": "Phone can't take this chat"
+    },
+    {
+     "text": "That device does not have this chat's project."
+    }
+   ]
+  },
+  {
+   "picture": "copy-window.jpg",
+   "screen": "Copy a project",
+   "sentences": [
+    {
+     "text": "This chat's project folder is on Desktop, but is not stored on this device. To read and change its files here, the project must first be copied over."
+    },
+    {
+     "text": "Secret files, files over 50 MB, and files the project can rebuild stay on the other device.",
+     "couldGo": "Disagrees with the app for big files (audit D1)."
+    },
+    {
+     "text": "After the first-time download, the project and all of its files will stay in sync between your devices.",
+     "couldGo": "Could go: the title says sync."
+    }
+   ]
+  },
+  {
+   "picture": "copy-waiting.jpg",
+   "screen": "Copy waiting for the other device",
+   "sentences": [
+    {
+     "text": "Waiting for Desktop"
+    },
+    {
+     "text": "Desktop is off. This carries on by itself when it is back on.",
+     "couldGo": "\"Desktop is off\" repeats the line above."
+    }
+   ]
+  },
+  {
+   "picture": "copy-done-late.jpg",
+   "screen": "Copy finished",
+   "sentences": [
+    {
+     "text": "Budget planner sync is complete. The assistant may now access this project's files."
+    },
+    {
+     "text": "The assistant is still replying. Its files switch on when the reply ends."
+    }
+   ]
+  },
+  {
+   "picture": "devices-unpaired.jpg",
+   "screen": "Devices, nothing paired",
+   "sentences": [
+    {
+     "text": "This device is not paired with any other yet.",
+     "couldGo": "The button below says what to do."
+    }
+   ]
+  },
+  {
+   "picture": "devices-superhost-off.jpg",
+   "screen": "Devices, super-host unreachable",
+   "sentences": [
+    {
+     "text": "Not reachable since 5:59 AM"
+    },
+    {
+     "text": "Our server is holding your chats until the super-host is back. Check that it is on and online."
+    }
+   ]
+  },
+  {
+   "picture": "devices-catching-up.jpg",
+   "screen": "Devices, super-host catching up",
+   "sentences": [
+    {
+     "text": "Catching up"
+    }
+   ]
+  },
+  {
+   "picture": "devices-wifi.jpg",
+   "screen": "Devices, same-wifi switch",
+   "sentences": [
+    {
+     "text": "Connect directly on home wifi"
+    },
+    {
+     "text": "Devices on the same wifi talk to each other directly, without the relay.",
+     "couldGo": "The title says it; uses \"talk\" and \"relay\"."
+    }
+   ]
+  },
+  {
+   "picture": "wifi-ask.jpg",
+   "screen": "Before the computer asks about the network",
+   "sentences": [
+    {
+     "text": "Allow YouCoded on your network?"
+    },
+    {
+     "text": "Your computer is about to ask whether YouCoded may find other devices on your network. Choose Allow, so your devices can connect directly on your wifi."
+    }
+   ]
+  },
+  {
+   "picture": "devices-remove.jpg",
+   "screen": "Remove a device",
+   "sentences": [
+    {
+     "text": "Laptop stops getting new chats. Chats that run on it move to your other devices."
+    },
+    {
+     "text": "It keeps what it has and can be added again. Anything it had not sent is lost unless you add it again.",
+     "couldGo": "Kept: the only warning that unsent work is lost. Says \"added\", not \"paired\"."
+    }
+   ]
+  },
+  {
+   "picture": "devices-stale.jpg",
+   "screen": "Device not on for a month",
+   "sentences": [
+    {
+     "text": "Not on for 34 days"
+    },
+    {
+     "text": "Tablet has not been on for 34 days. Remove it from your devices?",
+     "couldGo": "\"has not been on for 34 days\" repeats the title."
+    }
+   ]
+  },
+  {
+   "picture": "devices-clock.jpg",
+   "screen": "Clocks don't match",
+   "sentences": [
+    {
+     "text": "Clocks don't match"
+    },
+    {
+     "text": "Laptop's clock is about 5 minutes behind this device's, so direct connections at home are paused. Turn on automatic date and time on both devices."
+    }
+   ]
+  },
+  {
+   "picture": "pair-scan.jpg",
+   "screen": "Pairing: camera",
+   "sentences": [
+    {
+     "text": "Join your devices"
+    },
+    {
+     "text": "On a device you already use, open Settings > Devices > Add a device. Point this camera at the code."
+    },
+    {
+     "text": "Type a code instead"
+    }
+   ]
+  },
+  {
+   "picture": "pair-type.jpg",
+   "screen": "Pairing: typing the code",
+   "sentences": [
+    {
+     "text": "Type the code"
+    },
+    {
+     "text": "The code is on your other device, under Settings > Devices > Add a device."
+    }
+   ]
+  },
+  {
+   "picture": "pair-connecting.jpg",
+   "screen": "Pairing: connecting",
+   "sentences": [
+    {
+     "text": "Connecting to the other device"
+    }
+   ]
+  },
+  {
+   "picture": "phone-background.jpg",
+   "screen": "Phone, after pairing",
+   "sentences": [
+    {
+     "text": "Keep syncing when the app is closed"
+    },
+    {
+     "text": "Android can stop YouCoded in the background, which pauses syncing between your devices. Allow YouCoded to keep running so your devices stay up to date.",
+     "couldGo": "The last clause repeats the title."
+    }
+   ]
+  },
+  {
+   "picture": "backup-failed.jpg",
+   "screen": "Backup & sync, upload failed",
+   "sentences": [
+    {
+     "text": "Upload failed"
+    },
+    {
+     "text": "Failed",
+     "couldGo": "Repeats \"Upload failed\"."
+    },
+    {
+     "text": "Couldn't upload your backup to GitHub.",
+     "couldGo": "Repeats \"Upload failed\"."
+    },
+    {
+     "text": "Bring your chats and projects from your backup onto this device."
+    }
+   ]
+  },
+  {
+   "picture": null,
+   "screen": "No picture: chat taken over",
+   "sentences": [
+    {
+     "text": "This session was taken over on Phone."
+    }
+   ]
+  },
+  {
+   "picture": null,
+   "screen": "No picture: phone, restore deleted files",
+   "sentences": [
+    {
+     "text": "No deleted files to restore."
+    },
+    {
+     "text": "Restored 1 file."
+    },
+    {
+     "text": "Couldn't load your deleted files."
+    }
+   ]
+  },
+  {
+   "picture": null,
+   "screen": "No picture: buddy resume list",
+   "sentences": [
+    {
+     "text": "Hasn't synced to this device yet",
+     "couldGo": "The main list says \"Not synced to this device yet\" for the same thing."
+    }
+   ]
+  }
+ ],
+ "rare": [
+  [
+   "Terminal pairing and super-host commands",
+   "main/headless/superhost-pair.ts, superhost-cli.ts"
+  ],
+  [
+   "Screenless computer log lines and tray menu",
+   "main/headless/superhost-health.ts, main/super-host-background.ts"
+  ],
+  [
+   "Pairing failures and super-host refusals",
+   "mesh-words.ts failureWords"
+  ],
+  [
+   "Move and continue failures (model, project, busy, no answer, too big, Antigravity, moved first)",
+   "mesh-words.ts failureWords"
+  ],
+  [
+   "Project copy failures (held files, location refused, chat gone, name taken, switch failed)",
+   "mesh-words.ts copyWords"
+  ],
+  [
+   "Sync problems window (rejected in round 4)",
+   "mesh-words.ts"
+  ],
+  [
+   "Send and answer refusals on a watched chat",
+   "main/mesh-remote-chats.ts, main/ipc/watched.ts, shared/prompt-answer-types.ts"
+  ],
+  [
+   "Devices could not start; removal saved for later; partly removed",
+   "mesh-words.ts"
+  ],
+  [
+   "Backup restore results",
+   "mesh-words.ts backupWords"
+  ]
+ ]
+}
