@@ -15,7 +15,7 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity, session/112-settings-folder-check
 ---
 Progress
-Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889
+Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891)
 Next: Office editing from a phone (read session/polish-campaign's Office and file-save changes first), then the assistant's browser, then voice (needs #115)
 Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
