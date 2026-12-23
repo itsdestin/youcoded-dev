@@ -1898,9 +1898,9 @@ clash is settled.
     `.git`, `.youcoded`, a gitfile named `.git`, `git~1` or NTFS and HFS+ look-alikes, or to
     a directory in `DEFAULT_IGNORES`.
   - **Symlinks and gitlinks** (mode 160000) in incoming trees are rejected, never
-    materialised; `core.symlinks=false` on the carrier repository; the app requires a git
-    version at or above the fixed ones for CVE-2024-32002 (2.45.1 and the backports) and
-    refuses to import below it (Android's bundled git version was not checked: UNVERIFIED); a
+    materialised; `core.symlinks=false` on the carrier repository; that is what
+    stops CVE-2024-32002, not a git version number (Linux distributions fix it without raising
+    the number). The app needs git 2.34 or newer (being proven on a real 2.34.1); a
     pre-write walk resolves every path component with `lstat`.
   - **Case-folding and collisions:** a pre-check computes a normalised key per entry (case,
     NFC/NFD, Windows reserved names, trailing dots and spaces, alternate streams, 8.3 names,
