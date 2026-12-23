@@ -950,3 +950,4 @@ Every `[x]` item from the single-file roadmap as it stood at the migration base,
 - [x] 2026-12-21 #378 Other places that read whole files or draw full-size pictures and can freeze the app (youcoded#874)
 - [x] 2026-12-22 #267 Make pictures, read-aloud and video from a chat (youcoded#871 872e240b9)
 - [x] 2026-12-22 #232 The assistant tells you when it needs you (notify user) (youcoded#877, youcoded#883)
+- [x] 2026-12-23 #118 Phone browser: missing theme pictures and blank loads (youcoded#889)

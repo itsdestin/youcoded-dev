@@ -1,7 +1,7 @@
 ---
 id: 118
 title: Phone browser: missing theme pictures and blank loads
-stage: planning
+stage: merged
 priority: P3
 tags: remote-access, standalone, remote, bug
 branch: 118-phone-browser-two-display-and
