@@ -1,15 +1,48 @@
 {
  "deck": "chat-cards",
  "started": "2026-12-23T10:35:54.346Z",
- "submitted": null,
- "cur": 0,
+ "submitted": "2026-12-23T10:51:02Z",
+ "cur": 2,
  "answers": {
   "L-last": {
    "ok": {
     "outside": true,
-    "password": true
+    "password": true,
+    "confirm": true,
+    "loop": true,
+    "site": true,
+    "comments": true,
+    "limit": true,
+    "trust": true
    },
-   "t": 1798022154386
+   "t": 1798023061893,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "youcoded"
+  },
+  "L-output": {
+   "ok": {
+    "closed": true,
+    "open": true,
+    "phone": true
+   },
+   "t": 1798023009903,
+   "v": "yes",
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "D-hidden": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798023009903,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "D-back": {
+   "v": "no",
+   "t": 1798023009903,
+   "seconds": 9,
+   "theme": "youcoded"
   }
  },
  "built": {

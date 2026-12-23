@@ -4,7 +4,7 @@
  "out": "chat-cards.html",
  "grows": true,
  "tag": "feature",
- "stage": "design",
+ "stage": "before",
  "rounds_before": 0,
  "themes": [
   "midnight",
@@ -744,8 +744,7 @@
       "change": "A # sits where the line number would be, and the arrow comes after the words. Nothing else changed."
      }
     }
-   ],
-   "reopened": "You suggested “# 48 lines of output ^” for the output line."
+   ]
   },
   {
    "id": "D-hidden",
@@ -842,7 +841,8 @@
      "picture": "pictures/v10-steps-backrow.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Dropped. Steps keep only Open, as today."
   },
   {
    "id": "D-command",
@@ -1731,9 +1731,7 @@
       "change": "The sentence moved under the title. This is the one card with buttons at the top."
      }
     }
-   ],
-   "reopened": "You wanted the copy merged under the title, buttons directly below the box, colors staying on one side, and one rule for where text goes.",
-   "reframed": "You were right: the explanation was above, inside or below the box, depending on the card. Now it always sits under the title. The box holds only what you are agreeing to."
+   ]
   },
   {
    "id": "D-money",
@@ -1948,6 +1946,420 @@
       "today": "All questions sit in one tall card with one Submit button.",
       "problem": "With one question at a time, you need to know when your answers are really sent.",
       "change": "Nothing is sent until you press Send on the last question. A single question shows no count at all."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-b-asked",
+   "page": "What will change",
+   "intro": "Everything you asked for, in your words, with the drawing you approved.",
+   "stage": "before"
+  },
+  {
+   "id": "W-ask",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks you something",
+   "headline": "Cards that ask you something",
+   "calls": [
+    {
+     "id": "layout",
+     "call": "Every asking card has one layout: title, explanation, box, buttons.",
+     "why": "The box holds only what you are agreeing to: the full command, the changed lines, the file or the address.",
+     "decided": "the buttons should always be directly below the command line with no copy in between. copy should be merged below the header",
+     "picture": "pictures/v9-more-icontriangle.png",
+     "shows": "proposed",
+     "picture_name": "Normal and dangerous"
+    },
+    {
+     "id": "colors",
+     "call": "Yes is pale green, No pale red, Always allow pale blue, always in the same places.",
+     "why": "They lean slightly toward your theme. Always allow opens a menu when there is more than one kind.",
+     "decided": "i want to use status colors (but maybe tuned slightly to theme) for hte yes/no/always buttons",
+     "picture": "pictures/v11-more-finalmenu.png",
+     "shows": "proposed",
+     "picture_name": "Always allow menu"
+    },
+    {
+     "id": "one",
+     "call": "One request at a time, with “1 of 3” in the corner.",
+     "why": "The next one takes its place when you answer.",
+     "decided": "i think only one permission card should be shown at a time",
+     "picture": "pictures/v11-more-finalcount.png",
+     "shows": "proposed",
+     "picture_name": "One of three"
+    },
+    {
+     "id": "danger",
+     "call": "Dangerous requests are tinted red with a warning triangle, in every mode.",
+     "why": "Deleting, pushing code, undoing work, admin commands, formatting a drive, secret files, safety settings, and Full auto’s stop for files outside the project.",
+     "decided": "these dangerous dlete/push/etc commands should probably always be distinquished as dangerous/improtant like the full auto versions?"
+    },
+    {
+     "id": "confirm",
+     "call": "Always allowing something dangerous asks once more.",
+     "why": "Always allow stays blue on the left, and Just this once is green on the right.",
+     "decided": "also don’t like how colors of buttons flip flop sides",
+     "picture": "pictures/v10-more-ruleconfirm.png",
+     "shows": "proposed",
+     "picture_name": "Always allowing something dangerous asks once more."
+    },
+    {
+     "id": "loop",
+     "call": "When the assistant repeats itself, the card uses your sentence.",
+     "why": "A normal card, with the repeated step in the box.",
+     "decided": "The assistant appears to have repeated itself and may be stuck in a loop.",
+     "picture": "pictures/v10-more-ruleloop.png",
+     "shows": "proposed",
+     "picture_name": "When the assistant repeats itself, the card uses your sentence."
+    },
+    {
+     "id": "money",
+     "call": "Pictures, sounds and videos list what is made, who makes it, the cost and the limit.",
+     "why": "Reaching the spending limit follows the same layout.",
+     "decided": "seems we haven’t done anything for this kind yet?",
+     "picture": "pictures/v8-more-moneyfacts.png",
+     "shows": "proposed",
+     "picture_name": "Pictures, sounds and videos list what is made, who makes it, the cost and the limit."
+    },
+    {
+     "id": "hand",
+     "call": "Handing work over shows the full task and what the helper can and can’t do.",
+     "why": "One panel with headings, and buttons across the bottom.",
+     "decided": "how do i tell whats actually going to be provided or asked?",
+     "picture": "pictures/v6-more-handfacts.png",
+     "shows": "proposed",
+     "picture_name": "Handing work over shows the full task and what the helper can and can’t do."
+    },
+    {
+     "id": "plan",
+     "call": "A plan sits inside its card and scrolls there.",
+     "why": "The text fades at the edges of the white box. Yes opens the choices Claude Code offers.",
+     "decided": "the plan should scroll within the white box though, and the fade should cover the edges of the white box itself",
+     "picture": "pictures/v7-more-planbox.png",
+     "shows": "proposed",
+     "picture_name": "A plan sits inside its card and scrolls there."
+    }
+   ]
+  },
+  {
+   "id": "W-steps",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "After the assistant does something",
+   "headline": "What the assistant did",
+   "calls": [
+    {
+     "id": "closed",
+     "call": "The closed row stays exactly as it is.",
+     "why": "That includes “+2 more”. The only new thing it can count is reasoning.",
+     "decided": "i like our single row/grouped design"
+    },
+    {
+     "id": "rows",
+     "call": "Opening it shows one slim box per step, in a list that scrolls.",
+     "why": "The list never grows past a set height, so 100 steps can’t fill the chat.",
+     "decided": "i also feel like none of these really scale well in 100+ turn tool calls",
+     "picture": "pictures/v10-steps-hash.png",
+     "shows": "proposed",
+     "picture_name": "The opened list"
+    },
+    {
+     "id": "command",
+     "call": "An opened command is split into numbered lines, with its output as one more line.",
+     "why": "The error stays inside the output, tinted red. Only the Failed label shows before you open it.",
+     "decided": "output should not be a separate segment, but should basically look like a 4th line of expandable code after the command",
+     "picture": "pictures/v10-steps-hashopen.png",
+     "shows": "proposed",
+     "picture_name": "Output opened"
+    },
+    {
+     "id": "reason",
+     "call": "Reasoning becomes a step inside the list.",
+     "why": "The separate “Show reasoning” line goes away.",
+     "decided": "i also want to move reasoning from being its own separate line to appearing more like separate tool cards",
+     "picture": "pictures/v11-steps-finalthink.png",
+     "shows": "proposed",
+     "picture_name": "Reasoning becomes a step inside the list."
+    },
+    {
+     "id": "spinner",
+     "call": "A running step uses the app’s own spinner, with the time in a small label.",
+     "why": "The time counts up while it works.",
+     "decided": "we should keep our existing braille spinner",
+     "picture": "pictures/v6-more-running2.png",
+     "shows": "proposed",
+     "picture_name": "A running step uses the app’s own spinner, with the time in a small label."
+    },
+    {
+     "id": "denied",
+     "call": "After you say no, the step says “Permission denied” in red.",
+     "why": "Opened, it shows what was asked and anything you wrote.",
+     "decided": "make this a red \"permission denied\" kinda like the \"failed\" pill",
+     "picture": "pictures/v7-more-denied.png",
+     "shows": "proposed",
+     "picture_name": "After you say no, the step says “Permission denied” in red."
+    },
+    {
+     "id": "read",
+     "call": "More steps are written in plain words, and fewer open into raw code.",
+     "why": "YouCoded names common commands itself. Otherwise it uses the assistant’s description, or the start of the command if there is none.",
+     "decided": "get better at parsing them and making information and actions more logically organized and helpful to the user"
+    }
+   ]
+  },
+  {
+   "id": "W-quest",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Questions, and Claude Code starting up",
+   "headline": "Questions and startup menus",
+   "calls": [
+    {
+     "id": "form",
+     "call": "Every question uses one form, with Back, a typing box, the count and Next on one line.",
+     "why": "The first question has no Back. The last one says Send.",
+     "decided": "this. not just when long, this is should just be our standard form.",
+     "picture": "pictures/v5-more-short.png",
+     "shows": "proposed",
+     "picture_name": "First and last question"
+    },
+    {
+     "id": "startup",
+     "call": "Color choice shows two previews, with the five rarer ones behind More.",
+     "why": "The menus come from Claude Code. YouCoded only draws them.",
+     "decided": "also like claude parsed menu items (like the theme prompt for fresh claude installs, trust this folder, etc)",
+     "picture": "pictures/v11-startup-colors.png",
+     "shows": "proposed",
+     "picture_name": "Color choice"
+    },
+    {
+     "id": "trust",
+     "call": "Trust this folder has No and Yes beside the title.",
+     "why": "The explanation is under the title and the folder is in the box.",
+     "decided": "those cards just have oto much deadspcae",
+     "picture": "pictures/v10-more-ruletrust.png",
+     "shows": "proposed",
+     "picture_name": "Trust this folder has No and Yes beside the title."
+    },
+    {
+     "id": "signin",
+     "call": "Sign in shows three tiles, or a list with fading lines on a phone.",
+     "why": "The same choices as today.",
+     "decided": "maybe add our partial divider lines here?",
+     "picture": "pictures/v6-more-signin2-phone.png",
+     "shows": "proposed",
+     "picture_name": "Sign in on a phone"
+    }
+   ]
+  },
+  {
+   "id": "P-b-behind",
+   "page": "Behind the scenes",
+   "intro": "What happens that you don’t see.",
+   "stage": "before"
+  },
+  {
+   "id": "W-behind",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "From request to card",
+   "headline": "What happens when the assistant wants to act",
+   "numbered": true,
+   "calls": [
+    {
+     "id": "safe",
+     "call": "The app decides whether to ask you exactly as it does now.",
+     "why": "No safety rule changes, and nothing is newly allowed without asking."
+    },
+    {
+     "id": "name",
+     "call": "YouCoded reads the command to pick the title and the lines.",
+     "why": "This happens on your computer. No second AI is used, and nothing extra is sent anywhere."
+    },
+    {
+     "id": "whole",
+     "call": "If a command is too tangled to split safely, it is shown whole.",
+     "why": "A card never hides part of a command."
+    },
+    {
+     "id": "mark",
+     "call": "The app’s existing danger list decides which cards turn red.",
+     "why": "It can’t see what happens inside another program, so a script that deletes files can still look normal."
+    },
+    {
+     "id": "answer",
+     "call": "Your answer goes to the assistant the same way as today.",
+     "why": "Pressing Yes always covers what the title says. For a website, that is the rest of the chat, as now."
+    }
+   ]
+  },
+  {
+   "id": "P-b-choices",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking.",
+   "stage": "before"
+  },
+  {
+   "id": "W-choices",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Things you could notice",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "base",
+     "call": "I build on top of the polish work that is still in progress.",
+     "why": "It already changed about 15 of the same cards. The new cards reach your app together with it or after it, never before."
+    },
+    {
+     "id": "no",
+     "call": "Pressing No opens a box for what to do instead.",
+     "why": "You can leave it empty. Today No takes one press, so this adds a second."
+    },
+    {
+     "id": "always",
+     "call": "Always allow lists only what each assistant can really remember.",
+     "why": "Claude Code can’t remember file changes for good, so those cards say “Allow edits in this chat”."
+    },
+    {
+     "id": "names",
+     "call": "Buttons say Yes and No on every permission card.",
+     "why": "“Run it”, “Approve”, “Deny” and “Decline” go away."
+    },
+    {
+     "id": "others",
+     "call": "Cards you haven’t seen drawn get the same layout.",
+     "why": "Codex and other outside agents, browser requests, drafted automations, and Claude Code’s rarer startup menus."
+    },
+    {
+     "id": "notices",
+     "call": "Notices and errors stay as they are.",
+     "why": "That includes “This reply didn’t finish” and “Continue when it resets”."
+    },
+    {
+     "id": "height",
+     "call": "The opened list is about ten steps tall.",
+     "why": "It follows the newest step while the assistant works, unless you have scrolled up."
+    },
+    {
+     "id": "phone",
+     "call": "On a phone, buttons that don’t fit on one line stack at full width.",
+     "why": "Mostly in themes with wide lettering."
+    },
+    {
+     "id": "raw",
+     "call": "Steps from connected services show named lines instead of raw code.",
+     "why": "The original stays under Details, since YouCoded can’t know every service."
+    },
+    {
+     "id": "old",
+     "call": "Old chats get the new look too.",
+     "why": "Cards are drawn when you open a chat. Nothing saved is changed."
+    }
+   ]
+  },
+  {
+   "id": "P-b-checks",
+   "page": "Checks",
+   "intro": "Switch any of these on or off with the pencil.",
+   "stage": "before"
+  },
+  {
+   "id": "W-checks",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "After building, before you see it",
+   "headline": "Checks and reviewers",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer reads the change.",
+     "why": "Looks for mistakes, above all a card that shows less than you are agreeing to.",
+     "result": "run",
+     "more": {
+      "does": "A reviewer who hasn’t seen this chat reads all the changed code.",
+      "returns": "Pass, fail or unclear, with each finding as its own row.",
+      "why": "These cards guard deletes, passwords and spending."
+     },
+     "check": "code-review"
+    },
+    {
+     "id": "trace",
+     "call": "Every row here is traced to what was built.",
+     "why": "So nothing you asked for is dropped.",
+     "result": "run",
+     "more": {
+      "does": "Matches each of your requests to the finished work.",
+      "returns": "One row per request.",
+      "why": "There are 20 requests, collected over many rounds."
+     }
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compares the cards to the drawings you approved.",
+     "why": "So the build doesn’t drift from what you picked.",
+     "result": "run",
+     "more": {
+      "does": "Puts each finished card beside its drawing.",
+      "returns": "Built, built differently or not built, with proof.",
+      "why": "You have already caught one drawing that changed after you approved it."
+     }
+    },
+    {
+     "id": "real",
+     "call": "Real requests in a separate test copy of the app.",
+     "why": "With Claude Code and YouCoded’s own assistant.",
+     "result": "run",
+     "more": {
+      "does": "Triggers real permission requests, questions and startup menus, and answers them. It uses throwaway files and a little of your normal plan.",
+      "returns": "Pictures, and whether each answer did what it said.",
+      "why": "Drawings use made-up requests. Your own app is never touched."
+     }
+    },
+    {
+     "id": "themes",
+     "call": "Every card photographed in light, dark and Golden Sunbreak, and at phone width.",
+     "why": "So colors and corners hold up.",
+     "result": "run",
+     "more": {
+      "does": "Takes pictures of each card and checks them for cut-off text and hard lines.",
+      "returns": "The pictures, on the After build pages.",
+      "why": "Green nearly vanished on Golden Sunbreak in an early drawing."
+     }
+    },
+    {
+     "id": "full",
+     "call": "The app’s full set of tests.",
+     "why": "So nothing else breaks.",
+     "result": "run",
+     "more": {
+      "does": "Runs every automatic test and saved click-through.",
+      "returns": "Pass or fail.",
+      "why": "Required before anything can be merged."
+     }
+    },
+    {
+     "id": "gate",
+     "call": "The finish check.",
+     "why": "Confirms every request and check has a result.",
+     "result": "run",
+     "more": {
+      "does": "Compares this list to the After build pages.",
+      "returns": "Pass, or what is missing.",
+      "why": "The standard finish line."
+     }
+    },
+    {
+     "id": "ux",
+     "call": "Someone with no background tries the cards.",
+     "why": "Reports where they get confused.",
+     "result": "skip",
+     "more": {
+      "does": "A fresh helper gets everyday tasks and uses the new cards without any explanation.",
+      "returns": "A list of stumbles.",
+      "why": "Off by default. Worth turning on if you want to know whether a newcomer understands the red cards."
      }
     }
    ]
