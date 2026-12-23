@@ -1,54 +1,17 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T11:23:20.471Z",
- "submitted": "2026-12-23T11:28:30Z",
- "cur": 3,
+ "started": "2026-12-23T14:42:59.991Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "W-ask": {
+  "A-steps": {
    "ok": {
-    "layout": true,
-    "colors": true,
-    "one": true,
-    "danger": true,
-    "confirm": true,
-    "loop": true,
-    "money": true,
-    "hand": true,
-    "plan": true
+    "closed": true,
+    "read": true
    },
-   "t": 1798025199145,
-   "v": "yes",
-   "seconds": 66,
-   "theme": "youcoded"
+   "t": 1798036980019
   },
-  "W-steps": {
-   "ok": {
-    "rows": true,
-    "command": true,
-    "reason": true,
-    "spinner": true,
-    "denied": true,
-    "read": true,
-    "closed": true
-   },
-   "t": 1798025199145,
-   "v": "yes",
-   "seconds": 66,
-   "theme": "youcoded"
-  },
-  "W-quest": {
-   "ok": {
-    "form": true,
-    "startup": true,
-    "trust": true,
-    "signin": true
-   },
-   "t": 1798025199145,
-   "v": "yes",
-   "seconds": 66,
-   "theme": "youcoded"
-  },
-  "W-behind": {
+  "A-behind": {
    "ok": {
     "safe": true,
     "name": true,
@@ -56,16 +19,12 @@
     "mark": true,
     "answer": true
    },
-   "t": 1798025241666,
    "v": "yes",
-   "seconds": 43,
-   "theme": "youcoded"
+   "t": 1798036980019
   },
-  "W-choices": {
+  "A-choices": {
    "ok": {
     "base": true,
-    "no": true,
-    "always": true,
     "names": true,
     "others": true,
     "notices": true,
@@ -74,24 +33,14 @@
     "raw": true,
     "old": true
    },
-   "t": 1798025281073,
-   "v": "yes",
-   "seconds": 39,
-   "theme": "youcoded"
-  },
-  "W-checks": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 26,
-   "theme": "youcoded",
-   "t": 1798025307548
+   "t": 1798036980019
   }
  },
  "built": {
-  "at": "2026-12-23T10:53:53Z",
+  "at": "2026-12-23T14:42:59Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "7a4edf56cea46628326322e7041c80c45367e219",
-  "spec_sha256": "4f9f987d368bc7079c0791a7a8644eca304190bb8393e1244fa3523e20f5e282",
+  "commit": "791e098da02f5c0ef98610ef3efb40cbc06e8268",
+  "spec_sha256": "60200e8d77fdf0970f71024d2ad12850c8bd6c64e40ff2cc7f42d1a6856b1fd8",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -136,7 +85,39 @@
    "W-quest",
    "W-behind",
    "W-choices",
-   "W-checks"
+   "W-checks",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "closed",
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
   ]
  }
 }
