@@ -1,0 +1,41 @@
+{
+  "title": "Remote access does what the computer does",
+  "key": "remote-parity",
+  "out": "remote-parity.html",
+  "grows": true,
+  "tag": "feature",
+  "stage": "design",
+  "themes": ["youcoded", "youcoded-night"],
+  "steps": [
+    { "id": "P-understood", "page": "What you decided", "intro": "Your answers from chat, for the record.", "stage": "understanding" },
+    { "id": "L-decided", "words": true, "surface": "Remote access", "path": "Your phone or another browser, connected to your computer", "headline": "Settled already", "context": true,
+      "calls": [
+        { "id": "private", "call": "Passwords and key files stay on the computer", "why": "They can't be opened, saved or attached from another device." },
+        { "id": "signins", "call": "Sign-ins, the remote password and paired devices change only on the computer", "why": "A lost phone can't lock you out." },
+        { "id": "both", "call": "Attaching a file offers both places", "why": "This device's files or the computer's files." },
+        { "id": "folders", "call": "Choosing a project folder shows only the computer", "why": "Projects always live there." }
+      ] },
+    { "id": "P-look", "page": "Choosing files", "intro": "Pick between the drawings, shown at phone size.", "stage": "design" },
+    { "id": "Q-start", "words": true, "surface": "Message box", "path": "Press the paperclip while connected from another device", "headline": "What should the paperclip open?",
+      "today": "The paperclip offers only the files on the device in your hand.", "checked": "Read in the code; that picker was repaired on this branch.",
+      "problem": "A file on the computer can't be attached from your phone.",
+      "proposal": "Ask which place the file is in. Your phone's own files always open in your phone's own picker; browsers don't allow anything else.",
+      "variants": [
+        { "id": "menu", "label": "Small menu first", "recommended": true, "summary": "Press the paperclip, then choose the place.", "picture": "pictures/start-menu.png", "shows": "proposed", "pros": ["A phone screenshot is two presses away.", "Both places get equal weight."], "cons": ["One extra press every time."] },
+        { "id": "tabs", "label": "One window, two tabs", "summary": "Opens on the computer's files; the other tab opens your phone's picker.", "picture": "pictures/start-tabs.png", "shows": "proposed", "pros": ["Computer files are one press away."], "cons": ["Phone screenshots go through a window you don't need.", "The This device tab is really a button that opens another window."] }
+      ] },
+    { "id": "Q-layout", "words": true, "surface": "Your computer's files", "path": "Paperclip, Your computer, then open a folder", "headline": "How should a folder's files look?",
+      "today": "There is no way to look through the computer's folders from another device.", "checked": "Read in the code: only saved projects can be browsed.",
+      "problem": "You need to recognise the right file on a small screen.",
+      "proposal": "Either way it opens on recent files and the usual places, with a search box on top.",
+      "variants": [
+        { "id": "list", "label": "List", "recommended": true, "summary": "One file per line, with its size and date.", "picture": "pictures/browse-list.png", "shows": "proposed", "pros": ["Whole names fit.", "Dates help you find the newest.", "Quick on a slow connection."], "cons": ["Pictures look alike until you open them."] },
+        { "id": "grid", "label": "Picture grid", "summary": "Tiles with a small preview of each picture.", "picture": "pictures/browse-tiles.png", "shows": "proposed", "pros": ["You see which picture is which."], "cons": ["Long names get cut off.", "Previews take time to arrive on a slow connection."] }
+      ] },
+    { "id": "Q-folder", "words": true, "surface": "Choose a folder", "path": "Projects, Add a project, Use existing folder", "headline": "Use this window for choosing a folder?",
+      "today": "From another device, pressing the button to choose a folder does nothing.", "checked": "Read in the code: the request is refused silently.",
+      "problem": "You can't add an existing folder as a project unless you are at the computer.",
+      "proposal": "The same window, showing only the computer's folders. Open folders until you are in the right one, then press Use.",
+      "picture": "pictures/folder.png", "shows": "proposed" }
+  ]
+}

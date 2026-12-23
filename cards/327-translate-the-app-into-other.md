@@ -1,15 +1,15 @@
 ---
 id: 327
 title: Translate the app into other languages
-stage: explore
+stage: planning
 tags: user-interface, feature, growth
 branch: 327-translate-the-app-into-other
 created: 2026-12-05
 why: G106: card it
 ---
 Progress
-Done: nothing yet.
-Next: plan it. Source: market gap review, docs/archive/design/2026-12-04-market-gap-review/ (deck answers 2026-12-05).
+Done: Destin 2026-12-23: HIGH PRIORITY. Full translation of the app into a wide variety of major languages, as one single buildout that adds them all at once (not one language first). Groundwork trial started on scratch branches.
+Next: Plan and language-choice drawings for Destin; build right after the polish campaign, Mesh, card and file-screen redesigns merge.
 Blocked: nothing.
 
 Chats

@@ -12,16 +12,18 @@ area: Devices & sync
 side: both
 platform: Phone and web
 vision: sync.follow.remote, everywhere.platforms.web
-work: session/112-remote-parity
+work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Git changes, theme wallpapers, friends, integrations, bug reports and reopening closed chats work from a paired phone; draft PR youcoded#889
-Next: Independent review and final check, then Office editing, the assistant's browser and voice
-Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
+Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891)
+Next: Office editing from a phone (read session/polish-campaign's Office and file-save changes first), then the assistant's browser, then voice (needs #115)
+Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
 Chats
+- 2026-12-23 session/112-office-on-phone: chat started
+- 2026-12-23 session/112-settings-folder-check: chat started
 - 2026-12-22 session/112-remote-parity: chat started
 
 From the old roadmap (remote-access › one-core, status confirmed, seen on remote, last checked 2026-09-11)
