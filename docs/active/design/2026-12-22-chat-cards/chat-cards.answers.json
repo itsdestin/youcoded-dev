@@ -1,21 +1,23 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T08:38:18.588Z",
+ "started": "2026-12-23T09:09:14.648Z",
  "submitted": null,
  "cur": 0,
  "answers": {
   "L-rest": {
    "ok": {
+    "running": true,
+    "signin": true,
     "short": true
    },
-   "t": 1798015098687
+   "t": 1798016954714
   }
  },
  "built": {
-  "at": "2026-12-23T08:38:17Z",
+  "at": "2026-12-23T09:09:14Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "9907cf2a166cebec9d27611b8dffca9ed225a967",
-  "spec_sha256": "845038c474d079788d9ae80895a10ab0d8e7589bc036d32164bf250f730d3b8f",
+  "commit": "801abbe9ac4d45a253c9d60e32690b4901aa6b01",
+  "spec_sha256": "807a75270b1a9a2ded03418586fcdd8bd7f7d209585a5beb6fe656d0200bcae1",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -33,6 +35,7 @@
    "D-waiting",
    "L-ask-more",
    "D-rows",
+   "D-output",
    "D-command",
    "D-reasoning",
    "D-steps",
@@ -43,6 +46,7 @@
    "D-long-question",
    "D-startup",
    "D-small-cards",
+   "L-risk-now",
    "D-risk",
    "D-hand",
    "D-plan",
@@ -51,6 +55,8 @@
  },
  "carried": {
   "L-rest": [
+   "running",
+   "signin",
    "short"
   ]
  }

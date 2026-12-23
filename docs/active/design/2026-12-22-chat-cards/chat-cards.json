@@ -578,40 +578,124 @@
    "path": "Opening the row of steps",
    "headline": "How should each line in the opened list look?",
    "today": "Every step is its own bordered box, with the same icon at the front whatever it did.",
-   "problem": "You wanted the opened step to use the full width, the dividers to match the lines under popup titles, and results that look like the Failed label.",
-   "proposal": "Both now have all of that where it applies. Every result is a small label, and the app’s own fading line replaces the hard ones.",
+   "problem": "Lines straight on the bubble looked flat, and the opened command added too many boxes inside boxes.",
+   "proposal": "Every option now uses the white panel. An opened command is one box, with the error kept inside Full output as you asked. Each is shown in YouCoded and Golden Sunbreak.",
    "checked": "Photographed in the app with 32 steps.",
    "variants": [
     {
-     "id": "panel",
-     "label": "On a panel",
-     "summary": "All the lines share one panel, and the open step is shaded.",
+     "id": "boxes",
+     "label": "A box for each step",
+     "summary": "Slim separate rows with small gaps, like the Settings list. Opening one makes that row grow.",
      "pros": [
-      "Easiest to read over a busy wallpaper.",
-      "Matches the question and permission cards."
+      "Each step is clearly its own thing.",
+      "No box inside a box when opened."
      ],
      "cons": [
-      "The strongest block of color in the message."
+      "The most outlines on screen."
      ],
-     "picture": "pictures/v6-steps-linespanel.png",
+     "picture": "pictures/v7-steps-lineboxes.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "fade",
+     "label": "One panel, fading lines",
+     "summary": "A single panel with the app’s fading line between steps.",
+     "pros": [
+      "Tidy, and easy to follow across to the result."
+     ],
+     "cons": [
+      "Many lines when the list is long."
+     ],
+     "picture": "pictures/v7-steps-linefade.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "tiles",
+     "label": "One panel, colored icons",
+     "summary": "No lines or gray labels. Each icon sits in a small colored circle, and only a failure gets a label.",
+     "pros": [
+      "The calmest look.",
+      "Failures are the only thing that stands out.",
+      "Slightly larger text."
+     ],
+     "cons": [
+      "Fewer steps fit before you scroll."
+     ],
+     "picture": "pictures/v7-steps-linetiles.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "results",
-     "label": "Straight on the message, with fading lines",
-     "summary": "No panel. Only the opened step gets one, across the full width.",
+     "id": "two",
+     "label": "Two lines per step",
+     "summary": "The step, with its result in plain words underneath.",
      "pros": [
-      "Lighter, and the open step stands out more."
+      "Reads like sentences, with no codes such as +12 −4."
      ],
      "cons": [
-      "Small text sits directly on the bubble, so see-through themes are harder to read."
+      "About half as many steps fit."
      ],
-     "picture": "pictures/v6-steps-linesruled.png",
+     "picture": "pictures/v7-steps-linetwo.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You liked the panel, and asked for a cleaner version of the one with results at the right."
+   "reopened": "Neither version worked for you. You hated the flat purple on purple, and wanted more recombinations."
+  },
+  {
+   "id": "D-output",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Opening one command",
+   "headline": "How should an opened command and its output be styled?",
+   "today": "The command sits in a bordered box, with a second bordered box for the output and a third in red for errors.",
+   "problem": "You don’t love how commands and errors look yet.",
+   "proposal": "One box holds everything. These show Full output already opened, with the error lines tinted red.",
+   "checked": "Read from the app’s own code.",
+   "variants": [
+    {
+     "id": "soft",
+     "label": "Soft box in your theme’s colors",
+     "summary": "Numbered command on top, a fading line, then the output.",
+     "pros": [
+      "Blends with the rest of the chat.",
+      "You see command and output together."
+     ],
+     "cons": [
+      "Less obvious that it is code."
+     ],
+     "picture": "pictures/v7-steps-looksoft.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "dark",
+     "label": "Always a dark box",
+     "summary": "The same, on a dark background in every theme.",
+     "pros": [
+      "Clearly code, and red stands out well."
+     ],
+     "cons": [
+      "A heavy black block on light themes.",
+      "Nearly the same as the first on dark ones."
+     ],
+     "picture": "pictures/v7-steps-lookdark.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "tabs",
+     "label": "Two tabs",
+     "summary": "Command and Full output share one box, and you switch between them.",
+     "pros": [
+      "Shortest, even when both are long."
+     ],
+     "cons": [
+      "You never see both at once.",
+      "A failed step would need to open on output."
+     ],
+     "picture": "pictures/v7-steps-looktabs.png",
+     "shows": "proposed"
+    }
+   ]
   },
   {
    "id": "D-command",
@@ -667,7 +751,8 @@
      "picture": "pictures/v6-steps-cmdterminal.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "The error now sits inside Full output, tinted red so it is easy to find. Only the Failed label shows before you open it."
   },
   {
    "id": "D-reasoning",
@@ -1173,8 +1258,91 @@
   {
    "id": "P-rest",
    "page": "Other cards",
-   "intro": "Plans, handing work over, risky commands and the smaller cards, now built from the app’s own parts.",
+   "intro": "Risky commands, and two cards corrected from your notes.",
    "stage": "design"
+  },
+  {
+   "id": "L-risk-now",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When a command could do harm",
+   "headline": "The warning cards in the app today",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "plain",
+     "call": "Deleting, when it normally asks",
+     "why": "The ordinary card. It shows the command with no warning, though other work in progress is adding one.",
+     "picture": "pictures/now-plain.png",
+     "shows": "today",
+     "picture_name": "Deleting, when it normally asks"
+    },
+    {
+     "id": "delete",
+     "call": "Deleting, in Full auto",
+     "why": "Full auto skips most questions, but stops here. Pushing code, undoing saved work and formatting a drive look the same.",
+     "picture": "pictures/now-delete.png",
+     "shows": "today",
+     "picture_name": "Deleting, in Full auto"
+    },
+    {
+     "id": "admin",
+     "call": "Admin commands",
+     "why": "Always asks, in every mode. You then type your computer password.",
+     "picture": "pictures/now-admin.png",
+     "shows": "today",
+     "picture_name": "Admin commands"
+    },
+    {
+     "id": "secret",
+     "call": "Passwords and keys",
+     "why": "Always asks and can never be remembered. The same goes for deleting protected folders and changing safety settings.",
+     "picture": "pictures/now-secret.png",
+     "shows": "today",
+     "picture_name": "Passwords and keys"
+    },
+    {
+     "id": "outside",
+     "call": "Changing a file outside the project",
+     "why": "Full auto stops. You can allow it for the rest of the session.",
+     "picture": "pictures/now-outside.png",
+     "shows": "today",
+     "picture_name": "Changing a file outside the project"
+    },
+    {
+     "id": "loop",
+     "call": "Repeating itself",
+     "why": "Appears when the assistant keeps doing the same thing or reaches its step limit.",
+     "picture": "pictures/now-loop.png",
+     "shows": "today",
+     "picture_name": "Repeating itself"
+    },
+    {
+     "id": "always",
+     "call": "After pressing Always allow",
+     "why": "For risky commands, a second card confirms exactly what will be remembered. Here red means Always allow.",
+     "picture": "pictures/now-always.png",
+     "shows": "today",
+     "picture_name": "After pressing Always allow"
+    },
+    {
+     "id": "comments",
+     "call": "Comments on outside files",
+     "why": "Asks before reading or adding comments on a file outside the project.",
+     "picture": "pictures/now-comments.png",
+     "shows": "today",
+     "picture_name": "Comments on outside files"
+    },
+    {
+     "id": "money",
+     "call": "Something that costs money",
+     "why": "Shows the price before making a picture or sound.",
+     "picture": "pictures/now-money.png",
+     "shows": "today",
+     "picture_name": "Something that costs money"
+    }
+   ]
   },
   {
    "id": "D-risk",
@@ -1183,54 +1351,68 @@
    "path": "When a command could do harm",
    "headline": "How should risky commands stand out?",
    "today": "Deleting, pushing code, undoing work, admin commands and secret files each have their own warning. In Full auto, the card says “Stopped before…” with colored words.",
-   "problem": "My last drawing ignored those cards, and left the buttons floating in empty space.",
-   "proposal": "Keep every one of those warnings, and all the times Full auto stops. No and Yes fill the row. Always allow appears only where it does today, with its second warning.",
+   "problem": "Nine cards share almost the same job, but look different and use different button words. Some put the reason in colored text.",
+   "proposal": "One design for every card in the list at the end of this page. The reasons and rules stay the same. Each picture shows a normal request, then a Full auto stop, in two themes.",
    "checked": "Read from the app’s own code. It has five kinds of risky command, plus separate stops for secret files and safety settings.",
    "variants": [
     {
-     "id": "notice",
-     "label": "A red notice above the buttons",
-     "summary": "A normal card, with the reason in the app’s red notice box.",
+     "id": "tile",
+     "label": "A warning icon by the title",
+     "summary": "A red warning icon beside the title, with the reason underneath. The rest is a normal card.",
      "pros": [
-      "The reason is the last thing you read before choosing.",
-      "Room for a full sentence."
+      "Clear without being loud.",
+      "Reason and title read together."
      ],
      "cons": [
-      "One line taller."
+      "The icon is the only strong signal."
      ],
-     "picture": "pictures/v6-more-risknotice.png",
+     "picture": "pictures/v7-more-risktile.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "label",
-     "label": "A red label by the title",
-     "summary": "The same card, with a few words in a red label at the top right.",
+     "id": "band",
+     "label": "A red heading",
+     "summary": "The title and reason sit in a tinted band at the top.",
      "pros": [
-      "Smallest."
+      "Impossible to miss.",
+      "The buttons stay on a plain background."
      ],
      "cons": [
-      "Easy to miss.",
-      "No room to say why Full auto stopped."
+      "Heavier if you see it often."
      ],
-     "picture": "pictures/v6-more-riskpill.png",
+     "picture": "pictures/v7-more-riskband.png",
      "shows": "proposed"
     },
     {
-     "id": "tint",
-     "label": "The whole card tinted",
-     "summary": "Everything sits in a red box, title and buttons included.",
+     "id": "block",
+     "label": "The command itself tinted",
+     "summary": "The reason is attached under the command, in one red box.",
      "pros": [
-      "Impossible to confuse with a normal request."
+      "Points at exactly what is risky."
      ],
      "cons": [
-      "The red No button blends into it.",
-      "Heavy if you see it often."
+      "Some of these cards have no command to attach it to."
      ],
-     "picture": "pictures/v6-more-risktint.png",
+     "picture": "pictures/v7-more-riskblock.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "action",
+     "label": "A red button that says it",
+     "summary": "Yes becomes the action, such as “Delete files”. No is plain.",
+     "pros": [
+      "You can’t press it without reading what it does."
+     ],
+     "cons": [
+      "Breaks your green Yes and red No, so red would mean go ahead here."
+     ],
+     "picture": "pictures/v7-more-riskaction.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "reopened": "You ruled out the red strip above the buttons, didn’t love the other two, and asked to see what exists now.",
+   "reframed": "A list at the end of this page shows today’s real cards and what sets each one off. These four new designs would cover all of them."
   },
   {
    "id": "D-hand",
@@ -1317,16 +1499,30 @@
    ],
    "picture": "pictures/v6-more-planmenu.png",
    "caption": "What Yes opens",
-   "shows": "proposed"
+   "shows": "proposed",
+   "resolved": "The plan now scrolls inside a white box that stays still, and “Open full size” is removed. The corrected card is below."
   },
   {
    "id": "L-rest",
    "words": true,
    "surface": "Chat cards",
    "path": "Other cards",
-   "headline": "Do these smaller cards look right now?",
+   "headline": "Do these two corrected cards look right?",
    "gallery": true,
    "calls": [
+    {
+     "id": "planbox",
+     "call": "Approving a plan",
+     "why": "The white box stays still, and the plan scrolls inside it, fading right at the box’s own edges.",
+     "picture": "pictures/v7-more-planbox.png",
+     "shows": "proposed",
+     "picture_name": "Approving a plan",
+     "more": {
+      "today": "The plan is a separate message above the buttons.",
+      "problem": "In the last drawing the box itself faded away at the bottom. “Open full size” would have opened the plan in a large window, but the card never said so.",
+      "change": "The box keeps its shape and only the text fades. “Open full size” is gone, since scrolling does the job."
+     }
+    },
     {
      "id": "running",
      "call": "A step still running",
@@ -1343,14 +1539,14 @@
     {
      "id": "saidno",
      "call": "After you say no",
-     "why": "A small “You said no” label. Opened, it shows what was asked and anything you wrote back.",
-     "picture": "pictures/v6-more-saidno2.png",
+     "why": "A red “Permission denied” label, matching Failed. Opened, it shows what was asked and anything you wrote back.",
+     "picture": "pictures/v7-more-denied.png",
      "shows": "proposed",
      "picture_name": "After you say no",
      "more": {
       "today": "After a No, the row can say “Ran a command” and “FAILED”, although nothing ran. Other work in progress is already fixing part of this.",
       "problem": "It looks as if something broke, when it only did what you asked.",
-      "change": "It uses the app’s stopped icon and label, never red and never “Failed”. It is shown closed, then opened."
+      "change": "The label changed from a gray “You said no” to the red one you asked for."
      }
     },
     {
@@ -1380,8 +1576,7 @@
      }
     }
    ],
-   "reopened": "You asked about plans, handing work over and risky commands, and wanted the rest refined.",
-   "reframed": "Plans, handing work over and risky commands are now their own questions above, with real content. The smaller cards use the app’s own spinner, labels and lines."
+   "reopened": "You wanted “Permission denied” in red, and the plan to scroll inside its white box."
   }
  ],
  "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",
