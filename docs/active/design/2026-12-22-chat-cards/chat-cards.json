@@ -702,49 +702,51 @@
    "words": true,
    "surface": "Chat cards",
    "path": "Opening one step",
-   "headline": "Does an opened step look right now?",
+   "headline": "Is this the step box you approved, with only the output line changed?",
    "gallery": true,
    "calls": [
     {
      "id": "closed",
      "call": "Output, closed",
-     "why": "It reads as the next line of the command, with a small arrow where the number would be.",
-     "picture": "pictures/v8-steps-outrow.png",
+     "why": "The box you approved, with one difference: output is now the last line of the command.",
+     "picture": "pictures/v9-steps-outplain.png",
      "shows": "proposed",
      "picture_name": "Output, closed",
      "more": {
       "today": "Output sits in its own box with its own heading.",
-      "problem": "The last drawing still made it a separate section, with a line above it.",
-      "change": "No dividing line, heading or label. The step’s box simply grows, with the soft color you picked behind the command."
+      "problem": "The last drawing colored the lower half, which nobody asked for and which cut the box in two.",
+      "change": "The box is one color again. The only line is the short fading one from the drawing you approved."
      }
     },
     {
      "id": "open",
      "call": "Output, open",
-     "why": "What it printed continues underneath in the same style, with the error tinted red.",
-     "picture": "pictures/v8-steps-outrowopen.png",
+     "why": "What it printed continues underneath, with the error tinted red.",
+     "picture": "pictures/v9-steps-outplainopen.png",
      "shows": "proposed",
      "picture_name": "Output, open",
      "more": {
       "today": "A failed command repeats its long text in a red box.",
       "problem": "The error should stay tucked away until you want it.",
-      "change": "Long output will scroll inside this area, so one step can’t fill the chat."
+      "change": "The box is one color again, matching the closed one."
      }
     },
     {
      "id": "phone",
      "call": "Output on a phone",
      "why": "The same layout. Long lines wrap underneath.",
-     "picture": "pictures/v8-steps-outrowopen-phone.png",
+     "picture": "pictures/v9-steps-outplainopen-phone.png",
      "shows": "proposed",
      "picture_name": "Output on a phone",
      "more": {
       "today": "The same boxes, squeezed.",
       "problem": "Commands are often wider than a phone.",
-      "change": "Nothing scrolls sideways."
+      "change": "The box is one color again, matching the closed one."
      }
     }
-   ]
+   ],
+   "reopened": "The last drawing added a hard line across every opened step, and no longer matched what you approved.",
+   "reframed": "I had colored the lower half to match your soft box choice, and that color change made the line. The box is now one color, as you approved."
   },
   {
    "id": "D-command",
@@ -1307,7 +1309,7 @@
   {
    "id": "P-rest",
    "page": "Other cards",
-   "intro": "Dangerous commands, and things that cost money.",
+   "intro": "The warning icon, and the last cards that had no new design.",
    "stage": "design"
   },
   {
@@ -1463,7 +1465,164 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "You liked the red heading and last time’s designs best, wanted a smaller icon, and wanted to see them beside the normal card."
+   "resolved": "The whole card is tinted red. The reason now starts at the card’s left edge, under the icon, and the icon is centered on the title. New icons are below."
+  },
+  {
+   "id": "D-icon",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When a command could do harm",
+   "headline": "Which warning icon fits the app best?",
+   "today": "The app has no warning icon. Its status icons, like the tick and the question mark, are a thin round outline with a slightly bolder mark inside.",
+   "problem": "My triangle had sharp corners and one line thickness, so it looked borrowed from another app.",
+   "proposal": "All three are redrawn with the thin outline and bolder mark the app already uses. The left alignment you asked for is in every picture.",
+   "checked": "Read from the app’s own icon file.",
+   "variants": [
+    {
+     "id": "triangle",
+     "label": "Rounded triangle",
+     "summary": "The usual warning shape, with soft corners.",
+     "pros": [
+      "Everyone knows it means careful.",
+      "Not mistaken for any other icon in the app."
+     ],
+     "cons": [
+      "The only pointed icon among round ones."
+     ],
+     "picture": "pictures/v9-more-icontriangle.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "circle",
+     "label": "Circle",
+     "summary": "The same ring as the app’s tick and question mark, with an exclamation mark.",
+     "pros": [
+      "The closest match to the existing icons."
+     ],
+     "cons": [
+      "Reads more like information than a warning.",
+      "Easy to confuse with the question mark."
+     ],
+     "picture": "pictures/v9-more-iconcircle.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "shield",
+     "label": "Shield",
+     "summary": "A shield with an exclamation mark.",
+     "pros": [
+      "Suggests that YouCoded stopped to protect you."
+     ],
+     "cons": [
+      "On a phone, the permission button under the message box also uses a shield.",
+      "The mark is small inside it."
+     ],
+     "picture": "pictures/v9-more-iconshield.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-last",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Special cards",
+   "headline": "Do the last special cards look right?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "confirm",
+     "call": "Always allowing something dangerous",
+     "why": "A second check, saying what will be remembered and what won’t.",
+     "picture": "pictures/v9-more-lastconfirm.png",
+     "shows": "proposed",
+     "picture_name": "Always allowing something dangerous",
+     "more": {
+      "today": "The buttons are a green “Nevermind, allow once” and a red “Always allow”.",
+      "problem": "Red means No everywhere else.",
+      "change": "Red card, same facts. Always allow is blue, as on every other card. Admin commands keep their three choices of how much to allow."
+     }
+    },
+    {
+     "id": "outside",
+     "call": "Changing a file outside the project",
+     "why": "Red, because Full auto stopped for it. It also shows the change itself.",
+     "picture": "pictures/v9-more-lastoutside.png",
+     "shows": "proposed",
+     "picture_name": "Changing a file outside the project",
+     "more": {
+      "today": "Orange words and three buttons. The change is hidden until you open the card.",
+      "problem": "You can’t see what you are agreeing to.",
+      "change": "The change is on the card."
+     }
+    },
+    {
+     "id": "password",
+     "call": "Your computer password",
+     "why": "Red, with the exact command above the password box.",
+     "picture": "pictures/v9-more-lastpassword.png",
+     "shows": "proposed",
+     "picture_name": "Your computer password",
+     "more": {
+      "today": "A small form under the running command.",
+      "problem": "It looks nothing like the other cards.",
+      "change": "Same words and field. A wrong password still says how many tries are left."
+     }
+    },
+    {
+     "id": "loop",
+     "call": "Repeating itself",
+     "why": "A normal card, because nothing is at risk.",
+     "picture": "pictures/v9-more-lastloop.png",
+     "shows": "proposed",
+     "picture_name": "Repeating itself",
+     "more": {
+      "today": "Orange words, with Continue and Deny.",
+      "problem": "It looks as serious as deleting files.",
+      "change": "A plain question with Yes and No. Reaching the step limit looks the same."
+     }
+    },
+    {
+     "id": "site",
+     "call": "Visiting a website",
+     "why": "A normal card with the full address.",
+     "picture": "pictures/v9-more-lastsite.png",
+     "shows": "proposed",
+     "picture_name": "Visiting a website",
+     "more": {
+      "today": "The website’s name, with the explanation in small print under the buttons.",
+      "problem": "The full address is not on the card.",
+      "change": "The address and what each button covers now sit together."
+     }
+    },
+    {
+     "id": "comments",
+     "call": "Comments on an outside file",
+     "why": "A normal card with the reason in the panel.",
+     "picture": "pictures/v9-more-lastcomments.png",
+     "shows": "proposed",
+     "picture_name": "Comments on an outside file",
+     "more": {
+      "today": "One long line of small print under the buttons.",
+      "problem": "Easy to skip.",
+      "change": "Two short lines above the buttons. Word and Excel files also say that comments are saved inside the file."
+     }
+    },
+    {
+     "id": "limit",
+     "call": "Spending limit reached",
+     "why": "Laid out like the money card you picked.",
+     "picture": "pictures/v9-more-lastlimit.png",
+     "shows": "proposed",
+     "picture_name": "Spending limit reached",
+     "more": {
+      "today": "A sentence, two buttons and a menu for the new limit.",
+      "problem": "The menu sits after the buttons it affects.",
+      "change": "You choose the new limit first, then continue or stop."
+     }
+    }
+   ]
   },
   {
    "id": "D-money",
