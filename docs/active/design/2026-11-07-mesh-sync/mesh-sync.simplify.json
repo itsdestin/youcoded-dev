@@ -756,7 +756,8 @@
      "the list of names",
      "the new device’s yes button"
     ]
-   }
+   },
+   "resolved": "Built with your words, one device per line. See “Your words, built in” below."
   },
   {
    "id": "Q-14",
@@ -802,7 +803,8 @@
     "new": [
      "the words"
     ]
-   }
+   },
+   "resolved": "Built as a window with the names, saying “paired”. See the row below."
   },
   {
    "id": "L-2",
@@ -832,6 +834,37 @@
      "id": "stolen",
      "call": "Know this: remove a stolen laptop soon",
      "why": "Until you do, it counts as yours and could take another of your devices with it. You’d pair that one again."
+    }
+   ],
+   "resolved": "Your wording is in, with 90 days, which is what the app uses. The other three rows stand."
+  },
+  {
+   "id": "L-6",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Your words, built in.",
+   "calls": [
+    {
+     "id": "pair",
+     "call": "Pairing: your words, on both screens",
+     "why": "I added “the other device” only if the app cannot name it. Making it send the name is still to build.",
+     "visual": true,
+     "picture": "images-simplify/r4-pair.png"
+    },
+    {
+     "id": "paired",
+     "call": "A device that follows shows this window",
+     "why": "Title and first sentence are mine. “Done” closes it.",
+     "visual": true,
+     "picture": "images-simplify/r4-paired.png"
+    },
+    {
+     "id": "away",
+     "call": "Away more than 90 days: your wording",
+     "why": "I added “This phone was” or “This computer was” to start the sentence. The app cannot yet tell this case apart; still to build.",
+     "visual": true,
+     "picture": "images-simplify/r4-away.png"
     }
    ]
   },
@@ -884,7 +917,8 @@
     "new": [
      "the switch and its words"
     ]
-   }
+   },
+   "resolved": "Placed under the devices with your title and words. The deleted-at-once sentence was not true, so it is corrected."
   },
   {
    "id": "Q-16",
@@ -930,7 +964,31 @@
     "new": [
      "the switch and its words"
     ]
-   }
+   },
+   "resolved": "Rewritten: a plain name and one line. See the row below."
+  },
+  {
+   "id": "L-7",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change anything you like.",
+   "calls": [
+    {
+     "id": "cache",
+     "call": "Cloud caching: under your devices",
+     "why": "On a computer you scroll to reach it. Turning it off leaves what is already waiting until it is delivered or expires.",
+     "visual": true,
+     "picture": "images-simplify/r4-devices.png"
+    },
+    {
+     "id": "old",
+     "call": "“Save old chats in full”",
+     "why": "Under This device, computers only, on for the super-host and off elsewhere. 10 GB was measured on your computer.",
+     "visual": true,
+     "picture": "images-simplify/r4-devices.png"
+    }
+   ]
   },
   {
    "id": "P-13",
@@ -982,7 +1040,8 @@
     "new": [
      "the words"
     ]
-   }
+   },
+   "resolved": "Redrawn: the app fixes or offers the fix where it can. See the rows below."
   },
   {
    "id": "Q-18",
@@ -990,45 +1049,47 @@
    "visual": true,
    "surface": "Devices and chats",
    "path": "New screens",
-   "headline": "How should you find a chat’s second version?",
-   "today": "The second version is kept, with no way to see it.",
-   "problem": "You asked for a small way to read it.",
-   "proposal": "A “Read it” button.",
+   "headline": "Which button should open a chat’s second version?",
+   "today": "A second version is kept, with no way to see it.",
+   "problem": "You need to find it without reading a sentence on every chat.",
+   "proposal": "A small button on that chat in Resume. It opens a popup with one sentence and “Read it”.",
    "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
    "options": [
     {
-     "id": "card",
-     "label": "In Resume",
-     "picture": "images-simplify/ver-card.png",
+     "id": "words",
+     "label": "“2 versions”",
+     "picture": "images-simplify/r4-ver-line.png",
      "pros": [
-      "Quiet: seen only when you go looking."
+      "Says what it is, on a phone too."
      ],
      "cons": [
-      "You may never notice it."
+      "That one chat’s card is a little taller."
      ],
      "recommended": true
     },
     {
-     "id": "strip",
-     "label": "In the chat",
-     "picture": "images-simplify/ver-strip.png",
+     "id": "icon",
+     "label": "Corner icon",
+     "picture": "images-simplify/r4-ver-icon.png",
      "pros": [
-      "You learn of it straight away."
+      "Sits with the tag and tick buttons, where you marked."
      ],
      "cons": [
-      "Sits above your message box every time."
+      "An icon alone may not say “second version”, above all on a phone."
      ]
     }
    ],
    "reuse": {
     "from": [
-     "the Resume list card",
-     "the strip above the message box"
+     "Resume chat cards",
+     "the small one-button popups"
     ],
     "new": [
-     "the line and button"
+     "the button",
+     "the popup"
     ]
-   }
+   },
+   "reopened": "You asked for a button that makes sense, with a small popup."
   },
   {
    "id": "L-3",
@@ -1052,9 +1113,93 @@
    ]
   },
   {
+   "id": "L-8",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "What happens for each reason a moved chat won’t start.",
+   "calls": [
+    {
+     "id": "signin",
+     "call": "Claude signed out: a Sign in button",
+     "why": "After you sign in, the chat starts by itself. The app also checks this before moving.",
+     "visual": true,
+     "picture": "images-simplify/r4-fail-signin.png"
+    },
+    {
+     "id": "arriving",
+     "call": "Chat still downloading: nothing to press",
+     "why": "It starts by itself when the download ends.",
+     "visual": true,
+     "picture": "images-simplify/r4-fail-arriving.png"
+    },
+    {
+     "id": "unknown",
+     "call": "Cause unknown: Try again or Send back",
+     "why": "Also covers an out-of-date Claude Code, which the app can’t detect. Today the app sends the chat back by itself instead.",
+     "visual": true,
+     "picture": "images-simplify/r4-fail-unknown.png"
+    },
+    {
+     "id": "install",
+     "call": "Claude Code missing: an Install button",
+     "why": "Checked before the move. The button exists today."
+    },
+    {
+     "id": "folder",
+     "call": "Project folder missing: copy it here, or chat without files",
+     "why": "Checked before the move. Both choices exist today."
+    },
+    {
+     "id": "model",
+     "call": "Model not set up here: a button to choose another",
+     "why": "Checked before the move. Exists for Claude chats; new for other models."
+    },
+    {
+     "id": "busy",
+     "call": "Other device still replying: the move waits, then happens",
+     "why": "New. Today it refuses and you try again."
+    },
+    {
+     "id": "checking",
+     "call": "Devices still comparing the chat: the app retries itself",
+     "why": "New. Today you try again."
+    },
+    {
+     "id": "off",
+     "call": "Other device off or silent: “Continue here”",
+     "why": "Exists today."
+    },
+    {
+     "id": "space",
+     "call": "No room, or chat too big: it says so and does not move",
+     "why": "No button: the app has no safe way to free space for you."
+    },
+    {
+     "id": "limit",
+     "call": "Usage limit or no internet: the chat still starts",
+     "why": "Claude shows its own message in the chat. The app adds nothing."
+    },
+    {
+     "id": "popup",
+     "call": "The second-version popup, then the chat, read only",
+     "why": "Closes with the ✕.",
+     "visual": true,
+     "picture": "images-simplify/r4-ver-pop.png"
+    },
+    {
+     "id": "read",
+     "call": "After “Read it”",
+     "why": "You cannot type in it.",
+     "visual": true,
+     "picture": "images-simplify/r4-ver-read.png"
+    }
+   ]
+  },
+  {
    "id": "P-14",
-   "page": "Two bits of wording",
-   "intro": "The setup screen, and adding a project.",
+   "page": "Adding a project",
+   "intro": "The window that asks before a folder moves.",
    "stage": "design"
   },
   {
@@ -1102,7 +1247,8 @@
     ]
    },
    "picture": "images-simplify/sync-today.png",
-   "caption": "Today"
+   "caption": "Today",
+   "resolved": "Rewritten short, with only the two folder paths bold. See the row below."
   },
   {
    "id": "L-4",
@@ -1127,6 +1273,174 @@
      "id": "phone",
      "call": "Phones get no “keep old helpers’ work” switch",
      "why": "A phone downloads it when you open the chat."
+    }
+   ],
+   "resolved": "The “stays on one device” line is gone. Antigravity syncing is being planned separately. The other two rows stand."
+  },
+  {
+   "id": "L-9",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change anything you like.",
+   "calls": [
+    {
+     "id": "move",
+     "call": "Move files window: rewritten",
+     "why": "Only the two folder paths are bold. The line about Sync being off is gone for paired devices.",
+     "visual": true,
+     "picture": "images-simplify/r4-move.png"
+    }
+   ]
+  },
+  {
+   "id": "P-15",
+   "page": "What isn’t syncing",
+   "stage": "design",
+   "intro": "One list of everything that did not reach your other devices."
+  },
+  {
+   "id": "Q-20",
+   "words": true,
+   "visual": true,
+   "surface": "Sync",
+   "path": "New screens",
+   "headline": "Where should the list live?",
+   "today": "Some chats in Resume get a “Sync problem” mark, on computers only. Your Personal folder and Pages are never mentioned.",
+   "problem": "There is no one place to see everything that is stuck.",
+   "proposal": "One list, on computer and phone.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up files.",
+   "options": [
+    {
+     "id": "backup",
+     "label": "In Backup & sync",
+     "picture": "images-simplify/r4-ns-backup.png",
+     "pros": [
+      "One place for sync. The mark opens it."
+     ],
+     "cons": [
+      "Pushes the backup settings down when the list is long."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "own",
+     "label": "Own window",
+     "picture": "images-simplify/r4-ns-own.png",
+     "pros": [
+      "Only the list."
+     ],
+     "cons": [
+      "Nothing in Settings leads to it; only the marks do."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Settings → Backup & sync",
+     "the “Sync problems” window"
+    ],
+    "new": [
+     "two groups",
+     "file names",
+     "the buttons"
+    ]
+   }
+  },
+  {
+   "id": "Q-21",
+   "words": true,
+   "visual": true,
+   "surface": "Sync",
+   "path": "New screens",
+   "headline": "How should the files be listed?",
+   "today": "Ten files become one sentence, with no names.",
+   "problem": "You can’t tell which files.",
+   "proposal": "Name every file.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up files.",
+   "options": [
+    {
+     "id": "grouped",
+     "label": "By reason",
+     "picture": "images-simplify/r4-ns-own.png",
+     "pros": [
+      "Shorter: one line per reason and folder."
+     ],
+     "cons": [
+      "One button covers several files."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "flat",
+     "label": "One per file",
+     "picture": "images-simplify/r4-ns-flat.png",
+     "pros": [
+      "Each file stands alone."
+     ],
+     "cons": [
+      "Long, and the reason repeats."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "settings rows",
+     "the “Sync problems” cards"
+    ],
+    "new": [
+     "file names"
+    ]
+   }
+  },
+  {
+   "id": "L-5",
+   "words": true,
+   "surface": "Sync",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "mark",
+     "call": "A project shows two small buttons when something is stuck",
+     "why": "“Needs you” in amber, and a plain one for what stays here. Each opens the list. Green “Synced” stays.",
+     "visual": true,
+     "picture": "images-simplify/r4-ns-project.png"
+    },
+    {
+     "id": "title",
+     "call": "Backup & sync says “Some things need you”, in amber",
+     "why": "It no longer says “All synced” while something is stuck."
+    },
+    {
+     "id": "needs",
+     "call": "What counts as “Needs you”",
+     "why": "Too large, no room, folder missing, sync stopped, a big deletion on hold, an unsafe update refused, histories that don’t match."
+    },
+    {
+     "id": "quiet",
+     "call": "What stays quiet",
+     "why": "Shortcuts, folders left out, files waiting on those, names Windows can’t use, second copies."
+    },
+    {
+     "id": "buttons",
+     "call": "Buttons only where they work",
+     "why": "Open folder (not on a phone), Set up again, Try again. Otherwise none."
+    },
+    {
+     "id": "why",
+     "call": "No guessed reasons",
+     "why": "If the app does not know why, it says only that the project needs a look."
+    },
+    {
+     "id": "keys",
+     "call": "Password and key files get one line",
+     "why": "They are never listed one by one."
+    },
+    {
+     "id": "remote",
+     "call": "The list also shows in a remote browser",
+     "why": "Today it shows only in the computer’s own window."
     }
    ]
   }
