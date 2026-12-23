@@ -33,6 +33,16 @@ no action by type (`tests/error-state.test.tsx`), and its buttons sit in one fix
 Try again last, at the right-hand end. The button reads "Try again", never "Retry" (Destin,
 error-notices-1#EN-Q1, 2026-10-12).
 
+### "It didn't work" is never an expected state (Destin, 2026-12-22)
+
+"offering a "didn't start" message to a user as though that's something we expected but didnt actually fix is just bad practice". When something can fail, in this order:
+1. **Find out why it can happen and fix that**, so the state never exists.
+2. **Resolve it without asking** (retry, wait, sign in and carry on, fetch what is missing).
+3. **A known cause a person must solve:** say it, with the one button that solves it.
+4. **Anything left is a fault in our app:** `<ErrorState>` with Report bug, never a calm notice.
+
+The same goes for lists of problems: a screen that says "Needs you" without saying what to do, or names a state nobody can change, is not a design. Remove the cause first.
+
 ### What an error looks like
 
 `<ErrorState>` draws the design guide's notice box (the shared `Callout`, danger tone): a

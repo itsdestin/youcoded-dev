@@ -47,8 +47,8 @@ No signed contract: the walkthroughs replace it. Depth: `scripts/ui-review/deck/
 - **Decided on drawings, early, never in words:** layout, placement, the path between screens, how parts interact.
 - **Listed as rows:** defaults and phone layout first, then failure states, sizes, order, speed. Unsure: list it.
 - **Wording:** last, on real screens (early only if he asks, on a mockup).
+- **His quoted words are used exactly**, typos aside; never shortened or improved. Untrue or too long: show them unchanged and say so; he edits (2026-12-22).
 - **Never shown:** code organisation, libraries, a reviewer's raw report. Tests added or removed ARE shown, plainly.
-
 
 ## Reuse the app's own parts
 **Invariant:** per screen, adopt every existing part that could do the job and record what is reused and new behind each design's (i), never in chat.
