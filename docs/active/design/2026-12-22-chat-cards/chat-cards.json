@@ -13,7 +13,8 @@
  "retired": {
   "Q-exact": "The wording made no sense without context. Asked again from scratch as a choice between drawings: what should you see before you press Yes?",
   "Q-words": "It was not explained enough. Asked again with what other apps do, and drawings of each choice: who writes the line that says what happened?",
-  "Q-answers": "It was not clear what was being asked. Asked again as a choice between drawings: which buttons should every permission card have?"
+  "Q-answers": "It was not clear what was being asked. Asked again as a choice between drawings: which buttons should every permission card have?",
+  "L-menus": "The startup menus are now drawn in the new look, so the list of today’s menus is no longer needed."
  },
  "steps": [
   {
@@ -343,58 +344,103 @@
    "words": true,
    "surface": "Chat cards",
    "path": "In any chat",
-   "headline": "Which buttons should every permission card have?",
+   "headline": "How should the assistant ask for permission?",
    "today": "Most cards say Yes, Always allow, No. Others say Run it and Deny, or Approve and Decline, sometimes in another order. If you press Always allow and change your mind, the only ways on are “allow once” or “always”; No is gone.",
    "problem": "You have to re-read the buttons each time. And when you press No, the assistant is not told why, so you type a separate message.",
-   "proposal": "Use one set of buttons everywhere, always with a way back. Claude Code, Hermes and Codex also let you say what to do instead of a plain No.",
+   "proposal": "Every version uses the new look: a plain question, the real change or command, then your answer. Choose where the answers go. All of them always keep a No.",
    "checked": "Read in the app’s code and photographed. Whether every kind of chat can receive your reason is not tested yet.",
    "picture": "pictures/today-media.png",
    "shows": "today",
    "caption": "Today: one of the cards with different button names",
    "variants": [
     {
-     "id": "reason",
-     "label": "Three buttons, No can explain",
-     "summary": "Yes, Always allow, No. Pressing No opens an optional box: “What should it do instead?”",
+     "id": "foot",
+     "label": "Buttons at the bottom",
+     "summary": "Yes and No at the right, the longer-lasting choice at the left. Pressing No lets you say why.",
      "pros": [
-      "One press to say yes.",
-      "No can steer the assistant without a second message."
+      "Shortest card in the chat.",
+      "Works like the app’s other windows."
      ],
      "cons": [
-      "Saying No takes two presses.",
-      "May not work in every kind of chat."
+      "Saying what to do instead takes one more press."
      ],
-     "picture": "pictures/new-buttons-reason.png",
+     "picture": "pictures/look-ask-foot.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "rows",
+     "label": "List of answers",
+     "summary": "Each answer is a full-width row you can press, or pick with a number key. The last row is a box to type in. Closest to Claude Code.",
+     "pros": [
+      "Every answer is a full sentence, so nothing is ambiguous.",
+      "You can redirect the assistant right there."
+     ],
+     "cons": [
+      "Taller; two requests can fill the chat."
+     ],
+     "picture": "pictures/look-ask-rows.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "plain",
-     "label": "Three buttons, plain No",
-     "summary": "The same three buttons. Pressing No simply refuses.",
+     "id": "dock",
+     "label": "In place of the message box",
+     "summary": "The request takes over the message box until you answer. The chat above stays clean, and several requests come one at a time.",
      "pros": [
-      "Simplest and fastest."
+      "Always in the same place, and never scrolls away.",
+      "Typing a different instruction feels natural."
      ],
      "cons": [
-      "You still type a message to explain."
+      "You cannot send a normal message until you answer.",
+      "Biggest change from today."
      ],
-     "picture": "pictures/new-buttons-plain.png",
+     "picture": "pictures/look-ask-dock.png",
      "shows": "proposed"
+    }
+   ],
+   "reopened": "You were open to the first or third, or something between, but wanted the whole look redone.",
+   "reframed": "Buttons, code and the bubble are all redesigned. The card is now one surface, code has color, and only one button is filled."
+  },
+  {
+   "id": "L-fits",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "The whole window, the dark theme, and a phone",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "window",
+     "call": "In the whole window",
+     "why": "The pictures above are cropped so you can read them. This shows how much of the window they take up.",
+     "picture": "pictures/look-window.png",
+     "shows": "proposed",
+     "picture_name": "Whole window"
     },
     {
-     "id": "menu",
-     "label": "One main button with a menu",
-     "summary": "No and Yes, with the longer-lasting choices in a menu. Similar to Copilot, Codex and OpenCode’s desktop app.",
-     "pros": [
-      "Calmest look.",
-      "Harder to press Always by accident."
-     ],
-     "cons": [
-      "Always allow takes an extra press.",
-      "People may not notice the menu."
-     ],
-     "picture": "pictures/new-buttons-menu.png",
-     "shows": "proposed"
+     "id": "night",
+     "call": "Dark theme",
+     "why": "The colors come from the theme, so every theme gets its own version.",
+     "picture": "pictures/look-night.png",
+     "shows": "proposed",
+     "picture_name": "Dark theme"
+    },
+    {
+     "id": "phone",
+     "call": "On a phone, list of answers",
+     "why": "Rows are already full width, so nothing moves.",
+     "picture": "pictures/look-phone.png",
+     "shows": "proposed",
+     "picture_name": "List on a phone"
+    },
+    {
+     "id": "dockphone",
+     "call": "On a phone, in place of the message box",
+     "why": "Buttons stack, with Yes on top.",
+     "picture": "pictures/look-dock-phone.png",
+     "shows": "proposed",
+     "picture_name": "Message box on a phone"
     }
    ]
   },
@@ -412,7 +458,7 @@
    "headline": "How should finished work look?",
    "today": "When the assistant finishes several actions, the chat folds them into one line, such as “Edited a file and ran a command”. Opening it shows a stack of boxes, often with more boxes inside.",
    "problem": "The line does not say which file or what the result was. Opening it can be more confusing than helpful.",
-   "proposal": "Choose a shape. Each drawing shows the same work: read files, searched, changed one file, and ran tests that failed.",
+   "proposal": "Choose a shape. Each picture shows the same work: read files, searched, changed one file, and ran tests that failed.",
    "checked": "Photographed in the practice copy of the app.",
    "picture": "pictures/steps.png",
    "shows": "today",
@@ -420,48 +466,50 @@
    "variants": [
     {
      "id": "line",
-     "label": "One line, opens to a list",
-     "summary": "Keeps the one-line summary you chose in September, now naming the file and result. Opens to a plain list.",
+     "label": "One line that opens",
+     "summary": "Closed, it names the file and the result (bottom message). Opened, it is a plain list, with the failed output shown (top message).",
      "pros": [
-      "Takes the least room.",
-      "Closest to today, so little to relearn."
+      "Keeps the chat short.",
+      "Keeps the one-line summary you chose in September."
      ],
      "cons": [
-      "Details stay hidden until you open it."
+      "You press once to see the steps."
      ],
-     "picture": "pictures/new-steps-line.png",
+     "picture": "pictures/look-steps-line.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "timeline",
-     "label": "Always-visible list",
-     "summary": "Recent steps stay visible, joined by a line. Older ones fold away.",
+     "id": "rail",
+     "label": "Steps you can follow",
+     "summary": "Every step stays visible down the side of the message, in the order it happened.",
      "pros": [
-      "You can follow along without pressing anything."
+      "You always see what it did, and what it is doing now."
      ],
      "cons": [
-      "Long tasks take a lot of room.",
-      "Replaces the one-line summary you chose."
+      "Long tasks get long, so older steps would need to fold.",
+      "Replaces the one-line summary."
      ],
-     "picture": "pictures/new-steps-timeline.png",
+     "picture": "pictures/look-steps-rail.png",
      "shows": "proposed"
     },
     {
      "id": "results",
      "label": "Results first",
-     "summary": "Changed files and failures get their own rows with a button. Reading and searching shrink to one quiet line.",
+     "summary": "Changed files and problems get their own rows with a button. Reading and searching shrink to one small line.",
      "pros": [
-      "Shows what matters most, with the next action beside it."
+      "What you care about is one press away."
      ],
      "cons": [
-      "Several changed files make a tall card.",
-      "Replaces the one-line summary you chose."
+      "Many changed files make a tall message.",
+      "Replaces the one-line summary."
      ],
-     "picture": "pictures/new-steps-results.png",
+     "picture": "pictures/look-steps-results.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "reopened": "You asked whether the pictures were throwaway mockups or the real plan, and said they were bad.",
+   "reframed": "The last ones were rough sketches. These are built in the app’s real chat window, and the one you choose is what I would build."
   },
   {
    "id": "D-words",
@@ -520,7 +568,8 @@
      "picture": "pictures/new-words-ai.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Done: the “In the assistant’s words” line is gone from every design."
   },
   {
    "id": "P-questions",
@@ -532,102 +581,83 @@
    "words": true,
    "surface": "Chat cards",
    "path": "In any chat",
-   "id": "L-menus",
-   "headline": "Claude Code menus YouCoded turns into cards",
-   "context": true,
-   "calls": [
-    {
-     "id": "theme",
-     "call": "Choosing colors",
-     "why": "Seven similar buttons in a row, using Claude Code’s own names.",
-     "picture": "pictures/today-theme.png",
-     "shows": "today",
-     "picture_name": "Choosing colors"
-    },
-    {
-     "id": "trust",
-     "call": "Trust this folder",
-     "why": "Already redesigned: names the folder and explains the risk. I would keep its content and match the new look.",
-     "picture": "pictures/today-trust.png",
-     "shows": "today",
-     "picture_name": "Trust this folder"
-    },
-    {
-     "id": "rest",
-     "call": "The others",
-     "why": "Signing in, security notes, skipping permissions, a new connected tool, outside instructions, resuming, usage limit, auto mode, flagged messages, and messages from another chat."
-    },
-    {
-     "id": "gap",
-     "call": "One it cannot show",
-     "why": "When a project brings two or more new connected tools at once, you must answer in the terminal view."
-    }
-   ]
-  },
-  {
-   "words": true,
-   "surface": "Chat cards",
-   "path": "In any chat",
    "id": "D-question",
    "headline": "How should you answer a question?",
    "today": "The assistant can ask you to choose, for example a wall color. All its questions appear in one tall card, and nothing is sent until you press Submit. Claude Code’s startup menus use a different card: a row of buttons.",
    "problem": "Two designs do the same job. Several questions make a very tall card, and the startup buttons are hard to compare.",
-   "proposal": "Use one design for both. Each drawing shows a question from the assistant, then Claude Code’s color menu.",
+   "proposal": "The assistant wants to know two things about a room. Choose how you answer.",
    "checked": "Photographed in the practice copy of the app.",
    "picture": "pictures/questions.png",
    "shows": "today",
    "caption": "Two questions from the assistant today",
    "variants": [
     {
-     "id": "tap",
-     "label": "Press to answer",
-     "summary": "Each choice is a full-width button. Pressing one sends it.",
+     "id": "rows",
+     "label": "List of answers",
+     "summary": "One question at a time. Press a row to answer, or type your own in the last one. Matches the list version of the permission card.",
      "pros": [
-      "Fastest: one press.",
-      "Easy on a phone."
+      "One press per question.",
+      "One pattern to learn for permissions and questions."
      ],
      "cons": [
-      "A wrong press is sent at once.",
-      "Choosing several answers still needs a Send button."
+      "You see the second question only after the first."
      ],
-     "picture": "pictures/new-question-tap.png",
-     "shows": "proposed"
-    },
-    {
-     "id": "steps",
-     "label": "One question at a time",
-     "summary": "Choose, then press Next. Several questions become short steps.",
-     "pros": [
-      "You can change your mind before sending.",
-      "Never a very tall card."
-     ],
-     "cons": [
-      "One extra press for each question."
-     ],
-     "picture": "pictures/new-question-steps.png",
+     "picture": "pictures/look-question-rows.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "tiles",
-     "label": "Side by side",
-     "summary": "Choices sit next to each other as tiles, then you press Send.",
+     "id": "sheet",
+     "label": "All on one card",
+     "summary": "Every question at once, each in its own group, sent together.",
      "pros": [
-      "Shortest card.",
-      "Easy to compare short choices."
+      "See everything before you answer.",
+      "Change your mind freely."
      ],
      "cons": [
-      "Long choices do not fit well.",
-      "Must stack on a phone."
+      "Gets tall with many questions.",
+      "Always needs a final press to send."
      ],
-     "picture": "pictures/new-question-tiles.png",
+     "picture": "pictures/look-question-sheet.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "dock",
+     "label": "In place of the message box",
+     "summary": "Choices sit side by side where you normally type. Matches the message-box version of the permission card.",
+     "pros": [
+      "Always in the same place.",
+      "Typing your own answer feels natural."
+     ],
+     "cons": [
+      "Long choices need more height.",
+      "You cannot send a normal message until you answer or skip."
+     ],
+     "picture": "pictures/look-question-dock.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "reopened": "You said all three were terrible.",
+   "reframed": "Started over. These use the same new look as the permission cards, in the real chat window."
+  },
+  {
+   "id": "D-startup",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When Claude Code starts",
+   "headline": "Should Claude Code’s startup menus look like this?",
+   "today": "When Claude Code starts for the first time, it asks things like “which colors?” and “do you trust this folder?”. YouCoded shows these as cards. The color one is seven similar buttons in a row.",
+   "problem": "The color names mean little without seeing them, and these cards look unlike the rest of the chat.",
+   "proposal": "Give them the same new look. Colors become small previews, with the five rarer choices behind “More choices”. The other startup menus would follow the same pattern.",
+   "checked": "Read in the app’s code and photographed.",
+   "picture": "pictures/look-startup.png",
+   "shows": "proposed",
+   "caption": "Two startup menus in the new look"
   }
  ],
- "not_the_app": "Other AI apps' own screens, and rough drawings made in the practice copy of YouCoded, beside real pictures of YouCoded today.",
+ "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",
  "notes_handled": {
-  "P-rules": "Rewrote all three unclear questions from scratch. Each now says what the card is, shows it today, shows what other apps do, and lets you choose between drawings."
+  "P-rules": "Rewrote all three unclear questions from scratch. Each now says what the card is, shows it today, shows what other apps do, and lets you choose between drawings.",
+  "P-questions": "Threw the old drawings away and started over from the app's own design guide, your theme and the other apps' screens. Everything new is built in the real chat window."
  }
 }
