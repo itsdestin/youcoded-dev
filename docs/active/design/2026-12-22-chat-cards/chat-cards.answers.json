@@ -1,18 +1,14 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T19:32:52.599Z",
+ "started": "2026-12-23T21:23:43.657Z",
  "submitted": null,
  "cur": 0,
  "answers": {
   "A-steps": {
    "ok": {
-    "rows": true,
-    "reason": true,
-    "spinner": true,
-    "denied": true,
     "read": true
    },
-   "t": 1798054372639
+   "t": 1798061023695
   },
   "A-behind": {
    "ok": {
@@ -23,7 +19,7 @@
     "answer": true
    },
    "v": "yes",
-   "t": 1798054372639
+   "t": 1798061023695
   },
   "A-choices": {
    "ok": {
@@ -36,14 +32,14 @@
     "raw": true,
     "old": true
    },
-   "t": 1798054372639
+   "t": 1798061023695
   }
  },
  "built": {
-  "at": "2026-12-23T19:32:52Z",
+  "at": "2026-12-23T21:23:43Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "bc6b8bc777c802af7c005a62932c79b14f55c0bb",
-  "spec_sha256": "17205d0cbe5e565342e7e1bce14e2f0db9051b0378b261b38cb3f2d0782eef2d",
+  "commit": "5950af96b3648c0be8eda5837854c8d0c514b534",
+  "spec_sha256": "cf9be7e8b95e333c312452cb44ac74d73937ce0f7f1a15326ecab4ae8ddbc92a",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -93,6 +89,7 @@
    "A-titles",
    "A-check",
    "A-stop",
+   "A-long",
    "A-ask",
    "A-steps",
    "A-quest",
@@ -106,10 +103,6 @@
  },
  "carried": {
   "A-steps": [
-   "rows",
-   "reason",
-   "spinner",
-   "denied",
    "read"
   ],
   "A-behind": [

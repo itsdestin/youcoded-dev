@@ -2366,8 +2366,8 @@
   },
   {
    "id": "P-a-pick",
-   "page": "Four looks to pick",
-   "intro": "All four are only about how it looks and reads.",
+   "page": "Two looks to pick, one to check",
+   "intro": "All three are only about how it looks and reads.",
    "stage": "after"
   },
   {
@@ -2375,60 +2375,17 @@
    "words": true,
    "surface": "Chat cards",
    "path": "Under a finished reply",
-   "headline": "What should the one-line summary of several steps say?",
-   "today": "When the assistant takes several steps, they fold into one line. The line counts them by type.",
-   "problem": "You want it to say something more useful, and to stay short on very long jobs.",
-   "proposal": "The failed notice is gone, whichever you pick. Each picture shows, from the top: a short job, a longer one, one with more than 100 steps, and one still running.",
+   "headline": "Is this how the card under a reply should work?",
+   "today": "Mostly, yes: the steps after a message already shared one card. But when the assistant stopped to reason, the next steps started a second card with no message above it. That’s the split you saw.",
+   "problem": "One reply could turn into two or three cards.",
+   "proposal": "Every step now stays in one card under the last message, reasoning included. A new card starts only when the assistant writes a new message. The line uses your pick: what it got done.",
    "checked": "Read in the app’s code and photographed.",
-   "late": "You asked for ideas that hold up on long jobs.",
-   "picture": "pictures/line2-C.png",
+   "late": "You asked whether it already worked this way.",
+   "picture": "pictures/line3.png",
    "shows": "built",
-   "caption": "Now, with the failed notice removed",
-   "variants": [
-    {
-     "id": "did",
-     "label": "What it got done",
-     "summary": "Names the results: files edited, tests run, code pushed.",
-     "pros": [
-      "Tells you what happened without opening it.",
-      "A long job stays one line: “tested 22 times”."
-     ],
-     "cons": [
-      "The app has to recognize a command to name it. The rest still count as “ran 4 commands”."
-     ],
-     "picture": "pictures/line2-A.png",
-     "shows": "proposed",
-     "recommended": true
-    },
-    {
-     "id": "time",
-     "label": "Time first",
-     "summary": "How long it worked, then how many files changed.",
-     "pros": [
-      "The same short shape for 2 steps or 200.",
-      "While it runs, you see how long it has been going."
-     ],
-     "cons": [
-      "A job with no file changes says only how long it took."
-     ],
-     "picture": "pictures/line2-B.png",
-     "shows": "proposed"
-    },
-    {
-     "id": "now",
-     "label": "Leave it as it is",
-     "summary": "Today’s counts, without the failed notice.",
-     "pros": [
-      "Nothing new to get used to."
-     ],
-     "cons": [
-      "“Ran 96 commands (+17 more)” doesn’t say what any of it was for."
-     ],
-     "picture": "pictures/line2-C.png",
-     "shows": "built"
-    }
-   ],
-   "reopened": "You turned down all four ideas and asked for the failed notice to go."
+   "caption": "The same chat now: 12 steps, one card",
+   "reopened": "You picked what it got done, and asked why one reply showed as several cards.",
+   "reframed": "It answers your question, and shows the same chat after the fix."
   },
   {
    "id": "A-titles",
@@ -2488,7 +2445,8 @@
      "picture": "pictures/plain-C.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Built as drawn. One line reads differently: “Run cwebp on each .png in photos”, because the app can’t tell that they are photos."
   },
   {
    "id": "A-check",
@@ -2548,8 +2506,7 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "You said to leave how it works alone and work on the screen.",
-   "reframed": "It explains what the check is and asks only how its card should look."
+   "resolved": "Kept as it was built. How the check works is unchanged."
   },
   {
    "id": "A-stop",
@@ -2557,55 +2514,104 @@
    "surface": "Chat cards",
    "path": "Full auto",
    "headline": "How should a step look when the check blocked it?",
-   "today": "When the check is sure a step is a bad idea, it blocks it and the assistant carries on without it. You aren’t asked. The step stays in the chat, labeled “Blocked”.",
-   "problem": "You hadn’t seen this one either.",
-   "proposal": "The label stays. Pick where the reason goes.",
+   "today": "When Full auto’s check is sure a step is a bad idea, it blocks it and the assistant carries on without it. You aren’t asked. The step stays in the chat, labeled “Blocked”, and you open it to read why.",
+   "problem": "You turned down all three earlier drawings.",
+   "proposal": "Three new ones. Each picture shows a blocked step on its own, then one inside a list.",
    "checked": "Read in the app’s code and photographed.",
-   "late": "It belongs with the card above.",
+   "late": "It belongs with the red card you just picked.",
    "picture": "pictures/stop-A.png",
    "shows": "built",
    "caption": "Now, opened",
    "variants": [
     {
-     "id": "plain",
-     "label": "A sentence inside",
-     "summary": "Open the step to read what happened and why.",
+     "id": "redstep",
+     "label": "A small red card",
+     "summary": "The step turns red, with the reason under its title.",
      "pros": [
-      "Says in full that it didn’t run."
+      "Matches the red card you picked for the same check.",
+      "You see what was blocked and why without opening it."
      ],
      "cons": [
-      "Repeats what the label already says."
+      "It stays red in the chat, though nothing is left to do."
      ],
-     "picture": "pictures/stop-A.png",
-     "shows": "built"
-    },
-    {
-     "id": "red",
-     "label": "A red line inside",
-     "summary": "The reason gets the same red line as an error.",
-     "pros": [
-      "Matches how a failed step looks.",
-      "Shorter."
-     ],
-     "cons": [
-      "You still have to open it to see why."
-     ],
-     "picture": "pictures/stop-B.png",
+     "picture": "pictures/stop2-D.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "row",
-     "label": "On the row itself",
-     "summary": "A short reason beside the title, without opening it.",
+     "id": "under",
+     "label": "Reason under the title",
+     "summary": "The same, without the red. Only the label is colored.",
      "pros": [
-      "You see why right away."
+      "Calmer.",
+      "The reason still shows without opening it."
      ],
      "cons": [
-      "Long reasons get cut off, especially on a phone."
+      "Easier to miss."
      ],
-     "picture": "pictures/stop-C.png",
+     "picture": "pictures/stop2-E.png",
      "shows": "proposed"
+    },
+    {
+     "id": "labelonly",
+     "label": "Just the label",
+     "summary": "It says “Blocked by Full auto”. Opening it shows only the command.",
+     "pros": [
+      "The simplest. Works like “Permission denied”."
+     ],
+     "cons": [
+      "The reason isn’t shown. You’d have to ask the assistant."
+     ],
+     "picture": "pictures/stop2-F.png",
+     "shows": "proposed"
+    }
+   ],
+   "reopened": "You chose none of the first three."
+  },
+  {
+   "id": "A-long",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks to run a long command",
+   "headline": "Should every long command get the list of steps?",
+   "today": "The list you picked is built. It appears when a long command comes with no description, about 7 in 100.",
+   "problem": "The other 93 come with a description, which becomes the title. Below it, a long one still shows as raw code, even when part of it deletes something.",
+   "proposal": "Use the same list for any command with two or more parts. A command with one part keeps showing as it is.",
+   "checked": "Read in the app’s code and photographed.",
+   "late": "You said raw commands are a bad idea for people who don’t code.",
+   "picture": "pictures/built-list.png",
+   "shows": "built",
+   "caption": "Built: a long command with no description",
+   "variants": [
+    {
+     "id": "all",
+     "label": "Yes, use the list",
+     "summary": "The assistant’s title, then the steps. “Show the command” opens the real thing.",
+     "pros": [
+      "Anyone can read it.",
+      "The part that deletes something stands out."
+     ],
+     "cons": [
+      "The card is taller.",
+      "The real command is one press away."
+     ],
+     "picture": "pictures/long-A.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "code",
+     "label": "No, keep the command",
+     "summary": "The assistant’s title, then the command itself.",
+     "pros": [
+      "You see exactly what runs."
+     ],
+     "cons": [
+      "Hard to read if you don’t code.",
+      "The delete is buried in the middle."
+     ],
+     "picture": "pictures/long-B.png",
+     "shows": "built"
     }
    ]
   },
@@ -2833,8 +2839,7 @@
      "from": "W-steps/read"
     }
    ],
-   "gallery": true,
-   "reopened": "The opened step missed your drawing, and I had restyled the single step."
+   "gallery": true
   },
   {
    "id": "A-quest",
@@ -3319,7 +3324,7 @@
     {
      "id": "full",
      "call": "The app’s full set of tests.",
-     "why": "The last full run passed except for one mistake in a test, now fixed. I’ll run it all again once you’ve picked the looks. Android wasn’t built.",
+     "why": "The last full run passed except for one mistake in a test, now fixed. I’ll run it all again once these looks are settled. Android wasn’t built.",
      "result": "unclear",
      "from": "W-checks/full"
     },
