@@ -50,3 +50,14 @@ Checked in docs, public code and screenshots, not by using the apps. Third-party
 - All of them put the command on the approval card; Codex and Hermes can shorten it, and Hermes asks only about flagged commands.
 - "No, and say what to do instead" exists in Claude Code, Codex (extension) and Hermes (terminal).
 - None was found describing a command from its own reading of it: they show the model's description or the command.
+
+## Cards already changing on `session/polish-campaign`
+
+Reported by the session running that branch; its landed list and the presence of the main files were checked, the behavior was not run.
+
+- **Build from that branch, or from master once it has merged.** It changed about 15 of the card files this redesign touches, and it will not restyle cards further.
+- Keep: a permission card always shows the real command even when the assistant wrote a description, and deletes say so plainly.
+- **"Always allow" with Claude Code:** it offers no remembered rule for file edits, only "accept edits for this chat". The Always allow menu must therefore list only what each assistant really offers; a Claude Code file edit would read "Allow edits in this chat", with no menu.
+- Cards the new look must also cover: outside agents (Codex, OpenCode, Hermes), a drafted automation, a plan with "What to change?", hiring a specialist, "This reply didn't finish", "Continue when it resets", and the spending pause.
+- Enter presses the focused button on a card, never the highlighted one behind it.
+- Open: a No in a local-model chat still reads "Ran a command … FAILED". The answered look should say the user declined.
