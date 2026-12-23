@@ -75,3 +75,6 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 ## To point out in the walkthrough
 - "(Not Available)" (approved on the talk-only-offer deck, B-1 and C-1) also shows with the Mesh off, replacing "Project folder not on this device" on the Resume card and in the floating buddy's Resume list.
 - "Restore from backup" is hidden while the Mesh is off.
+- Switching branches in a synced project that is also a git repository changes the files on the other devices too (files the branch lacks go to their trash).
+- The older GitHub sync now also uploads a person's own folder called "Leases" (it used to be skipped by mistake).
+- Attached files (any kind, up to 25 MB each) are copied to the person's other devices with the chat.
