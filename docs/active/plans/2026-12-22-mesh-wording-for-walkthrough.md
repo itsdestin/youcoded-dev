@@ -51,3 +51,10 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Super-host setup in a terminal (placeholder words): "Did the other device show 47 29? Type yes:" and "Cancelled."
 - Test builds from before and after this change cannot pair with each other.
 - Folders of a person's own called Leases, Devices, Tags, Handoffs or Conversations now sync and back up (told to Destin in chat).
+
+## Added 2026-12-22 (night): from catching up with the cleaned-up app, and joining two groups
+
+- Asking to Clear a chat twice: the main app's way is kept (the second is refused with "Clear is already running"; if a Clear can't be confirmed, later messages send normally). The Mesh branch used to join the two, and pause later messages until you decided.
+- Pairing two groups: the other devices follow by themselves. Messages still to draw: devices that joined; devices that will also be removed; pair again (left out, or silent for more than 90 days); devices a removed one had invited.
+- New device's number screen reads "Check that the other device shows this number."
+- "Continue here" on a device that was offline beats newer work elsewhere: being rethought; a question for Destin if a safe rule exists.
