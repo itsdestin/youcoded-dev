@@ -1718,7 +1718,8 @@
       "A nearly empty screen, and one more step to close it."
      ]
     }
-   ]
+   ],
+   "resolved": "You picked the usual file screen, with the close button at the top right."
   },
   {
    "id": "Q-50",
@@ -1757,7 +1758,8 @@
      ],
      "recommended": true
     }
-   ]
+   ],
+   "resolved": "Redrawn on the page “The Synced box”."
   },
   {
    "id": "Q-51",
@@ -1773,7 +1775,8 @@
    "picture": "images-bigfiles-3/synced-states.png",
    "shows": "proposed",
    "yes": "Looks right",
-   "no": "Change something"
+   "no": "Change something",
+   "resolved": "Redrawn on the page “The Synced box”."
   },
   {
    "id": "Q-52",
@@ -1802,6 +1805,154 @@
      "id": "wait",
      "call": "Copy path and comments wait until the file is here",
      "why": "With no extra screen, there is nowhere to reach them."
+    }
+   ]
+  },
+  {
+   "id": "P-15",
+   "page": "The Synced box",
+   "stage": "design",
+   "intro": "Small real buttons, nothing repeated. Phone first, computer below."
+  },
+  {
+   "id": "Q-54",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "The box behind “Synced”",
+   "visual": true,
+   "today": "The status again, a sentence, a dividing line and two wide buttons.",
+   "problem": "You wanted something between this box and a menu.",
+   "proposal": "The app’s own two buttons, side by side, in a small box.",
+   "checked": "Read in the app code on 2026-12-23; new boxes are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: small box",
+     "picture": "images-synced/deck-box-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Smallest box. The usual button is filled, on the right."
+     ],
+     "cons": [
+      "“Stop syncing” sits close to “Sync now”."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: two equal buttons",
+     "picture": "images-synced/deck-box-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Both buttons are big and even."
+     ],
+     "cons": [
+      "Wider, and neither looks like the usual choice."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-synced/deck-box-today.png",
+     "shows": "today",
+     "pros": [
+      "Says what syncing does."
+     ],
+     "cons": [
+      "Says “Synced” twice and is much bigger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-55",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Its other states",
+   "visual": true,
+   "today": "The same large box, with a different sentence in each.",
+   "problem": "Each needs to be as short as the main one.",
+   "proposal": "A failure is the app’s red notice with Try again. The others are one line.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds.",
+   "picture": "images-synced/deck-states.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change"
+  },
+  {
+   "id": "Q-56",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "The check before “Stop syncing”. Right as it is? Click any words to change them.",
+   "screen": "images-synced/words/confirm.html"
+  },
+  {
+   "id": "Q-57",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Our other words, gathered on one card. Click any to change them.",
+   "screen": "images-synced/words/words.html"
+  },
+  {
+   "id": "L-12",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Two things that change. Change either.",
+   "calls": [
+    {
+     "id": "offstop",
+     "call": "With sync off in Settings, the box has no “Stop syncing”",
+     "why": "Turn sync on first to stop one project."
+    },
+    {
+     "id": "twice",
+     "call": "A second failure in a row adds Report bug and Diagnose",
+     "why": "The first shows Try again only, when the cause is unknown.",
+     "visual": true,
+     "picture": "images-synced/deck-failed2.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "Q-58",
+   "late": "It came up with downloading big files: what a file on the phone is good for.",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "A Download button in the Android app?",
+   "today": "The app used by itself can’t save a file to the phone’s Downloads. A file it can’t show, such as a zip, is a dead end.",
+   "problem": "You can get a big file onto the phone and still not use it.",
+   "proposal": "Add Download, saving to the phone’s Downloads folder.",
+   "checked": "Read in the app code on 2026-12-23: the button shows only when connected to a computer.",
+   "options": [
+    {
+     "id": "add",
+     "label": "Add the button",
+     "summary": "Download saves the file to the phone’s Downloads.",
+     "pros": [
+      "Any file can be used in other apps."
+     ],
+     "cons": [
+      "Small addition; needs a try on a real phone."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "summary": "No change.",
+     "pros": [
+      "Nothing new to test."
+     ],
+     "cons": [
+      "Files it can’t show stay a dead end."
+     ]
     }
    ]
   }
