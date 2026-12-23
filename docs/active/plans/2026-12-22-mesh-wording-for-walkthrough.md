@@ -82,3 +82,4 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Words used only when a device's name or the free space isn't known, not yet approved: "Waiting", "This carries on by itself.", "Not enough room."
 - Text in popups now takes the theme's colour everywhere (golden-sunbreak was unreadable; dark and midnight change slightly).
 - Android app: Download button; messages "Saving <name> to this device…", "Saved to Downloads/<name>", "Couldn't download <name>."
+- A big file that a second drive refuses for good (for example over 4 GB on an older stick format) shows "Waiting" and "This carries on by itself.", which is not true then: ask for a better sentence in the wording pass.
