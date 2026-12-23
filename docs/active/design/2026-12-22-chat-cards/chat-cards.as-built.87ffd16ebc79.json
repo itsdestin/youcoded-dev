@@ -1,0 +1,278 @@
+{
+ "title": "Chat cards redesign",
+ "key": "chat-cards",
+ "out": "chat-cards.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "understanding",
+ "rounds_before": 0,
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "retired": {},
+ "steps": [
+  {
+   "id": "P-found",
+   "page": "What I found",
+   "intro": "Mark what holds and what does not. The redesign builds on this page.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-steps",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Most cards tell you that something happened, not what.",
+   "changed": "About 8 in 10 of your recent Claude Code actions are commands. Only 28% come with a plain description, and nearly all are too long for the closed card.",
+   "notice": "You see \"Ran a command\" and a cut-off line of code. In a test, 61% of those commands were only looking at things.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-ask",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "An approval can hide the thing you are approving.",
+   "changed": "If the assistant wrote a description, the closed card shows that instead of the real command. For a file change it shows the old text, not the new.",
+   "notice": "It also says \"Running a command\" while nothing has run. Antigravity chats already show the whole command.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-always",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "\"Always allow\" has no way back, and the same answer means different things.",
+   "changed": "After pressing it you can only allow once or always allow; No is gone. The button also turns from blue to red.",
+   "notice": "Yes covers one command, but a whole chat for a website. Button names and order change from card to card.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-raw",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Many cards open into raw code.",
+   "changed": "Messages to helpers, checking or stopping background work, browser steps, comments, Pages and every connected service have no designed opened view.",
+   "notice": "Opening one shows the computer's own notes instead of something you can read.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-keep",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "The one-line summary for grouped steps stays.",
+   "changed": "You chose it in September: name the first two kinds of work, always count, end with failures.",
+   "notice": "I improve what feeds that line and what opens under it, not the rule itself.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-rules",
+   "page": "Scope and rules",
+   "intro": "Four decisions that shape the drawings. How it looks comes next, as pictures.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-scope",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Which cards should this redesign cover?",
+   "today": "The chat draws steps, approvals, questions and plans, and notices such as errors or a lost sign-in.",
+   "problem": "They were built at different times, so they do not look or behave like one family.",
+   "proposal": "Pick everything that belongs in this piece of work. Anything left out stays as it is.",
+   "checked": "Read in the app's code and photographed today.",
+   "options": [
+    {
+     "id": "steps",
+     "label": "Finished and running steps",
+     "summary": "Commands, files, searches, web, helpers, connected services."
+    },
+    {
+     "id": "asks",
+     "label": "Approvals",
+     "summary": "Commands, edits, websites, spending, admin password."
+    },
+    {
+     "id": "questions",
+     "label": "Questions and plans",
+     "summary": "Choices the assistant asks you to make."
+    },
+    {
+     "id": "notices",
+     "label": "Notices and errors",
+     "summary": "Already has its own work item; including it makes this noticeably bigger."
+    }
+   ],
+   "pick": "several"
+  },
+  {
+   "id": "Q-exact",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "What must an approval always show without a click?",
+   "today": "Most approvals show a short title. The real command or file change is one click away.",
+   "problem": "You can say yes to something you have not seen.",
+   "proposal": "Make this a fixed rule that every drawing has to follow.",
+   "checked": "Read in the code for all three chat types; seen in pictures for two.",
+   "options": [
+    {
+     "id": "both",
+     "label": "Plain sentence and the exact thing",
+     "pros": [
+      "You know what it means and can check it.",
+      "Same rule in every chat type."
+     ],
+     "cons": [
+      "Taller cards. Long ones scroll inside the card."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "risky",
+     "label": "Exact thing only when risky",
+     "pros": [
+      "Everyday approvals stay short."
+     ],
+     "cons": [
+      "Relies on the app judging risk correctly."
+     ]
+    },
+    {
+     "id": "click",
+     "label": "Plain sentence, exact on click",
+     "pros": [
+      "Shortest cards."
+     ],
+     "cons": [
+      "Keeps today's gap: you may approve unseen."
+     ]
+    }
+   ],
+   "picture": "pictures/ask-edit.png",
+   "shows": "today",
+   "caption": "A file change today"
+  },
+  {
+   "id": "Q-words",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Where should a command's plain sentence come from?",
+   "today": "The card uses the assistant's own description, or the raw command when there is none.",
+   "problem": "72% of sampled commands had no description, and a description can be wrong.",
+   "proposal": "Let the app read the command itself, and always keep the real command available.",
+   "checked": "Counted in about 22,000 of your commands; the reading test covered about 8,000.",
+   "options": [
+    {
+     "id": "app",
+     "label": "App first, then assistant",
+     "pros": [
+      "Free, instant and works offline.",
+      "Assistant's words are marked as its own."
+     ],
+     "cons": [
+      "Unusual commands still show the assistant's words or the raw command."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "only",
+     "label": "App only",
+     "pros": [
+      "Never repeats a wrong claim."
+     ],
+     "cons": [
+      "More cards fall back to raw commands: about 1 in 5 in the test."
+     ]
+    },
+    {
+     "id": "ai",
+     "label": "Ask an AI model",
+     "pros": [
+      "Can describe almost anything."
+     ],
+     "cons": [
+      "Costs money or slows each step, and can be wrong."
+     ]
+    }
+   ],
+   "picture": "pictures/steps.png",
+   "shows": "today",
+   "caption": "Finished steps today"
+  },
+  {
+   "id": "Q-answers",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Which answers should every approval offer?",
+   "today": "Most have Yes, Always allow and No. Some say Run it and Deny, or Approve and Decline.",
+   "problem": "You must re-read the buttons each time, and No cannot say why.",
+   "proposal": "Use one set of answers, in one order, on every card. What each saved permission covers does not change.",
+   "checked": "Read in the code. Telling the assistant why is not yet tested in every chat type.",
+   "options": [
+    {
+     "id": "reason",
+     "label": "Same set, plus a reason",
+     "pros": [
+      "Always the same order, with a Back step.",
+      "No can say what to do instead."
+     ],
+     "cons": [
+      "One more thing on the card.",
+      "May not work in every chat type."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "same",
+     "label": "Same set, no reason",
+     "pros": [
+      "Consistent and simple."
+     ],
+     "cons": [
+      "You still type a message to explain a No."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep today's buttons",
+     "pros": [
+      "Nothing to relearn."
+     ],
+     "cons": [
+      "Keeps the mixed names, order and missing Back."
+     ]
+    }
+   ],
+   "picture": "pictures/always-allow.png",
+   "shows": "today",
+   "caption": "After pressing Always allow today"
+  },
+  {
+   "id": "Q-picture",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "In any chat",
+   "headline": "Is there a look or an app you want these cards to feel like?",
+   "today": "Cards are outlined boxes inside the message bubble, often several boxes deep.",
+   "problem": "I can draw several directions, but you may already have one in mind.",
+   "proposal": "Describe it or paste a picture. Skip this and I will draw different directions for you to pick from.",
+   "checked": "Photographed today in one theme.",
+   "answer": "words",
+   "prompt": "Anything you picture, or leave empty",
+   "picture": "pictures/questions.png",
+   "shows": "today",
+   "caption": "A question card today"
+  }
+ ]
+}
