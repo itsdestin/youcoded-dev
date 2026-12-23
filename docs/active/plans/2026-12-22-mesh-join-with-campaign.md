@@ -31,3 +31,8 @@ The triage session asks Destin about Skip permissions on a never-unlocked comput
 - File screens: new `FileVersionsDialog`, `UnreadableFile`, `PartialFileBanner`, `PageFileChooser`; changed `FilesTab`, `RemoteFileCard`, `ImportFileDialog`, `OfficeFileList`. Ours adds the large-file states and `AttachedFileViewer`; reuse theirs where they do the same job.
 - The look of the file screens is being redesigned in the "Remote browser file access limits" session; check its drawings before building the large-file states.
 - Dependency updates (mammoth, domutils, unzipper, hono, css-what, vite, tar) are on the campaign branch.
+
+## Limit-reset wait ("Continue when it resets")
+The feature lives on the polish branches (`desktop/src/main/limit-resume.ts`), not on the Mesh branches. At the join:
+- the wait (its reset time) travels with a move and is re-armed on the new device;
+- after a takeover the old device cancels it, or it sends "continue" into its stale copy when the limit resets.

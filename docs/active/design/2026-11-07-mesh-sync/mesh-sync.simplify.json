@@ -1955,6 +1955,297 @@
      ]
     }
    ]
+  },
+  {
+   "id": "P-16",
+   "page": "Messages that weren't sent",
+   "stage": "design",
+   "intro": "Another device took the chat over while messages were still waiting here. They never left this device, so the other one shows nothing."
+  },
+  {
+   "id": "Q-59",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat taken over by another device",
+   "headline": "How the waiting messages look here",
+   "visual": true,
+   "today": "They show as “Paused”, with pencil, bin and send arrow.",
+   "problem": "“Paused” doesn’t say they never went. You chose the words “Send here” and “Discard” earlier. “Your buttons” has them. “One word” uses neither: the send arrow and bin do those jobs.",
+   "proposal": "Say “Not sent”. Pick how much else changes.",
+   "checked": "Read in the app code on 2026-12-23. Posed with made-up messages, not a real takeover.",
+   "variants": [
+    {
+     "id": "c",
+     "label": "One word",
+     "picture": "images-last-open/deck-unsent-c.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing new to learn, and you can still edit.",
+      "One line each on a phone."
+     ],
+     "cons": [
+      "Drops your words “Send here” and “Discard”.",
+      "A phone cuts long messages short."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "a",
+     "label": "Your buttons",
+     "picture": "images-last-open/deck-unsent-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Has your words “Send here” and “Discard”."
+     ],
+     "cons": [
+      "No editing. Discard loses the words.",
+      "Two lines each on a phone."
+     ]
+    },
+    {
+     "id": "b",
+     "label": "One box",
+     "picture": "images-last-open/deck-unsent-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Tidiest with several messages.",
+      "Has your two words."
+     ],
+     "cons": [
+      "All or nothing: you can’t keep just one.",
+      "No editing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-17",
+   "page": "Models in a chat on another device",
+   "stage": "design",
+   "intro": "The chat runs on the Laptop. You are watching it from here."
+  },
+  {
+   "id": "Q-60",
+   "words": true,
+   "surface": "Chat",
+   "path": "The model button, built-in assistant chats",
+   "headline": "Which models the list shows",
+   "visual": true,
+   "today": "It lists this device’s models.",
+   "problem": "The other device refuses a model it doesn’t have.",
+   "proposal": "List the models of the device running the chat.",
+   "checked": "Read in the app code on 2026-12-23; model names are made up.",
+   "variants": [
+    {
+     "id": "host",
+     "label": "Laptop’s models",
+     "picture": "images-last-open/deck-models-host.png",
+     "shows": "proposed",
+     "pros": [
+      "Every model listed can be picked."
+     ],
+     "cons": [
+      "Your favourites and “add providers” aren’t there."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-last-open/deck-models-today.png",
+     "shows": "today",
+     "pros": [
+      "Your favourites stay on top."
+     ],
+     "cons": [
+      "Some picks are refused."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-61",
+   "words": true,
+   "surface": "Chat",
+   "path": "The model button, when that device is off",
+   "headline": "When the Laptop is off",
+   "visual": true,
+   "today": "The list opens with this device’s models, though nothing can change.",
+   "problem": "It offers choices that can’t work.",
+   "proposal": "Dim the model button. The line above the message box already says why.",
+   "checked": "Read in the app code on 2026-12-23.",
+   "variants": [
+    {
+     "id": "b",
+     "label": "Dimmed button",
+     "picture": "images-last-open/deck-off-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing opens, nothing said twice."
+     ],
+     "cons": [
+      "A dimmed button gives no reason when tapped."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "a",
+     "label": "Small note",
+     "picture": "images-last-open/deck-off-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Tapping it answers you."
+     ],
+     "cons": [
+      "Says “Laptop is offline.” a second time."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-18",
+   "page": "Joining: the words",
+   "stage": "design",
+   "intro": "Three changes. Type your own words in any box. Your sentence about unifying paired devices stays as it is."
+  },
+  {
+   "id": "Q-62",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The instruction beside the code",
+   "today": "“On the new device, open YouCoded, go to Settings, then Devices, then Join. Scan this code.”",
+   "problem": "No button is called just “Join”. It reads “Join your devices”, or “Join another set of devices” once a device has others.",
+   "proposal": "“…then Devices, then the Join button. Scan this code.” Right for both, and the smallest change, though it doesn’t give the button’s full name.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: On the new device, open YouCoded, go to Settings, then Devices, then the Join button. Scan this code.",
+   "picture": "images-last-open/deck-join-how.png",
+   "shows": "proposed",
+   "visual": true
+  },
+  {
+   "id": "Q-63",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The line above the two counts",
+   "today": "“Both sides already hold chats and projects. Combining puts them together. Nothing is deleted.”",
+   "problem": "The title and the two counts already say the first two sentences.",
+   "proposal": "“Nothing is deleted.” Read at a glance, but no longer says in words that both get everything.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: Nothing is deleted.",
+   "picture": "images-last-open/deck-join-combine.png",
+   "shows": "proposed",
+   "visual": true
+  },
+  {
+   "id": "Q-64",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The title while the adding device waits",
+   "today": "“Join your devices”, although you started at “Add a device”.",
+   "problem": "The title changes halfway, as if you were somewhere else.",
+   "proposal": "“Add a device” from start to end: one name for one task, though the two devices then show different titles.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: Add a device",
+   "picture": "images-last-open/deck-join-title.png",
+   "shows": "proposed",
+   "visual": true
+  },
+  {
+   "id": "P-19",
+   "page": "How these work",
+   "stage": "design",
+   "intro": "Each row is my suggestion. Change any."
+  },
+  {
+   "id": "L-13",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "What you would notice",
+   "headline": "Five things that happen across devices",
+   "calls": [
+    {
+     "id": "limit",
+     "call": "“Continue when it resets” moves with a chat, and stops on a device the chat was taken from",
+     "why": "You see the same waiting line on the new device.",
+     "more": {
+      "today": "That feature isn’t in this version yet. As written, moving a chat cancels the wait without saying so.",
+      "change": "The wait travels with the chat.",
+      "pros": [
+       "Nothing is silently lost.",
+       "No stray “continue” into an old copy."
+      ],
+      "cons": [
+       "On a different account, it waits longer than needed; Cancel is there."
+      ]
+     }
+    },
+    {
+     "id": "send",
+     "call": "Sending a not-sent message puts it in the chat where it runs now",
+     "why": "The chat doesn’t come back to this device.",
+     "more": {
+      "today": "There is no way to send it after a takeover.",
+      "change": "It goes to the running device.",
+      "pros": [
+       "The chat doesn’t jump between devices."
+      ],
+      "cons": [
+       "Files attached to it may be refused by the other device."
+      ]
+     }
+    },
+    {
+     "id": "maybe",
+     "call": "A message that may already have arrived still says “Unconfirmed”",
+     "why": "So it isn’t sent twice by accident.",
+     "more": {
+      "today": "“Unconfirmed” with Dismiss and a check button.",
+      "change": "No change.",
+      "pros": [
+       "You check the chat before sending again."
+      ],
+      "cons": [
+       "Two labels can show at once."
+      ]
+     }
+    },
+    {
+     "id": "search",
+     "call": "Searching past chats finds a chat’s words only if the chat has run on this computer",
+     "why": "Suggested for the first release; searching the rest comes later.",
+     "more": {
+      "today": "A chat that only ran elsewhere is kept here in another form, which search doesn’t read.",
+      "change": "No change in this release.",
+      "pros": [
+       "Nothing more to build before release."
+      ],
+      "cons": [
+       "A search can miss a chat you know you had."
+      ]
+     }
+    },
+    {
+     "id": "waiting",
+     "call": "A big file waiting on an unnamed device just says “Waiting”",
+     "why": "Normally it says “Waiting for Laptop”.",
+     "more": {
+      "today": "Built this way on the Mesh branch.",
+      "change": "No change.",
+      "pros": [
+       "Never shows a blank or made-up name."
+      ],
+      "cons": [
+       "Doesn’t say what it is waiting for."
+      ]
+     }
+    }
+   ]
   }
  ],
  "retired": {
