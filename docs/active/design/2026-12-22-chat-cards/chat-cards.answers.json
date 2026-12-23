@@ -1,14 +1,14 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T22:10:02.922Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-23T22:17:10.334Z",
+ "submitted": "2026-12-23T22:18:28Z",
+ "cur": 2,
  "answers": {
   "A-steps": {
    "ok": {
     "read": true
    },
-   "t": 1798063802973
+   "t": 1798064230359
   },
   "A-review": {
    "ok": {
@@ -31,9 +31,27 @@
     "f17": true,
     "f18": true,
     "f19": true,
-    "f20": true
+    "f20": true,
+    "f21": true,
+    "f22": true,
+    "f23": true,
+    "f24": true,
+    "f25": true,
+    "f26": true,
+    "f27": true,
+    "f28": true,
+    "f29": true,
+    "f30": true,
+    "f31": true,
+    "f32": true,
+    "f33": true,
+    "f34": true,
+    "f35": true
    },
-   "t": 1798063802973
+   "t": 1798064255184,
+   "v": "yes",
+   "seconds": 13,
+   "theme": "youcoded"
   },
   "A-behind": {
    "ok": {
@@ -44,7 +62,7 @@
     "answer": true
    },
    "v": "yes",
-   "t": 1798063802973
+   "t": 1798064230359
   },
   "A-choices": {
    "ok": {
@@ -57,15 +75,50 @@
     "raw": true,
     "old": true
    },
-   "t": 1798063802973
+   "t": 1798064230359
+  },
+  "A-w-long": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798064307256
+  },
+  "A-w-check": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798064307256
+  },
+  "A-w-blocked": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798064307256
+  },
+  "A-w-trust": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798064307256
+  },
+  "A-w-colors": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798064307256
   }
  },
  "built": {
-  "at": "2026-12-23T22:10:02Z",
+  "at": "2026-12-23T22:11:04Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "22635f35bc7bf9ef7a8d9d3e0f2c33f5065186a9",
+  "commit": "5b803763ad401aaca664bfaba842f511be8fbf1e",
   "spec_sha256": "46d69f6d852835542f5eb1f72bc6359040afe62a25c3692f37c42d17e6b2d8f4",
-  "spec_dirty": true,
+  "spec_dirty": false,
   "ids": [
    "S-steps",
    "S-ask",

@@ -68,3 +68,20 @@ Reported by the polish-campaign session after a walkthrough of "it deleted my fi
 
 - **The closed row can hide a delete or a replaced file.** It read "Read 2 files and edited a file (+2 more)"; the hidden two were an overwrite and a delete, and the opened delete said only "Ran a command". Proposal: always name deletes and replaced files in the closed row. This changes the closed row he asked to keep exactly as it is, so it is his call.
 - **No way back from the chat.** After an edit, overwrite or delete, the step offers only "Open". Proposal: draw an "Earlier version" action on the step. `FileVersionsDialog` on `session/polish-campaign` covers files with kept versions; files deleted by a command have none, so the action must not appear there.
+
+## Outcome, 2026-12-23
+Built and approved: app commit `a08e3b394` (draft PR 892), `FINAL PASS`. Every after-build answer accepted unchanged. `walkthrough-check` still lists the rows of "Found in review" because their `from` names a review file rather than an earlier row; it had no other complaint.
+
+### What changed in what is allowed, asked or sent back (against `session/polish-campaign`)
+1. **Claude Code, Always allow** (`hook-relay.ts`, `cc-permission-updates.ts`): everything Claude Code offers is shown and can be handed back whole, mode switches such as "Allow all edits" included. They used to be filtered out. Asked for by Destin.
+2. **Claude Code, answers**: an update Claude Code did not offer with that request is dropped. Accepted as review row f16.
+3. **No can carry a note** (`declined-result.ts`, 2,000 characters at most): Claude Code, own engine, browser, media and outside comments send "They wrote: …" to the assistant. Without a note the words are as before. Not for Antigravity, outside agents, the spending limit or "keep going?".
+4. **A plan's No** sends the typed feedback when there is some.
+5. **Questions**: words typed beside a pick go along as a note; × skips the questions.
+6. **Red cards for Claude Code** (`ask-risk.ts`): display only. It never answers, adds or blocks a request. Covers deletes, admin, secret and protected files, and PowerShell deletes and admin.
+7. **Full auto's check**: what it stops or asks is unchanged. Only the sentence on its card differs.
+8. **"Keep going?"** also carries the repeated command, for display. The media ask carries the whole description instead of 300 characters.
+9. **Presses**: a new card ignores presses for a moment, and a second click on Always allow no longer agrees to the confirm card.
+
+### Not tried
+Android phone, Windows computer. Antigravity, outside agents, making a picture and the password card: made-up requests only.
