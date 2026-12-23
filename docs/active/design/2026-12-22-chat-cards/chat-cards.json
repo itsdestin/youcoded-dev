@@ -15,7 +15,9 @@
   "Q-words": "It was not explained enough. Asked again with what other apps do, and drawings of each choice: who writes the line that says what happened?",
   "Q-answers": "It was not clear what was being asked. Asked again as a choice between drawings: which buttons should every permission card have?",
   "L-menus": "The startup menus are now drawn in the new look, so the list of today’s menus is no longer needed.",
-  "L-fits": "Replaced by pictures of the chosen design in other themes and on a phone."
+  "L-fits": "Replaced by pictures of the chosen design in other themes and on a phone.",
+  "L-startup": "The trust and sign-in cards are now a question with new drawings.",
+  "L-long": "Long text is now a question with new drawings."
  },
  "steps": [
   {
@@ -574,74 +576,128 @@
    "surface": "Chat cards",
    "path": "In any chat",
    "id": "D-steps",
-   "headline": "How should finished work look?",
-   "today": "When the assistant finishes several actions, the chat folds them into one line, such as “Edited a file and ran a command”. Opening it shows a stack of boxes, often with more boxes inside.",
-   "problem": "You like the single row. It could still say which file changed and whether it worked, and what opens should be a plain list instead of boxes in boxes.",
-   "proposal": "Keep one row per message. Each picture shows it closed at the top, and open below with a failed test.",
-   "checked": "Photographed in the practice copy of the app.",
-   "picture": "pictures/steps.png",
+   "headline": "What should appear when you open the row on a long task?",
+   "today": "The closed row says “Ran 26 commands and read 3 files (+1 more) — 2 failed”. Opening it draws a separate box for every step.",
+   "problem": "The closed row works. Opened on 32 steps, it fills more than a screen with near-identical boxes, and the two that failed are lost among them.",
+   "proposal": "Keep the closed row untouched. Choose what opens. Opening a long command splits it into numbered parts, with the result underneath.",
+   "checked": "Photographed in the app with 32 steps. In your 25 latest sessions, one request took up to 166 steps, mostly long commands.",
+   "picture": "pictures/v4-long-closed.png",
    "shows": "today",
-   "caption": "Finished work today",
+   "caption": "The closed row, which stays the same",
    "variants": [
     {
-     "id": "pill",
-     "label": "Outlined row",
-     "summary": "The row you have now, with clearer words and a tidy list inside.",
+     "id": "list",
+     "label": "A slim list that scrolls",
+     "summary": "One line per step, in order, in a box that never gets taller than this.",
      "pros": [
-      "Closest to what you already like.",
-      "Obviously something you can press."
+      "100 steps take the same space as 10.",
+      "Failures stand out."
      ],
      "cons": [
-      "An outline inside the bubble."
+      "You scroll inside the message to see everything."
      ],
-     "picture": "pictures/v3-steps-pill.png",
+     "picture": "pictures/v4-steps-list.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "line",
-     "label": "Plain row",
-     "summary": "The same words with no outline, sitting under the answer.",
+     "id": "problems",
+     "label": "Problems first",
+     "summary": "Only what failed is listed. Everything that worked is one line you can open.",
      "pros": [
-      "Quietest, with the fewest shapes."
+      "Shortest, and shows what matters."
      ],
      "cons": [
-      "Easier to miss that it opens."
+      "Loses the order things happened in.",
+      "One more press to see normal steps."
      ],
-     "picture": "pictures/v3-steps-line.png",
+     "picture": "pictures/v4-steps-problems.png",
      "shows": "proposed"
     },
     {
-     "id": "base",
-     "label": "Bottom edge of the message",
-     "summary": "The row fills the bottom of the bubble as a lighter strip.",
+     "id": "kinds",
+     "label": "Grouped by kind",
+     "summary": "Files read, files changed and commands run are separate groups.",
      "pros": [
-      "Clearly separates the answer from the work.",
-      "No extra outline."
+      "Easy to answer “what did it change?”."
      ],
      "cons": [
-      "More noticeable on short messages."
+      "Commands are usually most of the list, so that group stays long.",
+      "Loses the order."
      ],
-     "picture": "pictures/v3-steps-base.png",
+     "picture": "pictures/v4-steps-kinds.png",
      "shows": "proposed"
     },
     {
-     "id": "counts",
-     "label": "Icons and counts",
-     "summary": "Small icons with numbers: files looked at, files changed, commands run.",
+     "id": "today",
+     "label": "Leave it as it is",
+     "summary": "What the app does now, with one box per step and no limit on height.",
      "pros": [
-      "Shortest, and the same width every time."
+      "Nothing changes for anyone."
      ],
      "cons": [
-      "You have to learn the icons.",
-      "Does not name the file until opened."
+      "Long tasks fill the chat when opened."
      ],
-     "picture": "pictures/v3-steps-counts.png",
-     "shows": "proposed"
+     "picture": "pictures/v4-long-open.png",
+     "shows": "today"
     }
    ],
-   "reopened": "You like the single grouped row in the app now, and found the new ideas convoluted.",
-   "reframed": "Every option is now one row that opens. The row says which file and what happened. Only its style changes."
+   "reopened": "You said every version was worse than what the app has, and none would cope with 100+ steps and complex commands.",
+   "reframed": "The row stays exactly as it is in the app. The question is now only what appears when you open it, shown on a message with 32 steps."
+  },
+  {
+   "id": "D-long-task",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "After a long task finishes",
+   "headline": "What should a long task look like once it is finished?",
+   "today": "Every message the assistant wrote along the way stays in the chat, each with its own row of steps.",
+   "problem": "A task with 100+ steps leaves dozens of small messages between your request and the final answer.",
+   "proposal": "While it works, nothing changes. Choose what happens to the earlier messages once it is done. Nothing is ever deleted.",
+   "checked": "Photographed in the app with one request that took eight messages.",
+   "variants": [
+    {
+     "id": "fold",
+     "label": "Fold into one line",
+     "summary": "Earlier messages become one line. Press it to bring them all back.",
+     "pros": [
+      "Your request and the answer sit together.",
+      "Same idea as the row you like."
+     ],
+     "cons": [
+      "Something important said midway is hidden until you open it."
+     ],
+     "picture": "pictures/v4-steps-fold.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "outline",
+     "label": "A short outline",
+     "summary": "Each earlier message shrinks to its first line. Press one to open it.",
+     "pros": [
+      "You can follow the story and find where something failed."
+     ],
+     "cons": [
+      "Dozens of messages still make a tall list."
+     ],
+     "picture": "pictures/v4-steps-outline.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "today",
+     "label": "Leave it as it is",
+     "summary": "What the app does now, with every message left open.",
+     "pros": [
+      "Nothing is hidden."
+     ],
+     "cons": [
+      "Long scroll back to your request."
+     ],
+     "picture": "pictures/v4-task-today.png",
+     "shows": "today"
+    }
+   ]
   },
   {
    "id": "D-words",
@@ -841,33 +897,60 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "You picked the simple list, and asked for a way back, longer text and more options.",
-   "reframed": "Every option can now go back, and your earlier answers are kept. Long text wraps under each choice, shown below. Four versions of the list to compare."
+   "resolved": "The count now sits between Back and Next."
   },
   {
-   "id": "L-long",
+   "id": "D-long-question",
    "words": true,
    "surface": "Chat cards",
    "path": "When the assistant asks a question",
-   "headline": "How longer text looks",
-   "context": true,
-   "gallery": true,
-   "calls": [
+   "headline": "Where should Back, 2 of 3 and Next go when a question is long?",
+   "today": "All questions sit in one tall card with a Submit button at the bottom.",
+   "problem": "In the last design, a long question was squeezed beside the buttons, and on a phone the two looked awkward together.",
+   "proposal": "Text and buttons never share a line. Each picture shows the same long question on a computer and a phone. Short questions use the same layout.",
+   "checked": "Photographed in the app today.",
+   "variants": [
     {
-     "id": "desk",
-     "call": "A long question with long choices",
-     "why": "Each explanation moves under its choice and wraps. Nothing is cut off.",
-     "picture": "pictures/v3-question-long.png",
-     "shows": "proposed",
-     "picture_name": "Long text"
+     "id": "bar",
+     "label": "A line above the question",
+     "summary": "Back at the left, the count in the middle, Next at the right.",
+     "pros": [
+      "Closest to the version you picked.",
+      "Buttons stay in the same place on every question."
+     ],
+     "cons": [
+      "You choose below, then go back up to press Next."
+     ],
+     "picture": "pictures/v4-question-bar.png",
+     "shows": "proposed"
     },
     {
-     "id": "phone",
-     "call": "The same on a phone",
-     "why": "The buttons drop below the question, so it keeps the full width.",
-     "picture": "pictures/v3-question-long-phone.png",
+     "id": "base",
+     "label": "A line below everything",
+     "summary": "The same line, at the bottom of the card.",
+     "pros": [
+      "Read, choose, then press Next, all moving down.",
+      "Matches where permission buttons sit."
+     ],
+     "cons": [
+      "One line taller than the last option."
+     ],
+     "picture": "pictures/v4-question-base.png",
      "shows": "proposed",
-     "picture_name": "Long text on a phone"
+     "recommended": true
+    },
+    {
+     "id": "entry",
+     "label": "Beside the typing box",
+     "summary": "Back, your own answer, the count and Next share the last line.",
+     "pros": [
+      "Shortest card."
+     ],
+     "cons": [
+      "Busy line, and little room to type on a phone."
+     ],
+     "picture": "pictures/v4-question-entry.png",
+     "shows": "proposed"
     }
    ]
   },
@@ -886,29 +969,59 @@
    "caption": "Choosing colors, cleaned up"
   },
   {
-   "id": "L-startup",
+   "id": "D-small-cards",
    "words": true,
    "surface": "Chat cards",
    "path": "When Claude Code starts",
-   "headline": "The other startup menus follow the same pattern",
-   "context": true,
-   "gallery": true,
-   "calls": [
+   "headline": "How should small cards like Trust and Sign in look?",
+   "today": "Trust is a card with two colored buttons under the text. Sign in is a row of buttons with long names.",
+   "problem": "In the last drawing you found too much empty space. The card was a fixed width, and one short question sat above a mostly empty row of buttons.",
+   "proposal": "Cards shrink to fit their words. Signing in needs no Continue button, because pressing a choice is the answer. Choose the arrangement.",
+   "checked": "Compared with the cards photographed in the app today.",
+   "variants": [
     {
-     "id": "trust",
-     "call": "Trusting a folder",
-     "why": "A yes or no, so it uses the same green and red as permissions.",
-     "picture": "pictures/v2-startup-trust.png",
-     "shows": "proposed",
-     "picture_name": "Trust a folder"
+     "id": "snug",
+     "label": "Everything on one line",
+     "summary": "The question at the left, No and Yes right beside it. Your idea, used where there is nothing to read in between.",
+     "pros": [
+      "No empty space.",
+      "Smallest."
+     ],
+     "cons": [
+      "Drops the line saying Claude Code can read, change and run files here.",
+      "Long folder names are cut short on a phone."
+     ],
+     "picture": "pictures/v4-startup-snug.png",
+     "shows": "proposed"
     },
     {
-     "id": "signin",
-     "call": "Signing in",
-     "why": "A list of choices, so it looks like the assistant’s own questions.",
-     "picture": "pictures/v2-startup-signin.png",
+     "id": "stack",
+     "label": "Narrow and stacked",
+     "summary": "A narrow card with two equal buttons filling the bottom.",
+     "pros": [
+      "Keeps the explanation.",
+      "Looks the same on a phone."
+     ],
+     "cons": [
+      "Taller than the others."
+     ],
+     "picture": "pictures/v4-startup-stack.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "tiles",
+     "label": "Buttons at the top, details below",
+     "summary": "No and Yes beside the title, with the folder and what it allows underneath.",
+     "pros": [
+      "Keeps the explanation, with no empty row.",
+      "Sign-in choices sit side by side."
+     ],
+     "cons": [
+      "Three sign-in tiles are cramped on a phone, so they would become a list there."
+     ],
+     "picture": "pictures/v4-startup-tiles.png",
      "shows": "proposed",
-     "picture_name": "Sign in"
+     "recommended": true
     }
    ]
   }
@@ -917,8 +1030,8 @@
  "notes_handled": {
   "P-rules": "Rewrote all three unclear questions from scratch. Each now says what the card is, shows it today, shows what other apps do, and lets you choose between drawings.",
   "P-questions": {
-   "round": "Round 4",
-   "done": "Drawn. “Where should the buttons sit?” compares your idea with two other layouts, on two kinds of card."
+   "round": "Round 5",
+   "done": "Long questions now get the full width, with buttons on their own line. Trust and sign-in shrink to fit their words. Both are drawn for a computer and a phone."
   }
  }
 }
