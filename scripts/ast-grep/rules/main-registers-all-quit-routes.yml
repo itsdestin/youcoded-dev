@@ -3,7 +3,7 @@ language: typescript
 severity: error
 message: >-
   main.ts must register teardown on all three quit routes — window-all-closed,
-  before-quit, and SIGTERM/SIGINT — routed through one idempotent
+  before-quit, and stop signals (installSignalQuit) — routed through one idempotent
   shutdownApp(), or a route silently skips teardown: for months
   window-all-closed was the app's ONLY quit listener, so macOS Cmd+Q, dock
   quit, and an OS-shutdown SIGTERM ran no teardown at all, leaking
@@ -33,8 +33,7 @@ rule:
   any:
     - not: { has: { stopBy: end, pattern: "app.on('window-all-closed', $$$)" } }
     - not: { has: { stopBy: end, pattern: "app.on('before-quit', $$$)" } }
-    - not: { has: { stopBy: end, kind: string_fragment, regex: "^SIGTERM$" } }
-    - not: { has: { stopBy: end, kind: string_fragment, regex: "^SIGINT$" } }
+    - not: { has: { stopBy: end, pattern: "installSignalQuit({ $$$, shutdown: shutdownApp })" } }
     - not:
         has:
           stopBy: end
