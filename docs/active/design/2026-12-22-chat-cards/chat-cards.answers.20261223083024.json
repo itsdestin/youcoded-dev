@@ -1,0 +1,91 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T08:21:37.134Z",
+ "submitted": "2026-12-23T08:30:24Z",
+ "cur": 2,
+ "answers": {
+  "D-rows": {
+   "note": "i like a, but i also want to see a variant of c that makes the white expanded cards take the full width (smaller left margin) and makes the dividing lines match our style guide and the lines under popup headers and such. and cleaner results or whatever, make everything look like the failed chip. and i still want to clean up the command vieiwng/parsing and how errors are shown and such",
+   "t": 1798014293519,
+   "v": "other",
+   "seconds": 39,
+   "theme": "golden-sunbreak"
+  },
+  "D-reasoning": {
+   "v": "pick",
+   "pick": "inside",
+   "t": 1798014293519,
+   "seconds": 39,
+   "theme": "golden-sunbreak"
+  },
+  "L-rest": {
+   "ok": {
+    "short": true
+   },
+   "t": 1798014623101,
+   "changes": {
+    "plan": "is this actually how plans would typically look? how will this handle larger/more complext plans? what shows behind yes dropdown?",
+    "outside": "lots of dead space, dont love hte styling. also not clear what exactly this is doing? like its just a summary line, but how do i tell whats actually going to be provided or asked?",
+    "delete": "eh idk. i think we had some other cards for specific/dangerous commands (like deletion, pushing, etc) and commands that ask for permission even in full auto. we should think a bit more about what the equivalent will look like in the new style. i don't like htis as drawn, far too much empty spcae on the card.",
+    "running": "we should keep our existing braille spinner. you're missing some of the apps very basic/foundational design principles.",
+    "saidno": "maybe? i feel like this could be refined a bit",
+    "signin": "maybe add our partial divider lines here? idk for sure but i want to see it"
+   },
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row helper",
+     "x": 4.3,
+     "y": 46.5,
+     "w": 85.8,
+     "h": 17.6,
+     "text": "hate this bare line here."
+    },
+    {
+     "pic": "row helper",
+     "x": 8.5,
+     "y": 12.6,
+     "w": 35.6,
+     "h": 14.4,
+     "text": "don't like this new phrasing. "
+    }
+   ],
+   "seconds": 330,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T08:16:14Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "fde7a707a212607449a2a97d69df6e80ff72d2fe",
+  "spec_sha256": "97894db6a372bcd352d709313dcbf90b90706d1fbb6171a469e7f18ae897124e",
+  "spec_dirty": false,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-rest"
+  ]
+ }
+}

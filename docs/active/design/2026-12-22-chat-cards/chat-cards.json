@@ -578,65 +578,93 @@
    "path": "Opening the row of steps",
    "headline": "How should each line in the opened list look?",
    "today": "Every step is its own bordered box, with the same icon at the front whatever it did.",
-   "problem": "You picked the scrolling list, but wanted to see its lines styled in different ways.",
-   "proposal": "Same list, same steps, same height limit in every picture. Only the look of the lines changes. The failed step is open in all four.",
+   "problem": "You wanted the opened step to use the full width, the dividers to match the lines under popup titles, and results that look like the Failed label.",
+   "proposal": "Both now have all of that where it applies. Every result is a small label, and the app’s own fading line replaces the hard ones.",
    "checked": "Photographed in the app with 32 steps.",
    "variants": [
     {
      "id": "panel",
      "label": "On a panel",
-     "summary": "The lines sit on the same panel used by the question and permission cards. The open step is shaded.",
+     "summary": "All the lines share one panel, and the open step is shaded.",
      "pros": [
       "Easiest to read over a busy wallpaper.",
-      "Matches the other cards."
+      "Matches the question and permission cards."
      ],
      "cons": [
       "The strongest block of color in the message."
      ],
-     "picture": "pictures/v5-steps-rowpanel.png",
+     "picture": "pictures/v6-steps-linespanel.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "rail",
-     "label": "Joined by a line",
-     "summary": "Each step is a small circle on one line running down. A failed one turns red with a cross.",
-     "pros": [
-      "Reads as a sequence.",
-      "Failures show down the left edge."
-     ],
-     "cons": [
-      "The busiest look, and it takes a little more height."
-     ],
-     "picture": "pictures/v5-steps-rowrail.png",
-     "shows": "proposed"
-    },
-    {
      "id": "results",
-     "label": "With the result at the right",
-     "summary": "Thin lines between steps, and a short result at the end: lines read, lines changed or seconds taken.",
+     "label": "Straight on the message, with fading lines",
+     "summary": "No panel. Only the opened step gets one, across the full width.",
      "pros": [
-      "Tells you something before you open anything."
+      "Lighter, and the open step stands out more."
      ],
      "cons": [
-      "More numbers to look past.",
-      "Seconds may be missing in older chats."
+      "Small text sits directly on the bubble, so see-through themes are harder to read."
      ],
-     "picture": "pictures/v5-steps-rowresults.png",
+     "picture": "pictures/v6-steps-linesruled.png",
+     "shows": "proposed"
+    }
+   ],
+   "reopened": "You liked the panel, and asked for a cleaner version of the one with results at the right."
+  },
+  {
+   "id": "D-command",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Opening one command",
+   "headline": "What should you see when you open a command?",
+   "today": "The whole command as one block, then a heading and everything it printed. A failed one repeats the long text in red.",
+   "problem": "Commands are often several joined together, and what went wrong is usually buried at the end of what was printed.",
+   "proposal": "Failures use the app’s own red notice box, holding the last lines the command printed, word for word. A command too tangled to split safely stays in one piece.",
+   "checked": "Read from the app’s own code. Half of your recent commands were longer than 380 characters.",
+   "variants": [
+    {
+     "id": "parts",
+     "label": "Command, then what happened",
+     "summary": "The parts numbered one per line, the error below, and its full output folded away.",
+     "pros": [
+      "Reads in the order it happened.",
+      "You can see what ran without another press."
+     ],
+     "cons": [
+      "A very long command pushes the error down, so it would fold after six lines."
+     ],
+     "picture": "pictures/v6-steps-cmdparts.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "first",
+     "label": "What happened first",
+     "summary": "The error on top. The command and its full output are folded below.",
+     "pros": [
+      "Shortest.",
+      "Best if you never read commands."
+     ],
+     "cons": [
+      "One more press to see what ran."
+     ],
+     "picture": "pictures/v6-steps-cmdfirst.png",
      "shows": "proposed"
     },
     {
-     "id": "command",
-     "label": "With the command beside it",
-     "summary": "The plain description, then the start of the real command in small gray letters.",
+     "id": "terminal",
+     "label": "Like a terminal",
+     "summary": "One block with the command, what it printed, and the error tinted red.",
      "pros": [
-      "You can check what really ran without opening it."
+      "Familiar if you use a terminal."
      ],
      "cons": [
-      "Most of it means nothing unless you know commands.",
-      "Long ones are cut off."
+      "Long commands stay one tangled line.",
+      "The hardest to scan."
      ],
-     "picture": "pictures/v5-steps-rowcommand.png",
+     "picture": "pictures/v6-steps-cmdterminal.png",
      "shows": "proposed"
     }
    ]
@@ -1145,93 +1173,197 @@
   {
    "id": "P-rest",
    "page": "Other cards",
-   "intro": "The remaining cards, drawn with the choices you have already made.",
+   "intro": "Plans, handing work over, risky commands and the smaller cards, now built from the app’s own parts.",
    "stage": "design"
+  },
+  {
+   "id": "D-risk",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When a command could do harm",
+   "headline": "How should risky commands stand out?",
+   "today": "Deleting, pushing code, undoing work, admin commands and secret files each have their own warning. In Full auto, the card says “Stopped before…” with colored words.",
+   "problem": "My last drawing ignored those cards, and left the buttons floating in empty space.",
+   "proposal": "Keep every one of those warnings, and all the times Full auto stops. No and Yes fill the row. Always allow appears only where it does today, with its second warning.",
+   "checked": "Read from the app’s own code. It has five kinds of risky command, plus separate stops for secret files and safety settings.",
+   "variants": [
+    {
+     "id": "notice",
+     "label": "A red notice above the buttons",
+     "summary": "A normal card, with the reason in the app’s red notice box.",
+     "pros": [
+      "The reason is the last thing you read before choosing.",
+      "Room for a full sentence."
+     ],
+     "cons": [
+      "One line taller."
+     ],
+     "picture": "pictures/v6-more-risknotice.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "label",
+     "label": "A red label by the title",
+     "summary": "The same card, with a few words in a red label at the top right.",
+     "pros": [
+      "Smallest."
+     ],
+     "cons": [
+      "Easy to miss.",
+      "No room to say why Full auto stopped."
+     ],
+     "picture": "pictures/v6-more-riskpill.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "tint",
+     "label": "The whole card tinted",
+     "summary": "Everything sits in a red box, title and buttons included.",
+     "pros": [
+      "Impossible to confuse with a normal request."
+     ],
+     "cons": [
+      "The red No button blends into it.",
+      "Heavy if you see it often."
+     ],
+     "picture": "pictures/v6-more-risktint.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "D-hand",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant hands work to someone else",
+   "headline": "What should you see before work is handed over?",
+   "today": "Hiring a specialist shows a paragraph and a list. Asking Codex, OpenCode or Hermes shows a warning, then the full task in code-style letters.",
+   "problem": "My last drawing cut the task to one line, so you couldn’t tell what would really be sent. It also had a loose line of text you hated.",
+   "proposal": "Show the whole task, word for word, and scroll it if it’s long. Everything sits in a panel or a label. The titles go back to the app’s own words, “Hire” and “Ask”.",
+   "checked": "Read from the app’s own code. The tasks shown are made up.",
+   "variants": [
+    {
+     "id": "facts",
+     "label": "One panel with headings",
+     "summary": "Task, what it can do and what it can’t, split by fading lines.",
+     "pros": [
+      "Answers “what exactly am I allowing?” in one place.",
+      "Same layout for specialists and other assistants."
+     ],
+     "cons": [
+      "Slightly taller."
+     ],
+     "picture": "pictures/v6-more-handfacts.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "chips",
+     "label": "The task, then small labels",
+     "summary": "Limits become labels under the task. Codex gets a warning box instead.",
+     "pros": [
+      "Quicker to scan."
+     ],
+     "cons": [
+      "Labels are too short to explain much.",
+      "The two cards look less alike."
+     ],
+     "picture": "pictures/v6-more-handchips.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "D-plan",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant finishes a plan",
+   "headline": "Where should a full plan go?",
+   "today": "The plan is a normal message showing all of it. The buttons sit in a card underneath, on three separate lines.",
+   "problem": "My last drawing was wrong. Real plans have headings and lists, and often run longer than a screen.",
+   "proposal": "Either way, one line holds the box for changes, No and Yes. The small picture shows what Yes opens: Claude Code’s own choices, in its own words. Nothing starts until you pick one.",
+   "checked": "Read from the app’s own code, using the choices Claude Code gives.",
+   "variants": [
+    {
+     "id": "message",
+     "label": "The plan stays a message",
+     "summary": "Just like today, with the slim answer line right below it.",
+     "pros": [
+      "You read it like any other message, at full length.",
+      "It stays in the chat after you answer."
+     ],
+     "cons": [
+      "On a very long plan, you reach the buttons after scrolling to the end."
+     ],
+     "picture": "pictures/v6-more-planmessage.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "card",
+     "label": "The plan inside the card",
+     "summary": "A card with a fixed height. The plan scrolls inside it, or opens full size.",
+     "pros": [
+      "The buttons are always in view."
+     ],
+     "cons": [
+      "You read a long plan through a small window.",
+      "Scrolling inside something that scrolls."
+     ],
+     "picture": "pictures/v6-more-plancard.png",
+     "shows": "proposed"
+    }
+   ],
+   "picture": "pictures/v6-more-planmenu.png",
+   "caption": "What Yes opens",
+   "shows": "proposed"
   },
   {
    "id": "L-rest",
    "words": true,
    "surface": "Chat cards",
    "path": "Other cards",
-   "headline": "Does each of these look right?",
+   "headline": "Do these smaller cards look right now?",
    "gallery": true,
    "calls": [
     {
-     "id": "plan",
-     "call": "Approving a plan",
-     "why": "Same bottom line as questions. Once you type a change, Yes becomes Send.",
-     "picture": "pictures/v5-more-plan.png",
-     "shows": "proposed",
-     "picture_name": "Approving a plan",
-     "more": {
-      "today": "The choices, a text box with Send, and “Don’t proceed” sit on three separate lines.",
-      "problem": "Three lines of controls for one decision, and the ways to say yes have long names.",
-      "change": "Everything is on one line. The arrow on Yes holds Claude Code’s different ways of saying yes, such as approving each edit yourself."
-     }
-    },
-    {
-     "id": "helper",
-     "call": "Starting a helper",
-     "why": "One line says what it can do. Details opens the rest.",
-     "picture": "pictures/v5-more-helper.png",
-     "shows": "proposed",
-     "picture_name": "Starting a helper",
-     "more": {
-      "today": "A bordered box lists where the helper comes from, its tools, its model and what still needs your approval.",
-      "problem": "The one thing that matters, what it can do, is buried in a list.",
-      "change": "Only that line shows at first. If the helper’s instructions came from somewhere other than YouCoded, that warning stays visible too, never behind Details."
-     }
-    },
-    {
-     "id": "outside",
-     "call": "Handing work to another assistant",
-     "why": "For Codex, OpenCode and Hermes. The warning always shows.",
-     "picture": "pictures/v5-more-outside.png",
-     "shows": "proposed",
-     "picture_name": "Handing work to another assistant",
-     "more": {
-      "today": "A sentence warns that the other assistant uses its own safety rules, above the usual buttons.",
-      "problem": "The warning and the request run together.",
-      "change": "The request sits in the pale panel, with the warning on its own line right above the buttons."
-     }
-    },
-    {
-     "id": "delete",
-     "call": "Deleting something",
-     "why": "No Always allow here, and the warning is in bold.",
-     "picture": "pictures/v5-more-delete.png",
-     "shows": "proposed",
-     "picture_name": "Deleting something",
-     "more": {
-      "today": "The card warns that files are permanently removed.",
-      "problem": "In a smaller card, that warning could be easy to miss.",
-      "change": "It gets its own bold line, directly above No and Yes."
-     }
-    },
-    {
      "id": "running",
      "call": "A step still running",
-     "why": "The same row, with a moving circle and the time so far.",
-     "picture": "pictures/v5-more-running.png",
+     "why": "The app’s own dotted spinner, and the time in a small label.",
+     "picture": "pictures/v6-more-running2.png",
      "shows": "proposed",
      "picture_name": "A step still running",
      "more": {
       "today": "A running step has a spinner in its own box.",
       "problem": "It needs to match the new rows.",
-      "change": "It uses the plain description of the step, with seconds at the right."
+      "change": "My earlier circle is gone. This is the same spinner used everywhere else in the app."
      }
     },
     {
      "id": "saidno",
      "call": "After you say no",
-     "why": "A quiet row, never marked as failed.",
-     "picture": "pictures/v5-more-saidno.png",
+     "why": "A small “You said no” label. Opened, it shows what was asked and anything you wrote back.",
+     "picture": "pictures/v6-more-saidno2.png",
      "shows": "proposed",
      "picture_name": "After you say no",
      "more": {
       "today": "After a No, the row can say “Ran a command” and “FAILED”, although nothing ran. Other work in progress is already fixing part of this.",
       "problem": "It looks as if something broke, when it only did what you asked.",
-      "change": "Every kind of chat shows a cross, what was asked, and “You said no”."
+      "change": "It uses the app’s stopped icon and label, never red and never “Failed”. It is shown closed, then opened."
+     }
+    },
+    {
+     "id": "signin",
+     "call": "Signing in on a phone",
+     "why": "The list, with fading lines between the choices.",
+     "picture": "pictures/v6-more-signin2-phone.png",
+     "shows": "proposed",
+     "picture_name": "Signing in on a phone",
+     "more": {
+      "today": "Sign-in choices are buttons with long names.",
+      "problem": "Three tiles side by side are too cramped on a phone.",
+      "change": "The lines are the ones under popup titles. On a computer, the three tiles you picked stay, with no lines."
      }
     },
     {
@@ -1246,21 +1378,10 @@
       "problem": "With one question at a time, you need to know when your answers are really sent.",
       "change": "Nothing is sent until you press Send on the last question. A single question shows no count at all."
      }
-    },
-    {
-     "id": "signin",
-     "call": "Signing in on a phone",
-     "why": "The three tiles become a list.",
-     "picture": "pictures/v5-more-signin-phone.png",
-     "shows": "proposed",
-     "picture_name": "Signing in on a phone",
-     "more": {
-      "today": "Sign-in choices are buttons with long names.",
-      "problem": "Three tiles side by side are too cramped on a phone.",
-      "change": "On narrow screens they stack into a list. Pressing one still chooses it straight away."
-     }
     }
-   ]
+   ],
+   "reopened": "You asked about plans, handing work over and risky commands, and wanted the rest refined.",
+   "reframed": "Plans, handing work over and risky commands are now their own questions above, with real content. The smaller cards use the app’s own spinner, labels and lines."
   }
  ],
  "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",
