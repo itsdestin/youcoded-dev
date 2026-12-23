@@ -34,3 +34,19 @@ Grouped line names the first two kinds, always counts, ends with failures (2026-
 
 ## Overlapping work
 #10 stuck cards, #66 Always allow, #270 error cards, #281 missed helper questions, #380 permission checker, #382 Antigravity tools.
+
+## Claude Code's own menus (added after the first round)
+
+Read from `shared/ink-select-parser.ts`, `components/PromptCard.tsx` and `tests/startup-dialogs.test.ts`; the trust and theme cards were photographed.
+
+- Drawn as cards: folder trust, theme, sign-in, security notes, skip-permissions warning, one new MCP server, external imports, resume from summary, usage limit, auto mode, flagged message, held message from another session.
+- Not drawn: the multi-select "2 or more new MCP servers" dialog, which must be answered in the terminal view.
+- Folder trust already has its own designed card. Every other menu is a title, Claude Code's text and a wrapping row of buttons; the theme menu is seven similar buttons.
+
+## Other apps
+
+Checked in docs, public code and screenshots, not by using the apps. Third-party screenshots stay on this computer (`pictures/other-apps/`, git-ignored). Sources are in each deck row's More text.
+
+- All of them put the command on the approval card; Codex and Hermes can shorten it, and Hermes asks only about flagged commands.
+- "No, and say what to do instead" exists in Claude Code, Codex (extension) and Hermes (terminal).
+- None was found describing a command from its own reading of it: they show the model's description or the command.
