@@ -1077,6 +1077,60 @@ byte-identical on all three. One connection per path per device.
   must be restated before Phase 5 (data-loss K-4; OPEN, engineering). A clock jump of a year and a
   month in each direction must remove no body early (test LT-14).
 
+### 5.2a Same wifi: who is told what, and what a stranger can do (for the security review)
+
+As built (2026-12-23). Protocol detail: `desktop/src/main/mesh/direct/PROTOCOL.md`. It runs when
+the mesh is on, the same-wifi setting is on (default), Windows and macOS have had the app's
+network window answered, **and the set has a second device**. A lone device opens and announces
+nothing. The relay stays in use; direct is an extra path.
+
+**Told, and to whom**
+
+| What | How | Who can read it |
+|---|---|---|
+| "A YouCoded device is here", and its listening port | 30-byte UDP multicast every 5 s, TTL 1: `YCD1`, a fresh nonce, the port, a keyed check over them and the sender's address | Anyone on the wifi. No name, device id, key or version. The fixed `YCD1` tag says it is this app |
+| Home-network addresses (at most 4), listener port, a one-time port to be called from, "tell me yours" | `direct.where`, a sealed live frame through the relay, addressed to one online member: when it comes on, when this device's addresses change, and after a lost link (at most once a minute) | Members (encrypted with the set's key). The relay sees sender, recipient, time and size. Never written to a log |
+| Who the caller is | First handshake message, encrypted under the newest set secret | Members only |
+| Chat lines, files, everything else | The same sealed frames the relay carries, inside a second encrypted channel | The two devices |
+| Signed device list and new secret, sealed for members | To a device that announces itself under an older secret | Members that have the new secret. See "A removed device" |
+
+Addresses heard from announcements (not the ones told through the relay) do appear in the
+device's own local log.
+
+**A stranger on the same wifi can**
+- See that devices running YouCoded are present, their addresses, how many, and which ports
+  they listen on; and, when two of them talk, when and how much.
+- Open a connection to the listener. Without the newest secret the answer is zero bytes. A
+  caller has 1 s to send the first message; 4 unproven connections per address, 256 in all. So a
+  stranger can at worst crowd out the direct path, and the devices carry on through the relay.
+- Block, delay or cut anything (jamming, taking over an address, resets). The result is the
+  relay, never loss: a piece counts as sent only when the other device has saved it.
+- Record a first handshake message and, **within 2 minutes**, play it to another device of the
+  same set (or to the same one after it restarted). It answers 128 bytes and then fails. That
+  confirms that device belongs to the same set; nothing else is learned or changed.
+- Re-send a recorded announcement only from the sender's own address, for at most about 45
+  minutes. The receiver makes one failed call.
+
+**A stranger cannot** read or change anything, learn a name or device id, pose as a device,
+make a device call an address outside its own home network, or get any address from the relay.
+
+**A removed device** holds older secrets. It cannot open the direct door (only the newest does).
+It can announce under an old one; a device that has the news then calls it, hands over the signed
+list and the new secret sealed for members (useless to it), sends nothing else and closes after
+3 s. It learns that this device is on the network.
+
+**Incoming calls and firewalls.** Listening is on private-range home addresses only (never VPN,
+virtual or public ones), and a caller outside those ranges is dropped unread. Where a firewall
+drops incoming calls, both sides call at once from the ports they named, and each firewall takes
+the other's call as the answer to its own. The app opens no port in any firewall and asks for
+none. The named port is chosen at random per recipient, kept 30 s, and the socket calling from it
+accepts only the address it is calling; the usual handshake then applies.
+
+**For the review to judge**
+- The announcement is sent on any private network the device joins, including public wifi.
+- `direct.where` is readable by every member, not only the addressee (all members are trusted).
+- Untested: Windows and macOS firewalls, Android, routers that keep devices apart.
+
 ### 5.3 Chat store and copying
 
 **Which chats.** Every transcript the app tracks today: Claude Code files under
