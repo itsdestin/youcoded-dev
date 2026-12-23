@@ -1,70 +1,107 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T21:35:49.680Z",
- "submitted": "2026-12-23T21:48:22Z",
- "cur": 4,
+ "started": "2026-12-23T22:58:19.865Z",
+ "submitted": "2026-12-23T23:09:37Z",
+ "cur": 6,
  "answers": {
-  "Q-59": {
-   "v": "pick",
-   "pick": "c",
-   "t": 1798062260542,
-   "seconds": 511,
-   "theme": "youcoded"
-  },
-  "Q-60": {
-   "v": "pick",
-   "pick": "host",
-   "t": 1798062303344,
-   "seconds": 22,
-   "theme": "youcoded"
-  },
-  "Q-61": {
-   "v": "pick",
-   "pick": "b",
-   "t": 1798062303344,
-   "seconds": 22,
-   "theme": "youcoded"
-  },
-  "Q-63": {
-   "v": "wrote",
-   "text": "remove the notihing is deleted line",
-   "t": 1798062496366,
-   "seconds": 64,
-   "theme": "youcoded"
-  },
-  "Q-64": {
-   "v": "wrote",
-   "text": "did you just like completely disregard the hours of work we did prior to this and the very explicit guidance i gave you for copy?",
-   "t": 1798062496366,
-   "seconds": 64,
-   "theme": "youcoded"
-  },
-  "Q-62": {
-   "v": "wrote",
-   "text": "open youcoded, then Settings > Devices > Join. Scan or type the code below. Codes reset in (xm)\". remove the separate \"or type this code\" and \"a new code appears in\" lines. ",
-   "t": 1798062496366,
-   "seconds": 64,
-   "theme": "youcoded"
-  },
-  "L-13": {
+  "L-14": {
    "ok": {
-    "limit": true,
-    "send": true,
-    "maybe": true,
-    "search": true,
-    "waiting": true
+    "off": true,
+    "chip": true,
+    "update": true,
+    "connect": true,
+    "poptitle": true,
+    "popfirst": true,
+    "resume": true
    },
-   "t": 1798062501847,
+   "t": 1798066853915,
+   "changes": {
+    "closed": "confused. i thought we had established (multiple times across many decks atp) that *intentionally* closing a chat is a single action that closes the chat's window on every connected device. when would this warning show? what is the point?"
+   },
+   "v": "other",
+   "seconds": 154,
+   "theme": "youcoded"
+  },
+  "L-15": {
+   "ok": {
+    "wait": true,
+    "helpers": true,
+    "commands": true
+   },
+   "t": 1798067129629,
+   "changes": {
+    "files": "what does this mean? this is confusing? when have we ever used the term \"shared\" for projects? do you mean synced? and if so, where does our whole \"sync this project first?\" ui that we built come into play?",
+    "refused": "what the fuck is this? again, i thought we had built an entire process/ui to sync projects first if not yet present? ",
+    "late": "what?"
+   },
+   "v": "other",
+   "seconds": 276,
+   "theme": "youcoded"
+  },
+  "L-16": {
+   "ok": {
+    "scan": true,
+    "type": true,
+    "conn": true,
+    "bg": true,
+    "bgdrop": true
+   },
+   "t": 1798067155965,
    "v": "yes",
-   "seconds": 5,
+   "seconds": 26,
+   "theme": "youcoded"
+  },
+  "L-17": {
+   "ok": {
+    "unpaired": true,
+    "host": true,
+    "wifidrop": true,
+    "ask": true,
+    "remove": true,
+    "removedrop": true,
+    "stale": true,
+    "staledrop": true,
+    "clock": true
+   },
+   "t": 1798067320984,
+   "changes": {
+    "wifi": "as i've already said, these toggle should all be below the lists of devices"
+   },
+   "v": "other",
+   "seconds": 165,
+   "theme": "youcoded"
+  },
+  "L-18": {
+   "ok": {
+    "fifty": true,
+    "kept": true,
+    "deleted": true,
+    "byitself": true
+   },
+   "t": 1798067364350,
+   "v": "yes",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "L-19": {
+   "ok": {
+    "terminal": true,
+    "confirm": true,
+    "space": true,
+    "comeback": true,
+    "branch": true
+   },
+   "t": 1798067375637,
+   "v": "yes",
+   "seconds": 11,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-23T12:26:57Z",
+  "at": "2026-12-23T22:52:49Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "994dca0a312f899d5a59ef38bdcecf4cf2653fc2",
-  "spec_sha256": "ee26da7b2b8c36ec5762e77734e129f7ff67ca4d3dc7f852c3e61dbf3bb6b0fd",
+  "commit": "b0b9ebd51c108329cbf6084cba9001eda88ea5f5",
+  "spec_sha256": "10e0647817e59b94e178c809f8d508300e0b35eb8242d31f6a352f062b133bf8",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -138,7 +175,16 @@
    "Q-62",
    "Q-63",
    "Q-64",
-   "L-13"
+   "L-13",
+   "L-14",
+   "L-15",
+   "L-16",
+   "L-17",
+   "L-18",
+   "L-19"
   ]
+ },
+ "pageNotes": {
+  "P-21": "why is this deck suddnly back in \"design\" i though we had already built this feature?"
  }
 }
