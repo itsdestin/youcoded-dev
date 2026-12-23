@@ -247,7 +247,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     // one, and that screen's opener would find its own chat (or project) not showing. A person opening a screen gets
     // a fresh window, so each picture starts with this tab's per-window storage empty. (Cleared on the old page,
     // same origin, before navigating; about:blank on the first screen throws, hence the catch.)
-    await tab.evaluate('try{sessionStorage.clear()}catch(e){}').catch(() => {});
+    // Unsent message drafts are kept too, and the page saves them again as it closes, so saving is switched off first.
+    await tab.evaluate("try{Storage.prototype.setItem=()=>{};sessionStorage.clear();Object.keys(localStorage).filter((k)=>k.startsWith('youcoded-draft')).forEach((k)=>localStorage.removeItem(k))}catch(e){}").catch(() => {});
     await tab.navigate(`${base}?${q}`);
     if (!(await waitFor(tab, "window.__youcodedScreens && document.body.innerText.trim().length > 20", 20_000))) throw new Error('the app did not start within 20 s');
     await tab.still(3000);
