@@ -14,7 +14,8 @@
   "Q-exact": "The wording made no sense without context. Asked again from scratch as a choice between drawings: what should you see before you press Yes?",
   "Q-words": "It was not explained enough. Asked again with what other apps do, and drawings of each choice: who writes the line that says what happened?",
   "Q-answers": "It was not clear what was being asked. Asked again as a choice between drawings: which buttons should every permission card have?",
-  "L-menus": "The startup menus are now drawn in the new look, so the list of today’s menus is no longer needed."
+  "L-menus": "The startup menus are now drawn in the new look, so the list of today’s menus is no longer needed.",
+  "L-fits": "Replaced by pictures of the chosen design in other themes and on a phone."
  },
  "steps": [
   {
@@ -398,49 +399,112 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "You were open to the first or third, or something between, but wanted the whole look redone.",
-   "reframed": "Buttons, code and the bubble are all redesigned. The card is now one surface, code has color, and only one button is filled."
+   "resolved": "Buttons stay at the bottom. One request shows at a time, the others wait behind it. The icon is text-sized, the card is smaller, and Always allow opens a menu."
   },
   {
-   "id": "L-fits",
+   "id": "D-colors",
    "words": true,
    "surface": "Chat cards",
-   "path": "In any chat",
-   "headline": "The whole window, the dark theme, and a phone",
+   "path": "When the assistant asks permission",
+   "headline": "How strong should the green, red and blue be?",
+   "today": "The buttons are bright green, blue and red, the same in every theme. All three shout equally.",
+   "problem": "You want those colors kept but tuned to the theme. How strong they are decides which button your eye goes to first.",
+   "proposal": "Green is Yes, red is No, blue is Always allow, each leaning slightly toward the theme’s own color. Choose the strength.",
+   "checked": "Seen on the permission cards photographed in the app.",
+   "variants": [
+    {
+     "id": "solid",
+     "label": "All three strong",
+     "summary": "Every button is fully colored.",
+     "pros": [
+      "The meaning of each button is clear at a glance."
+     ],
+     "cons": [
+      "Three strong colors compete.",
+      "Always allow draws as much attention as Yes."
+     ],
+     "picture": "pictures/v2-ask-solid.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "mixed",
+     "label": "Strong Yes, pale others",
+     "summary": "Yes is fully colored. No and Always allow are pale versions of theirs.",
+     "pros": [
+      "Your eye lands on Yes, and the others still read as red and blue.",
+      "Follows the app’s one-strong-button rule."
+     ],
+     "cons": [
+      "Nudges you a little toward Yes."
+     ],
+     "picture": "pictures/v2-ask-mixed.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "soft",
+     "label": "All three pale",
+     "summary": "Every button is a pale tint.",
+     "pros": [
+      "Calmest in the chat.",
+      "Does not push you toward any answer."
+     ],
+     "cons": [
+      "A waiting request is easier to miss."
+     ],
+     "picture": "pictures/v2-ask-soft.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-ask-more",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks permission",
+   "headline": "What the buttons do, and other themes",
    "context": true,
    "gallery": true,
    "calls": [
     {
-     "id": "window",
-     "call": "In the whole window",
-     "why": "The pictures above are cropped so you can read them. This shows how much of the window they take up.",
-     "picture": "pictures/look-window.png",
+     "id": "menu",
+     "call": "Pressing Always allow",
+     "why": "Opens the choices for that request. Each shows exactly what it covers, narrowest first. If there is only one choice, there is no menu.",
+     "picture": "pictures/v2-ask-menu.png",
      "shows": "proposed",
-     "picture_name": "Whole window"
+     "picture_name": "Always allow menu"
+    },
+    {
+     "id": "no",
+     "call": "Pressing No",
+     "why": "The buttons turn into a box where you can say what to do instead. You can leave it empty.",
+     "picture": "pictures/v2-ask-no.png",
+     "shows": "proposed",
+     "picture_name": "After pressing No"
     },
     {
      "id": "night",
      "call": "Dark theme",
-     "why": "The colors come from the theme, so every theme gets its own version.",
-     "picture": "pictures/look-night.png",
+     "why": "The same card in YouCoded Night.",
+     "picture": "pictures/v2-night.png",
      "shows": "proposed",
      "picture_name": "Dark theme"
     },
     {
-     "id": "phone",
-     "call": "On a phone, list of answers",
-     "why": "Rows are already full width, so nothing moves.",
-     "picture": "pictures/look-phone.png",
+     "id": "halftone",
+     "call": "Halftone Dimension",
+     "why": "The corners and colors follow the theme.",
+     "picture": "pictures/v2-halftone.png",
      "shows": "proposed",
-     "picture_name": "List on a phone"
+     "picture_name": "Halftone Dimension"
     },
     {
-     "id": "dockphone",
-     "call": "On a phone, in place of the message box",
-     "why": "Buttons stack, with Yes on top.",
-     "picture": "pictures/look-dock-phone.png",
+     "id": "phone",
+     "call": "On a phone",
+     "why": "Everything still fits on one row of buttons.",
+     "picture": "pictures/v2-phone.png",
      "shows": "proposed",
-     "picture_name": "Message box on a phone"
+     "picture_name": "Phone"
     }
    ]
   },
@@ -465,51 +529,65 @@
    "caption": "Finished work today",
    "variants": [
     {
-     "id": "line",
-     "label": "One line that opens",
-     "summary": "Closed, it names the file and the result (bottom message). Opened, it is a plain list, with the failed output shown (top message).",
+     "id": "chips",
+     "label": "Small labels",
+     "summary": "A row of small labels under the answer. Press one to open it. The failed tests are open here.",
      "pros": [
-      "Keeps the chat short.",
-      "Keeps the one-line summary you chose in September."
+      "Very short, and each part opens on its own.",
+      "Problems stand out in red."
      ],
      "cons": [
-      "You press once to see the steps."
+      "Many changed files would wrap onto more rows."
      ],
-     "picture": "pictures/look-steps-line.png",
+     "picture": "pictures/v2-steps-chips.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "rail",
-     "label": "Steps you can follow",
-     "summary": "Every step stays visible down the side of the message, in the order it happened.",
+     "id": "receipt",
+     "label": "A short summary",
+     "summary": "Up to three lines: what changed, what was tested, what it looked at.",
      "pros": [
-      "You always see what it did, and what it is doing now."
+      "Always the same shape, so you know where to look.",
+      "Long tasks stay short."
      ],
      "cons": [
-      "Long tasks get long, so older steps would need to fold.",
-      "Replaces the one-line summary."
+      "Loses the order things happened in."
      ],
-     "picture": "pictures/look-steps-rail.png",
+     "picture": "pictures/v2-steps-receipt.png",
      "shows": "proposed"
     },
     {
-     "id": "results",
-     "label": "Results first",
-     "summary": "Changed files and problems get their own rows with a button. Reading and searching shrink to one small line.",
+     "id": "strip",
+     "label": "Separate little lines",
+     "summary": "Each step is its own small line above the answer, outside the message.",
      "pros": [
-      "What you care about is one press away."
+      "The answer stays completely clean.",
+      "Shows the order things happened."
      ],
      "cons": [
-      "Many changed files make a tall message.",
-      "Replaces the one-line summary."
+      "Long tasks fill the chat with lines."
      ],
-     "picture": "pictures/look-steps-results.png",
+     "picture": "pictures/v2-steps-strip.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "sentence",
+     "label": "One sentence",
+     "summary": "The work is written as a sentence. The highlighted words open the details.",
+     "pros": [
+      "Reads like plain English.",
+      "Smallest of all."
+     ],
+     "cons": [
+      "Harder to scan when a lot happened."
+     ],
+     "picture": "pictures/v2-steps-sentence.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You asked whether the pictures were throwaway mockups or the real plan, and said they were bad.",
-   "reframed": "The last ones were rough sketches. These are built in the app’s real chat window, and the one you choose is what I would build."
+   "reopened": "You chose none of the three.",
+   "reframed": "Four different ideas, all much smaller than before. The answer comes first, and the work behind it takes a few short lines at most."
   },
   {
    "id": "D-words",
@@ -592,53 +670,66 @@
    "caption": "Two questions from the assistant today",
    "variants": [
     {
-     "id": "rows",
-     "label": "List of answers",
-     "summary": "One question at a time. Press a row to answer, or type your own in the last one. Matches the list version of the permission card.",
+     "id": "list",
+     "label": "A simple list",
+     "summary": "One question at a time. Pick one, or type your own answer below, then press Next.",
      "pros": [
-      "One press per question.",
-      "One pattern to learn for permissions and questions."
+      "Easy to compare, with room for a short explanation.",
+      "Matches the permission card."
      ],
      "cons": [
       "You see the second question only after the first."
      ],
-     "picture": "pictures/look-question-rows.png",
+     "picture": "pictures/v2-question-list.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "sheet",
-     "label": "All on one card",
-     "summary": "Every question at once, each in its own group, sent together.",
+     "id": "tabs",
+     "label": "A tab for each question",
+     "summary": "The same list, with every question named along the top.",
      "pros": [
-      "See everything before you answer.",
-      "Change your mind freely."
+      "You can jump between questions and change your mind."
      ],
      "cons": [
-      "Gets tall with many questions.",
-      "Always needs a final press to send."
+      "One extra row on the card.",
+      "Long names would not fit well on a phone."
      ],
-     "picture": "pictures/look-question-sheet.png",
+     "picture": "pictures/v2-question-tabs.png",
      "shows": "proposed"
     },
     {
-     "id": "dock",
-     "label": "In place of the message box",
-     "summary": "Choices sit side by side where you normally type. Matches the message-box version of the permission card.",
+     "id": "chips",
+     "label": "Small buttons",
+     "summary": "Every question at once, with its choices side by side.",
      "pros": [
-      "Always in the same place.",
-      "Typing your own answer feels natural."
+      "Fastest when the choices are a word or two.",
+      "See everything together."
      ],
      "cons": [
-      "Long choices need more height.",
-      "You cannot send a normal message until you answer or skip."
+      "Only the chosen option’s explanation shows.",
+      "Long choices look messy."
      ],
-     "picture": "pictures/look-question-dock.png",
+     "picture": "pictures/v2-question-chips.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "detail",
+     "label": "List with an explanation",
+     "summary": "Choices at the left, and the full explanation of the chosen one at the right.",
+     "pros": [
+      "Best for big decisions with real trade-offs."
+     ],
+     "cons": [
+      "Too much for simple questions.",
+      "Tight on a phone."
+     ],
+     "picture": "pictures/v2-question-detail.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You said all three were terrible.",
-   "reframed": "Started over. These use the same new look as the permission cards, in the real chat window."
+   "reopened": "You ruled out the message box, were unsure about the other two, asked for more options, and said the corners did not fit together.",
+   "reframed": "The corners clashed because each part had its own roundness. Now each inner corner follows the one around it. Here are four options, none in the message box."
   },
   {
    "id": "D-startup",
@@ -647,17 +738,49 @@
    "path": "When Claude Code starts",
    "headline": "Should Claude Code’s startup menus look like this?",
    "today": "When Claude Code starts for the first time, it asks things like “which colors?” and “do you trust this folder?”. YouCoded shows these as cards. The color one is seven similar buttons in a row.",
-   "problem": "The color names mean little without seeing them, and these cards look unlike the rest of the chat.",
-   "proposal": "Give them the same new look. Colors become small previews, with the five rarer choices behind “More choices”. The other startup menus would follow the same pattern.",
+   "problem": "The first drawing was busy: a heading with a second line under it, uneven corners, and a label inside a label.",
+   "proposal": "One short heading, two previews that line up, and one strong button. The five rarer color choices sit behind More.",
    "checked": "Read in the app’s code and photographed.",
-   "picture": "pictures/look-startup.png",
+   "picture": "pictures/v2-startup-colors.png",
    "shows": "proposed",
-   "caption": "Two startup menus in the new look"
+   "caption": "Choosing colors, cleaned up",
+   "reopened": "You said it was a big improvement but needed cleaning up.",
+   "reframed": "Fewer words, matching corners, smaller icons, and the same buttons as the other cards."
+  },
+  {
+   "id": "L-startup",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When Claude Code starts",
+   "headline": "The other startup menus follow the same pattern",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "trust",
+     "call": "Trusting a folder",
+     "why": "A yes or no, so it uses the same green and red as permissions.",
+     "picture": "pictures/v2-startup-trust.png",
+     "shows": "proposed",
+     "picture_name": "Trust a folder"
+    },
+    {
+     "id": "signin",
+     "call": "Signing in",
+     "why": "A list of choices, so it looks like the assistant’s own questions.",
+     "picture": "pictures/v2-startup-signin.png",
+     "shows": "proposed",
+     "picture_name": "Sign in"
+    }
+   ]
   }
  ],
  "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",
  "notes_handled": {
   "P-rules": "Rewrote all three unclear questions from scratch. Each now says what the card is, shows it today, shows what other apps do, and lets you choose between drawings.",
-  "P-questions": "Threw the old drawings away and started over from the app's own design guide, your theme and the other apps' screens. Everything new is built in the real chat window."
+  "P-questions": {
+   "round": "Round 3",
+   "done": "Thank you. Kept this direction, and used your other notes to refine it."
+  }
  }
 }
