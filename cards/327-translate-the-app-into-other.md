@@ -1,7 +1,7 @@
 ---
 id: 327
 title: Translate the app into other languages
-stage: explore
+stage: planning
 tags: user-interface, feature, growth
 branch: 327-translate-the-app-into-other
 created: 2026-12-05
