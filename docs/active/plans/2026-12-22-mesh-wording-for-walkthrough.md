@@ -71,3 +71,7 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 ## Privacy page: must change before release (his words needed)
 - `docs/privacy.html:162` says Antigravity chats "stay on the computer where you had them, and neither the chats nor their names sync." Untrue once they sync between paired devices.
 - `docs/privacy.html:60` ("YouCoded's servers never see it") needs wording for the Mesh relay, for every kind of chat.
+
+## To point out in the walkthrough
+- "(Not Available)" (approved on the talk-only-offer deck, B-1 and C-1) also shows with the Mesh off, replacing "Project folder not on this device" on the Resume card and in the floating buddy's Resume list.
+- "Restore from backup" is hidden while the Mesh is off.
