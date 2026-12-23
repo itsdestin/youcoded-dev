@@ -61,3 +61,10 @@ Reported by the session running that branch; its landed list and the presence of
 - Cards the new look must also cover: outside agents (Codex, OpenCode, Hermes), a drafted automation, a plan with "What to change?", hiring a specialist, "This reply didn't finish", "Continue when it resets", and the spending pause.
 - Enter presses the focused button on a card, never the highlighted one behind it.
 - Open: a No in a local-model chat still reads "Ran a command … FAILED". The answered look should say the user declined.
+
+## To put to Destin in the next round
+
+Reported by the polish-campaign session after a walkthrough of "it deleted my file". Not yet checked here, and not decided.
+
+- **The closed row can hide a delete or a replaced file.** It read "Read 2 files and edited a file (+2 more)"; the hidden two were an overwrite and a delete, and the opened delete said only "Ran a command". Proposal: always name deletes and replaced files in the closed row. This changes the closed row he asked to keep exactly as it is, so it is his call.
+- **No way back from the chat.** After an edit, overwrite or delete, the step offers only "Open". Proposal: draw an "Earlier version" action on the step. `FileVersionsDialog` on `session/polish-campaign` covers files with kept versions; files deleted by a command have none, so the action must not appear there.
