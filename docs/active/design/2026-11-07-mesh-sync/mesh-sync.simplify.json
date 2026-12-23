@@ -2122,7 +2122,8 @@
    "prompt": "Type the words you want. Proposed: On the new device, open YouCoded, go to Settings, then Devices, then the Join button. Scan this code.",
    "picture": "images-last-open/deck-join-how.png",
    "shows": "proposed",
-   "visual": true
+   "visual": true,
+   "resolved": "Built with your words, capitals corrected. The two separate lines are gone."
   },
   {
    "id": "Q-63",
@@ -2138,7 +2139,8 @@
    "prompt": "Type the words you want. Proposed: Nothing is deleted.",
    "picture": "images-last-open/deck-join-combine.png",
    "shows": "proposed",
-   "visual": true
+   "visual": true,
+   "resolved": "The line is removed. Nothing sits above the two counts."
   },
   {
    "id": "Q-64",
@@ -2154,7 +2156,8 @@
    "prompt": "Type the words you want. Proposed: Add a device",
    "picture": "images-last-open/deck-join-title.png",
    "shows": "proposed",
-   "visual": true
+   "visual": true,
+   "resolved": "The waiting screen is now the same window with your words; only the button shows it is waiting."
   },
   {
    "id": "P-19",
@@ -2244,6 +2247,451 @@
        "Doesn’t say what it is waiting for."
       ]
      }
+    }
+   ]
+  },
+  {
+   "id": "P-20",
+   "page": "Words: chat bars",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-14",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Chat screen",
+   "headline": "Bars and notices in a chat",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "off",
+     "call": "Keep “Laptop is offline.”",
+     "why": "The bar when the other device is off.",
+     "picture": "images-wording/offline.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "chip",
+     "call": "Drop “(offline)” from the device button below",
+     "why": "The bar above it already says so.",
+     "picture": "images-wording/offline.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "update",
+     "call": "Keep “Update YouCoded to keep using this chat.”",
+     "why": "When this app is older than the other one.",
+     "picture": "images-wording/update.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "closed",
+     "call": "Keep “Phone no longer has this chat open.” and “Continue here”",
+     "why": "When the chat was closed over there.",
+     "picture": "images-wording/closed.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "connect",
+     "call": "Keep “Connecting to Phone…”",
+     "why": "Shown for a moment while connecting.",
+     "picture": "images-wording/connecting.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "poptitle",
+     "call": "Keep “Phone is offline” and “Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version.”",
+     "why": "The window that opens before you continue here.",
+     "picture": "images-wording/chat-off-popup.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "popfirst",
+     "call": "Drop “This chat runs on Phone.” from that window",
+     "why": "Its title already names the phone.",
+     "picture": "images-wording/chat-off-popup.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "resume",
+     "call": "Keep “This chat isn't on this device yet.”",
+     "why": "In the list of past chats.",
+     "picture": "images-wording/resume-away.jpg",
+     "shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-21",
+   "page": "Words: moving a chat",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-15",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Move window",
+   "headline": "Moving a chat to another device",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "wait",
+     "call": "Keep “The switch waits for a running reply to end.”",
+     "why": "The move window.",
+     "picture": "images-wording/move-here.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "helpers",
+     "call": "Keep “2 helpers still working on Phone will stop.”",
+     "why": "Same window, when helpers are working.",
+     "picture": "images-wording/move-here.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "files",
+     "call": "Keep “This project's files are not shared, so files changed on Phone are not on this device.”",
+     "why": "Same window, when the project is not shared.",
+     "picture": "images-wording/move-here.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "commands",
+     "call": "Keep “2 commands running in the background will stop.” and “1 helper still working will stop.”",
+     "why": "Moving away from this device.",
+     "picture": "images-wording/move-commands.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "refused",
+     "call": "Keep “Phone can't take this chat” and “That device does not have this chat's project.”",
+     "why": "When the other device cannot take it.",
+     "picture": "images-wording/move-refused.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "late",
+     "call": "Keep “The assistant is still replying. Its files switch on when the reply ends.”",
+     "why": "Under your “sync is complete” line, after a project copy.",
+     "picture": "images-wording/copy-done-late.jpg",
+     "shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-22",
+   "page": "Words: pairing and phone",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-16",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Pairing",
+   "headline": "Pairing a new device",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "scan",
+     "call": "Keep “Join your devices”, “On a device you already use, open Settings > Devices > Add a device. Point this camera at the code.” and “Type a code instead”",
+     "why": "The camera screen on the new device.",
+     "picture": "images-wording/pair-scan.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "type",
+     "call": "Keep “Type the code” and “The code is on your other device, under Settings > Devices > Add a device.”",
+     "why": "Typing instead of scanning.",
+     "picture": "images-wording/pair-type.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "conn",
+     "call": "Keep “Connecting to the other device”",
+     "why": "While the two find each other.",
+     "picture": "images-wording/pair-connecting.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "bg",
+     "call": "Keep “Keep syncing when the app is closed” and “Allow YouCoded to keep running so your devices stay up to date.”",
+     "why": "Asked once on a phone, after pairing.",
+     "picture": "images-wording/phone-background.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "bgdrop",
+     "call": "Drop “Android can stop YouCoded in the background, which pauses syncing between your devices.”",
+     "why": "From that same window. The next sentence still says what to do.",
+     "picture": "images-wording/phone-background.jpg",
+     "shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-23",
+   "page": "Words: Devices",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-17",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Devices",
+   "headline": "Settings, Devices",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "unpaired",
+     "call": "Drop “This device is not paired with any other yet.”",
+     "why": "With nothing paired, the button below already says what to do.",
+     "picture": "images-wording/devices-unpaired.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "host",
+     "call": "Keep “Not reachable since 5:59 AM” and “Our server is holding your chats until the super-host is back. Check that it is on and online.”",
+     "why": "When the super-host can't be reached.",
+     "picture": "images-wording/devices-superhost-off.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "wifi",
+     "call": "Keep “Connect directly on home wifi”",
+     "why": "The switch at the top.",
+     "picture": "images-wording/devices-wifi.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "wifidrop",
+     "call": "Drop “Devices on the same wifi talk to each other directly, without the relay.”",
+     "why": "The title says it, and “relay” means nothing to most people.",
+     "picture": "images-wording/devices-wifi.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "ask",
+     "call": "Keep “Allow YouCoded on your network?” and “Your computer is about to ask whether YouCoded may find other devices on your network. Choose Allow, so your devices can connect directly on your wifi.”",
+     "why": "Shown just before the computer's own question.",
+     "picture": "images-wording/wifi-ask.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "remove",
+     "call": "Keep “Laptop stops getting new chats. Chats that run on it move to your other devices.” and “Anything it had not sent is lost unless you add it again.”",
+     "why": "The Remove window.",
+     "picture": "images-wording/devices-remove.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "removedrop",
+     "call": "Drop “It keeps what it has and can be added again.”",
+     "why": "From the Remove window. The warning that follows stays.",
+     "picture": "images-wording/devices-remove.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "stale",
+     "call": "Keep “Not on for 34 days” and “Remove it from your devices?”",
+     "why": "A device not on for a month.",
+     "picture": "images-wording/devices-stale.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "staledrop",
+     "call": "Drop “Tablet has not been on for 34 days.”",
+     "why": "From that window: the title says it and the button names the device.",
+     "picture": "images-wording/devices-stale.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "clock",
+     "call": "Keep “Clocks don't match” and “Laptop's clock is about 5 minutes behind this device's, so direct connections at home are paused. Turn on automatic date and time on both devices.”",
+     "why": "When two clocks disagree.",
+     "picture": "images-wording/devices-clock.jpg",
+     "shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-24",
+   "page": "Sentences that aren't true",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone. These four only cut words."
+  },
+  {
+   "id": "L-18",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Words to fix",
+   "headline": "Four sentences the app no longer lives up to",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "fifty",
+     "call": "Drop “files over 50 MB” from “Secret files, files over 50 MB, and files the project can rebuild stay on the other device.”",
+     "why": "Big files now travel between paired devices. Only the old GitHub backup still skips them.",
+     "picture": "images-wording/copy-window.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "kept",
+     "call": "Drop “and are not kept” from “Messages sent while you are away from home pass through our server and are not kept.”",
+     "why": "With cloud caching on, our server holds a locked copy. You asked for “without being kept” before caching existed.",
+     "picture": "images-last-open/deck-superhost-window.png",
+     "shows": "built"
+    },
+    {
+     "id": "deleted",
+     "call": "Drop “It will be deleted from all of your devices.” from Delete",
+     "why": "Copies can stay in old GitHub backups, Google's memory of an Antigravity chat, or a chat file the app can't fully read.",
+     "picture": "images-wording/delete-version.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "byitself",
+     "call": "Drop “This carries on by itself.” under a waiting file when no device is named",
+     "why": "A drive that refuses a big file for good shows it too, and then nothing carries on."
+    }
+   ]
+  },
+  {
+   "id": "P-25",
+   "page": "One button, one warning",
+   "stage": "design",
+   "intro": "Two things to pick from drawings. Made-up devices."
+  },
+  {
+   "id": "Q-65",
+   "words": true,
+   "surface": "Chat",
+   "path": "Terminal view of a chat on a device that is off",
+   "headline": "A Continue here button, or only the line?",
+   "visual": true,
+   "today": "The terminal view and files panel say only “This lives on Laptop.” The chat view has Continue here; these two have no button.",
+   "problem": "To carry on, you have to know to switch back to the chat view.",
+   "proposal": "Pick whether these two get their own button.",
+   "checked": "Read in the app code and pictured on 2026-12-23 with made-up devices. The button is drawn, not built.",
+   "variants": [
+    {
+     "id": "text",
+     "label": "Only the line",
+     "picture": "images-last-open/deck-terminal-text.png",
+     "shows": "built",
+     "pros": [
+      "One place to continue a chat: the chat view."
+     ],
+     "cons": [
+      "A dead end until you switch views."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "button",
+     "label": "Add button",
+     "picture": "images-last-open/deck-terminal-button.png",
+     "shows": "proposed",
+     "pros": [
+      "You can carry on from where you are."
+     ],
+     "cons": [
+      "A second way to take a chat over.",
+      "The same button appears twice with the panel open."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-66",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project that keeps failing to save",
+   "headline": "Should a project that can't save say so?",
+   "visual": true,
+   "today": "A shared project that keeps failing to save on this computer shows nothing. It looks synced.",
+   "problem": "You would believe your files are safe on your other devices when they are not.",
+   "proposal": "Use the project's existing red “Sync problem” mark, which opens this box.",
+   "checked": "Silence seen in a two-computer test run on 2026-12-23. The box is the app's own, posed with a made-up project.",
+   "variants": [
+    {
+     "id": "box",
+     "label": "Show it",
+     "picture": "images-last-open/deck-save-box.png",
+     "shows": "proposed",
+     "pros": [
+      "You know to act, with Try again and Report bug.",
+      "No new words."
+     ],
+     "cons": [
+      "The box does not say why, even for a full disk."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "silent",
+     "label": "Stay silent",
+     "picture": "images-last-open/deck-save-today.png",
+     "shows": "today",
+     "pros": [
+      "Nothing new on screen."
+     ],
+     "cons": [
+      "Files can stop syncing for weeks unnoticed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-26",
+   "page": "Small things",
+   "stage": "design",
+   "intro": "Each row is my suggestion. Tick it, or say what you want instead."
+  },
+  {
+   "id": "L-19",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "What you would notice",
+   "headline": "Small behaviours",
+   "calls": [
+    {
+     "id": "confirm",
+     "call": "If Check Delivery finds a message did arrive, the messages waiting behind it go by themselves",
+     "why": "Today they stay stopped until you press Dismiss."
+    },
+    {
+     "id": "space",
+     "call": "When there isn't room to copy a project, show the free space only once",
+     "why": "Today the size bar and the red box both say it. The red box would say “Not enough room.”"
+    },
+    {
+     "id": "comeback",
+     "call": "A deleted second version that comes back, or its tab closing, stays unexplained",
+     "why": "It comes back when newer words were written in it elsewhere. Explaining it needs a new sentence."
+    },
+    {
+     "id": "branch",
+     "call": "Switching branches in a synced code project also changes the files on your other devices",
+     "why": "Files the new branch lacks go to their trash."
+    },
+    {
+     "id": "attach",
+     "call": "Files attached to a chat are copied to your other devices with it, up to 25 MB each",
+     "why": "So they open from any device."
+    },
+    {
+     "id": "twin",
+     "call": "A second device with the same name is listed as “name 2”",
+     "why": "Otherwise two rows look identical. You can rename either."
+    },
+    {
+     "id": "winname",
+     "call": "A file whose name Windows can't use is left out on a Windows computer, without a notice",
+     "why": "Telling you would need a new sentence and a place for it."
     }
    ]
   }
