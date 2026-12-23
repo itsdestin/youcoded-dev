@@ -1,14 +1,14 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T21:23:43.657Z",
- "submitted": null,
+ "started": "2026-12-23T21:28:34.713Z",
+ "submitted": "2026-12-23T21:30:01Z",
  "cur": 0,
  "answers": {
   "A-steps": {
    "ok": {
     "read": true
    },
-   "t": 1798061023695
+   "t": 1798061314744
   },
   "A-behind": {
    "ok": {
@@ -19,7 +19,7 @@
     "answer": true
    },
    "v": "yes",
-   "t": 1798061023695
+   "t": 1798061314744
   },
   "A-choices": {
    "ok": {
@@ -32,15 +32,35 @@
     "raw": true,
     "old": true
    },
-   "t": 1798061023695
+   "t": 1798061314744
+  },
+  "A-line": {
+   "v": "yes",
+   "t": 1798061399988,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "A-stop": {
+   "v": "pick",
+   "pick": "under",
+   "t": 1798061399988,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "A-long": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1798061399988,
+   "seconds": 17,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-23T21:23:43Z",
+  "at": "2026-12-23T21:24:18Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "5950af96b3648c0be8eda5837854c8d0c514b534",
+  "commit": "8d592e6051ed46b6ce986b0b4fa6a4a4188449a8",
   "spec_sha256": "cf9be7e8b95e333c312452cb44ac74d73937ce0f7f1a15326ecab4ae8ddbc92a",
-  "spec_dirty": true,
+  "spec_dirty": false,
   "ids": [
    "S-steps",
    "S-ask",
