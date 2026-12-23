@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state. When the session-start report's "Where things are" block is present, it already covers the subsystem index, Hot paths and On-disk state; open MAP.md only for a row's depth docs/rules/tests, or a missing block — never assume it ran in a native session.
+Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state.
 
 **Before any development edit, including docs:** `node scripts/workspace-start.mjs --session <stable-key> [repo…]`. Use its returned absolute paths and read that workspace's instructions. Never edit shared checkouts first.
 
@@ -53,7 +53,7 @@ Runtime verification goes through an isolated dev worktree and `bash scripts/run
 - **One workstream = one branch per repo**. A session or workstream gets a single `session/<key>` branch in each repo it touches; Destin reviews that one branch. Subagents commit onto it, never onto branches of their own. Parallel writers each get their own worktree only if they must, as a scratch copy of the workstream branch: they finish by merging or cherry-picking back onto it, and their scratch branches are deleted before you report (never pushed or presented as results). A report names the one branch, not a list.
 - Stage explicit paths and inspect the staged diff. App code commits go to the app repo; workspace docs/tooling to `youcoded-dev`.
 - **Standing authorization: make regular checkpoint commits and backup pushes of this session's own approved work to its feature branches, without asking.** Push at meaningful checkpoints and before pausing/handoff; do not wait for final verification or merge approval. Before every push, secrets-scan all outgoing commits, including intermediate versions, in public and private repos. If the scan fails or cannot run, do not push; report the blocker. This does not authorize merges, releases, amend/reset, force-pushes, destructive operations or publishing other sessions' work. Details: `docs/workspace-workflows.md`.
-- **"Merge" means merge AND push**, then archive shipped lifecycle docs, close their cards and remove merged worktrees and local/remote branches. Merge only on explicit instruction; never end a turn suggesting it. **Exception — record-only changes land without asking**: a change touching only `docs/archive/**`, deck answers files, wrap-up ledger entries and `cards/` may be merged and pushed to master by the session that made it, after the usual secrets scan. Rules, guidance, scripts and app code still wait for his word. **Exception — invisible fixes**: a fix no user can see or feel may be landed by its session once a fresh reviewer that did not write it has checked the code and looked for regressions, and `verify.sh` plus GitHub's checks pass; tell him afterwards what landed. Anything visible, or in doubt, still waits for his word.
+- **"Merge" means merge AND push**, then archive shipped lifecycle docs, close their cards and remove merged worktrees and local/remote branches. Merge only on explicit instruction; never end a turn suggesting it. **Exception — record-only changes land without asking**: a change touching only `docs/archive/**`, deck answers files, wrap-up ledger entries and `cards/` may be merged and pushed to master by the session that made it, after the usual secrets scan. Rules, guidance, scripts and app code still wait for his word. **Exception — invisible fixes**: a fix no user can see or feel may be landed by its session once a fresh reviewer that did not write it has checked the code and looked for regressions, and `verify.sh --final` passes; tell him afterwards what landed. Anything visible, or in doubt, still waits for his word.
 - Confirm remote ancestry before cleanup. `gh pr merge --delete-branch` can merge successfully then fail its local checkout step; verify before retrying. Run `bash scripts/close-out.sh <branch> [<repo>]` yourself and address findings within the approved scope.
 - Stop this session's dev server after landing on master unless Destin asks to keep it. Worker deployment is CI-driven on master; never tell him to run `wrangler deploy`.
 
@@ -65,19 +65,21 @@ Commands, cleanup recipes and recovery: `docs/workspace-workflows.md` → Git, w
 
 **Counts, exemptions and negatives require evidence.** Search repo-wide before narrowing; use verdict tools where possible. A MAP entry is a starting point, not proof of completeness. Verify surprising negatives and cross-platform claims before making them durable in commits, docs or cards. Report search scope and truncation honestly.
 
-**Prefer verdicts:** `npm run knip` for dead code, `tsc --noEmit` for types, lint for its bug classes, IPC parity tests for bridge coverage, ast-grep for executable invariants, and `scripts/verify.sh` for combined desktop checks.
+**Prefer verdicts:** `npm run knip` for dead code, `tsc --noEmit` for types, lint for its bug classes, IPC parity tests for bridge coverage, ast-grep for executable invariants.
 
 **Use tool descriptions as runtime truth.** Prefer dedicated file tools — reading and editing through shell `cat`/`sed`/heredocs loads NO path-scoped rule, because rules fire on the file tools. If a harness mode pushes you toward Bash, open the rules `docs/MAP.md` names for the subsystem yourself. Quote shell glob patterns and URLs; use `rg -n`, never clustered `rg -rn`/`rg -nr` (`-r` means replacement). Avoid broad process-name kills; identify exact PIDs and never signal the live app. Claude Code's login-shell/ugrep workarounds are not facts about native Bash: YouCoded's native Bash uses bash and its Grep tool invokes ripgrep directly.
 
 ### Code and copy standards
 
-Annotate non-trivial code edits with a **WHY** comment. Check cross-cutting consequences and desktop/Android parity after IPC changes.
+**Comment only what the code cannot show:** why something odd is deliberate, what breaks if it is simplified, an outside system's quirk, a hidden limit. Present tense, three lines at most (more only for security or a protocol). No dates, names, card numbers or history: what changed goes in the commit message and your report to Destin. Prefer a test or a clearer name. Update the existing comment; never stack a second.
+
+Check cross-cutting consequences and desktop/Android parity after IPC changes.
 
 Never invent an error cause. Use `<ErrorState>` (`components/ui/states.tsx`), which draws the design guide's red-tinted notice box with its buttons inside at the right: specific accurate detail + Try again for recoverable failures; general non-committal errors with Report bug and Diagnose for unknown causes. See `docs/error-message-standards.md`.
 
 ## Workspace Setup
 
-`node scripts/workspace-start.mjs --session <stable-key> [repo…]` creates/resumes the workspace and requested component worktrees. Reuse the session key. Read `docs/workspace-start.md` for recovery and options.
+Startup is the `workspace-start` command above; reuse the session key. Recovery and options: `docs/workspace-start.md`.
 
 `bash setup.sh` is installation/explicit maintenance, not session startup. Shared-checkout commits are guarded; work from isolated branches. Leave shared leftover copies alone—workspace sync owns reconciliation. Details: `docs/workspace-workflows.md` → Workspace Setup.
 
@@ -87,15 +89,15 @@ Choose the route by request (read-only review, edit, UI feature, fix-executing a
 
 ### New Features & UI/UX Changes
 
-UI design precedes backend implementation. Read `.claude/rules/feature-flow.md` and `docs/active/design/2026-10-13-ui-design-guide.md` before proposing a new interface, **and open two or three existing app surfaces that do the same job as references; name them when showing the work**. **Explore what exists first; open with "here is how I understand this" for him to mark Holds / Fails. Scope and hard rules are asked in words; layout, the path between screens and how parts interact are his to decide on drawn designs (two to four per screen), never as words-only questions; everything else he could notice is listed for him to change, defaults and phone layout first; wording is edited last, on the real screens** (feature-flow → The order; What is asked, shown, listed). The whole piece of work is then shown as a **walkthrough deck, before building and again after** (`scripts/ui-review/templates/walkthrough.json`); the work is finished when every request he made is a row in the before-walkthrough and he has gone through the after-walkthrough and changed nothing. Decks, not galleries or prose substitutes: `preview` the built deck and read the contact sheet before he sees it, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself); re-serve an already-answered deck with `serve --no-build`. Kinds, fields and refusals: `.claude/rules/review-deck.md`, depth in `scripts/ui-review/deck/AUTHORING.md`, starting points in `scripts/ui-review/templates/`. Motion/drag/hover use operable live steps. Approved UI is what the backend is built to; reopening it requires a deck.
+UI design precedes backend implementation. Read `.claude/rules/feature-flow.md` and `docs/active/design/2026-10-13-ui-design-guide.md` before proposing a new interface, **and open two or three existing app surfaces that do the same job as references; name them when showing the work**. **Explore what exists first; open with "here is how I understand this" for him to mark Holds / Fails. Scope and hard rules are asked in words; layout, the path between screens and how parts interact are his to decide on drawn designs (two to four per screen), never as words-only questions; everything else he could notice is listed for him to change, defaults and phone layout first; wording is edited last, on the real screens** (feature-flow → The order; What is asked, shown, listed). All of it is **ONE growing deck per feature** (`templates/growing.json`; stages Understanding, Design, Before build, After build); finished when every request is a Before build row and he goes through After build changing nothing. Decks, not galleries or prose substitutes: `preview` the built deck and read the contact sheet before he sees it, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself); re-serve an already-answered deck with `serve --no-build`. Kinds, fields and refusals: `.claude/rules/review-deck.md`, depth in `scripts/ui-review/deck/AUTHORING.md`, starting points in `scripts/ui-review/templates/`. Motion/drag/hover use operable live steps. Approved UI is what the backend is built to; reopening it requires a deck.
 
 The checks menu on the before-walkthrough (Will run / Skip each, with why) is Destin's to steer: the code review, row-to-answer tracing, the fresh grader and the done gate (`review-cards.py walkthrough-check`) are ON unless he switches them off; the context-free UX tester is offered on design decks, off unless asked. A comment he leaves on a check row is passed to that checker as "also check this". Run the ones left on, show each result (each review finding its own row) with proof. Briefs: `scripts/ui-review/{ux-tester,code-reviewer}.md`; full route: `.claude/rules/feature-flow.md`. This overrides generic brainstorming chat-question habits for YouCoded features.
 
-**Small changes, features or bug fixes with clear direction** may skip the questions deck and the before-walkthrough; the after-walkthrough or a UI review deck is then the first thing Destin sees. Ask him before skipping to confirm that is what he wants.
+**Small changes with clear direction** may start the growing deck at Before build; name the route in your first message and go ahead.
 
 ### Asking Destin many questions at once
 
-Four or more questions go on a questions deck — a words-only review deck: copy `scripts/ui-review/templates/questions.json`, `preview` it and read the contact sheet, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself). Every question carries context-free Today / Problem / Proposal / Options with user-facing pros and cons, as fields the builder enforces; questions share one scrolling page unless a page marker starts a new one. Fewer than four or wording-only questions may stay in chat, except where feature-flow requires a deck. Fields, kinds and commands: `.claude/rules/review-deck.md` and `scripts/ui-review/deck/AUTHORING.md`.
+Four or more questions go on a deck: **a feature's go on its growing deck**; `templates/questions.json` only for a one-off set outside any feature. Ask few, never twice (review-deck.md). `preview` the deck and read the contact sheet, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself). Every question carries context-free Today / Problem / Proposal / Options with user-facing pros and cons, as fields the builder enforces; questions share one scrolling page unless a page marker starts a new one. Fewer than four or wording-only questions may stay in chat, except where feature-flow requires a deck. Fields, kinds and commands: `.claude/rules/review-deck.md` and `scripts/ui-review/deck/AUTHORING.md`.
 
 ### UI Workbench
 
@@ -105,7 +107,7 @@ Dev launches must include `--label "Feature Name"`; concurrent instances also ne
 
 ### UI review: screenshots, click-through, journeys
 
-Pictures of named screens: `node scripts/shoot/shoot.mjs <names|'globs'> [--themes …] [--before <base> --after <worktree>]` (`--list` names every screen). A picture counts only when its screen proved it is showing; a failed one is listed with its reason — **unreviewed, not fine**. To act like a user (menus, hover, drag, typing, results after a click): `node scripts/shoot/explore.mjs start`, then numbered steps. Saved click paths (`youcoded/desktop/tests/journeys/`) and `shoot --check` run in `verify.sh`. A new `<Dialog>` needs `screen=` or `noScreen="<why>"`. Depth: `scripts/shoot/README.md`.
+Pictures of named screens: `node scripts/shoot/shoot.mjs <names|'globs'> [--themes …] [--before <base> --after <worktree>]` (`--list` names every screen). A picture counts only when its screen proved it is showing; a failed one is listed with its reason — **unreviewed, not fine**. To act like a user (menus, hover, drag, typing, results after a click): `node scripts/shoot/explore.mjs start`, then numbered steps. `verify.sh --final` runs every screen and the saved click paths (`youcoded/desktop/tests/journeys/`). A new `<Dialog>` needs `screen=` or `noScreen="<why>"`. Depth: `scripts/shoot/README.md`.
 
 ### Demo clips and the landing page
 
@@ -117,7 +119,7 @@ Use existing tools before inventing a rig: `scripts/ui-probe.mjs` for an isolate
 
 ### Local build & test
 
-**Before claiming a desktop change done, run `bash scripts/verify.sh [<worktree>]`.** It covers types, related tests plus source-scanning guards, knip, lint and ast-grep; `--full` forces the full suite. It covers desktop only. Android and Worker need their own checks.
+**While working: `bash scripts/verify.sh [<worktree>]`** (`--screens <names>`; after a fix, `--retry-failed`). **Before a desktop change is done or merged: push, open a draft PR (allowed without asking), then `verify.sh --final` once, in the background.** Only `FINAL PASS` counts. Never run the full suite by hand. Android and Worker: separate checks.
 
 **A failing or flaky test is fixed when it is found, never filed as a work item** — even if it predates your change or looks unrelated. In read-only work, report it and ask. If it truly cannot be fixed here (e.g. a Windows-only failure), tell Destin why rather than filing it. Diagnosis steps: `.claude/rules/test-suite-hygiene.md` → Before calling a failure "flake".
 
@@ -135,7 +137,7 @@ Read `docs/PITFALLS.md` before non-trivial changes. It holds cross-repo invarian
 
 ## Ending a Session
 
-On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. **"Wrap up" from Destin is the instruction to land this session's own work (Destin, 2026-12-04: "you shouldnt leave anything from this session open or hanging"):** fresh review, `verify.sh` and GitHub checks, then merge, close-out and branch cleanup, with nothing of the session left open. A visible change he has not yet seen and approved is still shown, not landed. A session ending without his "wrap up" does not merge. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
+On "wrap up," "close out," "we're done," or a substantial session's end, follow `.claude/skills/wrap-up/SKILL.md`. Invoke it if available; otherwise read the procedure directly. Apply findings, file them as cards, or explicitly drop them with reasons—never leave an unactioned list. **"Wrap up" from Destin is the instruction to land this session's own work (Destin, 2026-12-04: "you shouldnt leave anything from this session open or hanging"):** fresh review, `verify.sh --final`, then merge, close-out and branch cleanup, with nothing of the session left open. A visible change he has not yet seen and approved is still shown, not landed. A session ending without his "wrap up" does not merge. A new-session handoff prompt goes in plain chat, not a file, and carries only the task's own facts (see Where Knowledge Lives). Run the checks yourself; do not give him commands to type. Detailed close-out procedure: `docs/workspace-workflows.md` → Ending a Session.
 
 ## Keeping Documentation Accurate
 
@@ -145,7 +147,7 @@ The latest `docs/audits/` report records unresolved residue; CI also runs mechan
 
 ## Where Knowledge Lives
 
-Prefer **a pinning test > an ast-grep rule > a WHY comment > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
+Prefer **a pinning test > a clearer name or type > a short comment the code needs > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
 
 | Knowledge | Home |
 |---|---|
@@ -161,14 +163,10 @@ When work merges, archive its lifecycle docs and close its card with `node scrip
 
 ## Subsystem References (read on demand — NOT auto-loaded)
 
-Native path-scoped rule injection exists and is separate from command hooks. In the inspected implementation it delivers rules after a tool step; **read relevant rules before the first edit**, rather than relying on that timing. A named skill, rule or hook is not proof it was loaded or executed in this session.
+Path rules arrive only after a tool step, so **read relevant rules before the first edit**. A named skill, rule or hook is not proof it was loaded or executed in this session.
 
 | Reference | Read when… |
 |---|---|
-| `docs/MAP.md` | locating subsystem code, rules, tests, screens or state |
 | `docs/workspace-workflows.md` | needing detailed development, shipping, verification or close-out recipes |
-| `docs/PITFALLS.md` | making non-trivial changes |
 | `docs/code-intelligence.md` | choosing search/verdict tools or adding ast-grep rules |
 | `docs/build-and-release.md` | building or releasing |
-| `docs/error-message-standards.md` | writing user-facing errors |
-| `docs/local-dev.md` | running a dev instance |

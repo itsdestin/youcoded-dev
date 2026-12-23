@@ -1,0 +1,97 @@
+{
+ "deck": "agy-session-provider-questions",
+ "started": "2026-12-14T00:47:50.169Z",
+ "submitted": "2026-12-14T00:53:55Z",
+ "cur": 2,
+ "answers": {
+  "Q-1": {
+   "v": "yes",
+   "t": 1797209321902,
+   "note": "u can use my real google account if needed for testing",
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "yes",
+   "t": 1797209321902,
+   "seconds": 26,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "note": "i think you're oversimplifying how claude works. it still sends mid-reply, but jsut waits for a safe boundary. i could be wrong, but i'd imagine antigravity works in a very similar manner.",
+   "t": 1797209440105,
+   "v": "other",
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "agy-owns",
+   "t": 1797209440105,
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "own-words",
+   "t": 1797209440105,
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "once-and-info",
+   "t": 1797209440105,
+   "seconds": 30,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "v": "no",
+   "t": 1797209634568,
+   "note": "i dont see why this would be any different from claude code. claude code also doesnt support the form of native syncing we do, but we worked around it and copy the chat transcript anyway. antigravity transcripts should sync and be resumable elsewhere like any other provider, and this shouldn't be that hard to implement.",
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "Q-8": {
+   "v": "pick",
+   "t": 1797209634568,
+   "note": "we will need installed skills to be included before this is shippable though.",
+   "pick": "connections-only",
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "Q-9": {
+   "v": "no",
+   "t": 1797209634568,
+   "note": "this is stupid. sign in should work much like claude code using the native antigravity browser flow.",
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "Q-10": {
+   "v": "yes",
+   "t": 1797209634568,
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "Q-11": {
+   "v": "yes",
+   "t": 1797209634568,
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  },
+  "Q-12": {
+   "v": "pick",
+   "pick": "antigravity",
+   "t": 1797209634568,
+   "seconds": 32,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-14T00:43:20Z",
+  "branch": "session/agy-provider-mapping",
+  "commit": "3f75d9156b72bcccdceca7139cf7049ad23116d0",
+  "spec_sha256": "1602c11817ecf7cf2de254ebcb1364c7eb04cf9c85bd375474a2f8b57fcffaa2",
+  "spec_dirty": true
+ }
+}

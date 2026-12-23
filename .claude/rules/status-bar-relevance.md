@@ -6,7 +6,7 @@ paths:
   - "**/desktop/src/renderer/state/session-totals.ts"
   - "**/desktop/src/renderer/state/usage-snapshot.ts"
   - "**/desktop/src/main/harness/pricing.ts"
-last_verified: 2026-11-19
+last_verified: 2026-12-21
 verify:
   - path: youcoded/desktop/src/renderer/state/status-widgets.ts
     contains: "anyUnpriced"
@@ -15,7 +15,7 @@ verify:
   - path: youcoded/desktop/src/main/harness/pricing.ts
     contains: "isFreePricing"
   - path: youcoded/desktop/src/main/harness/pricing.ts
-    contains: "COST_COMPARE_FLOOR_USD"
+    contains: "preferredCostUsd"
   - test: youcoded/desktop/tests/status-widgets.test.ts
   - test: youcoded/desktop/tests/session-totals.test.ts
   - test: youcoded/desktop/tests/statusbar-session-relevance.test.tsx
@@ -27,72 +27,17 @@ verify:
   - test: youcoded/desktop/tests/abandoned-turn-usage.test.ts
   - test: youcoded/desktop/tests/native-context-occupancy.test.ts
 ---
-# Status-bar numbers say what they count (shipped 2026-08-27, PR #340)
 
-## A chip with no value renders nothing — never `--`, never a fabricated `0`
-**Invariant:** a native zero collapses to `null` upstream (nothing measured yet → hide); a
-Claude Code statusline zero RENDERS (a cold cache genuinely reads 0). · why: `--` and
-`$0.00` are claims; shipped twice as a defect · guard:
-`statusbar-session-relevance.test.tsx`.
+# Status-bar numbers say what they count
 
-## The menu gate is the CHIP'S OWN render condition
-**Invariant:** `widgetUnavailableReason` asks "does the chip draw anything?", not "is there
-priced work?". One-way: **chip drawn ⟹ row is a live switch** (`git-branch` is the benign
-reverse). · why: written separately, the two drifted and the bar showed a chip nobody could
-turn off · guard: the agreement table in `statusbar-widget-menu.test.tsx`.
+Depth: `docs/archive/specs/2026-08-25-status-bar-session-relevance-design.md`; known gaps: cards tagged `native-harness`.
 
-## Totals include specialists; free ≠ unpriced ≠ absent
-**Invariant:** `addUsage` is the ONE assignment site for `anyUnpriced` and requires
-`u.free !== true` — `costUsd === null` has two causes, only the metered one unpriced.
-`anyFree` is a latch, which lets the no-op short-circuit keep object identity (a
-`useSyncExternalStore` snapshot must not churn). · why: conflated, every local session drew
-`Cost: not listed` over a tooltip saying the provider bills you · guard:
-`session-totals.test.ts` plus the end-to-end render in
-`statusbar-session-relevance.test.tsx` — each side's unit tests passed while the pair was
-broken.
-
-## A reason string must be TRUE, or absent
-**Invariant:** no reason for `git-branch` (missing feed, not inapplicable); none for a
-session that has simply measured nothing yet. · why: "No published price for this model" was
-shown to new sessions on ordinary metered models · guard: `status-widgets.test.ts` asserts
-every string byte-for-byte.
-
-## Context is REMAINING, everywhere
-**Invariant:** `statusline.sh` writes `remaining_percentage`; `contextPct` is
-`(len - used)/len`. The two colour scales are deliberately OPPOSITE — `utilizationColor`
-(high is bad) vs `contextRemainingColor` (high is good). Do not unify them. · why: the card
-said "Context used" over a remaining figure, so 90% free drew red · guard:
-`statusline-context-remaining.test.ts` (the real script), `usage-card-native.test.tsx`.
-
-## A rewrite outside a turn re-bases the gauge; a completed turn wins
-**Invariant:** `/compact` and `/clear` run no turn, so the harness re-bases occupancy
-(`reprojectContextUsed`: subtract the ESTIMATED size of what was removed from the last
-MEASURED reading — never re-estimate the window) and ships `contextUsedAfter`;
-`selectNativeStatusChips` prefers it, `TRANSCRIPT_TURN_COMPLETE` clears it. · why: the gauge
-reads the last COMPLETED turn · guard: `native-context-occupancy.test.ts`,
-`context-gauge-after-rewrite.test.ts`.
-
-## turn-complete is NOT the only thing that spends tokens
-**Invariant:** the summarize call, an abandoned turn (whole steps only), a specialist's own
-compactions, a STOPPED or failed specialist, and `subagent-usage` on page replay all reach
-`addTurnUsage` — each deduped on its event uuid (all re-deliver). · why: five
-silent undercounts · guard: `abandoned-turn-usage.test.ts`,
-`context-gauge-after-rewrite.test.ts`, `subagent-usage-event.test.ts`.
-
-## Cached reads AND writes leave the prompt before their own rate applies
-**Invariant:** `inputTokens` is the SDK's `inputTokens.total` (noCache + cacheRead +
-cacheWrite), so `costForUsage` subtracts both priced portions; an unpublished rate leaves
-that portion at the input rate. · why: reads alone were subtracted, billing a written token
-at the input rate AND the write premium · guard:
-`harness-pricing.test.ts`.
-
-## Cost is checked against the provider, never asserted at the user
-**Invariant:** priced in main at the model that ran the turn; OpenRouter's own figure is
-compared per turn AND per session (only the sum clears the floor on a cheap model) as a DEV
-DIAGNOSTIC. A missing provider figure is an absent key, never `0`. · why: a disagreement is
-our bug, and silence must never read as "we checked and it matched" · guard:
-`provider-cost-check.test.ts`.
-
-**Known gaps** are tracked as cards tagged `native-harness` (`node scripts/cards.mjs index`), not here.
-
-Depth: `docs/archive/specs/2026-08-25-status-bar-session-relevance-design.md`.
+- **A chip with no value renders nothing**, never `--` or a made-up `0`. A native zero is hidden; a Claude Code statusline zero shows (cold cache). Guard: `statusbar-session-relevance.test.tsx`.
+- **The menu gate is the chip's own render condition** (`widgetUnavailableReason`): chip drawn implies a live switch. Guard: `statusbar-widget-menu.test.tsx`.
+- **A reason string is true or absent:** none for `git-branch` or a session that has measured nothing. Guard: `status-widgets.test.ts`.
+- **Totals include specialists; free, unpriced and absent differ.** Only `addUsage` sets `anyUnpriced`, requiring `u.free !== true`; `anyFree` is a latch so no-op updates keep object identity. Guard: `session-totals.test.ts` plus the render test.
+- **Context is REMAINING everywhere** (`statusline.sh`, `contextPct`). `utilizationColor` (high is bad) and `contextRemainingColor` (high is good) are opposite on purpose. A Claude Code chat measures against its auto-compact size, not `context_window_size`. Guards: `statusline-context-remaining`, `claude-auto-compact`.
+- **`/compact` and `/clear` run no turn:** `reprojectContextUsed` subtracts the estimate of what was removed from the last MEASURED reading; a completed turn clears `contextUsedAfter`. Guards: `native-context-occupancy`, `context-gauge-after-rewrite`.
+- **Tokens are also spent outside completed turns:** summaries, abandoned turns, specialist compactions, stopped specialists and replayed `subagent-usage` all reach `addTurnUsage`, deduped on event uuid. Guards: `abandoned-turn-usage`, `subagent-usage-event`.
+- **Cached reads AND writes leave the prompt before their own rate applies** (`costForUsage`). Guard: `harness-pricing.test.ts`.
+- **Show the provider's reported cost when there is one** (`preferredCostUsd`); a missing figure is absent, never `0`. Guard: `provider-cost-check.test.ts`.

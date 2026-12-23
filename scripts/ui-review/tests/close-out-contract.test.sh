@@ -72,4 +72,6 @@ a["answers"] = {"L-1": {"ok": {"a": True}}, "L-2": {"ok": {"c": True}}, "L-3": {
 PY
 out=$(CLOSE_OUT_DOCS="$TMP/hdocs" bash "$WS/scripts/close-out.sh" feat/hands-fixture workspace)
 grep -q "OK.*went through the hands-off deck" <<<"$out" || { echo "expected hands-off OK"; echo "$out"; exit 1; }
+# A finished hands-off (or walkthrough-only) branch has no contract: no contract-check on an empty name, no false TODO.
+! grep -q "contract does not hold" <<<"$out" || { echo "false contract TODO with no contract"; echo "$out"; exit 1; }
 echo "close-out contract section: ok"

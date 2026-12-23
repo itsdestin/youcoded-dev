@@ -13,7 +13,7 @@ note: |
   first-draft `^lobbyChallenge$` anchor missed. Now matches a bare identifier
   OR a member expression ending in `.lobbyChallenge`.
 files:
-  - "**/src/renderer/hooks/usePartyGame.ts"
+  - "**/src/renderer/hooks/{usePartyGame,useChessGame,useVersusRoom}.ts"
   - "**/fixtures/arcade-challenge-game-not-hardcoded.ts"
 utils:
   # A non-comment leaf token: the retired guards read files through

@@ -21,7 +21,7 @@ LONG_PATH = (LONG_PATH_BASE + '.' * 90)[:90]
 def make_fixture(tmp, themes=('midnight', 'light'), clip=False, long_path=False):
     make_runs(os.path.join(tmp, 'runs'), themes)
     deck = os.path.join(tmp, 'deck'); os.makedirs(deck, exist_ok=True)
-    spec = {'title': 'Fixture review', 'key': 'fixture', 'out': 'fixture.html', 'images': 'images/deck',   # images/<spec stem>, the convention validate() warns about breaking
+    spec = {'title': 'Fixture review', 'one_off': 'A test fixture.', 'key': 'fixture', 'out': 'fixture.html', 'images': 'images/deck',   # images/<spec stem>, the convention validate() warns about breaking
             'runs': {'before': os.path.join(tmp, 'runs', 'before'), 'after': os.path.join(tmp, 'runs', 'after')},
             'themes': list(themes), 'crops': {'c': ['main', 'home', GEO]},
             'steps': [
@@ -187,7 +187,7 @@ def live_spec(tmp, base=None, **over):
     deck = os.path.join(tmp, 'deck')
     os.makedirs(deck, exist_ok=True)
     spec = {
-        'title': 'Live fixture', 'key': 'live-fixture', 'out': 'live.html',
+        'title': 'Live fixture', 'one_off': 'A test fixture.', 'key': 'live-fixture', 'out': 'live.html',
         'themes': ['midnight', 'light'],
         # `base` beats `offset` so a fixture can point at an ephemeral port without doing
         # arithmetic against a constant it does not care about.
@@ -224,7 +224,7 @@ def words_spec(tmp, **over):
     deck = os.path.join(tmp, 'deck')
     os.makedirs(deck, exist_ok=True)
     spec = {
-        'title': 'Questions fixture', 'key': 'questions-fixture', 'out': 'questions.html',
+        'title': 'Questions fixture', 'one_off': 'A test fixture.', 'key': 'questions-fixture', 'out': 'questions.html',
         'themes': ['midnight', 'light'],
         'steps': [
             {'id': 'Q-1', 'words': True, 'surface': 'Games', 'path': 'Questions',
@@ -281,10 +281,10 @@ def contract_spec(tmp, **over):
     deck = os.path.join(tmp, 'deck')
     os.makedirs(deck, exist_ok=True)
     # Source deck 1: a words question, answered. Source deck 2: a picture step, answered.
-    q = {'title': 'Q', 'key': 'arcade-questions', 'out': 'q.html', 'themes': ['midnight'],
+    q = {'title': 'Q', 'key': 'arcade-questions', 'one_off': 'A test fixture.', 'out': 'q.html', 'themes': ['midnight'],
          'steps': [{'id': 'Q-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'Where does the invite live?',
                     'options': [{'id': 'a', 'label': 'Friends list', 'summary': 'One place.'}]}]}
-    r1 = {'title': 'R1', 'key': 'arcade-r1', 'out': 'r1.html', 'images': 'images/r1', 'runs': {'today': '/nowhere'},
+    r1 = {'title': 'R1', 'key': 'arcade-r1', 'one_off': 'A test fixture.', 'out': 'r1.html', 'images': 'images/r1', 'runs': {'today': '/nowhere'},
           'crops': {'c': ['main', 'home', '10x10+0+0']},
           'steps': [{'id': 'S-1', 'surface': 'Board', 'path': 'Games', 'crop': 'c', 'highlight': {'text': 'Send'},
                      'headline': 'Boards are told apart.', 'changed': 'A colour band.', 'notice': 'Two boards.'},
@@ -335,7 +335,7 @@ def mixed_spec(tmp, **over):
     three could never share a page and he was handed two links for one ask."""
     make_runs(os.path.join(tmp, 'runs'), ('midnight',))
     deck = os.path.join(tmp, 'mixed'); os.makedirs(deck, exist_ok=True)
-    spec = {'title': 'Mixed fixture', 'key': 'mixed-fixture', 'out': 'mixed.html', 'images': 'images/mixed',
+    spec = {'title': 'Mixed fixture', 'one_off': 'A test fixture.', 'key': 'mixed-fixture', 'out': 'mixed.html', 'images': 'images/mixed',
             'runs': {'before': os.path.join(tmp, 'runs', 'before'), 'after': os.path.join(tmp, 'runs', 'after')},
             'themes': ['midnight'], 'theme': 'fixed', 'crops': {'c': ['main', 'home', GEO]},
             'steps': [
@@ -394,7 +394,7 @@ def shapes_spec(tmp, paged=True):
                       'headline': 'This is what done means.',
                       'rows': [{'id': 'R1', 'statement': 'The strip has one name everywhere.',
                                 'checkedBy': 'human', 'threshold': 'pass/fail', 'source': 'shapes#Q-2'}]})
-    spec = {'title': 'Shapes fixture', 'key': 'shapes', 'out': 'shapes.html',
+    spec = {'title': 'Shapes fixture', 'one_off': 'A test fixture.', 'key': 'shapes', 'out': 'shapes.html',
             'themes': ['midnight'], 'theme': 'fixed', 'steps': steps,
             **({} if paged else {'sources': {'shapes': 'shapes.json'}, 'branch': 'feat/shapes'})}
     p = os.path.join(deck, 'shapes.json')

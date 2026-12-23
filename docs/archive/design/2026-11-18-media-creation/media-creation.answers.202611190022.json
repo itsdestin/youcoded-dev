@@ -1,0 +1,87 @@
+{
+ "deck": "media-creation",
+ "started": "2026-11-19T00:05:09.278Z",
+ "submitted": "2026-11-19T00:22:54Z",
+ "cur": 0,
+ "answers": {
+  "L-states": {
+   "ok": {
+    "S-edit": true,
+    "S-chatgpt": true,
+    "S-menu": true,
+    "S-sent": true,
+    "S-light": true,
+    "S-limit": true,
+    "S-no-provider": true
+   },
+   "t": 1795047773596,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "ivory-schematic"
+  },
+  "Q-d-video": {
+   "v": "pick",
+   "pick": "making-then-small",
+   "t": 1795047773596,
+   "seconds": 8,
+   "theme": "ivory-schematic"
+  }
+ },
+ "built": {
+  "at": "2026-11-19T00:05:08Z",
+  "branch": "session/267-media-creation",
+  "commit": "fd26f4c835038d38a7ff4a2722363c9e44a06e7f",
+  "spec_sha256": "c315e708323c260943148fdba5b85bcca89d0c8476a59fb25670d606e15c40ac",
+  "spec_dirty": true,
+  "ids": [
+   "U-order",
+   "U-chat-only",
+   "U-approve-card",
+   "U-remember-model",
+   "U-create-edit",
+   "U-files",
+   "U-local-connect",
+   "U-gpt-plan",
+   "U-today",
+   "U-picture-them",
+   "U-ask-first",
+   "U-full-size",
+   "U-picture-menu",
+   "U-label",
+   "U-video-card",
+   "U-video-services",
+   "U-read-menu",
+   "U-voice-builtin",
+   "U-voice-services",
+   "U-sound-card",
+   "U-send-recording",
+   "Q-services",
+   "Q-same-key",
+   "Q-price",
+   "Q-local",
+   "Q-claude-code",
+   "Q-later",
+   "Q-github",
+   "Q-auto-limit",
+   "Q-voice-download",
+   "Q-d-approval",
+   "Q-d-picture",
+   "Q-d-sound",
+   "Q-d-video",
+   "Q-d-limit",
+   "L-states",
+   "L-defaults",
+   "L-failures"
+  ]
+ },
+ "carried": {
+  "L-states": [
+   "S-edit",
+   "S-chatgpt",
+   "S-menu",
+   "S-sent",
+   "S-light",
+   "S-limit"
+  ]
+ }
+}

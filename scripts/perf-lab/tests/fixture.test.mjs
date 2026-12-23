@@ -1,7 +1,7 @@
 // Guards the shapes the whole perf lab depends on: the CC project-slug
 // encoding (wrong slug => the app never finds the fixture transcripts) and the
-// transcript line shape (wrong shape => loadHistory silently returns zero
-// messages and every history measurement reads 0). Both are copies of app code;
+// transcript line shape (wrong shape => the app reads no messages and
+// every history run aborts). Both are copies of app code;
 // these tests are what catch the copy drifting.
 import { test, mock } from 'node:test';
 import childProcess from 'node:child_process';
@@ -29,7 +29,7 @@ test('ccProjectSlug matches slug-encoding.ts for a Linux path', () => {
   assert.equal(ccProjectSlug('/home/destin/x/perf lab'), '-home-destin-x-perf-lab');
 });
 
-test('transcriptLines yields loadHistory-visible user+assistant pairs', () => {
+test('transcriptLines yields app-visible user+assistant pairs', () => {
   const lines = transcriptLines({ sessionId: 's1', cwd: '/p', turns: 3, startedAt: Date.UTC(2026, 0, 1) });
   assert.equal(lines.length, 6);
   const objs = lines.map((l) => JSON.parse(l));
@@ -39,10 +39,10 @@ test('transcriptLines yields loadHistory-visible user+assistant pairs', () => {
   assert.equal(objs[1].parentUuid, objs[0].uuid);
 });
 
-// Transcribed from loadHistory (session-browser.ts:686-717) — the exact gate the
-// real parser applies. Kept here so a drift in transcriptLines fails a unit test
-// rather than a five-minute app launch.
-function loadHistoryFilter(lines) {
+// The lines that count as conversation messages (a prompt, a final answer). Kept
+// here so a drift in transcriptLines fails a unit test rather than an app launch;
+// content.test.mjs checks the same thing with the app's compiled parser.
+function messageFilter(lines) {
   const byUuid = new Map();
   for (const line of lines) {
     if (!line.trim() || line.includes('\x00')) continue;
@@ -71,19 +71,19 @@ function loadHistoryFilter(lines) {
   return out;
 }
 
-test('loadHistory would surface every generated turn', () => {
+test('every generated turn counts as two messages', () => {
   const lines = transcriptLines({ sessionId: 's1', cwd: '/p', turns: 3, startedAt: Date.UTC(2026, 0, 1) });
-  const msgs = loadHistoryFilter(lines);
-  assert.equal(msgs.length, 6, 'all 6 messages survive loadHistory\'s filter');
+  const msgs = messageFilter(lines);
+  assert.equal(msgs.length, 6, 'all 6 messages count');
   assert.deepEqual(msgs.map((m) => m.role), ['user', 'assistant', 'user', 'assistant', 'user', 'assistant']);
   assert.ok(msgs[0].content.startsWith('Turn 1:'));
-  // readSessionTranscriptMeta's title scan (session-browser.ts:344) skips any
+  // readSessionTranscriptMeta's title scan (session-browser.ts) skips any
   // first prompt starting with '<' — the "Turn N:" prefix keeps us clear of it.
   assert.ok(!msgs[0].content.startsWith('<'));
 });
 
-test('sessionId + slug pass loadHistory\'s SAFE_ID_RE guard', () => {
-  const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;   // session-browser.ts:88
+test('sessionId + slug pass the app\'s SAFE_ID_RE guard', () => {
+  const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;   // session-browser.ts
   assert.ok(SAFE_ID_RE.test(ccProjectSlug('/home/destin/youcoded-dev/scratch/perf-lab/home/projects/alpha')));
   assert.ok(SAFE_ID_RE.test(crypto.randomUUID()));
 });
@@ -132,12 +132,10 @@ test('transcriptBody rejects an unknown content mode instead of silently going c
   assert.throws(() => transcriptBody({ ...ARGS, content: 'realstic' }), /unknown content mode/);
 });
 
-test('realistic content holds loadHistory(all).length === 2 * turns', () => {
-  // THE invariant scenario-history.mjs:184 aborts the run over. Verified here
-  // against the transcribed filter, and separately against the app's own
-  // compiled loadHistory (see the task report) with 50/2500/3500 turns.
+test('realistic content holds 2 messages per turn', () => {
+  // The invariant scenario-history.mjs aborts the run over.
   for (const turns of [1, 3, 40]) {
-    const msgs = loadHistoryFilter(transcriptBody({ ...ARGS, turns }));
+    const msgs = messageFilter(transcriptBody({ ...ARGS, turns }));
     assert.equal(msgs.length, messagesPerTurn * turns, `${turns} turns => ${messagesPerTurn * turns} messages`);
     assert.deepEqual([...new Set(msgs.map((m) => m.role))].sort(), ['assistant', 'user']);
     // Strict alternation: one user prompt then one end_turn answer, per turn.
@@ -146,9 +144,9 @@ test('realistic content holds loadHistory(all).length === 2 * turns', () => {
 });
 
 test('realistic first prompt survives the session-list title scan', () => {
-  // readSessionTranscriptMeta (session-browser.ts:344) skips a first prompt
+  // readSessionTranscriptMeta (session-browser.ts) skips a first prompt
   // starting with '<', which would leave the fixture session untitled.
-  const first = loadHistoryFilter(transcriptBody(ARGS))[0];
+  const first = messageFilter(transcriptBody(ARGS))[0];
   assert.equal(first.role, 'user');
   assert.ok(!first.content.startsWith('<'), 'first prompt must not start with "<"');
 });
@@ -162,14 +160,14 @@ test('realistic content is byte-identical for the same seed + startedAt', () => 
 });
 
 test('every generated uuid is unique across a transcript', () => {
-  // uuids are the dedup key in BOTH consumers (loadHistory's lastParsedByUuid,
+  // uuids are the dedup key in BOTH consumers (transcript-page.ts's seenUuids,
   // transcript-watcher's seenUuidsRecent) — a collision would silently drop a line.
   const objs = transcriptBody({ ...ARGS, turns: 400 }).map((l) => JSON.parse(l));
   assert.equal(new Set(objs.map((o) => o.uuid)).size, objs.length);
 });
 
 test('stableUuid is derived, uuid-shaped, and passes SAFE_ID_RE', () => {
-  const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;   // session-browser.ts:88
+  const SAFE_ID_RE = /^[a-zA-Z0-9_-]+$/;   // session-browser.ts
   const id = stableUuid('perf-lab:huge');
   assert.equal(id, stableUuid('perf-lab:huge'), 'same key => same id');
   assert.notEqual(id, stableUuid('perf-lab:medium'));

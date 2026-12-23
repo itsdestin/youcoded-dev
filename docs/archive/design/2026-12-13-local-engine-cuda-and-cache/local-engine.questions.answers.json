@@ -1,0 +1,42 @@
+{
+ "deck": "local-engine-cuda-and-cache",
+ "started": "2026-12-14T00:15:43.280Z",
+ "submitted": "2026-12-14T00:17:54Z",
+ "cur": 1,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "offer-only",
+   "t": 1797207412207,
+   "seconds": 35,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "bigger-margin",
+   "t": 1797207412207,
+   "seconds": 35,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "other",
+   "t": 1797207473800,
+   "note": "confused. none of these seem like the best fix with the simplest/easiest/most accurate ux?",
+   "seconds": 31,
+   "theme": "golden-sunbreak"
+  },
+  "L-1": {
+   "v": "skip",
+   "seconds": 31,
+   "theme": "golden-sunbreak",
+   "t": 1797207473800
+  }
+ },
+ "built": {
+  "at": "2026-12-14T00:14:08Z",
+  "branch": "session/358-split-mtp",
+  "commit": "9c0ac3d8e5070e42fe5b4af3fc433180909ca08c",
+  "spec_sha256": "e318553981e82ba67e176205fc2f7acae58d7dd658326ea7de670d2ba18b26f1",
+  "spec_dirty": false
+ }
+}

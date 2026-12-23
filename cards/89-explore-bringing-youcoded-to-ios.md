@@ -1,7 +1,7 @@
 ---
 id: 89
 title: Explore a YouCoded app for iPhone
-stage: explore
+stage: merged
 priority: P2
 tags: other-features, misc, feature
 branch: 89-explore-bringing-youcoded-to-ios
@@ -13,8 +13,8 @@ vision: everywhere.added.ios
 work: session/89-iphone-app
 ---
 Progress
-Done: 2026-12-07 on a real iPhone (TestFlight builds 7-12): app recovers by itself after a pause; log visible in Files; network commands (netscan/ping/nslookup/ifconfig/nc); node; zip/unzip; python via Pyodide in the page; saved paths follow a moved data folder; press-and-hold menus; only content selectable; Package tier row removed on both phones; master merged in
-Next: Build 13 upload; confirm Python inside the simulator; Destin's phone feedback; Office on iPhone is a possible later step
+Done: Final iPhone sweep (8 checkers + 1 fresh), user-broken fixes landed, master merged in, fresh pre-merge review clean; PRs youcoded#861, wecoded-marketplace#140, youcoded-admin#34. Destin 2026-12-19: only fix what users experience as broken; Apple review and polish later.
+Next: After merge: separate signing environment for session/* test builds (needs a new Apple key from Destin); website TestFlight popup after the next build; Terms draft review; brand guide 'Never claim an iPhone app'; error notes kept across relaunch (deferred); Return-key newline (his call)
 Blocked: Signing: the Apple credentials only work from master today, and the app does not exist in App Store Connect yet. Both are Destin's to do or approve.
 
 Chats

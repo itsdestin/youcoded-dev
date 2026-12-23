@@ -130,7 +130,7 @@ export async function runDomGrowth(driver, { maxCheckpoints = GROWTH_DESCRIPTOR.
   return report;
 }
 
-const SOURCE_FILES = ['dev/workbench/screens/projects.ts', 'dev/workbench/scenarios.ts', 'dev/workbench/mock-shim.ts', 'components/project-view/ProjectView.tsx',
+const SOURCE_FILES = ['dev/workbench/screens/projects.ts', 'dev/workbench/scenarios.ts', 'dev/workbench/mock-shim.ts', 'dev/workbench/mock/sessions.ts', 'components/project-view/ProjectView.tsx',
   'components/project-view/tabs/ConversationsTab.tsx', 'hooks/use-chunked-reveal.ts'];
 export function growthSourceIdentity(checkout, build) {
   const hash = createHash('sha256');

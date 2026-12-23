@@ -16,7 +16,7 @@ vision: pages.agents.attached, pages.connect.files, pages.build.phone
 ---
 Progress
 Done: Sharing screens wired to the real app; wall on computer and remote browser; marketplace pages folder + list; three code reviews answered; two-install file proof run
-Next: Destin answers the five drawn screens; then build them, the assistant skill part, the real GitHub tests (need his yes), a phone device run for the wall, then the after-build walkthrough
+Next: Bring Pages back to the iPhone app once it is approved (Destin, 2026-12-13: hidden on iPhone for the first App Store version, with the clear intention to return). Apple blocked Replit/Vibecode updates under 2.5.2 for showing generated apps inside the app. Options then: as they are, open in Safari, or catalogue pages only. Hidden today by one switch, pages: false in IOS_LOCAL_CAPABILITIES (card #89; reviewer-notes-draft.md section 5).
 Blocked: Destin: walkthrough page 'Screens still to draw'; yes/no to a throwaway test repo on his GitHub
 
 See also #91: 91 is the follow-up list for the YouCoded Pages work in 90.

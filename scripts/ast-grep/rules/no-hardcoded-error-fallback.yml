@@ -13,7 +13,7 @@ note: |
   retired case counted the regex
   `\b\w*[eE]rror\s*\|\|\s*['"][^'"]+['"]` per in-scope file and required
   0 outside its HARDCODED_ERROR_FALLBACK list (the v1.3.1 error-audit
-  backlog). Those listed files (AccountSection, SyncPanel, SyncSetupWizard)
+  backlog). Those listed files (AccountSection, SyncMainBackup, SyncSetupWizard)
   are under ignores: here; their exact per-file counts are still pinned by
   that case, kept as a source read, because a per-file count is not
   something a rule can express.
@@ -71,7 +71,7 @@ ignores:
   # exemption-table: HARDCODED_ERROR_FALLBACK — counted in tests/status-strip-authority.test.tsx,
   # not here; check.sh fails if this block and that table differ.
   - "**/AccountSection.tsx"
-  - "**/SyncPanel.tsx"
+  - "**/SyncMainBackup.tsx"
   - "**/SyncSetupWizard.tsx"
 utils:
   holds-match:

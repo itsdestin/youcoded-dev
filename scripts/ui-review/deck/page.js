@@ -28,8 +28,22 @@
   // their own order, then the pages with an open topic. The deck lands on the first page that needs him; Back goes into the finished ones.
   const CURPAGES = DECK.grows && ALLPAGES ? ALLPAGES.filter(p => !p.record) : ALLPAGES;
   const openTopic = id => { const x = DECK.steps.find(s => s.id === id); return !!x && !x.context && !(x.grow && x.grow.answered); };
-  const needsHim = p => p.steps.some(openTopic);
-  const PAGES = DECK.grows && CURPAGES ? [...CURPAGES.filter(p => !needsHim(p)), ...CURPAGES.filter(needsHim)] : CURPAGES, LAST = PAGES ? PAGES.length - 1 : N - 1;
+  // WHY a page marked new counts too (review 2026-12-19): a brand-new page holding only facts has no open topic, so it was filed under "Answered earlier"
+  // with a green bar: new content shown as something he had already answered, and its big New tag lost.
+  const needsHim = p => !!p.new || p.steps.some(openTopic);
+  // WHY the finished pages fold into ONE page (Destin: pages with nothing left "lengthen the deck and make the progress bar look mostly done"): every page of
+  // the stage with no open topic becomes a section of a single "Answered earlier" page, first in the deck, with one bar. Each section keeps its own title and
+  // its answered cards (still openable, Reopen still works). The folded page takes the id of the first page it holds, so a comment saved against that page
+  // is still found and is not pruned; `folded` lists the pages it holds.
+  const foldDone = pages => {
+    const done = pages.filter(p => !needsHim(p)), rest = pages.filter(needsHim);
+    // One finished page alone stays a page of its own: folding it would only rename it "Answered earlier" and hide its title. Two or more fold.
+    if (done.length < 2) return [...done, ...rest];
+    const folded = { id: done[0].id, title: 'Answered earlier', intro: '', stage: done[0].stage, folded: done,
+      steps: done.flatMap(p => p.steps), handled: done.flatMap(p => p.handled || []) };
+    return [folded, ...rest];
+  };
+  const PAGES = DECK.grows && CURPAGES ? foldDone(CURPAGES) : CURPAGES, LAST = PAGES ? PAGES.length - 1 : N - 1;
   const FIRSTNEED = DECK.grows && PAGES ? Math.max(0, PAGES.findIndex(needsHim)) : 0;
 
   const stepById = id => DECK.steps.find(x => x.id === id);
@@ -237,7 +251,15 @@
   // WHY (Destin, 2026-11-04: "i want to visualize some of these options better"): a written
   // question about how something LOOKS drew "Other — need to see it" seven times out of ten.
   // A question, and each of its options, may now carry a picture; a click opens it full size.
-  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Open larger"><img src="${esc(x.picture)}" alt=""></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  // WHY a small label in every picture's corner (Destin picked "Label every picture"): Today = the app as it is, Proposed = not built yet, Built = the finished screen.
+  const ATT_ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
+  const SHOWS_NAME = { today: 'Today', proposed: 'Proposed', built: 'Built' };
+  const shownTag = v => SHOWS_NAME[v] ? `<span class="picshows ${v}">${SHOWS_NAME[v]}</span>` : '';
+  // WHY frosted top-right chip with open icon, clickable only (Destin, Dec 21: "on those image cards i want the images
+  // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments and
+  // such inside the clicked/expanded view. with more helpful click/hover effects"): matches the attachment tile chip,
+  // shows a top-left comment count once marked, and opens the full-window viewer where drag-to-comment lives.
+  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt=""><span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
   // The three parts of a question, one card each.
   // WHY the little (i) (Destin, 2026-11-09, rethink Q-7): stale "Today" facts were the worst
   // fault in past decks. A question may say how and when its Today was checked (`checked`);
@@ -418,7 +440,6 @@
   // comment). Closed by default like the app's card, except on a `gallery` list (the page that is
   // about the pictures).
   const ATT_GLYPH = '<svg class="attglyph" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/></svg>';
-  const ATT_ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
   const attOpenMap = {};
   const attKey = (sid, cid) => sid + '/' + cid;
   const attIsOpen = (st, c) => { const k = attKey(st.id, c.id); return k in attOpenMap ? attOpenMap[k] : !!st.gallery; };
@@ -433,30 +454,53 @@
     const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.tilepv'))) return;
     im.closest('.tilepv').classList.toggle('wide', im.naturalHeight > 0 && im.naturalWidth / im.naturalHeight > WIDE_RATIO);
   }, true);
-  const attTile = (st, c, src, pk, name) => `<button type="button" class="atttile" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(name)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(name)}">`
-    + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}<span class="tilecm" hidden></span></span>`
-    + `<span class="tilefoot"><span class="tiletext"><span class="tilename">${esc(name)}</span></span><span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></button>`;
+  // WHY a height cap that keeps the picture's shape (Destin: pictures fill the card's width, "keep a sensible max height"): once loaded, the picture's own
+  // width-to-height ratio is stored on its link, and the CSS stops the link getting wider than 70% of the window's height allows. A wide picture therefore
+  // fills the card; a tall one stops short of the full width instead of being cropped or stretched (areas drawn on it stay where he put them).
+  document.addEventListener('load', e => {
+    const im = e.target; if (!(im && im.tagName === 'IMG' && im.closest && im.closest('.qpic > a')) || !im.naturalHeight) return;
+    im.closest('.qpic > a').style.setProperty('--ar', String(im.naturalWidth / im.naturalHeight));
+  }, true);
+  // WHY one floating top-right chip with open icon, no bottom bar (Destin, Dec 21: "lets replace the weird footer
+  // thing on images with a pill/chip that floats over the image at the top right of each image with the little open
+  // icon thing"): 100% of the tile becomes the image with zero dead footer space, and one frosted chip holds
+  // Today / Proposed / Built (plus custom name if given) alongside the open arrow.
+  const attTile = (st, c, src, pk, name, shows, customName) => {
+    const showPill = shownTag(shows);
+    const showName = (customName && name !== SHOWS_NAME[shows]) || !showPill;
+    const viewerName = customName ? name : (SHOWS_NAME[shows] || name);
+    return `<button type="button" class="atttile"${shows ? ` data-shows="${esc(shows)}"` : ''}${customName ? ' data-custom="1"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" data-pk="${esc(pk)}" data-src="${esc(src)}" data-name="${esc(viewerName)}" data-video="${isVideo(src) ? 1 : 0}" title="Open ${esc(viewerName)}">`
+      + `<span class="tilepv">${isVideo(src) ? `<video src="${esc(src)}#t=0.1" preload="metadata" muted playsinline tabindex="-1"></video>` : `<img src="${esc(src)}" alt="" loading="lazy">`}`
+      + `<span class="tilecm" hidden></span>`
+      + `<span class="tilechip${shows ? ` ${shows}` : ''}">${showPill}${showName ? `<span class="tilename">${esc(name)}</span>` : ''}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span>`
+      + `</span></button>`;
+  };
   // WHY 'Open larger', not the file's name (2026-11-23): a tile captioned "blocked-send-waiting.png" was file jargon on a page he could not make sense of.
   const attCard = (st, c) => {
     if (!(c.picture || c.before)) return '';
     const open = attIsOpen(st, c), n = (c.before ? 1 : 0) + (c.picture ? 1 : 0);
     return `<div class="attcard${open ? ' open' : ''}" data-sid="${esc(st.id)}" data-call="${esc(c.id)}"><button type="button" class="atthead" aria-expanded="${open}">${ATT_GLYPH}<span class="attbar" aria-hidden="true">|</span><span class="attlabel">Attachments</span><span class="attn">${n}</span><span class="attfill"></span>${CHEV}</button>`
       + `<div class="attbody"${open ? '' : ' hidden'}><div class="attstrip scroll-mask-x">`
-      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before') : '')
-      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger')) : '')
+      + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before', c.before_shows || 'today', !!c.before_name) : '')
+      + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger'), c.shows || (c.before ? 'built' : ''), !!c.picture_name) : '')
       + `</div></div></div>`;
   };
   // WHY marks on an answered card (Destin, round 12: "why are the pictures missing?... we've lost some of our earlier design/feedback work"): the areas he drew on a
   // picture in an earlier round are in his saved answer (`grow.given.marks`). A settled card shows them on its picture and in the popup, read-only.
   const lockedSid = sid => { const x = stepById(sid); return !!x && settled(x) && !!x.grow.given; };
   const marksOf = sid => lockedSid(sid) ? (stepById(sid).grow.given.marks || []) : ((state.answers[sid] || {}).marks || []);
-  // A tile says how many comments he has left on its picture, so a closed strip still shows where he has written.
+  // A tile or card picture says how many comments he has left on it, so he sees where he wrote without drag-box clutter on the card.
   function paintAtt() {
     $$('.atttile').forEach(t => {
       const n = marksOf(t.dataset.sid).filter(m => m.pic === t.dataset.pk).length;
       const cm = t.querySelector('.tilecm'); cm.hidden = !n; cm.textContent = n + (n === 1 ? ' comment' : ' comments');
     });
     $$('.attcard').forEach(card => card.classList.toggle('has', !!card.querySelector('.tilecm:not([hidden])')));
+    $$('.qpic > a').forEach(a => {
+      const cm = a.querySelector('.piccm'); if (!cm) return;
+      const n = marksOf(a.dataset.sid).filter(m => m.pic === a.dataset.pk).length;
+      cm.hidden = !n; cm.textContent = n + (n === 1 ? ' comment' : ' comments');
+    });
   }
   document.addEventListener('click', e => {
     const h = e.target.closest && e.target.closest('.atthead'); if (!h) return;
@@ -494,22 +538,33 @@
   // WHY a row's More can be labelled like a question (Destin, round 12: "what we include in more should be... more similar to our existing context/pros/cons
   // structure"): today / problem / change (what is different now) as the question's own Today / Problem / Proposal cards, then pros and cons.
   // The old list-of-lines form (does / returns / why, or one string) still draws for rows carried in from earlier rounds.
-  const moreParts = m => !!m && typeof m === 'object' && !!(m.today || m.problem || m.change || (m.pros || []).length || (m.cons || []).length);
+  const moreParts = m => !!m && typeof m === 'object' && !!(m.today || m.problem || m.change || m.affects || m.alternatives || (m.pros || []).length || (m.cons || []).length);
   const rowParts = m => {
-    const cards = [['Today', m.today], ['The problem', m.problem], ['What is different now', m.change]].filter(([, t]) => t).map(([h, t]) => partCard(h, t)).join('');
+    const cards = [
+      ['Today', m.today],
+      ['The problem', m.problem],
+      ['What is different now', m.change],
+      ['Where else it shows up', m.affects],
+      ['Alternatives considered', m.alternatives],
+    ].filter(([, t]) => t).map(([h, t]) => partCard(h, t)).join('');
     const pc = (h, k) => (m[k] || []).length ? `<div class="pcbox pc-${k}"><h3>${h}</h3>${bullets(m, k)}</div>` : '';
     return (cards ? `<div class="parts">${cards}</div>` : '') + ((m.pros || []).length || (m.cons || []).length ? `<div class="proscons">${pc('Good about it', 'pros')}${pc('Not so good', 'cons')}</div>` : '');
   };
   const growMoreBody = (st, c) => {
     const open = isOpen('more', st.id, c.id), m = c.more;
     const body = typeof m === 'string' ? `<p>${esc(m)}</p>` : moreParts(m) ? rowParts(m) : moreLines(c);
-    return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${body}</div>`;
+    const r = rowDiff(st, c), said = r && r.said ? `<div class="moreresponse"><span class="moreresplabel">Your note from last round</span><p>“${esc(r.said)}”</p></div>` : '';
+    return `<div class="revealbody rowmore"${open ? '' : ' hidden'}>${said}${body}</div>`;
   };
   const callLi = (st, c) => {
-    // A row is: its story (if it has one), its words, its status pill and pencil, then at most one Attachments card.
-    // WHY the structured More is a sibling of the row, not inside its words (Destin, round 13, marking it: "right margin seems weird/inconsistent here"):
-    // inside `.calltext` its boxes stopped short of the tick and pencil column; below the row they span the row's full inner width.
-    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div>${rowLines(st, c)}<p class="src">${esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}</li>`;
+    // A row is: its story (if it has one), its words on the left (title, description with inline More / Less
+    // when it carries real deeper context, quiet Before line when changed), its primary actions flush right
+    // (status pill, tick, pencil), then any open comment box, then expanded More briefing (full inner width),
+    // and finally at the bottom the full-width Deliverables-style Attachments card (Destin, rounds 6-7 & Dec 19:
+    // "explicitly explained how i wanted attachments to be styled, and it was the full-width bar at the bottom";
+    // "i liked the inline [More] button").
+    const right = `<div class="callright"><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div>`;
+    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}</li>`;
   };
   // WHY groups (round 8): a row's state is shown by WHERE it sits — under a small heading "New", "Changed"
   // or "Already settled" — not by a badge. Rows keep the order they were written in inside a group. With
@@ -519,15 +574,26 @@
   const listKind = st => st.context ? 'For your information' : st.calls.some(c => c.result === 'run' || c.result === 'skip') ? 'Checks' : st.calls.some(c => c.result) ? 'Results' : 'Yours to change';
   // WHY one line saying what to do (Destin, 2026-11-23, on a list of the app's notices: "is this a question? what am i supposed to do on this page?
   // ... no guidance for what the checkmarks mean in this context"): the kind label alone ("Yours to change") never said what a tick or the pencil means.
+  // WHY not when the page already says it (Destin, round 20: "terrible visual heriarchy and way too much dead space"): the page line "Tick each one that looks
+  // right, or press the pencil…" was repeated word for word one line lower, inside the list.
   const listHelp = st => st.kind !== 'calls' ? '' : tickable(st)
-    ? `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`
-    : st.context ? `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>` : '';
+    ? (/tick|pencil/i.test((PAGES && PAGES[cur] && PAGES[cur].intro) || '') ? '' : `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`)
+    // WHY no comment-box sentence on a finished stage (Destin: a finished page must never promise a comment box it does not have): renderFinished draws no
+    // "Anything else about this page" box and no answering, so the line is dropped there, whichever list asks for it.
+    : st.context ? (document.body.classList.contains('finview') ? `<p class="listhelp">Nothing to answer here.</p>` : `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>`) : '';
   const groupHead = (label, n) => `<h4 class="grph">${label}<span class="grpn">${n}</span></h4>`;
   const callsCard = st => {
     const ul = rows => `<ul>${rows.map(c => callLi(st, c)).join('')}</ul>`;
     const cls = `card calls${st.context ? ' context' : ''}${tickable(st) ? ' tickable' : ''}${st.numbered ? ' numbered' : ''}${st.gallery ? ' gallery' : ''}`;
     // WHY a kind line (round 9, K-1): every list says which of the three kinds it is and what, if anything, it
     // wants from him — facts, rows that are his to change, or results (and, before a build, checks to switch).
+    // WHY (Destin, 2026-12-13, on an after-build deck: "should focus primarily on things i havent yet seen/approved/tested"): rows he already ticked before
+    // the build, unchanged since, sit in ONE closed fold at the foot of the list; only what is new or changed is open. They still open, and a pencil still works.
+    const prior = st.calls.filter(c => c.approved_before);
+    if (prior.length) {
+      const open = isOpen('fold', st.id), rest = st.calls.filter(c => !c.approved_before);
+      return `<section class="${cls}">${rest.length ? `<div class="grp">${ul(rest)}</div>` : `<p class="listhelp">Nothing new here: every row is as you approved it before the build.</p>`}<div class="grp"><div class="fold settledfold${open ? ' open' : ''}"><button type="button" class="foldhead" data-kind="fold" data-sid="${esc(st.id)}" data-call="" aria-expanded="${open}"><span class="foldtitle">Built as you approved it</span><span class="foldchips"><span class="fchip">${prior.length}</span></span><span class="foldfill"></span>${CHEV}</button><div class="foldbody"${open ? '' : ' hidden'}>${ul(prior)}</div></div></div></section>`;
+    }
     if (!st.calls.some(c => c.state)) return `<section class="${cls}">${ul(st.calls)}</section>`;
     const by = k => st.calls.filter(c => c.state === k);
     const plain = st.calls.filter(c => !STATE_GROUPS.some(([k]) => k === c.state));
@@ -589,7 +655,9 @@
   // messages, chips and status chips. These are the app's own markers for them — message rows
   // (`data-entry-key`, which only the running copy still has: the saved file drops it), the quick
   // chips, the status bar and its model chip, the typing box and the session strip.
-  const USER_STATE = '[data-entry-key],.quick-chip,.quick-chip-edit,.status-bar,[data-model-chip],.input-bar-container,[data-session-strip]';
+  // WHY the chat's own classes too (2026-11-28): a saved screen drops data-entry-key (freeze.mjs strips "…key" names for the
+  // secrets scanner), so chat messages and their times were editable on every saved chat screen.
+  const USER_STATE = '.timeline-entry,.assistant-bubble,.user-bubble,[data-entry-key],.quick-chip,.quick-chip-edit,.status-bar,[data-model-chip],.input-bar-container,[data-session-strip]';
   // What was open on the screen, in a few words, so a change can be put back in context.
   function describeState(doc, pb) {
     const seen = el => { const r = el.getBoundingClientRect(); if (r.width < 2 || r.height < 2) return false;
@@ -634,6 +702,8 @@
     const css = doc.createElement('style');
     css.textContent = '[data-w]{pointer-events:auto!important;cursor:text;outline:1px dashed transparent;outline-offset:2px;border-radius:2px}[data-w]:hover{outline-color:rgba(120,160,255,.8)}[data-w]:focus{outline:2px solid rgb(90,140,255)}[data-w].chg{outline:2px solid rgb(240,170,60);background:rgba(240,170,60,.16)}a,button,label,select{cursor:default!important}';
     doc.head.appendChild(css);
+    // The line boxes of one piece of text (its own words, not the whole element it sits in).
+    const textRects = t => { const rg = doc.createRange(); rg.selectNodeContents(t); return [...rg.getClientRects()]; };
     const tw = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT); const texts = []; while (tw.nextNode()) texts.push(tw.currentNode);
     // WHY only inside the screen's own panel (round 5: "things that would be specific to a
     // session/user state shouldn't be editable in this view, like the quick chips, status bar
@@ -648,7 +718,50 @@
     // sits wholly inside the locked part is let through, so a status role wrapping a locked part
     // never unlocks it.
     const locked = el => { const u = el.closest(USER_STATE); if (!u) return false; const n = el.closest('[role=status],[role=alert]'); return !(n && u.contains(n)); };
-    const inPanel = el => { if (locked(el)) return false; if (pb.length !== 4) return true; const r = el.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2; if (!(x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3])) return false;
+    // WHY what a person SEES decides, not the element's whole box (Destin, Dec 13: "often the wrong text is
+    // editable and the right text in question is inaccessible/unclickable"): three ways the old test was fooled.
+    // (1) Text a screen hides but still holds — a collapsed tab label at opacity 0 / width 0, a clipped-away
+    //     row of a scrolled list — answered "visible" because the hit test landed on its own container.
+    //     So the part of the text that survives every clipping ancestor and every fade is measured first;
+    //     nothing left = not editable, and the rest of the test is run at the middle of what IS left
+    //     (a long line cut with "…" is still editable from the part you can read).
+    // (2) A see-through layer lying over a button or message (a click-away backdrop, a hover catcher) was
+    //     judged to "cover" it. Layers with no paint of their own are looked through.
+    // (3) With no panel on record the test was skipped entirely, so hidden text there was editable too.
+    const PAINTED_TAG = /^(IMG|SVG|CANVAS|VIDEO|IFRAME|INPUT|TEXTAREA|SELECT|BUTTON)$/;
+    const ghost = h => { if (PAINTED_TAG.test(h.tagName)) return false; const c = doc.defaultView.getComputedStyle(h);
+      if (c.visibility === 'hidden' || +c.opacity < 0.05) return true;
+      if (c.backgroundImage !== 'none' || c.boxShadow !== 'none') return false;
+      if (!/^(rgba\(\s*\d+,\s*\d+,\s*\d+,\s*0\s*\)|transparent)$/.test(c.backgroundColor)) return false;
+      if (['Top', 'Right', 'Bottom', 'Left'].some(s => parseFloat(c['border' + s + 'Width']) > 0 && c['border' + s + 'Style'] !== 'none')) return false;
+      return ![...h.childNodes].some(n => n.nodeType === 3 && n.nodeValue.trim()); };
+    // The slice of `rects` (a text's line boxes, or an element's box) that is actually drawn: cut by every
+    // ancestor that clips (overflow other than visible) and emptied by a fade or visibility:hidden anywhere above.
+    const drawn = (el, rects) => {
+      const w = doc.defaultView; let rs = rects.filter(r => r.width > 0 && r.height > 0).map(r => ({ l: r.left, t: r.top, r: r.right, b: r.bottom }));
+      let alpha = 1, skip = new Set(), fixed = false;
+      for (let a = el; a && a.nodeType === 1; a = a.parentElement) {
+        const cs = w.getComputedStyle(a);
+        if (cs.visibility === 'hidden' || cs.display === 'none') return null;
+        alpha *= +cs.opacity;
+        if (cs.position === 'fixed') fixed = true;
+        // An absolutely placed box escapes the clipping of ancestors between it and the box it is placed in.
+        if (cs.position === 'absolute' && a.offsetParent) for (let b = a.parentElement; b && b !== a.offsetParent; b = b.parentElement) skip.add(b);
+        if (a !== el && a !== doc.body && a !== doc.documentElement && !fixed && !skip.has(a) && (cs.overflowX !== 'visible' || cs.overflowY !== 'visible')) {
+          const c = a.getBoundingClientRect(), cx = cs.overflowX !== 'visible', cy = cs.overflowY !== 'visible';
+          rs = rs.map(r => ({ l: cx ? Math.max(r.l, c.left) : r.l, r: cx ? Math.min(r.r, c.right) : r.r, t: cy ? Math.max(r.t, c.top) : r.t, b: cy ? Math.min(r.b, c.bottom) : r.b }));
+        }
+      }
+      if (alpha < 0.05) return null;
+      rs = rs.filter(r => r.r - r.l >= 2 && r.b - r.t >= 2);
+      return rs.length ? rs : null;
+    };
+    // `rects` is where the words are (their line boxes); the nearest the user can read decides everything below.
+    const inPanel = (el, rects) => { if (locked(el)) return false;
+      const rs = drawn(el, rects || [el.getBoundingClientRect()]); if (!rs) return false;
+      const q = pb.length === 4 ? rs.find(r => { const x = (r.l + r.r) / 2, y = (r.t + r.b) / 2; return x >= pb[0] && x <= pb[0] + pb[2] && y >= pb[1] && y <= pb[1] + pb[3]; }) : rs[0];
+      if (!q) return false;
+      const x = (q.l + q.r) / 2, y = (q.t + q.b) / 2;
       // …and it must be what is actually SEEN there: chat text lying behind the popup has its middle
       // inside the popup's box too, but the popup covers it.
       // WHY lend it the pointer for the test (waiting-notice wording pass): a floating notice lets
@@ -657,8 +770,9 @@
       // back so a click lands on them.
       const pe = el.style.getPropertyValue('pointer-events'), pp = el.style.getPropertyPriority('pointer-events');
       el.style.setProperty('pointer-events', 'auto', 'important');
-      const top = doc.elementFromPoint(x, y);
+      const stack = doc.elementsFromPoint(x, y);
       if (pe) el.style.setProperty('pointer-events', pe, pp); else el.style.removeProperty('pointer-events');
+      const top = stack.find(h => h === el || el.contains(h) || h.contains(el) || !ghost(h));
       return !top || top === el || el.contains(top) || top.contains(el); };
     fr._state = describeState(doc, pb);
     let n = 0; const occ = {};
@@ -666,7 +780,7 @@
     const keyOf = o => { let b = o.trim().replace(/\s+/g, ' '); if (b.length > 80) b = b.slice(0, 60) + '… (' + b.length + ' characters)'; occ[b] = (occ[b] || 0) + 1; return occ[b] > 1 ? b + ' #' + occ[b] : b; };
     texts.forEach(t => {
       const p = t.parentElement;
-      if (!t.nodeValue.trim() || !p || p.closest('svg,textarea,select,option,style,script,title') || !inPanel(p)) return;
+      if (!t.nodeValue.trim() || !p || p.closest('svg,textarea,select,option,style,script,title') || !inPanel(p, textRects(t))) return;
       const s = doc.createElement('span'); s.dataset.w = String(n++); s.dataset.orig = t.nodeValue; s.spellcheck = false;
       s.dataset.k = keyOf(t.nodeValue); t.replaceWith(s); s.appendChild(t);
     });
@@ -695,7 +809,10 @@
       const lf = fr.closest('.card.screen').querySelector('.liveframe'); const place = (tf, ht) => { fr.style.transform = tf; wrap.style.height = ht; if (lf) { lf.style.transform = tf; lf.style.width = w + 'px'; lf.style.height = h + 'px'; } };
       const big = !!fr.closest('.card.screen.big'); const p = ((fr.closest('.card.screen')._zoom) || fr.dataset.panel || '').split(',').map(Number);
       // Opened large, or a screen with no panel of its own: the whole window, fitted to the width.
-      if (big || p.length !== 4 || p[2] > w * 0.8) {
+      // WHY a wide panel still zooms when it is SHORT (Destin, 2026-11-28: "text editing slides are super broken"):
+      // a notice strip or toast spans the whole window's width but only a band of its height, and showing the whole
+      // window made it a thin line under a large blurred chat. Only a panel that is wide AND most of the height is the whole window.
+      if (big || p.length !== 4 || (p[2] > w * 0.8 && p[3] > h * 0.6)) {
         const k = Math.min(1.25, wrap.clientWidth / w);
         place('scale(' + k + ')', Math.round(h * k) + 'px'); return;
       }
@@ -779,9 +896,11 @@
     });
   }
   function setMode(card, mode) {
-    const fr = card.querySelector('.screenframe:not(.liveframe)');
+    const fr = card.querySelector('.screenframe:not(.liveframe)'), hint = card.querySelector('.screenbar .hint');
     card.querySelectorAll('.seg [data-mode]').forEach(b => { const on = b.dataset.mode === mode; b.classList.toggle('on', on); b.setAttribute('aria-selected', String(on)); });
-    card.querySelector('.screenbar .hint').textContent = mode === 'use' ? USE_HINT : EDIT_HINT;
+    hint.textContent = mode === 'use' ? USE_HINT : EDIT_HINT;
+    // WHY clear .said in Use it mode (code review #8): suppressing the redundant edit hint must not also hide Use it instructions.
+    hint.classList.toggle('said', mode !== 'use' && hint.dataset.said === '1');
     if (mode === 'use') { card.dataset.mode = 'use'; openLive(card); fitScreens(); }
     else freezeLive(card, fr);
   }
@@ -841,13 +960,23 @@
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeScreenBig(); });
   window.addEventListener('resize', fitScreens);
   // The body of one step, in the order the cards are read.
+  // WHY the screen beside its words (Destin, round 19 SB-1, between drawing A "large picture beside the question" and C "small picture beside it that
+  // opens big": "something between a and c"): a question about one screen shows it at about 40% of the card on the left, Today / Problem / Proposal on
+  // the right; a click still opens it large. Below 800px the two stack. No picture: the words alone, as before. DECISIONS.md #26.
+  const beside = (st, words) => st.picture ? `<div class="qside">${pictureFig(st)}<div class="qsidewords">${words}</div></div>` : words;
+  // WHY options sit in a responsive grid on paged decks (Destin: comparing two design options stacked vertically meant
+  // scrolling past 2,200px of tall images; side-by-side lets Option A and Option B be compared at a glance and halves card height).
+  // Single-step picture slides already lay out their direct children inside `.cards` grid.
+  const optsWrap = (st, arr, cls) => PAGES
+    ? `<div class="opts${arr.some(o => o.picture) ? ' haspics' : ''}${arr.length === 1 ? ' single' : arr.length === 3 ? ' three' : ''}">${arr.map((o, i) => optionCard(o, cls, i, st)).join('')}</div>`
+    : arr.map((o, i) => optionCard(o, cls, i, st)).join('');
   const cardsFor = st => st.kind === 'calls' ? callsCard(st) + noticeCard(st)
     : st.kind === 'screen' ? screenCard(st) + noticeCard(st)
-    : st.kind === 'question' ? pictureFig(st) + partCards(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
+    : st.kind === 'question' ? beside(st, partCards(st)) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'dev' ? devCard(st) + changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'contract' ? rowsTable(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
-    : pickList(st) ? pickHint(st) + pickList(st).map((v, i) => optionCard(v, '', i, st)).join('') + noticeCard(st) + alsoCard(st) + riskCard(st)
-    : st.kind === 'decide' ? (st.words ? pictureFig(st) : '') + partCards(st) + pickHint(st) + noticeCard(st) + alsoCard(st) + st.options.map((o, i) => optionCard(o, ' option', i, st)).join('') + riskCard(st)
+    : pickList(st) ? pickHint(st) + optsWrap(st, pickList(st), '') + noticeCard(st) + alsoCard(st) + riskCard(st)
+    : st.kind === 'decide' ? (st.words ? beside(st, partCards(st)) : partCards(st)) + pickHint(st) + noticeCard(st) + alsoCard(st) + optsWrap(st, st.options, ' option') + riskCard(st)
     : changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st);
 
   // A one-picture slide is a BRIEF (nothing built yet): "keep / revert" would ask about work that
@@ -890,7 +1019,7 @@
     return st.kind === 'question'
       ? `<button class="btn ans" data-v="yes"><span>${esc(yesLabel(st))}</span></button><button class="btn ans" data-v="no"><span>${esc(noLabel(st))}</span></button><button class="btn ans" data-v="other"><span>Other</span></button>`
       : picks || st.kind === 'decide'
-      ? (picks ? `<button class="btn ans" data-v="no"><span>None of these</span></button>` : '')
+      ? (picks || st.none ? `<button class="btn ans" data-v="no"><span>None of these</span></button>` : '')
         + `<button class="btn ans" data-v="other"><span>Other</span></button>`
       : `<button class="btn ans" data-v="yes"><span>${esc(yesLabel(st))}</span></button><button class="btn ans" data-v="no"><span>${esc(noLabel(st))}</span></button><button class="btn ans" data-v="other"><span>Other</span></button>`;
   };
@@ -1180,7 +1309,8 @@
     // cards and the current step's got none — a lettered card looked clickable (pointer
     // cursor, "Pick B" tooltip) and did nothing, on every pick-one step. It matters more on a
     // live step, where the pane deliberately isn't a pick target and the card is the big one.
-    $$('.card.variant').forEach(c => c.onclick = () => answer('pick', c.dataset.pick));
+    // WHY skip .qpic > a (code review #1): clicking an option's picture opens the viewer and must never silently pick/toggle that option behind it.
+    $$('.card.variant').forEach(c => c.onclick = e => { if (e.target && e.target.closest && e.target.closest('.qpic > a')) return; answer('pick', c.dataset.pick); });
     renderAnswers(st);
     const last = curFrames.length ? curFrames[curFrames.length - 1].key : null;
     // A clip is recorded in one theme; there are no per-theme variants to switch between.
@@ -1211,7 +1341,11 @@
       + (locked ? '' : (st.grow && st.grow.new && !(PAGES && PAGES[cur] && PAGES[cur].new)
         ? `<div class="qhrow"><h2 class="qh">${esc(st.headline)}</h2><span class="newtag">New</span></div>` : `<h2 class="qh">${esc(st.headline)}</h2>`))
       // WHY (Destin, round 10: "one summary line of its past, the full story opens on request"): on a deck that grows the story is ONE fold line under the title.
-      + (locked ? '' : listHelp(st) + growPast(st) + diffTop(st))
+      // WHY (Destin, round 18, "Ask here, mark it"): a question that came up after its stage says so, with what brought it up.
+      + (locked || !(st.grow && st.grow.late) ? '' : `<p class="latetag"><span class="fintag">Came up late</span> ${esc(st.grow.late)}</p>`)
+      // WHY one line (Destin, round 20: "way too much dead space"; Dec 19: counts stay on top when More opens):
+      // its past ("You marked…") and the counts ("2 new · 2 changed") share one quiet line above the expanded panel.
+      + (locked ? '' : listHelp(st) + (growPast(st, diffTop(st)) || (diffTop(st) ? `<div class="headmeta">${diffTop(st)}</div>` : '')))
       + (listy(st) ? '' : (GROWS ? '' : storyLines(st)) + moreLines(st) + (st.reuse ? `<div class="builtfrom">Built from the app's own parts${reuseTip(st)}</div>` : ''))
       + `<div class="qbody">${cardsFor(st)}</div>` + (locked ? '' : diffFoot(st))
       + (locked ? '' : leaveButton(st))
@@ -1228,7 +1362,10 @@
   function renderPage() {
     const pg = PAGES[cur], all = pageSteps(cur);
     // On a deck that grows, topics answered in an earlier round sink to a "Previously answered" card below the open ones.
-    const steps = all.filter(st => !settled(st)), sunk = all.filter(settled);
+    // WHY decisions first (Destin, round 19: "i just want to sort decision items first and de-prioritize things that aren't actionable. this doesnt require
+    // entirely new pages of ui"; also rounds 12-13): on a page, the cards that need his answer come first, then facts and finished results (context cards),
+    // each group in the author's order. The answered ones already sink below both. DECISIONS.md #1.
+    const open = all.filter(st => !settled(st)), steps = [...open.filter(st => !st.context), ...open.filter(st => st.context)], sunk = all.filter(settled);
     document.documentElement.dataset.theme = theme;
     // A deck of pages keeps these (hidden) for tests and picture decks; the page heading below is what he reads.
     $('#wtitle').textContent = pg.title; $('#wsub').textContent = pg.intro;
@@ -1242,6 +1379,7 @@
     // WHY a finished page shows its answered cards directly, not folded (Destin, round 13): nothing on it needs him, so there is no "new" content for
     // the fold to get out of the way of. A page with BOTH keeps the one folded "Previously answered" row at its foot.
     const finished = GROWS && sunk.length && !steps.some(st => !st.context);
+    if (pg.folded) { renderFolded(pg); return; }
     $('#cards').innerHTML = (named ? pageHead(pg, finished) : '')
       // WHY (Destin, 2026-11-18): a hands-off deck opens with his own words, quoted, so he sees what he asked for before anything else.
       + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
@@ -1254,26 +1392,76 @@
     { const pn = $('#pnote'); pn.value = (state.pageNotes || {})[pg.id] || ''; pn.disabled = !!state.submitted; }
     afterPageDrawn();
   }
+  // The one "Answered earlier" page (see foldDone): a section per folded page, each with its own title, then its answered cards. A topic he has reopened is
+  // drawn open inside its own section, exactly as it would be on a page of its own.
+  function renderFolded(pg) {
+    const section = sub => {
+      const ss = sub.steps.map(stepById).filter(Boolean), open = ss.filter(st => !settled(st)), sunk = ss.filter(settled);
+      // WHY no intro line (Destin, round 19: "3x as tall as they need to be"): a page's instruction ("Mark what holds.") means nothing once it is finished.
+      return `<section class="foldsec" data-page="${esc(sub.id)}"><h2 class="foldsectitle">${esc(sub.title)}</h2>`
+        + open.map(st => qArticle(st, false)).join('') + ((sunk.length || (sub.handled || []).length) ? `<div class="prevlist">${sunk.map(st => prevTopic(st, true)).join('')}${handledRows(sub)}</div>` : '') + `</section>`;
+    };
+    $('#cards').innerHTML = pageHead(pg, false)
+      + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
+      + (cur === 0 ? topNotes() : '')
+      + pg.folded.map(section).join('')
+      + `<section class="pagenote"><label for="pnote">Anything else about this page</label><div class="pnotebox"><textarea class="pnote" id="pnote" rows="2" data-page="${esc(pg.id)}" placeholder="A comment on the page as a whole, or anything no row or question covers"></textarea></div></section>`;
+    { const pn = $('#pnote'); pn.value = (state.pageNotes || {})[pg.id] || ''; pn.disabled = !!state.submitted; }
+    afterPageDrawn();
+  }
   // Every control carries the id of the question it belongs to, so one click handler on the column can answer any of them.
   function afterPageDrawn() {
     $$('#cards article.q').forEach(art => art.querySelectorAll('.ans').forEach(b => b.dataset.id = art.dataset.id));
     if (state.submitted) $$('#cards .ans,#cards .note,#cards .ans-write').forEach(e => e.disabled = true);   // WHY .ans-write too (review 2026-11-10): the typed-answer box stayed live after Submit and looked saved
+    // WHY said once (Destin: the wording page repeated "Click any words… retype them" three times; Dec 21: also when
+    // the page intro or the card's own headline already says "click any text/words to edit"): suppress the redundant hint.
+    { const editRe = /retype|click any (?:words|text)|edit (?:app )?(?:wording|text)/i;
+      const said = editRe.test((PAGES[cur] || {}).intro || '');
+      $$('#cards .screenbar .hint').forEach((h, i) => {
+        const qh = ((h.closest('article.q') && h.closest('article.q').querySelector('.qh')) || {}).textContent || '';
+        const hide = said || i > 0 || editRe.test(qh);
+        h.dataset.said = hide ? '1' : '';
+        h.classList.toggle('said', hide);
+      }); }
     layout(); paintState(); paintLocked(); addMics(); wireMarks();
   }
   // ── growing decks: a topic's past, the Answered list, Reopen ───────────────────────────────
-  const noteLines = (label, answer, notes) => `<dl class="story">`
-    + [answer ? [label, answer] : null, ...(notes || []).map(n => [answer ? '' : label, quoted(n)])].filter(Boolean).map((r, i, a) => `<div class="sline you"><dt>${i === 0 ? esc(r[0]) : ''}</dt><dd>${esc(r[1])}</dd></div>`).join('') + `</dl>`;
+  // WHY a structured card instead of a raw <dl> table (Destin, Dec 19): the unstyled floating <dl> dumped
+  // "Round 1 · you | Changed" with a 118px empty left gutter and wrapped "<row title> — <comment>" inside
+  // one giant set of quotes. Now each earlier round is a clean YouCoded nested card with its round + answer
+  // pill header and each row/picture comment separated cleanly into label + actual quoted words.
+  // WHY splitRows (code review #9): only list-row comments ("<row title> — <comment>") and picture marks
+  // ("On a picture — <comment>") carry a label before " — "; plain question prose with an em-dash must stay whole.
+  const pastNoteLi = (n, splitRows) => {
+    const sep = ' — ', idx = typeof n === 'string' && (splitRows || n.startsWith('On a picture — ')) ? n.indexOf(sep) : -1;
+    if (idx > 0) {
+      const about = n.slice(0, idx).trim(), quote = n.slice(idx + sep.length).trim();
+      return `<li class="pastnote"><span class="pastabout">${esc(about)}</span><span class="pastquote">${esc(quoted(quote))}</span></li>`;
+    }
+    return `<li class="pastnote"><span class="pastquote">${esc(quoted(n))}</span></li>`;
+  };
+  const noteLines = (label, answer, notes, splitRows) => {
+    const items = (notes || []).filter(Boolean);
+    return `<div class="pastcard"><div class="pastcardhead"><span class="pastwho">${esc(label)}</span>${answer ? `<span class="fintag">${esc(answer)}</span>` : ''}</div>`
+      + (items.length ? `<ul class="pastnotes">${items.map(n => pastNoteLi(n, splitRows)).join('')}</ul>` : '') + `</div>`;
+  };
   // ── what changed since he answered a reopened topic (grow.diff, built by reopen_diff.py) ───────────────────
   // WHY (Destin, 2026-11-18: "It feels like it keeps resetting rows/questions on me with no clear indication of what (if anything) actually
   // changed"): quiet tags and muted lines only: the existing New tag, the muted Finished-tag look for Changed, no bars, no dots, no new colours.
   const diffOf = st => (GROWS && st && st.grow && st.grow.diff) || null;
   const rowDiff = (st, c) => { const d = diffOf(st); return d && d.kind === 'calls' && d.rows ? d.rows[c.id] || null : null; };
   const rowTag = (st, c) => { const r = rowDiff(st, c); return r && r.tag === 'new' ? ' <span class="newtag">New</span>' : r && r.tag === 'changed' ? ' <span class="fintag">Changed</span>' : ''; };
-  const rowLines = (st, c) => {
+  // WHY his quote can wait behind More (Destin, round 20: "terrible visual heriarchy"; "be fucking fr"): every changed row repeated his whole comment back
+  // to him in the open. The row keeps one quiet "Before:" line; what he said opens with More, at the top of the More body.
+  const rowLines = (st, c, saidInMore) => {
     const r = rowDiff(st, c); if (!r) return '';
     const bits = [];
-    if (r.tag === 'changed') bits.push(r.before ? 'Before: ' + esc(r.before) : esc((r.parts || []).join(' · ')));
-    if (r.said) bits.push('You said: “' + esc(r.said) + '”');
+    if (r.tag === 'changed') {
+      const extra = (r.parts || []).filter(p => !r.before || p === 'New picture');
+      const line = r.before ? ['Before: ' + esc(r.before), ...extra.map(esc)].join(' · ') : extra.map(esc).join(' · ');
+      if (line) bits.push(line);
+    }
+    if (r.said && !saidInMore) bits.push('You said: “' + esc(r.said) + '”');
     return bits.map(b => `<p class="difline">${b}</p>`).join('');
   };
   const optTag = (st, o) => { const m = (diffOf(st) || {}).options; const t = m && m[o.id]; return t === 'new' ? ' <span class="newtag">New</span>' : t === 'changed' ? ' <span class="fintag">Changed</span>' : t === 'yourpick' ? ' <span class="fintag">Your pick before</span>' : ''; };
@@ -1294,8 +1482,10 @@
     if (!GROWS || state.submitted) return;
     let did = false;
     for (const st of DECK.steps) {
-      const d = diffOf(st); if (!d || d.kind !== 'calls' || !tickable(st)) continue;
-      const done = (state.carried || {})[st.id] || [], todo = st.calls.filter(c => (d.rows[c.id] || {}).carried && !done.includes(c.id));
+      // WHY approved_before too (Destin, 2026-12-13: "i shouldnt be wasting time re-confirming things i already confirmed"): an after-build row identical
+      // to a before-build row he ticked carries that tick, like an unchanged row of a reopened list.
+      const d = diffOf(st); if (!tickable(st) || !((d && d.kind === 'calls') || st.calls.some(c => c.approved_before))) continue;
+      const done = (state.carried || {})[st.id] || [], todo = st.calls.filter(c => (c.approved_before || (d && d.kind === 'calls' && (d.rows[c.id] || {}).carried)) && !done.includes(c.id));
       if (!todo.length) continue;
       const a = { ...(state.answers[st.id] || {}) }; a.ok = { ...(a.ok || {}) };
       for (const c of todo) if (rowState(a, c.id) === 'unlooked') a.ok[c.id] = true;
@@ -1307,7 +1497,7 @@
   // An open topic with a past: ONE small plain muted line under the title, then a text link "More" that opens the story.
   // WHY (Destin, round 11: "what is that little dropdown section at the top of the questions? It doesn't seem to be related
   // to any specific question"): it was drawn as a full-width box with a chevron, like a row. Now it is one line of words.
-  function growPast(st) {
+  function growPast(st, extra) {
     if (!GROWS || !st.grow) return '';
     const g = st.grow, mine = !!(state.reopened || {})[st.id];
     const line = g.line || (mine && g.round ? 'Answered in ' + g.round : '');
@@ -1315,9 +1505,10 @@
     // him by being a clearer question (fuller Today / Problem, the answer inside the options), not by a note about itself. His own words stay
     // one click away under More. `reframed` is still required in the spec: it is the session's record of what it changed.
     if (!line) return '';
-    const body = storyLines(st) + (g.story || []).map(x => noteLines(x.round + ' · you', x.answer, x.notes)).join('');
+    const body = storyLines(st) + (g.story || []).map(x => noteLines(x.round + ' · you', x.answer, x.notes, st.kind === 'calls')).join('');
     const open = isOpen('past', st.id);
-    return `<div class="pastline" data-reveal><p class="pasttext">${esc(line)}${body ? ` <button type="button" class="tlink revealbtn" data-kind="past" data-sid="${esc(st.id)}" data-on="More" data-off="Less" aria-expanded="${open}">${open ? 'Less' : 'More'}</button>` : ''}</p>`
+    const meta = `<p class="pasttext">${esc(line)}${body ? ` <button type="button" class="tlink revealbtn" data-kind="past" data-sid="${esc(st.id)}" data-on="More" data-off="Less" aria-expanded="${open}">${open ? 'Less' : 'More'}</button>` : ''}</p>${extra || ''}`;
+    return `<div class="pastline" data-reveal><div class="headmeta">${meta}</div>`
       + (body ? `<div class="revealbody"${open ? '' : ' hidden'}>${body}</div>` : '') + `</div>`;
   }
   // "More" / "Show the full question": one handler for every small text link that opens a body beside it.
@@ -1353,12 +1544,20 @@
     const g = st.grow, open = isOpen('full', st.id);
     const story = g.story && g.story.length ? g.story : [{ round: g.round, answer: g.answer, notes: g.notes || [] }], multi = story.length > 1;
     const tag = multi ? 'Rounds ' + story.map(e => String(e.round).replace(/^Round\s+/, '')).join(', ') : g.round;
-    return `<section class="prevtopic" data-id="${esc(st.id)}" data-reveal><div class="anshead"><h3 class="anstitle">${esc(st.headline)}</h3><span class="ansround">${esc(tag || '')}</span></div>`
-      + story.map(e => multi ? `<div class="prevround"><p class="roundlabel">${esc(e.round)}</p>${sayLine(e)}</div>` : sayLine(e)).join('')
-      + (g.resolved ? `<p class="ansline"><span class="youlabel">What I did about it</span> ${esc(g.resolved)}</p>` : '')
+    // WHY the closed card is one answer line (Destin, round 19 on "Answered earlier": "these cards are 3x as tall as they need to be with a bunch of dead
+    // space"): a card that carried his old quotes and "What I did about it" ran twenty lines. Closed, it shows the question, its round(s) and his last
+    // answer; his words from every round and what was done about them open with "Show the full card", above the original question. DECISIONS.md #6-7.
+    const last = story[story.length - 1], words = story.reduce((n, e) => n + (e.notes || []).length, 0);
+    const brief = (last.ticked != null || last.answer) ? sayLine({ ...last, notes: [] }) : '';
+    const said = brief || (words ? `<p class="ansline"><span class="youlabel">You wrote</span> ${words === 1 ? 'a note' : words + ' notes'}</p>` : '');
+    const tagFull = (tag || '') + (brief && words ? ' · ' + (words === 1 ? '1 note' : words + ' notes') : '');
+    const history = story.map(e => multi ? `<div class="prevround"><p class="roundlabel">${esc(e.round)}</p>${sayLine(e)}</div>` : sayLine(e)).join('')
+      + (g.resolved ? `<p class="ansline"><span class="youlabel">What I did about it</span> ${esc(g.resolved)}</p>` : '');
+    return `<section class="prevtopic" data-id="${esc(st.id)}" data-reveal><div class="anshead"><h3 class="anstitle">${esc(st.headline)}</h3><span class="ansround">${esc(tagFull)}</span></div>`
+      + said
       + `<div class="ansacts"><button type="button" class="tlink revealbtn" data-kind="full" data-sid="${esc(st.id)}" data-on="Show the full card" data-off="Hide the full card" aria-expanded="${open}">${open ? 'Hide the full card' : 'Show the full card'}</button>`
       + (canReopen ? `<button type="button" class="btn sm reopenbtn" data-sid="${esc(st.id)}"${state.submitted ? ' disabled' : ''}>Reopen</button>` : '') + `</div>`
-      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}>${multi ? `<p class="bodynote">Shown as you answered it in ${esc(story[story.length - 1].round)}.</p>` : ''}${qArticle(st, true)}</div></section>`;
+      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}>${(words || g.resolved || multi) ? `<div class="prevhistory">${history}</div>` : ''}${multi ? `<p class="bodynote">Shown as you answered it in ${esc(story[story.length - 1].round)}.</p>` : ''}${qArticle(st, true)}</div></section>`;
   }
   // WHY a top-level card headed like a "Yours to change" list (Destin, round 11: "the 'answered' section should become 'previously answered' with
   // top-level styling similar to the 'yours to change' card/section above it"): a small label, the title, the count at the right.
@@ -1415,6 +1614,13 @@
       + pg.handled.map(h => `<section class="handledtopic"><div class="anshead"><h3 class="anstitle">Your comment on ${esc(h.about)}</h3><span class="ansround">${esc(h.round)}</span></div>`
         + `<p class="ansline"><span class="youlabel">You wrote</span> <span class="ansval">${esc(h.said)}</span></p><p class="ansline"><span class="youlabel">What I did about it</span> ${esc(h.done)}</p></section>`).join('')
       + `</div></section>` : '';
+  // WHY short rows on the "Answered earlier" page (Destin, round 19: "3x as tall as they need to be"): there a comment of his is one row like an answered
+  // card, "Your comment on this page · Round 13", with his words and what was done under a "Show" button; not a third box inside the section.
+  const handledRows = pg => (pg.handled || []).map((h, i) => { const id = 'h:' + pg.id + ':' + i, open = isOpen('full', id);
+    return `<section class="prevtopic handledrow" data-reveal><div class="anshead"><h3 class="anstitle">Your comment on ${esc(h.about)}</h3><span class="ansround">${esc(h.round)}</span></div>`
+      + `<p class="ansline"><span class="youlabel">Done</span></p>`
+      + `<div class="ansacts"><button type="button" class="tlink revealbtn" data-kind="full" data-sid="${esc(id)}" data-on="Show" data-off="Hide" aria-expanded="${open}">${open ? 'Hide' : 'Show'}</button></div>`
+      + `<div class="revealbody prevbody"${open ? '' : ' hidden'}><p class="ansline"><span class="youlabel">You wrote</span> <span class="ansval">${esc(h.said)}</span></p><p class="ansline"><span class="youlabel">What I did about it</span> ${esc(h.done)}</p></div></section>`; }).join('');
   const answeredList = list => prevGroup(list, true);
   // ── a finished stage ───────────────────────────────────────────────────────────────────────
   // WHY (Destin, round 11: of the "Earlier stages" link, "this feels really strange. too similar to the 'history' button from earlier. i think i
@@ -1537,6 +1743,7 @@
     if (!PAGES) return;
     const b = e.target.closest('.ans');
     if (b && !b.disabled) { answer(b.dataset.v, b.dataset.pick, b.dataset.dk === '1', b.dataset.id); return; }
+    if (e.target.closest('.qpic > a')) return;   // WHY (code review #1): clicking an option's picture opens the viewer without picking the option
     const c = e.target.closest('.card.variant'), art = c && c.closest('article.q');
     if (art && !state.submitted && !art.classList.contains('prev')) answer('pick', c.dataset.pick, false, art.dataset.id);   // a locked card (previously answered) is never answered
   });
@@ -1578,10 +1785,10 @@
       .then(r => r.json().then(d => ({ ok: r.ok, d })))
       .then(({ ok, d }) => {
         if (!ok) throw new Error(d.error || 'it did not start');
-        btn.textContent = d.already ? 'Already open' : 'Opening — watch for the window';
+        btn.textContent = d.already ? 'Already started' : 'Opening — watch for the window';
         note.textContent = d.already
-          ? 'The window this slide opened is still running. Find it in your taskbar; close it when you are done.'
-          : 'It takes a few seconds to appear, and it is a separate window from your own app. Close it when you are done.';
+          ? 'You already started this window. If it is not in your taskbar yet, it is still starting: that can take two minutes when the computer is busy.'
+          : 'It can take two minutes to appear when the computer is busy. You can submit and it will still open. It is a separate window from your own app; close it when you are done.';
         // Re-enabled so a window he closed can be opened again without reloading the deck.
         setTimeout(() => { btn.disabled = false; btn.textContent = 'Open the dev window'; }, 8000);
       })
@@ -1786,7 +1993,7 @@
     if (Object.keys(all).length) state.pageNotes = all; else delete state.pageNotes;
     grow(pn); clearTimeout(noteTimer); noteTimer = setTimeout(save, 300);
   });
-  const pageNoteList = () => (PAGES || []).map(p => [p.title, ((state.pageNotes || {})[p.id] || '').trim()]).filter(x => x[1]);
+  const pageNoteList = () => (PAGES || []).flatMap(p => p.folded || [p]).map(p => [p.title, ((state.pageNotes || {})[p.id] || '').trim()]).filter(x => x[1]);
   const gnote = $('#gnote');
   $('#notesbtn').onclick = () => {
     const p = $('#notespanel'); p.hidden = !p.hidden;
@@ -1813,7 +2020,10 @@
     const done = asked.filter(isAnswered).length;
     $('#count').textContent = 'step ' + (cur + 1) + ' of ' + N + ' · ' + done + ' answered' + (state.submitted ? ' · submitted, read-only' : '');   // survives every repaint (theme clicks included)
     // browsing a submitted deck must never re-arm Save & Next
-    $('#save').disabled = !!state.submitted || !(a.v && a.v !== 'skip');
+    // WHY a status list moves on untouched (Destin, 2026-12-13: "cant click save and next on deck sometimes if i dont want to change a
+    // review row away from skip and have no other changes"): on a list of checks every row already carries my suggested status, so
+    // leaving them as they are IS an answer; pressing Save & Next records it as accepted as suggested.
+    $('#save').disabled = !!state.submitted || !((a.v && a.v !== 'skip') || statusOnly(DECK.steps[cur]));
     $('#prev').disabled = cur === 0; $('#next').disabled = cur === N - 1; $('#next').textContent = cur === N - 1 ? 'Last step' : 'Next ›';
     paintCalls(); paintPills();
   }
@@ -1942,7 +2152,13 @@
     const id = DECK.steps[cur].id; const a = { ...(state.answers[id] || {}), note: e.target.value };
     state.answers[id] = a; paintState(); clearTimeout(noteTimer); noteTimer = setTimeout(save, 300);
   });
+  // A list whose every row carries a status (Will run / Skip, Passed / Failed…): nothing else to answer on it.
+  function statusOnly(st) { return !!(st && Array.isArray(st.calls) && st.calls.length && st.calls.every(c => c && c.result)); }
   $('#save').onclick = () => {
+    if (!PAGES && !state.submitted) {
+      const st = DECK.steps[cur], a = state.answers[st.id] || {};
+      if (statusOnly(st) && !(a.v && a.v !== 'skip')) { state.answers[st.id] = { ...a, v: 'yes' }; paintState(); save(); }   // statuses accepted as suggested
+    }
     if (GROWS && viewStage) { if (recPage >= finPages(viewStage).length - 1) { viewStage = null; recPage = 0; render(); } else go(recPage + 1); return; }   // the last finished page leads back to the deck's own stage
     if (cur === LAST) openDialog(); else go(cur + 1);
   };
@@ -1966,14 +2182,14 @@
       if (st.context) continue;   // a background-only list asks nothing: no answer, no line
       if (GROWS && st.grow && st.grow.answered && !reopenedIn[st.id]) continue;   // answered in an earlier round: nothing is asked, so nothing is summed
       const a = (S.answers || {})[st.id] || {}; const v = a.v || 'skip'; counts[v] = (counts[v] || 0) + 1;
-      const what = v === 'pick' ? 'pick ' + (a.pick || '?') : v === 'picks' ? 'picks ' + (a.picks || []).join(', ') : v === 'wrote' ? 'wrote "' + String(a.text || '').trim() + '"' : (v === 'no' && st.variants ? 'none' : (v === 'other' && a.dk ? "don't know" : v));
+      const what = v === 'pick' ? 'pick ' + (a.pick || '?') : v === 'picks' ? 'picks ' + (a.picks || []).join(', ') : v === 'wrote' ? 'wrote "' + String(a.text || '').trim() + '"' : (v === 'no' && (st.variants || st.none) ? 'none' : (v === 'other' && a.dk ? "don't know" : v));
       lines.push(st.id + ' ' + what + (a.note && a.note.trim() ? ' — "' + a.note.trim() + '"' : '') + extras(a, st) + tickWords(st, a));
     }
     const when = (S.submitted || '').slice(0, 16).replace('T', ' ');
     const head = DECK.key + ' · ' + (when ? 'submitted ' + when : 'not submitted') + ' · ' + counts.yes + ' yes · ' + counts.no + ' no · ' + counts.other + ' other · '
       + (counts.pick ? counts.pick + ' picked · ' : '') + (counts.picks ? counts.picks + ' multi-picked · ' : '') + (counts.wrote ? counts.wrote + ' written · ' : '') + counts.skip + ' skipped';
     // Page order, then any key the deck no longer has a page for (as serve.py does).
-    const ids = (PAGES || []).map(pg => pg.id), titleOf = k => { const pg = (PAGES || []).find(x => x.id === k); return pg ? pg.title : k; };
+    const ids = (PAGES || []).flatMap(x => x.folded || [x]).map(pg => pg.id), titleOf = k => { const pg = (PAGES || []).flatMap(x => x.folded || [x]).find(x => x.id === k); return pg ? pg.title : k; };
     const keysOf = o => ids.filter(k => k in (o || {})).concat(Object.keys(o || {}).filter(k => !ids.includes(k)));
     let paged = keysOf(S.pageNotes).filter(k => String((S.pageNotes || {})[k] || '').trim()).map(k => 'about the page "' + titleOf(k) + '" — "' + String(S.pageNotes[k]).trim() + '"\n').join('');
     paged += keysOf(S.pageAttach).map(k => ((S.pageAttach || {})[k] || []).map(x => 'about the page "' + titleOf(k) + '" attached — ' + pillWords(x) + '\n').join('')).join('');
@@ -2041,7 +2257,11 @@
       $('#unlookedn').textContent = nU + (nU === 1 ? ' row' : ' rows') + ' not looked at. They are sent as "not looked at", never as approved.';
       $('#unlookedl').innerHTML = lists.map(st => `<li><b>${esc(pt(st) ? pt(st) + ' · ' + st.headline : st.headline)}</b><ul>${unlooked(st).map(c => `<li>${esc(c.call)}</li>`).join('')}</ul></li>`).join(''); }
     $('#skipped').style.display = missing.length ? 'flex' : 'none';
-    $('#skipn').textContent = missing.length + (missing.length === 1 ? ' step has' : ' steps have') + ' no answer (' + missing.map(whereOf).join('; ') + ').';
+    // WHY each page named once, with its count (Destin: the message "repeats the page name once per question (~15 times)"): on a paged deck the
+    // unanswered questions are grouped by page, "Page 3, Wording (4)", instead of one "Page 3, Wording" per question.
+    const whereList = list => { const seen = new Map(); list.forEach(st => { const w = whereOf(st); seen.set(w, (seen.get(w) || 0) + 1); });
+      return [...seen].map(([w, n]) => PAGES && n > 1 ? w + ' (' + n + ')' : w).join('; '); };
+    $('#skipn').textContent = missing.length + (missing.length === 1 ? ' step has' : ' steps have') + ' no answer (' + whereList(missing) + ').';
     // The list names steps ("2 steps have no answer") because a question is what he answers;
     // going there means opening the PAGE that question sits on.
     const pageOf = st => PAGES ? Math.max(0, PAGES.findIndex(p => p.steps.includes(st.id))) : DECK.steps.indexOf(st);
@@ -2099,7 +2319,7 @@
     if (listy(st) && v === 'other') { const n = openRows(a) + (a.marks || []).length + Object.keys(a.results || {}).length; return n + (n === 1 ? ' change' : ' changes'); }
     if (v === 'other' && (a.changes || a.asks)) return openRows(a) + ' flagged';
     if (v === 'other') return a.dk ? "Don't know" : 'Something else';
-    if (v === 'no') return pickList(st) ? 'None of these' : noLabel(st);
+    if (v === 'no') return pickList(st) || st.none ? 'None of these' : noLabel(st);
     // WHY (UX review 2026-11-10): a list he moved past untouched was printed as "Yes, build it".
     if (listy(st)) return 'Left as listed';
     return yesLabel(st);
@@ -2256,16 +2476,18 @@
   // did (open the picture, pick a design); only a drag makes an area.
   function wireMarks() {
     const one = (box, sid, pic) => { box.classList.add('markable'); box.dataset.sid = sid; box.dataset.pk = pic; };
+    // WHY .qpic > a gets sid/pk ONLY (never .markable) (Destin, Dec 21: "on those image cards i want the images
+    // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments
+    // and such inside the clicked/expanded view"): clicking opens the full-window viewer where drag-to-comment lives.
     $$('.qpic > a').forEach(a => {
       if (a.closest('.card.calls') && !a.dataset.pk) return;
       const art = a.closest('article.q'), opt = a.closest('.card.variant');
-      one(a, art ? art.dataset.id : DECK.steps[cur].id, a.dataset.pk || (opt ? 'option ' + opt.dataset.pick : 'the picture'));
+      a.dataset.sid = art ? art.dataset.id : DECK.steps[cur].id;
+      a.dataset.pk = a.dataset.pk || (opt ? 'option ' + opt.dataset.pick : 'the picture');
     });
     if (!PAGES && !['clip', 'live'].includes(DECK.steps[cur].kind))
       $$('#inner .frame .pic').forEach(p => { if (p.querySelector('img')) one(p, DECK.steps[cur].id, p.closest('.frame').dataset.run); });
-    // One list of comments per step: before the answer row on a page, atop the cards otherwise.
-    // WHY not for pictures inside an Attachments card (round 7): their comments sit under the
-    // picture itself, so a second list at the top of the page would show every comment twice.
+    // One list of comments per step on legacy full-stage picture steps (card thumbnails manage comments in the viewer).
     [...new Set($$('.markable').filter(b => !b.closest('.attcard')).map(b => b.dataset.sid))].forEach(sid => {
       if ($(`.marklist[data-sid="${CSS.escape(sid)}"]`)) return;
       const l = document.createElement('div'); l.className = 'marklist'; l.dataset.sid = sid;
@@ -2374,6 +2596,9 @@
   // question — with the question's own words as its title and its comments beside it — and
   // never walks on to another question's picture.
   let viewA = null, armed = false;
+  // WHY remembered across pictures (Destin, 2026-12-13: "make the side panel collapsible so the image fits/scales to the
+  // whole window when panel collapsed"): once he hides the comments strip, the next picture he opens keeps it hidden.
+  let sideHidden = false;
   // A finger (or a pen on a tablet), as opposed to a mouse. `?touch=1` lets a test or a desktop preview act as one.
   const COARSE = /[?&]touch=1/.test(location.search) || (window.matchMedia && matchMedia('(pointer:coarse)').matches);
   const picTitle = a => {
@@ -2390,8 +2615,8 @@
     ? { sid: el.dataset.sid, pk: el.dataset.pk, src: el.dataset.src, video: el.dataset.video === '1',
         // A clip cannot be pointed at (the area would point at nothing), and a background-only list is never answered.
         markable: el.dataset.video !== '1' && !el.closest('.card.calls.context'),
-        what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name }
-    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: el.classList.contains('markable') }, picTitle(el));
+        what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name, shows: el.dataset.shows || '' }
+    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: !el.closest('.card.calls.context'), shows: el.dataset.shows || '' }, picTitle(el));
   function openBig(a) {
     viewA = a;
     let v = $('.viewer');
@@ -2404,7 +2629,9 @@
       // picture area scrolls; "Fit" squeezes it back to the window's width for an overview. Before/After is a
       // switch in the header instead of two separate popups, and the close is the app's ×.
       v.innerHTML = `<div class="vbar"><span class="vtitle"></span><span class="vpair seg" hidden></span>`
-        + `<span class="vzoom seg"><button type="button" class="segb on" data-zoom="true">True size</button><button type="button" class="segb" data-zoom="fit">Fit</button></span>`
+        // WHY no True size / Fit switch (Destin, 2026-12-13: "remove 'true size'"): the picture always fills the space it
+        // has, and hiding the comments strip gives it the whole window. This button replaces the switch.
+        + `<button type="button" class="btn sm vpanel" aria-expanded="true"></button>`
         + `<button type="button" class="iconbtn vclose" title="Close" aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>`
         + `<div class="vmain"><div class="vstage"><div class="lbbox"></div></div>`
         + `<aside class="vside"><p class="vabout"></p><h3>Comments on this picture</h3><button type="button" class="btn sm varm" hidden>Comment on an area</button><div class="vcomments"></div></aside></div>`;
@@ -2412,6 +2639,18 @@
     }
     paintViewer(); drawMarks();
   }
+  // WHY sized by hand rather than by a style rule: the picture must grow to fill the space as well as shrink to it, and a
+  // drawn area is placed in percent of the picture's own box, so the box must be exactly the picture (no blank margins
+  // as "contain" scaling would leave). Small crops grow at most to twice their size, past which they turn blurry.
+  function fitPic() {
+    const v = $('.viewer'), img = v && v.querySelector('.lbbox img'); if (!img || !img.naturalWidth) return;
+    const st = v.querySelector('.vstage'), cs = getComputedStyle(st);
+    const w = st.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;   // 2: the picture's border
+    const h = st.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom) - 2;
+    const s = Math.min(w / img.naturalWidth, h / img.naturalHeight, 2); if (!(s > 0)) return;
+    img.style.width = Math.floor(img.naturalWidth * s) + 'px'; img.style.height = Math.floor(img.naturalHeight * s) + 'px';
+  }
+  window.addEventListener('resize', fitPic);
   function paintViewer() {
     const v = $('.viewer'); if (!v) return;
     if (!viewA || !viewA.isConnected) { closeBig(); return; }
@@ -2419,12 +2658,16 @@
     if (box.dataset.src !== a.src) {
       box.dataset.src = a.src;
       box.innerHTML = a.video ? `<video src="${esc(a.src)}" controls preload="metadata" playsinline></video>` : `<img src="${esc(a.src)}" alt="">`;
+      const im = box.querySelector('img'); if (im) im.addEventListener('load', fitPic);
     }
     box.classList.toggle('markable', a.markable); box.dataset.sid = a.sid; box.dataset.pk = a.pk;
     // WHY (round 10, on the popup's top line: "what is this? a title? desctption?… if its a title, should be
     // shorter. if description, should be in its own spot"): the title is the picture's short name; the row or
     // question it belongs to is said once, in its own box at the head of the comments strip.
-    v.querySelector('.vtitle').textContent = a.cap || 'Picture';
+    // WHY avoid duplicating "Today [Today]" in the viewer title when the tile's own name already IS its shows label:
+    // show the pill beside a custom/distinct title, or the single title alone when they are the same word.
+    const cap = a.cap || 'Picture', showLabel = SHOWS_NAME[a.shows] || '';
+    v.querySelector('.vtitle').innerHTML = esc(cap) + (showLabel && cap !== showLabel ? shownTag(a.shows) : '');
     v.querySelector('.vabout').textContent = a.what;
     // The row's other picture (Before beside After) is one press away, in the same popup.
     const sibs = viewA.classList.contains('atttile') ? [...viewA.parentElement.querySelectorAll('.atttile')] : [];
@@ -2439,6 +2682,11 @@
     const marks = marksOf(a.sid), lk = lockedSid(a.sid) || !!state.submitted;
     // Only this picture's areas, under the numbers they carry on the picture.
     const mine = marks.map((m, i) => [m, i]).filter(x => x[0].pic === a.pk);
+    // The strip's button says what pressing it does; hidden, it counts the comments he cannot see.
+    v.classList.toggle('noside', sideHidden);
+    const pb = v.querySelector('.vpanel'); pb.setAttribute('aria-expanded', String(!sideHidden));
+    pb.textContent = sideHidden ? (mine.length ? `Show comments (${mine.length})` : 'Show comments') : 'Hide comments';
+    fitPic();
     const side = v.querySelector('.vcomments'), act = document.activeElement;
     // Never rebuilt under his caret: typing in a comment repaints the page, and would lose his place.
     if (!(act && act.closest && act.closest('.vcomments') && side.querySelectorAll('.markrow').length === mine.length))
@@ -2451,10 +2699,10 @@
     const v = e.target.closest('.viewer');
     if (v) {
       const x = e.target.closest('.markx');
-      const sib = e.target.closest('.vpair .segb'), zm = e.target.closest('.vzoom .segb');
+      const sib = e.target.closest('.vpair .segb');
       if (e.target.closest('.vclose')) { closeBig(); drawMarks(); }
       else if (sib) { viewA = [...viewA.parentElement.querySelectorAll('.atttile')][+sib.dataset.sib] || viewA; paintViewer(); drawMarks(); v.querySelector('.vstage').scrollTo(0, 0); }
-      else if (zm) { v.classList.toggle('fit', zm.dataset.zoom === 'fit'); v.querySelectorAll('.vzoom .segb').forEach(b => b.classList.toggle('on', b === zm)); }
+      else if (e.target.closest('.vpanel')) { sideHidden = !sideHidden; paintViewer(); drawMarks(); }
       else if (e.target.closest('.varm')) { armed = !armed; paintViewer(); }
       else if (x && !x.disabled) { removeMark(x.dataset.sid, +x.dataset.i); }   // WHY no early clearing (review 2026-11-10): removeMark repaints the list; clearing first emptied the view even when the removal was refused after Submit
       return;
@@ -2512,6 +2760,8 @@
     if (!a.v || a.v === 'skip') a.v = 'other';
     // On a row of a list he ticks or changes, the area is that row's comment: its tick comes off and the list's answer follows.
     if (rid) { a.ok = { ...(a.ok || {}) }; delete a.ok[rid]; settleList(st, a); }
+    // WHY open the strip (2026-12-13): an area drawn while the comments are hidden needs its box to be typed in.
+    if (sideHidden && d.box.closest('.viewer')) { sideHidden = false; paintViewer(); }
     state.answers[sid] = a; paintState(); drawMarks(); save();
     // Drawn in the viewer: it stays open and the new comment's box, beside the picture, takes the caret.
     const boxes = $$(`${$('.viewer') ? '.viewer ' : ''}.markt[data-sid="${CSS.escape(sid)}"]`); if (boxes.length) boxes[boxes.length - 1].focus();

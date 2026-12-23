@@ -172,3 +172,64 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#841 fixes | A failed Claude sign-in now says "Signing in failed." right away, instead of spinning for ten minutes.
 - youcoded#841 fixes | Games now say when and why the server ended them, and the Local models engine card offers Try again when its status can't load.
 - youcoded#841 fixes | About 100 smaller fixes, including local addresses like localhost:3000 opening, theme colour edits showing Publish update, and file, game and sync glitches.
+- youcoded#842 fixes | Compacting a chat no longer warns that it can't tell whether /compact went through when it worked.
+- youcoded#842 fixes | "Compaction may have failed" no longer appears a few minutes after a successful compaction.
+- youcoded#843 new | Without graphics acceleration, YouCoded offers once to turn on Reduce visual effects, which now makes panels solid and keeps the app responsive.
+- youcoded#843 new | Chat replies now redraw at most 30 times a second while streaming, using less power.
+- youcoded#844 fixes | A message you send no longer jumps between the chat and the queue, or vanishes for a few seconds before showing up.
+- youcoded#845 fixes | The phone app's built-in Claude Code is updated to 2.1.346, with security updates to its built-in programs.
+- youcoded#846 fixes | Reading your own chat history and logs no longer stops for permission in Full auto, and the stop that remains now says what it actually found.
+- youcoded#847 fixes | Local models kept in a folder named differently from their file now get the faster guess-ahead replies they were missing.
+- youcoded#848 behind | Test machines that install YouCoded to check a release no longer show up as new users in our numbers.
+- youcoded#136 behind | Nothing visible.
+- youcoded#851 fixes | The model picker's filter chips now show all matching models, not just favorites.
+- youcoded#856 fixes | Chats now show a line where Claude Code compacted them automatically, as they do for /compact.
+- youcoded#857 behind | New installs now get the latest security updates of Node.js and Git.
+- youcoded#858 fixes | A ChatGPT or OpenRouter chat reopened right after closing keeps its own context size.
+- youcoded#859 fixes | On Linux, the assistant can still ask for your password after YouCoded updates or restarts itself.
+- youcoded#859 fixes | On Linux, the AppImage version now reopens by itself after a restart.
+- youcoded#859 fixes | On Linux, quit and reopen YouCoded once after this update.
+- youcoded#860 fixes | The Subagents, Commands and Workflow chips now show what is really running, even in a long chat where the work started far back.
+- youcoded#860 fixes | When nothing is running, the Subagents and Commands chips show their own icon and name instead of a finished count.
+- youcoded#861 new | YouCoded now runs on iPhone, through TestFlight.
+- youcoded#861 new | Phones show "Reconnecting…" and recover on their own after sleep or lost signal.
+- youcoded#861 new | You can report a marketplace plugin or theme from its page.
+- youcoded#866 fixes | A chat that ended in an error still shows the error note after you reopen it.
+- youcoded#866 fixes | The iPhone app's About screen links to the source code of its Linux parts.
+- youcoded#866 fixes | Updated Terms and Privacy Policy cover the iPhone app and TestFlight.
+- youcoded#864 new | Pick how hard a model thinks (Effort) right in the model menu, showing only the levels that model supports.
+- youcoded#864 new | ChatGPT and Claude chats now show their thinking.
+- youcoded#864 new | Long replies, like building a whole game, no longer get cut off mid-thinking.
+- youcoded#868 behind | Nothing visible.
+- youcoded#869 behind | Usage stats now also note how far setup got and a one-word reason when sign-in fails; the privacy page says so.
+- youcoded#870 fixes | Opening the Files pane with many pictures no longer freezes the app: previews are made in the background and kept.
+- youcoded#870 fixes | Big Word, Excel and PowerPoint files, long PDFs and chats with many pictures open and save without freezing; phones load files faster.
+- youcoded#872 new | Chat with Google's Antigravity using your Google AI subscription: install it, sign in and pick its models without leaving YouCoded.
+- youcoded#872 new | On another device's web browser, links to outside websites now open in a new tab instead of doing nothing.
+- youcoded#874 fixes | Previewing a web page file with many pictures no longer freezes the app.
+- youcoded#874 fixes | Taking a buddy screenshot, or pasting or copying a large picture, no longer makes the app hang.
+- youcoded#879 behind | Nothing visible.
+- youcoded#878 fixes | "Back up now" copies everything, conversations included, and a partly failed backup shows a warning instead of a green light.
+- youcoded#878 fixes | Signing in to Google Drive again repairs your backup instead of adding a second one, and a damaged backup settings file repairs itself.
+- youcoded#878 fixes | Android no longer offers extra Google Drive and GitHub backups, which never worked there.
+- youcoded#881 behind | Nothing visible.
+- youcoded#877 fixes | Blue lights stay gone once you have read a reply, on every window and your phone, even after a restart
+- youcoded#877 fixes | One chime when several conversations finish together, and none for the one you are watching
+- youcoded#877 fixes | Idle conversations show how long since the last message, like 10m Idle
+- youcoded#882 fixes | On Windows, the assistant now asks before a command with a quoted path or a list of files reaches your private keys, sign-in files or whole home folder.
+- youcoded#871 new | Ask in a chat for a picture, a sound or a short video. It shows the price before anything is paid for.
+- youcoded#871 new | Right-click any message and choose Read aloud. The free voice speaks eight languages and picks the right one by itself.
+- youcoded#871 new | Attach a voice recording to a message.
+- youcoded#885 behind | Nothing visible.
+- youcoded#884 fixes | On Windows, YouCoded now asks first when a command hidden inside cmd or PowerShell would delete an important folder or open a secret file.
+- youcoded#883 new | Claude, GPT and Antigravity can put their own short words on a conversation's light, such as Draft ready.
+- youcoded#883 new | Red now only means a conversation is stopped until you act, and each new request sounds the alert once.
+- youcoded#883 new | Amber says May need you when Claude Code shows something the app can't read, or when a reply failed and you haven't seen it.
+- youcoded#886 fixes | A window whose drag gets stuck frees itself, and a free local model can be used in your very first chat.
+- youcoded#886 fixes | Damaged settings files are kept and you are told, page saves are not refused, and Projects lists every chat.
+- youcoded#886 fixes | On phones, opened files and past chats no longer sit under the header; star reviews and share links are gone.
+- youcoded#890 behind | Nothing visible.
+- youcoded#889 new | From a paired phone or browser you can now open any ordinary file, attach files from that device or your computer, and pick project folders on your computer.
+- youcoded#889 new | Git changes, friends, integrations, bug reports, theme wallpapers and reopening closed chats now work from a paired phone or browser.
+- youcoded#889 new | Password, key and .env files stay on your computer and can't be opened from a paired phone or browser.
+- youcoded#891 behind | Nothing visible.

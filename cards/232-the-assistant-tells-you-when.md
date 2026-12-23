@@ -1,7 +1,7 @@
 ---
 id: 232
 title: The assistant tells you when it needs you (notify user)
-stage: build
+stage: merged
 tags: native-harness, user-interface, feature
 branch: 232-the-assistant-tells-you-when
 finish: When the assistant needs an answer or has finished, you are told in the way the round-4 design approved, and the instruction wording that tested best in Claude Code is the one shipped.
@@ -10,10 +10,13 @@ why: Rounds 1-5 of design answered on decks (docs/active/design/2026-10-26-notif
 work: session/user-notify, session/232-notifications-design
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Blue lights, chimes, green while background work runs and idle times merged (youcoded#877)
+Next: Build everything that is left as ONE piece, shown once: red only when halted, amber for unreadable prompts and unseen failures, notifications sent by cloud assistants (Destin 2026-12-21: one feature, no more parts)
 Blocked: nothing.
 
 Chats
+- 2026-12-21 session/232-notifications-design: chat started
+- 2026-12-13 session/232-notifications-design: chat started
+- 2026-12-13 session/232-notifications-design: chat started
 - 2026-11-11 session/232-notifications-design: chat started
 - 2026-11-10 session/user-notify: design rounds 1-5 answered; build continues here (Destin 2026-11-10)

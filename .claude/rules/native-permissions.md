@@ -5,7 +5,7 @@ paths:
   - "**/desktop/src/shared/permission-types.ts"
   - "**/desktop/src/renderer/components/PermissionsSection.tsx"
   - "**/desktop/src/renderer/components/permissions/**"
-last_verified: 2026-11-19
+last_verified: 2026-12-21
 verify:
   - path: youcoded/desktop/src/main/harness/permission-store.ts
     contains: "removeProject"
@@ -43,86 +43,18 @@ verify:
   - test: youcoded/desktop/tests/describe-rule.test.ts
   - test: youcoded/desktop/tests/ipc-channels.test.ts
 ---
-# Remembered "Always allow" rules + the management screen (M5 2a)
 
-Grants persist to `~/.youcoded/permissions.json`; Settings → Permissions lists and revokes
-them. Parity: `ipc-bridge.md`.
+# "Always allow" grants and Settings → Permissions
 
-## Revocation must reach live sessions, not just disk
-**Invariant:** `NativeSessionHost.revokeRule` / `revokeProject` are the ONLY revocation
-entry points. `PermissionStore.remove` / `removeProject` are disk-only — never call from
-a table entry (`main/ipc/permissions.ts`).
-**Why:** `buildDecide` unions disk with per-session `rememberedFor` on EVERY decision, so a
-disk-only delete leaves a session granting what was just revoked.
-**Guard:** `native-session-host.test.ts` → `revokeRule / revokeProject` describe.
+Grants persist to `~/.youcoded/permissions.json`; Antigravity chats use `antigravity:<hash>:<folder>` keys. Depth: `youcoded/docs/native-runtime.md`, `youcoded/docs/antigravity.md`, `docs/archive/specs/2026-08-11-native-permissions-management-ui.md`.
 
-## Key by project SLUG, never by cwd; `remember()` spreads the existing entry
-**Invariant:** removal takes a slug — live sessions match via `nativeStoreSlug(entry.cwd)
-=== slug`, never path equality. `remember()` writes `{ ...existingEntry, cwd, rules }`,
-never `{ rules }`.
-**Why:** the slug collapses `:`, `\`, `/` **and spaces** to `-`, so differently-spelled cwds
-share one entry and both must clear. `{ rules }` dropped the recorded `cwd` on the SECOND
-write; dedupe ignores `grantedAt` so re-approving isn't new.
-**Guard:** `permission-store.test.ts` → "legacy entry with no cwd", "preserves the recorded
-cwd", "does not refresh grantedAt"; `native-session-host.test.ts` → "differs in spelling but
-shares the slug".
-
-## Rule identity is the QUINT `(tool, pattern, action, match, specialist)`; store is v2
-**Invariant:** every comparison site — store dedupe/`remove()`, host `revokeRule`/
-`rememberRule`, renderer `ruleKey`/`toPermissionRule` — routes through the exported
-`sameRule()` (`shared/permission-types.ts`), which normalizes an absent `match` to `'exact'`.
-`match` (`'exact' | 'glob'`, M5 2c) tells an exact command from a scoped wildcard;
-`specialist` (Task 11) is the agentType a rule is scoped to, absent for the root session.
-Differing in EITHER axis is a different grant. `permissions.json` is `v: 1 | 2`; every
-write stamps v2.
-**Why:** without `specialist`, a specialist grant leaks into a same-tuple root grant; without
-`match`, an exact and a wide grant on one pattern make Settings revoke the wrong one.
-**Guard:** `permission-store.test.ts` (specialist/match dedupe cases),
-`native-session-host.test.ts` ("revokes only the matching QUAD from a live session").
-
-## `false` means nothing matched — say so
-**Invariant:** `remove`/`revoke` returning `false` means the caller's list was stale — the
-renderer KEEPS the row, saying so.
-**Why:** claiming success against a stale list teaches the user to trust it.
-**Guard:** `permissions-section.test.tsx` → the two "reports nothing matched" cases.
-
-## The screen's mode block is reference content, not a control
-**Invariant:** the three mode definitions render as prose — zero focusable elements.
-**Why:** mode is per-conversation state set from the status-bar chip; a control here would
-set nothing.
-**Guard:** `permissions-section.test.tsx` → "contains no interactive element at all".
-
-## One shared bucket for "every project" grants (D2)
-**Invariant:** `CROSS_PROJECT_SLUG` (`shared/permission-types.ts`) is the only non-project key
-in `permissions.json`; `isCrossProjectRule` (Task + `^(read-only|read-write):file:`, plus the install-wide saved Full Auto `AdminFullAuto`) alone routes into it.
-`rulesFor(cwd)` always unions it; `revokeRule`/`revokeProject` on it clear EVERY live session.
-**Why:** a user's own specialist grant must fire in every project; the key holds a space,
-which `nativeStoreSlug` never emits.
-**Guard:** `permission-store.test.ts`, `native-session-host.test.ts` (cross-project cases).
-
-## Ask first asks about each new website (2026-10-31)
-**Invariant:** WebFetch's permission subject is the site key (`shared/site-key.ts`), never
-the URL; only `rulesForMode('ask')` adds the WebFetch ask; a helper's WebFetch ask is NOT
-turned into an allow by its launch envelope (`child-permissions.ts` 5b).
-**Why:** the question is about a website, so the remembered rule, the card and the
-chat memory (`HarnessSession.approvedSites`) must all agree on what one site is.
-**Guard:** `web-visit-ask.test.ts`, `site-key.test.ts`, `specialist-child-permissions.test.ts`.
-
-## Surfaces
-`permissions:list` / `:remove` / `:remove-project` are one table entry each (`main/ipc/permissions.ts`),
-plus `remote-shim`. NOT gated on `native.supported`
-(`remote-shim` hardcodes `false`, which would kill revoke from a phone).
-**Guard:** `ipc-channels.test.ts` → "permissions:* channel parity".
-
-## What a rule covers, and what may be offered (M5 2c)
-**Invariant:** `ruleMatches` (`shared/subject-glob.ts`) is the only decision-path matcher.
-Two narrowings hit wildcard Bash GRANTS only: never cross a shell operator, never admit
-`BOUNDED_RUNG_VETO` with text after the wildcard. `bashGrantOptions` offers only options
-that cover the command in hand and, if wide, admit nothing in `HOSTILE_CORPUS`.
-**Why:** a deny-list narrowing must NOT apply (`* rm *` must still catch `cd x && rm -rf y`).
-**Guard:** `subject-glob.test.ts`, `bash-grant-shapes.test.ts`.
-
-Depth: `docs/archive/specs/2026-08-11-native-permissions-management-ui.md`,
-`docs/archive/specs/2026-08-13-bash-always-allow-rule-shape.md`.
-
-- **"Commands that never ask" (2026-10-31): `shared/safe-readonly-commands.ts` is an ALLOWLIST (command -> exact flag spellings; no abbreviations; whole line must lex as plain words), wired as the pattern-less rule `{tool:Bash, match:"safe-readonly"}` right after the blanket ask in Ask first/Auto edit only (never Full auto). The deny-list and remembered rules still outrank it; the Bash floors still run beneath it. File-level checks (`tools/readonly-guard.ts`: secret/device/app-settings paths, folders holding credentials, git repo settings+hooks, PATH) must pass or it asks; missing checks = ask. Settings lists it from `READONLY_COMMAND_GROUPS`. Add a command only with a hostile-corpus entry in `tests/safe-readonly-commands.test.ts`.**
+- **Revoke only through `NativeSessionHost.revokeRule`/`revokeProject`.** `PermissionStore.remove*` is disk-only and live sessions keep granting. Guard: `native-session-host.test.ts`.
+- **Key by project slug, never cwd** (the slug collapses `:`, slashes and spaces). `remember()` writes `{...existing, cwd, rules}`, never `{rules}`. Guard: `permission-store.test.ts`.
+- **A rule's identity is (tool, pattern, action, match, specialist)**; every comparison goes through `sameRule()` (absent `match` = `'exact'`). Writes stamp `v: 2`.
+- **`false` from remove/revoke means the list was stale:** keep the row and say so.
+- **The mode block on the screen is prose, never a control** (mode is per conversation). Guard: `permissions-section.test.tsx`.
+- **`CROSS_PROJECT_SLUG` is the only non-project key**; only `isCrossProjectRule` routes into it, and revoking on it clears every live session.
+- **WebFetch's subject is the site key** (`shared/site-key.ts`), never the URL; only Ask first adds the ask, and a helper's WebFetch ask is not turned into an allow. Guards: `web-visit-ask`, `site-key`.
+- **`permissions:*` channels are not gated on `native.supported`** (that would block revoke from a phone). Guard: `ipc-channels.test.ts`.
+- **`ruleMatches` (`shared/subject-glob.ts`) is the only decision matcher.** Wildcard Bash grants never cross a shell operator or admit `BOUNDED_RUNG_VETO`; do not apply those narrowings to the deny-list. `bashGrantOptions` offers only options covering the command; a wide one must admit nothing in `HOSTILE_CORPUS`. Guards: `subject-glob`, `bash-grant-shapes`.
+- **"Commands that never ask"** (`shared/safe-readonly-commands.ts`) is an allowlist of exact flag spellings, in Ask first and Auto edit only. Deny-list, remembered rules and Bash floors still apply, and `tools/readonly-guard.ts` must pass (missing checks = ask). A new command needs a hostile-corpus entry in `safe-readonly-commands.test.ts`.

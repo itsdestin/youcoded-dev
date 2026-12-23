@@ -3,7 +3,6 @@ paths:
   - "**/desktop/src/main/sync-spaces/**"
   - "**/desktop/src/main/sync-service.ts"
   - "**/desktop/src/main/snapshot-retention.ts"
-  - "**/desktop/src/main/conversations/symlink-sweep.ts"
   - "**/desktop/src/main/sync-hub-socket.ts"
   - "**/desktop/src/main/sync-error-classifier.ts"
   - "**/desktop/src/main/github-auth.ts"
@@ -36,7 +35,6 @@ verify:
     contains: "HEALTH_POLL_INTERVAL_MS"
   - test: youcoded/desktop/tests/sync-service.test.ts
   - path: youcoded/desktop/src/main/snapshot-retention.ts
-  - path: youcoded/desktop/src/main/conversations/symlink-sweep.ts
   - path: youcoded/desktop/src/main/sync-spaces/gc-policy.ts
   - path: youcoded/desktop/src/main/device-identity.ts
     contains: "getMachineIdentity"
@@ -79,11 +77,11 @@ verify:
 - **Secrets enforced at staging (`stageAll`: `reset`, never `rm --cached`); a pull holds unmanaged files (`holdUnmanaged`); every conflict step is checked and aborts on failure.**
 
 ## Engine & service (`engine.ts`, `service.ts`)
-- **Engine:** single-flight per space + one coalesced rerun; `addSpace` awaits chokidar `ready`; a persistent `watcher.on('error')` is required; `stop()` clears the state map FIRST.
+- **Engine:** single-flight per space + one coalesced rerun; `addSpace` awaits chokidar `ready`; a persistent `watcher.on('error')`; `stop()` clears the state map FIRST.
 - **Watch only what can sync:** scope = `isOutOfWatchScope` (transport `ignoredDirs()` from git + DEFAULT_IGNORES folder names), never a hand-kept list; over `WATCH_BUDGET` → poll-only + `notice`. Prove scope with watched-path assertions, never a timed "nothing synced".
 - **A remote-less space NEVER emits `synced`; green is evidence-gated** (`deriveSyncBoxState`).
-- **Conversation Store `native/` lanes ride this SAME engine — no native-only `synced` path.**
-- **Corrupt-repo heal is ONCE per space per launch** (`healedSpaces`, marked BEFORE attempting). **Self device-row recency derives from `lastSyncFor` evidence**, never `.sync-marker`.
+- **Conversation Store `native/` lanes ride this SAME engine — no native-only `synced`.** `antigravity/` excluded (`PERSONAL_KEPT_HERE`).
+- **Corrupt-repo heal is ONCE per space per launch** (`healedSpaces`, marked first). **Self device-row recency derives from `lastSyncFor` evidence**, never `.sync-marker`.
 
 ## SyncHub (`sync-hub-socket.ts` + `SyncGroupRoom` DO)
 - **The DO is per-account, an ACCELERANT not truth** — keep the 120s poll. **spaceKey = `repoNameForSpace()`; signal ONLY on `pushed:true`; the hub send runs LAST in `broadcast()`, isolated.**
@@ -103,7 +101,7 @@ verify:
 - **`removeDevice` deletes conflict copies too — a plain delete, NOT a tombstone.** **Self-marking uses `machineId` on BOTH surfaces.**
 
 ## Legacy backup / demolition
-- **`sweepProjectSymlinks()` is `lstat`-only, removes ONLY symlinks/junctions, NEVER recursive.** **Drive/iCloud backup is WRITE-ONLY dated snapshots; restore is GONE.** **Prune only after a full success, never the newest.** The >500MB warning rides `notice`, NOT `error`; `git gc` is local `--auto`.
+- **Drive/iCloud backup is WRITE-ONLY dated snapshots; restore is GONE.** **Prune only after a full success, never the newest.** The >500MB warning rides `notice`, NOT `error`; `git gc` is local `--auto`.
 
 ## Sync Warnings
 - **`~/.claude/.sync-warnings.json` is authoritative; two writers, non-overlapping codes**; push-failure warnings are non-dismissible.

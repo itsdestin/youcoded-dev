@@ -13,6 +13,10 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHROME_FLAGS } from '../ui-review/cdp-helpers.mjs';
 import { tryAcquireLock } from '../lib/lock.mjs';
+import { yieldToUser } from '../lib/background-priority.mjs';
+
+// Screenshot runs, click paths and explore sessions are background work: they step aside for the owner's apps (WHY in the module).
+yieldToUser();
 
 // SHOOT_SCALE=1.5 photographs at a screen's pixel density instead of 1×. WHY: Destin's
 // laptop runs at 1.5×, where half-pixel offsets show that a 1× picture rounds away — a tag
@@ -356,10 +360,23 @@ async function privateTab(b) {
   return { ...tab, close: () => b.send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}) };
 }
 
+// Browsers this process started and has not closed: stopped when it ends, however it ends.
+// WHY (2026-12-19): a check cut off by a timeout left its 8 browsers running until some later run swept them.
+const open = new Set(); let cleanupInstalled = false;
+function stopBrowsersOnExit(record) {
+  open.add(record);
+  if (cleanupInstalled) return; cleanupInstalled = true;
+  process.on('exit', () => { for (const r of open) if (existsSync(r.file)) for (const { pid, profile } of r.browsers) { try { if (readFileSync(`/proc/${pid}/cmdline`, 'utf8').includes(profile)) process.kill(pid, 'SIGKILL'); } catch { /* gone */ } } });
+  // Node skips 'exit' when a signal ends it by default, so turn the signals into an ordinary exit.
+  for (const [sig, code] of [['SIGINT', 130], ['SIGTERM', 143], ['SIGHUP', 129]]) process.once(sig, () => process.exit(code));
+}
+
 function pidRecord() {
   sweepLeftovers();
   const recFile = join(PIDS, `${process.pid}.json`);
-  return { owner: process.pid, browsers: [], file: recFile, save() { writeFileSync(recFile, JSON.stringify({ owner: this.owner, browsers: this.browsers })); } };
+  const record = { owner: process.pid, browsers: [], file: recFile, save() { writeFileSync(recFile, JSON.stringify({ owner: this.owner, browsers: this.browsers })); } };
+  stopBrowsersOnExit(record);
+  return record;
 }
 
 /**
@@ -373,7 +390,7 @@ export async function openPool({ tabs, browsers, width = 1440, height = 900 }) {
   const pool = await Promise.all(Array.from({ length: tabs }, (_, i) => privateTab(bs[i % bs.length])));
   return {
     tabs: pool,
-    close() { for (const b of bs) b.close(); rmSync(record.file, { force: true }); },
+    close() { for (const b of bs) b.close(); open.delete(record); rmSync(record.file, { force: true }); },
   };
 }
 

@@ -82,7 +82,8 @@
     "history-gen.test.mjs",
     "lane-report.test.mjs",
     "lane-run.test.mjs",
-    "remote.test.mjs"
+    "remote.test.mjs",
+    "light-lane.test.mjs"
   ],
   "uiFiles": [
     "scripts/ui-review/tests/dom-growth.test.mjs",
@@ -186,7 +187,8 @@
     "history-gen.test.mjs": "Offline: generates a few MB of filler history in a disposable os.tmpdir folder and removes it; no app, network or real home (the safety refusal is tested with a made-up home path).",
     "lane-report.test.mjs": "Offline: pure arithmetic over hand-made readings (noise rule, rhythm, key and frame reductions); no files, app or clock.",
     "lane-run.test.mjs": "Offline: option parsing, schedule, a fake /proc table, and the in-page helper run against a fake page object. Imports lane-run.mjs (import has no side effects); launches nothing.",
-    "remote.test.mjs": "Offline: plans and runs the remote steps against a fake executor; one subprocess runs `remote.mjs --dry-run` with an emptied PATH to prove it spawns no ssh or tar. No network."
+    "remote.test.mjs": "Offline: plans and runs the remote steps against a fake executor; one subprocess runs `remote.mjs --dry-run` with an emptied PATH to prove it spawns no ssh or tar. No network.",
+    "light-lane.test.mjs": "Offline: pure checks of the light-hardware lane (card #351): the core-limit command it would spawn (never run), option parsing, the software-drawing verdict, drawing-thread CPU from fake /proc snapshots, redraw rate from fake trace events, and the desktop runner's generated script text. No app, /proc, subprocess or network."
   },
   "excludedEffectfulExamples": {
     "ipc-close-reproducer.integration.mjs": "Real Node fork/disconnect reproduction; not source-only.",

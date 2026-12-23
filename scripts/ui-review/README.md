@@ -396,9 +396,7 @@ a fake friend).
 
 The rest: `?arcade=<game>` (open a game the scenario cannot reach),
 `?remote=setup|connected` (Remote Access popup state),
-`?remotePreview=setup|consent|checking|checked|ready|conflict|error|disabled|not-installed|sign-in-required|checked-failed|checked-silent`
-(the mock-only setup-flow stages the remote-access decks were shot from; `checked-*` are the
-end-of-setup check's three answers), `?lease=held:<device>` (a resume
+`?remoteDevices=paired|expired` (the Remote Access device list), `?lease=held:<device>` (a resume
 raises the takeover dialog), `?conversation=reconnecting|restoring|incomplete|complete`
 (needs `&connection=remote`; puts the phone's copy-of-conversation strip in that phase),
 `?remoteFiles=refused` (same; every file channel refused, reproducing what a phone gets
@@ -417,14 +415,12 @@ clear it with a fresh profile or no flag), `?localApps=found` (first-run Local M
 model apps already detected running, vs. the default empty),
 `?screenFrame=cards|sheet|rail|bleed` (how the page view's panel and frame sit on a wallpaper
 in floating chrome — the Pages floating-theme round, 2026-09-17; `cards` is what ships),
-`?pagesHome=<view>` (the practice home-devices Page: `refused` puts a website in its device
-address box so the refusal shows; `connected`, `edit`, `remote`, `group`, `device`, `camera`,
-`camera-events`, `camera-limited`, `view-<tab>`, `chips-<style>`, `settings`… open that state —
-the list is the comments at `pagesHome` in `dev/workbench/mock-shim.ts`),
+`?pagesHome=connected|refused` (the practice Home page: already allowed at its device, or a website
+in its device address box so the refusal shows),
 `?vocabulary=empty|stress` (the voice vocabulary list: none, or 1 200 phrases; it otherwise
 follows `?scenario=`).
 
-States a screen entry already uses (documented 2026-10-06; each lives in `dev/workbench/mock-shim.ts`):
+States a screen entry already uses (documented 2026-10-06; each lives in `dev/workbench/mock/`):
 `?sync=ok|auth-error|oversize|removed` (Backup & sync: every space synced, GitHub sign-in
 expired, files too big, or two projects removed from every device — the default is the
 failing-sync state), `?announcement=1` (a current announcement, so the status bar's

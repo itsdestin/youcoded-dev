@@ -1,0 +1,104 @@
+{
+ "deck": "setup-and-downloads",
+ "started": "2026-12-21T11:27:44.435Z",
+ "submitted": "2026-12-21T11:29:52Z",
+ "cur": 3,
+ "answers": {
+  "L-1": {
+   "ok": {
+    "a9": true,
+    "a10": true,
+    "a7": true,
+    "a6": true
+   },
+   "t": 1797852482743,
+   "v": "yes",
+   "seconds": 18,
+   "theme": "golden-sunbreak"
+  },
+  "L-2": {
+   "ok": {
+    "c1": true,
+    "c2": true,
+    "c3": true,
+    "c4": true,
+    "c5": true,
+    "c6": true,
+    "c7": true,
+    "c8": true,
+    "c9": true
+   },
+   "t": 1797852558367,
+   "v": "yes",
+   "seconds": 76,
+   "theme": "golden-sunbreak"
+  },
+  "W-2": {
+   "ok": {
+    "s1": true,
+    "s2": true
+   },
+   "t": 1797852575825,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  },
+  "L-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true
+   },
+   "t": 1797852575825,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  },
+  "L-4": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true
+   },
+   "t": 1797852575825,
+   "v": "yes",
+   "seconds": 6,
+   "theme": "golden-sunbreak"
+  },
+  "L-6": {
+   "results": {
+    "v1": "pass",
+    "v2": "pass",
+    "v3": "pass"
+   },
+   "v": "other",
+   "t": 1797852591335,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "L-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 8,
+   "theme": "golden-sunbreak",
+   "t": 1797852591335
+  }
+ },
+ "built": {
+  "at": "2026-12-21T10:48:07Z",
+  "branch": "session/374-setup-record-where-new-users",
+  "commit": "1007f231be05ee4f901c6b9fe8a9987006be532e",
+  "spec_sha256": "7d5251fb5ed323770a3eb09335f426e5e633d0d656c4223fa5951f31b2075fb7",
+  "spec_dirty": false,
+  "ids": [
+   "L-1",
+   "L-2",
+   "W-2",
+   "L-3",
+   "L-4",
+   "L-5",
+   "L-6"
+  ]
+ }
+}

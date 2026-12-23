@@ -212,15 +212,16 @@ Every claim must be true in today's download. Check the app's source, not the Au
 **Table stakes** (rivals have them; state briefly, never as the pitch): any AI model including free
 local ones · free and open source (MIT) · asks before acting · terminal and Claude Code support.
 
-**Never claim:** an iPhone app (iPhones use it in the browser, through your computer), a big
+**iPhone:** say it is in beta on TestFlight (public link on the site); never imply the App Store
+yet. **Never claim:** a big
 community (most add-ons are imported), or developer-editor features. **Check first:** background
 tasks, PDFs, automations, models running inside the Android app. **Numbers:** dated and sourced
 only (2026-11-18: 302 marketplace add-ons, 13 made for youcoded).
 
 **Competitors:** name them if useful; no comparison tables, and compare only on what sets youcoded
-apart. Wherever Anthropic, OpenAI or OpenRouter are named at length, add: *"YouCoded is an
+apart. Wherever Anthropic, OpenAI, Google or OpenRouter are named at length, add: *"YouCoded is an
 independent, community-built project. Not affiliated with, endorsed by, or officially supported by
-Anthropic, OpenAI, or OpenRouter."*
+Anthropic, OpenAI, Google, or OpenRouter."*
 
 <!-- verify: {"path": "youcoded/docs/index.html", "contains": "Not affiliated with, endorsed by"} -->
 

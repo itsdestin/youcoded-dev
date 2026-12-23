@@ -1,0 +1,129 @@
+{
+ "deck": "lighter-effects",
+ "started": "2026-12-13T03:32:39.185Z",
+ "submitted": "2026-12-13T03:43:08Z",
+ "cur": 2,
+ "answers": {
+  "F-1": {
+   "v": "yes",
+   "t": 1797132965152,
+   "seconds": 41,
+   "theme": "golden-sunbreak"
+  },
+  "F-2": {
+   "v": "yes",
+   "t": 1797132965152,
+   "seconds": 41,
+   "theme": "golden-sunbreak"
+  },
+  "F-3": {
+   "v": "yes",
+   "t": 1797132965152,
+   "seconds": 41,
+   "theme": "golden-sunbreak"
+  },
+  "F-4": {
+   "v": "yes",
+   "t": 1797132965152,
+   "seconds": 41,
+   "theme": "golden-sunbreak"
+  },
+  "F-5": {
+   "v": "yes",
+   "t": 1797132965152,
+   "seconds": 41,
+   "theme": "golden-sunbreak"
+  },
+  "U-1": {
+   "v": "yes",
+   "t": 1797132981625,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "U-2": {
+   "v": "yes",
+   "t": 1797132981625,
+   "seconds": 8,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "still",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "note": "actually i'm changing my mind. fuck the fake blur. enablling reduce effects should just make everything fully opaque.",
+   "t": 1797133388044,
+   "v": "other",
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "no-chip",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "simple",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-5": {
+   "note": "no fake blur",
+   "t": 1797133388044,
+   "v": "other",
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "stop",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "U-3": {
+   "v": "yes",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  },
+  "Q-7": {
+   "v": "wrote",
+   "text": "use design guide and reference other existing similar notices in the app",
+   "t": 1797133388044,
+   "seconds": 51,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-13T02:59:34Z",
+  "branch": "session/cpu-drawing-perf",
+  "commit": "8431a4a1cd221d290cc95b9db776bcb355fe88ea",
+  "spec_sha256": "4eedc23141ace54043a00dd10d4fc2e1036d57329c01cddf013411907c74ce96",
+  "spec_dirty": true,
+  "ids": [
+   "F-1",
+   "F-2",
+   "F-3",
+   "F-4",
+   "F-5",
+   "U-1",
+   "U-2",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "U-3",
+   "Q-7"
+  ]
+ }
+}
