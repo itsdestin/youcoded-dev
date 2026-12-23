@@ -1443,6 +1443,180 @@
     }
    ],
    "resolved": "The “stays on one device” line is gone. Antigravity chats will sync; see the last page. The other two rows stand."
+  },
+  {
+   "id": "P-13",
+   "page": "Big files",
+   "stage": "design",
+   "intro": "Project files over about 10 MB wait on a phone until you tap them. Computers get them by themselves."
+  },
+  {
+   "id": "Q-40",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "A file that isn’t on this phone, and one downloading",
+   "today": "Not built. The app has no look for a file that is not on the phone.",
+   "problem": "You need to tell at a glance which files are there, and get one.",
+   "proposal": "Phone at the top (cards, list, a chat’s files), computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "one",
+     "label": "In the picture",
+     "picture": "images-bigfiles/deck-states-A.png",
+     "shows": "proposed",
+     "pros": [
+      "Easy to spot and to tap."
+     ],
+     "cons": [
+      "Louder. Tight on the small cards inside a phone chat."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "two",
+     "label": "Under the name",
+     "picture": "images-bigfiles/deck-states-B.png",
+     "shows": "proposed",
+     "pros": [
+      "Calm, and the same everywhere."
+     ],
+     "cons": [
+      "Easy to miss. Only small words say “Tap to get”."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-41",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "The opened file: not here, downloading, waiting, no room",
+   "today": "Not built. An opened file has no look for these.",
+   "problem": "Opening a file that is not there must say why.",
+   "proposal": "One card for each. Comments, Open and Reveal are hidden, as they cannot work yet. Phone at the top, computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles/deck-opened.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-42",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "No device that has it is on, or there isn’t room",
+   "today": "Not built. The list has no way to say either.",
+   "problem": "A file that can’t come needs a reason.",
+   "proposal": "One short line under its name. Phone at the top, computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles/deck-stuck.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-43",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Show how much is still to come?",
+   "today": "Not built. “Synced” opens a box with no amount in it.",
+   "problem": "You can’t tell how much is not on the phone.",
+   "proposal": "At most one quiet line inside that box, on the phone only.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "line",
+     "label": "One quiet line",
+     "picture": "images-bigfiles/deck-total-line.png",
+     "shows": "proposed",
+     "pros": [
+      "Says how much is missing, only when you look."
+     ],
+     "cons": [
+      "Hidden until you tap “Synced”."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "none",
+     "label": "Nothing",
+     "picture": "images-bigfiles/deck-total-none.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing new to read. Each file already shows its size."
+     ],
+     "cons": [
+      "No total anywhere."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-44",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Our words: “Not enough room”, and “Tap to get” (only for “Under the name”). Click to rewrite.",
+   "screen": "images-bigfiles/words/tap-to-get.html"
+  },
+  {
+   "id": "Q-45",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "The two waiting sentences. Click any words to rewrite them.",
+   "screen": "images-bigfiles/words/waiting.html"
+  },
+  {
+   "id": "Q-46",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Our line: “1.8 GB not on this phone”. Click it to rewrite.",
+   "screen": "images-bigfiles/words/total.html"
+  },
+  {
+   "id": "L-9",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "What happens by itself. Change any.",
+   "calls": [
+    {
+     "id": "tap",
+     "call": "A tap downloads straight away, on mobile data too",
+     "why": "The size is shown first."
+    },
+    {
+     "id": "open",
+     "call": "The file opens when it’s done",
+     "why": "Only if you are still looking at it."
+    },
+    {
+     "id": "room",
+     "call": "“Not enough room” carries on by itself",
+     "why": "As soon as there is space."
+    },
+    {
+     "id": "stop",
+     "call": "A download you stop stays stopped",
+     "why": "Until you tap it again."
+    },
+    {
+     "id": "computers",
+     "call": "Computers get everything by themselves",
+     "why": "Nothing to tap there."
+    }
+   ]
   }
  ],
  "retired": {
