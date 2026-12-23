@@ -811,7 +811,7 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
   {v, set, to, group, gen, from, session, counter, kind}`, `aad = canonical(header)`, `sig =
   Ed25519("youcoded-mesh/v1/frame-sig\0" ‖ u32(len aad) ‖ aad ‖ canonical(body))`,
   `ciphertext = AES-256-GCM(key = K(frame, gen, from, session), nonce, aad,
-  canonical{b: body, s: sig})`, wire = `canonical{h: header, c: ciphertext}`. The header
+  canonical{b: body, s: sig})` (or `z` in place of `b`: see **Packing** below), wire = `canonical{h: header, c: ciphertext}`. The header
   fields a receiver needs to pick the key and nonce (`from`, `gen`, `session`, `counter`) are
   therefore OUTSIDE and readable by a keeper (the old layout put them inside the seal and
   could not be decrypted: T5 G1). A keeper's `seq` is NOT in the header: it is added after
@@ -823,6 +823,24 @@ relay let them go at 30 days. The replicator asks every online peer. If none has
   ordinary signed frames in group `reg:<key>` whose associated data includes the key name
   and the previous value's hash (T5 G17). Measured cost: about 250 bytes of overhead per
   frame; sign+seal 0.38 ms and open+verify 0.52 ms for a tiny frame, 14 ms each way for 1 MB.
+- **Packing (compression before sealing).** A body of 512 bytes to 2 MiB that shrinks by at
+  least a tenth is sent packed (raw deflate, fastest setting) as `z`; otherwise as `b`. The
+  flag is the key name, inside the seal; `z` is signed as sent under its own label
+  (`frame-sig-z`), so the two cannot be swapped, and it is unpacked only after the signature
+  verified, by zlib with a hard output cap of 2 MiB (checked while unpacking). One place does
+  it (`crypto/frames.ts`), so stored frames, live frames and the same-wifi path all pack.
+  Padding steps: small frames (up to 64 KiB) go to 256 bytes then powers of two, larger ones
+  to steps that cost at most 3.2%. On a sample of real chat files (609 MB) the bytes uploaded
+  went from 953 MB (unpacked, powers of two) to 314 MB; packing costs about 3 ms per MB.
+  **What sizes tell a keeper.** Packing makes a frame's size depend on how repetitive its
+  text is, not only on how long it is. The known attack on that (guessing a secret by
+  planting guesses beside it and watching sizes) needs one compression window holding both,
+  re-sent many times with new guesses the attacker chooses. Here each frame is packed alone,
+  a chat line is written and sent once, nothing lets an outsider make this device send the
+  same secret again beside new text, and small frames still show only their power-of-two
+  bucket. Large frames carry copied history: their size now shows to within about 3%, and
+  the keeper could already estimate a chat's size from the number and timing of its frames.
+  Accepted on those grounds; live frames are packed too.
 - **Canonical encoding** (Phase 0: T5 C5, C8). Entries and headers are encoded as
   deterministic CBOR (RFC 8949 section 4.2.1), a restricted subset with a decoder that
   refuses non-shortest integers, indefinite lengths, floats, tags, negatives, unsorted or
