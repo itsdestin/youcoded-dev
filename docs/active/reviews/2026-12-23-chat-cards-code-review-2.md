@@ -24,3 +24,18 @@ Checked, no problem found: quoting, redirects, substitutions, wrappers, loops, `
 - Drawn layout: whether a tinted step far down a long list is scrolled out of sight; CSS, themes, phone width.
 - Render cost of a list with thousands of steps (not capped or memoised; timed the parsing only).
 - The changed tests, `knip`, and the grouping change (read only; no defect seen).
+
+## Recheck
+
+`ad44df079..b877b0b1f`. Small vitest probes only, since deleted; no verify run.
+
+Holding against the original inputs: F21, F22 (read only), F23, F26, F27. Partly holding: F24 (F31), F25 (F32), F28 (`--dry`, F34), F29 (F33).
+
+- F30 — shared/command-steps.ts:96 (`sayUnit`, `unit.join('; ')`) — HIGH: in a loop or `if` with comments, two apostrophes in the comments still hide the lines between them, because joining with `;` lets the first comment run on: `ls⏎for f in *; do⏎ echo $f # don't skip⏎ mv $f /tmp/x⏎ echo ok # that's it⏎done` lists "Run a command for each file" (the move is gone); the `if` version hides `truncate` and `curl | sh` behind "Run a script". Drop comments before joining. — Probe run; `dangerClause` null, so the list is drawn. Older than the fix commit; missed in my first pass. — **accepted, fixed**
+- F31 — renderer/utils/command-work.ts:49 — MEDIUM: "pushed" is still claimed when it did not happen: (a) a fetch's `abc1234..def5678 master -> origin/master` line counts as push proof (`git fetch && git rebase origin/master && git push 2>&1 | tail -1`, tail shows only a `hint:`); (b) `lastIndexOf` finds the push text again in a later comment or message, so `false && git push; echo "skipped git push"` and `…; echo ok # git push` need no proof. — Probe run. — **accepted, fixed**
+- F32 — shared/command-steps.ts:22 (`whole`) — MEDIUM: paths are cut at 40 characters from the end, which removes the part that differs: "Copy /home/destin/projects/youcoded/desktop/… to /home/destin/projects/youcoded/desktop/…"; `mv report.docx /home/…/archive/../../../../../../tmp/x` reads as a move into the clients folder. Cut from the middle, or keep the tail. — Probe run. — **accepted, fixed**
+- F33 — shared/command-steps.ts:23 (`OUTSIDE`) — LOW: "It all happens in the app folder" is still shown for `cd app && rm -rf sub/../../photos && ls` (the step also reads "Delete sub/photos", a different folder) and for `rm -rf $OLD_DIR/data`. — Probe run. — **accepted, fixed**
+- F34 — renderer/utils/command-work.ts:41 — LOW: `git push --dry origin master` (git accepts the short spelling of `--dry-run`) → "pushed to master". — Probe run. — **accepted, fixed**
+- F35 — renderer/components/ask-card/AskSteps.tsx:15 — LOW: the list scrolls to the first tinted step in order, not the worst; with a push near the top and a delete below the fold, the list stays at the top and the delete is unseen (the title still names it). — Read the effect (`querySelector('[data-risky]')`); not drawn. [PLAUSIBLE] — **accepted, fixed**
+
+Checked, no new problem: the comment change in `cutLines` with `\;#`, `${#x}`, `$#`; the 60-step limit (falls back to the raw command); the question built by `stepsTitle`; `AskSteps` remounts per request (`PermissionAsk` is keyed by request). "Ran the build" and the `list` words in `NOTHING_RAN` only ever say less.
