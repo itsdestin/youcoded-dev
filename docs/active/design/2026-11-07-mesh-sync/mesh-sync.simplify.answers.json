@@ -1,72 +1,59 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T10:17:19.925Z",
- "submitted": "2026-12-23T10:20:59Z",
+ "started": "2026-12-23T10:34:03.272Z",
+ "submitted": "2026-12-23T10:35:28Z",
  "cur": 0,
  "answers": {
-  "Q-47": {
-   "v": "yes",
-   "t": 1798021258752,
-   "seconds": 27,
-   "theme": "youcoded"
-  },
-  "Q-48": {
-   "v": "yes",
-   "t": 1798021258752,
-   "seconds": 27,
-   "theme": "youcoded"
-  },
-  "Q-53": {
-   "v": "yes",
-   "t": 1798021258752,
-   "seconds": 27,
-   "theme": "youcoded"
-  },
-  "Q-49": {
+  "Q-54": {
    "v": "pick",
-   "pick": "viewer",
-   "t": 1798021258752,
-   "note": "x should be at the top right. like every single other page in the app. cmon.",
-   "seconds": 27,
+   "pick": "a",
+   "t": 1798022127884,
+   "seconds": 14,
    "theme": "youcoded"
   },
-  "Q-50": {
-   "v": "other",
-   "t": 1798021258752,
-   "note": "somewhere between the two?",
-   "seconds": 27,
-   "theme": "youcoded"
-  },
-  "Q-51": {
-   "note": "bad",
-   "t": 1798021258752,
-   "v": "other",
-   "seconds": 27,
-   "theme": "youcoded"
-  },
-  "L-11": {
-   "ok": {
-    "video": true,
-    "wait": true
-   },
-   "t": 1798021258752,
+  "Q-55": {
    "v": "yes",
-   "seconds": 27,
+   "t": 1798022127884,
+   "seconds": 14,
    "theme": "youcoded"
   },
-  "Q-52": {
+  "L-12": {
+   "ok": {
+    "offstop": true,
+    "twice": true
+   },
+   "t": 1798022127884,
+   "v": "yes",
+   "seconds": 14,
+   "theme": "youcoded"
+  },
+  "Q-58": {
+   "v": "pick",
+   "pick": "add",
+   "t": 1798022127884,
+   "seconds": 14,
+   "theme": "youcoded"
+  },
+  "Q-56": {
    "v": "yes",
    "accepted": true,
-   "seconds": 27,
+   "seconds": 14,
    "theme": "youcoded",
-   "t": 1798021258752
+   "t": 1798022127884
+  },
+  "Q-57": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 14,
+   "theme": "youcoded",
+   "t": 1798022127884
   }
  },
  "built": {
-  "at": "2026-12-23T10:02:59Z",
+  "at": "2026-12-23T10:29:02Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "3b8b3dc381d3d96b63483166974a40f322186e7a",
-  "spec_sha256": "e23ec9e705b185d34da3342d6160377fbb666c754e485cc1c1a990db55edb491",
+  "commit": "02352daf7ac34f0905bea30ded04e01d313f0dc3",
+  "spec_sha256": "d167eb4f130bd175e472c0f2f421c94138f239e7e7546f7c2447025d9d186a1b",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -127,7 +114,13 @@
    "Q-50",
    "Q-51",
    "Q-52",
-   "L-11"
+   "L-11",
+   "Q-54",
+   "Q-55",
+   "Q-56",
+   "Q-57",
+   "L-12",
+   "Q-58"
   ]
  }
 }

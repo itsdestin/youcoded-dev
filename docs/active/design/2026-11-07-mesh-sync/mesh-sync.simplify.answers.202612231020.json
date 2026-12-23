@@ -1,0 +1,133 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-23T10:17:19.925Z",
+ "submitted": "2026-12-23T10:20:59Z",
+ "cur": 0,
+ "answers": {
+  "Q-47": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-48": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-53": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-49": {
+   "v": "pick",
+   "pick": "viewer",
+   "t": 1798021258752,
+   "note": "x should be at the top right. like every single other page in the app. cmon.",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-50": {
+   "v": "other",
+   "t": 1798021258752,
+   "note": "somewhere between the two?",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-51": {
+   "note": "bad",
+   "t": 1798021258752,
+   "v": "other",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "L-11": {
+   "ok": {
+    "video": true,
+    "wait": true
+   },
+   "t": 1798021258752,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-52": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 27,
+   "theme": "youcoded",
+   "t": 1798021258752
+  }
+ },
+ "built": {
+  "at": "2026-12-23T10:02:59Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "3b8b3dc381d3d96b63483166974a40f322186e7a",
+  "spec_sha256": "e23ec9e705b185d34da3342d6160377fbb666c754e485cc1c1a990db55edb491",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12",
+   "Q-34",
+   "Q-35",
+   "Q-36",
+   "Q-37",
+   "Q-38",
+   "Q-39",
+   "Q-25",
+   "Q-23",
+   "Q-27",
+   "Q-31",
+   "Q-29",
+   "Q-18",
+   "Q-28",
+   "Q-13",
+   "Q-14",
+   "L-2",
+   "Q-22",
+   "Q-24",
+   "Q-15",
+   "Q-16",
+   "Q-17",
+   "Q-26",
+   "L-3",
+   "Q-30",
+   "L-8",
+   "Q-19",
+   "L-4",
+   "Q-40",
+   "Q-41",
+   "Q-42",
+   "Q-43",
+   "Q-44",
+   "Q-45",
+   "Q-46",
+   "L-9",
+   "Q-47",
+   "Q-48",
+   "Q-53",
+   "Q-49",
+   "Q-50",
+   "Q-51",
+   "Q-52",
+   "L-11"
+  ]
+ }
+}

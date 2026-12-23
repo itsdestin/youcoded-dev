@@ -331,3 +331,8 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Opening a file that isn't here: the usual file screen** [Q-49], with: "x should be at the top right. like every single other page in the app. cmon."
 - **The box behind "Synced": redraw** [Q-50]: "somewhere between the two?"
 - **Its other states: redraw** [Q-51]: "bad".
+
+### Round 9, the "Synced" box (answered 2026-12-23, 3:35 am; ids are the deck's)
+- **Box A** [Q-54]: small box, outlined red "Stop syncing" and filled "Sync now". Other states approved [Q-55]; confirm window [Q-56] and other words [Q-57] unchanged.
+- With sync off in Settings the box has no Stop syncing; Report bug and Diagnose join after a second failure in a row [L-12].
+- **Android app gets a Download button** that saves to the phone's Downloads [Q-58].
