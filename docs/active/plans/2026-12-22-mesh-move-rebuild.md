@@ -34,9 +34,9 @@ seal/hold parts of `2026-12-16-mesh-one-writer.md`. "Leaving", "owner" and the r
 7. **Exit not proven: nothing is reopened and nothing is given away.** Force it to end, say it couldn't stop, keep trying.
 
 ## The new log entry
-`hand-over { parent, to, version, lines, hash, mode }`, valid only when signed by the owner its parent names. It is the move,
-the last line and the permission mode in one, and replaces the seal, `sealedMode`, holds and renewals. `takeover` stays,
-for Continue here only.
+A `takeover` with reason `hand-over`: `{ parent, to, lines, hash, mode }`, signed by the owner its parent names (`version`
+travels only in `ready`). It is the move, the last line and the permission mode in one, and replaces the seal,
+`sealedMode`, holds and renewals.
 
 **Removed devices (settled 2026-12-22 by the security work, scratch/64-secure 1e05b3f8f):** every entry a member holds counts for
 ever, also when its writer is removed later; a removed device can hand over nothing new. So the giver being removed does not
