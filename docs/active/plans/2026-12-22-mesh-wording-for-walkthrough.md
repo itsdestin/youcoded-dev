@@ -67,3 +67,7 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 
 ## Still to draw
 - A watched chat's model list shows this device's models and favourites; picking one the other device lacks says "does not have that model". Decide what a watcher sees, and what "Manage models" does there.
+
+## Privacy page: must change before release (his words needed)
+- `docs/privacy.html:162` says Antigravity chats "stay on the computer where you had them, and neither the chats nor their names sync." Untrue once they sync between paired devices.
+- `docs/privacy.html:60` ("YouCoded's servers never see it") needs wording for the Mesh relay, for every kind of chat.
