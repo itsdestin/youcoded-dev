@@ -79,7 +79,7 @@ Built and approved: app commit `a08e3b394` (draft PR 892), `FINAL PASS`. Every a
 4. **A plan's No** sends the typed feedback when there is some.
 5. **Questions**: words typed beside a pick go along as a note; × skips the questions.
 6. **Red cards for Claude Code** (`ask-risk.ts`): display only. It never answers, adds or blocks a request. Covers deletes, admin, secret and protected files, and PowerShell deletes and admin.
-7. **Full auto's check**: what it stops or asks is unchanged. Only the sentence on its card differs.
+7. **Full auto's check**: what it stops or asks is unchanged. Only the sentence on its card differs. (Up to `a08e3b394` this was not quite true: a No sent with a note was not counted as a No by the check. Fixed after the outside review, `docs/active/reviews/2026-12-23-chat-cards-gemini-review.md`.)
 8. **"Keep going?"** also carries the repeated command, for display. The media ask carries the whole description instead of 300 characters.
 9. **Presses**: a new card ignores presses for a moment, and a second click on Always allow no longer agrees to the confirm card.
 
