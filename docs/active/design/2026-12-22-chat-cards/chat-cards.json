@@ -455,6 +455,61 @@
      "picture": "pictures/v2-ask-soft.png",
      "shows": "proposed"
     }
+   ],
+   "resolved": "All three buttons are pale. The stacked look is now its own question."
+  },
+  {
+   "id": "D-waiting",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks permission",
+   "headline": "How should the card show that more requests are waiting?",
+   "today": "Several requests appear as separate cards, one under another.",
+   "problem": "You want one card at a time, but were not sure about the edges of other cards showing behind it. You still need to know more are coming.",
+   "proposal": "Show one card. Choose how it hints at the rest. The next request takes its place when you answer.",
+   "checked": "Read in the app’s code and photographed.",
+   "variants": [
+    {
+     "id": "count",
+     "label": "Just the count",
+     "summary": "“1 of 3” in the corner, and nothing else.",
+     "pros": [
+      "Cleanest.",
+      "Same as the count on questions."
+     ],
+     "cons": [
+      "Does not say what is coming."
+     ],
+     "picture": "pictures/v3-ask-count.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "next",
+     "label": "The count, and what is next",
+     "summary": "A small line at the bottom names the requests still waiting.",
+     "pros": [
+      "You know what is coming before you say yes."
+     ],
+     "cons": [
+      "One more line to read on every card."
+     ],
+     "picture": "pictures/v3-ask-next.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "stack",
+     "label": "Edges behind the card",
+     "summary": "What you saw last time.",
+     "pros": [
+      "Looks like a pile you work through."
+     ],
+     "cons": [
+      "Adds lines and shapes that do nothing."
+     ],
+     "picture": "pictures/v3-ask-stack.png",
+     "shows": "proposed"
+    }
    ]
   },
   {
@@ -469,8 +524,8 @@
     {
      "id": "menu",
      "call": "Pressing Always allow",
-     "why": "Opens the choices for that request. Each shows exactly what it covers, narrowest first. If there is only one choice, there is no menu.",
-     "picture": "pictures/v2-ask-menu.png",
+     "why": "Lists only what that assistant can really remember. Claude Code cannot remember file changes for good, so those cards say “Allow edits in this chat”, with no menu.",
+     "picture": "pictures/v3-ask-menu.png",
      "shows": "proposed",
      "picture_name": "Always allow menu"
     },
@@ -478,7 +533,7 @@
      "id": "no",
      "call": "Pressing No",
      "why": "The buttons turn into a box where you can say what to do instead. You can leave it empty.",
-     "picture": "pictures/v2-ask-no.png",
+     "picture": "pictures/v3-ask-no.png",
      "shows": "proposed",
      "picture_name": "After pressing No"
     },
@@ -486,7 +541,7 @@
      "id": "night",
      "call": "Dark theme",
      "why": "The same card in YouCoded Night.",
-     "picture": "pictures/v2-night.png",
+     "picture": "pictures/v3-night.png",
      "shows": "proposed",
      "picture_name": "Dark theme"
     },
@@ -494,7 +549,7 @@
      "id": "halftone",
      "call": "Halftone Dimension",
      "why": "The corners and colors follow the theme.",
-     "picture": "pictures/v2-halftone.png",
+     "picture": "pictures/v3-halftone.png",
      "shows": "proposed",
      "picture_name": "Halftone Dimension"
     },
@@ -502,7 +557,7 @@
      "id": "phone",
      "call": "On a phone",
      "why": "Everything still fits on one row of buttons.",
-     "picture": "pictures/v2-phone.png",
+     "picture": "pictures/v3-ask-phone.png",
      "shows": "proposed",
      "picture_name": "Phone"
     }
@@ -521,73 +576,72 @@
    "id": "D-steps",
    "headline": "How should finished work look?",
    "today": "When the assistant finishes several actions, the chat folds them into one line, such as “Edited a file and ran a command”. Opening it shows a stack of boxes, often with more boxes inside.",
-   "problem": "The line does not say which file or what the result was. Opening it can be more confusing than helpful.",
-   "proposal": "Choose a shape. Each picture shows the same work: read files, searched, changed one file, and ran tests that failed.",
+   "problem": "You like the single row. It could still say which file changed and whether it worked, and what opens should be a plain list instead of boxes in boxes.",
+   "proposal": "Keep one row per message. Each picture shows it closed at the top, and open below with a failed test.",
    "checked": "Photographed in the practice copy of the app.",
    "picture": "pictures/steps.png",
    "shows": "today",
    "caption": "Finished work today",
    "variants": [
     {
-     "id": "chips",
-     "label": "Small labels",
-     "summary": "A row of small labels under the answer. Press one to open it. The failed tests are open here.",
+     "id": "pill",
+     "label": "Outlined row",
+     "summary": "The row you have now, with clearer words and a tidy list inside.",
      "pros": [
-      "Very short, and each part opens on its own.",
-      "Problems stand out in red."
+      "Closest to what you already like.",
+      "Obviously something you can press."
      ],
      "cons": [
-      "Many changed files would wrap onto more rows."
+      "An outline inside the bubble."
      ],
-     "picture": "pictures/v2-steps-chips.png",
+     "picture": "pictures/v3-steps-pill.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "receipt",
-     "label": "A short summary",
-     "summary": "Up to three lines: what changed, what was tested, what it looked at.",
+     "id": "line",
+     "label": "Plain row",
+     "summary": "The same words with no outline, sitting under the answer.",
      "pros": [
-      "Always the same shape, so you know where to look.",
-      "Long tasks stay short."
+      "Quietest, with the fewest shapes."
      ],
      "cons": [
-      "Loses the order things happened in."
+      "Easier to miss that it opens."
      ],
-     "picture": "pictures/v2-steps-receipt.png",
+     "picture": "pictures/v3-steps-line.png",
      "shows": "proposed"
     },
     {
-     "id": "strip",
-     "label": "Separate little lines",
-     "summary": "Each step is its own small line above the answer, outside the message.",
+     "id": "base",
+     "label": "Bottom edge of the message",
+     "summary": "The row fills the bottom of the bubble as a lighter strip.",
      "pros": [
-      "The answer stays completely clean.",
-      "Shows the order things happened."
+      "Clearly separates the answer from the work.",
+      "No extra outline."
      ],
      "cons": [
-      "Long tasks fill the chat with lines."
+      "More noticeable on short messages."
      ],
-     "picture": "pictures/v2-steps-strip.png",
+     "picture": "pictures/v3-steps-base.png",
      "shows": "proposed"
     },
     {
-     "id": "sentence",
-     "label": "One sentence",
-     "summary": "The work is written as a sentence. The highlighted words open the details.",
+     "id": "counts",
+     "label": "Icons and counts",
+     "summary": "Small icons with numbers: files looked at, files changed, commands run.",
      "pros": [
-      "Reads like plain English.",
-      "Smallest of all."
+      "Shortest, and the same width every time."
      ],
      "cons": [
-      "Harder to scan when a lot happened."
+      "You have to learn the icons.",
+      "Does not name the file until opened."
      ],
-     "picture": "pictures/v2-steps-sentence.png",
+     "picture": "pictures/v3-steps-counts.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You chose none of the three.",
-   "reframed": "Four different ideas, all much smaller than before. The answer comes first, and the work behind it takes a few short lines at most."
+   "reopened": "You like the single grouped row in the app now, and found the new ideas convoluted.",
+   "reframed": "Every option is now one row that opens. The row says which file and what happened. Only its style changes."
   },
   {
    "id": "D-words",
@@ -656,80 +710,166 @@
    "stage": "design"
   },
   {
+   "id": "D-place",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Any card with buttons",
+   "headline": "Where should the buttons sit?",
+   "today": "Buttons sit under the text, at the left, in a different order on different cards.",
+   "problem": "You asked to see the main buttons on the same line as the title, with everything else full width along the bottom.",
+   "proposal": "Use one layout for permissions, questions and startup menus. Each picture shows a permission card and a startup menu.",
+   "checked": "Compared with the cards photographed in the app today.",
+   "variants": [
+    {
+     "id": "foot",
+     "label": "All along the bottom",
+     "summary": "What you approved before: extras at the left, main buttons at the right.",
+     "pros": [
+      "You read first, then answer.",
+      "Works like the app’s other windows."
+     ],
+     "cons": [
+      "Uneven gap in the middle."
+     ],
+     "picture": "pictures/v3-startup-foot.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "top",
+     "label": "Main buttons beside the title",
+     "summary": "Your idea: Yes and No at the top, the extra choice full width at the bottom.",
+     "pros": [
+      "The question and answer are on one line.",
+      "Tidy bottom edge."
+     ],
+     "cons": [
+      "You can press Yes before reading what it changes.",
+      "The extra choice becomes the biggest button.",
+      "Long titles have less room."
+     ],
+     "picture": "pictures/v3-startup-top.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "wide",
+     "label": "Full width along the bottom",
+     "summary": "All buttons share the bottom row equally.",
+     "pros": [
+      "Clean edges, and large targets on a phone.",
+      "You read first, then answer."
+     ],
+     "cons": [
+      "Every choice looks equally important."
+     ],
+     "picture": "pictures/v3-startup-wide.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
    "words": true,
    "surface": "Chat cards",
    "path": "In any chat",
    "id": "D-question",
    "headline": "How should you answer a question?",
    "today": "The assistant can ask you to choose, for example a wall color. All its questions appear in one tall card, and nothing is sent until you press Submit. Claude Code’s startup menus use a different card: a row of buttons.",
-   "problem": "Two designs do the same job. Several questions make a very tall card, and the startup buttons are hard to compare.",
-   "proposal": "The assistant wants to know two things about a room. Choose how you answer.",
+   "problem": "The list had no way back to an earlier question, and only showed short choices.",
+   "proposal": "Keep the simple list, with typing your own answer across the bottom. Choose how you move between questions. Each picture shows question 2 of 3.",
    "checked": "Photographed in the practice copy of the app.",
    "picture": "pictures/questions.png",
    "shows": "today",
    "caption": "Two questions from the assistant today",
    "variants": [
     {
-     "id": "list",
-     "label": "A simple list",
-     "summary": "One question at a time. Pick one, or type your own answer below, then press Next.",
+     "id": "top",
+     "label": "Back and Next beside the question",
+     "summary": "Pick one, then press Next at the top.",
      "pros": [
-      "Easy to compare, with room for a short explanation.",
-      "Matches the permission card."
+      "Compact.",
+      "You can change your mind before moving on."
      ],
      "cons": [
-      "You see the second question only after the first."
+      "Your eye goes down to choose, then back up to press Next."
      ],
-     "picture": "pictures/v2-question-list.png",
+     "picture": "pictures/v3-question-top.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "press",
+     "label": "Press a choice to answer",
+     "summary": "Pressing a choice answers and moves on. Back undoes it.",
+     "pros": [
+      "One press per question.",
+      "Fewest buttons."
+     ],
+     "cons": [
+      "A wrong press moves on, so you need Back.",
+      "Questions allowing several choices would still need Next."
+     ],
+     "picture": "pictures/v3-question-press.png",
      "shows": "proposed",
      "recommended": true
     },
     {
-     "id": "tabs",
-     "label": "A tab for each question",
-     "summary": "The same list, with every question named along the top.",
+     "id": "fold",
+     "label": "Earlier answers stay visible",
+     "summary": "Each answered question shrinks to one line above, with Change.",
      "pros": [
-      "You can jump between questions and change your mind."
+      "You see what you already said.",
+      "Jump straight back to any answer."
      ],
      "cons": [
-      "One extra row on the card.",
-      "Long names would not fit well on a phone."
+      "Gets taller with each question."
      ],
-     "picture": "pictures/v2-question-tabs.png",
+     "picture": "pictures/v3-question-fold.png",
      "shows": "proposed"
     },
     {
-     "id": "chips",
-     "label": "Small buttons",
-     "summary": "Every question at once, with its choices side by side.",
+     "id": "arrows",
+     "label": "Arrows beside the count",
+     "summary": "Small arrows move back and forward. A wide Next sits at the bottom.",
      "pros": [
-      "Fastest when the choices are a word or two.",
-      "See everything together."
+      "Easy to flick through all the questions.",
+      "The biggest Next button."
      ],
      "cons": [
-      "Only the chosen option’s explanation shows.",
-      "Long choices look messy."
+      "Two ways to go forward.",
+      "Tallest of the four with short questions."
      ],
-     "picture": "pictures/v2-question-chips.png",
-     "shows": "proposed"
-    },
-    {
-     "id": "detail",
-     "label": "List with an explanation",
-     "summary": "Choices at the left, and the full explanation of the chosen one at the right.",
-     "pros": [
-      "Best for big decisions with real trade-offs."
-     ],
-     "cons": [
-      "Too much for simple questions.",
-      "Tight on a phone."
-     ],
-     "picture": "pictures/v2-question-detail.png",
+     "picture": "pictures/v3-question-arrows.png",
      "shows": "proposed"
     }
    ],
-   "reopened": "You ruled out the message box, were unsure about the other two, asked for more options, and said the corners did not fit together.",
-   "reframed": "The corners clashed because each part had its own roundness. Now each inner corner follows the one around it. Here are four options, none in the message box."
+   "reopened": "You picked the simple list, and asked for a way back, longer text and more options.",
+   "reframed": "Every option can now go back, and your earlier answers are kept. Long text wraps under each choice, shown below. Four versions of the list to compare."
+  },
+  {
+   "id": "L-long",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks a question",
+   "headline": "How longer text looks",
+   "context": true,
+   "gallery": true,
+   "calls": [
+    {
+     "id": "desk",
+     "call": "A long question with long choices",
+     "why": "Each explanation moves under its choice and wraps. Nothing is cut off.",
+     "picture": "pictures/v3-question-long.png",
+     "shows": "proposed",
+     "picture_name": "Long text"
+    },
+    {
+     "id": "phone",
+     "call": "The same on a phone",
+     "why": "The buttons drop below the question, so it keeps the full width.",
+     "picture": "pictures/v3-question-long-phone.png",
+     "shows": "proposed",
+     "picture_name": "Long text on a phone"
+    }
+   ]
   },
   {
    "id": "D-startup",
@@ -743,9 +883,7 @@
    "checked": "Read in the app’s code and photographed.",
    "picture": "pictures/v2-startup-colors.png",
    "shows": "proposed",
-   "caption": "Choosing colors, cleaned up",
-   "reopened": "You said it was a big improvement but needed cleaning up.",
-   "reframed": "Fewer words, matching corners, smaller icons, and the same buttons as the other cards."
+   "caption": "Choosing colors, cleaned up"
   },
   {
    "id": "L-startup",
@@ -779,8 +917,8 @@
  "notes_handled": {
   "P-rules": "Rewrote all three unclear questions from scratch. Each now says what the card is, shows it today, shows what other apps do, and lets you choose between drawings.",
   "P-questions": {
-   "round": "Round 3",
-   "done": "Thank you. Kept this direction, and used your other notes to refine it."
+   "round": "Round 4",
+   "done": "Drawn. “Where should the buttons sit?” compares your idea with two other layouts, on two kinds of card."
   }
  }
 }

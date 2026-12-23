@@ -1,0 +1,71 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T06:00:28.655Z",
+ "submitted": "2026-12-23T06:10:54Z",
+ "cur": 3,
+ "answers": {
+  "D-buttons": {
+   "v": "pick",
+   "pick": "foot",
+   "t": 1798006042630,
+   "note": "i dont think we should stack multiple on top of each other. vertically. i think only one permission card should be shown at a time, others hidden behind it basically. these are all a significant step in the right direction, good job dude. i want to use status colors (but maybe tuned slightly to theme) for hte yes/no/always buttons. always allow can gain a dropdown thing when there are multiple variants of \"allow for this session, always allow, always allow (command variant or narrower/broader version of command)\" etc. i think square icon thing can be shrunk so its much closer to text height of the line. overall size of card could also probably shrink a bit",
+   "seconds": 138,
+   "theme": "youcoded"
+  },
+  "L-fits": {
+   "v": "skip",
+   "seconds": 138,
+   "theme": "youcoded",
+   "t": 1798006042630
+  },
+  "D-steps": {
+   "v": "no",
+   "t": 1798006123786,
+   "note": "",
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "D-question": {
+   "note": "unsure. definitely not c, but i dont know how i feel about a/b. more options please. also idk why but the buttons/textbox/card corners and such dont seem to fit well together?",
+   "t": 1798006254037,
+   "v": "other",
+   "seconds": 66,
+   "theme": "youcoded"
+  },
+  "D-startup": {
+   "v": "other",
+   "t": 1798006254037,
+   "note": "this is a big improvement, but i think it needs to be refined/polished/cleaned up a bit",
+   "seconds": 66,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T05:58:27Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "e07681eee7ac5db261ebaf8a01b9ec9ad3f868f5",
+  "spec_sha256": "64a4128d13c894d7e2e0ea0e579ab3a817588e2afd168ef3b1eae94591937449",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "L-fits",
+   "D-steps",
+   "D-words",
+   "D-question",
+   "D-startup"
+  ]
+ },
+ "pageNotes": {
+  "P-questions": "big improvements. good job. proud of u"
+ }
+}
