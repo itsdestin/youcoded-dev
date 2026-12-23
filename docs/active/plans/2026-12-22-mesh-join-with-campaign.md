@@ -24,3 +24,10 @@ Source: a trial join by the triage session on 2026-12-22 (Mesh `af7bf24dc`; tria
 - A synced page's automation button on a second computer: unverified.
 
 The triage session asks Destin about Skip permissions on a never-unlocked computer and where a refused message goes. Don't ask here.
+
+## Overlaps reported by the campaign session (2026-12-23)
+- `main/ipc/artifacts.ts` (about 200 lines): private-file saves and checks for paired phones, long names, picture previews, restore time, comment-only changes, renames. Ours adds `withAttachedCopy` and the attachment-folder exception.
+- `session-manager.ts` (about 80 lines), including start arguments. Ours adds the attachment allow rule.
+- File screens: new `FileVersionsDialog`, `UnreadableFile`, `PartialFileBanner`, `PageFileChooser`; changed `FilesTab`, `RemoteFileCard`, `ImportFileDialog`, `OfficeFileList`. Ours adds the large-file states and `AttachedFileViewer`; reuse theirs where they do the same job.
+- The look of the file screens is being redesigned in the "Remote browser file access limits" session; check its drawings before building the large-file states.
+- Dependency updates (mammoth, domutils, unzipper, hono, css-what, vite, tar) are on the campaign branch.
