@@ -336,3 +336,13 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Box A** [Q-54]: small box, outlined red "Stop syncing" and filled "Sync now". Other states approved [Q-55]; confirm window [Q-56] and other words [Q-57] unchanged.
 - With sync off in Settings the box has no Stop syncing; Report bug and Diagnose join after a second failure in a row [L-12].
 - **Android app gets a Download button** that saves to the phone's Downloads [Q-58].
+
+### Round 10 (deck submitted Dec 23, 21:48)
+
+- **Unsent messages: "One word"** [Q-59 "c"]: today's rows, label "Not sent", pencil, bin and send arrow stay. SUPERSEDES the "Send here" / "Discard" buttons. Replaces "Queued" and "Paused" on these rows, and "Interrupt and Send Now" is not offered for them.
+- **Model list on a chat running elsewhere: that device's models** [Q-60 "host"]; device off: dimmed button [Q-61 "b"].
+- **Add a device, his words** [Q-62]: "open youcoded, then Settings > Devices > Join. Scan or type the code below. Codes reset in (xm)". The separate "or type this code" and "a new code appears in" lines go. On screen (capitals only corrected): "Open YouCoded, then Settings > Devices > Join. Scan or type the code below. Codes reset in 4m."
+- **Combine window: "remove the notihing is deleted line"** [Q-63]. No sentence above the two counts.
+- **The number screen while waiting: rejected** [Q-64]: "did you just like completely disregard the hours of work we did prior to this and the very explicit guidance i gave you for copy?" His round 2 words (title "Pair this device?"; "Pair **Device name**? It should show this number:"; the unify line and the list) were built on the asking screen only; the waiting screen kept older words. The waiting screen is the same window with his same words; only the button changes to its waiting state.
+- **Five rows approved** [L-13]: a limit reset moves with the chat; sending goes to where the chat runs; "Unconfirmed"; search finds only chats run on this computer; "Waiting".
+- **Lesson:** before any words go to him again, every sentence on the screen is checked against everything he has already written or approved, on every state of that screen, and his words are applied wherever the same thing is said.

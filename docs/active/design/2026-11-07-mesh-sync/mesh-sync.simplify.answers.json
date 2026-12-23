@@ -1,59 +1,70 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T10:34:03.272Z",
- "submitted": "2026-12-23T10:35:28Z",
- "cur": 0,
+ "started": "2026-12-23T21:35:49.680Z",
+ "submitted": "2026-12-23T21:48:22Z",
+ "cur": 4,
  "answers": {
-  "Q-54": {
+  "Q-59": {
    "v": "pick",
-   "pick": "a",
-   "t": 1798022127884,
-   "seconds": 14,
+   "pick": "c",
+   "t": 1798062260542,
+   "seconds": 511,
    "theme": "youcoded"
   },
-  "Q-55": {
-   "v": "yes",
-   "t": 1798022127884,
-   "seconds": 14,
+  "Q-60": {
+   "v": "pick",
+   "pick": "host",
+   "t": 1798062303344,
+   "seconds": 22,
    "theme": "youcoded"
   },
-  "L-12": {
+  "Q-61": {
+   "v": "pick",
+   "pick": "b",
+   "t": 1798062303344,
+   "seconds": 22,
+   "theme": "youcoded"
+  },
+  "Q-63": {
+   "v": "wrote",
+   "text": "remove the notihing is deleted line",
+   "t": 1798062496366,
+   "seconds": 64,
+   "theme": "youcoded"
+  },
+  "Q-64": {
+   "v": "wrote",
+   "text": "did you just like completely disregard the hours of work we did prior to this and the very explicit guidance i gave you for copy?",
+   "t": 1798062496366,
+   "seconds": 64,
+   "theme": "youcoded"
+  },
+  "Q-62": {
+   "v": "wrote",
+   "text": "open youcoded, then Settings > Devices > Join. Scan or type the code below. Codes reset in (xm)\". remove the separate \"or type this code\" and \"a new code appears in\" lines. ",
+   "t": 1798062496366,
+   "seconds": 64,
+   "theme": "youcoded"
+  },
+  "L-13": {
    "ok": {
-    "offstop": true,
-    "twice": true
+    "limit": true,
+    "send": true,
+    "maybe": true,
+    "search": true,
+    "waiting": true
    },
-   "t": 1798022127884,
+   "t": 1798062501847,
    "v": "yes",
-   "seconds": 14,
+   "seconds": 5,
    "theme": "youcoded"
-  },
-  "Q-58": {
-   "v": "pick",
-   "pick": "add",
-   "t": 1798022127884,
-   "seconds": 14,
-   "theme": "youcoded"
-  },
-  "Q-56": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 14,
-   "theme": "youcoded",
-   "t": 1798022127884
-  },
-  "Q-57": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 14,
-   "theme": "youcoded",
-   "t": 1798022127884
   }
  },
  "built": {
-  "at": "2026-12-23T10:29:02Z",
+  "at": "2026-12-23T12:26:57Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "02352daf7ac34f0905bea30ded04e01d313f0dc3",
-  "spec_sha256": "d167eb4f130bd175e472c0f2f421c94138f239e7e7546f7c2447025d9d186a1b",
+  "commit": "994dca0a312f899d5a59ef38bdcecf4cf2653fc2",
+  "spec_sha256": "ee26da7b2b8c36ec5762e77734e129f7ff67ca4d3dc7f852c3e61dbf3bb6b0fd",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -120,7 +131,14 @@
    "Q-56",
    "Q-57",
    "L-12",
-   "Q-58"
+   "Q-58",
+   "Q-59",
+   "Q-60",
+   "Q-61",
+   "Q-62",
+   "Q-63",
+   "Q-64",
+   "L-13"
   ]
  }
 }
