@@ -10,7 +10,7 @@ why: Approved code-review cleanup work; phases 1-3 merged (#787). decks: docs/ar
 ---
 Progress
 Done: youcoded#886 and youcoded-dev#451: code-shape rules cut from 190 to 163, the knip baseline and its script deleted
-Next: Check what is left of phases 4 and 5 after the cleanup. youcoded/docs/chat-reducer.md still describes usePtyRawBytes and its contract test, both deleted: remove that bullet
+Next: Check what is left of phases 4 and 5 after the cleanup
 Blocked: nothing.
 
 Chats
