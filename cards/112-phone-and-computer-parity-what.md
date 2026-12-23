@@ -15,8 +15,8 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity
 ---
 Progress
-Done: Files over remote access: open any file from a chat, save, rename, search (private files stay blocked). Attach works in a browser again. Destin approved the order: files, browsing the computer, everyday extras, bigger builds; sign-ins, remote password and paired devices stay on the computer.
-Next: His picks on the file-picker design deck, then build it. Attach offers this device or the computer; project folders show only the computer.
+Done: Git changes, theme wallpapers, friends, integrations, bug reports and reopening closed chats work from a paired phone; draft PR youcoded#889
+Next: Independent review and final check, then Office editing, the assistant's browser and voice
 Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
