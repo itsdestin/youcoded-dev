@@ -707,6 +707,129 @@
    "resolved": "Removed is gone for good. The one limit is now said plainly in this round."
   },
   {
+   "id": "P-12",
+   "page": "Second version and old chats",
+   "stage": "design",
+   "intro": "What you decided about second versions, drawn, plus one line about old chats."
+  },
+  {
+   "id": "Q-34",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "One other version: is this popup right?",
+   "today": "The popup only offered “Read it”.",
+   "problem": "You also wanted to resume it as its own chat, or delete it.",
+   "proposal": "Your sentence, then “Read it”, “Resume conversation” and “Delete”.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-popup.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-35",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with three other versions",
+   "headline": "Three versions: the title and sentence are our plural drafts. Click any words to rewrite them.",
+   "screen": "images-simplify/words-r6-three.html"
+  },
+  {
+   "id": "Q-36",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "Reading an old version: are the two buttons right?",
+   "today": "The read view could only be closed.",
+   "problem": "After reading, you would have to close it to act.",
+   "proposal": "“Delete” and “Resume conversation” sit at the bottom.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-read.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-37",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, Delete on a version",
+   "headline": "“Are you sure?”: the title and sentence are our draft, not yours. Click them to rewrite.",
+   "screen": "images-simplify/words-r6-delete.html"
+  },
+  {
+   "id": "Q-38",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "Keep your sentence, now that there are two more buttons?",
+   "today": "It says: “You may read the outdated copy here.”",
+   "problem": "You can now also resume or delete that copy.",
+   "proposal": "Your sentence stays as it is unless you change it. To change it, type the new one in the note.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-popup-pc.png",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "summary": "The buttons already say what else you can do."
+    },
+    {
+     "id": "change",
+     "label": "Change it",
+     "summary": "Type your new sentence in the note."
+    }
+   ]
+  },
+  {
+   "id": "Q-39",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "What should “Save old chats in full” say about space?",
+   "today": "The line ends “Uses about 10 GB”.",
+   "problem": "That is your own laptop’s figure; most people’s will be far smaller. The switch also keeps saved long results, plans and attachments, not only sub-agents’ work.",
+   "proposal": "Say how much this computer really stores, or give no figure. The words are yours to write, in the note.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-old.png",
+   "options": [
+    {
+     "id": "real",
+     "label": "Their real figure",
+     "recommended": true,
+     "pros": [
+      "True for each person, and shows what is stored on this computer now."
+     ],
+     "cons": [
+      "Right after switching on it reads small, then grows. It has to be built."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "No figure",
+     "pros": [
+      "Never wrong. Nothing to build."
+     ],
+     "cons": [
+      "You switch it on without knowing whether it costs megabytes or gigabytes."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep 10 GB",
+     "pros": [
+      "Warns that it can be large."
+     ],
+     "cons": [
+      "Wrong for most people, and may put them off switching it on."
+     ]
+    }
+   ]
+  },
+  {
    "id": "P-11",
    "page": "Redrawn screens",
    "stage": "design",
@@ -726,7 +849,7 @@
    "picture": "images-simplify/r5-cache.png",
    "yes": "Looks right",
    "no": "Change something",
-   "reopened": "Your title and description are back, word for word, and the (i) is gone."
+   "resolved": "Your sentence is now the card’s description, word for word."
   },
   {
    "id": "Q-23",
@@ -741,8 +864,7 @@
    "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
    "picture": "images-simplify/r5-paired.png",
    "yes": "Looks right",
-   "no": "Change something",
-   "reopened": "Only your sentence and the list."
+   "no": "Change something"
   },
   {
    "id": "Q-27",
@@ -757,8 +879,7 @@
    "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
    "picture": "images-simplify/r5-downloading.png",
    "yes": "Looks right",
-   "no": "Change something",
-   "reopened": "Your words only."
+   "no": "Change something"
   },
   {
    "id": "Q-31",
@@ -773,8 +894,7 @@
    "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
    "picture": "images-simplify/r5-move.png",
    "yes": "Looks right",
-   "no": "Change something",
-   "reopened": "Back to today’s window and sentences."
+   "no": "Change something"
   },
   {
    "id": "Q-29",
@@ -789,8 +909,7 @@
    "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
    "picture": "images-simplify/r5-popup.png",
    "yes": "Looks right",
-   "no": "Change something",
-   "reopened": "Your sentence, with “An” corrected to “A”."
+   "no": "Change something"
   },
   {
    "id": "Q-18",
@@ -813,7 +932,6 @@
      "the popup"
     ]
    },
-   "reopened": "Still at the card’s top, beside tag and complete. The two squares are gone.",
    "picture": "images-simplify/r5-icons.png",
    "options": [
     {
@@ -848,8 +966,7 @@
    "picture": "images-simplify/r5-error.png",
    "yes": "Looks right",
    "no": "Change something",
-   "reopened": "It is now the app’s red error box, not a calm strip.",
-   "reframed": "Causes we know get fixed or one button. Only a real fault in the app reaches this box."
+   "resolved": "Buttons are on the text’s row, and narrow screens say “Chat failed”."
   },
   {
    "id": "Q-13",
