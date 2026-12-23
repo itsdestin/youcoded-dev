@@ -4,7 +4,7 @@ declare const name: string;
 export const Hint = () => (
   <div className="select-none">
     <div className="absolute inset-x-0 text-sm">
-      Start a conversation with {name}
+      {`Start a conversation with ${name}`}
     </div>
   </div>
 );
