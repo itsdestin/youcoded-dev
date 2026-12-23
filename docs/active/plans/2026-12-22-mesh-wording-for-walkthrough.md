@@ -90,3 +90,27 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Past chat on a phone that hasn't arrived: drawings images-last-open/past-chat-*.png.
 - Mac network prompt (not added): "YouCoded uses your network to connect your own devices to each other directly."
 - Defaults told to Destin in chat Dec 23: second device with a taken name becomes "name 2"; the network window appears only once there is a second device; an app super-host's key moves to an owner-only file on Linux; a screenless super-host copies a project whose name is taken as "<name> 2".
+
+## Antigravity chats between devices
+
+What a person gets:
+- Move and Continue here, as for other chats. The receiving computer needs Antigravity installed, signed in, its notice accepted, and the project (no "Continue without project files": Antigravity can't work without them).
+- Google's own memory of the chat stays behind. The new computer's Antigravity is told our saved copy: the first request and the newest 200,000 characters (about 70 pages, was about 20). Not the contents of files it read or command output.
+- "Resume conversation" on a second version works the same way.
+- A phone reads and watches these chats; it is never offered Move, Continue here or Resume conversation for them.
+
+Draft words:
+- "Antigravity is not installed" + "Install Antigravity" (or "Open install page") on the computer that lacks it
+- "Antigravity is not signed in" + "Sign in with Google" on the computer that lacks it
+- "Start a new Antigravity chat here/there once, to accept its notice."
+
+Privacy page (changed, needs his yes): "Antigravity chats are the exception: GitHub sync never takes them, neither the chats nor their names."
+
+Seven things only he can check, with two computers signed in to Antigravity, in a test copy of the app:
+1. On computer A, start an Antigravity chat in a shared project. Tell it a made-up code word and have it read a file.
+2. Move it to B. Ask for the code word, then ask it to edit that file. The edit should land in B's copy of the project.
+3. Add a second code word on B, move back to A, and ask for both.
+4. Turn A off and use "Continue here" on B.
+5. Sign Antigravity out on B and try to move there: it should refuse with the reason, and the chat stays on A.
+6. Move a long chat and watch how much of the Antigravity plan limit it uses (not measured).
+7. Start a long-running command in a chat, then move it: the command should stop on the old computer (unproven).
