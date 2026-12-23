@@ -681,10 +681,13 @@ def tickable(step):
 def row_of_pic(step, pic):
     """The row of a "Yours to change" list that a mark's picture belongs to (`row <id>` or `row <id> before`), or None.
     WHY (Destin, round 13): a comment left on a row's picture is that row's comment, exactly like a pencil comment."""
-    if not step or not tickable(step):
-        return None
+    return listed_row_of_pic(step, pic) if step and tickable(step) else None
+
+
+def listed_row_of_pic(step, pic):
+    """The row a picture belongs to on ANY list, for naming it to a session; it does not make the mark that row's answer."""
     m = re.match(r'^row (.+?)( before)?$', pic or '')
-    return next((c for c in step['calls'] if m and c.get('id') == m.group(1)), None)
+    return next((c for c in (step or {}).get('calls') or [] if m and c.get('id') == m.group(1)), None)
 
 
 def row_states(step, a):
