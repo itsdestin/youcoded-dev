@@ -1,87 +1,72 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T09:28:54.234Z",
- "submitted": "2026-12-23T09:34:34Z",
+ "started": "2026-12-23T10:17:19.925Z",
+ "submitted": "2026-12-23T10:20:59Z",
  "cur": 0,
  "answers": {
-  "Q-40": {
+  "Q-47": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-48": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-53": {
+   "v": "yes",
+   "t": 1798021258752,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "Q-49": {
    "v": "pick",
-   "pick": "one",
-   "t": 1798018472817,
-   "marks": [
-    {
-     "pic": "option two",
-     "x": 14.7,
-     "y": 84.9,
-     "w": 16.1,
-     "h": 4.2,
-     "text": ""
-    }
-   ],
-   "note": "we can tighten this up a bit though. the organization is a bit odd here.",
-   "seconds": 42,
-   "theme": "golden-sunbreak"
+   "pick": "viewer",
+   "t": 1798021258752,
+   "note": "x should be at the top right. like every single other page in the app. cmon.",
+   "seconds": 27,
+   "theme": "youcoded"
   },
-  "Q-41": {
+  "Q-50": {
    "v": "other",
-   "t": 1798018472817,
-   "note": "these are all a bit odd and dont quite match our design principles or existing app styling.",
-   "seconds": 42,
-   "theme": "golden-sunbreak"
+   "t": 1798021258752,
+   "note": "somewhere between the two?",
+   "seconds": 27,
+   "theme": "youcoded"
   },
-  "Q-42": {
-   "v": "yes",
-   "t": 1798018472817,
-   "seconds": 42,
-   "theme": "golden-sunbreak"
+  "Q-51": {
+   "note": "bad",
+   "t": 1798021258752,
+   "v": "other",
+   "seconds": 27,
+   "theme": "youcoded"
   },
-  "Q-43": {
-   "v": "no",
-   "t": 1798018472817,
-   "note": "just unclear and confusing. a user would read a as an error, with no clear way to understand what it actually means or act on it...",
-   "seconds": 42,
-   "theme": "golden-sunbreak"
-  },
-  "L-9": {
+  "L-11": {
    "ok": {
-    "tap": true,
-    "open": true,
-    "room": true,
-    "stop": true,
-    "computers": true
+    "video": true,
+    "wait": true
    },
-   "t": 1798018472817,
+   "t": 1798021258752,
    "v": "yes",
-   "seconds": 42,
-   "theme": "golden-sunbreak"
+   "seconds": 27,
+   "theme": "youcoded"
   },
-  "Q-44": {
+  "Q-52": {
    "v": "yes",
    "accepted": true,
-   "seconds": 42,
-   "theme": "golden-sunbreak",
-   "t": 1798018472817
-  },
-  "Q-45": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 42,
-   "theme": "golden-sunbreak",
-   "t": 1798018472817
-  },
-  "Q-46": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 42,
-   "theme": "golden-sunbreak",
-   "t": 1798018472817
+   "seconds": 27,
+   "theme": "youcoded",
+   "t": 1798021258752
   }
  },
  "built": {
-  "at": "2026-12-23T09:17:21Z",
+  "at": "2026-12-23T10:02:59Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "96971126aeb0e72b900027c9939c68bf395c6cc0",
-  "spec_sha256": "6945fdd46f8d2f340de5535beb964df8c1bf37c1da4bb00629aec20c6fe75fa6",
+  "commit": "3b8b3dc381d3d96b63483166974a40f322186e7a",
+  "spec_sha256": "e23ec9e705b185d34da3342d6160377fbb666c754e485cc1c1a990db55edb491",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -134,10 +119,15 @@
    "Q-44",
    "Q-45",
    "Q-46",
-   "L-9"
+   "L-9",
+   "Q-47",
+   "Q-48",
+   "Q-53",
+   "Q-49",
+   "Q-50",
+   "Q-51",
+   "Q-52",
+   "L-11"
   ]
- },
- "pageNotes": {
-  "P-13": "yeah all of these menus/popups/etc suck."
  }
 }

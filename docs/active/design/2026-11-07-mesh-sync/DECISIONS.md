@@ -325,3 +325,9 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **No total still to come, anywhere** [Q-43]: "just unclear and confusing. a user would read a as an error, with no clear way to understand what it actually means or act on it..."
 - **What happens by itself, all approved** [L-9]: a tap downloads at once, also on mobile data; the file opens when done if you're still looking; "Not enough room" continues by itself once there's space; a stopped download stays stopped until tapped; computers get everything by themselves.
 - On the page as a whole: "yeah all of these menus/popups/etc suck."
+
+### Round 8, big files redrawn (answered 2026-12-23, 3:21 am; ids are the deck's)
+- **Approved as drawn:** a file that isn't here [Q-47], downloading [Q-48], both on a computer [Q-53]; videos say "Video", copy path and comments wait until the file is here [L-11]; both sentences unchanged [Q-52]: "Desktop is off. This carries on by itself when it is back on.", "Not enough room. 20 MB free on this device."
+- **Opening a file that isn't here: the usual file screen** [Q-49], with: "x should be at the top right. like every single other page in the app. cmon."
+- **The box behind "Synced": redraw** [Q-50]: "somewhere between the two?"
+- **Its other states: redraw** [Q-51]: "bad".
