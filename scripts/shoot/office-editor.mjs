@@ -66,6 +66,7 @@ function ensureMainBuild(desktop, log) {
   const out = mkdtempSync(join(tmpdir(), 'shoot-main-build-'));
   try {
     execFileSync('npx', ['tsc', '-p', 'tsconfig.json', '--outDir', out], { cwd: desktop, stdio: ['ignore', 'ignore', 'pipe'] });
+    rmSync(join(out, 'main/preload.js'), { force: true }); // tsc's copy cannot load in a window; keep the bundled one
     publishBuild(out, join(desktop, 'dist'));
   } finally {
     rmSync(out, { recursive: true, force: true });

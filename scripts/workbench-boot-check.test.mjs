@@ -52,13 +52,8 @@ test('does not report routes as passing against a dead port', async () => {
 });
 
 // ── Every `view=` the app can show must have a boot route (card #18(i)) ──────────────
-// WHY: three of the eight views (buddy-group, buddy-chat, buddy-session) shipped in the
-// app's view switch with no route in ROUTES, so a crash on them was invisible to this
-// check. The list is read from the app's own source so a ninth view fails here at once.
-// WHY the skip is spelled out: workspace-ci.yml's anchors job DOES clone youcoded/ (depth 1) before the
-// "Test the workbench boot check" step, so this guard runs in CI. Where no checkout exists (a bare
-// clone on a laptop) it skips WITH its reason; under CI a missing checkout fails instead, because a
-// quiet skip there would be a guard that silently stopped guarding.
+// The view list is read from the app's own source, so a new view with no boot route fails here.
+// No app checkout: skip with the reason, but fail under CI, where a quiet skip would mean no guard at all.
 import { existsSync, readFileSync } from 'node:fs';
 import { resolveCheckout } from './shoot/engine.mjs';
 
@@ -79,7 +74,8 @@ test('every __view value in the app has a ROUTES entry', (t) => {
     return;
   }
   const views = [...new Set([...readFileSync(file, 'utf8').matchAll(/__view === '([\w-]+)'/g)].map((m) => m[1]))];
-  assert.ok(views.length >= 8, `expected to find the app's view switch in ${file}, found ${views.length}`);
+  // Fewer than the app has means the pattern above stopped matching.
+  assert.ok(views.length >= 6, `expected to find the app's view switch in ${file}, found ${views.length}`);
   const routes = readFileSync(SCRIPT, 'utf8');
   const missing = views.filter((v) => !new RegExp(`&view=${v}'`).test(routes));
   assert.deepEqual(missing, [], `views with no boot route in workbench-boot-check.mjs: ${missing.join(', ')}`);

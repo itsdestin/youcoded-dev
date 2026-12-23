@@ -820,7 +820,7 @@ export function undocumentedWorkbenchSwitches(root) {
   // Both spellings in the file: `new URLSearchParams(location.search).get('x')` and a
   // hoisted `searchParams.get('x')`.
   // `(?<!\.)searchParams`: a bare hoisted `searchParams`, never `url.searchParams` — a fake
-  // server's own request parameters (fixtures/fake-home-assistant.ts) are not page switches.
+  // server's own request parameters are not page switches.
   for (const m of src.matchAll(/(?:location\.search\)|(?<!\.)searchParams)\s*\)?\.get\(\s*'([A-Za-z0-9_]+)'/g)) {
     found.add(m[1]);
   }

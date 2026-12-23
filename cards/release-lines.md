@@ -225,3 +225,11 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#883 new | Claude, GPT and Antigravity can put their own short words on a conversation's light, such as Draft ready.
 - youcoded#883 new | Red now only means a conversation is stopped until you act, and each new request sounds the alert once.
 - youcoded#883 new | Amber says May need you when Claude Code shows something the app can't read, or when a reply failed and you haven't seen it.
+- youcoded#886 fixes | A window whose drag gets stuck frees itself, and a free local model can be used in your very first chat.
+- youcoded#886 fixes | Damaged settings files are kept and you are told, page saves are not refused, and Projects lists every chat.
+- youcoded#886 fixes | On phones, opened files and past chats no longer sit under the header; star reviews and share links are gone.
+- youcoded#890 behind | Nothing visible.
+- youcoded#889 new | From a paired phone or browser you can now open any ordinary file, attach files from that device or your computer, and pick project folders on your computer.
+- youcoded#889 new | Git changes, friends, integrations, bug reports, theme wallpapers and reopening closed chats now work from a paired phone or browser.
+- youcoded#889 new | Password, key and .env files stay on your computer and can't be opened from a paired phone or browser.
+- youcoded#891 behind | Nothing visible.

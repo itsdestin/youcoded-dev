@@ -53,7 +53,7 @@ test('startup reminder requires report review and distinguishes guidance authori
 
   assert.match(out, /reorientation report and changed guidance/);
   assert.match(out, /Uncommitted guidance is a proposal, not automatically authoritative/);
-  assert.match(hook, /as of the last fetch/);
+  assert.match(hook, /cached ref/);
   assert.match(hook, /^export GIT_OPTIONAL_LOCKS=0$/m,
     'every hook Git read must disable optional index locking and refresh');
   assert.doesNotMatch(hook, /\bgit\s+(?:-[^\n ]+\s+)*(?:fetch|pull|update-index)\b|--refresh\b|workspace-sync\.(?:mjs|sh)/,
@@ -103,11 +103,10 @@ test('an unregistered leftover directory under worktrees/ is flagged', () => {
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
-test('per-repo state still reports branch and recent commits', () => {
+test('per-repo state still reports the branch', () => {
   const { ws } = makeWorkspace();
   const out = runHook(ws);
-  assert.match(out, /### youcoded \(on `master`\)/);
-  assert.match(out, /Recent commits:/);
+  assert.match(out, /^youcoded \(on `master`\)/m);
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
@@ -166,70 +165,39 @@ test('a worktree with nothing to compare against says so instead of printing a b
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
-// --- orientation block (2026-08-28) ------------------------------------------
-// MAP.md was consulted in 39 of 55 sessions but at MEDIAN tool call #20. The block
-// is GENERATED from MAP.md so it cannot drift; these tests pin that it is generated
-// and not, say, a copy that silently stops matching the map.
+// --- size and pointers -------------------------------------------------------
+// The agent may receive only the first 2 KB, so the whole output stays under it
+// and the things to act on come before the rest.
 
-const MAP_FIXTURE = `# Workspace Map
-
-| Subsystem | Entry points | Rule | Depth doc | Guard tests |
-|---|---|---|---|---|
-| Chat & transcript | \`youcoded/desktop/src/renderer/state/chat-reducer.ts\`<br>\`youcoded/desktop/src/main/transcript-watcher.ts\` | chat-reducer | \`youcoded/docs/chat-reducer.md\` | manual |
-| Build & release | \`youcoded/app/build.gradle.kts\` (with a note) | — | \`docs/build-and-release.md\` | manual |
-
-## Hot paths — the exact file, without a search
-
-Prose that explains why this table exists and must NOT be injected.
-
-| You'd call it | File |
-|---|---|
-| quick chips | \`youcoded/desktop/src/renderer/components/QuickChips.tsx\` |
-
-**Four files are too big to read whole** — query symbols.
-
-## On-disk state — what the app writes on this machine
-
-More prose that must not be injected.
-
-| Path | What's in it | Defined in |
-|---|---|---|
-| \`~/.youcoded/config.json\` | settings | \`youcoded/desktop/src/main/native-home.ts\` |
-`;
-
-test('the orientation block is generated from MAP.md, first entry point only', () => {
+test('the output points at MAP.md and does not copy it', () => {
   const { ws } = makeWorkspace();
   fs.mkdirSync(path.join(ws, 'docs'), { recursive: true });
-  fs.writeFileSync(path.join(ws, 'docs', 'MAP.md'), MAP_FIXTURE);
+  fs.writeFileSync(path.join(ws, 'docs', 'MAP.md'), '| Chat | `a/b.ts` |\n');
   const out = runHook(ws);
-
-  assert.match(out, /### Subsystems — open this file first/);
-  assert.match(
-    out,
-    /Chat & transcript -> youcoded\/desktop\/src\/renderer\/state\/chat-reducer\.ts {2}\[chat-reducer\]/,
-    'subsystem row collapses to its FIRST entry point plus the rule',
-  );
-  assert.doesNotMatch(out, /transcript-watcher/, 'later entry points are not injected');
-  assert.match(out, /Build & release -> youcoded\/app\/build\.gradle\.kts {2}\[no rule\]/,
-    'a trailing parenthetical is dropped and an em-dash rule reads as "no rule"');
-
-  // Both lookup tables, rows and bold callouts only.
-  assert.match(out, /quick chips \| `youcoded\/desktop\/src\/renderer\/components\/QuickChips\.tsx`/);
-  assert.match(out, /`~\/\.youcoded\/config\.json`/);
-  assert.match(out, /\*\*Four files are too big to read whole\*\*/);
-  assert.doesNotMatch(out, /must NOT be injected|must not be injected/, 'MAP prose stays in MAP');
-  assert.doesNotMatch(out, /^\|---/m, 'table separator rows are stripped');
-
+  assert.match(out, /Where to look: `docs\/MAP\.md`/);
+  assert.doesNotMatch(out, /a\/b\.ts/);
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
-test('a missing MAP.md prints no orientation heading at all', () => {
-  // Half a block is worse than none: a header with nothing under it reads as
-  // "there is nothing to know here", the same failure shape as the vanished
-  // worktree section this file was written for.
-  const { ws } = makeWorkspace();
+test('many worktrees at risk still fit in 2 KB, and the ones left out are counted', () => {
+  const { ws, repo, remote } = makeWorkspaceWithRemote();
+  for (let i = 0; i < 40; i++) {
+    const wt = path.join(ws, 'worktrees', `dirty-worktree-number-${i}`);
+    git(repo, 'worktree', 'add', '-q', '-b', `session/dirty-${i}`, wt);
+    fs.writeFileSync(path.join(wt, 'x.txt'), 'unsaved\n');
+  }
   const out = runHook(ws);
-  assert.doesNotMatch(out, /Where things are/);
+  assert.ok(Buffer.byteLength(out) <= 2000, `output is ${Buffer.byteLength(out)} bytes`);
+  const shown = (out.match(/^⚠ dirty-worktree/gm) ?? []).length;
+  assert.match(out, new RegExp(`\\+ ${40 - shown} more warning`));
+  fs.rmSync(ws, { recursive: true, force: true });
+  fs.rmSync(remote, { recursive: true, force: true });
+});
+
+test('a folder that only groups worktrees is not called a leftover', () => {
+  const { ws, repo } = makeWorkspace();
+  git(repo, 'worktree', 'add', '-q', '-b', 'session/x', path.join(ws, 'worktrees', 'sessions', 'x', 'youcoded'));
+  assert.doesNotMatch(runHook(ws), /unregistered leftover/);
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
@@ -260,7 +228,7 @@ test('a newer-named baseline does not shadow the real report: staleness fires on
   const { ws } = makeWorkspace();
   makeAudits(ws, 0);
   const out = runHook(ws);
-  assert.match(out, /### ⚠️ Audit staleness/, 'a 100-day-old real report must warn');
+  assert.match(out, /⚠ Audit staleness/, 'a 100-day-old real report must warn');
   assert.match(out, /Latest audit \(2026-04-23\.md\) is 100 days old/, 'and name the REAL report');
   assert.doesNotMatch(out, /phase9-baseline/, 'the baseline is never the "latest audit"');
   fs.rmSync(ws, { recursive: true, force: true });
@@ -270,8 +238,8 @@ test('residue is read from the real report, not the baseline\'s residue: 0', () 
   const { ws } = makeWorkspace();
   makeAudits(ws, 3);
   const out = runHook(ws);
-  assert.match(out, /### ⚠️ Unapplied audit findings/);
-  assert.match(out, /3 open item\(s\) in 2026-04-23\.md/);
+  assert.match(out, /⚠ Unapplied audit findings/);
+  assert.match(out, /3 open item\(s\) in docs\/audits\/2026-04-23\.md/);
   fs.rmSync(ws, { recursive: true, force: true });
 });
 
@@ -295,22 +263,6 @@ test('a fresh real report with residue: 0 stays silent', () => {
 // early is indistinguishable from a hook with nothing more to say.
 test('a worktree whose directory is gone does not kill the rest of the hook', () => {
   const { ws, repo } = makeWorkspace();
-  // The orientation block is generated from docs/MAP.md — it is the part that
-  // vanished, so the fixture needs one for the assertion to mean anything.
-  fs.mkdirSync(path.join(ws, 'docs'), { recursive: true });
-  fs.writeFileSync(
-    path.join(ws, 'docs', 'MAP.md'),
-    ['| Subsystem | Entry points | Rule | Depth | Guards |',
-     '|---|---|---|---|---|',
-     '| Chat | `a/b.ts` | chat-reducer | — | — |',
-     '',
-     '## Hot paths',
-     '',
-     "| You'd call it | File |",
-     '|---|---|',
-     '| the thing | `a/b.ts` |',
-     ''].join('\n'),
-  );
   const gone = path.join(ws, 'worktrees', 'vanished');
   git(repo, 'worktree', 'add', '-q', '-b', 'feat/gone', gone);
   fs.rmSync(gone, { recursive: true, force: true });
@@ -318,7 +270,7 @@ test('a worktree whose directory is gone does not kill the rest of the hook', ()
   // execFileSync throws on a non-zero exit, so the old hook fails here outright.
   const out = runHook(ws);
   assert.match(out, /vanished.*directory is gone/, 'must name the stale registration, so it gets pruned');
-  assert.match(out, /Where things are/, 'the orientation block must still print');
+  assert.match(out, /Active worktrees/, 'the rest of the output must still print');
   assert.doesNotMatch(out, /stopped early/, 'the hook must reach its own end');
   fs.rmSync(ws, { recursive: true, force: true });
 });
@@ -356,8 +308,8 @@ test('a worktree whose commits are PUSHED (without -u) is not flagged as at risk
     'the commit is on the server — saying otherwise is the false alarm this fixes');
   // Since 2026-09-23 a clean, fully-pushed worktree is listed by branch name on one
   // shared line instead of its own row — still named, never carrying the ⚠ marker.
-  assert.match(out, /- 1 clean, fully-pushed worktree\(s\) in youcoded with work not yet on origin\/master: session\/pushed-no-u/,
-    'a backed-up worktree gets the plain marker, not the warning one');
+  assert.match(out, /^Pushed, unmerged: session\/pushed-no-u$/m,
+    'a backed-up worktree is named, without the warning marker');
   assert.doesNotMatch(out, /⚠ pushed \[/);
   fs.rmSync(ws, { recursive: true, force: true });
   fs.rmSync(remote, { recursive: true, force: true });
@@ -391,84 +343,15 @@ test('uncommitted files carry the warning marker even when everything is pushed'
   fs.rmSync(remote, { recursive: true, force: true });
 });
 
-// --- collapsing merged/empty/clean worktrees (2026-09-23) -------------------
-// Real workspace measurement: ~14 of ~60 lines in this section said, verbatim except
-// for the name, "nothing ahead ...; merged or empty, candidate for cleanup" — a row
-// with nothing left to act on, drowning the handful of ⚠ lines a session actually
-// needs. Only a worktree with ahead==0 AND no dirty files AND no unpushed commits
-// (the plain "-" marker) may collapse; anything carrying a ⚠, or still ahead, must
-// stay listed by name so it is never mistaken for "safe to ignore".
+// A merged, clean, pushed worktree needs no action, so it gets no line of its own.
 
-test('a merged, clean, pushed worktree collapses into a per-repo summary line, not an individual row', () => {
+test('a merged, clean, pushed worktree is counted but not named', () => {
   const { ws, repo, remote } = makeWorkspaceWithRemote();
-  // Forked at the current tip with no further commits: ahead==0 by construction,
-  // and that shared commit is already reachable via origin/master, so it also reads
-  // as pushed with zero extra work — exactly the "nothing left to say" case.
   git(repo, 'worktree', 'add', '-q', '-b', 'session/done-1', path.join(ws, 'worktrees', 'done-1'));
-  git(repo, 'worktree', 'add', '-q', '-b', 'session/done-2', path.join(ws, 'worktrees', 'done-2'));
   const out = runHook(ws);
-  assert.doesNotMatch(out, /done-1/, 'a collapsed worktree must not print its own name');
-  assert.doesNotMatch(out, /done-2/, 'nor must a second one');
-  assert.match(out, /\+ 2 more worktree\(s\) in youcoded are merged\/empty and clean/,
-    'the count of collapsed worktrees must be summarized, not silently dropped');
-  assert.match(out, /`git -C youcoded worktree list`/, 'the summary names the command to see them');
-  fs.rmSync(ws, { recursive: true, force: true });
-  fs.rmSync(remote, { recursive: true, force: true });
-});
-
-test('a worktree ahead of master, or carrying a ⚠, is never folded into the collapse count', () => {
-  const { ws, repo, remote } = makeWorkspaceWithRemote();
-  git(repo, 'worktree', 'add', '-q', '-b', 'session/done', path.join(ws, 'worktrees', 'done'));
-  const aheadPath = path.join(ws, 'worktrees', 'ahead');
-  git(repo, 'worktree', 'add', '-q', '-b', 'session/ahead', aheadPath);
-  fs.writeFileSync(path.join(aheadPath, 'work.txt'), 'new work\n');
-  git(aheadPath, 'add', 'work.txt');
-  git(aheadPath, 'commit', '-q', '-m', 'ahead of master');
-  const dirtyPath = path.join(ws, 'worktrees', 'dirty');
-  git(repo, 'worktree', 'add', '-q', '-b', 'session/dirty', dirtyPath);
-  fs.writeFileSync(path.join(dirtyPath, 'scratch.txt'), 'unsaved\n');
-  const out = runHook(ws);
-  assert.match(out, /session\/ahead/, 'a worktree ahead of master stays listed individually');
-  assert.match(out, /⚠ dirty \[/, 'a dirty worktree stays listed individually, marker and all');
-  assert.match(out, /\+ 1 more worktree\(s\) in youcoded are merged\/empty and clean/,
-    'only the truly done worktree collapses — the count must not include the other two');
-  fs.rmSync(ws, { recursive: true, force: true });
-  fs.rmSync(remote, { recursive: true, force: true });
-});
-
-test('collapsing is per repo: each sub-repo gets its own summary line and command', () => {
-  const { ws } = makeWorkspace(); // adds `youcoded` with no remote (ahead reads "?", never collapses)
-  const secondRepoDir = path.join(ws, 'youcoded-admin');
-  fs.mkdirSync(secondRepoDir, { recursive: true });
-  git(secondRepoDir, 'init', '-q', '-b', 'master');
-  git(secondRepoDir, 'config', 'user.email', 'test@example.com');
-  git(secondRepoDir, 'config', 'user.name', 'Test');
-  fs.writeFileSync(path.join(secondRepoDir, 'README.md'), '# admin\n');
-  git(secondRepoDir, 'add', '.');
-  git(secondRepoDir, 'commit', '-q', '-m', 'init');
-  const remote = fs.mkdtempSync(path.join(os.tmpdir(), 'ctx-inject-remote2-'));
-  git(remote, 'init', '-q', '--bare', '-b', 'master');
-  git(secondRepoDir, 'remote', 'add', 'origin', remote);
-  git(secondRepoDir, 'push', '-q', '-u', 'origin', 'master');
-  git(secondRepoDir, 'remote', 'set-head', 'origin', 'master');
-  git(secondRepoDir, 'worktree', 'add', '-q', '-b', 'session/admin-done', path.join(ws, 'worktrees', 'admin-done'));
-  const out = runHook(ws);
-  assert.match(out, /\+ 1 more worktree\(s\) in youcoded-admin are merged\/empty and clean/);
-  assert.match(out, /`git -C youcoded-admin worktree list`/);
-  assert.doesNotMatch(out, /\+ \d+ more worktree\(s\) in youcoded are/,
-    'youcoded has no collapsible worktree here — it must not get a spurious summary line');
-  fs.rmSync(ws, { recursive: true, force: true });
-  fs.rmSync(remote, { recursive: true, force: true });
-});
-
-test('all worktrees collapsing does not read as "(none)"', () => {
-  // "(none)" means no worktrees exist at all; a fully-collapsed section means several
-  // exist and are all done. The two must never look alike.
-  const { ws, repo, remote } = makeWorkspaceWithRemote();
-  git(repo, 'worktree', 'add', '-q', '-b', 'session/only-one', path.join(ws, 'worktrees', 'only-one'));
-  const out = runHook(ws);
-  assert.doesNotMatch(out, /\(none\)/, 'a collapsed-but-nonempty section must not print "(none)"');
-  assert.match(out, /\+ 1 more worktree\(s\) in youcoded are merged\/empty and clean/);
+  assert.doesNotMatch(out, /done-1/);
+  assert.match(out, /^1 registered; 0 with commits only on this disk/m, 'must not read as "(none)"');
+  assert.doesNotMatch(out, /\(none\)/);
   fs.rmSync(ws, { recursive: true, force: true });
   fs.rmSync(remote, { recursive: true, force: true });
 });
@@ -495,7 +378,7 @@ test('a repo marked archived in workspace-repos.json gets no "behind" warning, a
   reposJson(true);
   const out = runHook(ws);
   assert.doesNotMatch(out, /commits behind its upstream/);
-  assert.match(out, /### youcoded \(archived on GitHub/);
+  assert.match(out, /^youcoded \(archived on GitHub/m);
   fs.rmSync(ws, { recursive: true, force: true });
   fs.rmSync(remote, { recursive: true, force: true });
   fs.rmSync(other, { recursive: true, force: true });

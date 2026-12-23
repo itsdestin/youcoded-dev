@@ -1712,3 +1712,12 @@ recurred — the repetition is the data.
 - CodeQL flagged a token sent by substring host match in the new source-bundle script → applied: exact-host check.
 - Analytics test flake (a heartbeat overwrote the held milestone's release) → applied: test fix in #866.
 - deleted/merged: the dead `session/89-iphone-app` signing policy; three session branches and five worktrees.
+
+## 2026-12-22 — whole-codebase cleanup, merged (session/codebase-slimdown: youcoded#886, wecoded-marketplace#146, youcoded-dev#451)
+- Destin found a regression by hand after the final checks passed: a chat window dragged back into another froze and could not be closed → applied: fixed in #886; an independent whole-branch review for user-flow and speed regressions then found more. That review belongs BEFORE he is given the test copy.
+- The Mac and Windows test runs found faults Linux never shows (test folder path too long, a wait too short), and only at the end → applied: fixed in #886. Run the all-systems dispatch early on a big branch.
+- Three attempts to undo a cut-off sync each risked losing typed text → card: #384, with the facts in its spec.
+- `cards.mjs pause <id>` with no `--reason` silently un-pauses; it un-paused #60 → dropped: documented in its usage text; restored the reason.
+- I called the work closed out with this entry unwritten and one outdated doc bullet left; Destin's "anything we still need to clean up?" found both → applied: both done here. Write this entry before saying "closed out".
+- Apple signing keys sat untracked in the brain folder with nothing blocking a commit → applied: moved out, key files ignored there.
+- deleted/merged: code-shape rules 190 to 163, the knip baseline and its script, the usePtyRawBytes bullet in chat-reducer.md, the test copy's 2.2 GB.

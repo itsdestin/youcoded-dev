@@ -3,7 +3,6 @@ paths:
   - "**/desktop/src/main/sync-spaces/**"
   - "**/desktop/src/main/sync-service.ts"
   - "**/desktop/src/main/snapshot-retention.ts"
-  - "**/desktop/src/main/conversations/symlink-sweep.ts"
   - "**/desktop/src/main/sync-hub-socket.ts"
   - "**/desktop/src/main/sync-error-classifier.ts"
   - "**/desktop/src/main/github-auth.ts"
@@ -36,7 +35,6 @@ verify:
     contains: "HEALTH_POLL_INTERVAL_MS"
   - test: youcoded/desktop/tests/sync-service.test.ts
   - path: youcoded/desktop/src/main/snapshot-retention.ts
-  - path: youcoded/desktop/src/main/conversations/symlink-sweep.ts
   - path: youcoded/desktop/src/main/sync-spaces/gc-policy.ts
   - path: youcoded/desktop/src/main/device-identity.ts
     contains: "getMachineIdentity"
@@ -103,7 +101,7 @@ verify:
 - **`removeDevice` deletes conflict copies too — a plain delete, NOT a tombstone.** **Self-marking uses `machineId` on BOTH surfaces.**
 
 ## Legacy backup / demolition
-- **`sweepProjectSymlinks()` is `lstat`-only, removes ONLY symlinks/junctions, NEVER recursive.** **Drive/iCloud backup is WRITE-ONLY dated snapshots; restore is GONE.** **Prune only after a full success, never the newest.** The >500MB warning rides `notice`, NOT `error`; `git gc` is local `--auto`.
+- **Drive/iCloud backup is WRITE-ONLY dated snapshots; restore is GONE.** **Prune only after a full success, never the newest.** The >500MB warning rides `notice`, NOT `error`; `git gc` is local `--auto`.
 
 ## Sync Warnings
 - **`~/.claude/.sync-warnings.json` is authoritative; two writers, non-overlapping codes**; push-failure warnings are non-dismissible.

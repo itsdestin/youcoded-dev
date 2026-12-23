@@ -1,17 +1,17 @@
 ---
 paths:
   - "**/desktop/src/renderer/state/chat-reducer.ts"
+  - "**/desktop/src/renderer/state/reducer/*.ts"
   - "**/desktop/src/renderer/state/chat-types.ts"
   - "**/desktop/src/renderer/components/ChatView.tsx"
   - "**/desktop/src/main/transcript-watcher.ts"
   - "**/desktop/src/main/subagent-watcher.ts"
   - "**/desktop/src/shared/attention-classifier.ts"
-  - "**/desktop/src/renderer/hooks/usePtyRawBytes.ts"
   - "**/shared-fixtures/**"
 last_verified: 2026-11-19
 verify:
   - path: youcoded/desktop/src/renderer/state/chat-reducer.ts
-  - path: youcoded/desktop/src/renderer/state/chat-reducer.ts
+  - path: youcoded/desktop/src/renderer/state/reducer/turns.ts
     contains: "NATIVE_PARTS_DROPPED"
   - path: youcoded/desktop/src/renderer/state/chat-types.ts
     contains: "stalledSince"
@@ -23,13 +23,10 @@ verify:
     contains: "eventToAction"
   - test: youcoded/desktop/tests/transcript-event-surface-parity.test.ts
   - test: youcoded/desktop/tests/transcript-routing.test.ts
-  - path: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.ts
-    contains: "hasBuffer"
   - path: youcoded/desktop/src/shared/attention-classifier.ts
     contains: "SPINNER_RE"
   - test: youcoded/desktop/tests/chat-reducer.test.ts
   - test: youcoded/desktop/tests/attention-reducer.test.ts
-  - test: youcoded/desktop/src/renderer/hooks/useAttentionClassifier.test.tsx
   - test: youcoded/desktop/tests/attention-banner.test.tsx
   - test: youcoded/desktop/tests/transcript-watcher.test.ts
   - test: youcoded/desktop/tests/transcript-page.test.ts
@@ -37,7 +34,6 @@ verify:
   - test: youcoded/desktop/tests/chatview-history-sentinel.test.tsx
   - test: youcoded/desktop/tests/chatview-prepend-scroll-anchor.test.tsx
   - test: youcoded/desktop/tests/attention-classifier.test.ts
-  - test: youcoded/desktop/tests/raw-byte-listener-contract.test.ts
   - path: scripts/ast-grep/rules/toolcalls-never-cleared.yml
   - path: scripts/ast-grep/rules/spinner-re-anchored.yml
   - path: scripts/ast-grep/rules/no-seenuuids-on-tool-use.yml
@@ -47,7 +43,7 @@ verify:
 
 **Depth + why: `youcoded/docs/chat-reducer.md`; guards = frontmatter `verify:`.**
 
-## Reducer state (`chat-reducer.ts`)
+## Reducer state (`chat-reducer.ts`, `reducer/`)
 - **Current-turn status checks use `activeTurnToolIds` (a Set), not the `toolCalls` Map** — the Map never clears.
 - **Always use the `endTurn()` helper** on turn-ending paths — fails orphaned tools (except ones that launched background work on an interrupt), resets turn state. Only `SESSION_PROCESS_EXITED`/`NATIVE_SESSION_ERROR` (and `TRANSCRIPT_REPLAY_COMPLETE`) spread-then-override.
 - **`AttentionState` is `'ok'|'stuck'|'session-died'|'error'|'stalled'` — five reachable states, each with a writer.** `stalled` = a PARKED native turn; a stall WARNING is `'stuck'`, the ONLY amber state. **`stalledSince` is stamped once and held, ONLY while already `'stalled'`** — twelve `'ok'` writers never clear it; the guard sits at the WRITE site.
@@ -55,7 +51,7 @@ verify:
 - **User-message dedup uses the `pending` flag, never content matching** — `USER_PROMPT` appends `pending:true`; `TRANSCRIPT_USER_MESSAGE` clears the oldest match, else appends; a `sendRefused` timeline row never matches an echo, a queue bubble is matched by its bound identity first, and `sendEpoch` is matched on `queuedMessages` rows only (`chat-reducer.ts:1478-1509`). **`TRANSCRIPT_TOOL_USE` dedups by `toolUseId`, never uuid** — the watcher re-emits on a repeated uuid by design.
 - **A permission ask binds ONLY to a running tool with a MATCHING NAME** — else a CONSENT bug.
 - **`TRANSCRIPT_REPLAY_COMPLETE` reaps replay-orphaned `running` tools ONLY when `sessionIdle`, failed not complete** — also fires on a live re-dock.
-- **Claude Code PTY attention is classifier-driven** — its renderer fallback gates transcript/permission resets to `'ok'` on `hasBuffer`: never reset a state you never set. Native heartbeat events separately write `'ok'`, `'stuck'` warnings and parked `'stalled'` turns.
+- **Claude Code attention comes from the backend's screen reader** (`shared/stuck-tracker.ts`); the page only shows it. Native heartbeat events separately write `'ok'`, `'stuck'` warnings and parked `'stalled'` turns.
 
 ## Paged history (perf cycle 2)
 - **History arrives one PAGE at a time** (`transcript-page.ts`; 30 turns / 2 MB). `HISTORY_LOADED` and "See previous messages" are RETIRED.
@@ -74,4 +70,4 @@ verify:
 - **Matches glyph + gerund + ellipsis ONLY** (no seconds counter); active-vs-stalled = glyph rotation OR `COUNTER_RE` advance. **The `shared-fixtures/attention-classifier/` fixtures are the contract** — a regex or `BufferClass` change needs a fixture change in the SAME commit; a CC bump re-runs the `test-conpty` probes.
 
 ## Terminal on touch screens
-- **xterm is display-only on touch** (`disableStdin:true`; typing goes through InputBar). Never reintroduce a native render path or xterm touch input. (The Android app's own terminal is the desktop backend's since 2026-10-14.)
+- **xterm is display-only on touch** (`disableStdin:true`; typing goes through InputBar). Never reintroduce a native render path or xterm touch input.

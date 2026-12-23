@@ -14,6 +14,7 @@ paths:
   - "**/desktop/src/main/pending-acquire.ts"
   - "**/desktop/src/renderer/session-drag-model.ts"
   - "**/desktop/src/renderer/components/SessionStrip.tsx"
+  - "**/desktop/src/renderer/components/header/use-pill-drag.ts"
   - "**/desktop/src/renderer/components/SessionDropZone.tsx"
 last_verified: 2026-11-19
 verify:

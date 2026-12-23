@@ -37,7 +37,6 @@ export const PRIMARY = [
   'idle.pssMb.median',
   'idle.cpuPct.median',
   'history.medium.median.resumeStableMs',
-  'history.huge.median.ipcLast10Ms',
   'history.huge.median.resumeStableMs',
   'workload.median.switchP95Ms',
   // The switch metric that includes the CONTENT. switchP95Ms above stops when the

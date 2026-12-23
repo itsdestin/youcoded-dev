@@ -16,7 +16,7 @@ note: |
   `clearTimeout(t)` in the text from `const reresolveWorkArea` to the first
   of those calls — here, inside the `reresolveWorkArea` declaration.
 files:
-  - "**/src/main/main.ts"
+  - "**/src/main/buddy-boot.ts"
   - "**/fixtures/buddy-work-area-reresolved-on-display-change.ts"
 rule:
   kind: program

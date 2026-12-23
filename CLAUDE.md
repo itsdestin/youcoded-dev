@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state. When the session-start report's "Where things are" block is present, it already covers the subsystem index, Hot paths and On-disk state; open MAP.md only for a row's depth docs/rules/tests, or a missing block — never assume it ran in a native session.
+Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state.
 
 **Before any development edit, including docs:** `node scripts/workspace-start.mjs --session <stable-key> [repo…]`. Use its returned absolute paths and read that workspace's instructions. Never edit shared checkouts first.
 
@@ -71,13 +71,15 @@ Commands, cleanup recipes and recovery: `docs/workspace-workflows.md` → Git, w
 
 ### Code and copy standards
 
-Annotate non-trivial code edits with a **WHY** comment. Check cross-cutting consequences and desktop/Android parity after IPC changes.
+**Comment only what the code cannot show:** why something odd is deliberate, what breaks if it is simplified, an outside system's quirk, a hidden limit. Present tense, three lines at most (more only for security or a protocol). No dates, names, card numbers or history: what changed goes in the commit message and your report to Destin. Prefer a test or a clearer name. Update the existing comment; never stack a second.
+
+Check cross-cutting consequences and desktop/Android parity after IPC changes.
 
 Never invent an error cause. Use `<ErrorState>` (`components/ui/states.tsx`), which draws the design guide's red-tinted notice box with its buttons inside at the right: specific accurate detail + Try again for recoverable failures; general non-committal errors with Report bug and Diagnose for unknown causes. See `docs/error-message-standards.md`.
 
 ## Workspace Setup
 
-`node scripts/workspace-start.mjs --session <stable-key> [repo…]` creates/resumes the workspace and requested component worktrees. Reuse the session key. Read `docs/workspace-start.md` for recovery and options.
+Startup is the `workspace-start` command above; reuse the session key. Recovery and options: `docs/workspace-start.md`.
 
 `bash setup.sh` is installation/explicit maintenance, not session startup. Shared-checkout commits are guarded; work from isolated branches. Leave shared leftover copies alone—workspace sync owns reconciliation. Details: `docs/workspace-workflows.md` → Workspace Setup.
 
@@ -145,7 +147,7 @@ The latest `docs/audits/` report records unresolved residue; CI also runs mechan
 
 ## Where Knowledge Lives
 
-Prefer **a pinning test > an ast-grep rule > a WHY comment > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
+Prefer **a pinning test > a clearer name or type > a short comment the code needs > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
 
 | Knowledge | Home |
 |---|---|
@@ -161,14 +163,10 @@ When work merges, archive its lifecycle docs and close its card with `node scrip
 
 ## Subsystem References (read on demand — NOT auto-loaded)
 
-Native path-scoped rule injection exists and is separate from command hooks. In the inspected implementation it delivers rules after a tool step; **read relevant rules before the first edit**, rather than relying on that timing. A named skill, rule or hook is not proof it was loaded or executed in this session.
+Path rules arrive only after a tool step, so **read relevant rules before the first edit**. A named skill, rule or hook is not proof it was loaded or executed in this session.
 
 | Reference | Read when… |
 |---|---|
-| `docs/MAP.md` | locating subsystem code, rules, tests, screens or state |
 | `docs/workspace-workflows.md` | needing detailed development, shipping, verification or close-out recipes |
-| `docs/PITFALLS.md` | making non-trivial changes |
 | `docs/code-intelligence.md` | choosing search/verdict tools or adding ast-grep rules |
 | `docs/build-and-release.md` | building or releasing |
-| `docs/error-message-standards.md` | writing user-facing errors |
-| `docs/local-dev.md` | running a dev instance |

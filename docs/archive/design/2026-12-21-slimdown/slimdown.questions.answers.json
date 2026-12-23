@@ -1,0 +1,88 @@
+{
+ "deck": "slimdown-questions",
+ "started": "2026-12-21T22:43:52.766Z",
+ "submitted": "2026-12-21T22:52:05Z",
+ "cur": 2,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1797893253155,
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "all-now",
+   "t": 1797893253155,
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1797893253155,
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "note": "i honestly think, at this point, i kinda want to completely rebuild our permissions classifiers for native sessions anyway? this should be a card with your findings. i want to make our \"full auto\" mode much smarter and closer to something like claude code's auto mode or other similar alternatives from opencode/hermes/pi/etc. want to simplify as much as possible and make our auto classifier better reflect industry standards.",
+   "t": 1797893253155,
+   "v": "picks",
+   "picks": [
+    "home",
+    "reports"
+   ],
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1797893441529,
+   "note": "basically anything tailored to pre-1.3.3 users can be removed. nobody was using the app aside from me and 1 friend before that point.",
+   "seconds": 63,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "picks",
+   "t": 1797893441529,
+   "note": "for a and b, i want u to check and see how this overlaps with ongoing marketplace/pages sessions and active work. ",
+   "picks": [
+    "rounds",
+    "luna",
+    "theme-options"
+   ],
+   "seconds": 63,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "pick",
+   "t": 1797893441529,
+   "note": "i'm kinda confused here, because i thought i had been pretty explicit about this NOT being a part of the app on multiple occasions across many sessions. also i know for a fact the website demo doesnt use my exact home data.",
+   "pick": "move",
+   "seconds": 63,
+   "theme": "youcoded"
+  },
+  "Q-6": {
+   "note": "for a, i feel like we should just stop this from happening in the first place instead of making it visible?",
+   "t": 1797893524946,
+   "v": "picks",
+   "picks": [
+    "buddy-shot",
+    "memory",
+    "warnings",
+    "copy",
+    "damaged",
+    "page-save"
+   ],
+   "seconds": 83,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T22:21:14Z",
+  "branch": "session/codebase-slimdown",
+  "commit": "44f63e5b4026fec5eefdd48cc582243e6e3f189b",
+  "spec_sha256": "94844a2d38293ca40269e5a298ddc67380d084990fe2dfe36ba7f643573a5cf7",
+  "spec_dirty": true
+ }
+}

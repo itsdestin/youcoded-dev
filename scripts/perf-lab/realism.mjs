@@ -106,8 +106,7 @@ export function prepareDev(checkout, ref = null) {
     if (ref) {
       // A specific commit has no matching built main-process JS in the checkout: compile it here (what `npm run dev:main` does, minus the network fetch).
       const run = (cmd, args) => execFileSync(cmd, args, { cwd: desk, stdio: 'ignore', timeout: 600000 });
-      run(process.execPath, ['scripts/generate-preload-channels.mjs']);
-      run(join(desk, 'node_modules', '.bin', 'tsc'), ['-p', 'tsconfig.json']);
+      run('npm', ['run', 'build:main']);
       cpSync(join(desk, 'src/main/pty-worker.js'), join(desk, 'dist/main/pty-worker.js'));
     } else execFileSync('cp', ['-a', '--reflink=always', join(checkout, 'desktop', 'dist'), join(desk, 'dist')]);
   }

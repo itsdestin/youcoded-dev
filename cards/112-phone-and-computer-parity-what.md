@@ -12,16 +12,18 @@ area: Devices & sync
 side: both
 platform: Phone and web
 vision: sync.follow.remote, everywhere.platforms.web
-work: session/112-remote-parity
+work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Phones now share the computer's engine via the Android rebuild (#604, #625). Phone remote access was made faster and steadier (#688, 2026-10-23). Phone attach-file button works (uploads land on the computer). Game lobby channels are bridged to phones (needs a real-phone check).
-Next: Destin decides whether a phone may change provider keys. Destin decides whether slow buttons for a busy chat, question answers and Esc stop are acceptable. Decide if editing files from a phone is wanted. Real-phone pass to confirm the lobby and speed.
-Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
+Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891)
+Next: Office editing from a phone (read session/polish-campaign's Office and file-save changes first), then the assistant's browser, then voice (needs #115)
+Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
 Chats
+- 2026-12-23 session/112-office-on-phone: chat started
+- 2026-12-23 session/112-settings-folder-check: chat started
 - 2026-12-22 session/112-remote-parity: chat started
 
 From the old roadmap (remote-access › one-core, status confirmed, seen on remote, last checked 2026-09-11)

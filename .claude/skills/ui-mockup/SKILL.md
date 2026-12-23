@@ -157,7 +157,7 @@ Decisions must not live only in chat — and the deck answers ARE the record (th
 5. File a card for anything left over that is
    real work rather than a question for the next round (idea-intake skill,
    `node scripts/cards.mjs new`), and follow the workspace knowledge rules (pinning test >
-   ast-grep rule > WHY comment > path-scoped rule) for anything durable.
+   clearer name or type > short comment > path-scoped rule) for anything durable.
 6. At the end: the After build pages; `review-cards.py walkthrough-check` and `bash scripts/close-out.sh <branch>`
    report whether it is finished. Merge only on Destin's word.
 

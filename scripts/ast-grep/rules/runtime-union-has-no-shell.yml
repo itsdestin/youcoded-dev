@@ -6,14 +6,6 @@ message: >-
   new-session forms type their runtime state by it, which is what makes a
   shell runtime unrepresentable there — shell sessions come only from
   "Run in terminal".
-note: |
-  Invariant source: tests/shell-session-renderer.test.ts (Plan B, 2026-09-16;
-  the RuntimeBinding.tsx half of "the form derives its runtime from a MODEL
-  choice, which a shell has none of"). The retired case asserted the file's
-  text contains `export type Runtime = 'claude' | 'native';` (Antigravity joined the union in slice 2b of the agy provider); matched here
-  structurally (whitespace-insensitive, same members in the same order; a
-  comment mention no longer counts). Companion:
-  session-strip-runtime-never-shell (the SessionStrip.tsx half).
 files:
   - "**/src/renderer/components/RuntimeBinding.tsx"
   - "**/fixtures/runtime-union-has-no-shell.tsx"

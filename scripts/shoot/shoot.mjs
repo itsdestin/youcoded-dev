@@ -125,8 +125,7 @@ async function side(checkout, outDir, pick, which = null) {
     } finally { probe.close(); }
     if (!screens) return { missingList: true, results: [], server };
     const picked = pick(screens);
-    // A state marked `newIn: 'after'` is skipped on the before side (driver.mjs splitForSide).
-    const { take: chosen, skip } = splitForSide(picked, which);
+    const { take: chosen, skip } = splitForSide(picked, which, opt.beforeFiles.length > 0);
     for (const s of skip) log(`skipped on the ${which} side: ${s.name} (new in the after side)`);
     if (opt.list) return { screens, results: [], server };
     if (!chosen.length) return { screens, results: [], server, empty: !skip.length };
