@@ -1487,7 +1487,8 @@
       "Easy to miss. Only small words say “Tap to get”."
      ]
     }
-   ]
+   ],
+   "resolved": "You picked “In the picture”. It is redrawn tighter below."
   },
   {
    "id": "Q-41",
@@ -1503,7 +1504,8 @@
    "picture": "images-bigfiles/deck-opened.png",
    "shows": "proposed",
    "yes": "Looks right",
-   "no": "Change something"
+   "no": "Change something",
+   "resolved": "Redrawn as two choices below."
   },
   {
    "id": "Q-42",
@@ -1519,7 +1521,8 @@
    "picture": "images-bigfiles/deck-stuck.png",
    "shows": "proposed",
    "yes": "Looks right",
-   "no": "Change something"
+   "no": "Change something",
+   "resolved": "Approved: one short line under the name."
   },
   {
    "id": "Q-43",
@@ -1558,7 +1561,8 @@
       "No total anywhere."
      ]
     }
-   ]
+   ],
+   "resolved": "No total anywhere."
   },
   {
    "id": "Q-44",
@@ -1566,7 +1570,8 @@
    "surface": "Project files",
    "path": "Big files on a phone",
    "headline": "Our words: “Not enough room”, and “Tap to get” (only for “Under the name”). Click to rewrite.",
-   "screen": "images-bigfiles/words/tap-to-get.html"
+   "screen": "images-bigfiles/words/tap-to-get.html",
+   "resolved": "Words accepted."
   },
   {
    "id": "Q-45",
@@ -1574,7 +1579,8 @@
    "surface": "Project files",
    "path": "Big files on a phone",
    "headline": "The two waiting sentences. Click any words to rewrite them.",
-   "screen": "images-bigfiles/words/waiting.html"
+   "screen": "images-bigfiles/words/waiting.html",
+   "resolved": "Words accepted."
   },
   {
    "id": "Q-46",
@@ -1582,7 +1588,8 @@
    "surface": "Project files",
    "path": "Big files on a phone",
    "headline": "Our line: “1.8 GB not on this phone”. Click it to rewrite.",
-   "screen": "images-bigfiles/words/total.html"
+   "screen": "images-bigfiles/words/total.html",
+   "resolved": "The total line is gone."
   },
   {
    "id": "L-9",
@@ -1616,6 +1623,186 @@
      "call": "Computers get everything by themselves",
      "why": "Nothing to tap there."
     }
+   ],
+   "resolved": "All five stand."
+  },
+  {
+   "id": "P-14",
+   "page": "Big files, redrawn",
+   "stage": "design",
+   "intro": "One round button downloads a file and stops it. Phone first, computer below."
+  },
+  {
+   "id": "Q-47",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "A file that isn’t on this device",
+   "visual": true,
+   "today": "Not built. No file has a look for this yet.",
+   "problem": "You need to spot it and get it.",
+   "proposal": "One round button in the same place everywhere, with the size beside or under it. A computer shows this only after you stop a download.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/phone-not-here.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-48",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "The same file, downloading",
+   "visual": true,
+   "today": "Not built. The app’s only ring is on voice downloads, and it has no stop.",
+   "problem": "You need to see it coming, and stop it.",
+   "proposal": "The button becomes a ring with stop inside. Nothing else moves.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/phone-downloading.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-53",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Both, on a computer",
+   "visual": true,
+   "today": "Not built.",
+   "problem": "The same file has to read the same on a wide screen.",
+   "proposal": "The same button, at the end of the row or in the middle of the card.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/computer.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-49",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Opening a file that isn’t here",
+   "visual": true,
+   "today": "Not built.",
+   "problem": "A file that isn’t here has nothing to show.",
+   "proposal": "Either stay where you are, or open the usual file screen.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "stay",
+     "label": "No extra screen",
+     "picture": "images-bigfiles-3/open-A.png",
+     "shows": "proposed",
+     "pros": [
+      "You never leave what you were reading.",
+      "A short message says why when it can’t come."
+     ],
+     "cons": [
+      "The message goes away after a few seconds."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "viewer",
+     "label": "The usual file screen",
+     "picture": "images-bigfiles-3/open-B.png",
+     "shows": "proposed",
+     "pros": [
+      "The reason stays on screen."
+     ],
+     "cons": [
+      "A nearly empty screen, and one more step to close it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-50",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "The box behind “Synced”",
+   "visual": true,
+   "today": "A box that repeats the status, explains it, and has two wide buttons.",
+   "problem": "You said these boxes don’t match the app.",
+   "proposal": "The app’s small menu.",
+   "checked": "Read in the app code on 2026-12-23; the new one is a rough build.",
+   "variants": [
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-bigfiles-3/synced-today.png",
+     "shows": "today",
+     "pros": [
+      "Says what syncing does."
+     ],
+     "cons": [
+      "Says “Synced” twice. Unlike the app’s other menus."
+     ]
+    },
+    {
+     "id": "menu",
+     "label": "The small menu",
+     "picture": "images-bigfiles-3/synced-new.png",
+     "shows": "proposed",
+     "pros": [
+      "Two choices and nothing else."
+     ],
+     "cons": [
+      "Nothing explains what syncing does."
+     ],
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "Q-51",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "That menu after “Stop syncing”, when sync fails, and when it is off",
+   "visual": true,
+   "today": "The same box as above, with other words; the last check before stopping sits on the project card.",
+   "problem": "These need their sentence in a small menu too.",
+   "proposal": "The same small menu, with the app’s existing sentences.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/synced-states.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-52",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Our two sentences. Click any words to rewrite them.",
+   "screen": "images-bigfiles-3/words/say.html"
+  },
+  {
+   "id": "L-11",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Two smaller things. Change any.",
+   "calls": [
+    {
+     "id": "video",
+     "call": "A video says “Video”, with a film icon",
+     "why": "Today it says “Code”.",
+     "visual": true,
+     "picture": "images-bigfiles-3/video.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "wait",
+     "call": "Copy path and comments wait until the file is here",
+     "why": "With no extra screen, there is nowhere to reach them."
+    }
    ]
   }
  ],
@@ -1626,5 +1813,8 @@
   "Q-33": "Rejected with the not-syncing screens.",
   "L-5": "Rejected with the not-syncing screens.",
   "L-10": "Antigravity is left out; phones running these chats is its own card."
+ },
+ "notes_handled": {
+  "P-13": "The pictures and boxes are redrawn on the next page."
  }
 }
