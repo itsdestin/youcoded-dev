@@ -804,7 +804,7 @@
      "the words"
     ]
    },
-   "resolved": "Built as a window with the names, saying “paired”. See the row below."
+   "resolved": "Built as a window with the names, saying “paired”. See the card below."
   },
   {
    "id": "L-2",
@@ -839,34 +839,49 @@
    "resolved": "Your wording is in, with 90 days, which is what the app uses. The other three rows stand."
   },
   {
-   "id": "L-6",
+   "id": "Q-22",
    "words": true,
+   "visual": true,
    "surface": "Devices and chats",
    "path": "New screens",
-   "headline": "Your words, built in.",
-   "calls": [
-    {
-     "id": "pair",
-     "call": "Pairing: your words, on both screens",
-     "why": "I added “the other device” only if the app cannot name it. Making it send the name is still to build.",
-     "visual": true,
-     "picture": "images-simplify/r4-pair.png"
-    },
-    {
-     "id": "paired",
-     "call": "A device that follows shows this window",
-     "why": "Title and first sentence are mine. “Done” closes it.",
-     "visual": true,
-     "picture": "images-simplify/r4-paired.png"
-    },
-    {
-     "id": "away",
-     "call": "Away more than 90 days: your wording",
-     "why": "I added “This phone was” or “This computer was” to start the sentence. The app cannot yet tell this case apart; still to build.",
-     "visual": true,
-     "picture": "images-simplify/r4-away.png"
-    }
-   ]
+   "headline": "Does the pairing screen look right?",
+   "today": "The screens show a number. Nothing says who ends up together.",
+   "problem": "You could bring in a device you forgot about.",
+   "proposal": "Your words, on both screens. The joining device can’t name the other one yet; sending that name is still to build.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-pair.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-23",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the “paired” window look right?",
+   "today": "A device you never touched changes without saying so.",
+   "problem": "You should know which devices it now shares with.",
+   "proposal": "A window with the names. The title, first sentence and “Done” are my words.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-paired.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-24",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the 90-day message look right?",
+   "today": "It only says the device was unpaired.",
+   "problem": "You can’t tell why, or what you still have.",
+   "proposal": "Your wording with 90 days. I added “This computer was” or “This phone was”. Telling this case apart is still to build.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-away.png",
+   "yes": "Looks right",
+   "no": "Change something"
   },
   {
    "id": "P-12",
@@ -965,30 +980,37 @@
      "the switch and its words"
     ]
    },
-   "resolved": "Rewritten: a plain name and one line. See the row below."
+   "resolved": "Rewritten: a plain name and one line. See the card below."
   },
   {
-   "id": "L-7",
+   "id": "Q-25",
    "words": true,
+   "visual": true,
    "surface": "Devices and chats",
    "path": "New screens",
-   "headline": "Change anything you like.",
-   "calls": [
-    {
-     "id": "cache",
-     "call": "Cloud caching: under your devices",
-     "why": "On a computer you scroll to reach it. Turning it off leaves what is already waiting until it is delivered or expires.",
-     "visual": true,
-     "picture": "images-simplify/r4-devices.png"
-    },
-    {
-     "id": "old",
-     "call": "“Save old chats in full”",
-     "why": "Under This device, computers only, on for the super-host and off elsewhere. 10 GB was measured on your computer.",
-     "visual": true,
-     "picture": "images-simplify/r4-devices.png"
-    }
-   ]
+   "headline": "Do the two new switches look right?",
+   "today": "Neither switch exists.",
+   "problem": "You asked to turn off the server, and to choose who keeps old chats.",
+   "proposal": "Both under Devices; more about caching sits behind the (i). Old chats: computers only, about 10 GB.",
+   "checked": "Read in the app code; 10 GB measured on your computer on 2026-12-22.",
+   "picture": "images-simplify/r4-devices.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-32",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the (i) by cloud caching say enough?",
+   "today": "Nothing says what turning it off does to waiting messages.",
+   "problem": "You might think they are deleted at once.",
+   "proposal": "One note behind the (i).",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-tip.png",
+   "yes": "Looks right",
+   "no": "Change something"
   },
   {
    "id": "P-13",
@@ -1041,7 +1063,52 @@
      "the words"
     ]
    },
-   "resolved": "Redrawn: the app fixes or offers the fix where it can. See the rows below."
+   "resolved": "Redrawn: the app fixes or offers the fix where it can. See the cards below."
+  },
+  {
+   "id": "Q-26",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Claude is signed out after a move. Right?",
+   "today": "The app sends the chat back by itself.",
+   "problem": "You asked for a way to fix it where you are.",
+   "proposal": "The chat stays, with Sign in and Send back to Laptop. After signing in, it starts by itself.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-fail-signin.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-27",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "The chat is still downloading. Right?",
+   "today": "The move says to try again in a moment.",
+   "problem": "You have to keep trying.",
+   "proposal": "Nothing to press. It starts by itself when the download ends.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-fail-arriving.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-28",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "The cause is unknown. Right?",
+   "today": "The app sends the chat back by itself.",
+   "problem": "You don’t see what happened.",
+   "proposal": "The chat stays, with Try again and Send back to Laptop. An out-of-date Claude Code lands here too.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-fail-unknown.png",
+   "yes": "Looks right",
+   "no": "Change something"
   },
   {
    "id": "Q-18",
@@ -1052,9 +1119,21 @@
    "headline": "Which button should open a chat’s second version?",
    "today": "A second version is kept, with no way to see it.",
    "problem": "You need to find it without reading a sentence on every chat.",
-   "proposal": "A small button on that chat in Resume. It opens a popup with one sentence and “Read it”.",
+   "proposal": "A small button on that chat in Resume. It opens a popup saying what happened, with “Read it”.",
    "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
    "options": [
+    {
+     "id": "icon",
+     "label": "Corner icon",
+     "picture": "images-simplify/r4-ver-icon.png",
+     "pros": [
+      "Exactly where you marked. The card stays the same height."
+     ],
+     "cons": [
+      "An icon alone may not say what it is; a computer names it on hover."
+     ],
+     "recommended": true
+    },
     {
      "id": "words",
      "label": "“2 versions”",
@@ -1063,19 +1142,7 @@
       "Says what it is, on a phone too."
      ],
      "cons": [
-      "That one chat’s card is a little taller."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "icon",
-     "label": "Corner icon",
-     "picture": "images-simplify/r4-ver-icon.png",
-     "pros": [
-      "Sits with the tag and tick buttons, where you marked."
-     ],
-     "cons": [
-      "An icon alone may not say “second version”, above all on a phone."
+      "That chat’s card is a little taller."
      ]
     }
    ],
@@ -1113,33 +1180,42 @@
    ]
   },
   {
+   "id": "Q-29",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the second-version popup look right?",
+   "today": "Nothing tells you the other version exists.",
+   "problem": "You need to know which device and when.",
+   "proposal": "Says where you continued and whose messages were set aside. Sending the date to the screen is still to build.",
+   "checked": "Read in the app code on 2026-12-22: the app knows the device’s name and each message’s time.",
+   "picture": "images-simplify/r4-ver-pop.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-30",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does reading the second version look right?",
+   "today": "You cannot read it.",
+   "problem": "It may hold something you want.",
+   "proposal": "Read only, closed with the ✕.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-ver-read.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
    "id": "L-8",
    "words": true,
    "surface": "Devices and chats",
    "path": "New screens",
-   "headline": "What happens for each reason a moved chat won’t start.",
+   "headline": "The other reasons a moved chat won’t start.",
    "calls": [
-    {
-     "id": "signin",
-     "call": "Claude signed out: a Sign in button",
-     "why": "After you sign in, the chat starts by itself. The app also checks this before moving.",
-     "visual": true,
-     "picture": "images-simplify/r4-fail-signin.png"
-    },
-    {
-     "id": "arriving",
-     "call": "Chat still downloading: nothing to press",
-     "why": "It starts by itself when the download ends.",
-     "visual": true,
-     "picture": "images-simplify/r4-fail-arriving.png"
-    },
-    {
-     "id": "unknown",
-     "call": "Cause unknown: Try again or Send back",
-     "why": "Also covers an out-of-date Claude Code, which the app can’t detect. Today the app sends the chat back by itself instead.",
-     "visual": true,
-     "picture": "images-simplify/r4-fail-unknown.png"
-    },
     {
      "id": "install",
      "call": "Claude Code missing: an Install button",
@@ -1181,18 +1257,9 @@
      "why": "Claude shows its own message in the chat. The app adds nothing."
     },
     {
-     "id": "popup",
-     "call": "The second-version popup, then the chat, read only",
-     "why": "Closes with the ✕.",
-     "visual": true,
-     "picture": "images-simplify/r4-ver-pop.png"
-    },
-    {
-     "id": "read",
-     "call": "After “Read it”",
-     "why": "You cannot type in it.",
-     "visual": true,
-     "picture": "images-simplify/r4-ver-read.png"
+     "id": "fallback",
+     "call": "If the device or date isn’t known",
+     "why": "The popup says only: “This chat went two different ways. The other version is kept.”"
     }
    ]
   },
@@ -1248,7 +1315,7 @@
    },
    "picture": "images-simplify/sync-today.png",
    "caption": "Today",
-   "resolved": "Rewritten short, with only the two folder paths bold. See the row below."
+   "resolved": "Rewritten short, with only the two folder paths bold. See the card below."
   },
   {
    "id": "L-4",
@@ -1275,23 +1342,22 @@
      "why": "A phone downloads it when you open the chat."
     }
    ],
-   "resolved": "The “stays on one device” line is gone. Antigravity syncing is being planned separately. The other two rows stand."
+   "resolved": "The “stays on one device” line is gone. Antigravity chats will sync; see the last page. The other two rows stand."
   },
   {
-   "id": "L-9",
+   "id": "Q-31",
    "words": true,
+   "visual": true,
    "surface": "Devices and chats",
    "path": "New screens",
-   "headline": "Change anything you like.",
-   "calls": [
-    {
-     "id": "move",
-     "call": "Move files window: rewritten",
-     "why": "Only the two folder paths are bold. The line about Sync being off is gone for paired devices.",
-     "visual": true,
-     "picture": "images-simplify/r4-move.png"
-    }
-   ]
+   "headline": "Does the move window look right?",
+   "today": "It says Sync is off, even with paired devices.",
+   "problem": "That is wrong for you, and hard to read.",
+   "proposal": "Short, with only the two folder paths bold.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-move.png",
+   "yes": "Looks right",
+   "no": "Change something"
   },
   {
    "id": "P-15",
@@ -1394,19 +1460,27 @@
    }
   },
   {
+   "id": "Q-33",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Do these project buttons look right?",
+   "today": "A stuck file leaves no sign on the project.",
+   "problem": "You would not know to look.",
+   "proposal": "“Needs you” with an amber dot, and a button for what stays here. Both open the list.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-ns-project.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
    "id": "L-5",
    "words": true,
    "surface": "Sync",
    "path": "New screens",
    "headline": "Change these if you like.",
    "calls": [
-    {
-     "id": "mark",
-     "call": "A project shows two small buttons when something is stuck",
-     "why": "“Needs you” in amber, and a plain one for what stays here. Each opens the list. Green “Synced” stays.",
-     "visual": true,
-     "picture": "images-simplify/r4-ns-project.png"
-    },
     {
      "id": "title",
      "call": "Backup & sync says “Some things need you”, in amber",
@@ -1415,7 +1489,7 @@
     {
      "id": "needs",
      "call": "What counts as “Needs you”",
-     "why": "Too large, no room, folder missing, sync stopped, a big deletion on hold, an unsafe update refused, histories that don’t match."
+     "why": "Over 50 MB, no room, folder missing, sync stopped, a big deletion on hold, an unsafe update refused, histories that don’t match."
     },
     {
      "id": "quiet",
@@ -1425,7 +1499,7 @@
     {
      "id": "buttons",
      "call": "Buttons only where they work",
-     "why": "Open folder (not on a phone), Set up again, Try again. Otherwise none."
+     "why": "Open folder (computers), Set up again, Try again. A phone says to fix large files on the computer that has them."
     },
     {
      "id": "why",
@@ -1441,6 +1515,51 @@
      "id": "remote",
      "call": "The list also shows in a remote browser",
      "why": "Today it shows only in the computer’s own window."
+    }
+   ]
+  },
+  {
+   "id": "P-16",
+   "page": "Antigravity chats",
+   "stage": "design",
+   "intro": "They will sync and move like other chats."
+  },
+  {
+   "id": "L-10",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Antigravity",
+   "headline": "Antigravity chats, as built.",
+   "calls": [
+    {
+     "id": "phones",
+     "call": "Phones take part but can’t run these chats",
+     "why": "A phone reads, types, approves and moves them between computers."
+    },
+    {
+     "id": "pictures",
+     "call": "Pictures you attached don’t show on other devices",
+     "why": "Only the typed words travel. Files inside a project arrive with the project."
+    },
+    {
+     "id": "memory",
+     "call": "After a move the AI gets about the last 70 pages",
+     "why": "Today it gets about 20. 70 only if a real test allows it."
+    },
+    {
+     "id": "notice",
+     "call": "The Google notice is accepted on the receiving device",
+     "why": "Once, on that computer, before it can run the chat."
+    },
+    {
+     "id": "project",
+     "call": "The project must be copied there first",
+     "why": "There is no chat-without-files choice for these chats."
+    },
+    {
+     "id": "backup",
+     "call": "The old GitHub sync and daily backup still leave them out",
+     "why": "They travel only between your paired devices."
     }
    ]
   }
