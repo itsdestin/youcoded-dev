@@ -310,3 +310,10 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Large files on a phone** (over about 10 MB): downloaded when tapped, not by themselves; computers download them automatically. ("1. ok" to the recommendation.)
 - **Second version, his words:** "i think it should just have a resume conversation button that basically just creates a new conversation with (version 2) appended to the name and removes it from hte "versions" list on version 1. bascially turns them into two entirely separate conversations. also a delte/discard button for the second version to it stops cluttering the list of buttons would be nice". REPLACES the proposed "make this the main one" button; versions never swap places.
 - **"Continue this chat here?" popup: wording approved** ("3. ok"): title "Continue this chat here?"; removed device: "The device this chat ran on was removed. Continuing here moves the chat to this device."; two devices at once: "This chat was continued on two devices at once. Continuing here moves it to this device, and anything different on another device stays as a second version." Buttons Continue here, Cancel.
+
+### Round 6 (answered 2026-12-23, 12:40 am; ids are the deck's)
+- **Approved as drawn:** the popup with one second version [Q-34]; the read view with Delete and Resume conversation at the bottom [Q-36].
+- **Several versions, words accepted unchanged** [Q-35]: title "Other versions"; "Copies of this conversation were continued differently on other devices. You may read the outdated copies here."
+- **Delete window, words accepted unchanged** [Q-37]: title "Delete this version?"; "It will be deleted from all of your devices. This can't be undone. The original conversation isn't affected."
+- **His popup sentence stays** ("You may read the outdated copy here."). [Q-38 "keep"]
+- **"Save old chats in full" shows the person's real figure** instead of "about 10 GB". [Q-39 "real"]

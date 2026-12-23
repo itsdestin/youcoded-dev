@@ -1,69 +1,55 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T04:55:41.016Z",
- "submitted": "2026-12-23T05:03:50Z",
+ "started": "2026-12-23T07:35:10.630Z",
+ "submitted": "2026-12-23T07:39:44Z",
  "cur": 0,
  "answers": {
-  "Q-25": {
-   "marks": [
-    {
-     "pic": "the picture",
-     "x": 3.9,
-     "y": 63.8,
-     "w": 38.5,
-     "h": 19.9,
-     "text": "Temporarily hold your encrypted messages on youcoded's server if any of your devices are offline, so they can catch up later. All content is deleted immediately upon confirmation of delivery to all devices."
-    }
-   ],
-   "v": "other",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
-  },
-  "Q-23": {
+  "Q-34": {
    "v": "yes",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
   },
-  "Q-27": {
+  "Q-36": {
    "v": "yes",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
   },
-  "Q-31": {
-   "v": "yes",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
-  },
-  "Q-29": {
-   "v": "yes",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
-  },
-  "Q-18": {
+  "Q-38": {
    "v": "pick",
-   "pick": "fork",
-   "t": 1798002230105,
-   "seconds": 23,
-   "theme": "youcoded"
+   "pick": "keep",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
   },
-  "Q-28": {
+  "Q-39": {
+   "v": "pick",
+   "pick": "real",
+   "t": 1798011583473,
+   "seconds": 46,
+   "theme": "golden-sunbreak"
+  },
+  "Q-35": {
    "v": "yes",
-   "t": 1798002230105,
-   "note": "buttons should be in same row as text. simplify to \"Chat failed\" on narrow screens",
-   "seconds": 23,
-   "theme": "youcoded"
+   "accepted": true,
+   "seconds": 46,
+   "theme": "golden-sunbreak",
+   "t": 1798011583473
+  },
+  "Q-37": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 46,
+   "theme": "golden-sunbreak",
+   "t": 1798011583473
   }
  },
  "built": {
-  "at": "2026-12-23T04:55:15Z",
+  "at": "2026-12-23T06:43:40Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "1667af23d77c58cf38e3707d8bef9a7f3dd6c5e7",
-  "spec_sha256": "f93612fc340cfdded76c10869d26fb9ac816f80bd69b96cc388a297ff1cd4e6c",
+  "commit": "a901a39dcf4ff4fc52cb3f78325ca219084597b4",
+  "spec_sha256": "bb8bf508430353e466839e7758d110621e3489b7b999fee243d8d56119a2648f",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -82,6 +68,12 @@
    "Q-11",
    "Q-5",
    "Q-12",
+   "Q-34",
+   "Q-35",
+   "Q-36",
+   "Q-37",
+   "Q-38",
+   "Q-39",
    "Q-25",
    "Q-23",
    "Q-27",

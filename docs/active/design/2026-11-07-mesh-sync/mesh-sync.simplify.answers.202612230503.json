@@ -1,0 +1,108 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-23T04:55:41.016Z",
+ "submitted": "2026-12-23T05:03:50Z",
+ "cur": 0,
+ "answers": {
+  "Q-25": {
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 3.9,
+     "y": 63.8,
+     "w": 38.5,
+     "h": 19.9,
+     "text": "Temporarily hold your encrypted messages on youcoded's server if any of your devices are offline, so they can catch up later. All content is deleted immediately upon confirmation of delivery to all devices."
+    }
+   ],
+   "v": "other",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-23": {
+   "v": "yes",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-27": {
+   "v": "yes",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-31": {
+   "v": "yes",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-29": {
+   "v": "yes",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-18": {
+   "v": "pick",
+   "pick": "fork",
+   "t": 1798002230105,
+   "seconds": 23,
+   "theme": "youcoded"
+  },
+  "Q-28": {
+   "v": "yes",
+   "t": 1798002230105,
+   "note": "buttons should be in same row as text. simplify to \"Chat failed\" on narrow screens",
+   "seconds": 23,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T04:55:15Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "1667af23d77c58cf38e3707d8bef9a7f3dd6c5e7",
+  "spec_sha256": "f93612fc340cfdded76c10869d26fb9ac816f80bd69b96cc388a297ff1cd4e6c",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12",
+   "Q-25",
+   "Q-23",
+   "Q-27",
+   "Q-31",
+   "Q-29",
+   "Q-18",
+   "Q-28",
+   "Q-13",
+   "Q-14",
+   "L-2",
+   "Q-22",
+   "Q-24",
+   "Q-15",
+   "Q-16",
+   "Q-17",
+   "Q-26",
+   "L-3",
+   "Q-30",
+   "L-8",
+   "Q-19",
+   "L-4"
+  ]
+ }
+}
