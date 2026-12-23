@@ -14,7 +14,7 @@ Source: a trial join by the triage session on 2026-12-22 (Mesh `af7bf24dc`; tria
 - Guards: base64 list (8 Mesh files need real reasons), provider branches, no direct "Show in folder" from chat parts, no unexplained fixed sleeps in tests.
 
 ## Being fixed in the Mesh now
-Automation runs syncing as chats; "@" in a watched chat; "not native means Claude Code" places.
+"Not native means Claude Code" places: done (byKind). Automation runs syncing as chats and "@" in a watched chat: neither feature exists on the Mesh base, so take both fixes from the trial branch at join time.
 
 ## Gaps a person could notice, to put to Destin before release
 - "Continue when my limit resets" is silently cancelled by a move.
