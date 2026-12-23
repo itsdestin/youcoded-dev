@@ -2366,8 +2366,8 @@
   },
   {
    "id": "P-a-pick",
-   "page": "Two looks to pick, one to check",
-   "intro": "All three are only about how it looks and reads.",
+   "page": "Your last picks, built",
+   "intro": "Every look is now settled. Nothing here needs a new choice.",
    "stage": "after"
   },
   {
@@ -2383,9 +2383,7 @@
    "late": "You asked whether it already worked this way.",
    "picture": "pictures/line3.png",
    "shows": "built",
-   "caption": "The same chat now: 12 steps, one card",
-   "reopened": "You picked what it got done, and asked why one reply showed as several cards.",
-   "reframed": "It answers your question, and shows the same chat after the fix."
+   "caption": "The same chat now: 12 steps, one card"
   },
   {
    "id": "A-titles",
@@ -2519,9 +2517,9 @@
    "proposal": "Three new ones. Each picture shows a blocked step on its own, then one inside a list.",
    "checked": "Read in the app’s code and photographed.",
    "late": "It belongs with the red card you just picked.",
-   "picture": "pictures/stop-A.png",
+   "picture": "pictures/built-stop.png",
    "shows": "built",
-   "caption": "Now, opened",
+   "caption": "Built, opened",
    "variants": [
     {
      "id": "redstep",
@@ -2566,7 +2564,7 @@
      "shows": "proposed"
     }
    ],
-   "reopened": "You chose none of the first three."
+   "resolved": "Built as drawn, also inside a helper’s card."
   },
   {
    "id": "A-long",
@@ -2579,9 +2577,9 @@
    "proposal": "Use the same list for any command with two or more parts. A command with one part keeps showing as it is.",
    "checked": "Read in the app’s code and photographed.",
    "late": "You said raw commands are a bad idea for people who don’t code.",
-   "picture": "pictures/built-list.png",
+   "picture": "pictures/built-long.png",
    "shows": "built",
-   "caption": "Built: a long command with no description",
+   "caption": "Built: the assistant’s title, then the steps",
    "variants": [
     {
      "id": "all",
@@ -2613,7 +2611,8 @@
      "picture": "pictures/long-B.png",
      "shows": "built"
     }
-   ]
+   ],
+   "resolved": "Built as drawn. A script of more than 60 parts, or one the app can’t split reliably, still shows as the command itself."
   },
   {
    "id": "P-a-got",
@@ -3153,9 +3152,100 @@
      "call": "In a list of choices, arrow keys moved the choice but not the outline around it.",
      "why": "Fixed: they move together, everywhere in the app.",
      "from": "2026-12-23-chat-cards-code-review.md#F20"
+    },
+    {
+     "id": "f21",
+     "call": "A comment inside a command could hide a real step from the list.",
+     "why": "Fixed: every step gets a line.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F21"
+    },
+    {
+     "id": "f22",
+     "call": "Inside a helper’s card, a blocked step didn’t say why.",
+     "why": "Fixed: the reason shows under its title there too.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F22"
+    },
+    {
+     "id": "f23",
+     "call": "The summary said “built the project” or “installed packages” when that had failed.",
+     "why": "Fixed: it now says “ran the build”, which is true either way, and “installed packages” only when it worked.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F23"
+    },
+    {
+     "id": "f24",
+     "call": "The summary could say “pushed” when nothing was pushed.",
+     "why": "Fixed: when a failure could be hidden, it needs proof from the output.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F24"
+    },
+    {
+     "id": "f25",
+     "call": "A move or copy didn’t say where the file was going.",
+     "why": "Fixed: it shows the whole place, such as “Move ~/Documents to /tmp/Documents”.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F25"
+    },
+    {
+     "id": "f26",
+     "call": "The question could name a push first and leave out a delete.",
+     "why": "Fixed: deletes come first, and up to two risky parts are named.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F26"
+    },
+    {
+     "id": "f27",
+     "call": "Only listing the tests was reported as running them.",
+     "why": "Fixed.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F27"
+    },
+    {
+     "id": "f28",
+     "call": "The summary could name the wrong place for a push.",
+     "why": "Fixed: it names one only when it’s certain.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F28"
+    },
+    {
+     "id": "f29",
+     "call": "“It all happens in this folder” showed even when a step reached outside it.",
+     "why": "Fixed: it then says “It starts in this folder”.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F29"
+    },
+    {
+     "id": "f30",
+     "call": "A comment inside a repeated step could still hide what that step does.",
+     "why": "Fixed. A second reading found this one and the five below.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F30"
+    },
+    {
+     "id": "f31",
+     "call": "A download, or the words “git push” in a message, could still pass as proof of a push.",
+     "why": "Fixed.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F31"
+    },
+    {
+     "id": "f32",
+     "call": "A very long file path was cut at the end, hiding where a file was going.",
+     "why": "Fixed: the middle is cut instead.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F32"
+    },
+    {
+     "id": "f33",
+     "call": "Some steps that leave the folder weren’t noticed.",
+     "why": "Fixed.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F33"
+    },
+    {
+     "id": "f34",
+     "call": "One kind of trial run was reported as a push.",
+     "why": "Fixed.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F34"
+    },
+    {
+     "id": "f35",
+     "call": "In a long list, a delete could be out of sight below a less serious step.",
+     "why": "Fixed: the list opens at the riskiest step.",
+     "from": "2026-12-23-chat-cards-code-review-2.md#F35"
     }
    ],
-   "list": "found-in-review"
+   "list": "found-in-review",
+   "reopened": "You accepted the first 20. The 15 after them are new."
   },
   {
    "id": "P-a-behind",
@@ -3288,7 +3378,7 @@
     {
      "id": "review",
      "call": "A fresh reviewer read the change.",
-     "why": "Two readings found 20 problems. 18 are fixed; two are explained under Found in review. The changes on this deck’s first pages came after.",
+     "why": "Four readings found 35 problems. 33 are fixed. The other two are explained under Found in review. Nobody has re-read the last six fixes; each was tested.",
      "result": "pass",
      "check": "code-review",
      "from": "W-checks/review"
@@ -3310,7 +3400,7 @@
     {
      "id": "real",
      "call": "Real requests in a separate test copy.",
-     "why": "Claude Code and YouCoded’s own assistant: trust, delete, edit, No with a note, questions and Always allow all did what they said. The later fixes were tried only with made-up requests.",
+     "why": "Claude Code and YouCoded’s own assistant: trust, delete, edit, No with a note, questions and Always allow all did what they said. Everything built since then was tried only with made-up requests.",
      "result": "pass",
      "from": "W-checks/real"
     },
@@ -3324,8 +3414,8 @@
     {
      "id": "full",
      "call": "The app’s full set of tests.",
-     "why": "The last full run passed except for one mistake in a test, now fixed. I’ll run it all again once these looks are settled. Android wasn’t built.",
-     "result": "unclear",
+     "why": "All of it passed: every test, every screen and every saved click-through. The cards haven’t been tried on an Android phone.",
+     "result": "pass",
      "from": "W-checks/full"
     },
     {
@@ -3357,6 +3447,52 @@
      "result": "todo"
     }
    ]
+  },
+  {
+   "id": "P-a-words",
+   "page": "The wording",
+   "intro": "These are the real cards. Click any words to retype them, or leave them as they are.",
+   "stage": "after"
+  },
+  {
+   "id": "A-w-long",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant asks to run a long command",
+   "headline": "A long command. The small text says the same thing twice; I’d end it after “wecoded-themes.”",
+   "screen": "words-long.html"
+  },
+  {
+   "id": "A-w-check",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Full auto",
+   "headline": "Full auto stopped to ask you",
+   "screen": "words-check.html"
+  },
+  {
+   "id": "A-w-blocked",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "After the assistant does something",
+   "headline": "A step Full auto blocked",
+   "screen": "words-blocked.html"
+  },
+  {
+   "id": "A-w-trust",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Claude Code starting up",
+   "headline": "Trust this folder",
+   "screen": "words-trust.html"
+  },
+  {
+   "id": "A-w-colors",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Claude Code starting up",
+   "headline": "Pick Claude Code’s colors",
+   "screen": "words-colors.html"
   }
  ],
  "not_the_app": "Other AI apps' own screens, for reference. The new YouCoded designs are real screenshots of cards built in the practice copy of the app.",

@@ -1,14 +1,39 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T21:28:34.713Z",
- "submitted": "2026-12-23T21:30:01Z",
+ "started": "2026-12-23T22:10:02.922Z",
+ "submitted": null,
  "cur": 0,
  "answers": {
   "A-steps": {
    "ok": {
     "read": true
    },
-   "t": 1798061314744
+   "t": 1798063802973
+  },
+  "A-review": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true,
+    "f14": true,
+    "f15": true,
+    "f16": true,
+    "f17": true,
+    "f18": true,
+    "f19": true,
+    "f20": true
+   },
+   "t": 1798063802973
   },
   "A-behind": {
    "ok": {
@@ -19,7 +44,7 @@
     "answer": true
    },
    "v": "yes",
-   "t": 1798061314744
+   "t": 1798063802973
   },
   "A-choices": {
    "ok": {
@@ -32,35 +57,15 @@
     "raw": true,
     "old": true
    },
-   "t": 1798061314744
-  },
-  "A-line": {
-   "v": "yes",
-   "t": 1798061399988,
-   "seconds": 17,
-   "theme": "youcoded"
-  },
-  "A-stop": {
-   "v": "pick",
-   "pick": "under",
-   "t": 1798061399988,
-   "seconds": 17,
-   "theme": "youcoded"
-  },
-  "A-long": {
-   "v": "pick",
-   "pick": "all",
-   "t": 1798061399988,
-   "seconds": 17,
-   "theme": "youcoded"
+   "t": 1798063802973
   }
  },
  "built": {
-  "at": "2026-12-23T21:24:18Z",
+  "at": "2026-12-23T22:10:02Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "8d592e6051ed46b6ce986b0b4fa6a4a4188449a8",
-  "spec_sha256": "cf9be7e8b95e333c312452cb44ac74d73937ce0f7f1a15326ecab4ae8ddbc92a",
-  "spec_dirty": false,
+  "commit": "22635f35bc7bf9ef7a8d9d3e0f2c33f5065186a9",
+  "spec_sha256": "46d69f6d852835542f5eb1f72bc6359040afe62a25c3692f37c42d17e6b2d8f4",
+  "spec_dirty": true,
   "ids": [
    "S-steps",
    "S-ask",
@@ -118,12 +123,39 @@
    "A-behind",
    "A-choices",
    "A-checks",
-   "A-left"
+   "A-left",
+   "A-w-long",
+   "A-w-check",
+   "A-w-blocked",
+   "A-w-trust",
+   "A-w-colors"
   ]
  },
  "carried": {
   "A-steps": [
    "read"
+  ],
+  "A-review": [
+   "f1",
+   "f2",
+   "f3",
+   "f4",
+   "f5",
+   "f6",
+   "f7",
+   "f8",
+   "f9",
+   "f10",
+   "f11",
+   "f12",
+   "f13",
+   "f14",
+   "f15",
+   "f16",
+   "f17",
+   "f18",
+   "f19",
+   "f20"
   ],
   "A-behind": [
    "safe",
