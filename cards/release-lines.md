@@ -228,3 +228,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#886 fixes | A window whose drag gets stuck frees itself, and a free local model can be used in your very first chat.
 - youcoded#886 fixes | Damaged settings files are kept and you are told, page saves are not refused, and Projects lists every chat.
 - youcoded#886 fixes | On phones, opened files and past chats no longer sit under the header; star reviews and share links are gone.
+- youcoded#890 behind | Nothing visible.
