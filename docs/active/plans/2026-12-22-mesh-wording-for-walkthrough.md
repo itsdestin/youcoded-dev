@@ -114,3 +114,12 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 5. Sign Antigravity out on B and try to move there: it should refuse with the reason, and the chat stays on A.
 6. Move a long chat and watch how much of the Antigravity plan limit it uses (not measured).
 7. Start a long-running command in a chat, then move it: the command should stop on the old computer (unproven).
+
+## Added Dec 23, from the two-computer run (for the next deck round)
+
+- **A project that keeps failing to save on this computer shows nothing** (only the log). Needs a visible state and words on the project's row; Destin writes or approves them.
+- **Delete this version:** the approved window says "It will be deleted from all of your devices." Not reached: GitHub backup history of the older sync, Google's own memory of an Antigravity chat on that computer, a chat file with a part the app can't read. Ask whether the words change.
+- **A deleted version that comes back** because newer words were written in it on another device: nothing says why. Same for a tab that closes because its version was deleted.
+- **Unsent message on the computer that continued the chat** says "Queued" with "Interrupt and Send Now" though it never sends by itself (Q-59 on the present deck).
+- **A chat that couldn't start on the other computer:** the sender's tab stays readable but is not live until Try again there.
+- **Move to a device that lacks the chat's model** is refused with the existing sentence; no model choice from there.
