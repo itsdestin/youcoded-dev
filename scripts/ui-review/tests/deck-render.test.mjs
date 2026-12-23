@@ -919,7 +919,7 @@ test('the try-it slide opens the dev window from a button, and the server builds
     // Pressing it again does not start a second one on the same profile.
     await c.evaluate("(()=>{const b=document.querySelector('.opendev');b.disabled=false;b.click();})()");
     await sleep(600);
-    assert.match(await c.evaluate("document.querySelector('.card.dev .devnote').textContent"), /still running|separate window/);
+    assert.match(await c.evaluate("document.querySelector('.card.dev .devnote').textContent"), /already started this window/);
     assert.deepEqual(c.errors, []);
   } finally { c.close(); srv.kill(); }
 });
