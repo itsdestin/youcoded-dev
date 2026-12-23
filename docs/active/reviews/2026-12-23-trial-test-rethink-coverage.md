@@ -5,6 +5,8 @@ status: active
 
 Read only; no tests were run. Compared campaign f88e23777, rethink c34146ae3 and base dfd6f62c2 with the trial. Test paths are under `desktop/` in the trial; product paths under `desktop/src/`.
 
+**Outcome.** Sections A, B and C are restored or confirmed covered in app commit 2e4d0a911 (`session/test-suite-rethink-restore`), and the 257 files under "Not covered" have since been traced. See `2026-12-23-trial-test-rethink-dropped.md`.
+
 **Method.** The campaign added 6,918 test titles; 6,677 are in the trial under the same name. The other 241 were traced by reading: 226 covered, 11 partly covered, 1 lost, 3 styling only. All 549 shortened assertion pairs and all of DROPPED.md were read too. Items marked (checked) were confirmed a second time.
 
 **Not covered.** 257 deleted test files that the campaign had changed are not named in DROPPED.md. Those with a missing title were read; for the rest only their added titles were compared, so a changed assertion inside a test that kept its title could still be missing. Two-sided edits to kept files were not compared line by line.
