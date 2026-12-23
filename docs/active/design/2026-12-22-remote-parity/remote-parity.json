@@ -43,11 +43,6 @@
      "id": "folders",
      "call": "Choosing a project folder shows only the computer",
      "why": "Projects always live there."
-    },
-    {
-     "id": "picks",
-     "call": "The paperclip opens a small menu, folders show as a list, and choosing a project folder uses the same window",
-     "why": "Your picks in chat, tried on your phone."
     }
    ]
   },
@@ -97,7 +92,12 @@
       "The This device tab is really a button that opens another window."
      ]
     }
-   ]
+   ],
+   "answered": {
+    "round": "chat, 2026-12-22",
+    "answer": "Small menu first: \"okay\"",
+    "notes": []
+   }
   },
   {
    "id": "Q-layout",
@@ -140,7 +140,12 @@
       "Previews take time to arrive on a slow connection."
      ]
     }
-   ]
+   ],
+   "answered": {
+    "round": "chat, 2026-12-22",
+    "answer": "List: \"list is fine\"",
+    "notes": []
+   }
   },
   {
    "id": "Q-folder",
@@ -153,7 +158,12 @@
    "problem": "You can't add an existing folder as a project unless you are at the computer.",
    "proposal": "The same window, showing only the computer's folders. Open folders until you are in the right one, then press Use.",
    "picture": "pictures/folder.png",
-   "shows": "proposed"
+   "shows": "proposed",
+   "answered": {
+    "round": "chat, 2026-12-22",
+    "answer": "Yes, use this window: \"okay\"",
+    "notes": []
+   }
   }
  ]
 }
