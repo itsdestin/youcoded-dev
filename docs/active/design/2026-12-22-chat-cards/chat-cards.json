@@ -572,6 +572,122 @@
    "stage": "design"
   },
   {
+   "id": "D-rows",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Opening the row of steps",
+   "headline": "How should each line in the opened list look?",
+   "today": "Every step is its own bordered box, with the same icon at the front whatever it did.",
+   "problem": "You picked the scrolling list, but wanted to see its lines styled in different ways.",
+   "proposal": "Same list, same steps, same height limit in every picture. Only the look of the lines changes. The failed step is open in all four.",
+   "checked": "Photographed in the app with 32 steps.",
+   "variants": [
+    {
+     "id": "panel",
+     "label": "On a panel",
+     "summary": "The lines sit on the same panel used by the question and permission cards. The open step is shaded.",
+     "pros": [
+      "Easiest to read over a busy wallpaper.",
+      "Matches the other cards."
+     ],
+     "cons": [
+      "The strongest block of color in the message."
+     ],
+     "picture": "pictures/v5-steps-rowpanel.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "rail",
+     "label": "Joined by a line",
+     "summary": "Each step is a small circle on one line running down. A failed one turns red with a cross.",
+     "pros": [
+      "Reads as a sequence.",
+      "Failures show down the left edge."
+     ],
+     "cons": [
+      "The busiest look, and it takes a little more height."
+     ],
+     "picture": "pictures/v5-steps-rowrail.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "results",
+     "label": "With the result at the right",
+     "summary": "Thin lines between steps, and a short result at the end: lines read, lines changed or seconds taken.",
+     "pros": [
+      "Tells you something before you open anything."
+     ],
+     "cons": [
+      "More numbers to look past.",
+      "Seconds may be missing in older chats."
+     ],
+     "picture": "pictures/v5-steps-rowresults.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "command",
+     "label": "With the command beside it",
+     "summary": "The plain description, then the start of the real command in small gray letters.",
+     "pros": [
+      "You can check what really ran without opening it."
+     ],
+     "cons": [
+      "Most of it means nothing unless you know commands.",
+      "Long ones are cut off."
+     ],
+     "picture": "pictures/v5-steps-rowcommand.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "D-reasoning",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When the assistant shares its reasoning",
+   "headline": "How should reasoning look as a step?",
+   "today": "A small slanted “Show reasoning” line sits above the message. It looks like nothing else in the chat.",
+   "problem": "You want it to look like the other step cards.",
+   "proposal": "Give it the same icon, border and arrow as a step. Each picture shows it closed, then opened.",
+   "checked": "Read from the app’s own code. The picture is a copy of that line.",
+   "picture": "pictures/v5-steps-thinktoday.png",
+   "caption": "Reasoning in the app now",
+   "shows": "today",
+   "variants": [
+    {
+     "id": "own",
+     "label": "Its own card",
+     "summary": "A separate Reasoning row above the message, styled like the steps row.",
+     "pros": [
+      "Always visible and one press away.",
+      "Closest to what you described."
+     ],
+     "cons": [
+      "Adds a row to every message that has reasoning."
+     ],
+     "picture": "pictures/v5-steps-thinkcard.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "inside",
+     "label": "Inside the list of steps",
+     "summary": "Counted in the steps row, and listed first when you open it.",
+     "pros": [
+      "Shortest chat.",
+      "One place for everything the assistant did."
+     ],
+     "cons": [
+      "Two presses to read it.",
+      "A message with no steps still needs its own row."
+     ],
+     "picture": "pictures/v5-steps-thinklist.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
    "words": true,
    "surface": "Chat cards",
    "path": "In any chat",
@@ -642,8 +758,7 @@
      "shows": "today"
     }
    ],
-   "reopened": "You said every version was worse than what the app has, and none would cope with 100+ steps and complex commands.",
-   "reframed": "The row stays exactly as it is in the app. The question is now only what appears when you open it, shown on a message with 32 steps."
+   "resolved": "The scrolling list stays. Its row style is now its own question."
   },
   {
    "id": "D-long-task",
@@ -697,7 +812,8 @@
      "picture": "pictures/v4-task-today.png",
      "shows": "today"
     }
-   ]
+   ],
+   "resolved": "Finished tasks stay as they are. Reasoning as a step is now its own question."
   },
   {
    "id": "D-words",
@@ -952,7 +1068,8 @@
      "picture": "pictures/v4-question-entry.png",
      "shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "This is now the form for every question, long or short. The first and last ones are drawn under Other cards."
   },
   {
    "id": "D-startup",
@@ -1022,6 +1139,126 @@
      "picture": "pictures/v4-startup-tiles.png",
      "shows": "proposed",
      "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "P-rest",
+   "page": "Other cards",
+   "intro": "The remaining cards, drawn with the choices you have already made.",
+   "stage": "design"
+  },
+  {
+   "id": "L-rest",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Other cards",
+   "headline": "Does each of these look right?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "plan",
+     "call": "Approving a plan",
+     "why": "Same bottom line as questions. Once you type a change, Yes becomes Send.",
+     "picture": "pictures/v5-more-plan.png",
+     "shows": "proposed",
+     "picture_name": "Approving a plan",
+     "more": {
+      "today": "The choices, a text box with Send, and “Don’t proceed” sit on three separate lines.",
+      "problem": "Three lines of controls for one decision, and the ways to say yes have long names.",
+      "change": "Everything is on one line. The arrow on Yes holds Claude Code’s different ways of saying yes, such as approving each edit yourself."
+     }
+    },
+    {
+     "id": "helper",
+     "call": "Starting a helper",
+     "why": "One line says what it can do. Details opens the rest.",
+     "picture": "pictures/v5-more-helper.png",
+     "shows": "proposed",
+     "picture_name": "Starting a helper",
+     "more": {
+      "today": "A bordered box lists where the helper comes from, its tools, its model and what still needs your approval.",
+      "problem": "The one thing that matters, what it can do, is buried in a list.",
+      "change": "Only that line shows at first. If the helper’s instructions came from somewhere other than YouCoded, that warning stays visible too, never behind Details."
+     }
+    },
+    {
+     "id": "outside",
+     "call": "Handing work to another assistant",
+     "why": "For Codex, OpenCode and Hermes. The warning always shows.",
+     "picture": "pictures/v5-more-outside.png",
+     "shows": "proposed",
+     "picture_name": "Handing work to another assistant",
+     "more": {
+      "today": "A sentence warns that the other assistant uses its own safety rules, above the usual buttons.",
+      "problem": "The warning and the request run together.",
+      "change": "The request sits in the pale panel, with the warning on its own line right above the buttons."
+     }
+    },
+    {
+     "id": "delete",
+     "call": "Deleting something",
+     "why": "No Always allow here, and the warning is in bold.",
+     "picture": "pictures/v5-more-delete.png",
+     "shows": "proposed",
+     "picture_name": "Deleting something",
+     "more": {
+      "today": "The card warns that files are permanently removed.",
+      "problem": "In a smaller card, that warning could be easy to miss.",
+      "change": "It gets its own bold line, directly above No and Yes."
+     }
+    },
+    {
+     "id": "running",
+     "call": "A step still running",
+     "why": "The same row, with a moving circle and the time so far.",
+     "picture": "pictures/v5-more-running.png",
+     "shows": "proposed",
+     "picture_name": "A step still running",
+     "more": {
+      "today": "A running step has a spinner in its own box.",
+      "problem": "It needs to match the new rows.",
+      "change": "It uses the plain description of the step, with seconds at the right."
+     }
+    },
+    {
+     "id": "saidno",
+     "call": "After you say no",
+     "why": "A quiet row, never marked as failed.",
+     "picture": "pictures/v5-more-saidno.png",
+     "shows": "proposed",
+     "picture_name": "After you say no",
+     "more": {
+      "today": "After a No, the row can say “Ran a command” and “FAILED”, although nothing ran. Other work in progress is already fixing part of this.",
+      "problem": "It looks as if something broke, when it only did what you asked.",
+      "change": "Every kind of chat shows a cross, what was asked, and “You said no”."
+     }
+    },
+    {
+     "id": "short",
+     "call": "First and last question",
+     "why": "The first has no back arrow. The last says Send.",
+     "picture": "pictures/v5-more-short.png",
+     "shows": "proposed",
+     "picture_name": "First and last question",
+     "more": {
+      "today": "All questions sit in one tall card with one Submit button.",
+      "problem": "With one question at a time, you need to know when your answers are really sent.",
+      "change": "Nothing is sent until you press Send on the last question. A single question shows no count at all."
+     }
+    },
+    {
+     "id": "signin",
+     "call": "Signing in on a phone",
+     "why": "The three tiles become a list.",
+     "picture": "pictures/v5-more-signin-phone.png",
+     "shows": "proposed",
+     "picture_name": "Signing in on a phone",
+     "more": {
+      "today": "Sign-in choices are buttons with long names.",
+      "problem": "Three tiles side by side are too cramped on a phone.",
+      "change": "On narrow screens they stack into a list. Pressing one still chooses it straight away."
+     }
     }
    ]
   }
