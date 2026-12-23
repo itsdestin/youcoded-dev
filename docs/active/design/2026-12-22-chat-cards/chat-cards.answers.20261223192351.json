@@ -1,0 +1,233 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T19:15:14.250Z",
+ "submitted": "2026-12-23T19:23:51Z",
+ "cur": 4,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "rows": true,
+    "reason": true,
+    "spinner": true,
+    "read": true,
+    "closed": true,
+    "denied": true
+   },
+   "t": 1798053738442,
+   "changes": {
+    "single": "this is not really what i asked for. now two top level cards (a single tool in one message, and grouped tools in another, would look entirely different. i just said to fix the scroll fade and put the contents in a well-defined container. cmon bruh",
+    "titles": "this is still terrible. this would just concern a user with no clear way to actually get additional details/clarity on what the command is doing.",
+    "command": "still not exactly what i asked for or what we had designed."
+   },
+   "v": "other",
+   "seconds": 63,
+   "theme": "youcoded"
+  },
+  "A-changed": {
+   "ok": {
+    "nobox": true,
+    "names": true,
+    "ring": true,
+    "covers": true,
+    "date": true,
+    "noline": true,
+    "time": true,
+    "follow": true,
+    "rest": true,
+    "edits": true,
+    "dots": true,
+    "menu": true,
+    "back": true,
+    "prices": true
+   },
+   "t": 1798053822640,
+   "v": "yes",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "A-review": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true,
+    "f14": true,
+    "f4": true,
+    "f5": true,
+    "f6": true,
+    "f15": true,
+    "f16": true,
+    "f17": true,
+    "f18": true,
+    "f19": true,
+    "f20": true
+   },
+   "t": 1798053822640,
+   "v": "yes",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798053314302
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "no": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true,
+    "always": true
+   },
+   "t": 1798053830699,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "youcoded"
+  },
+  "A-line": {
+   "note": "we should remove the failed notice from the summary line.  absolutely fucking not to c/d. a/b are like okay-ish, but not clearly better than what exists and i don't really like them. they also don't seem like they will scale well to long tool chains.",
+   "t": 1798053544372,
+   "v": "other",
+   "seconds": 115,
+   "theme": "youcoded"
+  },
+  "A-check": {
+   "v": "other",
+   "t": 1798053544372,
+   "note": "dude. you're being extremely annoying. obvisouly i built it for a reason, and you shouldnt be messing with how permissions are actually handled. your job is UI and UI ONLY. i did not approve the UI for these new menus, so you should be helping me understand and refine the UI. this can't possibly be this hard.",
+   "seconds": 115,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T19:12:57Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "1b6fafbc174fbfba5400acac516b70ef1aa6a3ce",
+  "spec_sha256": "6d71d60072aca1b5c92880de8b767c1d789056011e8d6f86d1a7d6fe72950ab3",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-line",
+   "A-check",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "rows",
+   "reason",
+   "spinner",
+   "read"
+  ],
+  "A-changed": [
+   "nobox",
+   "names",
+   "ring",
+   "covers",
+   "date",
+   "noline",
+   "time",
+   "follow",
+   "rest"
+  ],
+  "A-review": [
+   "f1",
+   "f2",
+   "f3",
+   "f7",
+   "f8",
+   "f9",
+   "f10",
+   "f11",
+   "f12",
+   "f13",
+   "f14"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "no",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

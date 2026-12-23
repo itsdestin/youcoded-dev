@@ -1,6 +1,6 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T19:08:23.891Z",
+ "started": "2026-12-23T19:32:52.599Z",
  "submitted": null,
  "cur": 0,
  "answers": {
@@ -12,37 +12,7 @@
     "denied": true,
     "read": true
    },
-   "t": 1798052903931
-  },
-  "A-changed": {
-   "ok": {
-    "nobox": true,
-    "names": true,
-    "ring": true,
-    "covers": true,
-    "date": true,
-    "noline": true,
-    "time": true,
-    "follow": true,
-    "rest": true
-   },
-   "t": 1798052903931
-  },
-  "A-review": {
-   "ok": {
-    "f1": true,
-    "f2": true,
-    "f3": true,
-    "f7": true,
-    "f8": true,
-    "f9": true,
-    "f10": true,
-    "f11": true,
-    "f12": true,
-    "f13": true,
-    "f14": true
-   },
-   "t": 1798052903931
+   "t": 1798054372639
   },
   "A-behind": {
    "ok": {
@@ -53,12 +23,11 @@
     "answer": true
    },
    "v": "yes",
-   "t": 1798052903931
+   "t": 1798054372639
   },
   "A-choices": {
    "ok": {
     "base": true,
-    "no": true,
     "names": true,
     "others": true,
     "notices": true,
@@ -67,14 +36,14 @@
     "raw": true,
     "old": true
    },
-   "t": 1798052903931
+   "t": 1798054372639
   }
  },
  "built": {
-  "at": "2026-12-23T19:08:23Z",
+  "at": "2026-12-23T19:32:52Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "1b6fafbc174fbfba5400acac516b70ef1aa6a3ce",
-  "spec_sha256": "6fc6e95319e6dfd56c1721ba6d685a6c45ee95dd26129a62e8ff6585a72be666",
+  "commit": "bc6b8bc777c802af7c005a62932c79b14f55c0bb",
+  "spec_sha256": "17205d0cbe5e565342e7e1bce14e2f0db9051b0378b261b38cb3f2d0782eef2d",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -121,7 +90,9 @@
    "W-choices",
    "W-checks",
    "A-line",
+   "A-titles",
    "A-check",
+   "A-stop",
    "A-ask",
    "A-steps",
    "A-quest",
@@ -141,30 +112,6 @@
    "denied",
    "read"
   ],
-  "A-changed": [
-   "nobox",
-   "names",
-   "ring",
-   "covers",
-   "date",
-   "noline",
-   "time",
-   "follow",
-   "rest"
-  ],
-  "A-review": [
-   "f1",
-   "f2",
-   "f3",
-   "f7",
-   "f8",
-   "f9",
-   "f10",
-   "f11",
-   "f12",
-   "f13",
-   "f14"
-  ],
   "A-behind": [
    "safe",
    "name",
@@ -174,7 +121,6 @@
   ],
   "A-choices": [
    "base",
-   "no",
    "names",
    "others",
    "notices",
