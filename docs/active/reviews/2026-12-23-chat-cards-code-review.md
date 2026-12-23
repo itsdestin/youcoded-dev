@@ -46,3 +46,11 @@ Checked and found sound: `commandLines` keeps every character on the awkward inp
 - `npm run knip`, the branch's tests, and matching each approved row to a test.
 - `StepList`, `CommandView` and `AssistantTurnBubble` for scroll, render cost and performance beyond a read.
 - Buddy window, `AskQuestionCompact`, `ChatAnnouncer`, `focus-chat-card`, the Antigravity and workflow card bodies, CSS and themes, Android and phone layout.
+
+## Second read: the changes made from his After build answers (36221cf7e; fixes in f9880cefb)
+
+- **F16** `main/hook-relay.ts`: updates nested inside `decision` skipped the "only what Claude Code offered" filter. — accepted, fixed.
+- **F17** `shared/command-gist.ts`: quoted or wrapped `rm`, forced pushes, `git reset --hard`, publishing and installing got harmless general titles. — accepted, fixed, 22 cases pinned.
+- **F18** `CommandView.tsx`: opening the output of a long step could jump to the top. — accepted, fixed.
+- **F19** `always-choices.ts`: an offer that blocks, asks or removes would have read as allowing. — accepted, fixed.
+- **F20** `ui/Radio.tsx`: arrow keys moved the choice but not the focus ring. — accepted, fixed.

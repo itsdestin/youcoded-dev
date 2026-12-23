@@ -2365,6 +2365,126 @@
    ]
   },
   {
+   "id": "P-a-pick",
+   "page": "Two things to decide",
+   "intro": "One you asked for, and one you had no context for.",
+   "stage": "after"
+  },
+  {
+   "id": "A-line",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Under a finished reply",
+   "headline": "What should the one-line summary of several steps say?",
+   "today": "When the assistant takes several steps, they fold into one line. It counts them by type: “Reasoned, edited 2 files and ran 5 commands (+1 more) — 1 failed”.",
+   "problem": "It says how much happened, not what happened. “5 commands” means nothing if you don’t code, and the failure hides at the end.",
+   "proposal": "Pick what the line says. In each picture, the first two lines are finished work and the last one is still running.",
+   "checked": "Read in the app’s code and photographed.",
+   "late": "Your comment on this line in the opened list.",
+   "picture": "pictures/line-today.png",
+   "shows": "today",
+   "caption": "Now",
+   "variants": [
+    {
+     "id": "result",
+     "label": "What changed",
+     "summary": "Leads with the files it changed, then what else it did. The failure and the number of steps are labels at the end.",
+     "pros": [
+      "Tells you what is different now.",
+      "Stays short, even after 100 steps."
+     ],
+     "cons": [
+      "If no file changed, it falls back to counting commands."
+     ],
+     "picture": "pictures/line-B.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "steps",
+     "label": "The first steps",
+     "summary": "Names the first two steps in plain words, then trails off.",
+     "pros": [
+      "Reads like a sentence about the work."
+     ],
+     "cons": [
+      "The first steps are often just looking around, so the part you care about is cut off."
+     ],
+     "picture": "pictures/line-A.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "two",
+     "label": "Two lines",
+     "summary": "What changed on top, with the last step and the time underneath.",
+     "pros": [
+      "Says the most without opening it."
+     ],
+     "cons": [
+      "Every reply gets taller, and long chats have many of these."
+     ],
+     "picture": "pictures/line-C.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "icons",
+     "label": "Small icons with counts",
+     "summary": "A pencil for files, a terminal for commands, and so on, each with a number.",
+     "pros": [
+      "The shortest."
+     ],
+     "cons": [
+      "You have to learn the icons.",
+      "Still says how much, not what."
+     ],
+     "picture": "pictures/line-D.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "A-check",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Full auto",
+   "headline": "Should Full auto keep an optional second look at risky steps?",
+   "today": "In Full auto the assistant works without asking, except for a fixed list such as deletes and pushes. A web page or file can still trick it into something that isn’t on the list, like uploading a private file.",
+   "problem": "On December 5 you chose to save a second check as a future idea. Another session built it anyway, and I put it in front of you without explaining it.",
+   "proposal": "It’s a switch in Settings, off unless you turn it on. The chat’s AI model gets a second look at commands and connected services before they run. A bad step is blocked and labeled “Blocked”. If that keeps happening, or it can’t tell, you get the red card.",
+   "checked": "Read in the app’s code and photographed.",
+   "late": "Your comments on the two “check” items.",
+   "picture": "pictures/fix-checkboth.png",
+   "shows": "built",
+   "caption": "Reworded: the card that asks you, and a step it blocked",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it, switched off",
+     "summary": "Nobody sees it until they turn it on.",
+     "pros": [
+      "Catches things the fixed list can’t.",
+      "Nothing changes for people who leave it off."
+     ],
+     "cons": [
+      "While on, those steps take a few seconds longer and use more of your allowance.",
+      "It can miss things, or block something harmless."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "out",
+     "label": "Leave it out for now",
+     "summary": "The switch, the card and the label go. It stays saved as an idea.",
+     "pros": [
+      "One less setting to explain."
+     ],
+     "cons": [
+      "Full auto keeps relying on the fixed list alone."
+     ]
+    }
+   ]
+  },
+  {
    "id": "P-a-got",
    "page": "What you asked for, and what you got",
    "intro": "The finished cards beside the drawings you approved.",
@@ -2503,8 +2623,8 @@
    "calls": [
     {
      "id": "closed",
-     "call": "The closed row stays exactly as it is.",
-     "why": "That includes “+2 more”. The only new thing it can count is reasoning.",
+     "call": "The closed line of several steps.",
+     "why": "Unchanged for now. You pick its new wording on the page before.",
      "from": "W-steps/closed"
     },
     {
@@ -2522,16 +2642,34 @@
     },
     {
      "id": "command",
-     "call": "An opened command is split into numbered lines, with its output as one more line.",
-     "why": "The error stays inside the output, tinted red. Only the Failed label shows before you open it.",
+     "call": "An opened step is one whole box: clean top, clean bottom, and only its inside scrolls.",
+     "why": "The box is never cut or faded now. The fade is only on the text inside it.",
      "from": "W-steps/command",
-     "picture": "pictures/built-command.png",
+     "picture": "pictures/fix-command.png",
      "shows": "built",
      "visual": true,
-     "picture_name": "An opened command",
+     "picture_name": "In a list",
      "before": "pictures/v10-steps-hashopen.png",
      "before_shows": "proposed",
      "before_name": "What you approved"
+    },
+    {
+     "id": "single",
+     "call": "A single step now looks like one in a list.",
+     "why": "Same white box, same title, same Failed label. Before, it was a bare outline that said “Ran a command”.",
+     "picture": "pictures/fix-single.png",
+     "shows": "built",
+     "visual": true,
+     "picture_name": "One step on its own"
+    },
+    {
+     "id": "titles",
+     "call": "Every command gets a plain title.",
+     "why": "The assistant almost always writes one. When it doesn’t (about 7 in 100), the app now says in general words what the command does.",
+     "picture": "pictures/fix-title.png",
+     "shows": "built",
+     "visual": true,
+     "picture_name": "A long command with no title of its own"
     },
     {
      "id": "reason",
@@ -2564,7 +2702,7 @@
      "call": "After you say no, the step says “Permission denied” in red.",
      "why": "Opened, it shows what was asked and anything you wrote.",
      "from": "W-steps/denied",
-     "picture": "pictures/built-denied.png",
+     "picture": "pictures/fix-denied.png",
      "shows": "built",
      "visual": true,
      "picture_name": "After a No",
@@ -2579,7 +2717,8 @@
      "from": "W-steps/read"
     }
    ],
-   "gallery": true
+   "gallery": true,
+   "reopened": "You marked the opened command and the summary line."
   },
   {
    "id": "A-quest",
@@ -2657,29 +2796,14 @@
    "headline": "What changed while building",
    "calls": [
     {
-     "id": "check",
-     "call": "A new card for Full auto: “Stopped to check with you”.",
-     "why": "It comes from another session’s work: an optional extra check in Full auto, off unless you turn it on. You haven’t seen it before. I drew it like the other red cards.",
-     "built": "adjusted",
-     "picture": "pictures/built-check.png",
-     "shows": "built",
-     "visual": true
-    },
-    {
-     "id": "checked",
-     "call": "A step that check blocks says “Stopped by the check”.",
-     "why": "It said “Failed”, though it never ran. Opened, it shows only the reason, not the instructions meant for the assistant.",
-     "built": "adjusted",
-     "picture": "pictures/built-checked.png",
-     "shows": "built",
-     "visual": true
-    },
-    {
      "id": "edits",
-     "call": "Claude Code’s file changes offer only No and Yes.",
-     "why": "“Allow edits in this chat” would also have let Claude delete and move files without asking. YouCoded’s own assistant still has it.",
+     "call": "Claude Code’s cards offer exactly what Claude Code offers.",
+     "why": "Same choices, sent back unchanged. For a file change that is “Allow all edits”. The card only adds what it covers.",
      "built": "adjusted",
-     "from": "W-choices/always"
+     "from": "W-choices/always",
+     "picture": "pictures/fix-edits.png",
+     "shows": "built",
+     "visual": true
     },
     {
      "id": "nobox",
@@ -2715,10 +2839,10 @@
     },
     {
      "id": "dots",
-     "call": "The admin card’s choices have clearer dots.",
-     "why": "On red, the ones you hadn’t picked almost disappeared.",
+     "call": "The admin card’s choices now look like every other list of choices.",
+     "why": "You were right: they were bare text on red. Now they sit in the same white box, each with its own short explanation.",
      "built": "adjusted",
-     "picture": "pictures/built-red.png",
+     "picture": "pictures/fix-admin.png",
      "shows": "built",
      "visual": true
     },
@@ -2730,15 +2854,30 @@
     },
     {
      "id": "menu",
-     "call": "The comment menu in the file panel no longer closes by itself.",
-     "why": "The last full test found it. It isn’t part of the cards, but it was a real fault.",
+     "call": "A small bug outside the chat is fixed.",
+     "why": "When you read a document in the side panel and open the menu on a comment, that menu could close before you picked anything. Now it stays open. Testing turned it up.",
      "built": "adjusted"
     },
     {
      "id": "back",
-     "call": "The “asks once more” cards have a small × to go back.",
-     "why": "A phone has no Esc key, so there was no way back to No.",
-     "built": "adjusted"
+     "call": "The red “Always allow…?” card has a small × at the top right.",
+     "why": "It appears after you press Always allow on something risky. The × takes you back to the first card, where No is. Without it, a phone had no way back.",
+     "built": "adjusted",
+     "picture": "pictures/fix-back.png",
+     "shows": "built",
+     "visual": true
+    },
+    {
+     "id": "prices",
+     "call": "On a phone, the list of picture and video makers shows the whole price.",
+     "why": "Long names used to push the price off the edge. Now they wrap to a second line.",
+     "built": "adjusted",
+     "picture": "pictures/fix-prices-after.png",
+     "shows": "built",
+     "visual": true,
+     "before": "pictures/fix-prices-before.png",
+     "before_shows": "built",
+     "before_name": "Before the fix"
     },
     {
      "id": "noline",
@@ -2765,7 +2904,9 @@
      "built": "as planned"
     }
    ],
-   "list": "changed-while-building"
+   "list": "changed-while-building",
+   "reopened": "Several rows made no sense without context.",
+   "reframed": "Each row now says what you would see and when, with pictures. The two “check” rows became their own question."
   },
   {
    "id": "A-review",
@@ -2795,19 +2936,19 @@
     {
      "id": "f4",
      "call": "A command hidden inside quotes got a harmless title.",
-     "why": "Fixed: a command like that now shows without a friendly title.",
+     "why": "Fixed: it gets a general title, such as “Run a script”, that doesn’t make it sound harmless.",
      "from": "2026-12-23-chat-cards-code-review.md#F4"
     },
     {
      "id": "f5",
      "call": "A chain of more than eight commands was titled by its first one.",
-     "why": "Fixed: long chains show the command without a friendly title.",
+     "why": "Fixed: the title now covers the whole chain, with deletes and other risky parts named first. No card shows only a bare command.",
      "from": "2026-12-23-chat-cards-code-review.md#F5"
     },
     {
      "id": "f6",
      "call": "A search or sort that starts another program was titled as plain reading.",
-     "why": "Fixed: those show the command without a friendly title.",
+     "why": "Fixed: the title no longer claims it only reads.",
      "from": "2026-12-23-chat-cards-code-review.md#F6"
     },
     {
@@ -2860,12 +3001,44 @@
     },
     {
      "id": "f15",
-     "call": "Antigravity’s No has no box.",
-     "why": "It can’t receive one. Listed above.",
+     "call": "With Antigravity, Google’s assistant, you can’t say why you pressed No.",
+     "why": "On other cards, No opens a text box for what to do instead. Antigravity has no way to receive that text, so its No just means no.",
      "from": "2026-12-23-chat-cards-code-review.md#F15"
+    },
+    {
+     "id": "f16",
+     "call": "Another screen, such as your phone, could have sent Claude Code a wider permission than it offered.",
+     "why": "Fixed: anything Claude Code didn’t offer is dropped.",
+     "from": "2026-12-23-chat-cards-code-review.md#F16"
+    },
+    {
+     "id": "f17",
+     "call": "Some of the new general titles hid the risky part, such as a forced push or a delete inside another command.",
+     "why": "Fixed: deletes, pushes, installs and thrown-away changes are named, and named first.",
+     "from": "2026-12-23-chat-cards-code-review.md#F17"
+    },
+    {
+     "id": "f18",
+     "call": "Opening the output of a long command could jump you back to its top.",
+     "why": "Fixed: you stay where you pressed, or land on the error.",
+     "from": "2026-12-23-chat-cards-code-review.md#F18"
+    },
+    {
+     "id": "f19",
+     "call": "If Claude Code offered to block something, the card would have said it allows it.",
+     "why": "Fixed: it says blocking, or asking first.",
+     "from": "2026-12-23-chat-cards-code-review.md#F19"
+    },
+    {
+     "id": "f20",
+     "call": "In a list of choices, arrow keys moved the choice but not the outline around it.",
+     "why": "Fixed: they move together, everywhere in the app.",
+     "from": "2026-12-23-chat-cards-code-review.md#F20"
     }
    ],
-   "list": "found-in-review"
+   "list": "found-in-review",
+   "reopened": "Two rows weren’t clear.",
+   "reframed": "Both rows now say what happens in plain words, and every command has a title."
   },
   {
    "id": "P-a-behind",
@@ -2934,8 +3107,8 @@
     },
     {
      "id": "always",
-     "call": "Always allow is left out where the assistant can’t safely remember it.",
-     "why": "That includes Claude Code’s file changes. Those cards have only No and Yes.",
+     "call": "With Claude Code, Always allow is passed straight through.",
+     "why": "If Claude Code offers it, you see it. If it doesn’t, you don’t. A risky one still asks once more in red, as you approved.",
      "from": "W-choices/always"
     },
     {
@@ -2980,7 +3153,9 @@
      "why": "Cards are drawn when you open a chat. Nothing saved is changed.",
      "from": "W-choices/old"
     }
-   ]
+   ],
+   "reopened": "You wanted Claude Code’s choices passed straight through.",
+   "reframed": "Always allow is now exactly what Claude Code offers."
   },
   {
    "id": "P-a-checks",
