@@ -1,55 +1,97 @@
 {
  "deck": "chat-cards",
- "started": "2026-12-23T10:35:54.346Z",
- "submitted": "2026-12-23T10:51:02Z",
- "cur": 2,
+ "started": "2026-12-23T11:23:20.471Z",
+ "submitted": "2026-12-23T11:28:30Z",
+ "cur": 3,
  "answers": {
-  "L-last": {
+  "W-ask": {
    "ok": {
-    "outside": true,
-    "password": true,
+    "layout": true,
+    "colors": true,
+    "one": true,
+    "danger": true,
     "confirm": true,
     "loop": true,
-    "site": true,
-    "comments": true,
-    "limit": true,
-    "trust": true
+    "money": true,
+    "hand": true,
+    "plan": true
    },
-   "t": 1798023061893,
+   "t": 1798025199145,
    "v": "yes",
-   "seconds": 7,
+   "seconds": 66,
    "theme": "youcoded"
   },
-  "L-output": {
+  "W-steps": {
    "ok": {
-    "closed": true,
-    "open": true,
-    "phone": true
+    "rows": true,
+    "command": true,
+    "reason": true,
+    "spinner": true,
+    "denied": true,
+    "read": true,
+    "closed": true
    },
-   "t": 1798023009903,
+   "t": 1798025199145,
    "v": "yes",
-   "seconds": 9,
+   "seconds": 66,
    "theme": "youcoded"
   },
-  "D-hidden": {
-   "v": "pick",
-   "pick": "keep",
-   "t": 1798023009903,
-   "seconds": 9,
+  "W-quest": {
+   "ok": {
+    "form": true,
+    "startup": true,
+    "trust": true,
+    "signin": true
+   },
+   "t": 1798025199145,
+   "v": "yes",
+   "seconds": 66,
    "theme": "youcoded"
   },
-  "D-back": {
-   "v": "no",
-   "t": 1798023009903,
-   "seconds": 9,
+  "W-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "t": 1798025241666,
+   "v": "yes",
+   "seconds": 43,
    "theme": "youcoded"
+  },
+  "W-choices": {
+   "ok": {
+    "base": true,
+    "no": true,
+    "always": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798025281073,
+   "v": "yes",
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "W-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 26,
+   "theme": "youcoded",
+   "t": 1798025307548
   }
  },
  "built": {
-  "at": "2026-12-23T10:35:53Z",
+  "at": "2026-12-23T10:53:53Z",
   "branch": "session/chat-cards-redesign",
-  "commit": "fa0a25dd13bae29347dc6904ee6dd927b96568e7",
-  "spec_sha256": "2458ef092457f466b8d4f3ff0db14cce329e643bfd621073cfe3401d92d0a8c9",
+  "commit": "7a4edf56cea46628326322e7041c80c45367e219",
+  "spec_sha256": "4f9f987d368bc7079c0791a7a8644eca304190bb8393e1244fa3523e20f5e282",
   "spec_dirty": true,
   "ids": [
    "S-steps",
@@ -88,13 +130,13 @@
    "D-money",
    "D-hand",
    "D-plan",
-   "L-rest"
-  ]
- },
- "carried": {
-  "L-last": [
-   "outside",
-   "password"
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks"
   ]
  }
 }
