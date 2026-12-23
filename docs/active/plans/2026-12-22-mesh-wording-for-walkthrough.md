@@ -123,3 +123,5 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 - **Unsent message on the computer that continued the chat** says "Queued" with "Interrupt and Send Now" though it never sends by itself (Q-59 on the present deck).
 - **A chat that couldn't start on the other computer:** the sender's tab stays readable but is not live until Try again there.
 - **Move to a device that lacks the chat's model** is refused with the existing sentence; no model choice from there.
+- **To ask (ordinary chats, an older fault):** a message shown "Unconfirmed" that Check Delivery later finds did arrive leaves the messages behind it stopped; Dismiss lets them go. Should they go by themselves after a confirmed delivery too? (claude-queue.ts confirm() versus dismiss())
+- **No longer true, needs his words:** "files over 50 MB … stay on the other device" (words:239, 295); "are not kept" on the super-host screen with cloud caching on (words:92); privacy page "never see it" (privacy.html:60). See wording-audit.md, D.
