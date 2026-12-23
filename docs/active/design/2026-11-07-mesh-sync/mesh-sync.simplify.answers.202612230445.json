@@ -1,0 +1,222 @@
+{
+ "deck": "mesh-simplify",
+ "started": "2026-12-23T04:25:42.671Z",
+ "submitted": "2026-12-23T04:45:07Z",
+ "cur": 5,
+ "answers": {
+  "Q-22": {
+   "v": "yes",
+   "t": 1798000047124,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-23": {
+   "v": "yes",
+   "t": 1798000047124,
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 54.9,
+     "y": 31.8,
+     "w": 25.6,
+     "h": 6.3,
+     "text": "drop. just keep \"this phone is now paired with:\""
+    }
+   ],
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-24": {
+   "v": "yes",
+   "t": 1798000047124,
+   "seconds": 17,
+   "theme": "youcoded"
+  },
+  "Q-25": {
+   "note": "this is not the copy i gave you. if we need to shorten it, i want to do it. you're really bad at writing these.",
+   "t": 1798000127277,
+   "v": "other",
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "Q-32": {
+   "v": "other",
+   "t": 1798000127277,
+   "note": "not what i asked for. changed without approval",
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "Q-26": {
+   "v": "yes",
+   "t": 1798000636673,
+   "note": "",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "Q-27": {
+   "v": "other",
+   "t": 1798000636673,
+   "note": "just \"Downloading messages...\"",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "Q-28": {
+   "v": "other",
+   "t": 1798000636673,
+   "note": "why would this happen? this seems like something that we should understand, and that should be auto-resolved or reported as an error to the user with the option to submit a bug report. offering a \"didn't start\" message to a user as though that's something we expected but didnt actually fix is just bad practice genuinely (and that should be recorded in your instructions)",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "Q-18": {
+   "v": "pick",
+   "pick": "icon",
+   "t": 1798000636673,
+   "note": "i dont like the iconography here. like it should be a button in the top near tag/complete, as it is here, but not this button.",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "Q-29": {
+   "note": "this copy is truly atrocious. like word salad bad. \"An copy of this conversation was continued differently on another device. You may read the outdated copy here.",
+   "t": 1798000636673,
+   "v": "yes",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "L-8": {
+   "ok": {
+    "install": true,
+    "folder": true,
+    "model": true,
+    "busy": true,
+    "checking": true,
+    "off": true,
+    "space": true,
+    "limit": true,
+    "fallback": true
+   },
+   "t": 1798000636673,
+   "v": "yes",
+   "seconds": 56,
+   "theme": "youcoded"
+  },
+  "Q-30": {
+   "v": "yes",
+   "seconds": 56,
+   "theme": "youcoded",
+   "t": 1798000636673
+  },
+  "Q-31": {
+   "v": "other",
+   "seconds": 18,
+   "theme": "youcoded",
+   "t": 1798000686270,
+   "note": "again, just not what i asked for. i gave you explicit qouted copy and you chose to make it worse."
+  },
+  "Q-20": {
+   "v": "other",
+   "t": 1798000975762,
+   "note": "are we even still enforcing a 50mb sync limit? also these are like terrible menus. it says \"needs you\", and then gives no direction or actionable material to hte user whatsover. this whole ui is a disaster. same with \"stays on device\", its just confusing. why would it stay on device? can i change that? how was that decided? none of this makese any sense.",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-21": {
+   "v": "other",
+   "t": 1798000975762,
+   "note": "?",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-33": {
+   "v": "other",
+   "t": 1798000975762,
+   "note": "this is terrible bruh. like flaming garbage doggy doo doo.",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "L-5": {
+   "ok": {
+    "quiet": true,
+    "buttons": true,
+    "why": true,
+    "remote": true,
+    "keys": true
+   },
+   "t": 1798000975762,
+   "v": "other",
+   "changes": {
+    "title": "terrible. way too long.",
+    "needs": "idk what this means or why. most of this seems like it should auto resolve. and none of it appears to be actionable in a way that's easily comprehensible to users."
+   },
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "L-10": {
+   "ok": {
+    "notice": true,
+    "project": true,
+    "backup": true
+   },
+   "t": 1798001104420,
+   "changes": {
+    "phones": "need a follow up card to build out phone antigravity running/syncing if not already there",
+    "pictures": "uhh idk if i ever agreed to that? this kinda seems like a core chat feature that should work across devices?",
+    "memory": "what"
+   },
+   "v": "other",
+   "seconds": 129,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T03:31:35Z",
+  "branch": "session/64-mesh-sync-build",
+  "commit": "6fce99829c10f48a137c164b4746a633626b7ee1",
+  "spec_sha256": "dacd2f5f6d2afdb0e99c7a779b233d4b626d1bde3c16ac96dbe3399cefc1d0af",
+  "spec_dirty": false,
+  "ids": [
+   "F-1",
+   "F-2",
+   "Q-1",
+   "Q-4",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "F-3",
+   "L-1",
+   "Q-2",
+   "Q-3",
+   "Q-9",
+   "Q-10",
+   "Q-11",
+   "Q-5",
+   "Q-12",
+   "Q-13",
+   "Q-14",
+   "L-2",
+   "Q-22",
+   "Q-23",
+   "Q-24",
+   "Q-15",
+   "Q-16",
+   "Q-25",
+   "Q-32",
+   "Q-17",
+   "Q-26",
+   "Q-27",
+   "Q-28",
+   "Q-18",
+   "L-3",
+   "Q-29",
+   "Q-30",
+   "L-8",
+   "Q-19",
+   "L-4",
+   "Q-31",
+   "Q-20",
+   "Q-21",
+   "Q-33",
+   "L-5",
+   "L-10"
+  ]
+ }
+}
