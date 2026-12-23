@@ -2268,56 +2268,52 @@
      "id": "off",
      "call": "Keep “Laptop is offline.”",
      "why": "The bar when the other device is off.",
-     "picture": "images-wording/offline.jpg",
+     "picture": "images-wording/crop-offline.png",
      "shows": "built"
     },
     {
      "id": "chip",
      "call": "Drop “(offline)” from the device button below",
-     "why": "The bar above it already says so.",
-     "picture": "images-wording/offline.jpg",
-     "shows": "built"
+     "why": "The bar above it already says so."
     },
     {
      "id": "update",
      "call": "Keep “Update YouCoded to keep using this chat.”",
      "why": "When this app is older than the other one.",
-     "picture": "images-wording/update.jpg",
+     "picture": "images-wording/crop-update.png",
      "shows": "built"
     },
     {
      "id": "closed",
      "call": "Keep “Phone no longer has this chat open.” and “Continue here”",
      "why": "When the chat was closed over there.",
-     "picture": "images-wording/closed.jpg",
+     "picture": "images-wording/crop-closed.png",
      "shows": "built"
     },
     {
      "id": "connect",
      "call": "Keep “Connecting to Phone…”",
      "why": "Shown for a moment while connecting.",
-     "picture": "images-wording/connecting.jpg",
+     "picture": "images-wording/crop-connecting.png",
      "shows": "built"
     },
     {
      "id": "poptitle",
      "call": "Keep “Phone is offline” and “Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version.”",
      "why": "The window that opens before you continue here.",
-     "picture": "images-wording/chat-off-popup.jpg",
+     "picture": "images-wording/crop-chat-off-popup.png",
      "shows": "built"
     },
     {
      "id": "popfirst",
      "call": "Drop “This chat runs on Phone.” from that window",
-     "why": "Its title already names the phone.",
-     "picture": "images-wording/chat-off-popup.jpg",
-     "shows": "built"
+     "why": "Its title already names the phone."
     },
     {
      "id": "resume",
      "call": "Keep “This chat isn't on this device yet.”",
      "why": "In the list of past chats.",
-     "picture": "images-wording/resume-away.jpg",
+     "picture": "images-wording/crop-resume-away.png",
      "shows": "built"
     }
    ]
@@ -2340,42 +2336,38 @@
      "id": "wait",
      "call": "Keep “The switch waits for a running reply to end.”",
      "why": "The move window.",
-     "picture": "images-wording/move-here.jpg",
+     "picture": "images-wording/crop-move-here.png",
      "shows": "built"
     },
     {
      "id": "helpers",
      "call": "Keep “2 helpers still working on Phone will stop.”",
-     "why": "Same window, when helpers are working.",
-     "picture": "images-wording/move-here.jpg",
-     "shows": "built"
+     "why": "Same window, when helpers are working."
     },
     {
      "id": "files",
      "call": "Keep “This project's files are not shared, so files changed on Phone are not on this device.”",
-     "why": "Same window, when the project is not shared.",
-     "picture": "images-wording/move-here.jpg",
-     "shows": "built"
+     "why": "Same window, when the project is not shared."
     },
     {
      "id": "commands",
      "call": "Keep “2 commands running in the background will stop.” and “1 helper still working will stop.”",
      "why": "Moving away from this device.",
-     "picture": "images-wording/move-commands.jpg",
+     "picture": "images-wording/crop-move-commands.png",
      "shows": "built"
     },
     {
      "id": "refused",
      "call": "Keep “Phone can't take this chat” and “That device does not have this chat's project.”",
      "why": "When the other device cannot take it.",
-     "picture": "images-wording/move-refused.jpg",
+     "picture": "images-wording/crop-move-refused.png",
      "shows": "built"
     },
     {
      "id": "late",
      "call": "Keep “The assistant is still replying. Its files switch on when the reply ends.”",
      "why": "Under your “sync is complete” line, after a project copy.",
-     "picture": "images-wording/copy-done-late.jpg",
+     "picture": "images-wording/crop-copy-done-late.png",
      "shows": "built"
     }
    ]
@@ -2398,36 +2390,34 @@
      "id": "scan",
      "call": "Keep “Join your devices”, “On a device you already use, open Settings > Devices > Add a device. Point this camera at the code.” and “Type a code instead”",
      "why": "The camera screen on the new device.",
-     "picture": "images-wording/pair-scan.jpg",
+     "picture": "images-wording/crop-pair-scan.png",
      "shows": "built"
     },
     {
      "id": "type",
      "call": "Keep “Type the code” and “The code is on your other device, under Settings > Devices > Add a device.”",
      "why": "Typing instead of scanning.",
-     "picture": "images-wording/pair-type.jpg",
+     "picture": "images-wording/crop-pair-type.png",
      "shows": "built"
     },
     {
      "id": "conn",
      "call": "Keep “Connecting to the other device”",
      "why": "While the two find each other.",
-     "picture": "images-wording/pair-connecting.jpg",
+     "picture": "images-wording/crop-pair-connecting.png",
      "shows": "built"
     },
     {
      "id": "bg",
      "call": "Keep “Keep syncing when the app is closed” and “Allow YouCoded to keep running so your devices stay up to date.”",
-     "why": "Asked once on a phone, after pairing.",
-     "picture": "images-wording/phone-background.jpg",
+     "why": "Asked once on a phone, after pairing. The phone cuts the title off, as pictured; a shorter one would fit.",
+     "picture": "images-wording/crop-phone-background.png",
      "shows": "built"
     },
     {
      "id": "bgdrop",
      "call": "Drop “Android can stop YouCoded in the background, which pauses syncing between your devices.”",
-     "why": "From that same window. The next sentence still says what to do.",
-     "picture": "images-wording/phone-background.jpg",
-     "shows": "built"
+     "why": "From that same window. The next sentence still says what to do."
     }
    ]
   },
@@ -2449,70 +2439,64 @@
      "id": "unpaired",
      "call": "Drop “This device is not paired with any other yet.”",
      "why": "With nothing paired, the button below already says what to do.",
-     "picture": "images-wording/devices-unpaired.jpg",
+     "picture": "images-wording/crop-devices-unpaired.png",
      "shows": "built"
     },
     {
      "id": "host",
      "call": "Keep “Not reachable since 5:59 AM” and “Our server is holding your chats until the super-host is back. Check that it is on and online.”",
      "why": "When the super-host can't be reached.",
-     "picture": "images-wording/devices-superhost-off.jpg",
+     "picture": "images-wording/crop-devices-superhost-off.png",
      "shows": "built"
     },
     {
      "id": "wifi",
      "call": "Keep “Connect directly on home wifi”",
      "why": "The switch at the top.",
-     "picture": "images-wording/devices-wifi.jpg",
+     "picture": "images-wording/crop-devices-wifi.png",
      "shows": "built"
     },
     {
      "id": "wifidrop",
      "call": "Drop “Devices on the same wifi talk to each other directly, without the relay.”",
-     "why": "The title says it, and “relay” means nothing to most people.",
-     "picture": "images-wording/devices-wifi.jpg",
-     "shows": "built"
+     "why": "The title says it, and “relay” means nothing to most people."
     },
     {
      "id": "ask",
      "call": "Keep “Allow YouCoded on your network?” and “Your computer is about to ask whether YouCoded may find other devices on your network. Choose Allow, so your devices can connect directly on your wifi.”",
      "why": "Shown just before the computer's own question.",
-     "picture": "images-wording/wifi-ask.jpg",
+     "picture": "images-wording/crop-wifi-ask.png",
      "shows": "built"
     },
     {
      "id": "remove",
      "call": "Keep “Laptop stops getting new chats. Chats that run on it move to your other devices.” and “Anything it had not sent is lost unless you add it again.”",
      "why": "The Remove window.",
-     "picture": "images-wording/devices-remove.jpg",
+     "picture": "images-wording/crop-devices-remove.png",
      "shows": "built"
     },
     {
      "id": "removedrop",
      "call": "Drop “It keeps what it has and can be added again.”",
-     "why": "From the Remove window. The warning that follows stays.",
-     "picture": "images-wording/devices-remove.jpg",
-     "shows": "built"
+     "why": "From the Remove window. The warning that follows stays."
     },
     {
      "id": "stale",
      "call": "Keep “Not on for 34 days” and “Remove it from your devices?”",
      "why": "A device not on for a month.",
-     "picture": "images-wording/devices-stale.jpg",
+     "picture": "images-wording/crop-devices-stale.png",
      "shows": "built"
     },
     {
      "id": "staledrop",
      "call": "Drop “Tablet has not been on for 34 days.”",
-     "why": "From that window: the title says it and the button names the device.",
-     "picture": "images-wording/devices-stale.jpg",
-     "shows": "built"
+     "why": "From that window: the title says it and the button names the device."
     },
     {
      "id": "clock",
      "call": "Keep “Clocks don't match” and “Laptop's clock is about 5 minutes behind this device's, so direct connections at home are paused. Turn on automatic date and time on both devices.”",
      "why": "When two clocks disagree.",
-     "picture": "images-wording/devices-clock.jpg",
+     "picture": "images-wording/crop-devices-clock.png",
      "shows": "built"
     }
    ]
@@ -2535,113 +2519,27 @@
      "id": "fifty",
      "call": "Drop “files over 50 MB” from “Secret files, files over 50 MB, and files the project can rebuild stay on the other device.”",
      "why": "Big files now travel between paired devices. Only the old GitHub backup still skips them.",
-     "picture": "images-wording/copy-window.jpg",
+     "picture": "images-wording/crop-copy-window.png",
      "shows": "built"
     },
     {
      "id": "kept",
      "call": "Drop “and are not kept” from “Messages sent while you are away from home pass through our server and are not kept.”",
      "why": "With cloud caching on, our server holds a locked copy. You asked for “without being kept” before caching existed.",
-     "picture": "images-last-open/deck-superhost-window.png",
+     "picture": "images-wording/crop-superhost-window.png",
      "shows": "built"
     },
     {
      "id": "deleted",
      "call": "Drop “It will be deleted from all of your devices.” from Delete",
      "why": "Copies can stay in old GitHub backups, Google's memory of an Antigravity chat, or a chat file the app can't fully read.",
-     "picture": "images-wording/delete-version.jpg",
+     "picture": "images-wording/crop-delete-version.png",
      "shows": "built"
     },
     {
      "id": "byitself",
      "call": "Drop “This carries on by itself.” under a waiting file when no device is named",
      "why": "A drive that refuses a big file for good shows it too, and then nothing carries on."
-    }
-   ]
-  },
-  {
-   "id": "P-25",
-   "page": "One button, one warning",
-   "stage": "design",
-   "intro": "Two things to pick from drawings. Made-up devices."
-  },
-  {
-   "id": "Q-65",
-   "words": true,
-   "surface": "Chat",
-   "path": "Terminal view of a chat on a device that is off",
-   "headline": "A Continue here button, or only the line?",
-   "visual": true,
-   "today": "The terminal view and files panel say only “This lives on Laptop.” The chat view has Continue here; these two have no button.",
-   "problem": "To carry on, you have to know to switch back to the chat view.",
-   "proposal": "Pick whether these two get their own button.",
-   "checked": "Read in the app code and pictured on 2026-12-23 with made-up devices. The button is drawn, not built.",
-   "variants": [
-    {
-     "id": "text",
-     "label": "Only the line",
-     "picture": "images-last-open/deck-terminal-text.png",
-     "shows": "built",
-     "pros": [
-      "One place to continue a chat: the chat view."
-     ],
-     "cons": [
-      "A dead end until you switch views."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "button",
-     "label": "Add button",
-     "picture": "images-last-open/deck-terminal-button.png",
-     "shows": "proposed",
-     "pros": [
-      "You can carry on from where you are."
-     ],
-     "cons": [
-      "A second way to take a chat over.",
-      "The same button appears twice with the panel open."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "Q-66",
-   "words": true,
-   "surface": "Projects",
-   "path": "A project that keeps failing to save",
-   "headline": "Should a project that can't save say so?",
-   "visual": true,
-   "today": "A shared project that keeps failing to save on this computer shows nothing. It looks synced.",
-   "problem": "You would believe your files are safe on your other devices when they are not.",
-   "proposal": "Use the project's existing red “Sync problem” mark, which opens this box.",
-   "checked": "Silence seen in a two-computer test run on 2026-12-23. The box is the app's own, posed with a made-up project.",
-   "variants": [
-    {
-     "id": "box",
-     "label": "Show it",
-     "picture": "images-last-open/deck-save-box.png",
-     "shows": "proposed",
-     "pros": [
-      "You know to act, with Try again and Report bug.",
-      "No new words."
-     ],
-     "cons": [
-      "The box does not say why, even for a full disk."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "silent",
-     "label": "Stay silent",
-     "picture": "images-last-open/deck-save-today.png",
-     "shows": "today",
-     "pros": [
-      "Nothing new on screen."
-     ],
-     "cons": [
-      "Files can stop syncing for weeks unnoticed."
-     ]
     }
    ]
   },
@@ -2658,6 +2556,11 @@
    "path": "What you would notice",
    "headline": "Small behaviours",
    "calls": [
+    {
+     "id": "terminal",
+     "call": "With the Laptop off, the terminal view shows the same bar as the chat view: “Laptop is offline.” with Continue here",
+     "why": "Today it only says “This lives on Laptop.” and you have to switch back to the chat to carry on."
+    },
     {
      "id": "confirm",
      "call": "If Check Delivery finds a message did arrive, the messages waiting behind it go by themselves",
@@ -2677,21 +2580,6 @@
      "id": "branch",
      "call": "Switching branches in a synced code project also changes the files on your other devices",
      "why": "Files the new branch lacks go to their trash."
-    },
-    {
-     "id": "attach",
-     "call": "Files attached to a chat are copied to your other devices with it, up to 25 MB each",
-     "why": "So they open from any device."
-    },
-    {
-     "id": "twin",
-     "call": "A second device with the same name is listed as “name 2”",
-     "why": "Otherwise two rows look identical. You can rename either."
-    },
-    {
-     "id": "winname",
-     "call": "A file whose name Windows can't use is left out on a Windows computer, without a notice",
-     "why": "Telling you would need a new sentence and a place for it."
     }
    ]
   }
