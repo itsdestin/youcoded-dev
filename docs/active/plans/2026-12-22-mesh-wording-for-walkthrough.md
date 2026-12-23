@@ -78,3 +78,7 @@ Collected as built; nothing here is approved until it is on the walkthrough.
 - Switching branches in a synced project that is also a git repository changes the files on the other devices too (files the branch lacks go to their trash).
 - The older GitHub sync now also uploads a person's own folder called "Leases" (it used to be skipped by mistake).
 - Attached files (any kind, up to 25 MB each) are copied to the person's other devices with the chat.
+- Phone file screen: the X is now alone at the top right for every file, with the file's buttons in a row under the name (was one row). The conversation preview and the context editor share this.
+- Words used only when a device's name or the free space isn't known, not yet approved: "Waiting", "This carries on by itself.", "Not enough room."
+- Text in popups now takes the theme's colour everywhere (golden-sunbreak was unreadable; dark and midnight change slightly).
+- Android app: Download button; messages "Saving <name> to this device…", "Saved to Downloads/<name>", "Couldn't download <name>."
