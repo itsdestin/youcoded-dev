@@ -2381,7 +2381,7 @@
     {
      "id": "expired",
      "call": "The “buttons stopped working” card now looks like a normal request.",
-     "why": "It should be rare: only in Claude Code chats, if the small program that carries your answer crashes while a card is waiting. The assistant is still waiting for you, so the card has to stay. Its buttons are now Claude Code’s own choices, in the usual colors.",
+     "why": "It should be rare: only in Claude Code chats, if the small program carrying your answer crashes. The assistant is still waiting, so the card has to stay. Its buttons are Claude Code’s own choices.",
      "visual": true,
      "picture": "pictures/fix2-expired.png",
      "shows": "built",
