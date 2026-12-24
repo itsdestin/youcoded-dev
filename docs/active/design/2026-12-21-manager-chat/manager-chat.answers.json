@@ -1,62 +1,70 @@
 {
  "deck": "manager-chat",
- "started": "2026-12-22T07:50:03.511Z",
- "submitted": "2026-12-22T07:54:45Z",
+ "started": "2026-12-24T01:13:05.063Z",
+ "submitted": "2026-12-24T01:17:48Z",
  "cur": 2,
  "answers": {
-  "D-3": {
+  "E-3": {
    "v": "pick",
-   "pick": "known",
-   "t": 1797925840555,
-   "seconds": 12,
+   "pick": "jobs",
+   "t": 1798074916753,
+   "seconds": 66,
    "theme": "youcoded"
   },
-  "E-1": {
-   "v": "pick",
-   "pick": "list",
-   "t": 1797926055935,
-   "note": "not to be blunt, but like, these cards should basicallyy assume i'm a retard with literally no context who went on vacation for 5 weeks and is just returning. i often am dealing with multiple features/buildouts/etc at once, frequently completed unrelated or very closely related where i may not immediately be able to know what workstream or broader task the question is related to, what i need to know to make decisions, how to prioritize the different questions, how much thought/attention they need from me, etc. ",
-   "seconds": 108,
-   "theme": "youcoded"
-  },
-  "E-2": {
+  "E-4": {
    "ok": {
-    "built": true,
-    "pin": true,
-    "dot": true,
-    "order": true,
-    "done": true,
+    "parts": true,
+    "reader": true,
+    "effort": true,
+    "stakes": true,
+    "away": true,
+    "ask": true,
     "phone": true
    },
-   "t": 1797926055935,
-   "v": "yes",
-   "seconds": 108,
+   "t": 1798074916753,
+   "v": "other",
+   "changes": {
+    "later": "i think a \"snoooze\" button with different options would be better (like 30m/1h/3h/6h/12h/1d). then still needs to auto-dismiss if i deal with it in chat or otherwise want to come back to it sooner"
+   },
+   "seconds": 66,
    "theme": "youcoded"
   },
   "M-1": {
-   "v": "skip",
-   "seconds": 6,
-   "theme": "youcoded",
-   "t": 1797926083950
+   "v": "pick",
+   "pick": "both",
+   "t": 1798075067982,
+   "seconds": 30,
+   "theme": "youcoded"
   },
   "M-4": {
-   "v": "skip",
-   "seconds": 6,
-   "theme": "youcoded",
-   "t": 1797926083950
+   "v": "pick",
+   "pick": "auto",
+   "t": 1798075067982,
+   "note": "and also a \"reset\" button. with extra smart context management ideally that kinda rebuilds relevant briefings for hte manager and such as needed would be cool",
+   "seconds": 30,
+   "theme": "youcoded"
   },
   "M-5": {
-   "v": "skip",
-   "seconds": 6,
-   "theme": "youcoded",
-   "t": 1797926083950
+   "ok": {
+    "live": true,
+    "write": true,
+    "clash": true,
+    "page": true
+   },
+   "t": 1798075067982,
+   "v": "other",
+   "changes": {
+    "tidy": "ehhh maybe? want to think through this more. seems like storing some of the old/finished stuff could maybe lead to rot, but i could be mistaken"
+   },
+   "seconds": 30,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-22T07:33:04Z",
+  "at": "2026-12-22T08:04:33Z",
   "branch": "session/workflow-review",
-  "commit": "8833d5a99a622d7e4c08d49b66df211e45a66d11",
-  "spec_sha256": "4e457c754b57a18bf031e30386f0051ba17f08a934c57fa90797eb162046a63a",
+  "commit": "4054df4f225c76a5fb17428a22da065b38c9963f",
+  "spec_sha256": "a0daf9fde1272708af6404a8a5c3df2cc43bba475f7156e2e5053ffb84a29e94",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -72,14 +80,13 @@
    "D-3",
    "E-1",
    "E-2",
+   "E-3",
+   "E-4",
    "M-1",
    "M-4",
    "M-5",
    "M-2",
    "M-3"
   ]
- },
- "pageNotes": {
-  "P-4": "we'll come back to this. gotta go for a sec."
  }
 }
