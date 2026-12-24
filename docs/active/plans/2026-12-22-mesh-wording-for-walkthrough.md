@@ -125,3 +125,15 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 - **Move to a device that lacks the chat's model** is refused with the existing sentence; no model choice from there.
 - **To ask (ordinary chats, an older fault):** a message shown "Unconfirmed" that Check Delivery later finds did arrive leaves the messages behind it stopped; Dismiss lets them go. Should they go by themselves after a confirmed delivery too? (claude-queue.ts confirm() versus dismiss())
 - **No longer true, needs his words:** "files over 50 MB … stay on the other device" (words:239, 295); "are not kept" on the super-host screen with cloud caching on (words:92); privacy page "never see it" (privacy.html:60). See wording-audit.md, D.
+
+## Added 2026-12-24 (for the wording round; nothing changed yet)
+
+| Where | Words today | What is wrong |
+|---|---|---|
+| Remove project box, plain folder; also a synced folder outside YouCoded Projects | "The folder and its files stay where they are. Add it back any time with Add a project." | Does not say that syncing stops on this device, or that other devices still list it |
+| Add a project, when device sync holds or once held the folder or name | "Unable to add this project." | Gives no reason and no way out |
+| Copying a project, when the other device stopped or removed it (DRAFT sentence) | "The other device will not share this project's location, so it cannot be copied. Nothing was copied." | Not the true reason in that case |
+| Stop syncing confirmation | "You can't undo this here." | Untrue if a stopped project may be switched on again (Destin's decision open) |
+| Devices row of a device with a newer app | "Update YouCoded to keep using this chat." | "this chat" reads oddly on a device row |
+| A project whose copy is gone on another device | none | No approved sentence is true; proposal needed, with the approved "Sync problem" mark |
+| A file whose name Windows can't use | none: the file is silently missing on Windows | Proposal needed |
