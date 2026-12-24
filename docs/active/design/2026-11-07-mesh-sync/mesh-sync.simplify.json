@@ -2316,7 +2316,8 @@
      "picture": "images-wording/crop-resume-away.png",
      "shows": "built"
     }
-   ]
+   ],
+   "resolved": "That bar is going. Closing a chat closes it everywhere; if the app only quit or crashed there, the chat starts again by itself."
   },
   {
    "id": "P-21",
@@ -2370,7 +2371,8 @@
      "picture": "images-wording/crop-copy-done-late.png",
      "shows": "built"
     }
-   ]
+   ],
+   "resolved": "Your “Enable sync for this project?” window now opens in both directions, in place of these lines."
   },
   {
    "id": "P-22",
@@ -2499,7 +2501,8 @@
      "picture": "images-wording/crop-devices-clock.png",
      "shows": "built"
     }
-   ]
+   ],
+   "resolved": "All three switches go below the device lists."
   },
   {
    "id": "P-24",
@@ -2582,6 +2585,109 @@
      "why": "Files the new branch lacks go to their trash."
     }
    ]
+  },
+  {
+   "id": "P-27",
+   "page": "Starting a chat on another device",
+   "stage": "design",
+   "intro": "You approved this long ago and it was never built. The part behind the screen is ready; only the look is yours to pick."
+  },
+  {
+   "id": "Q-65",
+   "words": true,
+   "visual": true,
+   "surface": "New session",
+   "path": "Choosing the device",
+   "headline": "How do you pick which device a new chat runs on?",
+   "today": "A new chat always runs on the device you are using.",
+   "problem": "From your phone you can’t start a chat that runs on your computer.",
+   "proposal": "A “Runs on” choice at the top, because the folders and models below it are that device’s own. It starts on this device and is hidden if you have only one.",
+   "checked": "Rough builds with made-up devices, 2026-12-23, shown on a phone; the computer’s form is the same. A and C show the list open; B has no list.",
+   "variants": [
+    {
+     "id": "box",
+     "label": "A box, like the others",
+     "picture": "images-runson/deck-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Matches Project folder and Model.",
+      "Easy to tap; long names fit."
+     ],
+     "cons": [
+      "Makes the form one box taller."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "buttons",
+     "label": "A button per device",
+     "picture": "images-runson/deck-b.png",
+     "shows": "proposed",
+     "pros": [
+      "One tap; you see at once what is off."
+     ],
+     "cons": [
+      "Wraps to two lines with three devices, and grows with each one."
+     ]
+    },
+    {
+     "id": "chip",
+     "label": "A small chip",
+     "picture": "images-runson/deck-c.png",
+     "shows": "proposed",
+     "pros": [
+      "Shortest. Looks like the chip under a chat."
+     ],
+     "cons": [
+      "Smaller to tap; easy to overlook."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-28",
+   "page": "The terminal of a chat on another device",
+   "stage": "design",
+   "intro": "This is built. On a computer it simply fits; a phone needs your pick."
+  },
+  {
+   "id": "Q-66",
+   "words": true,
+   "visual": true,
+   "surface": "Terminal",
+   "path": "On a phone",
+   "headline": "How should a computer’s wide terminal fit on a phone?",
+   "today": "The terminal view only says “This lives on Laptop.”",
+   "problem": "A computer’s terminal is about three times as wide as a phone, and its lines can’t be re-wrapped.",
+   "proposal": "Show it live at a size you can read. What you type goes in as a chat message.",
+   "checked": "Taken from the built screen with a made-up chat, 2026-12-23.",
+   "variants": [
+    {
+     "id": "scroll",
+     "label": "Readable, scroll sideways",
+     "picture": "images-runson/deck-term-scroll.png",
+     "shows": "proposed",
+     "pros": [
+      "You can read it."
+     ],
+     "cons": [
+      "Long lines run off the right until you scroll."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fit",
+     "label": "Shrunk to fit",
+     "picture": "images-runson/deck-term-fit.png",
+     "shows": "proposed",
+     "pros": [
+      "You see the whole width at once."
+     ],
+     "cons": [
+      "The text is too small to read on a real phone."
+     ]
+    }
+   ]
   }
  ],
  "retired": {
@@ -2593,6 +2699,7 @@
   "L-10": "Antigravity is left out; phones running these chats is its own card."
  },
  "notes_handled": {
-  "P-13": "The pictures and boxes are redrawn on the next page."
+  "P-13": "The pictures and boxes are redrawn on the next page.",
+  "P-21": "The feature is built; I had filed those pages in the wrong section."
  }
 }
