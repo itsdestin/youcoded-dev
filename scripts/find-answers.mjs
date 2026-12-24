@@ -34,6 +34,13 @@ function specFor(file, answers) {
   return (sha && readJson(`${stem}.as-built.${sha}.json`)) || readJson(`${stem}.json`) || {};
 }
 
+/** The reasons shown under the option he picked: often the only place its subject is named. */
+export function pickedReasons(step, a) {
+  const ids = a.v === 'pick' ? [a.pick] : a.v === 'picks' ? a.picks ?? [] : [];
+  return [...(step?.options ?? []), ...(step?.variants ?? [])].filter(c => ids.includes(c.id))
+    .flatMap(c => [c.pros, c.cons, c.desc].flat()).map(text).filter(Boolean);
+}
+
 /** What he said on one step, in words. '' when he said nothing (skipped or only looked). */
 export function answerWords(step, a) {
   const choices = [...(step?.options ?? []), ...(step?.variants ?? [])];
@@ -60,18 +67,18 @@ export function collect(files) {
     if (!answers || typeof answers.answers !== 'object' || !answers.answers) continue;
     const spec = specFor(file, answers);
     const when = text(answers.submitted);
-    const add = (id, step, said) => {
+    const add = (id, step, said, reasons = []) => {
       if (!said) return;
       const question = text(step?.headline) || text(step?.page) || id;
       const key = `${answers.deck}|${id}|${said}`; // the same file is present in many worktrees
       if (found.has(key) && found.get(key).when >= when) return;
-      const about = [spec.title, step?.surface, question, step?.proposal, ...(step?.calls ?? []).map(c => c?.call), said].map(text).join(' ').toLowerCase();
-      const list = (step?.calls ?? []).map(c => text(c?.call)).filter(Boolean);
+      const about = [spec.title, step?.surface, question, step?.proposal, ...(step?.calls ?? []).map(c => c?.call), ...reasons, said].map(text).join(' ').toLowerCase();
+      const list = (step?.calls ?? []).map(c => text(c?.call)).filter(Boolean).concat(reasons);
       found.set(key, { list, when, deck: text(spec.title) || text(answers.deck), id, question, said, submitted: Boolean(when), file, about });
     };
     const steps = Array.isArray(spec.steps) ? spec.steps : [];
     for (const [id, a] of Object.entries(answers.answers)) {
-      if (a && typeof a === 'object') { const step = steps.find(s => s?.id === id); add(id, step, answerWords(step, a)); }
+      if (a && typeof a === 'object') { const step = steps.find(s => s?.id === id); add(id, step, answerWords(step, a), pickedReasons(step, a)); }
     }
     for (const [id, note] of Object.entries(answers.pageNotes ?? {})) add(`page ${id}`, steps.find(s => s?.id === id), text(note) && `"${text(note)}"`);
     if (text(answers.notes)) add('general note', null, `"${text(answers.notes)}"`);
@@ -107,7 +114,7 @@ function main(args) {
   const all = search(collect(files), words), shown = all.slice(0, limit);
   if (json) { console.log(JSON.stringify(shown.map(({ about, ...r }) => r), null, 2)); return; }
   for (const r of shown) {
-    // A "yes" to a list says nothing without the lines he agreed to, so show the ones that match.
+    // A "yes" or a pick says little without the lines he agreed to, so show the ones that match.
     const lines = r.list.filter(l => words.some(w => l.toLowerCase().includes(w.toLowerCase()))).slice(0, 3).map(l => `     - ${l}\n`).join('');
     console.log(`${r.when.slice(0, 10) || 'NOT SUBMITTED'} · ${r.deck} · ${r.id} (${r.hits}/${words.length} words)\n  Q: ${r.question}\n${lines}  A: ${r.said}\n  ${r.file}\n`);
   }

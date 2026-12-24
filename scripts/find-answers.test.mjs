@@ -33,3 +33,10 @@ test('the same file in two worktrees is one answer, and a broken file is passed 
   const broken = deck(t, 'y', spec, a); fs.writeFileSync(broken, '{');
   assert.equal(collect([deck(t, 'x', spec, a), deck(t, 'x', spec, a), broken]).length, 1);
 });
+
+test('an answer is found by the reasons under the option he picked, not those he passed over', t => {
+  const spec = { title: 'Sounds', steps: [{ ...step, options: [{ id: 'a', label: 'On top', pros: ['Next to the wifi switch.'] }, { id: 'b', label: 'Below', pros: ['Near the clock.'] }] }] };
+  const rows = collect([deck(t, 'x', spec, said('a', '2026-10-01T00:00:00Z'))]);
+  assert.equal(search(rows, ['wifi']).length, 1);
+  assert.equal(search(rows, ['clock']).length, 0);
+});
