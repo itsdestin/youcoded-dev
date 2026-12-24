@@ -137,3 +137,5 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 | Devices row of a device with a newer app | "Update YouCoded to keep using this chat." | "this chat" reads oddly on a device row |
 | A project whose copy is gone on another device | none | No approved sentence is true; proposal needed, with the approved "Sync problem" mark |
 | A file whose name Windows can't use | none: the file is silently missing on Windows | Proposal needed |
+| "Is this the same project?" | Names the project and the other device only | Does not say WHICH folder on this device it found, so an old copy can't be told from the right one |
+| Large file being replaced after a broken connection | none, for up to about 45 seconds | The older file shows with nothing saying a newer one is coming; maybe no words needed |
