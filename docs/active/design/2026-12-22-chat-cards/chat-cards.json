@@ -2367,7 +2367,7 @@
   {
    "id": "P-a-late",
    "page": "Changed since you approved",
-   "intro": "Three cards redone after your comments, and one more problem I found in the buddy’s window.",
+   "intro": "Two cards fixed after your comments. The other seven are the ones you ticked.",
    "stage": "after"
   },
   {
@@ -2380,20 +2380,32 @@
    "calls": [
     {
      "id": "expired",
-     "call": "The “buttons stopped working” card now looks like a normal request.",
-     "why": "It should be rare: only in Claude Code chats, if the small program carrying your answer crashes. The assistant is still waiting, so the card has to stay. Its buttons are Claude Code’s own choices.",
+     "call": "The “buttons stopped working” card now has the standard “Always allow” button.",
+     "why": "It was different because I showed Claude Code’s own menu words as the button. Now it’s our usual button, and the line under the title says what it covers.",
      "visual": true,
-     "picture": "pictures/fix2-expired.png",
+     "picture": "pictures/fix3-expired.png",
      "shows": "built",
      "picture_name": "Now",
-     "before": "pictures/late-expired-after.png",
+     "before": "pictures/fix2-expired.png",
      "before_shows": "built",
      "before_name": "Last time",
      "more": {
-      "today": "The card gave a long apology and two mismatched buttons.",
-      "problem": "I can’t just remove it. The assistant would sit there waiting, and nothing in the chat would tell you.",
-      "change": "The apology and the odd gray button are gone, and an X closes the card. If you answer in the terminal instead, the card closes by itself."
+      "today": "The button said “Yes, and don’t ask again for rm commands”.",
+      "problem": "It was the same choice as “Always allow”, but it looked like something new.",
+      "change": "For file edits it says “Allow all edits”, as on the normal card. If Claude Code offers a choice the app doesn’t recognize, the button keeps Claude Code’s words, so it never promises more than it gives. Pressing it still answers right away. On a normal red card, “Always allow” asks you to confirm first."
      }
+    },
+    {
+     "id": "password",
+     "call": "A helper’s password card has four matching corners.",
+     "why": "The sharp corner belongs on message bubbles. Red cards inside a helper’s card no longer have it.",
+     "visual": true,
+     "picture": "pictures/fix3-password.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/fix2-password.png",
+     "before_shows": "built",
+     "before_name": "Last time"
     },
     {
      "id": "terminal",
@@ -2404,18 +2416,6 @@
      "shows": "built",
      "picture_name": "Now",
      "before": "pictures/late-expired-after.png",
-     "before_shows": "built",
-     "before_name": "Last time"
-    },
-    {
-     "id": "password",
-     "call": "A helper’s password request is now one card with one command.",
-     "why": "You were right: the line on top was a leftover describing the same request twice. The box around it is gone too.",
-     "visual": true,
-     "picture": "pictures/fix2-password.png",
-     "shows": "built",
-     "picture_name": "Now",
-     "before": "pictures/late-password-after.png",
      "before_shows": "built",
      "before_name": "Last time"
     },
@@ -2492,8 +2492,8 @@
      "before_name": "When you approved"
     }
    ],
-   "reopened": "You ticked four and asked about three.",
-   "reframed": "The first five are new or redone, and they answer what you asked. The last four are the ones you already ticked."
+   "reopened": "You ticked seven and commented on two.",
+   "reframed": "The first two are fixed and need your answer. The rest are unchanged since you ticked them."
   },
   {
    "id": "A-late-wren",
