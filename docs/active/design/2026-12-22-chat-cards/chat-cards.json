@@ -2367,7 +2367,7 @@
   {
    "id": "P-a-late",
    "page": "Changed since you approved",
-   "intro": "Gemini’s review found mistakes. Fixing them changed how seven cards look.",
+   "intro": "Three cards redone after your comments, and one more problem I found in the buddy’s window.",
    "stage": "after"
   },
   {
@@ -2378,6 +2378,71 @@
    "headline": "What looks different now",
    "gallery": true,
    "calls": [
+    {
+     "id": "expired",
+     "call": "The “buttons stopped working” card now looks like a normal request.",
+     "why": "It should be rare: only in Claude Code chats, if the small program that carries your answer crashes while a card is waiting. The assistant is still waiting for you, so the card has to stay. Its buttons are now Claude Code’s own choices, in the usual colors.",
+     "visual": true,
+     "picture": "pictures/fix2-expired.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-expired-after.png",
+     "before_shows": "built",
+     "before_name": "Last time",
+     "more": {
+      "today": "The card gave a long apology and two mismatched buttons.",
+      "problem": "I can’t just remove it. The assistant would sit there waiting, and nothing in the chat would tell you.",
+      "change": "The apology and the odd gray button are gone, and an X closes the card. If you answer in the terminal instead, the card closes by itself."
+     }
+    },
+    {
+     "id": "terminal",
+     "call": "If the app can’t read that menu, the card sends you to the terminal.",
+     "why": "This is the backup for the card above, so it should be rarer still.",
+     "visual": true,
+     "picture": "pictures/fix2-terminal.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-expired-after.png",
+     "before_shows": "built",
+     "before_name": "Last time"
+    },
+    {
+     "id": "password",
+     "call": "A helper’s password request is now one card with one command.",
+     "why": "You were right: the line on top was a leftover describing the same request twice. The box around it is gone too.",
+     "visual": true,
+     "picture": "pictures/fix2-password.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-password-after.png",
+     "before_shows": "built",
+     "before_name": "Last time"
+    },
+    {
+     "id": "small",
+     "call": "Questions in the buddy’s window now use the form you designed.",
+     "why": "What you saw was the old card. The buddy’s window had its own separate version, and I missed it in the redesign. That version is deleted, so there’s only one question card now.",
+     "visual": true,
+     "picture": "pictures/fix2-small.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/fix2-small-before.png",
+     "before_shows": "built",
+     "before_name": "Last time"
+    },
+    {
+     "id": "buddy",
+     "call": "Every other card in the buddy’s window has its white boxes back.",
+     "why": "The boxes were see-through there, and the buttons looked muddy. I found this while fixing the question card.",
+     "visual": true,
+     "picture": "pictures/fix2-buddy.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/fix2-buddy-before.png",
+     "before_shows": "built",
+     "before_name": "Before"
+    },
     {
      "id": "popup",
      "call": "A helper’s request shows the whole command above its buttons.",
@@ -2415,30 +2480,6 @@
      "before_name": "When you approved"
     },
     {
-     "id": "expired",
-     "call": "A dangerous request stays red after its buttons stop working.",
-     "why": "It used to lose its color and its warning, although it could still be waiting for you in the terminal.",
-     "visual": true,
-     "picture": "pictures/late-expired-after.png",
-     "shows": "built",
-     "picture_name": "Now",
-     "before": "pictures/late-expired-before.png",
-     "before_shows": "built",
-     "before_name": "When you approved"
-    },
-    {
-     "id": "password",
-     "call": "A helper’s password box no longer covers the line above it.",
-     "why": "Only its position changed.",
-     "visual": true,
-     "picture": "pictures/late-password-after.png",
-     "shows": "built",
-     "picture_name": "Now",
-     "before": "pictures/late-password-before.png",
-     "before_shows": "built",
-     "before_name": "When you approved"
-    },
-    {
      "id": "hire",
      "call": "Always allowing a helper says how far that reaches.",
      "why": "It said “in this project”, but some helpers are allowed in every project. What gets allowed hasn’t changed.",
@@ -2449,20 +2490,10 @@
      "before": "pictures/late-hire-before.png",
      "before_shows": "built",
      "before_name": "When you approved"
-    },
-    {
-     "id": "small",
-     "call": "The buddy’s small window says when more requests are waiting.",
-     "why": "“1/2” is the question you’re on. “Request 1 of 2” means another request comes after this one.",
-     "visual": true,
-     "picture": "pictures/late-small-after.png",
-     "shows": "built",
-     "picture_name": "Now",
-     "before": "pictures/late-small-before.png",
-     "before_shows": "built",
-     "before_name": "When you approved"
     }
-   ]
+   ],
+   "reopened": "You ticked four and asked about three.",
+   "reframed": "The first five are new or redone, and they answer what you asked. The last four are the ones you already ticked."
   },
   {
    "id": "A-late-wren",
@@ -2503,7 +2534,8 @@
      "picture": "pictures/late-wren-A.png",
      "shows": "built"
     }
-   ]
+   ],
+   "resolved": "Built. It reads the same way in the popup and in the chat."
   },
   {
    "id": "P-a-pick",
