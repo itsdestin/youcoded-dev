@@ -139,3 +139,5 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 | A file whose name Windows can't use | none: the file is silently missing on Windows | Proposal needed |
 | "Is this the same project?" | Names the project and the other device only | Does not say WHICH folder on this device it found, so an old copy can't be told from the right one |
 | Large file being replaced after a broken connection | none, for up to about 45 seconds | The older file shows with nothing saying a newer one is coming; maybe no words needed |
+| A moved chat that starts although some of its attached files never came | none, only a log line | Nobody is told which files are missing. Nearest approved: "That file isn't on this device." (one tapped file) |
+| Remove project window, project already stopped, or no other device | "stops syncing" / "Remove from all devices" | Untrue or without effect in those two cases |
