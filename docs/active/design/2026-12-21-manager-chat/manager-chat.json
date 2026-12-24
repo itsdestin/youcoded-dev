@@ -734,7 +734,8 @@
           "shows": "proposed",
           "visual": true
         }
-      ]
+      ],
+      "resolved": "\"Later\" is now a Snooze button with your six times. It's drawn, with what happens around it, under \"The last details\"."
     },
     {
       "id": "P-4",
@@ -787,9 +788,7 @@
             "Nothing compares projects for you."
           ]
         }
-      ],
-      "reopened": "You picked one for each project, and maybe one over everything.",
-      "reframed": "It says how the two would work together. When a manager refreshes and clears itself is now its own question below."
+      ]
     },
     {
       "id": "M-4",
@@ -835,7 +834,8 @@
             "You get today's problem: slow, and forgetful in ways you can't see."
           ]
         }
-      ]
+      ],
+      "resolved": "It clears itself between jobs, and there's a Reset button too. The briefing it rebuilds afterwards is drawn under \"The last details\"."
     },
     {
       "id": "M-5",
@@ -897,7 +897,8 @@
           "shows": "proposed",
           "visual": true
         }
-      ]
+      ],
+      "resolved": "The other four stay as they are. You wanted to think more about old, finished things, so that's now a question of its own under \"The last details\"."
     },
     {
       "id": "M-2",
@@ -1004,6 +1005,155 @@
             "problem": "Closing the wrong one could interrupt something you wanted.",
             "change": "Finished chats get tidied away, and you can always reopen them."
           }
+        }
+      ]
+    },
+    {
+      "id": "P-7",
+      "page": "The last details",
+      "intro": "Your three notes from last time. After this comes the full plan.",
+      "stage": "design"
+    },
+    {
+      "id": "F-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "How Snooze works",
+      "calls": [
+        {
+          "id": "times",
+          "call": "Your six times",
+          "why": "30 minutes, 1, 3, 6 or 12 hours, or 1 day.",
+          "more": {
+            "today": "There's no way to put a question off.",
+            "problem": "A big question sits in front of the quick ones.",
+            "change": "You press Snooze and pick a time."
+          },
+          "picture": "pictures/snooze-menu.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "where",
+          "call": "Snoozed cards wait at the bottom",
+          "why": "Each one says when it's back, with \"Bring back now\".",
+          "more": {
+            "today": "Nothing like this exists yet.",
+            "problem": "If they vanished, you'd worry you'd forgotten one.",
+            "change": "You can always see what you've put off, and get it back early."
+          },
+          "picture": "pictures/snoozed-list.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "gone",
+          "call": "It clears itself if you deal with it",
+          "why": "Answer in the chat, or tell the manager, and the snoozed card goes away.",
+          "more": {
+            "today": "A question can be answered in more than one place.",
+            "problem": "Being asked again about something you've answered is annoying.",
+            "change": "You never see a card for something that's already settled."
+          }
+        },
+        {
+          "id": "dot",
+          "call": "No dot while it's snoozed",
+          "why": "The dot comes back when the card does.",
+          "more": {
+            "today": "A dot means something needs you.",
+            "problem": "If the dot stayed on, snoozing wouldn't give you any peace.",
+            "change": "It's quiet until the time you picked. The work it holds up keeps waiting."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "What happens when the manager starts fresh",
+      "calls": [
+        {
+          "id": "button",
+          "call": "A Reset button at the top of its chat",
+          "why": "It does the same thing as when it clears itself.",
+          "more": {
+            "today": "You can start a new chat, but it knows nothing.",
+            "problem": "If the manager seems muddled, you need a quick way to fix it.",
+            "change": "One press. It saves its notes first, so there's no warning to click through."
+          },
+          "picture": "pictures/manager-reset.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "brief",
+          "call": "It writes itself a new briefing",
+          "why": "From your goals, how you like things done, and what every chat is doing right now.",
+          "more": {
+            "today": "A shortened chat keeps a summary of old messages, right or wrong.",
+            "problem": "Mistakes in a summary get carried along forever.",
+            "change": "It starts from facts it has just checked. You see the briefing, so you can correct it."
+          }
+        },
+        {
+          "id": "need",
+          "call": "It only looks up the rest when it needs it",
+          "why": "Ask about sign-ups, and it reads up on sign-ups.",
+          "more": {
+            "today": "Chats carry everything they've ever read.",
+            "problem": "Too much at once makes it slower and less accurate.",
+            "change": "It stays quick. The first question about a job can take a few seconds longer."
+          }
+        }
+      ]
+    },
+    {
+      "id": "F-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "late": "You wanted to think more about whether keeping old, finished things leads to rot.",
+      "headline": "What should happen to notes about finished work?",
+      "today": "I suggested moving finished work into a history. You worried that old notes would go stale.",
+      "checked": "Thought through again after your note, on December 23. Finished chats staying in your chat list is how the app works today.",
+      "problem": "You're right to worry. Old notes describe how things were. If the manager reads them later, it can treat them as true now.",
+      "proposal": "Your decisions and preferences always stay. This is only about finished work, and the chats themselves are never deleted.",
+      "options": [
+        {
+          "id": "drop",
+          "label": "Remove them after a week",
+          "recommended": true,
+          "pros": [
+            "Nothing old is left to go stale.",
+            "If you ask about old work, it finds the original chat, which can't be out of date about what happened."
+          ],
+          "cons": [
+            "Answers about old work take a little longer."
+          ]
+        },
+        {
+          "id": "history",
+          "label": "Keep a separate history",
+          "pros": [
+            "Quick answers about old work, and a record you can scroll."
+          ],
+          "cons": [
+            "It can still go stale, and it's one more thing to keep right."
+          ]
+        },
+        {
+          "id": "keep",
+          "label": "Keep everything",
+          "pros": [
+            "Nothing to think about."
+          ],
+          "cons": [
+            "The notes grow, and old facts mix with new ones."
+          ]
         }
       ]
     }
