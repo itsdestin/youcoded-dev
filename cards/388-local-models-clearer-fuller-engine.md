@@ -11,8 +11,8 @@ why: Destin, 2026-12-24: a much cleaner, more complete UI for the local engine a
 work: session/388-local-engine-settings
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Explored today's screens and what the app sends per message; first deck (understanding stage) built
+Next: Destin answers the deck; then draw 2-4 layouts per screen
 Blocked: nothing.
 
 Chats
