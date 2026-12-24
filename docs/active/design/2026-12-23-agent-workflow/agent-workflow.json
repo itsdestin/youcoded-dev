@@ -509,9 +509,7 @@
       "More to review at the start, and rough designs will change."
      ]
     }
-   ],
-   "reopened": "You wanted the big picture first and one deck, and were open to other ways.",
-   "reframed": "All three choices keep one chat and one deck, and start with your goal. Mesh is now laid out as an example."
+   ]
   },
   {
    "id": "C-map",
@@ -619,84 +617,6 @@
     }
    ],
    "resolved": "Joined with the question about splitting up big features, which now shows Mesh as a real example."
-  },
-  {
-   "id": "Q-merge",
-   "words": true,
-   "surface": "How features get built",
-   "path": "What happens to finished pieces",
-   "headline": "Should unfinished parts of a big feature sit in the main app, turned off, until you say it is ready?",
-   "today": "Mesh is kept completely apart from the main app. It is now more than 1,400 saved changes away from it.",
-   "problem": "The two keep drifting apart. The longer that goes on, the harder and riskier it is to put them together.",
-   "proposal": "Unfinished parts of any big feature would be in the app but turned off. Nobody can see, open or start them, except in a test copy. For Mesh, you agreed nothing reaches people until one release, and this keeps that. The steps are below.",
-   "checked": "Read in the Mesh code and decisions on December 23. Nothing was run.",
-   "options": [
-    {
-     "id": "off",
-     "label": "In the app, turned off",
-     "pros": [
-      "Clashes with other work show up early, while they are small.",
-      "The final release is a smaller step."
-     ],
-     "cons": [
-      "Some changes affect parts of the app people already use, even while the feature is off, so each needs its own check."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "wait",
-     "label": "Apart until finished",
-     "pros": [
-      "No chance of unfinished work affecting people."
-     ],
-     "cons": [
-      "One very large, risky step at the end."
-     ]
-    }
-   ],
-   "reopened": "You asked what hidden means, and how it would work with something like GitHub sync.",
-   "reframed": "“Hidden” meant turned off: no button, no menu, nothing running. Mesh is laid out from start to release."
-  },
-  {
-   "id": "C-hidden",
-   "words": true,
-   "surface": "How features get built",
-   "path": "A real example",
-   "headline": "If you choose “turned off”: how Mesh would replace GitHub sync",
-   "calls": [
-    {
-     "id": "h1",
-     "call": "The unfinished Mesh joins the main app, turned off.",
-     "why": "GitHub sync is today’s way of keeping chats and projects the same across devices. People keep using it, see nothing of Mesh, and Mesh connects to nothing."
-    },
-    {
-     "id": "h2",
-     "call": "GitHub sync is tested again first.",
-     "why": "Mesh changed some code that GitHub sync also uses. Turning Mesh off does not undo that, so this is the main risk."
-    },
-    {
-     "id": "h3",
-     "call": "You turn Mesh on in a separate test copy of the app.",
-     "why": "It uses copied chats and projects first. Your everyday app is not touched."
-    },
-    {
-     "id": "h4",
-     "call": "The switch is rehearsed with a real GitHub account and two devices.",
-     "why": "That includes failures, such as losing the connection halfway. There is little way back after switching, so backups come first."
-    },
-    {
-     "id": "h5",
-     "call": "You decide it is ready, and everyone switches in one release.",
-     "why": "The app does one last GitHub sync, moves people over, and keeps GitHub only as a backup. The two never run side by side, as you already decided."
-    },
-    {
-     "id": "h6",
-     "call": "The old GitHub sync code is removed later.",
-     "why": "Restoring from GitHub stays until there is a new backup to replace it."
-    }
-   ],
-   "context": true,
-   "numbered": true
   },
   {
    "id": "P-proto",
@@ -910,7 +830,8 @@
      "call": "Every warning has to earn its place.",
      "why": "The agent asks in order: can we prevent it, can it fix itself, can the person do something? If not, it is not shown, unless it is about safety, privacy or losing work."
     }
-   ]
+   ],
+   "resolved": "Changed: agents look through many screens and choose the handful with the best look and feel to match, even if they do a different job."
   },
   {
    "id": "Q-guide",
@@ -1343,7 +1264,8 @@
       "Connects to automations (tasks that run by themselves), which are still changing."
      ]
     }
-   ]
+   ],
+   "resolved": "You were right: the app already lets you browse and search old chats. I read a planning note and did not check the app. Your studio idea replaces it."
   },
   {
    "id": "L-try",
@@ -1462,6 +1384,423 @@
    "answer": "words",
    "prompt": "Anything I missed or got wrong",
    "resolved": "Read. The plan continues in the same direction."
+  },
+  {
+   "id": "P-mesh",
+   "page": "Mesh and GitHub sync",
+   "intro": "Your question was how something that replaces GitHub sync can sit in the app turned off. This is the full answer.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-merge",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What happens to finished pieces",
+   "headline": "How should Mesh get into the app without breaking GitHub sync?",
+   "today": "Mesh is still completely separate, so nobody is affected. Besides adding new screens, it changed parts people already use: GitHub sync itself, Pages, the message box and the phone app.",
+   "problem": "“Turned off” stops Mesh from running, but does not undo those changes. It is like replacing pipes people already use while adding a second water system that is shut off.",
+   "proposal": "You were right to doubt it. First, the changes to parts people already use go in, in small tested pieces, with GitHub sync still running. Mesh itself goes in last, turned off. By then, turned off really does leave GitHub sync alone. For big features that replace nothing, your earlier choice stands.",
+   "checked": "Read in the Mesh code on December 23. Nothing was run.",
+   "options": [
+    {
+     "id": "pieces",
+     "label": "Small pieces, then Mesh",
+     "pros": [
+      "If GitHub sync breaks, we know which small change did it, and can undo just that.",
+      "Improvements such as safer handling of clashing Pages reach you sooner."
+     ],
+     "cons": [
+      "More steps, and each piece needs testing on two devices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "apart",
+     "label": "Apart until release",
+     "pros": [
+      "Nothing people use today changes until Mesh is ready."
+     ],
+     "cons": [
+      "One very large, risky step at the end, and it gets harder every week."
+     ]
+    },
+    {
+     "id": "once",
+     "label": "All in now, turned off",
+     "pros": [
+      "The quickest way to stop Mesh drifting from the app."
+     ],
+     "cons": [
+      "About 300 existing files change at once. If GitHub sync breaks, turning Mesh off would not fix it."
+     ]
+    }
+   ],
+   "reopened": "You asked how the conflict with GitHub sync would be handled, and I did not answer.",
+   "reframed": "The clash is now explained step by step below, including why “turned off” is not enough for Mesh."
+  },
+  {
+   "id": "C-clash",
+   "words": true,
+   "surface": "How features get built",
+   "path": "How the clash is handled",
+   "headline": "What happens to GitHub sync at each point",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "On one device, only one of the two ever syncs.",
+     "why": "A saved setting picks GitHub sync or Mesh. There is no setting that runs both. Today it picks GitHub sync."
+    },
+    {
+     "id": "c1b",
+     "call": "A device switches by itself when it gets the update that releases Mesh.",
+     "why": "You decided this earlier: one release for everyone. Nobody has to press anything, and nothing switches before you release it."
+    },
+    {
+     "id": "c2",
+     "call": "When a device switches, it does one last GitHub sync, then Mesh takes over.",
+     "why": "After that, GitHub only receives backups from it. If the last sync fails, the device stays on GitHub sync and tries again."
+    },
+    {
+     "id": "c2b",
+     "call": "Once a device has switched, it cannot go back to GitHub sync by itself.",
+     "why": "If something went badly wrong, we would have to send everyone another update to undo it. That way back is planned but not finished, so it has to be done before release."
+    },
+    {
+     "id": "c3",
+     "call": "If your laptop has switched and your desktop has not, they stop seeing each other’s new work.",
+     "why": "It catches up once both have switched. A chat you continued on both would become two versions, and you choose between them."
+    },
+    {
+     "id": "c4",
+     "call": "If the app closes halfway through, it continues from the same step.",
+     "why": "It does not start over, and does not run both."
+    },
+    {
+     "id": "c5",
+     "call": "A test copy of the app has its own separate storage.",
+     "why": "So trying Mesh there should not touch your everyday chats, as long as it is started the normal way. Mesh should also refuse to start on storage another copy is using. It does not do that yet."
+    }
+   ],
+   "context": true,
+   "numbered": true
+  },
+  {
+   "id": "C-block",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Before anyone could switch",
+   "headline": "What still has to be fixed in Mesh",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "A likely bug could keep some people stuck on GitHub sync.",
+     "why": "It would affect anyone who stopped syncing one of their projects. It was found by reading the code and has not been tried."
+    },
+    {
+     "id": "b2",
+     "call": "Nothing tells you which of your other devices still need to switch.",
+     "why": "Without it, missing work on another device would look like a fault."
+    },
+    {
+     "id": "b3",
+     "call": "Our server that connects devices away from home is not set up.",
+     "why": "Until it is, switched devices could only reach each other on the same wifi."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "P-wording",
+   "page": "The wording guide",
+   "intro": "A first draft, built from your own corrections. Tick what is right and change what is not. It takes effect only after this.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-decide",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Where you have said two different things",
+   "headline": "What I would write down, unless you change it",
+   "calls": [
+    {
+     "id": "sync",
+     "call": "“Enable sync”, not “Turn on sync”.",
+     "why": "You changed it to “Enable” twice in Mesh. The app still says “Turn on sync”, so those places would change too."
+    },
+    {
+     "id": "ask",
+     "call": "Yes-or-no popups may ask a question. Everything else is a statement.",
+     "why": "You wrote “Pair this device?” yourself. You also wrote “Enable cloud caching?” for a switch, which would become “Enable cloud caching”."
+    },
+    {
+     "id": "caps",
+     "call": "Only the first word of a label gets a capital letter.",
+     "why": "You approved this for the whole app, but sometimes type “Global Context”. Agents would follow the approved style unless you say to keep your capitals."
+    },
+    {
+     "id": "chat",
+     "call": "“Chat”, not “conversation” or “session”.",
+     "why": "The app mixes all three. New text would say “chat”. Changing the old text would be its own piece of work, shown to you first."
+    },
+    {
+     "id": "helper",
+     "call": "“Helper”, not “specialist” or “sub-agent”.",
+     "why": "The app uses “helper” and “specialist”, and Mesh added “sub-agent”."
+    },
+    {
+     "id": "tech",
+     "call": "A technical name is fine if people can look it up. Explaining how it works is not.",
+     "why": "You chose “GPU acceleration” over “graphics chip”."
+    },
+    {
+     "id": "next",
+     "call": "State the next step only when it is not obvious.",
+     "why": "You added one after signing in, but removed “Press Send again once you're reconnected”."
+    },
+    {
+     "id": "info",
+     "call": "One short line if people need it to decide. Anything extra goes behind an (i).",
+     "why": "You have chosen each of these at different times."
+    }
+   ]
+  },
+  {
+   "id": "L-rules",
+   "words": true,
+   "surface": "How features get built",
+   "path": "The ten rules",
+   "headline": "What agents would be told about wording",
+   "calls": [
+    {
+     "id": "r1",
+     "call": "Use the ordinary name for a thing, never a made-up one.",
+     "why": "“Your other devices” became “Paired devices”."
+    },
+    {
+     "id": "r2",
+     "call": "Remove any line that repeats the screen or that nobody needs.",
+     "why": "You removed “Combining puts them together. Nothing is deleted.” completely."
+    },
+    {
+     "id": "r3",
+     "call": "Write what stays as a complete, ordinary sentence.",
+     "why": "“Reduced effects keep it responsive.” became “You can enable reduced visual effects to keep things responsive.”"
+    },
+    {
+     "id": "r4",
+     "call": "Say what it means for the person, and what to do next if they have to act.",
+     "why": "“Sign in successful.” became “Sign in successful. Send another message to continue.”"
+    },
+    {
+     "id": "r5",
+     "call": "A warning has to earn its place.",
+     "why": "Prevent it, let it fix itself, or give the person something to do. Otherwise leave it out, unless it is about safety, privacy or losing work."
+    },
+    {
+     "id": "r6",
+     "call": "Do not explain how the app works inside.",
+     "why": "Grey lines explaining automations became one (i) beside the title."
+    },
+    {
+     "id": "r7",
+     "call": "Labels and headings are statements, never riddles. Only a yes-or-no popup may ask a question.",
+     "why": "“what it does, when it runs, what it may do” became “Schedule” and “Permissions”."
+    },
+    {
+     "id": "r8",
+     "call": "A button says exactly what pressing it does.",
+     "why": "“Turn on sync and copy” became “Enable sync and download”."
+    },
+    {
+     "id": "r9",
+     "call": "Call one thing by one name everywhere.",
+     "why": "“when have we ever used the term \"shared\" for projects? do you mean synced?”"
+    },
+    {
+     "id": "r10",
+     "call": "When you give the words, they are used unchanged.",
+     "why": "Only typing slips and capital letters are fixed, and you are told. If the words do not fit or are not quite true, you rewrite them, not the agent."
+    },
+    {
+     "id": "r11",
+     "call": "Use the word list, so the same thing always has the same name.",
+     "why": "Twenty entries so far, all from your corrections or words already in the app. Press More to see them, and say which are wrong.",
+     "more": {
+      "today": "Already in the app: Try again (not Retry). Sign in. Sign-in expires (not ends). Open in browser. Browse files. Default model. Manage models and providers. Connected services (not accounts). Wants additional permissions. No sound detected. GPU acceleration. Files (not Artifacts). Not synced (not Only on this computer). MB and GB.",
+      "problem": "Your Mesh corrections, not released yet: Continue on this device (not Talk here). Enable sync for this project. Paired devices (not Your other devices). Direct local connection (not Online). Synced, for a project (not shared).",
+      "change": "Your correction from Pages: Advanced settings (not Rules). New words are added when you correct one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-first",
+   "page": "What I would build first",
+   "intro": "The smallest version that can show whether this works. Everything here is for the chats that build YouCoded, not the app itself.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-first",
+   "words": true,
+   "surface": "How features get built",
+   "path": "First: decisions that reach the agent",
+   "headline": "What gets built, then tested on Mesh",
+   "calls": [
+    {
+     "id": "page",
+     "call": "Your deck answers are copied onto the feature’s page when you press Submit.",
+     "why": "A tool copies them, so nobody can reword them. The agent only says which part of the feature each belongs to, and what it replaces."
+    },
+    {
+     "id": "chat",
+     "call": "The agent has to go through what you said in chat before it can show you a new deck.",
+     "why": "It marks which messages were decisions, and the tool copies your exact words. It can still misjudge, but it can no longer forget to look.",
+     "more": {
+      "today": "Only deck answers are saved reliably.",
+      "problem": "What you say in chat is often lost when a chat’s memory resets.",
+      "change": "The deck will not build until your recent messages have been sorted."
+     }
+    },
+    {
+     "id": "main",
+     "call": "The main chat gets the page when it starts and after every memory reset.",
+     "why": "This happens automatically. It gets the goal, the list of parts, and everything about the part it is working on."
+    },
+    {
+     "id": "help",
+     "call": "A helper cannot start until the main chat says which part of the page it needs.",
+     "why": "The tool then adds that part word for word. Helpers doing small lookups can be marked as not needing one.",
+     "more": {
+      "today": "The main chat writes each helper’s instructions by hand.",
+      "problem": "About half of the Mesh helpers were not pointed to your decisions.",
+      "change": "The right part is attached every time. The main chat could still choose the wrong part."
+     }
+    },
+    {
+     "id": "exists",
+     "call": "Before suggesting something to build, the agent has to check the current app, not only the plans.",
+     "why": "I suggested building a way to browse old chats when the app already had one, because I only read a plan. Suggestions now have to say what exists and how that was checked."
+    },
+    {
+     "id": "test",
+     "call": "Then new helpers get four Mesh jobs, without being told what went wrong.",
+     "why": "They must follow your decisions on the switches, closing chats, missing projects and pairing words. If any of them miss one, I stop and tell you."
+    },
+    {
+     "id": "gone",
+     "call": "If the trial goes well, it replaces hand-written decision lists and “read this first” notes.",
+     "why": "They are then deleted, so the instructions get shorter. Until then, other chats keep working as they do now."
+    }
+   ]
+  },
+  {
+   "id": "L-second",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Then: decks, prototypes and screens",
+   "headline": "What follows only if the first test passes",
+   "calls": [
+    {
+     "id": "deck",
+     "call": "Each deck opens with your goal and the list of parts, and every row says when it happens and what changes.",
+     "why": "The deck tool would refuse a row that does not."
+    },
+    {
+     "id": "proto",
+     "call": "A design cannot be called finished while unpicked versions are still in the app.",
+     "why": "Approved and finished pictures appear side by side, with differences pointed out."
+    },
+    {
+     "id": "checks",
+     "call": "A deck with one of the simple screen mistakes does not reach you until it is fixed.",
+     "why": "You approved this earlier. If a check flags something that is actually fine, the check gets corrected, so agents do not waste time working around it."
+    },
+    {
+     "id": "cost",
+     "call": "Work will start a little slower.",
+     "why": "Agents have to sort your decisions and pass more checks first. If that turns into busywork, it gets cut."
+    }
+   ]
+  },
+  {
+   "id": "P-studio",
+   "page": "The first real feature",
+   "intro": "Your idea: a better place to work with images, video and 3D. This time I checked the app’s current code, not just the plans.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-studio",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Images, video and 3D",
+   "headline": "Which part of an image, video and 3D studio would help you most first?",
+   "today": "Chats can make pictures, speech and short videos, but that is not released yet. You can view pictures. Videos and 3D models do not open in the app at all.",
+   "problem": "This would be the first feature built the new way, so it should be medium-sized. I do not know which part slows you down most: seeing results, giving feedback on them, or making new ones.",
+   "proposal": "On November 18 you saved the studio idea for later, then suggested it here. All three choices could grow into one studio. The one you pick gets its own deck, with real designs.",
+   "checked": "Checked in the app’s current code, from December 22. The app was not opened.",
+   "options": [
+    {
+     "id": "review",
+     "label": "Review renders",
+     "pros": [
+      "A Page that shows a project’s newest renders. Compare versions, mark what is wrong, and send your notes to a chat.",
+      "Fits your Blender projects, and tests every part of the new process."
+     ],
+     "cons": [
+      "Medium: about the size of the Money page.",
+      "Still pictures only at first. Long renders and video would need more work on Pages."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "open",
+     "label": "Open video and 3D",
+     "pros": [
+      "Click a video or model to play it or turn it around, inside YouCoded.",
+      "The smallest of the three, and useful right away."
+     ],
+     "cons": [
+      "Part of the file viewer, not a Page.",
+      "Few decisions, so it tests the new process less."
+     ]
+    },
+    {
+     "id": "make",
+     "label": "Make and refine",
+     "pros": [
+      "Describe a picture, compare tries, refine one, turn it into a short video.",
+      "Builds on what chats can already make."
+     ],
+     "cons": [
+      "The biggest of the three, and making things costs real money.",
+      "Overlaps with what you can do in a chat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-not",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What to expect",
+   "headline": "If you choose Review renders: what the first version would leave out",
+   "calls": [
+    {
+     "id": "n1",
+     "call": "No video editing timeline.",
+     "why": "It would be a very large feature on its own. Nothing like it exists in the app."
+    },
+    {
+     "id": "n2",
+     "call": "No controlling Blender live from the Page.",
+     "why": "The assistant can already run Blender for you from a chat. The Page would show what comes out."
+    },
+    {
+     "id": "n3",
+     "call": "It would be your own Page first, not shared with others.",
+     "why": "Sharing depends on Pages work that is not finished yet."
+    }
+   ]
   }
  ],
  "notes_handled": {
