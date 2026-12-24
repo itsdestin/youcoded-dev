@@ -25,7 +25,7 @@ import time
 
 from .grows import settled_ids
 from .live import has_live
-from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, row_of_pic, row_states, tickable, workspace_root
+from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, listed_row_of_pic, row_states, tickable, workspace_root
 
 # WHY not workspace_root() (2026-09-26): that is where the SUB-REPO checkouts are cloned once
 # (youcoded/, wecoded-themes/) and shared across every worktree — it is NOT where this deck
@@ -245,7 +245,7 @@ def extras(a, st=None):
             out.append(f'\n    reword {k} — "{(t or "").strip()}"')
     # WHY the row's own words (round 13): an area on a row's picture is that row's comment, so the line says which row.
     for i, m in enumerate(a.get('marks') or []):
-        row = row_of_pic(st, m.get('pic'))
+        row = listed_row_of_pic(st, m.get('pic'))
         pic = f'{m.get("pic")} ("{row.get("call", "")}")' if row else m.get('pic')
         out.append(f'\n    area {i + 1} on {pic} (left {m.get("x")}%, top {m.get("y")}%, '
                    f'{m.get("w")}% wide, {m.get("h")}% tall) — "{(m.get("text") or "").strip()}"')
@@ -288,7 +288,11 @@ def summary(spec, state):
         if st.get('id') in settled:
             continue
         if st.get('context'):
-            continue   # a background-only list asks nothing either (review 2026-11-10): never counted, never a line
+            # It asks nothing, so it is never counted; areas he drew on its pictures still print.
+            a = (state.get('answers') or {}).get(st['id']) or {}
+            if a.get('marks'):
+                lines.append(f'{st["id"]} comments' + extras(a, st))
+            continue
         a = (state.get('answers') or {}).get(st['id']) or {}
         v = a.get('v') or 'skip'
         counts[v] = counts.get(v, 0) + 1

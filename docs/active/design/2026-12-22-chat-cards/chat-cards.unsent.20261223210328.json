@@ -1,0 +1,133 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T19:32:52.599Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "rows": true,
+    "reason": true,
+    "spinner": true,
+    "denied": true,
+    "read": true
+   },
+   "t": 1798054372639
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798054372639
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798054372639
+  }
+ },
+ "built": {
+  "at": "2026-12-23T19:32:52Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "bc6b8bc777c802af7c005a62932c79b14f55c0bb",
+  "spec_sha256": "17205d0cbe5e565342e7e1bce14e2f0db9051b0378b261b38cb3f2d0782eef2d",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-line",
+   "A-titles",
+   "A-check",
+   "A-stop",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "rows",
+   "reason",
+   "spinner",
+   "denied",
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

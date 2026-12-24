@@ -1,0 +1,79 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T06:21:41.097Z",
+ "submitted": "2026-12-23T06:34:50Z",
+ "cur": 3,
+ "answers": {
+  "D-colors": {
+   "v": "pick",
+   "pick": "soft",
+   "t": 1798007168330,
+   "note": "idk if i like the visible stacking",
+   "seconds": 67,
+   "theme": "youcoded"
+  },
+  "L-ask-more": {
+   "v": "skip",
+   "seconds": 67,
+   "theme": "youcoded",
+   "t": 1798007168330
+  },
+  "D-steps": {
+   "v": "no",
+   "t": 1798007474710,
+   "note": "i like our single row/grouped design. this just seems to convoluted. more alternatives\n",
+   "seconds": 153,
+   "theme": "youcoded"
+  },
+  "D-question": {
+   "v": "pick",
+   "pick": "list",
+   "t": 1798007689252,
+   "note": "want to refine a bit. can i go back? how does longer text look? more alternatives",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "D-startup": {
+   "v": "yes",
+   "t": 1798007689252,
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "L-startup": {
+   "v": "skip",
+   "seconds": 72,
+   "theme": "youcoded",
+   "t": 1798007689252
+  }
+ },
+ "built": {
+  "at": "2026-12-23T06:19:18Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "db5b1673c1aab57d626ddcfb13bacc8b52249b03",
+  "spec_sha256": "1b58c24c2b9ff84d941f28a4dfbe2c3c60f113b41fb7135594661a955e3f229c",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "L-ask-more",
+   "D-steps",
+   "D-words",
+   "D-question",
+   "D-startup",
+   "L-startup"
+  ]
+ },
+ "pageNotes": {
+  "P-questions": "maybe want to see some options where hte buttons go in line with question name and the bottom elements (more/text entry,etc) full width across the bottom"
+ }
+}
