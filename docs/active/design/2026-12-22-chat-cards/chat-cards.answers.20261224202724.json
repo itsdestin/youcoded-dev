@@ -1,0 +1,158 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-24T20:24:59.117Z",
+ "submitted": "2026-12-24T20:27:24Z",
+ "cur": 0,
+ "answers": {
+  "A-late": {
+   "ok": {
+    "popup": true,
+    "plan": true,
+    "path": true,
+    "hire": true,
+    "terminal": true,
+    "small": true,
+    "buddy": true
+   },
+   "t": 1798144043475,
+   "changes": {
+    "expired": "why is this button different from our standard always allow?",
+    "password": "when this is inside a card like this, all of the corners should be rounded the same. its still shaped like a message bubble with the sharp bottom left corner"
+   },
+   "v": "other",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "A-steps": {
+   "ok": {
+    "read": true
+   },
+   "t": 1798143899163
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798143899163
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798143899163
+  }
+ },
+ "built": {
+  "at": "2026-12-24T02:28:08Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "988711ff0339b20eba62a065871170ed0f423305",
+  "spec_sha256": "b8a4c3d95171e246c08f7a4a5bacb86564450616cda24519d6839c6dc1de6bac",
+  "spec_dirty": false,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-late",
+   "A-late-wren",
+   "A-line",
+   "A-titles",
+   "A-check",
+   "A-stop",
+   "A-long",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left",
+   "A-w-long",
+   "A-w-check",
+   "A-w-blocked",
+   "A-w-trust",
+   "A-w-colors"
+  ]
+ },
+ "carried": {
+  "A-late": [
+   "popup",
+   "plan",
+   "path",
+   "hire"
+  ],
+  "A-steps": [
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}
