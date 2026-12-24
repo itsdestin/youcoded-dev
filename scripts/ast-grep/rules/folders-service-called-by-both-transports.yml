@@ -34,6 +34,6 @@ rule:
   any:
     - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "listPickerFolders$" } } }
     - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "addFolder$" } } }
-    - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "removeFolder$" } } }
+    - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "remove(Listed)?Folder$" } } }
     - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "renameFolder$" } } }
     - not: { has: { stopBy: end, kind: call_expression, has: { field: function, regex: "setFolderDescription$" } } }

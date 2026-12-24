@@ -140,4 +140,5 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 | "Is this the same project?" | Names the project and the other device only | Does not say WHICH folder on this device it found, so an old copy can't be told from the right one |
 | Large file being replaced after a broken connection | none, for up to about 45 seconds | The older file shows with nothing saying a newer one is coming; maybe no words needed |
 | A moved chat that starts although some of its attached files never came | none, only a log line | Nobody is told which files are missing. Nearest approved: "That file isn't on this device." (one tapped file) |
+| Resume pressed on a chat another device has, from a phone or browser on Remote access (a chat reference card, its preview, or a list opened before the chat moved) | none | The Resume list opens without that chat, or nothing visible happens at all, and nothing says why. Code: openWhereItRuns in mesh/resume-elsewhere.ts |
 | Remove project window, project already stopped, or no other device | "stops syncing" / "Remove from all devices" | Untrue or without effect in those two cases |
