@@ -54,7 +54,7 @@ Sibling rule: `native-permissions.md` (the permission-store quad/v2 half of 1b).
 - **Hire subject = grant width (D1/D2)**: built-in `${charter}:${workDir}`; `user` `${charter}:file:${id}@${fp}`; `project` `${charter}:${workDir}:file:${id}@${fp}` (`fp` = file sha256; edits re-ask). Auto-edit appends `{Task,'*:file:*',ask}`; a `task_id` resume is gated by the ledger's spawn-time `definitionFingerprint`. Guards: `task-tool`/`permission-engine`/`native-session-host`/`describe-rule` tests.
 - **One emitter feeds the run card** — a private `mutate()` wrapper around `home.mutateJson` in `delegation-ledger.ts`; no other call site touches `mutateJson`. Notes live only on `run.notes`; the card appends by index-id, never rebuilds.
 - **Open asks replay on reconnect via `pendingEventsFor`, paired with a `PermissionResolved` purge** — a reconnecting phone never sees live buttons on an answered ask.
-- **The Specialists popup is a management surface** — every button routes through `PermissionAsk` → `respondToPermission`, like a top-level ask.
+- **The Specialists popup is a management surface** — every button routes through `PermissionButtons` → `respondToPermission`, like a top-level ask.
 
 ## Specialists (plan 1b) — background, durability, steering — guards: `specialist-delegation-ledger`/`specialist-child-ask-router`/`native-session-host` (quiesce-cascade) tests
 - **Specialists have no per-child step cap.** `SPECIALIST_SPAWN_BUDGET_PER_SESSION = 30` remains the per-parent lifetime runaway-delegation backstop; concurrency/single-writer limits, doom-loop, permissions and lifecycle controls remain.
