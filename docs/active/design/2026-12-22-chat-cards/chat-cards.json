@@ -2365,6 +2365,147 @@
    ]
   },
   {
+   "id": "P-a-late",
+   "page": "Changed since you approved",
+   "intro": "Gemini’s review found mistakes. Fixing them changed how seven cards look.",
+   "stage": "after"
+  },
+  {
+   "id": "A-late",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "Before and after",
+   "headline": "What looks different now",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "popup",
+     "call": "A helper’s request shows the whole command above its buttons.",
+     "why": "This is the popup listing the helpers your assistant hired. The command used to be squeezed beside the buttons. The popup is a little taller now.",
+     "visual": true,
+     "picture": "pictures/late-popup-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-popup-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "plan",
+     "call": "A plan says what else your Yes allows.",
+     "why": "Some plans also let the assistant do certain things without asking again. The card never told you that. Other plans look the same as before.",
+     "visual": true,
+     "picture": "pictures/late-plan-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-plan-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "path",
+     "call": "A delete says where the folder really is.",
+     "why": "“..” means the folder is outside the one the assistant is working in. The card also says which folder the command starts in.",
+     "visual": true,
+     "picture": "pictures/late-path-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-path-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "expired",
+     "call": "A dangerous request stays red after its buttons stop working.",
+     "why": "It used to lose its color and its warning, although it could still be waiting for you in the terminal.",
+     "visual": true,
+     "picture": "pictures/late-expired-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-expired-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "password",
+     "call": "A helper’s password box no longer covers the line above it.",
+     "why": "Only its position changed.",
+     "visual": true,
+     "picture": "pictures/late-password-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-password-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "hire",
+     "call": "Always allowing a helper says how far that reaches.",
+     "why": "It said “in this project”, but some helpers are allowed in every project. What gets allowed hasn’t changed.",
+     "visual": true,
+     "picture": "pictures/late-hire-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-hire-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    },
+    {
+     "id": "small",
+     "call": "The buddy’s small window says when more requests are waiting.",
+     "why": "“1/2” is the question you’re on. “Request 1 of 2” means another request comes after this one.",
+     "visual": true,
+     "picture": "pictures/late-small-after.png",
+     "shows": "built",
+     "picture_name": "Now",
+     "before": "pictures/late-small-before.png",
+     "before_shows": "built",
+     "before_name": "When you approved"
+    }
+   ]
+  },
+  {
+   "id": "A-late-wren",
+   "words": true,
+   "surface": "Chat cards",
+   "path": "When a helper asks for something",
+   "headline": "How should a helper’s request be worded?",
+   "today": "When a helper needs your permission, a line above the request says who is asking and what for: “Wren wants to: Running a command”.",
+   "problem": "It isn’t proper English.",
+   "proposal": "Write it as a normal sentence. The same line appears in the popup and in the chat, so both would change.",
+   "checked": "Read in the app’s code and photographed.",
+   "late": "I noticed it while photographing the popup.",
+   "variants": [
+    {
+     "id": "sentence",
+     "label": "A normal sentence",
+     "summary": "“Wren wants to run a command”. Other requests follow suit, such as “Wren wants to change a file”.",
+     "pros": [
+      "Reads naturally."
+     ],
+     "cons": [
+      "It’s one more change to cards you already approved."
+     ],
+     "picture": "pictures/late-wren-B.png",
+     "shows": "proposed",
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "label": "Leave it",
+     "summary": "“Wren wants to: Running a command”.",
+     "pros": [
+      "Nothing changes."
+     ],
+     "cons": [
+      "The bad grammar stays."
+     ],
+     "picture": "pictures/late-wren-A.png",
+     "shows": "built"
+    }
+   ]
+  },
+  {
    "id": "P-a-pick",
    "page": "Your last picks, built",
    "intro": "Every look is now settled. Nothing here needs a new choice.",
@@ -3244,8 +3385,7 @@
      "from": "2026-12-23-chat-cards-code-review-2.md#F35"
     }
    ],
-   "list": "found-in-review",
-   "reopened": "You accepted the first 20. The 15 after them are new."
+   "list": "found-in-review"
   },
   {
    "id": "P-a-behind",
