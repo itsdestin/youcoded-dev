@@ -102,3 +102,7 @@ relations for imports, `real-prompt.ts`, `watch/`, `open-watch.ts`, `ensureRunni
 Lines written while closing or after exit; helpers that outlive it; a program left behind when the app is killed; file changes
 without a report; start time of long chats, and an expired sign-in that hangs instead of failing; how often a start fails after a
 good `ready`; Stop pressed just after sending, then a move.
+
+## To try on a real Mac
+- A project folder whose path a chat recorded with different capitals than the folder has on disk (a Mac treats them as one
+  folder; the app compares them as two): does the chat still find its project on the other computer?
