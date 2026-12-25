@@ -359,6 +359,8 @@ def check_gate(before_path, after=None):
                                '_stem': os.path.basename(os.path.splitext(after)[0])}, a_ans)
         for line in unlooked_in(aft, a_ans, settled):
             problems.append(f'after-build walkthrough, not finished: row {line} was not looked at - he neither ticked it nor asked for a change')
+    from .designs import finish_problems   # here: designs reads what he saw through this module
+    problems += [f'not finished: {line}' for line in finish_problems(after)]
     for k, t in also_check(before, b_ans).items():
         notes.append(f'also check ({k}): {t}')
     if not problems:

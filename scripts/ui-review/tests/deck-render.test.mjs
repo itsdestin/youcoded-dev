@@ -1042,7 +1042,7 @@ test('a growing deck reopened part-way still saves, and keeps what he said on a 
   const page = (id, title) => ({ id, page: title, intro: 'Pick.', stage: 'design' });
   const qn = id => ({ id, words: true, surface: 'S', path: 'P', headline: 'Which one?', today: 't', problem: 'p', proposal: 'x', options: [opt('a', 'Alpha'), opt('b', 'Beta')], late: 'A test fixture.' });
   const spec = join(tmp, 'ro.json'), file = join(tmp, 'ro.answers.json');
-  writeFileSync(spec, JSON.stringify({ title: 'RO', key: 'ro', out: 'ro.html', themes: ['midnight'], grows: true, tag: 'f', stage: 'design',
+  writeFileSync(spec, JSON.stringify({ title: 'RO', key: 'ro', out: 'ro.html', themes: ['midnight'], grows: true, goal: 'A quicker way in.', parts: [{ name: 'The first piece', state: 'current' }], tag: 'f', stage: 'design',
     steps: [page('P-1', 'One'), qn('Q-1'), list('C-1'), list('C-2'), page('P-2', 'Two'), qn('Q-2')] }));
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
   const port = await freePort();
@@ -1779,7 +1779,7 @@ p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1, q2 = raw['steps'][0], raw['steps'][1]
 q1 = {**q1, 'options': q1['options'] + [{'id': 'b', 'label': 'Elsewhere', 'summary': 'Somewhere else.', 'pros': ['Quiet.'], 'cons': ['Hidden.']}]}
 def q(i, h, **kw): return {**q1, 'id': i, 'headline': h, **kw}
-raw['grows'] = True; raw['tag'] = 'feature'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'
 raw['rounds_before'] = 3
 # WHY round 1 is AT understanding (round 11): a deck is at one stage, so its only page is that stage's.
 raw['stage'] = 'understanding'
@@ -1800,7 +1800,7 @@ by['Q-3']['reopened'] = 'You asked for it bigger.'; by['Q-3']['reframed'] = 'Sai
 # Q-5 was answered in an earlier, separate deck too: one topic, two rounds
 by['Q-5']['answered'] = [{'round': 'Round 2', 'answer': 'An older pick', 'notes': ['first thoughts']}]
 q4 = dict(by['Q-2'], id='Q-4', headline='Fourth topic?'); q4.pop('resolved')
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'calls': [{'id': 'r1', 'call': 'A row.', 'why': 'Because.', 'more': {'today': 'Where it came from: earlier.', 'change': 'Now it is different.', 'pros': ['Clear.']}}]}
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'calls': [{'id': 'r1', 'call': 'A row.', 'when': 'When you open it', 'then': 'It fits.', 'more': {'today': 'Where it came from: earlier.', 'change': 'Now it is different.', 'pros': ['Clear.']}}]}
 q6 = dict(by['Q-2'], id='Q-6', headline='Sixth topic?'); q6.pop('resolved'); q6['answered'] = {'round': 'Round 2', 'answer': 'Yes'}
 raw['stage'] = 'design'
 raw['notes_handled'] = {'P-2': 'Rewrote the page line.'}   # code review F3: his page comment is acknowledged, and shown on that page
@@ -2167,7 +2167,7 @@ opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'],
 given = {'v': 'pick', 'pick': 'b', 'marks': [{'pic': 'option a', 'x': 10, 'y': 10, 'w': 30, 'h': 30, 'text': 'too busy'}]}
 old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True, 'options': opts, 'answered': [{'round': 'Round 1', 'given': given}]}
 new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['not_the_app'] = 'plain test squares'; raw['tag'] = 'feature'; raw['stage'] = 'design'
 raw['steps'] = [{'id': 'P-1', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'}, old, new]
 for _s in raw['steps']:
     if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
@@ -2216,8 +2216,8 @@ def png(name, w, h):
     data = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + b'\\x40\\x60\\x80' * w) * h)) + chunk(b'IEND', b'')
     open(os.path.join(os.path.dirname(p), name), 'wb').write(data)
 png('strip.png', 1400, 300); png('normal.png', 400, 300)
-raw['grows'] = True; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png', 'shows': 'today'}]}
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'when': 'When you open it', 'then': 'It fits.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'when': 'When you open it', 'then': 'It fits.', 'picture': 'normal.png', 'shows': 'today'}]}
 steps = []
 for i in range(1, 13):
     steps.append({'id': 'P-%d' % i, 'page': 'Page %d' % i, 'intro': 'Intro.', 'stage': 'design'})
@@ -2297,7 +2297,7 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1 = raw['steps'][0]
 def q(i, h, **kw): return {**q1, 'id': i, 'headline': h, **kw}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['stage'] = 'design'
 os.makedirs(os.path.join(os.path.dirname(p), 'mock'), exist_ok=True)
 open(os.path.join(os.path.dirname(p), 'mock', 'menu.html'), 'w').write('<!doctype html><html data-frozen="600x400"><head><meta charset="utf-8"></head><body><div><p>Pick a game</p></div></body></html>')
 mock = {'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'Mockup', 'headline': 'The words on the menu mockup', 'screen': 'mock/menu.html'}
@@ -2418,11 +2418,11 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p))
 def lst(i, h, kind, calls): return {'id': i, 'words': True, 'surface': 'App', 'path': 'Somewhere', 'headline': h, 'list': kind, 'calls': calls}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'after'; raw['hands_off'] = 'do all of this without me please'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['stage'] = 'after'; raw['hands_off'] = 'do all of this without me please'
 raw['steps'] = [{'id': 'P-1', 'page': 'What you asked for', 'intro': 'Your words, then what you asked for.', 'stage': 'after'},
   lst('L-1', 'What you asked for', 'asked-for', [{'id': 'a1', 'call': 'Searches can be saved.', 'why': 'A star saves them.'}]),
   {'id': 'P-2', 'page': 'Choices I made for you', 'intro': 'Everything I decided in your place.', 'stage': 'after'},
-  lst('L-2', 'Choices I made for you', 'choices-made', [{'id': 'c1', 'call': 'The star sits at the right.', 'why': 'It matches the other buttons.'}]),
+  lst('L-2', 'Choices I made for you', 'choices-made', [{'id': 'c1', 'call': 'The star sits at the right.', 'when': 'When you save a search', 'then': 'It is where the other buttons are.'}]),
   {'id': 'P-3', 'page': 'What changed', 'intro': 'What moved, and what the review found.', 'stage': 'after'},
   lst('L-3', 'What changed while building', 'changed-while-building', [{'id': 'b1', 'call': 'Star at the right.', 'why': 'As planned.', 'built': 'as planned'}]),
   lst('L-4', 'Found in review', 'found-in-review', [{'id': 'f1', 'call': 'Nothing found.', 'why': 'Read every file.', 'none_found': True}])]
@@ -2472,7 +2472,7 @@ for n, rgb in (('a.png', (200, 210, 230)), ('b.png', (210, 230, 205))): open(os.
 for n in ('before.png', 'after.png'): open(os.path.join(d, n), 'wb').write(png(600, 380, (220, 220, 220)))
 def q(i, h, **kw): return {'id': i, 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': h, 'today': 'Plain today.', 'problem': 'Hard to find.', 'proposal': 'Make it clearer.', 'checked': 'read it', **kw}
 def done(i, h): return q(i, h, answered=[{'round': 'Round 1', 'given': {'v': 'yes'}}])
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['not_the_app'] = 'plain test squares'; raw['tag'] = 'feature'; raw['stage'] = 'design'
 raw['steps'] = [
   {'id': 'P-0', 'page': 'Understood', 'intro': 'Facts.', 'stage': 'understanding'},
   {'id': 'F-0', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'What exists', 'list': 'x', 'context': True, 'calls': [{'id': 'f1', 'call': 'A fact.', 'why': 'Seen.'}]},
@@ -2484,8 +2484,8 @@ raw['steps'] = [
     {'id': 'b', 'label': 'Always', 'summary': 'Always.', 'picture': 'b.png', 'shows': 'proposed'}]),
   q('Q-5', 'Is this right?', picture='after.png', shows='built'),
   {'id': 'K-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Changes', 'list': 'x', 'calls': [
-    {'id': 'r1', 'call': 'Moved', 'why': 'Beside.', 'picture': 'after.png', 'before': 'before.png'},
-    {'id': 'r2', 'call': 'New tip', 'why': 'Once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+    {'id': 'r1', 'call': 'Moved', 'when': 'When you open it', 'then': 'It sits beside.', 'picture': 'after.png', 'before': 'before.png'},
+    {'id': 'r2', 'call': 'New tip', 'when': 'The first time', 'then': 'A tip shows once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
 json.dump(raw, open(p, 'w')); print(p)`;
 
 test('rethink: finished pages fold into one page, a pick between pictures answers with None of these, every picture is labelled, the finish dialog names each page once', async () => {
@@ -2716,5 +2716,40 @@ p = os.path.join(d, 'd.json'); json.dump(deck(after, 'after'), open(p, 'w')); pr
     const saved = JSON.parse(readFileSync(join(tmp, 'd.answers.json'), 'utf8'));
     assert.equal(saved.answers.WA.ok.a, true, 'his earlier tick comes with the row');
     assert.ok(!(saved.answers.WA.ok || {}).b, 'the changed row is still his to look at');
+  } finally { c.close(); srv.kill(); }
+});
+
+test('designs: the goal and parts open the deck, screens sit side by side, and a finished screen beside the approved one never says "no differences" unless they were compared', async () => {
+  const py = `import sys; sys.path[:0] = [${JSON.stringify(HERE)}, ${JSON.stringify(join(HERE, '..'))}]
+import test_designs as t
+c = t.Compared('test_no_differences_only_when_it_ran_and_found_none'); c.setUp()
+c.shot('new', draw='rectangle 10,10 20,20'); c.shot('f-empty', size='90x60')
+c.load(c.after(differs='A white square was added.', not_compared='This window cannot be made the same width.'))
+code, said = c.cli('build', c.path); assert code == 0, said
+print(c.path)`;
+  const r = spawnSync('python3', ['-c', py], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr);
+  const spec = r.stdout.trim();
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  const c = await cdp(await freePort(), 1440, 1000);
+  const ev = e => c.evaluate(e);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/d.html` });
+    for (let i = 0; i < 40 && !(await ev('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    assert.equal(await ev("document.querySelector('.overview').innerText.replace(/\\s+/g, ' ')"), 'Find any chat in one press. Done The list Now Search Next Filters');
+    assert.equal(await ev("document.querySelector('.call .src').innerText.trim()"), 'When you open a chat: Long names fit.');
+    assert.deepEqual(await ev("[...document.querySelectorAll('.call > .cmps .cmpsaid')].map(p => p.innerText)"), ['With chats: 1 place differs', 'Empty: not compared, the two pictures were taken at different widths']);
+    assert.equal(await ev("document.querySelector('.cmpsame summary').innerText"), 'No differences: Loading, Something went wrong, On a phone', 'a pair that was not compared is never in this line');
+    assert.equal(await ev("document.querySelectorAll('.call > .cmps .diffbox').length"), 1);
+    // The box is drawn on the finished picture, over the place that differs.
+    assert.ok(await ev("(() => { const b = document.querySelector('.diffbox').getBoundingClientRect(), i = document.querySelector('.diffbox').parentElement.querySelector('img').getBoundingClientRect(); const x = (b.x - i.x) / i.width; return document.querySelector('.diffbox').closest('.qpic').innerText.includes('Finished') && x > 0 && x < .13; })()"));
+    // Opened large: the outline comes along, and the approved one is one press away.
+    await ev("document.querySelector('.diffbox').closest('a').click()"); await sleep(400);
+    assert.equal(await ev("document.querySelectorAll('.diffbox').length - document.querySelectorAll('#cards .diffbox').length"), 1);
+    assert.equal(await ev("document.querySelector('.diffbox').closest('a').dataset.pk"), 'row r finished 1', 'the name an area drawn on it is saved under');
+    assert.deepEqual(await ev("[...document.querySelectorAll('[data-sib]')].map(b => b.innerText)"), ['You approved', 'Finished']);
+    await ev("document.querySelector('[data-sib=\"0\"]').click()"); await sleep(300);
+    assert.equal(await ev("document.querySelectorAll('.diffbox').length - document.querySelectorAll('#cards .diffbox').length"), 0, 'the approved picture has nothing outlined');
   } finally { c.close(); srv.kill(); }
 });

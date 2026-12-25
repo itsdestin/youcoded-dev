@@ -70,7 +70,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deck.build import build_page, save_as_built                       # noqa: E402
-from deck import decisions                              # noqa: E402
+from deck import decisions, designs                              # noqa: E402
 from deck.contract import AcceptanceError, acceptance_spec, acceptance_status, check_contract, contract_steps, signoff   # noqa: E402
 from deck.gate import after_path, check_gate            # noqa: E402
 from deck.crops import crop_images                      # noqa: E402
@@ -116,6 +116,9 @@ def answered(spec):
 def build(spec):
     """Crop + resolve boxes + write the page. Returns 0, or 1 with the reasons on stderr and NO page written."""
     errors, warnings = (a + b for a, b in zip(validate(spec), decisions.check(spec)))
+    if not errors:   # it reads his answers and compares pictures, so only on a deck that is otherwise sound
+        errors, more = designs.check(spec)
+        warnings += more
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1

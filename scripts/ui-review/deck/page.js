@@ -247,7 +247,7 @@
   // the position — Option A, Option B — and the id follows it quietly, because the answers file,
   // the summary and any contract row still speak in ids.
   const LETTERS = 'ABCDEFGH';
-  const optionCard = (o, cls, i, st) => `<section class="card variant${cls}" data-pick="${esc(o.id)}" title="Pick ${esc(o.id)}"><h3 class="ohead"><span class="oletter">Option ${LETTERS[i] || String(i + 1)}</span>${optTag(st, o)}${o.recommended ? '<span class="badge">Recommended</span>' : ''}${reuseTip(o)}</h3><div class="vbody"><h4 class="oname">${esc(o.label)}</h4>${pictureFig(o, ' opt')}${o.summary ? `<p>${esc(o.summary)}</p>` : ''}${bullets(o, 'pros')}${bullets(o, 'cons')}${o.measured ? `<p class="num">Measured: ${esc(o.measured)}</p>` : ''}${o.cost ? `<p class="cost">${esc(o.cost)}</p>` : ''}${o.risk ? `<p class="r">${esc(o.risk)}</p>` : ''}</div></section>`;
+  const optionCard = (o, cls, i, st) => `<section class="card variant${cls}" data-pick="${esc(o.id)}" title="Pick ${esc(o.id)}"><h3 class="ohead"><span class="oletter">Option ${LETTERS[i] || String(i + 1)}</span>${optTag(st, o)}${o.recommended ? '<span class="badge">Recommended</span>' : ''}${reuseTip(o)}</h3><div class="vbody"><h4 class="oname">${esc(o.label)}</h4>${pictureFig(o, ' opt')}${screensRow(o, `option ${o.id} screen`)}${o.summary ? `<p>${esc(o.summary)}</p>` : ''}${bullets(o, 'pros')}${bullets(o, 'cons')}${o.measured ? `<p class="num">Measured: ${esc(o.measured)}</p>` : ''}${o.cost ? `<p class="cost">${esc(o.cost)}</p>` : ''}${o.risk ? `<p class="r">${esc(o.risk)}</p>` : ''}</div></section>`;
   // WHY (Destin, 2026-11-04: "i want to visualize some of these options better"): a written
   // question about how something LOOKS drew "Other — need to see it" seven times out of ten.
   // A question, and each of its options, may now carry a picture; a click opens it full size.
@@ -259,7 +259,26 @@
   // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments and
   // such inside the clicked/expanded view. with more helpful click/hover effects"): matches the attachment tile chip,
   // shows a top-left comment count once marked, and opens the full-window viewer where drag-to-comment lives.
-  const pictureFig = (x, cls) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt=""><span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  const pictureFig = (x, cls, pk, boxes) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${pk ? ` data-pk="${esc(pk)}"` : ''}${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt="">${(boxes || []).map(b => `<span class="diffbox" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></span>`).join('')}<span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  // Pictures side by side: the steps of a path (numbered), or one screen in its different states. `pk` starts the name an area on one is saved under.
+  const screensRow = (x, pk) => !(x.screens || []).length ? '' : `<div class="screens">${x.screens.map((s, i) => pictureFig({ picture: s.picture, shows: s.shows, caption: (x.in_order ? i + 1 + '. ' : '') + (s.label || STATE_NAME[s.state]) }, '', `${pk} ${i + 1}`)).join('')}</div>`;
+  const STATE_NAME = { loading: 'Loading', empty: 'Empty', error: 'Something went wrong', offline: 'Offline', phone: 'On a phone' };
+  const cannotLine = st => { const c = Object.entries(st.cannot || {}); return c.length ? `<p class="cannot">${c.map(([k, why]) => `<b>${STATE_NAME[k]}</b> never happens here: ${esc(why)}`).join('<br>')}</p>` : ''; };
+  // The finished screen beside the one he approved, each place that differs outlined on the finished one. A pair that was not compared says so in its own words.
+  // Pairs with something to look at come first, under what the author says about them; pairs that came out the same fold into one line.
+  const comparedRows = c => {
+    const all = (c.compared || []).map((p, i) => ({ ...p, i })); if (!all.length) return '';
+    const pair = p => {
+      const name = p.label ? esc(p.label) + ': ' : '', n = (p.boxes || []).length;
+      const said = !p.boxes ? `<p class="cmpsaid notrun">${name}not compared, ${esc(p.why)}</p>` : n ? `<p class="cmpsaid">${name}${n} place${n > 1 ? 's differ' : ' differs'}</p>` : p.label ? `<p class="cmpsaid">${esc(p.label)}</p>` : '';
+      return `<div class="cmp">${said}<div class="screens two">` + pictureFig({ picture: p.approved, caption: 'You approved' }, '', `row ${c.id} approved ${p.i + 1}`)
+        + (p.finished ? pictureFig({ picture: p.finished, caption: 'Finished' }, '', `row ${c.id} finished ${p.i + 1}`, p.boxes) : '') + `</div></div>`;
+    };
+    const same = all.filter(p => p.boxes && !p.boxes.length), rest = all.filter(p => !same.includes(p));
+    const why = [c.differs, c.not_compared].filter(Boolean);
+    return (why.length ? `<p class="cmpwhy">${why.map(esc).join('<br>')}</p>` : '') + (rest.length ? `<div class="cmps">${rest.map(pair).join('')}</div>` : '')
+      + (same.length ? `<details class="cmpsame"><summary>No differences${same[0].label ? ': ' + same.map(p => esc(p.label)).join(', ') : ' from what you approved'}</summary><div class="cmps">${same.map(pair).join('')}</div></details>` : '');
+  };
   // The three parts of a question, one card each.
   // WHY the little (i) (Destin, 2026-11-09, rethink Q-7): stale "Today" facts were the worst
   // fault in past decks. A question may say how and when its Today was checked (`checked`);
@@ -520,8 +539,9 @@
   // round 10 (accepted, or changes with no `ok` at all: the untouched rows were fine).
   // WHY a mark on a row's picture is the row's response (Destin, round 13: "just commenting on an image should count as a response/pencil/edit click"):
   // an area he drew on a row's picture (the popup's `row <id>` or `row <id> before`) changes that row exactly as a pencil comment does.
-  const rowMarks = (a, cid) => ((a || {}).marks || []).filter(m => m.pic === 'row ' + cid || m.pic === 'row ' + cid + ' before');
-  const rowOfPic = (st, pic) => { if (!st || !tickable(st)) return null; const m = /^row (.+?)( before)?$/.exec(pic || ''); return m && st.calls.some(c => c.id === m[1]) ? m[1] : null; };
+  const ROW_PIC = /^row (.+?)( before| (?:screen|approved|finished) \d+)?$/;   // twin of spec.ROW_PIC
+  const rowMarks = (a, cid) => ((a || {}).marks || []).filter(m => (ROW_PIC.exec(m.pic || '') || [])[1] === cid);
+  const rowOfPic = (st, pic) => { if (!st || !tickable(st)) return null; const m = ROW_PIC.exec(pic || ''); return m && st.calls.some(c => c.id === m[1]) ? m[1] : null; };
   // WHY marks and comments are required (code review F4): see spec.row_states, its twin. A bare area on a non-row picture is not the old shape.
   const isLegacy = a => !!a.accepted || (!('ok' in a) && a.v === 'other' && !(a.marks || []).length && Object.keys(a.changes || {}).length > 0);
   const rowState = (a, cid) => {
@@ -564,7 +584,7 @@
     // "explicitly explained how i wanted attachments to be styled, and it was the full-width bar at the bottom";
     // "i liked the inline [More] button").
     const right = `<div class="callright"><div class="callflags">${resultPill(st, c)}</div>${tickable(st) ? `<button type="button" class="iconbtn calltick" aria-pressed="false" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="This is fine" aria-label="This is fine">${CHECK}</button>` : ''}<button type="button" class="iconbtn calledit"${st.context ? ' hidden' : ''}${tickable(st) ? ' aria-pressed="false"' : ''} data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Comment on this, or say what to change" aria-label="Comment on this, or say what to change">${PENCIL}</button></div>`;
-    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}</li>`;
+    return `<li class="call${c.before ? ' pair' : ''}" data-call="${esc(c.id)}"${GROWS && c.more ? ' data-reveal' : ''}>${storyLines(c)}<div class="callrow"><div class="calltext"><div class="callhead"><p class="callwhat">${esc(c.call)}</p>${rowTag(st, c)}${reuseTip(c)}</div><p class="src">${c.when ? `<span class="when">${esc(c.when)}:</span> ${esc(c.then)}` : esc(c.why)}${GROWS && c.more ? growMoreBtn(st, c) : ''}</p>${rowLines(st, c, GROWS && c.more)}${c.decided ? `<p class="decided">${esc(c.decided)}</p>` : ''}${GROWS && c.more ? '' : moreLines(c)}</div>${right}</div><div class="callbox" hidden><textarea class="callt" rows="1" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" placeholder="Your comment, or what it should be instead"></textarea><button type="button" class="markx callx" data-sid="${esc(st.id)}" data-call="${esc(c.id)}" title="Take this comment away" aria-label="Take this comment away">${BIN}</button></div>${GROWS && c.more ? growMoreBody(st, c) : ''}${attCard(st, c)}${screensRow(c, `row ${c.id} screen`)}${comparedRows(c)}</li>`;
   };
   // WHY groups (round 8): a row's state is shown by WHERE it sits — under a small heading "New", "Changed"
   // or "Already settled" — not by a badge. Rows keep the order they were written in inside a group. With
@@ -968,9 +988,10 @@
   // scrolling past 2,200px of tall images; side-by-side lets Option A and Option B be compared at a glance and halves card height).
   // Single-step picture slides already lay out their direct children inside `.cards` grid.
   const optsWrap = (st, arr, cls) => PAGES
-    ? `<div class="opts${arr.some(o => o.picture) ? ' haspics' : ''}${arr.length === 1 ? ' single' : arr.length === 3 ? ' three' : ''}">${arr.map((o, i) => optionCard(o, cls, i, st)).join('')}</div>`
+    ? `<div class="opts${arr.some(o => o.picture) ? ' haspics' : ''}${arr.length === 1 || arr.some(o => (o.screens || []).length) ? ' single' : arr.length === 3 ? ' three' : ''}">${arr.map((o, i) => optionCard(o, cls, i, st)).join('')}</div>`
     : arr.map((o, i) => optionCard(o, cls, i, st)).join('');
-  const cardsFor = st => st.kind === 'calls' ? callsCard(st) + noticeCard(st)
+  const cardsFor = st => listy(st) ? cardBody(st) : screensRow(st, 'screen') + cannotLine(st) + cardBody(st);
+  const cardBody = st => st.kind === 'calls' ? callsCard(st) + noticeCard(st)
     : st.kind === 'screen' ? screenCard(st) + noticeCard(st)
     : st.kind === 'question' ? beside(st, partCards(st)) + noticeCard(st) + alsoCard(st) + riskCard(st)
     : st.kind === 'dev' ? devCard(st) + changedCard(st) + noticeCard(st) + alsoCard(st) + riskCard(st)
@@ -1361,6 +1382,12 @@
   // left corner"): the header no longer names the page; the page names itself, big, and says in one line what he is deciding.
   const pageHead = (pg, finished) => `<header class="pagehead"><div class="ptitlerow"><h1 class="ptitle">${esc(pg.title)}</h1>${pg.new ? '<span class="newtag big">New</span>' : ''}${finished ? '<span class="fintag">Finished</span>' : ''}</div>`
     + (pg.intro ? `<p class="intro">${esc(pg.intro)}</p>` : '') + `</header>`;
+  // Above the page the deck opens on: what he wants from this feature, and which pieces are done, being made and still to come.
+  const overviewCard = () => {
+    const o = GROWS && GROWS.overview; if (!o || cur !== FIRSTNEED) return '';
+    const line = (k, label) => o[k].length ? `<div class="ovline ${k}"><dt>${label}</dt><dd>${o[k].map(esc).join(' · ')}</dd></div>` : '';
+    return `<section class="overview" aria-label="This feature"><p class="ovgoal">${esc(o.goal)}</p><dl>${line('done', 'Done')}${line('now', 'Now')}${line('next', 'Next')}</dl></section>`;
+  };
   function renderPage() {
     const pg = PAGES[cur], all = pageSteps(cur);
     // On a deck that grows, topics answered in an earlier round sink to a "Previously answered" card below the open ones.
@@ -1382,7 +1409,7 @@
     // the fold to get out of the way of. A page with BOTH keeps the one folded "Previously answered" row at its foot.
     const finished = GROWS && sunk.length && !steps.some(st => !st.context);
     if (pg.folded) { renderFolded(pg); return; }
-    $('#cards').innerHTML = (named ? pageHead(pg, finished) : '')
+    $('#cards').innerHTML = overviewCard() + (named ? pageHead(pg, finished) : '')
       // WHY (Destin, 2026-11-18): a hands-off deck opens with his own words, quoted, so he sees what he asked for before anything else.
       + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
       + (cur === 0 ? topNotes() : '')
@@ -1403,7 +1430,7 @@
       return `<section class="foldsec" data-page="${esc(sub.id)}"><h2 class="foldsectitle">${esc(sub.title)}</h2>`
         + open.map(st => qArticle(st, false)).join('') + ((sunk.length || (sub.handled || []).length) ? `<div class="prevlist">${sunk.map(st => prevTopic(st, true)).join('')}${handledRows(sub)}</div>` : '') + `</section>`;
     };
-    $('#cards').innerHTML = pageHead(pg, false)
+    $('#cards').innerHTML = overviewCard() + pageHead(pg, false)
       + (cur === 0 && GROWS && GROWS.hands_off ? `<blockquote class="handsoff"><span class="hoby">You told me</span><p>${esc(GROWS.hands_off)}</p></blockquote>` : '')
       + (cur === 0 ? topNotes() : '')
       + pg.folded.map(section).join('')
@@ -2608,7 +2635,7 @@
     const cap = a.parentElement.querySelector('figcaption'), art = a.closest('article.q');
     // WHY the fallback (round 15): a question opened from "Show the full card" is drawn locked, WITHOUT its own headline
     // (the answered card above it carries it), so `.qh` is null there and pressing its picture threw and left an empty popup.
-    const qh = art && art.querySelector('.qh'), st = art && stepById(art.dataset.id);
+    const qh = (a.closest('.call') || document.createElement('i')).querySelector('.callwhat') || (art && art.querySelector('.qh')), st = art && stepById(art.dataset.id);
     return { what: qh ? qh.textContent : (st ? st.headline || '' : ''), cap: cap ? cap.textContent : '' };
   };
   // WHY one description for both openers (round 8, Destin: a tile "should open our popup image
@@ -2620,6 +2647,7 @@
         markable: el.dataset.video !== '1' && !el.closest('.card.calls.context'),
         what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name, shows: el.dataset.shows || '' }
     : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: !el.closest('.card.calls.context'), shows: el.dataset.shows || '' }, picTitle(el));
+  const sibsOf = a => { const row = a.closest('.attstrip,.screens'); return row ? [...row.querySelectorAll('.atttile,.qpic>a')] : []; };
   function openBig(a) {
     viewA = a;
     let v = $('.viewer');
@@ -2672,10 +2700,12 @@
     const cap = a.cap || 'Picture', showLabel = SHOWS_NAME[a.shows] || '';
     v.querySelector('.vtitle').innerHTML = esc(cap) + (showLabel && cap !== showLabel ? shownTag(a.shows) : '');
     v.querySelector('.vabout').textContent = a.what;
-    // The row's other picture (Before beside After) is one press away, in the same popup.
-    const sibs = viewA.classList.contains('atttile') ? [...viewA.parentElement.querySelectorAll('.atttile')] : [];
+    box.querySelectorAll('.diffbox').forEach(b => b.remove());
+    viewA.querySelectorAll('.diffbox').forEach(b => box.appendChild(b.cloneNode()));
+    // The pictures shown beside this one (Before and After, the steps, the states) are one press away, in the same popup.
+    const sibs = sibsOf(viewA);
     const pair = v.querySelector('.vpair'); pair.hidden = sibs.length < 2;
-    pair.innerHTML = sibs.length < 2 ? '' : sibs.map((t, i) => `<button type="button" class="segb${t === viewA ? ' on' : ''}" data-sib="${i}">${esc(t.dataset.name)}</button>`).join('');
+    pair.innerHTML = sibs.length < 2 ? '' : sibs.map((t, i) => `<button type="button" class="segb${t === viewA ? ' on' : ''}" data-sib="${i}">${esc(t.dataset.name || picTitle(t).cap)}</button>`).join('');
     // WHY a button on touch screens (Destin, round 9, Q-4: "Tap a 'Comment on an area' button, then drag"):
     // with a finger, any drag on a picture drew an area, so scrolling a large picture meant aiming for the gaps.
     const arm = v.querySelector('.varm'); arm.hidden = !(COARSE && a.markable && !state.submitted && !lockedSid(a.sid));
@@ -2704,7 +2734,7 @@
       const x = e.target.closest('.markx');
       const sib = e.target.closest('.vpair .segb');
       if (e.target.closest('.vclose')) { closeBig(); drawMarks(); }
-      else if (sib) { viewA = [...viewA.parentElement.querySelectorAll('.atttile')][+sib.dataset.sib] || viewA; paintViewer(); drawMarks(); v.querySelector('.vstage').scrollTo(0, 0); }
+      else if (sib) { viewA = sibsOf(viewA)[+sib.dataset.sib] || viewA; paintViewer(); drawMarks(); v.querySelector('.vstage').scrollTo(0, 0); }
       else if (e.target.closest('.vpanel')) { sideHidden = !sideHidden; paintViewer(); drawMarks(); }
       else if (e.target.closest('.varm')) { armed = !armed; paintViewer(); }
       else if (x && !x.disabled) { removeMark(x.dataset.sid, +x.dataset.i); }   // WHY no early clearing (review 2026-11-10): removeMark repaints the list; clearing first emptied the view even when the removal was refused after Submit

@@ -480,7 +480,8 @@ def problems(spec):
         for c in st.get('calls') or []:
             if isinstance(c, dict):
                 cite(f'{st.get("id")}/{c.get("id")}', c.get('call'), 'the bold line')
-                cite(f'{st.get("id")}/{c.get("id")}', c.get('why'), 'the plain line')
+                for k in ('why', 'when', 'then'):
+                    cite(f'{st.get("id")}/{c.get("id")}', c.get(k), 'the plain line')
     # WHY (Destin, round 12: "this is a visual question, but lacks a visual reference"): something he would SEE is judged from a picture, never from words.
     # An open question or row flagged "visual": true must carry a `picture`.
     # WHY (round 12: "what we include in more should be… more similar to our existing context/pros/cons structure"): on an open list he can change, a row's
@@ -546,7 +547,7 @@ def problems(spec):
 
 
 def _has_picture(st):
-    return bool(st.get('picture') or any(isinstance(o, dict) and o.get('picture') for o in (st.get('options') or []) + (st.get('variants') or [])))
+    return any(isinstance(x, dict) and (x.get('picture') or x.get('screens')) for x in [st] + (st.get('options') or []) + (st.get('variants') or []))
 
 
 def _asks_pick(st):
@@ -884,7 +885,7 @@ def mark_approved_before(spec, base, stem):
             ss, sc = src
             if (sc.get('call') or '').strip() != c['call'].strip():
                 continue
-            if c.get('picture') and c.get('picture') != sc.get('picture'):
+            if c.get('picture') and c.get('picture') != sc.get('picture') or c.get('approved') or c.get('screens') != sc.get('screens'):
                 continue
             if c.get('state') in ('new', 'changed') or c.get('dropped'):
                 continue

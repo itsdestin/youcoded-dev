@@ -17,6 +17,18 @@
   "midnight",
   "light"
  ],
+ "_comment_goal": "goal and parts: shown above the page the deck opens on (state: planned, current, built). Leave both out when the feature has a decisions.md: they are read from it.",
+ "goal": "Run a search you use often in one press.",
+ "parts": [
+  {
+   "name": "Saving a search",
+   "state": "current"
+  },
+  {
+   "name": "Sharing one",
+   "state": "planned"
+  }
+ ],
  "steps": [
   {
    "_comment": "The first page: his words are drawn from hands_off at the top, then the list of what he asked for.",
@@ -59,12 +71,14 @@
     {
      "id": "c1",
      "call": "The star sits at the right end of the search box.",
-     "why": "It matches the other buttons in that row."
+     "when": "When you want to save a search",
+     "then": "You find it where the other buttons are."
     },
     {
      "id": "c2",
      "call": "On a phone the saved list opens full width.",
-     "why": "A narrow list was too small to tap."
+     "when": "When you open saved searches on a phone",
+     "then": "Each one is wide enough to tap."
     }
    ]
   },
@@ -86,7 +100,8 @@
     {
      "id": "box",
      "call": "The search box",
-     "why": "Gains a star at its right edge."
+     "when": "When you search your chats",
+     "then": "There is a star at the right edge."
     }
    ]
   },

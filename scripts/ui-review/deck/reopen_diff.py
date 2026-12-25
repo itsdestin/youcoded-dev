@@ -52,6 +52,10 @@ def _row_said(old_st, old_a, cid):
     return ' / '.join(said)
 
 
+def _line(c):
+    return c.get('why') or f'{c.get("when")}: {c.get("then")}'
+
+
 def _list_diff(st, old_st, old_a):
     old_rows = {c.get('id'): c for c in old_st.get('calls') or [] if isinstance(c, dict)}
     states = row_states(old_st, old_a) if tickable(old_st) else {}
@@ -64,8 +68,8 @@ def _list_diff(st, old_st, old_a):
             n_new += 1
             continue
         call_changed = o.get('call') != c.get('call')
-        why_changed = o.get('why') != c.get('why')
-        pic_changed = o.get('picture') != c.get('picture') or o.get('before') != c.get('before')
+        why_changed = _line(o) != _line(c)
+        pic_changed = not _same(o, c, ('picture', 'before', 'screens', 'finished'))
         more_changed = not _same(o, c, ('more',))
         decided_changed = o.get('decided') != c.get('decided')
         said = _row_said(old_st, old_a, cid)
@@ -82,7 +86,7 @@ def _list_diff(st, old_st, old_a):
             if call_changed:
                 row['before'] = _clip(o.get('call'))
             elif why_changed:
-                row['before'] = _clip(o.get('why'))
+                row['before'] = _clip(_line(o))
             n_changed += 1
         else:
             # Unchanged: what he settled stays settled (a tick carries; a comment on an unchanged row is shown, not carried).

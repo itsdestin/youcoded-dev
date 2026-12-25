@@ -436,6 +436,7 @@ def is_calls(step):
 
 
 CALL_WORDS_MAX = 40
+WHEN_WORDS_MAX, THEN_WORDS_MAX = 15, 25   # a row's one line: when a person runs into it, what changes for them
 PART_WORDS_MAX = 60     # each of Today / The problem / Proposal
 BULLET_WORDS_MAX = 25   # each pro or con
 
@@ -585,8 +586,9 @@ def _validate_calls(st, sid, errors, warnings=None):
         return
     seen = set()
     for c in calls:
-        if not isinstance(c, dict) or not all(isinstance(c.get(k), str) and c.get(k).strip() for k in ('id', 'call', 'why')):
-            errors.append(f'{sid}: every call needs id, call (what was chosen) and why (the reason), as text')
+        has_text = lambda *ks: all(isinstance(c.get(k), str) and c[k].strip() for k in ks)   # noqa: E731
+        if not isinstance(c, dict) or not has_text('id', 'call') or not (has_text('when', 'then') or has_text('why')):
+            errors.append(f'{sid}: every call needs id, call (what was chosen), and either when (a person runs into it) and then (what changes for them), or why (the reason), as text')
             continue
         if c['id'] in seen:
             errors.append(f'{sid}: call id "{c["id"]}" is used twice')
@@ -624,10 +626,12 @@ def _validate_calls(st, sid, errors, warnings=None):
         # surface so i can see it in context" — that is a `screen` step, after the build.
         if c.get('wording') is not None:
             errors.append(f'{sid}/{c["id"]}: wording rows are retired — after the build, add a step with "screen": a file saved by `shoot <name> --page`, and he retypes the words on the screen itself; before the build, wording is not asked')
-        for k in ('call', 'why'):
-            if word_count(c[k]) > CALL_WORDS_MAX:
-                errors.append(f'{sid}/{c["id"]}: {k} is {word_count(c[k])} words (max {CALL_WORDS_MAX}) — one line he can skim')
-            for w in banned_in(c[k]):
+        if (c.get('when') or c.get('then')) and (not has_text('when', 'then') or c.get('why')):
+            errors.append(f'{sid}/{c["id"]}: when and then go together, and take the place of why (a reason goes in more)')
+        for k, cap in (('call', CALL_WORDS_MAX), ('why', CALL_WORDS_MAX), ('when', WHEN_WORDS_MAX), ('then', THEN_WORDS_MAX)):
+            if word_count(c.get(k)) > cap:
+                errors.append(f'{sid}/{c["id"]}: {k} is {word_count(c[k])} words (max {cap}) — one line he can skim')
+            for w in banned_in(c.get(k)):
                 errors.append(f'{sid}/{c["id"]}: {k} uses banned word "{w}"')
     # WHY one kind of row per card (Destin, 2026-11-11, round 8: "why is it the only row in this card that
     # has the unclear/etc dropdown chip?… i don't know how we're organizing information"; round 9, K-1:
@@ -678,12 +682,16 @@ def tickable(step):
         and bool(step['calls']) and not any(c.get('result') for c in step['calls'])
 
 
+# Which of a row's pictures an area was drawn on. Twin: page.js ROW_PIC.
+ROW_PIC = re.compile(r'^row (.+?)( before| (?:screen|approved|finished) \d+)?$')
+
+
 def row_of_pic(step, pic):
     """The row of a "Yours to change" list that a mark's picture belongs to (`row <id>` or `row <id> before`), or None.
     WHY (Destin, round 13): a comment left on a row's picture is that row's comment, exactly like a pencil comment."""
     if not step or not tickable(step):
         return None
-    m = re.match(r'^row (.+?)( before)?$', pic or '')
+    m = ROW_PIC.match(pic or '')
     return next((c for c in step['calls'] if m and c.get('id') == m.group(1)), None)
 
 
@@ -1301,7 +1309,8 @@ def _validate_words(spec, st, sid, errors, warnings):
         _validate_question(st, sid, errors, warnings)
         _validate_pictures(spec, st, sid, errors)
     else:
-        for k in ('changed', 'notice'):
+        # A card that shows its screens says nothing in words that they do not already show.
+        for k in () if st.get('screens') else ('changed', 'notice'):
             if not st.get(k):
                 errors.append(f'{sid}: missing {k} (a words step with no options is a statement to approve; these are its body)')
     for k in ('yes', 'no'):
@@ -1318,6 +1327,20 @@ def _validate_words(spec, st, sid, errors, warnings):
         warnings.append(f'{sid}: risk is {word_count(st["risk"])} words — keep it to one sentence')
 
 
+def picture_problem(spec, sid, pic):
+    """Why `pic` cannot be shown on card `sid`, or None."""
+    if not isinstance(pic, str) or not pic or os.path.isabs(pic) or '..' in pic.split('/'):
+        return 'picture is a file path beside the spec (no leading slash, no "..")'
+    if not os.path.exists(os.path.join(spec.get('_base', ''), pic)):
+        return f'picture {pic} does not exist beside the spec'
+    if not _not_the_app(spec) and not _settled(spec, sid) and read_mark(os.path.join(spec.get('_base', ''), pic)) is None:
+        # A photographed drawing passes for the app and is not what would be built (Destin asked for real screens only).
+        return (f'picture {pic} is not a real screenshot of the app. Build each design on your branch and take it '
+                f'with `shoot` or `explore` (crop with `review-cards.py crop-shot`); never a frozen copy, mockup page or '
+                f'edited image. A deck whose pictures are not of the app says so: "not_the_app": "<what they show>"')
+    return None
+
+
 def _validate_pictures(spec, st, sid, errors):
     """A written question, and each of its options, may carry `picture` — a file path relative
     to the spec — and a short `caption`. WHY (Destin, 2026-11-04): written options about a
@@ -1329,18 +1352,9 @@ def _validate_pictures(spec, st, sid, errors):
             if x.get('caption'):
                 errors.append(f'{where}: caption describes a picture — add "picture"')
             continue
-        if not isinstance(pic, str) or os.path.isabs(pic) or '..' in pic.split('/'):
-            errors.append(f'{where}: picture is a file path beside the spec (no leading slash, no "..")')
-        elif not os.path.exists(os.path.join(spec.get('_base', ''), pic)):
-            errors.append(f'{where}: picture {pic} does not exist beside the spec')
-        elif not _not_the_app(spec) and not _settled(spec, sid) and read_mark(os.path.join(spec.get('_base', ''), pic)) is None:
-            # WHY (Destin, 2026-11-23: "it make fully custom/unique mockup ui's instead of basing on the real app?"): design
-            # options were photographs of hand-written HTML pasted into a frozen screen. A picture on a question or option must
-            # be a real screenshot of the app, labelled by `shoot` or `explore` (deck/shotmark.py). A design that does not
-            # exist yet is built roughly on the session's branch and photographed, never drawn.
-            errors.append(f'{where}: picture {pic} is not a real screenshot of the app. Build each design on your branch and take it '
-                          f'with `shoot` or `explore` (crop with `review-cards.py crop-shot`); never a frozen copy, mockup page or '
-                          f'edited image. A deck whose pictures are not of the app says so: "not_the_app": "<what they show>"')
+        why = picture_problem(spec, sid, pic)
+        if why:
+            errors.append(f'{where}: {why}')
         for w in banned_in(x.get('caption')):
             errors.append(f'{where}: caption uses banned word "{w}"')
 
