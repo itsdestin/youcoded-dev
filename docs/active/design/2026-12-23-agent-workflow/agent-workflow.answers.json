@@ -1,106 +1,84 @@
 {
  "deck": "agent-workflow",
- "started": "2026-12-25T00:10:04.763Z",
- "submitted": "2026-12-25T08:21:52Z",
- "cur": 4,
+ "started": "2026-12-25T22:32:52.433Z",
+ "submitted": "2026-12-25T22:37:03Z",
+ "cur": 7,
  "answers": {
-  "Q-merge": {
-   "v": "pick",
-   "pick": "apart",
-   "t": 1798157568158,
-   "seconds": 54,
+  "Q-look": {
+   "note": "eh this is like very slightly better but still pretty bad? was this with our new design guide and such pulled in or no?",
+   "t": 1798238081980,
+   "v": "other",
+   "seconds": 62,
    "theme": "youcoded"
   },
-  "L-decide": {
+  "Q-when": {
+   "v": "pick",
+   "pick": "first",
+   "t": 1798238101915,
+   "seconds": 10,
+   "theme": "youcoded"
+  },
+  "Q-saved": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1798238101915,
+   "seconds": 10,
+   "theme": "youcoded"
+  },
+  "L-words": {
    "ok": {
-    "sync": true,
-    "ask": true,
-    "caps": true,
-    "helper": true,
-    "next": true,
-    "info": true
+    "chat": true,
+    "tech": true,
+    "old": true,
+    "cause": true
    },
-   "t": 1798157979671,
+   "t": 1798238118296,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "L-small": {
+   "ok": {
+    "folder": true,
+    "skills": true,
+    "menu": true,
+    "files": true,
+    "market": true,
+    "edit": true,
+    "theme": true
+   },
+   "t": 1798238201776,
    "changes": {
-    "chat": "no i dont like this. ",
-    "tech": "idk where your pulling these rules from bruv. alos, you're doing the thing where you ask questions without providing sufficient context or examples."
+    "resume": "no i like this more as a question. ",
+    "skip": "i like the question for some of these toggles"
    },
    "v": "other",
-   "seconds": 206,
+   "seconds": 83,
    "theme": "youcoded"
   },
-  "L-rules": {
-   "ok": {
-    "r1": true,
-    "r2": true,
-    "r3": true,
-    "r4": true,
-    "r5": true,
-    "r6": true,
-    "r7": true,
-    "r8": true,
-    "r9": true,
-    "r10": true,
-    "r11": true
-   },
-   "t": 1798157979671,
-   "v": "yes",
-   "seconds": 206,
-   "theme": "youcoded"
-  },
-  "L-first": {
-   "ok": {
-    "page": true,
-    "chat": true,
-    "main": true,
-    "help": true,
-    "exists": true,
-    "test": true,
-    "gone": true
-   },
-   "t": 1798186838094,
-   "v": "yes",
-   "seconds": 86,
-   "theme": "youcoded"
-  },
-  "L-second": {
-   "ok": {
-    "deck": true,
-    "proto": true,
-    "checks": true,
-    "cost": true
-   },
-   "t": 1798186838094,
-   "v": "yes",
-   "seconds": 86,
-   "theme": "youcoded"
-  },
-  "Q-studio": {
+  "Q-oldchats": {
    "v": "pick",
-   "pick": "review",
-   "t": 1798186908835,
-   "seconds": 36,
-   "theme": "youcoded"
-  },
-  "L-not": {
-   "ok": {
-    "n1": true,
-    "n2": true,
-    "n3": true
-   },
-   "t": 1798186908835,
-   "v": "yes",
-   "seconds": 36,
+   "pick": "helpers",
+   "t": 1798238222151,
+   "seconds": 20,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-24T02:35:55Z",
+  "at": "2026-12-25T14:27:42Z",
   "branch": "session/agent-workflow-redesign",
-  "commit": "5b125991a764c7f07d7f93a777991a9ce746c208",
-  "spec_sha256": "2066eef4d38abb0333ce4e12daa4a493bb576bfdbb341041ec04f250cf56984b",
-  "spec_dirty": true,
+  "commit": "9e3f3c49f232d292b575405ace00bf49537d9fd8",
+  "spec_sha256": "f83004bf7e40ed2a00381f24a011545c77cb5b541e57d08880b11c5b3f94209b",
+  "spec_dirty": false,
   "ids": [
+   "C-built",
+   "C-how",
+   "Q-look",
+   "Q-when",
+   "Q-saved",
+   "L-words",
+   "L-small",
+   "Q-oldchats",
    "C-start",
    "L-want",
    "C-story",
@@ -140,9 +118,26 @@
    "L-second",
    "Q-studio",
    "L-not"
+  ],
+  "pics": [
+   "f731f22f184f 403af792be30da24a405",
+   "b9eef7e9abff 816b5dea93ecd2201024",
+   "124ae20487ec 95f183d05b18dff624bb",
+   "81610578bbc7 8fec7b70ca42f75589f6",
+   "c071ac28524f fcb4a7c7c4ef98982601",
+   "92a17165b1cd d92802aeaa6a793f7a10",
+   "e548b369fa6b 5b2ef3e26082a374881a",
+   "0353b9162b7e 5e51ca28c13616ad5b53",
+   "69347eb4d232 87f931997ef6c2fb7aec",
+   "8d18cf6df8fd fcd46738fdfa14b16e7a",
+   "903775181b52 a0c6a36ff7bb815a8e17",
+   "02c50ebe2ed6 a55ac54155754b68312b",
+   "31498543ca94 dbd3b0967270af2a6073",
+   "87bd4a52900e aa22ec8846fcc085daad"
   ]
  },
- "pageNotes": {
-  "P-mesh": "yeah nah. i think, for me, its conceptually easier to maintain mesh as its own branch until it is ready to fully replace/remove github sync. it also makes reviewing the feature more straightforward to me, becuase i can diff the entire feature buildout against master."
- }
+ "passed": [
+  "P-built",
+  "P-how"
+ ]
 }
