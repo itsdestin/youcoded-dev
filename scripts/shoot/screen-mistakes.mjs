@@ -68,6 +68,7 @@ export function findMistakes(marked) {
     return (px(s.borderLeftWidth) > 0 && px(s.borderTopWidth) > 0) || rgba(s.backgroundColor)[3] > 0.02 || s.boxShadow !== 'none';
   };
   const surfaceAt = (x, y, box) => {
+    if (at(x, y)?.matches('iframe,canvas,img,video,embed,object')) return null;   // what it shows is its own surface, and cannot be read
     let c = [128, 128, 128]; const layers = [];
     for (let e = at(x, y); e; e = e.parentElement) { const b = rgba(css(e).backgroundColor); if (b[3] > 0) layers.push(b); if (e === box) break; }
     for (const b of layers.reverse()) c = c.map((v, i) => v * (1 - b[3]) + b[i] * b[3]);
@@ -81,7 +82,7 @@ export function findMistakes(marked) {
     if (left > inner[0] + 1.5 || right < inner[1] - 1.5 || y - b.top < 6 || b.bottom - y < 6) return;
     // Only where the line itself shows: a button floating over it is one surface above and below, and says nothing.
     const xs = [0.06, 0.28, 0.5, 0.72, 0.94].map((f) => left + (right - left) * f).filter((x) => [y, y - 0.5].some((v) => { const h = at(x, v); return h && box.contains(h) && (e.contains(h) || h.contains(e)); }));   // Chrome rounds the middle of a 1px line to the row below it
-    const same = xs.filter((x) => at(x, y - 3) && at(x, y + 3) && apart(surfaceAt(x, y - 3, box), surfaceAt(x, y + 3, box)) < 6).length;
+    const same = xs.filter((x) => { const [above, below] = [y - 3, y + 3].map((v) => at(x, v) && surfaceAt(x, v, box)); return above && below && apart(above, below) < 6; }).length;
     if (same < 2 || same <= xs.length / 2) return;
     const beside = short(words(e) || words(e.nextElementSibling ?? box) || words(box), 30);
     report('line', `a line runs across the whole width of a box${place(e)}${beside && `, at "${beside}"`}. Use space or the tapered line`, left, y - 1, right - left, 2);

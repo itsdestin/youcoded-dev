@@ -42,6 +42,7 @@ wrong('line', 'an empty box with only a top border, above a menu\'s buttons', '<
 wrong('line', 'in a popup, named', '<div role="dialog" aria-label="Rename" class="card"><p>a</p><div class="bleed"></div><p>b</p></div>', /in "Rename"/);
 fine('line', 'the tapered line', card('<p>a</p><div class="bleed" style="background:linear-gradient(to right,transparent,#999 8%,#999 92%,transparent)"></div><p>b</p>'));
 fine('line', 'a picture meeting its caption bar', card('<div style="margin:-12px -12px 0;height:60px;background:#cde;border-bottom:1px solid #999"></div><p>name</p>'));
+fine('line', 'a toolbar meeting the document under it', card('<div style="margin:0 -12px;padding:8px;border-bottom:1px solid #999">Bold</div><iframe style="display:block;margin:0 -12px;width:424px;height:60px;border:0"></iframe>'));
 fine('line', 'the same with buttons floating over most of it', card('<div style="margin:-12px -12px 0;height:60px;background:#cde;border-bottom:1px solid #999"></div><p>name</p><button style="position:absolute;left:140px;top:40px;width:250px;height:40px;background:#fff">Edit</button>'));
 fine('line', 'a heading in a document shown in a card', card('<div style="margin:0 -12px"><h2 style="border-bottom:1px solid #999">Notes</h2><p>x</p><p>y</p></div>'));
 fine('line', 'behind an open popup\'s dimmed background', `${card('<p>a</p><div class="bleed"></div><p>b</p>')}<div style="position:fixed;inset:0;background:#0008"></div>`);
