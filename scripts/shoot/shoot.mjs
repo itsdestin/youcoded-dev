@@ -320,7 +320,8 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     // one, and that screen's opener would find its own chat (or project) not showing. A person opening a screen gets
     // a fresh window, so each picture starts with this tab's per-window storage empty. (Cleared on the old page,
     // same origin, before navigating; about:blank on the first screen throws, hence the catch.)
-    await tab.evaluate('try{sessionStorage.clear()}catch(e){}').catch(() => {});
+    // Unsent message drafts are kept too, and the page saves them again as it closes, so saving is switched off first.
+    await tab.evaluate("try{Storage.prototype.setItem=()=>{};sessionStorage.clear();Object.keys(localStorage).filter((k)=>k.startsWith('youcoded-draft')).forEach((k)=>localStorage.removeItem(k))}catch(e){}").catch(() => {});
     await tab.navigate(`${base}?${q}`);
     if (!(await waitFor(tab, "window.__youcodedScreens && document.body.innerText.trim().length > 20", 20_000))) throw new Error('the app did not start within 20 s');
     await tab.still(3000);
@@ -525,6 +526,12 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
         if (screen.escapeStepsBack) {
           const kept = afterLs.length === beforeLs.length && afterLs.every((l, i) => l.uid === beforeLs[i].uid);
           if (!kept) throw new Error(`Escape should step back inside ${before[0]} and leave every layer open (${screen.escapeStepsBack}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
+        } else if (screen.escapeShows) {
+          // Another popup lands on top: a confirm over every layer, or (`replaces`) the popup this one was opened from.
+          const { top, replaces, why } = screen.escapeShows;
+          const under = replaces ? beforeLs.slice(1) : beforeLs;
+          const shown = after[0] === top && afterLs.length === under.length + 1 && under.every((l, i) => afterLs[i + 1].uid === l.uid);
+          if (!shown) throw new Error(`Escape should show ${top} (${why}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
         } else {
           const same = afterLs.length === beforeLs.length - 1 && afterLs.every((l, i) => l.uid === beforeLs[i + 1].uid);
           if (!same) throw new Error(`Escape should close ${before[0]} only; open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);

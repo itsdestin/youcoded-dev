@@ -1,0 +1,43 @@
+{
+ "deck": "polish-campaign-review",
+ "started": "2026-12-23T11:29:04.612Z",
+ "submitted": "2026-12-23T22:03:14Z",
+ "cur": 1,
+ "answers": {
+  "A-phones": {
+   "ok": {
+    "chat": true,
+    "search": true,
+    "asst": true,
+    "spend": true,
+    "conn": true,
+    "read": true,
+    "in": true,
+    "versions": true
+   },
+   "t": 1798025390935,
+   "v": "yes",
+   "seconds": 46,
+   "theme": "youcoded"
+  },
+  "A-screens": {
+   "ok": {
+    "import": true
+   },
+   "t": 1798063393254,
+   "changes": {
+    "mine": "generally confused about what this, and a lot of the following cards/questions, are. you did not at all provide sufficient context for me to understand the history of this, what it is, what it entails, how it works or is envirsioned, how it affects users experiecnes, etc. like wtf am i looking at and how am i supposed to know whether its a good mergeable feature? generally i think we should change this to \"Assistant Presets\" instead of \"your assistants\", but we need to be more thoughtful about what a preset actually is. is claude code a preset? antigravity a preset? where do we get into my \"custom harnesses/environments\" ideas where users can change how their harnesses work, what files are imported/auto-loaded, custom tools, etc? is that this? how do they overlap? extremely confused. not going to bother revieiwng anything else given how impossible this all is to actually judge right now."
+   },
+   "v": "other",
+   "seconds": 280,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T11:04:30Z",
+  "branch": "session/polish-campaign",
+  "commit": "a2acd191f7de138a20922434e849bf059d91c856",
+  "spec_sha256": "de11d96b548c1cd0fbb16b47b11812b120a0d35a8e066219e5778b6a77d268e6",
+  "spec_dirty": true
+ }
+}

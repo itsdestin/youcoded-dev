@@ -21,6 +21,8 @@ note: |
   `<Tooltip><Button><WeirdIcon /></Button></Tooltip>` must NOT fire), and the
   retired test itself only inspected the FIRST tag after the `<Tooltip>`
   wrapper, not every descendant.
+  CostChip is a variable holding the tag name 'button' or 'span'
+  (use-status-usage.ts), so it is a DOM element.
   If a genuinely-forwarding component is added later, add it to FORWARDS here
   deliberately, having checked it forwards its props and a ref — same as the
   retired test's own comment.
@@ -75,7 +77,7 @@ rule:
               field: name
               regex: "^[A-Z]"
               not:
-                regex: "^(Button|CloseButton|IconBtn|IconButton|Toggle|EntryStandIn)$"
+                regex: "^(Button|CloseButton|IconBtn|IconButton|Toggle|EntryStandIn|CostChip)$"
           - kind: jsx_element
             has:
               field: open_tag

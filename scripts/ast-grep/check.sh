@@ -44,7 +44,7 @@ fi
 
 # How many findings the fixtures produce in all. Change it in the same commit as a rule or fixture;
 # prove-rule.sh prints one rule's own count.
-EXPECTED_VIOLATIONS=358
+EXPECTED_VIOLATIONS=355
 
 # WHY a retry: the scanner (often run through npx) now and then prints NOTHING on a
 # busy machine. An empty answer used to be read as "no findings", which reported every
