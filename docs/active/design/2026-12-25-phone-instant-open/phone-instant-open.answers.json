@@ -1,48 +1,92 @@
 {
  "deck": "phone-instant-open",
- "started": "2026-12-25T09:40:11.103Z",
- "submitted": "2026-12-25T09:43:12Z",
- "cur": 2,
+ "started": "2026-12-25T10:22:29.557Z",
+ "submitted": "2026-12-25T10:25:29Z",
+ "cur": 4,
  "answers": {
-  "Q-1": {
-   "v": "pick",
-   "pick": "low",
-   "t": 1798191683486,
-   "note": "move it back up slightly, so its kinda betweena/b. move title down just a smidge",
-   "seconds": 72,
-   "theme": "youcoded"
-  },
-  "Q-2": {
-   "v": "pick",
-   "t": 1798191770933,
-   "note": "we should wait till after the user presses sign in (so the assistant has as much background time as possible to get ready) then show a \"still getting ready\" progress card like this after the user clikcs sign in.",
-   "pick": "card",
-   "seconds": 87,
-   "theme": "youcoded"
-  },
-  "L-1": {
+  "W-1": {
    "ok": {
-    "full": true,
-    "notify": true,
-    "iphone": true,
-    "opened": true
+    "first": true,
+    "chat": true,
+    "layout": true,
+    "press": true,
+    "size": true,
+    "ts": true,
+    "cause": true
    },
-   "t": 1798191791313,
+   "t": 1798194170049,
    "v": "yes",
    "seconds": 20,
    "theme": "youcoded"
+  },
+  "W-2": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true,
+    "s6": true,
+    "s7": true,
+    "s8": true
+   },
+   "t": 1798194213297,
+   "v": "yes",
+   "seconds": 43,
+   "theme": "youcoded"
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true
+   },
+   "t": 1798194286934,
+   "v": "yes",
+   "seconds": 74,
+   "theme": "youcoded"
+  },
+  "W-4": {
+   "ok": {
+    "send": true,
+    "noti": true,
+    "newer": true,
+    "forget": true,
+    "fail": true,
+    "narrow": true,
+    "logo": true
+   },
+   "t": 1798194322024,
+   "v": "yes",
+   "seconds": 35,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 7,
+   "theme": "youcoded",
+   "t": 1798194328727
   }
  },
  "built": {
-  "at": "2026-12-25T08:35:51Z",
+  "at": "2026-12-25T10:16:27Z",
   "branch": "session/phone-instant-open",
-  "commit": "d64352453179858173633f030dc8ffd01e571c7c",
-  "spec_sha256": "431b8ea9073e83a6c3fad3c243d154d3b6593b603e3af466dc7aa1f1f7eaf585",
-  "spec_dirty": true,
+  "commit": "c3954de05e69f657c41dc2a1485f4e9bdc7da142",
+  "spec_sha256": "846a6d7779be3181e577bb2ee41554cf5433d82ab7b6b448c532244e0122cc11",
+  "spec_dirty": false,
   "ids": [
    "Q-1",
    "Q-2",
-   "L-1"
+   "L-1",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5"
   ]
  }
 }
