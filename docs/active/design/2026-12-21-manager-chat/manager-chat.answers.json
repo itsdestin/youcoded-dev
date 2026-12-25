@@ -1,8 +1,8 @@
 {
  "deck": "manager-chat",
- "started": "2026-12-25T09:32:11.747Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-25T10:54:59.027Z",
+ "submitted": "2026-12-25T10:56:25Z",
+ "cur": 2,
  "answers": {
   "B-6": {
    "ok": {
@@ -10,17 +10,61 @@
     "perm": true,
     "which": true,
     "off": true,
-    "other": true
+    "other": true,
+    "cost": true
    },
-   "t": 1798191131801
+   "t": 1798196184025,
+   "v": "yes",
+   "seconds": 2,
+   "theme": "youcoded"
+  },
+  "L-1": {
+   "v": "pick",
+   "pick": "sides",
+   "t": 1798196180579,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "B-3": {
+   "ok": {
+    "inbox": true,
+    "permission": true,
+    "file": true,
+    "stopped": true,
+    "snooze": true,
+    "snoozed": true,
+    "away": true,
+    "manager": true,
+    "notes": true,
+    "empty": true,
+    "phone": true,
+    "phonemanager": true
+   },
+   "t": 1798196180579,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "L-2": {
+   "ok": {
+    "open": true,
+    "icons": true,
+    "none": true,
+    "long": true,
+    "pages": true
+   },
+   "t": 1798196180579,
+   "v": "yes",
+   "seconds": 27,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T09:32:11Z",
+  "at": "2026-12-25T09:32:36Z",
   "branch": "session/workflow-review",
-  "commit": "cdee27276a70121444c331679341e2e849b53610",
-  "spec_sha256": "4e58b0b69f327859ad89d909e619349c119609598f08486e727f2b0b45e107c4",
-  "spec_dirty": true,
+  "commit": "d0e78710637ec5e8fcce6e50a04e5ebd99523caa",
+  "spec_sha256": "b327a3d577a97bd3f73f9f0701e521c6332ce9bf8e21964a26613e701d62a7a3",
+  "spec_dirty": false,
   "ids": [
    "U-1",
    "U-2",
