@@ -77,19 +77,19 @@
   {
    "id": "L-29",
    "words": true,
-   "surface": "Sync problems",
-   "path": "A project, press “Sync problem”",
+   "surface": "Projects",
+   "path": "A project, press its “Sync problem” chip",
    "headline": "A file name Windows can’t use",
    "gallery": true,
    "calls": [
     {
      "id": "one",
      "call": "“Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there.”",
-     "why": "A new sentence. Change it here. Today the file is left out on the Windows computer and nothing says so.",
+     "why": "A new sentence; change it here. The project has one status: the chip reads “Sync problem”. Today the file is left out on the Windows computer and nothing says so.",
      "more": {
       "today": "The file never arrives on the Windows computer, and no device mentions it.",
       "problem": "You would think it synced.",
-      "change": "The “Sync problem” mark and its box, on the devices that have the file. Only when a Windows computer is paired. You rename the file yourself."
+      "change": "The project’s chip reads “Sync problem” and its box says this, on the devices that have the file. Only when a Windows computer is paired. You rename the file yourself."
      },
      "visual": true,
      "picture": "images-r16/windows-1-pc.png",
@@ -121,15 +121,15 @@
   {
    "id": "L-30",
    "words": true,
-   "surface": "Sync problems",
-   "path": "The missing project, press “Sync problem”",
+   "surface": "Projects",
+   "path": "The missing project, press its “Sync problem” chip",
    "headline": "The folder is gone and no other device has it",
    "gallery": true,
    "calls": [
     {
      "id": "missing",
      "call": "“This project's location is missing on this device. Sync carries on by itself when it is back.”",
-     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”. This page also loses “New conversation” and “Only on this device”.",
+     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”. The chip reads “Sync problem” instead of “Only on this device”, and “New conversation” goes.",
      "more": {
       "today": "This sentence shows, as a draft.",
       "problem": "“By itself” is only true when the folder returns to the same place.",
