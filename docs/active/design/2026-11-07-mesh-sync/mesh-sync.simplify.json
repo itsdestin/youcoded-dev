@@ -3736,7 +3736,7 @@
     {
      "id": "download",
      "call": "Downloading: the ring is at the right, under the chip",
-     "why": "The chip does not move.",
+     "why": "The ring is smaller here, to fit its line; you can still press around it. The chip does not move.",
      "more": {
       "today": "The ring pushed the chip left.",
       "problem": "You want the chip at the edge.",
@@ -3786,8 +3786,8 @@
     },
     {
      "id": "bin",
-     "call": "The bin sits just left of the chip",
-     "why": "So the chip and counts never move. A phone always shows it; a computer shows it on the row you point at.",
+     "call": "On a phone the bin sits left of the chip, so the chip keeps the corner",
+     "why": "A computer shows the bin the same way, on the row you point at.",
      "more": {
       "today": "The bin had its own column at the far right.",
       "problem": "It pushed the chip away from the edge.",
@@ -3800,12 +3800,12 @@
     },
     {
      "id": "blank",
-     "call": "A project only on another device has an empty second line",
-     "why": "It has no folder or counts here until it is downloaded.",
+     "call": "A project only on another device has no file or chat count yet",
+     "why": "The other device sends only the size today, so the second line is empty.",
      "more": {
       "today": "Its name sat halfway down the row.",
-      "problem": "Nothing true to put there.",
-      "change": "Left empty, so every row has the same two lines."
+      "problem": "You asked for counts under every chip; these numbers do not reach this device.",
+      "change": "Nothing shown until they are sent."
      },
      "visual": true,
      "picture": "images-r14/list-long-pc.png",
