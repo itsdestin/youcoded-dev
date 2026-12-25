@@ -10,7 +10,7 @@ why: Field freeze log (installed v1.3.6, 2026-12-18..21, read 2026-12-21): saved
 work: session/64-mesh-sync-build
 ---
 Progress
-Done: nothing yet.
+Done: Built on session/64-mesh-sync-build (proc-runner, a500da402 + bc893e3b9); not in master. New evidence 2026-12-25 01:25 local, installed v1.3.6: ONE git start (git-transport.ts git -> execFile -> spawn) held the main process 8.9 s, so this card also covers a long freeze, not only 1-1.6 s ones. Profile: ~/.config/youcoded/perf/stall-profiles/stall-2026-12-25T08-25-40-600Z-8951ms.cpuprofile. Why that start was slow is unknown.
 Next: session/64-mesh-sync-build: measure, then move git/gh spawns to a shared helper process and cache the gh token, then re-measure.
 Blocked: nothing.
 
