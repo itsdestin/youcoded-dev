@@ -1204,9 +1204,11 @@
   // WHY (Destin, round 12): what is saved or sent must hold answers only for what this build asks. On a growing deck that is the OPEN topics
   // (plus ones he reopened); an id that is answered history, no longer in the deck, or from another round never travels in the answers.
   // The landing page is then the first page needing him: a stale page number from another build is dropped with the rest.
+  // A step he only passed over: no choice, no words, no marks. serve.py's `is_blank` must agree, or a page that prunes one can never save again.
+  const isBlank = a => !a || ((!a.v || a.v === 'skip') && Object.keys(a).every(k => ['v', 'seconds', 'theme', 'zoom', 't'].includes(k)));
   function pruneStale() {
     if (!GROWS) return;
-    const open = id => { const x = DECK.steps.find(q => q.id === id); return !!x && !x.context && (!(x.grow && x.grow.answered) || !!(state.reopened || {})[id]); };
+    const open = id => { const x = DECK.steps.find(q => q.id === id); return !!x && !(x.context && isBlank(state.answers[id])) && (!(x.grow && x.grow.answered) || !!(state.reopened || {})[id]); };
     for (const id of Object.keys(state.answers || {})) if (!open(id)) delete state.answers[id];
     if (state.left) { for (const id of Object.keys(state.left)) { const x = DECK.steps.find(q => q.id === id); if (!(x && x.grow && x.grow.answered)) { delete state.left[id]; if (state.reopenedAt) delete state.reopenedAt[id]; } } if (!Object.keys(state.left).length) delete state.left; if (state.reopenedAt && !Object.keys(state.reopenedAt).length) delete state.reopenedAt; }
     if (state.reopened) { for (const id of Object.keys(state.reopened)) { const x = DECK.steps.find(q => q.id === id); if (!(x && x.grow && x.grow.answered)) delete state.reopened[id]; } if (!Object.keys(state.reopened).length) delete state.reopened; }
@@ -2120,6 +2122,7 @@
       const on = pageSteps(cur), each = on.length ? Math.round(secs / on.length) : 0;
       on.forEach(st => {
         if (settled(st)) return;   // no answer is written for a topic that is already answered
+        if (st.context && !state.answers[st.id]) return;   // it asks nothing, so passing it is not a skipped answer
         const a = state.answers[st.id] || {};
         if (!a.v) a.v = 'skip';
         a.seconds = (a.seconds || 0) + each; a.theme = theme;
