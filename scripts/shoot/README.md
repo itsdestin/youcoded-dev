@@ -116,6 +116,40 @@ To start a folder over, delete it first.
   reuses or stops one it did not start — not even this checkout's, because the run that started it
   stops it when that run ends (an overlapping run then lost every editor screen, 2026-10-13).
 
+## Screen mistakes
+
+Every picture is also checked for the simple mistakes a script can see (`screen-mistakes.mjs`; rules from the
+design guide). `shoot` prints `MISTAKE <screen> — <what and where>`; `--check` prints none and does not fail on them.
+
+| `kind` | A mistake | Fine |
+|---|---|---|
+| `line` | a solid line across the whole width of a card or popup, same surface above and below | the tapered line; a picture meeting its caption bar |
+| `cutoff` | a scrolling area with more to show, cut sharply at that edge | the window's own edge; areas holding frosted cards, which a fade would un-frost (`scroll-mask.test.ts` names them) |
+| `order` | one filled button left of, or stacked under, an outlined one | tabs, filters and other choices; a red-outlined delete at the far left |
+| `height` | buttons, dropdowns, tab strips or search boxes on one line over 2px apart; also every `PARTS` finding | icon-only buttons, multi-line boxes |
+| `question` | a heading, field name or setting name ending in "?" with no two answer buttons in its box | a yes-or-no question |
+| `words` | a sentence (6+ words) he retyped, now worded differently, or still the wording he replaced | capitals, punctuation, spelling, a name filled in |
+
+Not looked at: tool, permission and question cards (the guide does not rule them), rendered documents, the terminal,
+and the inside of a Page or the Office editor. `words` reads only entries saying `He reworded “…” to:` on the
+feature's `decisions.md`: `--decisions <file>`, else the one above `--out`, else the page this chat is on. Any other
+quote may be a remark, so those stay with `scripts/ui-review/decision-checker.md`.
+
+**No ignore list and no off switch.** A finding that is fine means the rule is wrong: correct it in
+`screen-mistakes.mjs` and add the case to `tests/screen-mistakes.test.mjs`.
+
+**Where the result is.** In the picture's own label (`youcoded-shot`, read with `readShotMark` or
+`deck/shotmark.py` `read_mark`; a `crop_shot` keeps it), and as `checks` in `manifest.json`. `explore` pictures too.
+
+```
+{"by": "shoot", "screen": "settings/sync", "theme": "light",
+ "checks": {"v": 1, "mistakes": [{"kind": "order", "say": "the filled button …", "at": [x, y, w, h]}]}}
+```
+
+`mistakes: []` = checked and clean. `at` is in pixels of the full picture, so a crop compares it with its own
+`crop` box. `checks.failed` (a reason, and no `mistakes`) = could not be checked. No `checks` = taken before this
+existed. Neither of those two is clean. `v` goes up when a rule changes.
+
 ## The icon sheet
 
 `shoot dev/icons` photographs every shared hand-drawn icon at 48px in one picture
