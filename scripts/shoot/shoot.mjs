@@ -334,7 +334,7 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     const t2 = Date.now();
     const { parts, checks } = await checkScreen(tab, { pairs: wordings });
     r.parts = parts; r.checks = checks; r.checkMs = Date.now() - t2;
-    writeFileSync(r.file, markShot(png, { by: 'shoot', screen: screen.name, theme, checks }));
+    writeFileSync(r.file, markShot(png, { by: 'shoot', taken: new Date().toISOString(), screen: screen.name, theme, checks }));
     // --page: the same screen as one still web page beside its picture, for a deck's
     // edit-the-words-in-place step (freeze.mjs says why). A failure here is reported on the
     // record and does not cost the picture.
