@@ -71,11 +71,11 @@ test('the chat is told to have finished work checked decision by decision, by a 
 });
 
 test('too much for one message: whole parts that fit, and the command for the rest', (t) => {
-  const long = (id, n) => part(id, `Part ${id}`, 'current', 'w'.repeat(3900), n);
+  const long = (id, n) => part(id, `Part ${id}`, 'current', 'w'.repeat(3500), n);
   const r = rig(t, `# K\nGoal: g.\n${long('a', 1)}${long('b', 2)}${long('c', 3)}`);
   const text = r.start().out.additionalContext;
   assert.ok(text.length <= 9500 && text.length > 7800, String(text.length));
-  assert.equal(count(text, 'w'.repeat(3900)), 2);
+  assert.equal(count(text, 'w'.repeat(3500)), 2);
   assert.match(text, /NOT in this message[^\n]*: c\. /);
   const many = '# K\nGoal: g.\n' + Array.from({ length: 300 }, (_, i) => `## p${i} | A part with quite a long name ${i} | planned\n`).join('');
   const short = rig(t, many).start().out.additionalContext;
