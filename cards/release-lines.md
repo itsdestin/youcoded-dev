@@ -234,3 +234,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#889 new | Password, key and .env files stay on your computer and can't be opened from a paired phone or browser.
 - youcoded#891 behind | Nothing visible.
 - youcoded#897 new | Local models with built-in guess-ahead, such as Qwen4, write replies faster.
+- youcoded#899 fixes | Opening a chat in a big folder, like your home folder, no longer waits while every folder inside it is searched.
+- youcoded#899 fixes | After you press Stop, steps that were waiting their turn no longer ask for approval or run.
