@@ -216,8 +216,31 @@ class Submit(Base):
         self.dec('file', 'D1,D2', 'looks', 'new')
         self.submit(spec, {'L-1': {'v': 'other', 'ok': {'a': True, 'd': True}, 'changes': {'b': 'not this'}}}, '2026-12-26T18:00:00Z')
         b = self.book()
-        self.assertEqual({e['source']: e['id'] for e in b.entries().values()}, {'grow#L-1/a+c': 'D1', 'grow#L-1/d': 'D3', 'grow#L-1/b': 'D4'})
-        self.assertEqual({(e['source'], e['replaced-by'][0]) for e in b.history()}, {('grow#L-1/b', 'D4'), ('grow#L-1/d', 'D3')})
+        self.assertEqual({e['source']: e['id'] for e in b.entries().values()}, {'grow#L-1/a+b+c': 'D1', 'grow#L-1/d': 'D3', 'grow#L-1/b': 'D4'})   # b: only a comment, so his tick stays
+        self.assertEqual({(e['source'], e['replaced-by'][0]) for e in b.history()}, {('grow#L-1/d', 'D3')})
+
+    def test_a_comment_alone_never_retires_what_he_chose(self):
+        spec = self.deck(question('Q-1', 'Which way?'), yesno('S-1', 'It depends.'), rows('L-1', 'a', 'b')); mark = {'marks': [{'pic': 'row a', 'x': 1, 'y': 1, 'text': 'here'}]}
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'i want this exactly'}, 'S-1': {'v': 'yes'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}, 'note': 'good list'}})
+        first = list(self.book().entries()); self.dec('file', ','.join(first), 'looks', 'new')
+        for n, a in enumerate(({'Q-1': {'note': 'also make it blue'}, 'S-1': {'v': 'other', 'note': 'smaller'}, 'L-1': {'v': 'other', 'ok': {}, 'changes': {'b': 'shorter'}}},
+                               {'Q-1': {'v': 'skip', 'note': 'and round'}, 'S-1': {'v': 'other', 'dk': True}, 'L-1': {'v': 'other', 'ok': {}, **mark}}, {'L-1': {'v': 'other', 'ok': {}, 'asks': ['a']}})):
+            self.submit(spec, a, f'2026-12-2{6 + n}T18:00:00Z')
+            self.assertEqual((self.book().history(), [i for i in first if i not in self.book().entries()]), ([], []))
+        e = next(e for e in self.unsorted() if e['words'] == 'also make it blue')
+        self.assertTrue(any(f'{e["id"]} is about the same question as {first[0]},' in x for x in D.check(spec)[0]))
+        self.assertIn('still current: ' + first[0], self.dec('file', e['id'], 'looks', 'new'))
+        self.submit(spec, {'L-1': {'v': 'other', 'ok': {'a': True}}}, '2026-12-29T18:00:00Z')   # one row ticked again says nothing about the note on the whole list
+        self.assertIn('good list', [e['words'] for e in self.book().entries().values()])
+
+    def test_correcting_a_submit_replaces_only_what_that_submit_said(self):
+        spec = self.deck(question('Q-1', 'Which way?'), rows('L-1', 'a', 'b')); now, later = '2026-12-26T18:00:00Z', '2026-12-26T19:00:00Z'
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'exactly'}}, notes='first round')
+        a = {'Q-1': {'note': 'make it blue'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}; self.submit(spec, a, now, notes='hm')
+        write(os.path.join(self.d, 'grow.answers.2026-12-26T18-00-00Z.json'), json.dumps({'deck': 'grow', 'submitted': now, 'built': {'at': now}, 'answers': a, 'notes': 'hm'}))
+        self.submit(spec, {'Q-1': {'note': 'make it navy'}, 'L-1': {'v': 'other', 'ok': {'a': True}, 'changes': {'b': 'no'}}}, later, notes='hmm', sent_before=now, built={'at': now})
+        b = self.book(); self.assertEqual({e['words'] for e in b.entries().values()}, {'exactly', 'first round', 'make it navy', None, 'no', 'hmm'})
+        self.assertEqual({(e['source'], e['words']) for e in b.history()}, {('grow#Q-1', 'make it blue'), ('grow#L-1/b', None), ('grow#general', 'hm')})
 
     def test_a_resend_does_not_bring_back_what_chat_replaced(self):
         spec = self.deck(); a = {'Q-1': {'v': 'pick', 'pick': 'a'}}
@@ -302,6 +325,7 @@ class ApprovedText(Base):
         self.dec('part', 'moving', '--name', 'Move'); self.dec('file', 'D1/b.1', 'moving', 'new')
         e = self.book().entries(); self.assertEqual((e['D2']['notes'], e['D1']['notes']), (b, a + c))
         self.dec('file', 'D1', 'looks', 'new'); self.submit(spec, {'L-1': {'v': 'other', 'ok': {'c': True}, 'changes': {'a': 'no'}}}, '2026-12-26T18:00:00Z')
+        self.assertEqual(self.book().entries()['D1']['notes'], a + c); self.dec('file', 'D3', 'looks', 'replaces', 'D1/a', '--why', 'He said no to a.')
         book = self.book(); self.assertEqual(book.entries()['D1']['notes'], c); self.assertEqual(book.history()[0]['notes'], a)
 
     def test_a_list_accepted_whole_names_its_rows_and_a_result_keeps_its_text(self):
@@ -410,6 +434,14 @@ class Filing(Base):
             err = self.dec('file', m, part, 'new', ok=False); self.assertIn('Split it', err); self.assertIn('4,000' if part == 'everywhere' else '6,000', err)
             self.assertEqual(D._read(self.page), before)
 
+    def test_one_answer_longer_than_a_part_gets_a_part_of_its_own(self):
+        long = 'word ' * 1300 + 'end'; spec = self.deck(question('Q-1', 'Which way?'), page=None)
+        self.submit(spec, {'Q-1': {'v': 'wrote', 'text': long}}, '2026-12-26T18:00:00Z'); eid = self.unsorted()[-1]['id']
+        self.dec('file', 'D2', 'looks', 'new'); err = self.dec('file', eid, 'looks', 'new', ok=False); self.assertIn(f'give {eid} a part of its own', err)
+        self.dec('part', 'vision', '--name', 'His vision'); self.dec('file', eid, 'vision', 'new')
+        self.assertEqual(self.book().part('vision')['entries'][0]['words'], long); self.assertEqual(D.check(spec)[0], [])
+        self.chat('one more'); self.dec('file', 'chat:00000000', 'vision', 'new', ok=False)   # it stays alone there
+
     def test_ids_are_never_used_again(self):
         self.dec('file', 'D1', 'looks', 'replaces', 'D2', '--why', 'x'); self.submit(self.spec, {'Q-1': {'v': 'pick', 'pick': 'b'}}, '2026-12-26T18:00:00Z')
         self.assertEqual(list(self.book().entries()), ['D3'])
@@ -512,6 +544,15 @@ class Chat(Base):
         self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'make it "blue"'); self.assertEqual(self.book().entries()['D1']['words'], 'make it "blue"')
         self.assertIn('no message of his', self.dec('file', 'chat:99999999', 'looks', 'new', ok=False))
 
+    def test_what_is_left_of_a_message_filed_in_part_must_be_filed_or_passed_over(self):
+        self.chat('Make the header blue. Also never sync photos.', 'Red. Red.', 'thanks')
+        self.assertIn('Left of that message: "Also never sync photos."', self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'Make the header blue.'))
+        out = self.dec('chat'); self.assertIn('filed in part as D1; what is left:\nAlso never sync photos.', out); self.assertNotIn('Make the header', out)
+        self.assertIn('what is left after D1: "Also never', D.check(self.spec)[0][0])
+        self.assertNotIn('Left of', self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'Also never sync photos')); self.assertNotIn('sync', self.dec('chat'))   # a full stop is not a decision
+        self.dec('file', 'chat:00000001', 'looks', 'new', '--text', 'Red'); self.assertIn('what is left:\n. Red.', self.dec('chat'))
+        self.dec('rest', '--through', '00000002'); self.assertEqual(D.check(self.spec)[0], [])
+
     def test_another_chat_can_be_given_by_path(self):
         path = self.chat('from there', on=False); self.assertIn('--transcript', self.dec('chat', ok=False))
         self.assertIn('from there', self.dec('chat', '--transcript', path)); self.dec('file', 'chat:00000000', 'looks', 'new', '--transcript', path)
@@ -550,7 +591,7 @@ class Build(Base):
         self.assertEqual(D.check(spec)[0], []); self.assertNotIn('clash', self.book().entries()['D2'])
 
     def test_a_part_grown_too_long_by_hand_stops_the_build(self):
-        spec = self.deck(page=START.replace('## unsorted', '- D1 | 2026-12-25 | chat:x | pic: none\n  Long.\n  > ' + 'w' * 6000 + '\n## unsorted')); self.assertIn('Split it', D.check(spec)[0][0])
+        spec = self.deck(page=START.replace('## unsorted', '- D1 | 2026-12-25 | chat:x | pic: none\n  Long.\n  > ' + 'w' * 3000 + '\n- D2 | 2026-12-25 | chat:y | pic: none\n  Long.\n  > ' + 'w' * 3000 + '\n## unsorted')); self.assertIn('Split it', D.check(spec)[0][0])
 
 
 @unittest.skipUnless(REAL, 'the agent-workflow deck is not in this checkout')

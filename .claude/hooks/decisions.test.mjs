@@ -30,15 +30,17 @@ function rig(t, page = PAGE, { tied = true } = {}) {
   fs.mkdirSync(env.YOUCODED_DECISIONS_STATE);
   const state = (sid) => path.join(env.YOUCODED_DECISIONS_STATE, `${sid}.json`);
   if (tied) fs.writeFileSync(state(SID), JSON.stringify({ page: file }));
-  const raw = (input, over = {}) => spawnSync(process.execPath, [HOOK], { input, encoding: 'utf8', env: { ...env, ...over } });
-  const hook = (input, over) => {
-    const r = raw(JSON.stringify({ session_id: SID, cwd: dir, ...input }), over);
+  const raw = (input, over = {}, ...args) => spawnSync(process.execPath, [HOOK, ...args], { input, encoding: 'utf8', env: { ...env, ...over } });
+  const hook = (input, over, ...args) => {
+    const r = raw(JSON.stringify({ session_id: SID, cwd: dir, ...input }), over, ...args);
     assert.equal(r.status, 0);
     return { err: r.stderr, out: r.stdout ? JSON.parse(r.stdout).hookSpecificOutput : null };
   };
   const cli = (...args) => spawnSync('python3', [CLI, 'decisions', ...args], { encoding: 'utf8', env });
   return {
     dir, file, state, raw, hook, cli,
+    /** What the chat is given: every message its settings register. */
+    starts: () => ['1', '2', '3'].map((n) => hook({ hook_event_name: 'SessionStart', source: 'startup' }, {}, n).out?.additionalContext ?? ''),
     start: (over, e) => hook({ hook_event_name: 'SessionStart', source: 'startup', ...over }, e),
     tool: (tool_name, tool_input, e) => hook({ hook_event_name: 'PreToolUse', tool_name, tool_input }, e),
     agent(prompt, e) { return this.tool('Agent', { description: 'd', prompt, subagent_type: 'general-purpose', run_in_background: false }, e); },
@@ -46,7 +48,11 @@ function rig(t, page = PAGE, { tied = true } = {}) {
 }
 const count = (text, piece) => text.split(piece).length - 1;
 const untouched = (r) => { assert.equal(r.out, null); assert.equal(r.err, ''); };
-const openly = (r, re) => { assert.equal(r.out, null); assert.match(r.err, re); assert.equal(count(r.err, '\n'), 1); };
+/** The work goes on as it was, and the chat is told why nothing was given and how to put it right. */
+const told = (r, re) => {
+  assert.deepEqual(Object.keys(r.out).sort(), ['additionalContext', 'hookEventName']);
+  assert.match(r.out.additionalContext, re); assert.match(r.out.additionalContext, /WITHOUT/); assert.match(r.out.additionalContext, /decisions show .*decisions use/s);
+};
 
 test('the chat is given the goal, the parts, everywhere and the current part, dated', (t) => {
   const r = rig(t);
@@ -70,13 +76,44 @@ test('the chat is told to have finished work checked decision by decision, by a 
   assert.match(text, /fresh helper on opus that did not make it/);
 });
 
-test('too much for one message: whole parts that fit, and the command for the rest', (t) => {
-  const long = (id, n) => part(id, `Part ${id}`, 'current', 'w'.repeat(3500), n);
-  const r = rig(t, `# K\nGoal: g.\n${long('a', 1)}${long('b', 2)}${long('c', 3)}`);
-  const text = r.start().out.additionalContext;
-  assert.ok(text.length <= 9500 && text.length > 7800, String(text.length));
-  assert.equal(count(text, 'w'.repeat(3500)), 2);
-  assert.match(text, /NOT in this message[^\n]*: c\. /);
+test('the settings register every message the chat is given', () => {
+  const { hooks } = JSON.parse(fs.readFileSync(path.join(HERE, '..', 'settings.json'), 'utf8'));
+  const args = hooks.SessionStart.flatMap((h) => h.hooks).map((h) => h.command.match(/decisions\.mjs"(.*)$/)?.[1].trim()).filter((a) => a !== undefined);
+  assert.deepEqual(args, ['1', '2', '3']);
+});
+
+const long = (id, n, size, state = 'current') => part(id, `Part ${id}`, state, `${id}-start ${'w'.repeat(size)} ${id}-end`, n);
+
+test('one full current part and a full everywhere both reach the chat, the current part first', (t) => {
+  const r = rig(t, `# K\nGoal: g.\n${long('everywhere', 1, 3850)}${long('a', 2, 5650)}${long('b', 3, 5000, 'built')}`);
+  const texts = r.starts(), all = texts.join('\n');
+  for (const x of texts) assert.ok(x.length <= 9500, String(x.length));
+  assert.ok(texts[0].includes('a-start') && texts[0].includes('a-end') && texts[1].includes('everywhere-end') && texts[2] === '');
+  assert.ok(!all.includes('b-start') && !all.includes('NOT GIVEN'));
+  assert.match(texts[0].split('\n')[0], /message 1 of 2/); assert.match(texts[1].split('\n')[0], /message 2 of 2/);
+  assert.match(texts[0].split('\n').slice(0, 3).join('\n'), /Message 2 holds: everywhere\. If you do not see it, print it: python3/);
+});
+
+test('a small page is one message', (t) => {
+  const texts = rig(t).starts();
+  assert.ok(texts[0] && !texts[1] && !texts[2] && !/message 1 of/.test(texts[0]));
+});
+
+test('one answer longer than a message arrives whole, in pieces', (t) => {
+  const words = Array.from({ length: 2600 }, (_, i) => `w${i}`).join(' ');
+  const texts = rig(t, `# K\nGoal: g.\n${part('vision', 'Vision', 'current', words, 1)}${long('everywhere', 2, 3800)}`).starts();
+  for (const x of texts) assert.ok(x.length <= 9500, String(x.length));
+  assert.ok(texts[0].includes('everywhere-end') && !texts[0].includes('NOT GIVEN'));
+  const got = texts.slice(1).map((x) => x.split('\n').slice(2).join('\n')).join('');
+  assert.ok(got.includes(words));
+});
+
+test('several current parts that cannot all fit: what is missing is the first thing said', (t) => {
+  const r = rig(t, `# K\nGoal: g.\n${'abcdef'.split('').map((id, n) => long(id, n + 1, 5500)).join('')}`);
+  const texts = r.starts(), first = texts[0].split('\n')[0];
+  assert.match(first, /^NOT GIVEN, for lack of room, though current: d, e, f\. Before working on one, print it: python3 .* <part>$/);
+  for (const id of 'abc') assert.ok(texts.join('').includes(`${id}-end`));
+  for (const x of texts) assert.ok(x.length <= 9500, String(x.length));
   const many = '# K\nGoal: g.\n' + Array.from({ length: 300 }, (_, i) => `## p${i} | A part with quite a long name ${i} | planned\n`).join('');
   const short = rig(t, many).start().out.additionalContext;
   assert.ok(short.length < 9500 && short.includes('list of parts is too long'));
@@ -166,17 +203,21 @@ test('an untied chat, an untied-again chat and other tools are left alone in sil
   untouched(rig(t, '# K\nGoal: g.\n## unsorted | Not filed yet | current\n').agent('Do it.'));
 });
 
-test('anything broken lets the call through with one line', (t) => {
-  openly(rig(t, null).agent('Do it.'), /nothing was added.*no decisions\.md/);
-  openly(rig(t, '# K\nno goal\n').start(), /line 2/);
+test('anything broken lets the work through and tells the chat, once', (t) => {
+  const gone = rig(t, null);
+  told(gone.agent('Do it.\nDecisions: tail'), /helper was started WITHOUT[^]*no decisions\.md[^]*send/); told(gone.start(), /This chat was started WITHOUT[^]*no decisions\.md/);
+  assert.equal(gone.hook({ hook_event_name: 'SessionStart' }, {}, '2').out, null);
+  untouched(gone.agent('Decisions: none\nLook.')); untouched(gone.tool('SendMessage', { to: 'x', message: 'Go on.' })); untouched(gone.tool('Bash', { command: 'ls' }));
+  told(gone.tool('SendMessage', { to: 'x', message: 'Go on.\nDecisions: tail' }), /message was sent WITHOUT/);
+  told(rig(t, '# K\nno goal\n').start(), /line 2/);
   const r = rig(t);
-  openly(r.agent('Do it.', { PATH: '/nonexistent' }), /ENOENT/);
+  told(r.agent('Do it.', { PATH: '/nonexistent' }), /ENOENT/);
   const bin = path.join(r.dir, 'bin'); fs.mkdirSync(bin);
   fs.writeFileSync(path.join(bin, 'python3'), '#!/bin/sh\nexec /bin/sleep 30\n', { mode: 0o755 });
-  openly(r.agent('Do it.', { PATH: bin }), /ETIMEDOUT/);
-  openly(r.tool('Workflow', { scriptPath: 'gone.js' }), /ENOENT/);
-  fs.writeFileSync(r.state(SID), '{broken'); openly(r.start(), /JSON/);
-  for (const input of ['', 'not json', '[]', '{}', '{"session_id":7}']) assert.equal(r.raw(input).status, 0);
+  told(r.agent('Do it.', { PATH: bin }), /ETIMEDOUT/);
+  told(r.tool('Workflow', { scriptPath: 'gone.js' }), /workflow was started WITHOUT[^]*ENOENT/);
+  fs.writeFileSync(r.state(SID), '{broken'); told(r.start(), /JSON/); told(r.agent('Do it.'), /JSON/);
+  for (const input of ['', 'not json', '[]', '{}', '{"session_id":7}']) { const x = r.raw(input); assert.equal(x.status, 0); assert.equal(x.stdout, ''); }
 });
 
 test('a forked chat stays on the page of the chat it came from', (t) => {

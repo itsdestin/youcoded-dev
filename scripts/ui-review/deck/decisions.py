@@ -23,7 +23,8 @@ recommended one, since the proposal may be what he turned down. Text of a row fo
 Where his words beside such text differ from it, his words win.
 Source: `<deck>#<step>[/<row>]` (several ticked rows: `/<row>+<row>`), `<deck>#<page>` or `<deck>#general` for a comment, or
 `chat:<message id>`. The page has no size limit. The text a chat is given at its start has (cut at 10,000 characters; a helper's
-prompt is not cut), so a part holds at most 6,000 and `everywhere`, the optional part delivered with every other, 4,000. `deliver()` / `decisions show` is that text.
+prompt is not cut), so a part holds at most 6,000 and `everywhere`, the optional part delivered with every other, 4,000.
+One answer that cannot be split may be any length in a part of its own. `deliver()` / `decisions show` is that text.
 
 THE HISTORY: `# <title>`, any plain lines, then `## <heading>` (the part it was in) over entries whose first line ends ` | replaced-by: D30 | <why>`.
 Ids are never reused.
@@ -66,6 +67,8 @@ NOTE_RE = re.compile(r'^  [A-Z][\w .-]*: \S')   # a remark under his words, labe
 PROPOSED = 'Proposed before his pick: '
 COPIED_RE = re.compile(PROPOSED + r'|(?:Approved|Not approved) (?:row ([\w.-]+)|proposal|change|notice|measure|risk|screen|state|option(?: \w+)?): ')   # the deck's text, not a session's remark
 UNSURE = 'Unsettled: the deck was changed after he answered, so the text he approved could not be copied. Look it up before relying on this.'
+ABOUT = ('About the page “', 'About anything else:')   # comments that belong to no question
+CHOSE = ('yes', 'no', 'pick', 'picks', 'wrote')   # the answers that settle a step; any other only adds a comment to it
 RESULTS = {'pass': 'Passed', 'fail': 'Failed', 'unclear': 'Unclear', 'todo': 'Not tried', 'run': 'Will run', 'skip': 'Skip'}
 SHOWN_MAX = 1500   # characters of one chat message printed in the list; filing always copies the whole
 
@@ -312,6 +315,12 @@ def too_long(p):
     n, most = len(part_text(p)), EVERYWHERE_MAX if p['id'] == EVERYWHERE else PART_MAX
     if p['id'] == UNSORTED or n <= most:
         return None
+    alone = next((e['id'] for e in p['entries'] if len(tick_rows(e)) < 2 and len(part_text({**p, 'entries': [e]})) > PART_MAX), None)   # one answer that cannot be split
+    if alone and p['id'] != EVERYWHERE and len(p['entries']) == 1:
+        return None
+    if alone:
+        return (f'the part "{p["id"]}" would be {n:,} characters, and {alone} by itself fills the {most:,} it holds. Never cut his words: give {alone} a part of its own, '
+                f'where one answer may be any length (`decisions part <deck> <id> --name ...`, then file it there)')
     return (f'the part "{p["id"]}" would be {n:,} characters; an agent can be given at most {most:,}. Split it, never shorten it; the text he approved counts and is never trimmed: '
             + ('move entries not every helper needs to another part' if p['id'] == EVERYWHERE else 'add a part (`decisions part`) and move some entries there')
             + ' (`decisions file <deck> D4,D9 <part> new`; some rows of a ticked list: `D9/row+row`)')
@@ -524,18 +533,31 @@ def _step_entries(st, a, key, spec):
     return out
 
 
+def _sent_before(spec, state):
+    """What his previous submit of this same build said, by step: {key: entries}. The deck server keeps that submit as a file of its own."""
+    for path in glob.glob(os.path.join(glob.escape(spec['_base']), glob.escape(spec['_stem']) + '.answers.*.json')) if state.get('sent_before') else []:
+        with contextlib.suppress(OSError, ValueError, AttributeError):
+            was = json.loads(_read(path))
+            if was.get('submitted') == state['sent_before']:
+                return {g['key']: g['entries'] for g in groups_of(spec, {**was, 'sent_before': None})['groups']}
+    return {}
+
+
 def groups_of(spec, state):
-    """One group per step or comment he answered: {'key', 'rows', 'replaces', 'entries'}. `rows`: the list rows this answer speaks for (None: the
-    whole step), so a row he did not look at this time keeps what he said about it before."""
+    """One group per step or comment he answered: {'key', 'rows', 'whole', 'decided', 'was', 'entries'}. `rows`: the list rows this answer speaks
+    for (None: the whole step), so a row he did not look at this time keeps what he said about it before. `whole` (the step) and `decided` (its
+    rows): what he chose anew; a bare comment chooses nothing, so his earlier choice stays until the session files the comment.
+    `was`: what he said there the first time, when he sends the same build again to correct it."""
     deck, again, out = spec.get('key') or state.get('deck'), bool(state.get('sent_before')), []
     day, settled = _day(state.get('submitted')), settled_ids(spec, state)
     steps, sure = _as_he_saw_it(spec, state)
     seen = {**spec, 'steps': steps}
     pages = {st['id']: st.get('page') for st in steps if is_page(st)}
+    was = _sent_before(spec, state)
 
-    def put(key, entries, rows=None, replaces=True):
+    def put(key, entries, rows=None, whole=False, decided=()):
         if entries:
-            out.append({'key': key, 'rows': rows, 'replaces': replaces, 'entries': [{'date': day, **e} for e in entries]})
+            out.append({'key': key, 'rows': rows, 'whole': whole, 'decided': sorted(decided), 'was': was.get(key) or [], 'entries': [{'date': day, **e} for e in entries]})
     for st in steps:
         a = (state.get('answers') or {}).get(st.get('id'))
         if is_page(st) or st.get('id') in settled or not isinstance(a, dict):
@@ -545,13 +567,12 @@ def groups_of(spec, state):
         if not sure:
             entries = [{**e, 'notes': [UNSURE] if e['notes'] else []} for e in entries]
         rows = sorted({r for e in entries if '/' in e['source'] for r in e['source'].partition('/')[2].split('+')}) if st.get('calls') else None
-        put(key, entries, rows)
-    # WHY a comment replaces only when he re-sends the same build: a comment in a new round is about something else.
-    boxes = [(k, f'About the page “{pages.get(k) or k}”:', (state.get('pageNotes') or {}).get(k), (state.get('pageAttach') or {}).get(k))
+        put(key, entries, rows, a.get('v') in CHOSE and not a.get('dk'), {r for e in entries for r in tick_rows(e)} | {_slug(r) for r in a.get('results') or {}})
+    boxes = [(k, f'{ABOUT[0]}{pages.get(k) or k}”:', (state.get('pageNotes') or {}).get(k), (state.get('pageAttach') or {}).get(k))
              for k in {**(state.get('pageNotes') or {}), **(state.get('pageAttach') or {})}]
-    for k, plain, words, pics in boxes + [('general', 'About anything else:', state.get('notes'), state.get('notesAttach'))]:
+    for k, plain, words, pics in boxes + [('general', ABOUT[1], state.get('notes'), state.get('notesAttach'))]:
         if (words or '').strip() or pics:
-            put(f'{deck}#{k}', _step_entries({'headline': plain}, {'note': words, 'attach': {'note': pics}}, f'{deck}#{k}', seen), replaces=again)
+            put(f'{deck}#{k}', _step_entries({'headline': plain}, {'note': words, 'attach': {'note': pics}}, f'{deck}#{k}', seen))
     return {'again': again, 'groups': out}
 
 
@@ -560,6 +581,19 @@ def _same_text(a, b, row=None):
     text was copied, or by hand."""
     x, y = ([n for n in e.get('notes') or [] for m in [COPIED_RE.match(n)] if m and row in (None, m[1])] for e in (a, b))
     return not x or not y or x == y
+
+
+def _rows(e):
+    return [r for r in e['source'].partition('/')[2].split('+') if r]
+
+
+def beside(book, e):
+    """The filed entries about the same question or row of a deck as this one: his comment has not replaced them, so someone must say how they stand."""
+    (step, _, _), rows = e['source'].partition('/'), set(_rows(e))
+    if step.startswith('chat:') or e['plain'].startswith(ABOUT):
+        return []
+    return [o['id'] for p in book.page['parts'] if p['id'] != UNSORTED for o in p['entries']
+            if o is not e and o['source'].partition('/')[0] == step and (not rows or not _rows(o) or rows & set(_rows(o)))]
 
 
 def _same(a, b):
@@ -600,11 +634,12 @@ def place(book, batch):
             made.append(n['id'])
         by = {**held, **{r: n['id'] for n in new for r in n['source'].partition('/')[2].split('+') if r}}
         anyone = next(iter([n['id'] for n in new] + list(held.values()) + sorted(kept)), None)
-        for e in now if g['replaces'] and anyone else []:
-            rows = [r for r in e['source'].partition('/')[2].split('+') if r]
-            stale = rows if g['rows'] is None or not rows else [r for r in rows if r in g['rows']]
-            stale = [r for r in stale if held.get(r) != e['id']]
-            if e['id'] in kept or (rows and not stale):
+        for e in now if anyone else []:
+            rows, ticks = _rows(e), tick_rows(e)
+            whole = g['whole'] or any(_same(e, w) for w in g['was'])
+            anew = [r for r in rows if r in g['decided'] or (any(tick_rows(w).get(r) == ticks[r] for w in g['was']) if r in ticks else whole and not g['whole'])]
+            stale = [r for r in (rows if g['rows'] is None and whole else anew) if (g['rows'] is None or r in g['rows']) and held.get(r) != e['id']]
+            if e['id'] in kept or not (stale if rows else whole):
                 continue
             gone = book.split(e['id'], stale) if tick_rows(e) else e
             book.retire(gone['id'], next((by[r] for r in stale if r in by), anyone), f'He answered this again on {g["entries"][0]["date"]}.')
@@ -787,11 +822,31 @@ def _session_of(transcript):
     return os.path.splitext(os.path.basename(transcript))[0]
 
 
+def _left_of(m, filed):
+    """What is left of a message once the pieces filed from it are taken out; '' when no letter or digit is."""
+    his = m.get('words', m['text'])
+    if not filed:
+        return m['text']
+    if any(e['words'] is None or e['words'] not in (his or '') for e in filed):
+        return ''   # filed whole, or by hand in other words
+    taken = [False] * len(his)
+    for e in filed:
+        at, n = his.find(e['words']), len(e['words'])
+        taken[at:at + n] = [True] * n
+    left = ''.join('\0' if t else c for c, t in zip(his, taken))
+    return ' … '.join(t.strip() for t in re.split('\0+', left) if re.search(r'\w', t))
+
+
 def unlooked(book, transcript):
-    """His chat messages neither filed on this page nor marked as looked at."""
-    looked = (read_state(_session_of(transcript)).get('looked') or {}).get(book.path) or []
-    filed = [e['source'][5:] for e in [*book.entries().values(), *book.history()] if e['source'].startswith('chat:') and len(e['source']) > 10]
-    return [m for m in his_messages(transcript) if m['id'] not in looked and not any(_is_message(m, f) for f in filed)]
+    """His chat messages not yet filed or marked as looked at. Of one filed in pieces, `left` is what no entry holds, and `ids` those entries."""
+    looked, out = (read_state(_session_of(transcript)).get('looked') or {}).get(book.path) or [], []
+    chats = [e for e in [*book.entries().values(), *book.history()] if e['source'].startswith('chat:') and len(e['source']) > 10]
+    for m in his_messages(transcript):
+        filed = [e for e in chats if _is_message(m, e['source'][5:])]
+        left = '' if m['id'] in looked else _left_of(m, filed)
+        if left:
+            out.append({**m, 'left': left, 'ids': [e['id'] for e in filed]})
+    return out
 
 
 # ── what stops a build ───────────────────────────────────────────────────────────────────────────
@@ -817,12 +872,17 @@ def check(spec):
     if todo:
         errors.append(f'decisions: {len(todo)} of his answers are not filed: {", ".join(todo)}. Read them: {_cmd("show", deck, UNSORTED)}   '
                       f'then file each: {_cmd("file", deck, todo[0], "<part> new")}   (or "<part> replaces Dn --why ...")')
+    for e in book.part(UNSORTED)['entries']:
+        if beside(book, e):
+            errors.append(f'decisions: {e["id"]} is about the same question as {", ".join(beside(book, e))}, which still counts. File {e["id"]} as "replaces Dn --why ..." if it changes that, '
+                          '"new" if both hold, or "clash Dn --why ..." if that is unclear')
     errors += [f'decisions: {why}' for why in map(too_long, book.page['parts']) if why]
     transcript, why = find_transcript()
     if transcript:
         left = unlooked(book, transcript)
         if left:
-            errors.append(f'decisions: {len(left)} of his chat messages have not been looked at (first: "{one_line(left[0]["text"])[:80]}"). List them: {_cmd("chat", deck)}')
+            first = f'what is left after {", ".join(left[0]["ids"])}' if left[0]['ids'] else 'first'
+            errors.append(f'decisions: {len(left)} of his chat messages have not been looked at, or only in part ({first}: "{one_line(left[0]["left"])[:80]}"). List them: {_cmd("chat", deck)}')
     else:
         warnings.append(f'decisions: his chat messages were not checked: {why}')
     info = step_info(spec)
@@ -861,7 +921,7 @@ def add_parser(sub):
     p.add_argument('how', choices=('new', 'replaces', 'clash', 'settles'))
     p.add_argument('others', nargs='*', metavar='Dn', help='what it replaces (rows of a ticked list as Dn/row+row), the one it clashes with, or the clash it settles (both stay)')
     p.add_argument('--why', help='one line; needed for replaces and clash')
-    p.add_argument('--text', help='an exact piece of the chat message, instead of all of it')
+    p.add_argument('--text', help='an exact piece of the chat message, instead of all of it; what is left stays listed')
     p.add_argument('--about', help='for a chat message: what he was talking about, in one line')
     p = action('chat', 'his chat messages not filed or looked at yet')
     r = action('rest', 'none of the rest are decisions: mark the messages up to one as looked at')
@@ -921,6 +981,7 @@ def _file(book, a):
         filed = [entry(r) for r in dict.fromkeys(a.entry.split(','))]
         for e in filed:
             book.part_of(e['id'])['entries'].remove(e)
+    also = beside(book, filed[0]) if a.how == 'new' else []
     part['entries'] += filed
     e = filed[0]
     if a.how != 'new' and len(filed) > 1:
@@ -938,7 +999,7 @@ def _file(book, a):
             book.retire(o['id'], e['id'], a.why)
     if too_long(part):
         raise DecisionsError(too_long(part) + '. Nothing was changed')
-    return f'{", ".join(x["id"] for x in filed)} under {a.part}' + (f'; {a.how} {", ".join(o["id"] for o in others)}' if others else '') + (
+    return f'{", ".join(x["id"] for x in filed)} under {a.part}' + (f'; {a.how} {", ".join(o["id"] for o in others)}' if others else '') + (f'. About the same question, and still current: {", ".join(also)}' if also else '') + (
         f'. The build now needs a question with "settles": ["{e["id"]}"]' if a.how == 'clash' else '')
 
 
@@ -1006,14 +1067,18 @@ def run(a, log=print):
         elif a.action == 'file':
             said = _file(book, a)
             book.save()
+            if a.text is not None:
+                left = next((m['left'] for m in unlooked(book, _transcript(a)) if _is_message(m, a.entry[5:])), None)
+                said += f'. Left of that message: "{one_line(left)[:SHOWN_MAX]}". File it too, or pass it over with `rest`' if left else ''
             log(said)
         else:
             transcript = _transcript(a)
             left = unlooked(book, transcript)
             if a.action == 'chat':
                 for m in left:
-                    more = len(m['text']) - SHOWN_MAX
-                    log(f'chat:{_short(m["id"])} | {_day(m["at"])}\n{m["text"][:SHOWN_MAX]}' + (f'\n… ({more} more characters)' if more > 0 else '') + '\n')
+                    more = len(m['left']) - SHOWN_MAX
+                    part = f' | filed in part as {", ".join(m["ids"])}; what is left:' if m['ids'] else ''
+                    log(f'chat:{_short(m["id"])} | {_day(m["at"])}{part}\n{m["left"][:SHOWN_MAX]}' + (f'\n… ({more} more characters)' if more > 0 else '') + '\n')
                 if not left:
                     log('every chat message of his is filed or looked at')
                 else:
