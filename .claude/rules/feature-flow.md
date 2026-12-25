@@ -33,13 +33,13 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
 2. **First deck.** "Here is how I understand this" (Holds / Fails), then scope and hard-rule questions, and one skippable box for how he pictures the screens.
-3. **Design.** First a fresh helper on `reference-finder.md` picks three to five finished screens to match. Then two to four designs per screen, made in the app where the finished screen will live, with a fake backend. Before he sees one, a fresh helper on `wording-editor.md` goes over its words. (Hands-off work uses both helpers too.) When he picks: remove the others from the app, then show every state on one card (`states_of`): the usual five, plus what a fresh helper finds by asking of each part "what if this is late, missing, or left open through a restart?". Steps 2-7 are ONE growing deck per feature (`"grows": true`), AT one `"stage"` you advance; never a new deck per step.
+3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made in the app where it will live, with a fake backend. A fresh helper on `wording-editor.md` edits the words before he sees them. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if this is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
-5. **Build**: connect the approved screen to the real thing; anything visible that has to change goes to him first; the checks he switched on run, then the grader, then a list "What changed while building": each row built as planned, or adjusted and why.
-6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes: every request is a row (`"from"`, or `"dropped"` with why), every approved design has its finished screen beside it, every check left on has a result, both lists are there and answered, and he changes nothing. No merge without his word.
+5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
+6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Explore, follow the design guide, run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Route:** name it in your first message, then go ahead. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing; both step 3 helpers still run. Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Name the route first. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
@@ -51,10 +51,10 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 
 
 ## Reuse the app's own parts
-**Invariant:** per screen, adopt every existing part that could do the job and record what is reused and new behind each design's (i), never in chat.
+**Invariant:** use every existing part that fits; what is reused and new goes behind each design's (i), never in chat.
 
 ## The walkthrough, before and after
-**Invariant:** the growing deck's Before and After build pages, same pages: asked for · screens · behind the scenes · choices · checks · what is left. After the build, rows he approved, unchanged, fold shut (`approved_before`).
+**Invariant:** Before and After build show the same pages: asked for · screens · behind the scenes · choices · checks · what is left. After the build, rows he approved, unchanged, fold shut (`approved_before`).
 **Guard:** `test_build.py`, `test_rethink.py`, `test_after_repeats.py`.
 
 ## The checks menu
