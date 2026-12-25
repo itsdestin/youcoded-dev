@@ -70,7 +70,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deck.build import build_page, save_as_built                       # noqa: E402
-from deck import decisions, designs, mistakes                              # noqa: E402
+from deck import decisions, designs, helpers, mistakes                              # noqa: E402
 from deck.contract import AcceptanceError, acceptance_spec, acceptance_status, check_contract, contract_steps, signoff   # noqa: E402
 from deck.gate import after_path, check_gate            # noqa: E402
 from deck.crops import crop_images                      # noqa: E402
@@ -192,6 +192,7 @@ def main(argv):
     ie.add_argument('spec', help="the feature's growing deck (<feature>.json)")
     ie.add_argument('old', nargs='+', help='older separate deck specs of the same feature (their answers files sit beside them)')
     decisions.add_parser(sub)
+    helpers.add_parsers(sub)
     pv = sub.choices['preview']
     pv.add_argument('--sizes', help='window sizes to shoot, comma separated (default 1440x900,1280x800,1024x768)')
     pv.add_argument('--themes', help="themes to shoot, comma separated (default: the deck's first two)")
@@ -199,6 +200,8 @@ def main(argv):
     a = ap.parse_args(argv)
     if a.cmd == 'decisions':
         return decisions.main(a)
+    if a.cmd in helpers.BRIEFS:
+        return helpers.main(a)
     if a.cmd == 'crop-shot':
         try:
             crop_shot(a.src, a.dst, a.box)

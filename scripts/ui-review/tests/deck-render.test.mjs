@@ -2207,6 +2207,12 @@ print(is_plain_acceptance({'id': 'L-2', 'context': True, 'calls': [{'id': 'a', '
   } finally { srv.kill(); }
 });
 
+// What the wording editor leaves behind, recorded with no chat to look it up in.
+const wordsRead = (spec, ...pics) => {
+  const r = spawnSync('python3', [RC, 'worded', spec, ...pics.map(p => join(dirname(spec), p)), '--no-changes'], { encoding: 'utf8', env: { ...process.env, CLAUDE_CODE_SESSION_ID: '' } });
+  assert.equal(r.status, 0, r.stderr);
+};
+
 test('round 15: a pick between pictures in a growing deck shows its pictures once answered, with his pick and his marks, and the picture opens', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'deck-pickpic-'));
   const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
@@ -2228,6 +2234,7 @@ for _s in raw['steps']:
     if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  wordsRead(spec, 'a.png', 'b.png');
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
   const port = await freePort();
   const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -2535,18 +2542,22 @@ raw['steps'] = [
   {'id': 'P-1', 'page': 'First', 'intro': 'Settled.', 'stage': 'design'}, done('Q-1', 'Is the first thing right?'),
   {'id': 'P-2', 'page': 'Menu', 'intro': 'Settled too.', 'stage': 'design'}, done('Q-2', 'Is the menu name right?'), done('Q-3', 'Should the menu close itself?'),
   {'id': 'P-3', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'},
-  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', variants=[
+  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', matched='look', variants=[
     {'id': 'a', 'label': 'Hover', 'summary': 'On hover.', 'picture': 'a.png', 'shows': 'proposed'},
     {'id': 'b', 'label': 'Always', 'summary': 'Always.', 'picture': 'b.png', 'shows': 'proposed'}]),
   q('Q-5', 'Is this right?', picture='after.png', shows='built'),
   {'id': 'K-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Changes', 'list': 'x', 'calls': [
     {'id': 'r1', 'call': 'Moved', 'when': 'When you open it', 'then': 'It sits beside.', 'picture': 'after.png', 'before': 'before.png'},
     {'id': 'r2', 'call': 'New tip', 'when': 'The first time', 'then': 'A tip shows once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+import hashlib
+sha = lambda n: hashlib.sha256(open(os.path.join(d, n), 'rb').read()).hexdigest()[:20]
+json.dump({'references': {'look': {'code': 'x', 'chat': '', 'new': ['a round dial'], 'screens': [{'picture': n, 'label': 'Settings', 'take': 'the spacing', 'sha': sha(n), 'taken': None} for n in ('a.png', 'b.png', 'before.png')]}}}, open(p[:-5] + '.helpers.json', 'w'))
 json.dump(raw, open(p, 'w')); print(p)`;
 
 test('rethink: finished pages fold into one page, a pick between pictures answers with None of these, every picture is labelled, the finish dialog names each page once', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink-'));
   const spec = spawnSync('python3', ['-c', growSpecPy(tmp)], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  wordsRead(spec, 'a.png', 'b.png', 'after.png');
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
   const port = await freePort();
   const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -2557,6 +2568,10 @@ test('rethink: finished pages fold into one page, a pick between pictures answer
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      const matched = "document.querySelector('article.q[data-id=\"Q-4\"] .matched";
+      assert.equal(await ev(matched + " p').innerText"), 'New in this design: a round dial', 'what the app does not have yet is in view');
+      assert.equal(await ev(matched + " details').open"), false, 'the screens it was matched to are folded');
+      assert.deepEqual(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-4\"] .matched figcaption')].map(f => f.textContent)"), Array(3).fill('Settings: the spacing'));
       await ev("document.querySelectorAll('#steps span')[0].click()"); await sleep(300);   // the deck opens on the first page that needs him; go back to the folded one
       // ITEM 4: two settled pages and one open page are TWO pages (one bar each); the first is "Answered earlier" with a section per folded page.
       assert.equal(await ev("document.querySelectorAll('#steps span').length"), 2, 'the two settled pages share one bar');

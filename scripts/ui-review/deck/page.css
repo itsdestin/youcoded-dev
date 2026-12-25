@@ -1313,6 +1313,7 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .cmpsaid,.cmpwhy,.cmpsame summary{margin:0;font-size:13px;line-height:1.45;color:var(--fg-2)} .cmpsaid::first-letter{text-transform:uppercase}
 .cmpwhy,.cmpsame{margin-top:8px} .cmpsame summary{cursor:pointer}
 .cmpsaid.notrun{color:var(--no);font-weight:600}
+.matched{margin-top:12px;font-size:13px;line-height:1.45;color:var(--fg-2)} .matched p{margin:0} .matched .cmpsame{margin-top:4px} .matched .screens{margin-top:10px;align-items:flex-end} .matched .screens .qpic{max-width:min(170px,calc(50% - 8px))}
 .diffbox{position:absolute;box-sizing:border-box;border:2px solid #e5484d;box-shadow:0 0 0 1px #fff;border-radius:4px;pointer-events:none}
 @media (max-width:700px){.screens.two{gap:8px} .screens .qpic>a img{max-height:200px}}
 .notapp{margin:0;font-size:12.5px;line-height:1.4;color:var(--fg-muted)}

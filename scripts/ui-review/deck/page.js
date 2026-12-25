@@ -266,6 +266,9 @@
   const screensRow = (x, pk) => !(x.screens || []).length ? '' : `<div class="screens">${x.screens.map((s, i) => pictureFig({ picture: s.picture, shows: s.shows, caption: (x.in_order ? i + 1 + '. ' : '') + (s.label || STATE_NAME[s.state]) }, '', `${pk} ${i + 1}`)).join('')}</div>`;
   const STATE_NAME = { loading: 'Loading', empty: 'Empty', error: 'Something went wrong', offline: 'Offline', phone: 'On a phone' };
   const cannotLine = st => { const c = Object.entries(st.cannot || {}); return c.length ? `<p class="cannot">${c.map(([k, why]) => `<b>${STATE_NAME[k]}</b> never happens here: ${esc(why)}`).join('<br>')}</p>` : ''; };
+  // The finished screens a design was matched to, folded; what the app does not have yet is always in view.
+  const matchedBlock = st => !st.matched ? '' : `<div class="matched"><p><b>New in this design:</b> ${st.matched.new.length ? st.matched.new.map(esc).join(', ') : 'nothing; every part is already in the app'}</p>`
+    + `<details class="cmpsame"><summary>Matched to ${st.matched.screens.length} finished screens</summary>${screensRow(st.matched, 'matched')}</details></div>`;
   // The finished screen beside the one he approved, each place that differs outlined on the finished one. A pair that was not compared says so in its own words.
   // Pairs with something to look at come first, under what the author says about them; pairs that came out the same fold into one line.
   const comparedRows = c => {
@@ -1372,7 +1375,7 @@
       // its past ("You marked…") and the counts ("2 new · 2 changed") share one quiet line above the expanded panel.
       + (locked ? '' : listHelp(st) + (growPast(st, diffTop(st)) || (diffTop(st) ? `<div class="headmeta">${diffTop(st)}</div>` : '')))
       + (listy(st) ? '' : (GROWS ? '' : storyLines(st)) + moreLines(st) + (st.reuse ? `<div class="builtfrom">Built from the app's own parts${reuseTip(st)}</div>` : ''))
-      + `<div class="qbody">${cardsFor(st)}</div>` + (locked ? '' : diffFoot(st))
+      + `<div class="qbody">${cardsFor(st)}</div>${matchedBlock(st)}` + (locked ? '' : diffFoot(st))
       + (locked ? '' : leaveButton(st))
       + (listy(st) ? '' : `<div class="qrow"><span class="answers">${answerButtons(st)}</span>`
       // WHY (Destin, 2026-11-09): "there should never be two text fields in an answer". A question answered by typing already has its box.

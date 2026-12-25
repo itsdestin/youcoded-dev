@@ -36,7 +36,7 @@
       "state": "planned"
     }
   ],
-  "_comment_designs": "DRAWN DESIGNS: a pick between pictures names what holds them side by side in the app (\"in_app\"); once he picks, one card with \"states_of\" shows loading, empty, error, offline and phone; after the build a row with \"approved\" + \"finished\" puts the finished screen beside it. AUTHORING.md, \"A deck that grows\".",
+  "_comment_designs": "DRAWN DESIGNS: each names the finished screens it was matched to (\"matched\", recorded by the reference-finder helper), and the wording-editor helper has recorded every picture; a pick between pictures names what holds them side by side in the app (\"in_app\"); once he picks, one card with \"states_of\" shows loading, empty, error, offline and phone; after the build a row with \"approved\" + \"finished\" puts the finished screen beside it. AUTHORING.md, \"A deck that grows\".",
   "steps": [
     {
       "_comment": "A page marker. On a deck that grows every page names its STAGE (understanding, design, before, after), and the stages go in that order.",

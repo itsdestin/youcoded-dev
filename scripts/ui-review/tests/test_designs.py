@@ -10,12 +10,13 @@ import tempfile
 import unittest
 from contextlib import redirect_stderr, redirect_stdout
 from io import StringIO
+from unittest import mock
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE))
 import importlib.util                                                  # noqa: E402
 
-from deck import designs                                               # noqa: E402
+from deck import designs, helpers                                           # noqa: E402
 from deck.boxes import diff_regions                                    # noqa: E402
 from deck.build import build_page                                      # noqa: E402
 from deck.gate import check_gate                                       # noqa: E402
@@ -58,7 +59,13 @@ CHANGED = words('L-9', list='changed-while-building', calls=[{'id': 'c', 'call':
 
 
 class Case(unittest.TestCase):
+    REAL_HELPERS = False   # test_helpers.py covers what the two design helpers leave behind
+
     def setUp(self):
+        if not self.REAL_HELPERS:
+            p = mock.patch.object(helpers, 'problems', lambda spec, info: ([], []))
+            p.start()
+            self.addCleanup(p.stop)
         self.tmp = tempfile.mkdtemp()
         self.app = os.path.join(self.tmp, 'app')
         os.makedirs(os.path.join(self.app, 'desktop', 'src'))

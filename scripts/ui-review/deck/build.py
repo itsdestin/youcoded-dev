@@ -13,7 +13,7 @@ import subprocess
 
 from .crops import image_name, is_focus_crop
 from .live import APP_PANE_HEIGHT, APP_PANE_WIDTH, is_app_pane, has_live, is_live, live_base, pane_url, pane_width
-from . import designs, reopen_diff
+from . import designs, helpers, reopen_diff
 from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data
 from .spec import (QUESTION_FIELDS, ROW_PIC, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
                     is_decide, is_dev, is_page, is_question, is_words, pages, run_names, step_runs, step_themes, validate,
@@ -214,6 +214,9 @@ def _words_step(spec, st):
     for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'screens', 'in_order', 'cannot', 'checked', 'trail', 'state', 'reuse'):
         if st.get(k):
             d[k] = st[k]
+    matched = helpers.drawn(spec, st)
+    if matched:
+        d['matched'] = matched
     return d
 
 

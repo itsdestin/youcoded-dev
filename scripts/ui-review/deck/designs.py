@@ -10,7 +10,7 @@ import os
 import re
 import subprocess
 
-from . import mistakes
+from . import helpers, mistakes
 from .boxes import diff_regions, image_size
 from .choices import fold_choices
 from .grows import STAGES, STAGE_NAMES, _steps, earlier_rounds, is_grows, real, step_info
@@ -557,7 +557,7 @@ def check(spec):
         return errs, warns
     if new:
         errs += _row_problems(spec, info)
-        for more in (mistakes.problems(spec), _state_problems(spec, info), _leftover_problems(spec, info)):
+        for more in (mistakes.problems(spec), helpers.problems(spec, info), _state_problems(spec, info), _leftover_problems(spec, info)):
             errs, warns = errs + more[0], warns + more[1]
     return errs + _compare_problems(spec, info), warns
 
