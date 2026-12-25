@@ -142,3 +142,9 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 | A moved chat that starts although some of its attached files never came | none, only a log line | Nobody is told which files are missing. Nearest approved: "That file isn't on this device." (one tapped file) |
 | Resume pressed on a chat another device has, from a phone or browser on Remote access (a chat reference card, its preview, or a list opened before the chat moved) | none | The Resume list opens without that chat, or nothing visible happens at all, and nothing says why. Code: openWhereItRuns in mesh/resume-elsewhere.ts |
 | Remove project window, project already stopped, or no other device | "stops syncing" / "Remove from all devices" | Untrue or without effect in those two cases |
+
+## Added 2026-12-25
+
+- **DRAFT, new sentence:** "Unable to turn on sync." with Try again, in the Enable sync window when turning a stopped project back on fails. The window's own Enable sync button is hidden while it shows.
+- **Approved words in a new place:** a project waiting for a device that is off shows the chip "Waiting"; opened, it says "<device> is off. This carries on by itself when it is back on." with Stop syncing. In the New chat project list, its dot reads "Waiting for <device>".
+- **DRAFT, other device's name:** "Not enough room. <free> free on <device>." when a chat is moved to a device without room. On the full device itself the approved line "Not enough room. <free> free on this device." is reused.
