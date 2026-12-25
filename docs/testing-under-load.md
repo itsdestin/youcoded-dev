@@ -7,6 +7,15 @@ Fixed 2026-08-28 in youcoded **#362** (the first five causes) and **#363** (Wind
 seven more classes #362 did not reach). **Twelve causes in total** — the count matters only
 because the list grew twice AFTER CI had gone green, which is the real lesson here.
 
+## What tests may check, and how much
+
+- **Wording and styling are never pinned** (Destin, 2026-11-01: "we should literally never pin exact wording. waste of
+  code/effort."). Find elements by role or label and assert what happened. Looks and copy are judged on the before/after
+  screenshot review; whether things work, by the release walk-through. A class that alone shows a behaviour carries
+  `// styling-hook: <reason>`. Guard: `desktop/tests/no-sentence-pins.test.ts`.
+- **One larger user-path test beats many small ones.** Prove a cut with `desktop/scripts/mutation-check.mjs --versus <old tests>`.
+- A budget that needs raising twice is a treadmill: wait on a signal instead.
+
 ## Why this mattered more than a red suite
 
 The suite failed a *varying* set of files on every loaded run. That trained sessions to

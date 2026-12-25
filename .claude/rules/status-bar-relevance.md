@@ -40,4 +40,4 @@ Depth: `docs/archive/specs/2026-08-25-status-bar-session-relevance-design.md`; k
 - **`/compact` and `/clear` run no turn:** `reprojectContextUsed` subtracts the estimate of what was removed from the last MEASURED reading; a completed turn clears `contextUsedAfter`. Guards: `harness-session-compaction`, `chat-state`.
 - **Tokens are also spent outside completed turns:** summaries, abandoned turns, specialist compactions, stopped specialists and replayed `subagent-usage` all reach `addTurnUsage`, deduped on event uuid. Guards: `harness-session`, `chat-state`.
 - **Cached reads AND writes leave the prompt before their own rate applies** (`costForUsage`). Guard: `harness-pricing.test.ts`.
-- **Show the provider's reported cost when there is one** (`preferredCostUsd`); a missing figure is absent, never `0`. Guard: `honest-numbers.test.ts`, `what-a-chat-costs.test.ts`.
+- **Show the provider's reported cost when there is one** (`preferredCostUsd`); a missing figure is absent, never `0`. Guard: `honest-numbers.test.ts`.
