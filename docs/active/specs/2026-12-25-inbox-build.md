@@ -96,3 +96,8 @@ Numbers are the findings in `docs/active/reviews/2026-12-25-inbox-build-review-1
 - **Saved questions:** the store keeps an open question's content. After a restart, answering resumes the chat and sends the question and answer as a message. A saved permission can only open the chat.
 - **Snapshot size:** `tool_input` strings are capped in the push; the full ask is fetched when its card opens.
 - Pages get a generic title for permissions, never a command or file name.
+
+## Owner's answers on the review page
+- **N-1:** Claude Code questions and permissions wait up to three weeks while the app is open. Raise the app hold, the relay and the hook timeout together, below the 2,147,483,647 ms timer ceiling, keeping the margins `tests/permission-timeout-margins.test.ts` pins. Prove Claude Code honours the long hook timeout before relying on it.
+- **N-3:** all eight rows accepted as written.
+- **N-2 and B-4 are open again:** build nothing of the written background (order step 4) until they are answered. Steps 1 to 3 do not depend on them.

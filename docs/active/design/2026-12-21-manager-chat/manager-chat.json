@@ -1419,9 +1419,7 @@
           "visual": true
         }
       ],
-      "gallery": true,
-      "reopened": "You said these screens were quite bad and asked for a rebuild based on the app's other screens. An Opus agent redrew all of them.",
-      "reframed": "Every screen is redrawn, and each row now says what changed. Permission cards and an empty Inbox are added."
+      "gallery": true
     },
     {
       "id": "L-2",
@@ -1537,15 +1535,68 @@
       ]
     },
     {
+      "id": "B-4",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "How a card gets written, step by step",
+      "calls": [
+        {
+          "id": "w1",
+          "call": "A chat asks you something. Its card appears right away.",
+          "why": "The app copies the question and its choices from the chat. You can answer now, without waiting for the rest.",
+          "picture": "pictures/new-writing.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "w2",
+          "call": "The app starts a helper to write the background.",
+          "why": "The helper is a second, separate AI that does this one job. For a Claude chat it's Haiku, Claude's small, quick model."
+        },
+        {
+          "id": "w3",
+          "call": "The helper reads three things: your messages in that chat, the chat's latest replies, and the question.",
+          "why": "It can't open your files, use any tools or change anything. In a very long chat, it only gets part."
+        },
+        {
+          "id": "w4",
+          "call": "It fills in the blanks on the card.",
+          "why": "It writes the job's name, \"Why\", \"Now\" and the line beside each choice. The question, the choices and the chat's name are the chat's own.",
+          "picture": "pictures/new-thin.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "w5",
+          "call": "A second helper checks the card.",
+          "why": "It sees only the card, like you would after weeks away. If it can't tell what's being asked, the first helper tries once more. If that fails too, the card says its background is missing."
+        },
+        {
+          "id": "w6",
+          "call": "You answer, and it goes straight to the chat.",
+          "why": "The helpers aren't involved. If you answer in two places, the first one counts, and the other says it's already answered."
+        },
+        {
+          "id": "w7",
+          "call": "Finished chats get a background too. Permissions don't.",
+          "why": "A finished chat gets one if you haven't looked at it after two minutes. A permission card only uses what the app already knows."
+        }
+      ],
+      "numbered": true,
+      "reopened": "You ticked these steps when they said the chat writes its own card. It can't, because it's paused while it waits for you.",
+      "reframed": "Every step now says who does the work, what they read and what they write."
+    },
+    {
       "id": "N-2",
       "words": true,
       "surface": "Manager and inbox",
       "path": "A new way to run several chats",
       "late": "You approved using your Claude allowance. Some chats charge real money for each message instead.",
-      "headline": "Should cards be explained in chats that charge per message?",
-      "today": "Some chats use a monthly plan, like Claude. Others use a service that charges a little for each message, such as OpenRouter.",
-      "problem": "Writing the background on a card is an extra message or two. On those services, that's real money you haven't agreed to.",
-      "proposal": "Decide if those chats get the background too. Without it, the card still shows the question, the choices and which chat it's from.",
+      "headline": "Should the helpers also run for chats that charge per message?",
+      "today": "The steps above use two helpers for each question. In a Claude chat, they use a little of your Claude plan. Some chats use a service that charges for each message instead, such as OpenRouter.",
+      "problem": "In those chats, the helpers would use the same paid service. You'd be charged for each card, on top of the chat itself.",
+      "proposal": "Choose whether those chats get helpers. Without them, step 1 still happens: you see the question, its choices and which chat it's from, and you can answer.",
       "checked": "Read in the app's code by a separate reviewer on December 25, 2026.",
       "options": [
         {
@@ -1553,23 +1604,25 @@
           "label": "Only chats on a plan",
           "recommended": true,
           "pros": [
-            "The Inbox never costs you money without asking."
+            "The Inbox never spends your money without asking."
           ],
           "cons": [
-            "Cards from other chats are harder to understand weeks later."
+            "Cards from pay-per-message chats have no \"Why\" or \"Now\", so they're harder to follow weeks later."
           ]
         },
         {
           "id": "all",
           "label": "Every chat",
           "pros": [
-            "Every card explains itself, whichever service it uses."
+            "Every card explains itself, whichever service the chat uses."
           ],
           "cons": [
-            "Each question costs a small extra amount. I haven't measured how much."
+            "Each question costs extra: my rough guess is under 1 cent to about 10 cents, depending on the AI. I haven't measured it."
           ]
         }
-      ]
+      ],
+      "reopened": "You said you were still confused about how the cards get written.",
+      "reframed": "The list above now walks through how a card is written. This question is only about who pays for the helpers."
     },
     {
       "id": "N-3",
@@ -1676,41 +1729,6 @@
       "stage": "before"
     },
     {
-      "id": "B-4",
-      "words": true,
-      "surface": "Manager and inbox",
-      "path": "A new way to run several chats",
-      "headline": "When a chat needs you",
-      "calls": [
-        {
-          "id": "s1",
-          "call": "A chat asks a question, needs permission, stops or finishes. The app notices.",
-          "why": "It already tracks this for the coloured dots, so nothing has to keep checking."
-        },
-        {
-          "id": "s2",
-          "call": "For a question, the chat also writes the background.",
-          "why": "The app checks that every part is there."
-        },
-        {
-          "id": "s3",
-          "call": "A small helper that knows nothing reads the card.",
-          "why": "If it can't tell what's being asked, the chat rewrites it."
-        },
-        {
-          "id": "s4",
-          "call": "The card appears in the Inbox, and the dot turns on.",
-          "why": "The question is in the chat the whole time, so you can answer it there without waiting."
-        },
-        {
-          "id": "s5",
-          "call": "Your answer goes to the chat as if you'd given it there.",
-          "why": "If you answer in two places, the first one counts, and the other says it's already answered."
-        }
-      ],
-      "numbered": true
-    },
-    {
       "id": "B-5",
       "words": true,
       "surface": "Manager and inbox",
@@ -1813,9 +1831,7 @@
             "change": "It's off until you allow it, page by page. A page can see them, but can't answer for you."
           }
         }
-      ],
-      "reopened": "You said the row about cards using your plan was confusing. The other five were fine.",
-      "reframed": "It now says what \"your plan\" means, what uses it up, and how much I expect."
+      ]
     },
     {
       "id": "B-7",
