@@ -3,8 +3,8 @@
   {
    "id": "P-37",
    "stage": "design",
-   "page": "A missing folder, and names Windows can’t use",
-   "intro": "Four things to decide. The pictures are drawn in the app; nothing here is built yet."
+   "page": "Missing folders, file names, and one status",
+   "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet."
   },
   {
    "id": "Q-76",
@@ -12,37 +12,37 @@
    "visual": true,
    "surface": "Projects",
    "path": "Projects, press the project name",
-   "headline": "A synced project’s folder is gone here, and Laptop still has it: one row, saying what?",
-   "today": "Two rows with the same name: “Only on Laptop” and “Folder missing”. The page of the second says “Only on this device” and offers “New conversation”.",
+   "headline": "You moved or deleted a synced folder. How should the project list show it?",
+   "today": "Say “Tax return 2026” is synced with your laptop, then its folder disappears from this computer. The list now shows it twice: once as “Folder missing”, once as “Only on Laptop”.",
    "checked": "Workbench pictures of the app as it is now, with made-up projects; read the list and project page code.",
-   "problem": "It looks like two different projects, and the page is wrong about where the files are.",
-   "proposal": "One row. It opens the project’s own page, which says the folder is missing and offers to enable sync. Your chats, Rename and Remove stay.",
+   "problem": "It looks like two projects. There is really one, and your laptop still has the files.",
+   "proposal": "Show one row. Opening it says the folder is gone and offers to download it again.",
    "variants": [
     {
      "id": "a",
-     "label": "“Only on Laptop”",
+     "label": "A: one row, “Only on Laptop”",
      "picture": "images-r16/list-a.png",
      "shows": "proposed",
-     "summary": "One row with Laptop’s file and chat counts.",
+     "summary": "The “Tax return 2026” row says where the files are. The other rows are made-up examples: “recipes” is one you stopped syncing.",
      "pros": [
       "Says where the files are and how many."
      ],
      "cons": [
-      "The list no longer says the folder is missing. The page does."
+      "You learn the folder is gone only after opening it."
      ],
      "recommended": true
     },
     {
      "id": "c",
-     "label": "“Folder missing”",
+     "label": "B: one row, “Folder missing”",
      "picture": "images-r16/list-c.png",
      "shows": "proposed",
-     "summary": "One row, the way the missing one looks today.",
+     "summary": "The “Tax return 2026” row says the folder is gone. The other rows are the same made-up examples.",
      "pros": [
-      "The list shows something happened to the folder."
+      "The list shows something happened."
      ],
      "cons": [
-      "The list doesn’t show that Laptop has the project, and has no counts."
+      "The list doesn’t say your laptop still has it."
      ]
     }
    ]
@@ -52,17 +52,17 @@
    "words": true,
    "surface": "Projects",
    "path": "Projects, the project with the missing folder",
-   "headline": "Its page, the same with either choice",
+   "headline": "What that project’s page says when you open it",
    "gallery": true,
    "calls": [
     {
      "id": "page",
-     "call": "The page says the folder is missing, then your download message, with “Enable sync”",
-     "why": "The first sentence is what you see today only by pointing at “Folder missing”. “Enable sync” opens the window you approved.",
+     "call": "It says the folder is gone, that your laptop has the files, and offers “Enable sync”",
+     "why": "The same with either choice above. “New conversation” and the file counts go until the files are back.",
      "more": {
-      "today": "“Only on this device”, “New conversation”, and nothing about the folder.",
+      "today": "It says “Only on this device” and offers “New conversation”.",
       "problem": "Both are wrong for this project.",
-      "change": "The chip reads “Only on Laptop”, “New conversation” goes, and the file counts go until the files are here. Chats, Rename and Remove stay."
+      "change": "The picture: “Tax return 2026” on this computer after its folder was deleted. Your chats, Rename and Remove stay."
      },
      "visual": true,
      "picture": "images-r16/page-pc.png",
@@ -80,123 +80,38 @@
    "visual": true,
    "surface": "Projects",
    "path": "A project’s page, under the counts",
-   "headline": "One status per project",
-   "today": "A project’s chip can say “Synced” while a small orange “Sync problem” mark beside it opens a popup. You once approved “a quiet mark plus a list” for sync problems.",
+   "headline": "Should a project have one status, or two?",
+   "today": "Each project has a small label such as “Synced”. A second orange “Sync problem” mark can appear beside it, so one project can say both.",
    "checked": "Read the sync problem code; both pictures are drawn in the app with made-up projects.",
-   "problem": "Since then every project got a chip, so there are now two answers to “is this synced?”.",
-   "proposal": "The chip is the only status, and its box holds the sentences. It turns red only when you have to do something or a file isn’t getting across. The list below says which is which.",
+   "problem": "You can’t tell whether it is synced.",
+   "proposal": "Keep only the label. It turns red “Sync problem” only when you must do something or a file isn’t getting across. Pressing it says why.",
    "variants": [
     {
      "id": "a",
-     "label": "The chip only",
+     "label": "A: one label",
      "picture": "images-r16/one-status-a.png",
      "shows": "proposed",
-     "summary": "Red “Sync problem”, or “Synced” with the smaller notice in its box. The mark and popup go. In Resume, which has no project chip, the mark stays and opens the project’s page.",
+     "summary": "Smaller notices sit inside the label’s box. Left: two made-up projects, each with its label pressed. Right: a phone.",
      "pros": [
-      "One status, the same words in the list and on the page."
+      "One answer to “is this synced?”."
      ],
      "cons": [
-      "A smaller notice is only seen if you press the chip."
+      "A small notice is seen only if you press the label."
      ],
      "recommended": true
     },
     {
      "id": "b",
-     "label": "As today",
+     "label": "B: keep both, as today",
      "picture": "images-r16/one-status-b.png",
      "shows": "today",
-     "summary": "The chip, the orange mark and the popup.",
+     "summary": "The label, the orange mark and its popup. Top: a made-up project showing both. Bottom: what the mark opens. Right: a phone.",
      "pros": [
-      "Every notice shows without pressing the chip."
+      "Small notices show without pressing anything."
      ],
      "cons": [
-      "“Synced” and “Sync problem” can show together.",
-      "The Windows and missing-folder sentences below would show in the popup instead."
+      "“Synced” and “Sync problem” can show together."
      ]
-    }
-   ]
-  },
-  {
-   "id": "L-31",
-   "words": true,
-   "surface": "Projects",
-   "path": "A project’s chip",
-   "headline": "Which messages turn the chip red",
-   "calls": [
-    {
-     "id": "diverged",
-     "call": "Two copies don’t match: red chip",
-     "why": "“These copies have diverged”, with “Is this the same project?”."
-    },
-    {
-     "id": "stopped",
-     "call": "Sync stopped and can’t restart by itself: red chip",
-     "why": "“Sync stopped for this project and cannot start by itself.”, with “Set up sync again”."
-    },
-    {
-     "id": "gone",
-     "call": "The project folder is missing, and no other device has it: red chip",
-     "why": "If Laptop has it, the chip stays “Only on Laptop”."
-    },
-    {
-     "id": "unreadable",
-     "call": "The folder can’t be read: red chip",
-     "why": "“This project's location cannot be read right now. Sync carries on by itself when it can.”"
-    },
-    {
-     "id": "empty",
-     "call": "The folder is empty: red chip",
-     "why": "“This project's location is empty, so nothing was synced. This keeps your other devices' files safe.”"
-    },
-    {
-     "id": "other",
-     "call": "A different project is in its place: red chip",
-     "why": "“A different project is at this project's location now, so sync is paused for this one.”"
-    },
-    {
-     "id": "windows",
-     "call": "Windows can’t save a file name: red chip",
-     "why": "The sentence below on this page."
-    },
-    {
-     "id": "arrived",
-     "call": "An update from another device hasn’t arrived in an hour: red chip",
-     "why": "“An update from Laptop has not arrived yet. It will carry on by itself.”"
-    },
-    {
-     "id": "refused",
-     "call": "Another device keeps refusing updates: red chip",
-     "why": "“Another device keeps refusing updates for this project. Sync for it has stopped.”"
-    },
-    {
-     "id": "changing",
-     "call": "A file keeps changing, so it isn’t synced yet: red chip",
-     "why": "“A file kept changing, so it was not synced yet. It will be tried again by itself.”"
-    },
-    {
-     "id": "notstarted",
-     "call": "Sync didn’t start, or the project’s record is damaged: red chip",
-     "why": "“This project's sync needs a look.”"
-    },
-    {
-     "id": "repair",
-     "call": "A repair has waited an hour, often a full disk: “Synced”, sentence in the box",
-     "why": "“Sync for this project needs a repair that could not run right now, often because the disk is full. Nothing was changed, and it will be tried again later.”"
-    },
-    {
-     "id": "rebuilt",
-     "call": "A damaged history was repaired and is catching up: “Synced”, sentence in the box",
-     "why": "“Sync for this project had a problem and was repaired. It is catching up with your other devices by itself.”"
-    },
-    {
-     "id": "trash",
-     "call": "A file deleted elsewhere couldn’t go to the trash here: “Synced”, sentence in the box",
-     "why": "“A file deleted on another device could not be moved to the trash, so it was left in place here.”"
-    },
-    {
-     "id": "history",
-     "call": "A copied project came without its change history: “Synced”, sentence in the box",
-     "why": "New sentence, instead of “needs a look”: “The files are here, but their change history could not be copied.”"
     }
    ]
   },
@@ -204,18 +119,18 @@
    "id": "L-29",
    "words": true,
    "surface": "Projects",
-   "path": "A project, press its “Sync problem” chip",
-   "headline": "A file name Windows can’t use",
+   "path": "A project, press its “Sync problem” label",
+   "headline": "A file whose name Windows can’t use",
    "gallery": true,
    "calls": [
     {
      "id": "one",
      "call": "“Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there.”",
-     "why": "A new sentence; change it here. The project has one status: the chip reads “Sync problem”. Today the file is left out on the Windows computer and nothing says so.",
+     "why": "Windows can’t have “?” in a file name, so today that file silently never reaches your Windows computer. These words are new.",
      "more": {
-      "today": "The file never arrives on the Windows computer, and no device mentions it.",
+      "today": "The file never arrives, and nothing says so.",
       "problem": "You would think it synced.",
-      "change": "The project’s chip reads “Sync problem” and its box says this, on the devices that have the file. Only when a Windows computer is paired. You rename the file yourself."
+      "change": "The picture: a made-up project with one such file, its label pressed. You rename the file yourself."
      },
      "visual": true,
      "picture": "images-r16/windows-1-pc.png",
@@ -228,11 +143,11 @@
     {
      "id": "many",
      "call": "Twelve files: “Windows can’t save 12 files. Rename them to sync them there.”",
-     "why": "Three names with suggestions, then “Show all 12”.",
+     "why": "Three are named with a suggested new name, then “Show all 12”.",
      "more": {
       "today": "The same silence.",
       "problem": "One line each would fill the box.",
-      "change": "One sentence, three names, and a button for the rest."
+      "change": "The picture: a made-up project with 12 such files."
      },
      "visual": true,
      "picture": "images-r16/windows-12-pc.png",
@@ -245,29 +160,49 @@
    ]
   },
   {
-   "id": "L-30",
+   "id": "L-32",
    "words": true,
    "surface": "Projects",
-   "path": "The missing project, press its “Sync problem” chip",
-   "headline": "The folder is gone and no other device has it",
+   "path": "A project’s status label",
+   "headline": "“Paused” now means you stopped it. Three sentences to change",
    "gallery": true,
    "calls": [
     {
-     "id": "missing",
-     "call": "“This project's location is missing on this device. Sync carries on by itself when it is back.”",
-     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”. The chip reads “Sync problem” instead of “Only on this device”, and “New conversation” goes.",
+     "id": "stopped",
+     "call": "Under “Sync paused”: “Sync paused. Each device keeps its copy.”",
+     "why": "It reads “Sync stopped. Each device keeps its copy.” today, two words for one thing.",
      "more": {
-      "today": "This sentence shows, as a draft.",
-      "problem": "“By itself” is only true when the folder returns to the same place.",
-      "change": "Keep it, or change the words here."
+      "today": "The label says “Sync paused”, the box under it says “Sync stopped”.",
+      "problem": "It looks like two different states.",
+      "change": "The box uses the label’s word. The picture is how it looks today: a project you stopped syncing."
      },
      "visual": true,
-     "picture": "images-r16/missing-alone-pc.png",
-     "shows": "proposed",
+     "picture": "images-r16/paused-pc.png",
+     "shows": "today",
      "picture_name": "Computer",
-     "before": "images-r16/missing-alone-phone.png",
+     "before": "images-r16/paused-phone.png",
      "before_name": "Phone",
-     "before_shows": "proposed"
+     "before_shows": "today"
+    },
+    {
+     "id": "other",
+     "call": "“A different project is at this project’s location now, so this one isn’t syncing.”",
+     "why": "Shown if another project’s folder sits where this one was. It says “sync is paused for this one” today, but you did not pause it.",
+     "more": {
+      "today": "“A different project is at this project’s location now, so sync is paused for this one.”",
+      "problem": "“Paused” would suggest you stopped it.",
+      "change": "Only the last words change."
+     }
+    },
+    {
+     "id": "hidden",
+     "call": "“This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing.”",
+     "why": "Shown for a folder someone else gave you with sync data inside. It says “so sync is paused for it” today. The advice after it stays.",
+     "more": {
+      "today": "“…so sync is paused for it.”",
+      "problem": "The same: you did not pause it.",
+      "change": "Only those words change."
+     }
     }
    ]
   }

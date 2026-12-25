@@ -3815,7 +3815,8 @@
      "before_name": "Phone",
      "before_shows": "built"
     }
-   ]
+   ],
+   "resolved": "Done: a project you stopped syncing now reads “Sync paused”. The other rows are approved."
   },
   {
    "id": "P-36",
@@ -3859,7 +3860,8 @@
      ]
     }
    ],
-   "late": "Timing moves on the two real computers tonight."
+   "late": "Timing moves on the two real computers tonight.",
+   "resolved": "Your pick is being built: the moved chat opens right away."
   },
   {
    "id": "L-27",
@@ -3886,6 +3888,213 @@
       "today": "“How should “Recipes” work?”",
       "problem": "The same.",
       "change": "A statement."
+     }
+    }
+   ],
+   "resolved": "Both titles are in the app."
+  },
+  {
+   "id": "P-37",
+   "stage": "design",
+   "page": "Missing folders, file names, and one status",
+   "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet."
+  },
+  {
+   "id": "Q-76",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "You moved or deleted a synced folder. How should the project list show it?",
+   "today": "Say “Tax return 2026” is synced with your laptop, then its folder disappears from this computer. The list now shows it twice: once as “Folder missing”, once as “Only on Laptop”.",
+   "checked": "Workbench pictures of the app as it is now, with made-up projects; read the list and project page code.",
+   "problem": "It looks like two projects. There is really one, and your laptop still has the files.",
+   "proposal": "Show one row. Opening it says the folder is gone and offers to download it again.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: one row, “Only on Laptop”",
+     "picture": "images-r16/list-a.png",
+     "shows": "proposed",
+     "summary": "The “Tax return 2026” row says where the files are. The other rows are made-up examples: “recipes” is one you stopped syncing.",
+     "pros": [
+      "Says where the files are and how many."
+     ],
+     "cons": [
+      "You learn the folder is gone only after opening it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "c",
+     "label": "B: one row, “Folder missing”",
+     "picture": "images-r16/list-c.png",
+     "shows": "proposed",
+     "summary": "The “Tax return 2026” row says the folder is gone. The other rows are the same made-up examples.",
+     "pros": [
+      "The list shows something happened."
+     ],
+     "cons": [
+      "The list doesn’t say your laptop still has it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-28",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, the project with the missing folder",
+   "headline": "What that project’s page says when you open it",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "page",
+     "call": "It says the folder is gone, that your laptop has the files, and offers “Enable sync”",
+     "why": "The same with either choice above. “New conversation” and the file counts go until the files are back.",
+     "more": {
+      "today": "It says “Only on this device” and offers “New conversation”.",
+      "problem": "Both are wrong for this project.",
+      "change": "The picture: “Tax return 2026” on this computer after its folder was deleted. Your chats, Rename and Remove stay."
+     },
+     "visual": true,
+     "picture": "images-r16/page-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/page-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "Q-77",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "A project’s page, under the counts",
+   "headline": "Should a project have one status, or two?",
+   "today": "Each project has a small label such as “Synced”. A second orange “Sync problem” mark can appear beside it, so one project can say both.",
+   "checked": "Read the sync problem code; both pictures are drawn in the app with made-up projects.",
+   "problem": "You can’t tell whether it is synced.",
+   "proposal": "Keep only the label. It turns red “Sync problem” only when you must do something or a file isn’t getting across. Pressing it says why.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: one label",
+     "picture": "images-r16/one-status-a.png",
+     "shows": "proposed",
+     "summary": "Smaller notices sit inside the label’s box. Left: two made-up projects, each with its label pressed. Right: a phone.",
+     "pros": [
+      "One answer to “is this synced?”."
+     ],
+     "cons": [
+      "A small notice is seen only if you press the label."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: keep both, as today",
+     "picture": "images-r16/one-status-b.png",
+     "shows": "today",
+     "summary": "The label, the orange mark and its popup. Top: a made-up project showing both. Bottom: what the mark opens. Right: a phone.",
+     "pros": [
+      "Small notices show without pressing anything."
+     ],
+     "cons": [
+      "“Synced” and “Sync problem” can show together."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-29",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project, press its “Sync problem” label",
+   "headline": "A file whose name Windows can’t use",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "one",
+     "call": "“Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there.”",
+     "why": "Windows can’t have “?” in a file name, so today that file silently never reaches your Windows computer. These words are new.",
+     "more": {
+      "today": "The file never arrives, and nothing says so.",
+      "problem": "You would think it synced.",
+      "change": "The picture: a made-up project with one such file, its label pressed. You rename the file yourself."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-1-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-1-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "many",
+     "call": "Twelve files: “Windows can’t save 12 files. Rename them to sync them there.”",
+     "why": "Three are named with a suggested new name, then “Show all 12”.",
+     "more": {
+      "today": "The same silence.",
+      "problem": "One line each would fill the box.",
+      "change": "The picture: a made-up project with 12 such files."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-12-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-12-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-32",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project’s status label",
+   "headline": "“Paused” now means you stopped it. Three sentences to change",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "stopped",
+     "call": "Under “Sync paused”: “Sync paused. Each device keeps its copy.”",
+     "why": "It reads “Sync stopped. Each device keeps its copy.” today, two words for one thing.",
+     "more": {
+      "today": "The label says “Sync paused”, the box under it says “Sync stopped”.",
+      "problem": "It looks like two different states.",
+      "change": "The box uses the label’s word. The picture is how it looks today: a project you stopped syncing."
+     },
+     "visual": true,
+     "picture": "images-r16/paused-pc.png",
+     "shows": "today",
+     "picture_name": "Computer",
+     "before": "images-r16/paused-phone.png",
+     "before_name": "Phone",
+     "before_shows": "today"
+    },
+    {
+     "id": "other",
+     "call": "“A different project is at this project’s location now, so this one isn’t syncing.”",
+     "why": "Shown if another project’s folder sits where this one was. It says “sync is paused for this one” today, but you did not pause it.",
+     "more": {
+      "today": "“A different project is at this project’s location now, so sync is paused for this one.”",
+      "problem": "“Paused” would suggest you stopped it.",
+      "change": "Only the last words change."
+     }
+    },
+    {
+     "id": "hidden",
+     "call": "“This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing.”",
+     "why": "Shown for a folder someone else gave you with sync data inside. It says “so sync is paused for it” today. The advice after it stays.",
+     "more": {
+      "today": "“…so sync is paused for it.”",
+      "problem": "The same: you did not pause it.",
+      "change": "Only those words change."
      }
     }
    ]
