@@ -3799,19 +3799,19 @@
      "picture_name": "Phone"
     },
     {
-     "id": "blank",
-     "call": "A project only on another device has no file or chat count yet",
-     "why": "The other device sends only the size today, so the second line is empty.",
+     "id": "away-counts",
+     "call": "A project only on another device has its file and chat counts under the chip too",
+     "why": "The same numbers that device shows. Offline reads “Offline”. A device on an older version sends only the size, so that shows.",
      "more": {
-      "today": "Its name sat halfway down the row.",
-      "problem": "You asked for counts under every chip; these numbers do not reach this device.",
-      "change": "Nothing shown until they are sent."
+      "today": "Nothing was under the chip.",
+      "problem": "You asked for counts under every chip.",
+      "change": "The other device now sends the two numbers."
      },
      "visual": true,
-     "picture": "images-r14/list-long-pc.png",
+     "picture": "images-r14/list-counts-pc.png",
      "shows": "built",
      "picture_name": "Computer",
-     "before": "images-r14/list-long-phone.png",
+     "before": "images-r14/list-counts-phone.png",
      "before_name": "Phone",
      "before_shows": "built"
     },
