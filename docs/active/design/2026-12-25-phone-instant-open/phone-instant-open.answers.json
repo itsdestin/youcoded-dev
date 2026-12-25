@@ -1,7 +1,7 @@
 {
  "deck": "phone-instant-open",
- "started": "2026-12-25T22:13:05.169Z",
- "submitted": null,
+ "started": "2026-12-25T22:27:16.255Z",
+ "submitted": "2026-12-25T22:27:59Z",
  "cur": 0,
  "answers": {
   "F-2": {
@@ -11,17 +11,29 @@
     "s4": true,
     "s5": true,
     "send": true,
-    "s9": true
+    "s9": true,
+    "s6": true
    },
-   "t": 1798236785197
+   "t": 1798237676516,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "youcoded"
+  },
+  "F-6": {
+   "note": "i asked you where this came from and you just ignored my question?",
+   "t": 1798237676516,
+   "v": "pick",
+   "pick": "remove",
+   "seconds": 20,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T22:13:04Z",
+  "at": "2026-12-25T22:13:41Z",
   "branch": "session/phone-instant-open",
-  "commit": "09651362d87d9d0ac5a35c3edaacafcb5f246818",
-  "spec_sha256": "f4b7f03502946e9c65ef01fee58961af925b67e5219b99341df364cd1af0f244",
-  "spec_dirty": true,
+  "commit": "aba2d7386fc43169087228583b7533d8a2f64d1a",
+  "spec_sha256": "ee3e56e74b480cbcb93322a6644972f89a39e3dd4394ffa594c0abe188541b7d",
+  "spec_dirty": false,
   "ids": [
    "Q-1",
    "Q-2",
