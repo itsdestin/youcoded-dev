@@ -38,6 +38,7 @@ const card = (inside) => `<div class="card">${inside}</div>`;
 
 wrong('line', 'a rule from edge to edge of a card', card('<p>a</p><div class="bleed"></div><p>b</p>'), /across the whole width of a box/);
 wrong('line', 'a border under a card\'s header', card('<div style="margin:0 -12px;padding:12px;border-bottom:1px solid #999">Head</div><p>b</p>'), /line/);
+wrong('line', 'an empty box with only a top border, above a menu\'s buttons', '<div class="card" style="padding:0"><p>a</p><div style="border-top:1px solid #999"></div><div class="row" style="gap:0"><button style="flex:1;border:0">Resume</button><button style="flex:1;border:0">New</button></div></div>', /Resume/);
 wrong('line', 'in a popup, named', '<div role="dialog" aria-label="Rename" class="card"><p>a</p><div class="bleed"></div><p>b</p></div>', /in "Rename"/);
 fine('line', 'the tapered line', card('<p>a</p><div class="bleed" style="background:linear-gradient(to right,transparent,#999 8%,#999 92%,transparent)"></div><p>b</p>'));
 fine('line', 'a picture meeting its caption bar', card('<div style="margin:-12px -12px 0;height:60px;background:#cde;border-bottom:1px solid #999"></div><p>name</p>'));
@@ -71,6 +72,8 @@ fine('height', 'rows wrapped onto two lines', card('<div class="row" style="flex
 wrong('question', 'a setting\'s name', card('<b>Which service is this for?</b><input>'), /"Which service is this for\?"/);
 wrong('question', 'a popup that only explains', '<div role="dialog" aria-label="Help" class="card"><h2>What is Tailscale?</h2><p>It connects.</p><button aria-label="Close">✕</button></div>', /in "Help"/);
 fine('question', 'a yes-or-no popup', '<div role="dialog" class="card"><h2>Remove backup?</h2><button class="red">Remove</button><button>Cancel</button></div>'.replace('</h2>', '</h2><div class="stack">').replace('</div>', '</div></div>'));
+fine('question', 'a popup answered by a switch', '<div role="dialog" class="card"><h2>Reduce visual effects?</h2><div class="card"><button role="switch" aria-checked="false"></button></div><button class="fill">Dismiss</button></div>');
+wrong('question', 'a setting inside a popup that has buttons of its own', '<div role="dialog" aria-label="Close" class="card"><h2>Close window</h2><div class="card"><button role="switch" aria-checked="false"></button><label>Resume next time?</label></div><div class="row"><button>Cancel</button><button class="fill">Close it</button></div></div>', /Resume next time/);
 fine('question', 'words in a sentence, a document or someone\'s chat name', card('<p><b>Why?</b> Because.</p><button><b>Why is the sky blue?</b></button><div><h2>Why?</h2><p>x</p><p>y</p></div>'));
 fine('line', 'inside a tool or question card, which the guide does not rule yet', `<div data-tool-use-id="t">${card('<p>a</p><div class="bleed"></div><p>b</p>')}</div>`);
 fine('question', 'the assistant asking in the chat', `<div data-entry-key="1">${card('<b>Which one do you want?</b>')}</div>`);

@@ -80,7 +80,7 @@ export function findMistakes(marked) {
     const inner = [b.left + px(s.borderLeftWidth), b.right - px(s.borderRightWidth)];
     if (left > inner[0] + 1.5 || right < inner[1] - 1.5 || y - b.top < 6 || b.bottom - y < 6) return;
     // Only where the line itself shows: a button floating over it is one surface above and below, and says nothing.
-    const xs = [0.06, 0.28, 0.5, 0.72, 0.94].map((f) => left + (right - left) * f).filter((x) => { const h = at(x, y); return h && box.contains(h) && (e.contains(h) || h.contains(e)); });
+    const xs = [0.06, 0.28, 0.5, 0.72, 0.94].map((f) => left + (right - left) * f).filter((x) => [y, y - 0.5].some((v) => { const h = at(x, v); return h && box.contains(h) && (e.contains(h) || h.contains(e)); }));   // Chrome rounds the middle of a 1px line to the row below it
     const same = xs.filter((x) => at(x, y - 3) && at(x, y + 3) && apart(surfaceAt(x, y - 3, box), surfaceAt(x, y + 3, box)) < 6).length;
     if (same < 2 || same <= xs.length / 2) return;
     const beside = short(words(e) || words(e.nextElementSibling ?? box) || words(box), 30);
@@ -175,12 +175,12 @@ export function findMistakes(marked) {
     if (!/\p{L}.*\?$/u.test(own) || own.length > 80 || own !== words(e)) continue;
     if (!e.closest('h1,h2,h3,h4,h5,h6,[role=heading],label,legend') && Number(css(e).fontWeight) < 500) continue;
     if (!seenAt(e, r.left + Math.min(12, r.width / 2), r.top + r.height / 2)) continue;
-    let answered = false;
-    for (let box = e.parentElement; box && box !== document.body && !answered; box = box.parentElement) {
-      if (!isBox(box)) continue;
-      answered = [...box.querySelectorAll('button,[role=button]')].filter((b) => /\p{L}{2}/u.test(b.innerText || '') && !b.matches(CHOICE) && !bare(b)).length >= 2;
-      if (box.matches(POPUP) || !answered) break;
-    }
+    const answers = (box) => [...box.querySelectorAll('button,[role=button]')].filter((b) => /\p{L}{2}/u.test(b.innerText || '') && !b.matches(CHOICE) && !bare(b)).length;
+    let box = e.parentElement; while (box && box !== document.body && !isBox(box)) box = box.parentElement;
+    let answered = !!box && box !== document.body && answers(box) >= 2;
+    // A popup's own title asks for the whole popup, which may answer it with a switch and one button.
+    const popup = e.closest(POPUP);
+    if (!answered && popup && popup.querySelector('h1,h2,h3,[role=heading]') === e.closest('h1,h2,h3,[role=heading]')) answered = answers(popup) + popup.querySelectorAll('[role=switch]').length >= 2;
     if (!answered) report('question', `the label "${own}" is written as a question${place(e)}. Only a yes-or-no popup may ask one`, r.left, r.top, r.width, r.height);
   }
   return found;
@@ -261,7 +261,7 @@ export function findDecisions(named, outDir) {
   if (named) return resolve(named);
   for (let d = resolve(outDir); ; d = dirname(d)) { const f = join(d, 'decisions.md'); if (existsSync(f)) return f; if (dirname(d) === d || existsSync(join(d, '.git'))) break; }
   const states = process.env.YOUCODED_DECISIONS_STATE || join(process.env.XDG_STATE_HOME || join(homedir(), '.local/state'), 'youcoded/decision-pages');
-  try { const { page } = JSON.parse(readFileSync(join(states, `${(process.env.CLAUDE_CODE_SESSION_ID || '').replace(/[^\w.-]/g, '-')}.json`), 'utf8')); return existsSync(page) ? page : null; } catch { return null; }
+  try { const { page } = JSON.parse(readFileSync(join(states, `${(process.env.CLAUDE_CODE_SESSION_ID || '').replace(/[^\w.-]/g, '-')}.json`), 'utf8')); return page && existsSync(page) ? page : null; } catch { return null; }
 }
 export const readRewordings = (file) => (file ? rewordings(readFileSync(file, 'utf8')) : []);
 
