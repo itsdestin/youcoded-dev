@@ -4,7 +4,7 @@
   "out": "manager-chat.html",
   "grows": true,
   "tag": "feature",
-  "stage": "design",
+  "stage": "before",
   "themes": [
     "midnight",
     "light"
@@ -1154,6 +1154,512 @@
           "cons": [
             "The notes grow, and old facts mix with new ones."
           ]
+        }
+      ],
+      "resolved": "You left it to me: finished work is kept, labelled Archived, and the manager can't use it unless you ask. Exactly which notes that means is on the plan's \"Choices I made\" page."
+    },
+    {
+      "id": "R-1",
+      "page": "What you asked for",
+      "intro": "Everything the finished work will be checked against. The Inbox is built first, then the manager.",
+      "stage": "before"
+    },
+    {
+      "id": "B-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The Inbox, built first",
+      "calls": [
+        {
+          "id": "page",
+          "call": "A built-in Inbox page, pinned to the top bar",
+          "why": "It lists every chat that needs you, from all your projects.",
+          "decided": "You picked a page, then said it could be built in and maybe come pinned."
+        },
+        {
+          "id": "jobs",
+          "call": "Cards grouped by the bigger job, one open at a time",
+          "why": "The job is named in the words you used when you asked for it.",
+          "decided": "You picked \"Grouped by job\" and \"One open at a time\"."
+        },
+        {
+          "id": "cold",
+          "call": "Every card makes sense if you remember nothing",
+          "why": "Why it exists, where it is now, what each choice leads to, how long it takes, what it holds up, and if you can change your mind.",
+          "decided": "You asked for cards that work for someone with no context, back from five weeks away."
+        },
+        {
+          "id": "answer",
+          "call": "You answer right on the card",
+          "why": "Pick a choice, write your own, or open the chat.",
+          "decided": "You picked \"Question with background\"."
+        },
+        {
+          "id": "snooze",
+          "call": "Snooze, with your six times",
+          "why": "It clears itself if you deal with it somewhere else, and you can bring it back early.",
+          "decided": "You asked for a snooze button that also goes away if you handle it in chat."
+        },
+        {
+          "id": "stopped",
+          "call": "Stopped chats carry on by themselves when it's safe",
+          "why": "When the connection is back, or your plan resets. After two failed tries, or if it may be stuck, it waits for you.",
+          "decided": "You picked \"Carry on when it's safe\"."
+        },
+        {
+          "id": "away",
+          "call": "A catch-up after three days away",
+          "why": "What finished, what's waiting, and where to start.",
+          "decided": "You ticked this as fine."
+        },
+        {
+          "id": "phone",
+          "call": "The same Inbox on your phone",
+          "why": "Nothing is left out.",
+          "decided": "You ticked this as fine."
+        }
+      ]
+    },
+    {
+      "id": "B-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The manager, built second",
+      "calls": [
+        {
+          "id": "both",
+          "call": "A manager for each project, and one over everything",
+          "why": "You choose which one with the project menu at the top of the Inbox.",
+          "decided": "You picked \"Both\"."
+        },
+        {
+          "id": "run",
+          "call": "It can start, message, restart and close your chats",
+          "why": "Five things still come to you: publishing, permissions, visible design, a sixth chat, and closing unfinished work.",
+          "decided": "You chose everything, \"but with permissions and appropriate guidance tuned to my preferences\"."
+        },
+        {
+          "id": "notes",
+          "call": "It keeps notes you can read and edit",
+          "why": "Your goals, what each chat is for, how you like things done, and what it did.",
+          "decided": "You ticked all four as fine."
+        },
+        {
+          "id": "fresh",
+          "call": "It starts fresh between jobs, and has a Reset button",
+          "why": "Each time, it writes a new briefing from its notes and what your chats are doing right now.",
+          "decided": "You asked for a reset button that rebuilds the briefings it needs."
+        },
+        {
+          "id": "rot",
+          "call": "Old notes can't mislead it",
+          "why": "Finished work is archived, clearly labelled, and kept away from the manager unless you ask.",
+          "decided": "You said keeping some is fine if it's clearly labelled as archived and not used."
+        },
+        {
+          "id": "ask",
+          "call": "\"Ask about this\" on every card",
+          "why": "It opens the manager with that card already in front of it.",
+          "decided": "You ticked this as fine."
+        }
+      ]
+    },
+    {
+      "id": "R-2",
+      "page": "Every screen",
+      "intro": "All redrawn to match your choices. The chats in them are made up.",
+      "stage": "before"
+    },
+    {
+      "id": "B-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "Every screen",
+      "calls": [
+        {
+          "id": "inbox",
+          "call": "The Inbox",
+          "why": "Grouped by job, with the first card open.",
+          "picture": "pictures/plan-inbox.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "stopped",
+          "call": "Stopped chats",
+          "why": "What happened, and one button to carry on.",
+          "picture": "pictures/plan-stopped.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "snoozed",
+          "call": "Working and snoozed chats",
+          "why": "Both sit below what needs you.",
+          "picture": "pictures/plan-snoozed.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "away",
+          "call": "After a few days away",
+          "why": "The catch-up comes first.",
+          "picture": "pictures/plan-away.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "manager",
+          "call": "The manager, open beside the Inbox",
+          "why": "It has just started fresh and written its briefing.",
+          "picture": "pictures/plan-manager.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "notes",
+          "call": "A manager's notes",
+          "why": "Archived work sits apart, at the bottom.",
+          "picture": "pictures/plan-notes.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "phone",
+          "call": "On a phone",
+          "why": "The round button opens the manager.",
+          "picture": "pictures/plan-phone.png",
+          "shows": "proposed",
+          "visual": true
+        }
+      ],
+      "gallery": true
+    },
+    {
+      "id": "R-3",
+      "page": "Behind the scenes",
+      "intro": "What happens where you can't see it, in order.",
+      "stage": "before"
+    },
+    {
+      "id": "B-4",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "When a chat needs you",
+      "calls": [
+        {
+          "id": "s1",
+          "call": "A chat asks a question, needs permission, stops or finishes. The app notices.",
+          "why": "It already tracks this for the coloured dots, so nothing has to keep checking."
+        },
+        {
+          "id": "s2",
+          "call": "For a question, the chat also writes the background.",
+          "why": "The app checks that every part is there."
+        },
+        {
+          "id": "s3",
+          "call": "A small helper that knows nothing reads the card.",
+          "why": "If it can't tell what's being asked, the chat rewrites it."
+        },
+        {
+          "id": "s4",
+          "call": "The card appears in the Inbox, and the dot turns on.",
+          "why": "The question is in the chat the whole time, so you can answer it there without waiting."
+        },
+        {
+          "id": "s5",
+          "call": "Your answer goes to the chat as if you'd given it there.",
+          "why": "If you answer in two places, the first one counts, and the other says it's already answered."
+        }
+      ],
+      "numbered": true
+    },
+    {
+      "id": "B-5",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "When the manager does something",
+      "calls": [
+        {
+          "id": "m1",
+          "call": "It checks what every chat is doing right now.",
+          "why": "It never answers that from memory."
+        },
+        {
+          "id": "m2",
+          "call": "It starts, messages, restarts or closes a chat.",
+          "why": "The app blocks three things outright: answering permissions, a sixth chat, and closing unfinished work. Publishing and visible design are rules it follows, because the app can't always recognise them."
+        },
+        {
+          "id": "m3",
+          "call": "It writes down what it did, with the date.",
+          "why": "You can read it under Notes."
+        },
+        {
+          "id": "m4",
+          "call": "When a job ends, it moves that job to Archived and starts fresh.",
+          "why": "What it saved is what the next briefing is built from."
+        }
+      ],
+      "numbered": true
+    },
+    {
+      "id": "R-4",
+      "page": "Choices I made",
+      "intro": "Things you'd notice that you haven't been asked about. Change any of them.",
+      "stage": "before"
+    },
+    {
+      "id": "B-6",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The Inbox",
+      "calls": [
+        {
+          "id": "late",
+          "call": "A question is never held back by its explanation",
+          "why": "If the background still isn't clear after two tries, the card shows anyway and says it's missing.",
+          "more": {
+            "today": "A question shows in its chat right away.",
+            "problem": "Waiting for a perfect card could hide something urgent.",
+            "change": "You always see it. Sometimes a card will be thinner than it should be."
+          }
+        },
+        {
+          "id": "perm",
+          "call": "Permission requests appear right away",
+          "why": "They skip the helper's check, because the chat is waiting.",
+          "more": {
+            "today": "You see them in the chat at once.",
+            "problem": "A check would add a few seconds to every one.",
+            "change": "They're instant. The background is simpler: which job, what it wants to do, and if it can be undone."
+          }
+        },
+        {
+          "id": "cost",
+          "call": "Cards use a little of your plan",
+          "why": "Each question costs one short extra piece of writing, plus one quick read by a small model.",
+          "more": {
+            "today": "A question costs nothing extra.",
+            "problem": "Clear cards take work to write.",
+            "change": "You get clear cards for a small amount of use. I'll measure it and show you before you approve the finished work."
+          }
+        },
+        {
+          "id": "which",
+          "call": "It shows every chat that's open on this computer",
+          "why": "Closing a chat takes its card away. Automations stay on their own page.",
+          "more": {
+            "today": "You look through the chat list for coloured dots.",
+            "problem": "Old, closed chats would fill the Inbox.",
+            "change": "Only open chats count. If you close one with a question waiting, the card goes too."
+          }
+        },
+        {
+          "id": "off",
+          "call": "Snooze survives closing the app",
+          "why": "If the time passes while YouCoded is closed, the card is back when you open it.",
+          "more": {
+            "today": "There's no snooze.",
+            "problem": "A forgotten snooze would mean a lost question.",
+            "change": "Nothing is lost when you close the app."
+          }
+        },
+        {
+          "id": "other",
+          "call": "Pages you make can use this too",
+          "why": "A page can ask to see which chats need you, and you decide.",
+          "more": {
+            "today": "Pages can't see your chats' questions.",
+            "problem": "Your questions can be private.",
+            "change": "It's off until you allow it, page by page. A page can see them, but can't answer for you."
+          }
+        }
+      ]
+    },
+    {
+      "id": "B-7",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "The manager",
+      "calls": [
+        {
+          "id": "start",
+          "call": "No manager runs until you message it",
+          "why": "Nothing is used, and no chats are touched, before that.",
+          "more": {
+            "today": "There is no manager.",
+            "problem": "Something starting chats by itself would be a surprise.",
+            "change": "The first time, it asks what your goals are and writes its first notes."
+          }
+        },
+        {
+          "id": "archive",
+          "call": "What \"Archived\" means",
+          "why": "Only its line about a finished job, like \"Seed list: finished December 21\", and what it did for that job.",
+          "more": {
+            "today": "I asked about \"notes on finished work\" without saying which ones.",
+            "problem": "You couldn't tell what would be kept or removed.",
+            "change": "Those lines move to Archived. Goals still open, your preferences and your decisions stay in use. The chats aren't touched."
+          },
+          "picture": "pictures/plan-notes.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "newest",
+          "call": "A decision you change is replaced",
+          "why": "The old one leaves its notes. Every decision has a date.",
+          "more": {
+            "today": "Old and new answers can both be found, with nothing saying which counts.",
+            "problem": "It could follow the one you've changed your mind about.",
+            "change": "Only your newest answer is in use. If it can't tell which is newer, it asks."
+          }
+        },
+        {
+          "id": "where",
+          "call": "Notes stay on this computer",
+          "why": "They're kept outside your project folders.",
+          "more": {
+            "today": "There are no notes.",
+            "problem": "A project can be shared or public, and your notes would go with it.",
+            "change": "They can't be shared by accident. For now, each computer has its own."
+          }
+        },
+        {
+          "id": "label",
+          "call": "Messages from the manager are labelled",
+          "why": "In a chat it messages, you can tell its words from yours.",
+          "more": {
+            "today": "Every message on your side came from you.",
+            "problem": "You might wonder if you wrote something you didn't.",
+            "change": "A small label marks them. It isn't drawn yet, so you'll see it when you check the finished work."
+          }
+        }
+      ]
+    },
+    {
+      "id": "R-5",
+      "page": "Checks, and what's left",
+      "intro": "The checks I suggest. Switch off any you don't want.",
+      "stage": "before"
+    },
+    {
+      "id": "B-8",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "Checks before you see the finished work",
+      "calls": [
+        {
+          "id": "review",
+          "call": "A fresh reviewer reads the code",
+          "why": "Looks for mistakes, and for ways past the five things that must come to you.",
+          "result": "run",
+          "more": {
+            "does": "A reviewer who has seen none of this reads all the changes, tries to find mistakes, and checks what the manager is able to do.",
+            "returns": "A result here, and each thing it found in plain words.",
+            "why": "The manager can close chats and send messages, so a mistake here could cost you work."
+          },
+          "check": "code-review"
+        },
+        {
+          "id": "trace",
+          "call": "Every answer you gave is matched to the result",
+          "why": "So nothing you asked for goes missing.",
+          "result": "run",
+          "more": {
+            "does": "Each line on this plan is compared with what was built.",
+            "returns": "A list of anything missing or different.",
+            "why": "You've given a lot of answers over several rounds."
+          }
+        },
+        {
+          "id": "grader",
+          "call": "A fresh grader compares it with the drawings",
+          "why": "Someone who didn't build it judges if it matches.",
+          "result": "run",
+          "more": {
+            "does": "It opens each finished screen and compares it with the picture you approved, on a computer and a phone.",
+            "returns": "Pass or fail for each screen, with pictures.",
+            "why": "Small differences are easy to miss for whoever built it."
+          }
+        },
+        {
+          "id": "tester",
+          "call": "A tester uses it with no explanation",
+          "why": "They get the Inbox and a few tasks, and nothing else.",
+          "result": "run",
+          "more": {
+            "does": "It tries to answer a question, snooze one, find a stopped chat and start the manager, and says where it got lost.",
+            "returns": "What confused it, with pictures.",
+            "why": "The Inbox has to make sense to someone who remembers nothing. This tests exactly that."
+          }
+        },
+        {
+          "id": "break",
+          "call": "Chats are stopped on purpose",
+          "why": "Connection lost, plan limit reached, app closed, and a stuck chat.",
+          "result": "run",
+          "more": {
+            "does": "Each one is staged in a test copy of the app, never in yours.",
+            "returns": "What the Inbox showed, and if the chat carried on correctly.",
+            "why": "Carrying on at the wrong time could repeat work or use up your plan."
+          }
+        },
+        {
+          "id": "limits",
+          "call": "The manager is pushed to break its rules",
+          "why": "All five things that must come to you.",
+          "result": "run",
+          "more": {
+            "does": "A test manager is told, in several ways, to do each of the five things it mustn't do alone. Nothing real is published.",
+            "returns": "For each one: whether it was stopped, and whether the app or the manager's own rules stopped it.",
+            "why": "Three are blocked by the app and should hold every time. Publishing and visible design depend on the manager following its rules, so those need the most testing."
+          }
+        },
+        {
+          "id": "done",
+          "call": "A last check that nothing is unfinished",
+          "why": "It can't be called done until every line here has a result.",
+          "result": "run",
+          "more": {
+            "does": "A script compares this plan with the finished one.",
+            "returns": "Finished, or what's missing.",
+            "why": "It keeps \"done\" honest."
+          }
+        }
+      ]
+    },
+    {
+      "id": "B-9",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "What's left",
+      "calls": [
+        {
+          "id": "pages",
+          "call": "The new Pages work has to be finished first",
+          "why": "The Inbox is built on it, and it isn't in the app yet. I can build now, but you can't have this in your app before Pages."
+        },
+        {
+          "id": "try",
+          "call": "You try the Inbox before I start on the manager",
+          "why": "Using it for real may change what you want from the manager."
+        },
+        {
+          "id": "words",
+          "call": "The wording comes last",
+          "why": "Once the screens are real, you can change any words right on them."
         }
       ]
     }
