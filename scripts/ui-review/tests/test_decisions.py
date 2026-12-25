@@ -253,6 +253,91 @@ class Submit(Base):
         self.assertEqual(record(spec, 'Q-1 pick b — "pasted"', log=lambda m: None), 0); self.assertEqual(self.unsorted()[0]['words'], 'pasted')
 
 
+def yesno(sid, headline, **kw):
+    return {'id': sid, 'words': True, 'surface': 'Decks', 'path': 'Rows', 'headline': headline, 'changed': 'Shown once, and after that the label carries it.',
+            'notice': 'No means you want it every time.', 'yes': 'Yes', 'no': 'No', **kw}
+
+
+class ApprovedText(Base):
+    """An entry without his words keeps the deck's own text that he approved, labelled as that and never as his."""
+    def notes(self):
+        return {e['source']: e.get('notes') or [] for e in self.unsorted()}
+
+    def test_a_yes_keeps_the_whole_card_and_a_no_never_looks_approved(self):
+        spec = self.deck(yesno('S-1', 'It depends.'), yesno('S-2', 'It depends.'), yesno('S-3', 'Said more.'), yesno('S-4', "Don't know."), yesno('S-5', 'Same.', changed='Same.', risk='It may stack.\n\nRarely.'))
+        self.submit(spec, {'S-1': {'v': 'yes'}, 'S-2': {'v': 'no'}, 'S-3': {'v': 'yes', 'note': 'my words'}, 'S-4': {'v': 'other', 'dk': True}, 'S-5': {'v': 'yes'}})
+        n = self.notes()
+        self.assertEqual(n['grow#S-1'], ['Approved change: Shown once, and after that the label carries it.', 'Approved notice: No means you want it every time.'])
+        self.assertEqual(n['grow#S-2'], ['Not approved change: Shown once, and after that the label carries it.', 'Not approved notice: No means you want it every time.'])
+        self.assertEqual((n['grow#S-3'], n['grow#S-4']), ([], []))
+        self.assertEqual(n['grow#S-5'], ['Approved notice: No means you want it every time.', 'Approved risk: It may stack. Rarely.'])   # nothing the plain line already says
+        self.assertEqual([e['words'] for e in self.unsorted()], [None, None, 'my words', None, None])
+        self.assertEqual(D.page_text(D.parse_page(D._read(self.page))), D._read(self.page))
+
+    def test_a_pick_keeps_what_the_option_said(self):
+        many = question('Q-2', 'Which ones?', pick='several'); many['options'][1]['cons'] = ['Plain.']; best = question('Q-3', 'And this?'); best['options'][0]['recommended'] = True
+        spec = self.deck(question('Q-1', 'Which way?'), many, best)
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'b'}, 'Q-2': {'v': 'picks', 'picks': ['b', 'a']}, 'Q-3': {'v': 'pick', 'pick': 'a'}})
+        n = self.notes()
+        self.assertEqual(n['grow#Q-1'], ['Proposed before his pick: Do it the other way.', 'Approved option text: The second way.', 'Approved option pro: Rich.', 'Approved option con: Slow.'])
+        self.assertEqual(n['grow#Q-2'][1:6], ['Approved option: First', 'Approved option text: The first way.', 'Approved option pro: Quick.', 'Approved option con: Plain.', 'Approved option: Second'])
+        self.assertEqual(len(n['grow#Q-2']), 9)
+        self.assertEqual(n['grow#Q-3'][0], 'Approved proposal: Do it the other way.')   # the recommended option is what the card proposed
+
+    def test_the_text_of_a_row_follows_its_row(self):
+        spec = self.deck(rows('L-1', 'a', 'b.1', 'c')); spec['steps'][1]['calls'][2]['more'] = 'Longer.'
+        self.submit(spec, {'L-1': {'v': 'yes', 'ok': {'a': True, 'b.1': True, 'c': True}}})
+        a, b, c = ['Approved row a: Because.', 'Approved row a: z'], ['Approved row b.1: Because.', 'Approved row b.1: z'], ['Approved row c: Because.', 'Approved row c: Longer.']
+        self.assertEqual(self.notes(), {'grow#L-1/a+b.1+c': a + b + c})
+        self.dec('part', 'moving', '--name', 'Move'); self.dec('file', 'D1/b.1', 'moving', 'new')
+        e = self.book().entries(); self.assertEqual((e['D2']['notes'], e['D1']['notes']), (b, a + c))
+        self.dec('file', 'D1', 'looks', 'new'); self.submit(spec, {'L-1': {'v': 'other', 'ok': {'c': True}, 'changes': {'a': 'no'}}}, '2026-12-26T18:00:00Z')
+        book = self.book(); self.assertEqual(book.entries()['D1']['notes'], c); self.assertEqual(book.history()[0]['notes'], a)
+
+    def test_a_list_accepted_whole_names_its_rows_and_a_result_keeps_its_text(self):
+        spec = self.deck(rows('L-1', 'a', 'b', 'c', 'd'))
+        for c in spec['steps'][1]['calls']:
+            c['result'] = 'run'
+        self.submit(spec, {'L-1': {'v': 'yes', 'results': {'b': 'pass', 'c': 'skip'}, 'changes': {'d': 'also this'}}})
+        got = [(e['source'], e['plain'], e['words'], (e.get('notes') or [''])[0]) for e in self.unsorted()]
+        self.assertEqual(got, [('grow#L-1/a', 'What gets built → Row a is so. (Will run) (accepted as listed)', None, 'Approved row a: Because.'), ('grow#L-1/d', 'He asked for a change to: Row d is so.', 'also this', ''),
+                               ('grow#L-1/b', 'He set this to Passed: Row b is so. (answered)', None, 'Approved row b: Because.'), ('grow#L-1/c', 'He set this to Skip: Row c is so. (answered)', None, 'Not approved row c: Because.')])
+        self.assertEqual(D.tick_rows(self.unsorted()[0]), {'a': 'Row a is so. (Will run)'})
+
+    def test_a_page_without_the_text_sees_no_changed_entries(self):
+        spec = self.deck(yesno('S-1', 'It depends.'), rows('L-1', 'a', 'b')); a = {'S-1': {'v': 'yes'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}
+        self.submit(spec, a); old = '\n'.join(t for t in D._read(self.page).split('\n') if not t.startswith('  Approved')); write(self.page, old)
+        self.assertIn('nothing new', self.submit(spec, a)); self.assertEqual(D._read(self.page), old)
+
+    def test_a_card_rewritten_under_the_same_headline_and_approved_again_is_a_new_entry(self):
+        spec = self.deck(yesno('S-1', 'It depends.'), rows('L-1', 'a', 'b')); a = {'S-1': {'v': 'yes'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}
+        self.submit(spec, a); spec['steps'][1]['changed'] = 'Shown every time.'; spec['steps'][2]['calls'][0]['why'] = 'Newer reason.'
+        self.submit(spec, a, '2026-12-26T18:00:00Z'); b = self.book()
+        self.assertEqual({e['source'] for e in b.entries().values()}, {'grow#S-1', 'grow#L-1/a', 'grow#L-1/b'}); self.assertEqual(len(b.history()), 2)
+        self.assertIn('Approved change: Shown every time.', b.entries()['D3']['notes'])
+
+    def test_text_that_may_have_changed_since_is_not_called_approved(self):
+        spec = self.deck(yesno('S-1', 'It depends.'))
+        self.submit(spec, {'S-1': {'v': 'yes'}}, built={'at': 'x', 'spec_sha256': 'f' * 64})
+        self.assertEqual(self.notes(), {'grow#S-1': [D.UNSURE]})
+
+    def test_a_part_too_big_for_the_full_text_is_split_not_trimmed(self):
+        spec = self.deck(rows('L-1', *'abcdefgh'))
+        for c in spec['steps'][1]['calls']:
+            c['why'] = 'w' * 900
+        self.submit(spec, {'L-1': {'v': 'yes', 'ok': {c: True for c in 'abcdefgh'}}}); self.assertEqual(len(self.notes()['grow#L-1/a+b+c+d+e+f+g+h']), 16)
+        err = self.dec('file', 'D1', 'looks', 'new', ok=False); self.assertIn('never shorten it', err); self.assertIn('text he approved', err); self.assertIn('D9/row+row', err)
+        self.dec('file', 'D1/a+b+c+d', 'looks', 'new')
+
+    def test_a_popup_pick_keeps_the_description(self):
+        q = {'question': 'Which colour?', 'multiSelect': False, 'options': [{'label': 'Blue', 'description': 'Calm, but dull at night.'}, {'label': 'Red', 'description': 'Loud.'}]}
+        def pop(i, notes):
+            return said(i, [{'type': 'tool_result', 'content': 'x'}], origin=None, promptSource=None, toolUseResult={'questions': [q], 'answers': {'Which colour?': 'Blue'}, 'annotations': notes})
+        self.deck(); self.chat(pop(1, {}), pop(2, {'Which colour?': {'notes': 'darker'}}))
+        self.dec('file', 'chat:00000001', 'looks', 'new'); self.dec('file', 'chat:00000002', 'looks', 'new'); e = self.book().entries()
+        self.assertEqual((e['D1']['notes'], e['D2'].get('notes') or []), (['Approved option text: Calm, but dull at night.'], []))
+
+
 class Filing(Base):
     def setUp(self):
         super().setUp()

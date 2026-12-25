@@ -16,7 +16,10 @@ THE PAGE:
     ## unsorted | Not filed yet | current
 
 Under his words an entry may carry remarks that are not his, each with a label: `  Unsettled: <...>`.
-An entry with no words of his ends its plain line with how he said it: (ticked), (picked), (answered), or (no exact words found).
+An entry with no words of his ends its plain line with how he said it: (ticked), (accepted as listed), (picked), (answered), or (no exact words found).
+It then carries the deck's own text he answered, whole: `  Approved change: <...>`, `  Approved option con: <...>`, `  Approved row wifi: <...>`;
+`  Not approved change: <...>` under a No, or a row he did not pass; `  Proposed before his pick: <...>` when he took another option than the
+recommended one, since the proposal may be what he turned down. Text of a row follows that row when a ticked list is split.
 Source: `<deck>#<step>[/<row>]` (several ticked rows: `/<row>+<row>`), `<deck>#<page>` or `<deck>#general` for a comment, or
 `chat:<message id>`. The page has no size limit; one delivery to an agent has (hook text is cut at 10,000 characters), so a part
 holds at most 6,000 and `everywhere`, the optional part delivered with every other, 2,000. `deliver()` / `decisions show` is that text.
@@ -55,9 +58,12 @@ PAGE, HISTORY, WAITING = 'decisions.md', 'decisions-history.md', 'decisions-wait
 PART_MAX, EVERYWHERE_MAX, HOOK_MAX = 6000, 2000, 10000   # characters
 STATES = ('planned', 'current', 'built')
 UNSORTED, EVERYWHERE = 'unsorted', 'everywhere'
-HEAD, SEP, TICKED = ' → ', ' • ', ' (ticked)'   # "<list> → <row> • <row> (ticked)"
+HEAD, SEP, TICKED, ACCEPTED = ' → ', ' • ', ' (ticked)', ' (accepted as listed)'   # "<list> → <row> • <row> (ticked)"
 ENTRY_RE = re.compile(r'^- (D\d+) \| (\d{4}-\d\d-\d\d) \| (\S+) \| pic: (\S.*?)(?: \| (replaced-by|clash): (D\d+) \| (\S.*))?$')
-NOTE_RE = re.compile(r'^  [A-Z][\w ]*: \S')   # a remark under his words, labelled so it cannot be taken for them
+NOTE_RE = re.compile(r'^  [A-Z][\w .-]*: \S')   # a remark under his words, labelled so it cannot be taken for them
+PROPOSED = 'Proposed before his pick: '
+COPIED_RE = re.compile(PROPOSED + r'|(?:Approved|Not approved) (?:row ([\w.-]+)|proposal|change|notice|measure|risk|screen|option(?: \w+)?): ')   # the deck's text, not a session's remark
+UNSURE = 'Unsettled: the deck was changed after he answered, so the text he approved could not be copied. Look it up before relying on this.'
 RESULTS = {'pass': 'Passed', 'fail': 'Failed', 'unclear': 'Unclear', 'todo': 'Not tried', 'run': 'Will run', 'skip': 'Skip'}
 SHOWN_MAX = 1500   # characters of one chat message printed in the list; filing always copies the whole
 
@@ -274,10 +280,9 @@ class Book:
             raise DecisionsError(f'{eid} has no row {", ".join(lost) or "given"}; its rows are: {", ".join(mine) or "none (it is not a ticked list)"}')
         if len(rows) == len(mine):
             return e
-        head = e['plain'].partition(HEAD)[0]
-        new = self.give_id({**e, 'words': None, **_ticks(e['source'].partition('/')[0], head, {r: mine[r] for r in mine if r in rows})})
+        new = self.give_id(_only(e, rows))
         new.pop('clash', None)
-        e.update(_ticks(e['source'].partition('/')[0], head, {r: t for r, t in mine.items() if r not in rows}))
+        e.update(_only(e, [r for r in mine if r not in rows]))
         at = self.part_of(eid)['entries']
         at.insert(at.index(e) + 1, new)
         return new
@@ -305,9 +310,9 @@ def too_long(p):
     n, most = len(part_text(p)), EVERYWHERE_MAX if p['id'] == EVERYWHERE else PART_MAX
     if p['id'] == UNSORTED or n <= most:
         return None
-    return (f'the part "{p["id"]}" would be {n:,} characters; an agent can be given at most {most:,}. Split it, never shorten it: '
+    return (f'the part "{p["id"]}" would be {n:,} characters; an agent can be given at most {most:,}. Split it, never shorten it; the text he approved counts and is never trimmed: '
             + ('move entries not every helper needs to another part' if p['id'] == EVERYWHERE else 'add a part (`decisions part`) and move some entries there')
-            + ' (`decisions file <deck> D4,D9 <part> new`)')
+            + ' (`decisions file <deck> D4,D9 <part> new`; some rows of a ticked list: `D9/row+row`)')
 
 
 def read_waiting(path):
@@ -341,15 +346,61 @@ def _join(head, tail):
     return head + (' ' if head[-1:] in '.?!:' else ': ') + tail
 
 
-def _ticks(step, head, rows):
-    return {'source': step + '/' + '+'.join(rows), 'plain': head + HEAD + SEP.join(rows.values()) + TICKED}
+def _ticks(step, head, rows, how=TICKED):
+    return {'source': step + '/' + '+'.join(rows), 'plain': head + HEAD + SEP.join(rows.values()) + how}
 
 
 def tick_rows(e):
-    """{row id: its words} of a ticked-rows entry; {} for any other entry."""
+    """{row id: its words} of a ticked or accepted list's entry; {} for any other entry."""
     ids, (_, sep, rest) = e['source'].partition('/')[2].split('+'), e['plain'].partition(HEAD)
-    texts = rest.removesuffix(TICKED).split(SEP)
-    return dict(zip(ids, texts)) if sep and ids[0] and e['words'] is None and rest.endswith(TICKED) and len(ids) == len(texts) else {}
+    how = next((h for h in (TICKED, ACCEPTED) if rest.endswith(h)), None)
+    texts = rest.removesuffix(how or '').split(SEP)
+    return dict(zip(ids, texts)) if sep and how and ids[0] and e['words'] is None and len(ids) == len(texts) else {}
+
+
+def _only(e, rows):
+    """A ticked list's entry cut down to some of its rows, each with its own text."""
+    keep = {r: t for r, t in tick_rows(e).items() if r in rows}
+    how = ACCEPTED if e['plain'].endswith(ACCEPTED) else TICKED
+    mine = [n for n in e.get('notes') or [] for m in [COPIED_RE.match(n)] if not (m and m[1]) or m[1] in keep]
+    return {**e, **_ticks(e['source'].partition('/')[0], e['plain'].partition(HEAD)[0], keep, how), 'notes': mine}
+
+
+# ── the deck's own text under an answer without his words ────────────────────────────────────────
+
+def _slug(rid):
+    return re.sub(r'[^A-Za-z0-9_.-]+', '-', str(rid))[:40]
+
+
+def _copied(pairs, plain='', yes=True):
+    """Remark lines from (kind, the deck's text). What the plain line already says is not said twice."""
+    out = []
+    for kind, t in pairs:
+        line = (kind if kind == PROPOSED else f'{"Approved" if yes else "Not approved"} {kind}: ') + one_line(t)
+        # An option's lines stay even when repeated: two picked options may share a drawback.
+        if one_line(t) and (kind.startswith('option') or one_line(t) not in plain and line not in out):
+            out.append(line)
+    return out
+
+
+def _card_text(st):
+    return [(k, st.get(f)) for k, f in (('proposal', 'proposal'), ('change', 'changed'), ('notice', 'notice'), ('measure', 'measured'), ('risk', 'risk'), ('screen', 'screen'))]
+
+
+def _option_text(st, ids):
+    picked = [o for o in st.get('options') or st.get('variants') or [] if isinstance(o, dict) and o.get('id') in ids]
+    # WHY two labels: the recommended option is the card's proposal, and picking another may turn it down, or keep what holds for every option.
+    out = [('proposal' if all(o.get('recommended') for o in picked) else PROPOSED, st.get('proposal'))] if picked else []
+    for o in picked:
+        out += [('option', o.get('label'))] if len(picked) > 1 else []
+        out += [('option text', o.get('summary') or o.get('description'))] + [('option pro', t) for t in o.get('pros') or []] + [('option con', t) for t in o.get('cons') or []]
+        out += [('option measure', o.get('measured')), ('option cost', o.get('cost')), ('option risk', o.get('risk'))]
+    return out
+
+
+def _row_text(c):
+    more = c.get('more') if isinstance(c.get('more'), dict) else {'does': c.get('more')}
+    return [(f'row {_slug(c.get("id"))}', t) for t in (c.get('why'), more.get('does'), more.get('change'))]
 
 
 def _day(stamp):
@@ -361,15 +412,16 @@ def _day(stamp):
 
 
 def _as_he_saw_it(spec, state):
-    """The steps of the build he answered. The file may have been edited since (`serve --no-build`), and its labels with it."""
+    """(the steps of the build he answered, whether they are certainly those). The file may have been edited since (`serve --no-build`)."""
     built = state.get('built')
     if isinstance(built, dict) and built.get('spec_sha256'):
         from .choices import fold_choices
         from .gate import as_he_saw_it
         old = as_he_saw_it(os.path.join(spec['_base'], spec['_stem'] + '.json'), built)[0]
         if isinstance(old, dict) and isinstance(old.get('steps'), list):
-            return fold_choices(old)['steps']
-    return spec['steps']
+            return fold_choices(old)['steps'], True
+        return spec['steps'], False
+    return spec['steps'], True
 
 
 def _step_entries(st, a, key, base):
@@ -378,36 +430,41 @@ def _step_entries(st, a, key, base):
     calls = {c.get('id'): c for c in st.get('calls') or [] if isinstance(c, dict)}
     rel = lambda p: os.path.relpath(p, base) if os.path.isabs(p) else p   # noqa: E731
 
-    def add(source, plain, words=None, pics=(), box=None, how='answered'):
+    def add(source, plain, words=None, pics=(), box=None, how='answered', text=(), yes=True):
         pics = [p for p in pics if p]
         for p in (a.get('attach') or {}).get(box) or []:
             pics.append(rel(p.get('path') or ''))
         more = f' (also: {", ".join(pics[1:])})' if pics[1:] else ''
         words = words if isinstance(words, str) and words.strip() else None
-        out.append({'source': source, 'pic': one_line(pics[0]) if pics else 'none', 'plain': one_line(plain) + more + ('' if words else f' ({how})'), 'words': words})
-
-    def slug(rid):
-        return re.sub(r'[^A-Za-z0-9_.-]+', '-', str(rid))[:40]
+        out.append({'source': source, 'pic': one_line(pics[0]) if pics else 'none', 'plain': one_line(plain) + more + ('' if words else f' ({how})'), 'words': words,
+                    'notes': [] if words else _copied(text, one_line(plain), yes)})
 
     def row(rid):
-        return f'{key}/{slug(rid)}'
+        return f'{key}/{_slug(rid)}'
 
-    if tickable(st):
-        ok = {slug(r): one_line(calls[r].get('call') or r).replace('•', '-') for r, v in row_states(st, a).items() if v == 'ok'}
-        if ok:
-            out.append({**_ticks(key, one_line(title).replace(HEAD, ' - '), ok), 'pic': 'none', 'words': None})
+    def listed(ids, how):
+        said = {_slug(r): one_line(calls[r].get('call') or r).replace('•', '-') + (f' ({RESULTS.get(calls[r]["result"], calls[r]["result"])})' if calls[r].get('result') else '') for r in ids}
+        if said:
+            e = {**_ticks(key, one_line(title).replace(HEAD, ' - '), said, how), 'pic': 'none', 'words': None}
+            out.append({**e, 'notes': _copied([t for r in ids for t in _row_text(calls[r])], e['plain'])})
+
     v, note = a.get('v') or 'skip', a.get('note')
+    if tickable(st):
+        listed([r for r, v_ in row_states(st, a).items() if v_ == 'ok'], TICKED)
+    if calls and v == 'yes' and not st.get('context') and not out:
+        spoke = {k for f in ('changes', 'edits', 'results') for k in a.get(f) or {}} | set(a.get('asks') or [])
+        listed([r for r in calls if r not in spoke], ACCEPTED)
     texts = [t for t in (a.get('text'), note) if isinstance(t, str) and t.strip()]
+    text = _card_text(st) if v in ('yes', 'no') and not a.get('dk') and not calls and not st.get('none') else []
     if v == 'pick' or v == 'picks':
         ids = [a.get('pick')] if v == 'pick' else a.get('picks') or []
         pics = [o.get('picture') for o in st.get('options') or [] if isinstance(o, dict) and o.get('id') in ids]
-        said, pics = 'He picked: ' + answer_view(st, {k: a.get(k) for k in ('v', 'pick', 'picks')})[0], pics
+        said, text = 'He picked: ' + answer_view(st, {k: a.get(k) for k in ('v', 'pick', 'picks')})[0], _option_text(st, ids)
     elif v == 'wrote':
         said, pics = 'He wrote his own answer.', []
     elif calls:
-        # A ticked list says itself in its rows, and a background list asks nothing.
-        plain_yes = v == 'yes' and not st.get('context') and not out
-        said, pics = 'Accepted as listed.' if plain_yes else 'No.' if v == 'no' else None, []
+        # An accepted list says itself in its rows, and a background list asks nothing.
+        said, pics = 'No.' if v == 'no' else None, []
     elif v == 'skip':
         said, pics = None, []
     else:
@@ -416,7 +473,7 @@ def _step_entries(st, a, key, base):
     attached = [k for k in ('text', 'note') if (a.get('attach') or {}).get(k)]
     # WHY not a bare "other" beside marks or edits: `v` is then only how the page says "something here was changed"; the entries below carry it.
     if texts or attached or (said and not (v == 'other' and (a.get('marks') or a.get('edits')))):
-        add(key, _join(title, said or 'He left a note.'), '\n\n'.join(texts), pics, attached[0] if attached else None, 'picked' if v in ('pick', 'picks') else 'answered')
+        add(key, _join(title, said or 'He left a note.'), '\n\n'.join(texts), pics, attached[0] if attached else None, 'picked' if v in ('pick', 'picks') else 'answered', text, v != 'no')
     for k, t in (a.get('changes') or {}).items():
         c = calls.get(k) or {}
         add(row(k), 'He asked for a change to: ' + (c.get('call') or k), t, [c.get('picture')], f'change:{k}')
@@ -432,7 +489,7 @@ def _step_entries(st, a, key, base):
         seen = f' (seen with: {t["state"]})' if isinstance(t, dict) and t.get('state') else ''
         add(row(k), f'He reworded “{was}”{seen} to:', now)
     for k, r in (a.get('results') or {}).items():
-        add(row(k), f'He set this to {RESULTS.get(r, r)}: {(calls.get(k) or {}).get("call") or k}')
+        add(row(k), f'He set this to {RESULTS.get(r, r)}: {(calls.get(k) or {}).get("call") or k}', text=_row_text(calls.get(k) or {'id': k}), yes=r in ('pass', 'run'))
     for k in a.get('asks') or []:
         add(row(k), f'He wants more context on: {(calls.get(k) or {}).get("call") or k}')
     return out
@@ -443,7 +500,7 @@ def groups_of(spec, state):
     whole step), so a row he did not look at this time keeps what he said about it before."""
     deck, again, out = spec.get('key') or state.get('deck'), bool(state.get('sent_before')), []
     day, settled = _day(state.get('submitted')), settled_ids(spec, state)
-    steps = _as_he_saw_it(spec, state)
+    steps, sure = _as_he_saw_it(spec, state)
     pages = {st['id']: st.get('page') for st in steps if is_page(st)}
 
     def put(key, entries, rows=None, replaces=True):
@@ -455,6 +512,8 @@ def groups_of(spec, state):
             continue
         key = f'{deck}#{st["id"]}'
         entries = _step_entries(st, a, key, spec['_base'])
+        if not sure:
+            entries = [{**e, 'notes': [UNSURE] if e['notes'] else []} for e in entries]
         rows = sorted({r for e in entries if '/' in e['source'] for r in e['source'].partition('/')[2].split('+')}) if st.get('calls') else None
         put(key, entries, rows)
     # WHY a comment replaces only when he re-sends the same build: a comment in a new round is about something else.
@@ -466,8 +525,15 @@ def groups_of(spec, state):
     return {'again': again, 'groups': out}
 
 
+def _same_text(a, b, row=None):
+    """Is the deck's text under two entries (or under one row of both) the same? An entry without any cannot differ: it was filed before
+    text was copied, or by hand."""
+    x, y = ([n for n in e.get('notes') or [] for m in [COPIED_RE.match(n)] if m and row in (None, m[1])] for e in (a, b))
+    return not x or not y or x == y
+
+
 def _same(a, b):
-    return all(a[k] == b[k] for k in ('source', 'plain', 'words'))
+    return all(a[k] == b[k] for k in ('source', 'plain', 'words')) and _same_text(a, b)
 
 
 def place(book, batch):
@@ -486,13 +552,13 @@ def place(book, batch):
             ticks = tick_rows(n)
             if ticks:
                 for r, t in list(ticks.items()):
-                    e = next((e for e in now if tick_rows(e).get(r) == t), None)
+                    e = next((e for e in now if tick_rows(e).get(r) == t and _same_text(e, n, r)), None)
                     if e:
                         held[r] = e['id']
-                    if e or (any(tick_rows(h).get(r) == t for h in old) and not any(r in e['source'].partition('/')[2].split('+') for e in now)):
+                    if e or (any(tick_rows(h).get(r) == t and _same_text(h, n, r) for h in old) and not any(r in e['source'].partition('/')[2].split('+') for e in now)):
                         ticks.pop(r)
                 if ticks:
-                    new.append({**n, **_ticks(g['key'], n['plain'].partition(HEAD)[0], ticks)})
+                    new.append(_only(n, ticks))
                 continue
             e = next((e for e in now if e['id'] not in kept and _same(e, n)), None)
             if e:
@@ -585,14 +651,16 @@ def _in_a_result(o, blocks):
                 if not note:
                     continue
                 a = ''
-            left = a   # several picks arrive as "label, label", and a label may hold a comma
+            left, picked = a, []   # several picks arrive as "label, label", and a label may hold a comma
             for label in sorted((str(x.get('label')) for x in q.get('options') or [] if isinstance(x, dict)), key=len, reverse=True):
                 if a == label or q.get('multiSelect'):
-                    left = re.sub(rf'(^|, ){re.escape(label)}(?=, |$)', '', left, count=1)
+                    left, found = re.subn(rf'(^|, ){re.escape(label)}(?=, |$)', '', left, count=1)
+                    picked += [label] * found
             typed = a if left.strip(', ') else None
             said = 'He wrote his own answer.' if typed else 'He picked: ' + one_line(a) if a else 'He left a note.'
             words = '\n\n'.join(t for t in (typed, note) if t) or None
-            asked.append({'words': words, 'plain': _join(q['question'], said) + ('' if words else ' (picked)')})
+            options = [{**x, 'id': str(x.get('label'))} for x in q.get('options') or [] if isinstance(x, dict)]
+            asked.append({'words': words, 'plain': _join(q['question'], said) + ('' if words else ' (picked)'), 'notes': [] if words else _copied(_option_text({'options': options}, picked))})
         if isinstance(r.get('response'), str) and r['response'].strip():
             asked.append({'words': r['response'], 'plain': _join('Below the questions in a pop-up', 'He wrote this.')})
         return [{'id': o['uuid'] + (f'/{n}' if len(asked) > 1 else ''), 'text': m['plain'] + ('\n' + m['words'] if m['words'] else ''), **m} for n, m in enumerate(asked, 1)]
@@ -812,6 +880,7 @@ def _file(book, a):
              'plain': f'Said in chat, about: {one_line(a.about)}' if one_line(a.about) else 'Said in chat.'}
         if m.get('plain'):
             e['plain'] = _join(a.about, one_line(m['plain'])) if one_line(a.about) else one_line(m['plain'])
+            e['notes'] = m.get('notes') or []
         twin = next((x for x in [*book.entries().values(), *book.history()] if x['source'] == e['source'] and x['words'] == words), None)
         if twin:
             raise DecisionsError(f'those words are already filed as {twin["id"]}')
