@@ -400,7 +400,12 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
         // `escapeStepsBack` (small-fixes-1): a step INSIDE a popup that owns Escape and its own ✕ —
         // the add-a-backup wizard inside Backup & sync — goes back to the popup's main view, so
         // every layer stays open. Checked as exactly that, not skipped.
-        if (screen.escapeStepsBack) {
+        // `escapeAsks`: a window with unsaved changes answers Escape with a question, so ONE layer is
+        // added on top and every layer that was open stays.
+        if (screen.escapeAsks) {
+          const asked = afterLs.length === beforeLs.length + 1 && beforeLs.every((l, i) => l.uid === afterLs[i + 1].uid);
+          if (!asked) throw new Error(`Escape should ask before closing ${before[0]} and leave every layer open (${screen.escapeAsks}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
+        } else if (screen.escapeStepsBack) {
           const kept = afterLs.length === beforeLs.length && afterLs.every((l, i) => l.uid === beforeLs[i].uid);
           if (!kept) throw new Error(`Escape should step back inside ${before[0]} and leave every layer open (${screen.escapeStepsBack}); open before: ${before.join(' › ')} — after: ${after.join(' › ') || 'nothing'}`);
         } else {

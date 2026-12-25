@@ -218,6 +218,8 @@ not a pass, and not proof the code is fine. On a quiet computer the same timeout
 
 `shoot --check` also presses Escape once on every screen with something open and fails unless
 exactly the top layer closed — or, for a screen whose entry sets `escapeStepsBack: '<why>'` (a step
-inside a popup that owns its own ✕ and Escape, like the add-a-backup wizard), unless every layer stayed open.
+inside a popup that owns its own ✕ and Escape, like the add-a-backup wizard), unless every layer stayed open. A screen
+whose entry sets `escapeAsks: '<why>'` (a window with unsaved changes that asks before closing) passes when one
+layer was added and every other stayed open.
 
 Spec: `docs/archive/specs/2026-09-24-shoot-and-explore.md`. Tests: `node --test scripts/shoot/tests/*.test.mjs`.

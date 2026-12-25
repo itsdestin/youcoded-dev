@@ -4,7 +4,7 @@
  "out": "local-engine-settings.html",
  "grows": true,
  "tag": "feature",
- "stage": "before",
+ "stage": "after",
  "steps": [
   {
    "id": "P-1",
@@ -1245,6 +1245,599 @@
      "id": "t-phone",
      "call": "Open a model's settings from your phone while it manages this computer",
      "why": "I can photograph a phone-sized window, not hold your phone.",
+     "result": "todo"
+    }
+   ]
+  },
+  {
+   "id": "P-13",
+   "page": "What you asked for, and what you got",
+   "intro": "The same rows as before the build, now saying what exists. Tick what is right; use the pencil to change it.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-1",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "z-controls",
+     "call": "Eighteen engine settings have a real control",
+     "why": "Eight for every model, ten per model. Extra engine flags is still the last row for anything else.",
+     "from": "W-1/a-controls"
+    },
+    {
+     "id": "z-simple",
+     "call": "Engine settings opens on three everyday rows; the rest is under Advanced",
+     "why": "Advanced opens by itself when something inside it is off its default, so nothing is changed out of sight.",
+     "from": "W-1/a-simple"
+    },
+    {
+     "id": "z-notice",
+     "call": "Every row says what you would notice and what it costs",
+     "why": "One line under each title and an (i) with the fuller story.",
+     "from": "W-1/a-notice"
+    },
+    {
+     "id": "z-wins",
+     "call": "A model's own setting wins, and an untouched row shows the value it follows",
+     "why": "The windows are titled Every model and the model's name. Context length reads 'Same as every model (64k)' until you set it.",
+     "from": "W-1/a-wins"
+    },
+    {
+     "id": "z-mark",
+     "call": "A setting off its default has a dot and a reset arrow; Reset all is the last row",
+     "why": "The dot means 'differs from the default'. The bar's count means 'not applied yet'. The two numbers can differ.",
+     "from": "W-1/a-mark",
+     "visual": true,
+     "picture": "pictures/built-model-settings-waiting.png",
+     "shows": "built"
+    },
+    {
+     "id": "z-apply",
+     "call": "Changes wait in the filled bar, which says what Apply will do",
+     "why": "'Apply reloads Qwen3.5-9B', 'Apply restarts the engine' or 'Apply reloads the models in use'. No row moves when it appears.",
+     "from": "W-1/a-apply"
+    },
+    {
+     "id": "z-checked",
+     "call": "No value is saved until this computer's engine has accepted it",
+     "why": "Proven on a real engine in a separate test copy: a wrong option was refused in the engine's words and both settings files were byte-for-byte unchanged.",
+     "from": "W-1/a-checked"
+    },
+    {
+     "id": "z-undo",
+     "call": "A model that stops loading after a change names the change, quotes the engine and offers Undo",
+     "why": "Proven on a real engine: a bad change stopped the model loading, Undo brought it back and the box cleared.",
+     "from": "W-1/a-undo",
+     "visual": true,
+     "picture": "pictures/built-model-settings-failed.png",
+     "shows": "built"
+    },
+    {
+     "id": "z-speed",
+     "call": "Test speed on each model keeps the result from before your last change",
+     "why": "Reading and writing speed, side by side. The memory figure is the one part that changed; see the next page.",
+     "from": "W-1/a-speed"
+    },
+    {
+     "id": "z-lab",
+     "call": "The fuller testing space stays its own later piece of work",
+     "why": "Work item 391, untouched by this build apart from two follow-ups noted on it.",
+     "from": "W-1/a-lab"
+    },
+    {
+     "id": "z-presets",
+     "call": "No presets; starting values were reviewed",
+     "why": "The five smaller models now start from their maker's reply values, listed on the Choices page.",
+     "from": "W-1/a-presets"
+    },
+    {
+     "id": "z-sent",
+     "call": "Reply length and thinking have no engine setting; the five reply settings do",
+     "why": "Confirmed again on the real engine: the five values set here were the ones the engine reported using.",
+     "from": "W-1/a-sent"
+    },
+    {
+     "id": "z-phone",
+     "call": "A phone managing a computer gets these windows, named for that computer",
+     "why": "Built and photographed at phone size. Not tried on a real phone; that is in the last list.",
+     "from": "W-1/a-phone"
+    }
+   ]
+  },
+  {
+   "id": "P-14",
+   "page": "Every screen that changed",
+   "intro": "Pictures of the real screens, taken from the finished code with practice values.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-2",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "y-card",
+     "call": "The engine card",
+     "why": "Keeps status and the recommended build, and gains an Engine settings row.",
+     "visual": true,
+     "picture": "pictures/built-local-card.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-engine",
+     "call": "Engine settings, one change waiting",
+     "why": "Three dots: three values are off their defaults. One change is not applied yet.",
+     "visual": true,
+     "picture": "pictures/built-engine-settings-waiting.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-engine-idle",
+     "call": "Engine settings, nothing changed",
+     "why": "Advanced shut, no bar.",
+     "visual": true,
+     "picture": "pictures/built-engine-settings.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-model",
+     "call": "A model's settings, one change waiting",
+     "why": "Test speed is off until the change is applied or discarded.",
+     "visual": true,
+     "picture": "pictures/built-model-settings-waiting.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-idle",
+     "call": "A model's settings, nothing changed",
+     "why": "No bar until something changes.",
+     "visual": true,
+     "picture": "pictures/built-model-settings.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-failed",
+     "call": "A model that stopped loading after a change",
+     "why": "The engine's own words, and one button to undo.",
+     "visual": true,
+     "picture": "pictures/built-model-settings-failed.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-speed",
+     "call": "After a speed test",
+     "why": "The result has its own box under the button.",
+     "visual": true,
+     "picture": "pictures/built-model-settings-speed.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-refused",
+     "call": "A change the engine refused",
+     "why": "Nothing was saved, and the change is still there to fix. The red line here is the practice app's stand-in for the engine's words.",
+     "visual": true,
+     "picture": "pictures/built-model-settings-refused.png",
+     "shows": "built"
+    },
+    {
+     "id": "y-phone",
+     "call": "At phone size",
+     "why": "Lists and the slider take a full line; switches stay beside the words.",
+     "visual": true,
+     "picture": "pictures/built-model-settings-phone.png",
+     "shows": "built"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "P-15",
+   "page": "What changed while building",
+   "intro": "Where the build differs from the plan you approved, and why. Tick a row to accept it or use the pencil to change it.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-3",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "x-phone-list",
+     "call": "A phone may use the four new behind-the-scenes calls; this needs your explicit yes",
+     "why": "The facts the windows show, Test speed and Undo. A phone could already save these settings, so I added them to the allowed list on the same footing.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-compress",
+     "call": "Compression offers Off and Half only; Both is never offered",
+     "why": "The engine decides whether Both works at the moment each model loads, so the app cannot know beforehand, and a wrong guess stops the model loading.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-check",
+     "call": "The check before saving tries your changed part on the real engine, not the whole file",
+     "why": "The engine refuses unknown options and bad start-up values, but accepts some nonsense values. The app's own limits cover the reply numbers and context length.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-noanswer",
+     "call": "If the engine does not answer the check within 15 seconds, nothing is saved",
+     "why": "The bar says the engine did not answer and nothing was changed. The plan did not say what happens then.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-numbers",
+     "call": "A wrong number turns red and holds Apply, where the plan said it could not be typed",
+     "why": "Blocking keys also blocked half-typed numbers such as '0.'. The row now says the allowed range and Apply stays off until it is fixed.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-undo",
+     "call": "Undo puts back everything changed since the model last loaded",
+     "why": "The real-engine run showed that undoing only the newest change could hide a still-broken model. The model reloads on its next message.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-memory",
+     "call": "Test speed shows memory only for a model running on the processor",
+     "why": "On a graphics chip the reading was plainly wrong, 0.2 GB for a 31 GB model. No figure is shown there.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-warm",
+     "call": "Test speed runs the task twice and times the second run",
+     "why": "The first run after loading read five times slower than the second with nothing changed, which would have made any comparison meaningless.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-tokens",
+     "call": "Speeds are shown in the engine's own unit, not words",
+     "why": "The engine counts word-pieces, each roughly three quarters of a word. Converting would add a guess. The label on screen is yours to change in the wording pass.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-ctx-memory",
+     "call": "A model's context list shows memory per choice; the every-model list does not",
+     "why": "The figure comes from each model's own file, so there is no single honest number for every model.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-ctx-cap",
+     "call": "A context length above what the model was built for is refused",
+     "why": "The engine quietly lowered it before, so the setting and the truth disagreed.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-flags",
+     "call": "Reply values typed as flags moved into their controls; five other options stay allowed in the flags box",
+     "why": "Batch sizes, chats at once, threads and graphics chip work per model and have no per-model control, so removing them would have taken a working setting away.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-guessoff",
+     "call": "How far to guess ahead is greyed while Guess ahead is off for every model",
+     "why": "It would reload the model and change nothing.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-idle",
+     "call": "The engine shuts down ten minutes after the sleep time, never sooner than 25 minutes",
+     "why": "With a one-hour sleep time the old fixed 25 minutes would have shut the engine before models slept. With sleep set to Never it stays up.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-builds",
+     "call": "Progress and errors of switching engine build show inside the settings window",
+     "why": "The button moved into the window, so its messages moved with it.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x-rest",
+     "call": "Everything else was built as planned",
+     "why": "The two windows, the groups, the dot and arrow, the bar, the closing question and the phone layout.",
+     "built": "as planned"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "P-16",
+   "page": "Behind the scenes and choices",
+   "intro": "What happens with no screen, and the choices from the plan as they ended up.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-4",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "What happens when you press Apply",
+   "calls": [
+    {
+     "id": "q1",
+     "call": "Lists only offer values the engine takes; number boxes mark a wrong value in red",
+     "why": "Apply stays off until the number is fixed."
+    },
+    {
+     "id": "q2",
+     "call": "Apply tries your changed part on the real engine first",
+     "why": "A second or two. A refusal saves nothing and shows the engine's words."
+    },
+    {
+     "id": "q3",
+     "call": "Once accepted, the settings file is replaced in one step",
+     "why": "Never a half-written file. Two saves at once wait their turn."
+    },
+    {
+     "id": "q4",
+     "call": "The app waits for any reply in progress, then reloads or restarts",
+     "why": "Context length, sleep time and chunk size reload without a restart. The other every-model settings restart the engine."
+    },
+    {
+     "id": "q5",
+     "call": "The app remembers what changed since each model last loaded",
+     "why": "That is what the red box names and what Undo puts back."
+    },
+    {
+     "id": "q6",
+     "call": "Test speed loads the model, warms up, times one fixed task and stores the numbers on this computer",
+     "why": "Nothing is sent anywhere."
+    },
+    {
+     "id": "q7",
+     "call": "From a phone or browser, every step runs on the computer",
+     "why": "A refusal reaches the phone with the same words."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "Z-5",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Choices, as built",
+   "calls": [
+    {
+     "id": "v-replies",
+     "call": "Maker reply values now in force for five models",
+     "why": "Qwen3.5 2B: temperature 1.0, top-p 1.0, top-k 20. Qwen3.5 4B and 9B: 0.7, 0.8, 20. GPT-OSS 20B and 120B: temperature 1.0, top-p 1.0. From the makers' own pages.",
+     "more": {
+      "today": "Replies from these five models will read a little differently after the update, even for someone who never opens the settings.",
+      "change": "For Qwen I used the maker's values for ordinary replies, not the ones for thinking mode, because these files only think when asked. Qwen also suggests a presence penalty, which is not one of the five settings and is not applied.",
+      "why": "Sources: huggingface.co/Qwen/Qwen3.5-2B, /Qwen3.5-4B, /Qwen3.5-9B and the gpt-oss README on GitHub."
+     }
+    },
+    {
+     "id": "v-defaults",
+     "call": "Starting values are unchanged",
+     "why": "Context 64k, sleep after 15 minutes, Guess ahead on, threads Auto, chats at once Auto, compression Off."
+    },
+    {
+     "id": "v-ranges",
+     "call": "Number limits as planned",
+     "why": "Temperature 0 to 2, top-k 0 to 200, top-p and min-p 0 to 1, repeat penalty 1 to 2."
+    },
+    {
+     "id": "v-rows",
+     "call": "Rows that appear only where they apply",
+     "why": "Graphics chip with two or more chips; expert layers only on models built from experts; guess-ahead distance only on models with a guesser."
+    },
+    {
+     "id": "v-close",
+     "call": "Closing with changes waiting asks Apply, Discard or Keep editing",
+     "why": "A speed test never holds the window open; it finishes in the background."
+    },
+    {
+     "id": "v-busy",
+     "call": "While Apply checks, the bar says 'Checking with the engine…' and both buttons are off",
+     "why": "A refusal leaves your changes in place."
+    },
+    {
+     "id": "v-one",
+     "call": "One earlier speed result is kept per model",
+     "why": "After a settings change the old result is labelled 'Before your last change' until you test again."
+    }
+   ]
+  },
+  {
+   "id": "P-17",
+   "page": "Found in review",
+   "intro": "What the fresh reviewer and the real-engine run found, in plain words, and what was done. Tick a row to accept it.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-6",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "A fixed model could be blamed for an old failure",
+     "why": "Saving a fix kept the old error, so the box offered to undo the fix. Fixed: a save clears the old error."
+    },
+    {
+     "id": "f2",
+     "call": "An unplugged graphics chip could block every change",
+     "why": "Fixed: a chip that is no longer there is ignored, and the row says so."
+    },
+    {
+     "id": "f3",
+     "call": "Typing 250 in a 0 to 200 box could save 25",
+     "why": "Fixed and tested: a wrong number saves nothing and holds Apply."
+    },
+    {
+     "id": "f4",
+     "call": "Options already typed in the flags box could block later edits of that box",
+     "why": "Fixed: what is already there never blocks an edit."
+    },
+    {
+     "id": "f5",
+     "call": "Switching engine build showed its progress and errors behind the window",
+     "why": "Fixed: they show in the window."
+    },
+    {
+     "id": "f6",
+     "call": "The window could not be closed during a speed test",
+     "why": "Fixed."
+    },
+    {
+     "id": "f7",
+     "call": "An every-model change made during a speed test could show old numbers as 'Now'",
+     "why": "Fixed: the app compares when settings last changed."
+    },
+    {
+     "id": "f8",
+     "call": "Two saves at once could overwrite each other",
+     "why": "Fixed: saves wait their turn and re-read first."
+    },
+    {
+     "id": "f9",
+     "call": "Undo after two changes could leave the model broken with no way back",
+     "why": "Found on the real engine. Fixed and proven there."
+    },
+    {
+     "id": "f10",
+     "call": "The 'Nothing was changed' box stayed after Discard",
+     "why": "Fixed."
+    },
+    {
+     "id": "f11",
+     "call": "A save could go through when the engine never answered the check",
+     "why": "Fixed: no answer saves nothing."
+    },
+    {
+     "id": "f12",
+     "call": "Extra engine flags had a dot but no reset arrow",
+     "why": "Fixed."
+    },
+    {
+     "id": "f13",
+     "call": "The engine's own words were often lost for a bad option",
+     "why": "It said only 'failed to load'. Fixed: the engine's line about the option is shown."
+    },
+    {
+     "id": "f14",
+     "call": "The example in the flags box was an option this engine refuses",
+     "why": "Changed to one it accepts."
+    },
+    {
+     "id": "f15",
+     "call": "A missing add-on file was reported as the model file being unreadable",
+     "why": "Fixed: only a missing model file gets that sentence."
+    },
+    {
+     "id": "f16",
+     "call": "The speed result overlapped its button at phone size",
+     "why": "Found in the theme photographs. Fixed: it has its own box."
+    },
+    {
+     "id": "f17",
+     "call": "Three things in the drawings were missing from the built screens",
+     "why": "Memory per context choice, 'Every other model uses 64k', and two list widths. Found by the grader. Fixed."
+    },
+    {
+     "id": "f18",
+     "call": "Not fixed: a change made on another device can make a value you put back show as waiting again",
+     "why": "Rare, and pressing Discard clears it. Left as is."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "P-18",
+   "page": "Checks",
+   "intro": "Each check you left on, with its result.",
+   "stage": "after"
+  },
+  {
+   "id": "Z-7",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Checks I ran",
+   "calls": [
+    {
+     "id": "k-review",
+     "call": "A fresh reviewer read the finished change",
+     "why": "19 findings, five of them serious. All but one are fixed; each is a row on the previous page.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "k-trace",
+     "call": "Every row you approved is traced to what was built",
+     "why": "All 13 request rows have a row on the first After build page; none was dropped.",
+     "result": "pass"
+    },
+    {
+     "id": "k-grader",
+     "call": "A fresh grader compared the built screens with the pictures you picked",
+     "why": "Layout, order and grouping match. Three differences were fixed afterwards and are in Found in review.",
+     "result": "pass"
+    },
+    {
+     "id": "k-engine",
+     "call": "Every setting saved and loaded on a real engine, in a separate test copy",
+     "why": "Every setting reached the engine and it answered afterwards. Not testable there: guess-ahead distance and expert layers, which need models the test copy did not have.",
+     "result": "pass"
+    },
+    {
+     "id": "k-themes",
+     "call": "Every screen photographed in every theme, at computer and phone size",
+     "why": "280 pictures, none failed. One phone-size fault was found and fixed.",
+     "result": "pass",
+     "visual": true,
+     "picture": "pictures/proof-themes-phone.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "k-final",
+     "call": "The full test run",
+     "why": "Running as this deck is built; the result is in chat.",
+     "result": "unclear"
+    },
+    {
+     "id": "k-gate",
+     "call": "The done gate",
+     "why": "It needs your submitted answers, so it runs right after you submit.",
+     "result": "unclear"
+    }
+   ]
+  },
+  {
+   "id": "Z-8",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "t-feel",
+     "call": "Change two settings on a model you use, press Apply, and see whether the wait feels acceptable",
+     "why": "Only you can judge the pause on your real models.",
+     "result": "todo"
+    },
+    {
+     "id": "t-speed",
+     "call": "Run Test speed, change How far to guess ahead, apply, and run it again",
+     "why": "The two lines should make it obvious which was faster.",
+     "result": "todo"
+    },
+    {
+     "id": "t-phone",
+     "call": "Open a model's settings from your phone while it manages this computer",
+     "why": "I photographed a phone-sized window; I cannot hold your phone.",
      "result": "todo"
     }
    ]
