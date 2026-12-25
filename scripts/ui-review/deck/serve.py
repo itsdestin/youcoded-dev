@@ -25,7 +25,7 @@ import time
 
 from .grows import settled_ids
 from .live import has_live
-from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, row_of_pic, row_states, tickable, workspace_root
+from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, listed_row_of_pic, row_states, tickable, workspace_root
 
 # WHY not workspace_root() (2026-09-26): that is where the SUB-REPO checkouts are cloned once
 # (youcoded/, wecoded-themes/) and shared across every worktree — it is NOT where this deck
@@ -150,10 +150,24 @@ def save_state(apath, state, submit=False, served_build=None, log=None):
     return 200, {'ok': True}
 
 
+def is_blank(a):
+    """True for a step he only passed over: no choice, no words, no marks (page.js `isBlank`)."""
+    return not a or (isinstance(a, dict) and (a.get('v') or 'skip') == 'skip' and not set(a) - {'v', 'seconds', 'theme', 'zoom', 't'})
+
+
+def _left_as_answered(sid, saved, incoming):
+    """True when he pressed "Leave as answered" on this topic after the file last had it reopened."""
+    def at(state, key):
+        v = (state.get(key) or {}).get(sid)
+        return v if isinstance(v, (int, float)) else 0
+    return at(incoming, 'left') > at(saved, 'reopenedAt')
+
+
 def dropped_answers(apath, incoming):
     """Step ids whose saved answer the incoming state would erase — the reason a write is refused.
-    A step counts as answered when its entry is non-empty; an empty file, a missing file, or a
-    file for a different deck never blocks anything."""
+    A blank entry, or a topic he has since left as answered, is not a loss: the page drops both
+    on reload, so refusing would block every later save. An empty file, a missing file, or a file
+    for a different deck never blocks anything."""
     try:
         with open(apath) as f:
             saved = json.load(f)
@@ -161,7 +175,7 @@ def dropped_answers(apath, incoming):
         return []
     if not isinstance(saved, dict) or saved.get('deck') != (incoming or {}).get('deck'):
         return []
-    have = {k for k, v in (saved.get('answers') or {}).items() if v}
+    have = {k for k, v in (saved.get('answers') or {}).items() if not is_blank(v) and not _left_as_answered(k, saved, incoming)}
     keep = {k for k, v in ((incoming or {}).get('answers') or {}).items() if v}
     return sorted(have - keep)
 
@@ -245,7 +259,7 @@ def extras(a, st=None):
             out.append(f'\n    reword {k} — "{(t or "").strip()}"')
     # WHY the row's own words (round 13): an area on a row's picture is that row's comment, so the line says which row.
     for i, m in enumerate(a.get('marks') or []):
-        row = row_of_pic(st, m.get('pic'))
+        row = listed_row_of_pic(st, m.get('pic'))
         pic = f'{m.get("pic")} ("{row.get("call", "")}")' if row else m.get('pic')
         out.append(f'\n    area {i + 1} on {pic} (left {m.get("x")}%, top {m.get("y")}%, '
                    f'{m.get("w")}% wide, {m.get("h")}% tall) — "{(m.get("text") or "").strip()}"')
@@ -288,7 +302,11 @@ def summary(spec, state):
         if st.get('id') in settled:
             continue
         if st.get('context'):
-            continue   # a background-only list asks nothing either (review 2026-11-10): never counted, never a line
+            # It asks nothing, so it is never counted; areas he drew on its pictures still print.
+            a = (state.get('answers') or {}).get(st['id']) or {}
+            if a.get('marks'):
+                lines.append(f'{st["id"]} comments' + extras(a, st))
+            continue
         a = (state.get('answers') or {}).get(st['id']) or {}
         v = a.get('v') or 'skip'
         counts[v] = counts.get(v, 0) + 1

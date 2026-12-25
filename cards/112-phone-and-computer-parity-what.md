@@ -15,9 +15,9 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891)
-Next: Office editing from a phone (read session/polish-campaign's Office and file-save changes first), then the assistant's browser, then voice (needs #115)
-Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
+Done: Office on a phone: real version on session/112-office-on-phone (draft PR 893, on top of session/polish-campaign). Independent review clean. Word typed, held and saved in real Android Chrome on a simulated phone.
+Next: Office on a phone is built and passing on session/112-office-on-phone (draft PR youcoded#893, sits on session/polish-campaign; add-on v0.1.47 released): fresh review, then merge on Destin's word. Then the assistant's browser, then voice (needs #115)
+Blocked: Nothing. Real iPhone check owed: PowerPoint, hold a word on a slide and drag the handles (simulated iPhones sometimes stop redrawing just after a fresh start, older than this work). Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 

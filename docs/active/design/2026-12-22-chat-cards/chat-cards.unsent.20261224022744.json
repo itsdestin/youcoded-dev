@@ -1,0 +1,148 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-24T02:27:04.156Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "A-late": {
+   "ok": {
+    "popup": true,
+    "plan": true,
+    "path": true,
+    "hire": true
+   },
+   "t": 1798079224192
+  },
+  "A-steps": {
+   "ok": {
+    "read": true
+   },
+   "t": 1798079224192
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798079224192
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798079224192
+  }
+ },
+ "built": {
+  "at": "2026-12-24T02:27:03Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "72f1033dce8006ec4e41ef2b3edc5b4a5ca66a6f",
+  "spec_sha256": "36a93c4fa8a622b7938bc2c2030ec5e004ed48d7d0a2dd6dbfe43bb6af1829e4",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-late",
+   "A-late-wren",
+   "A-line",
+   "A-titles",
+   "A-check",
+   "A-stop",
+   "A-long",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left",
+   "A-w-long",
+   "A-w-check",
+   "A-w-blocked",
+   "A-w-trust",
+   "A-w-colors"
+  ]
+ },
+ "carried": {
+  "A-late": [
+   "popup",
+   "plan",
+   "path",
+   "hire"
+  ],
+  "A-steps": [
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

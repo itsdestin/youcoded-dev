@@ -1,0 +1,67 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T10:35:33.310Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "L-last": {
+   "ok": {
+    "outside": true,
+    "password": true
+   },
+   "t": 1798022133403
+  }
+ },
+ "built": {
+  "at": "2026-12-23T10:35:31Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "fa0a25dd13bae29347dc6904ee6dd927b96568e7",
+  "spec_sha256": "2458ef092457f466b8d4f3ff0db14cce329e643bfd621073cfe3401d92d0a8c9",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest"
+  ]
+ },
+ "carried": {
+  "L-last": [
+   "outside",
+   "password"
+  ]
+ }
+}

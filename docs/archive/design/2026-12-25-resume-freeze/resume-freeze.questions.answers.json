@@ -1,0 +1,54 @@
+{
+ "deck": "resume-freeze-questions",
+ "started": "2026-12-25T08:45:39.349Z",
+ "submitted": "2026-12-25T08:48:45Z",
+ "cur": 3,
+ "answers": {
+  "B-1": {
+   "v": "skip",
+   "seconds": 19,
+   "theme": "youcoded",
+   "t": 1798188375941
+  },
+  "B-2": {
+   "v": "skip",
+   "seconds": 19,
+   "theme": "youcoded",
+   "t": 1798188375941
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "on-touch",
+   "t": 1798188414313,
+   "seconds": 38,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "note": "some of this may already be underway (there are many sessions currently working in parallel). please check to see if anything overlaps or provides guidacnce, then come back if not",
+   "t": 1798188501828,
+   "v": "other",
+   "seconds": 58,
+   "theme": "youcoded"
+  },
+  "L-1": {
+   "ok": {
+    "n1": true,
+    "n2": true,
+    "n3": true,
+    "n4": true,
+    "n5": true
+   },
+   "t": 1798188523533,
+   "v": "yes",
+   "seconds": 51,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T08:32:47Z",
+  "branch": "session/resume-freeze",
+  "commit": "d64352453179858173633f030dc8ffd01e571c7c",
+  "spec_sha256": "df83a2383eb02f2a88225f94db20751a25b399e515d543e622a0eafa16b33286",
+  "spec_dirty": true
+ }
+}

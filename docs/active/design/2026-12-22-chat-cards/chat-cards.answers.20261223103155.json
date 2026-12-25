@@ -1,0 +1,96 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T10:25:34.807Z",
+ "submitted": "2026-12-23T10:31:55Z",
+ "cur": 1,
+ "answers": {
+  "L-output": {
+   "ok": {
+    "phone": true,
+    "open": true
+   },
+   "t": 1798021914569,
+   "marks": [
+    {
+     "pic": "row closed",
+     "x": 4.2,
+     "y": 74.1,
+     "w": 15.6,
+     "h": 4.9,
+     "text": "maybe \"# 48 lines of output ^\""
+    }
+   ],
+   "v": "other",
+   "seconds": 14,
+   "theme": "youcoded"
+  },
+  "D-icon": {
+   "v": "pick",
+   "pick": "triangle",
+   "t": 1798021904343,
+   "seconds": 33,
+   "theme": "youcoded"
+  },
+  "L-last": {
+   "ok": {
+    "outside": true,
+    "password": true,
+    "comments": true,
+    "limit": true
+   },
+   "t": 1798021904343,
+   "changes": {
+    "confirm": "i dont want two separate lines of copy. the buttons should always be directly below the command line with no copy in between. copy should be merged below the header. also don't like how colors of buttons flip flop sides",
+    "loop": "\"The assistant appears to have repeated itself and may be stuck in a loop.",
+    "site": "seems like we're being a little inconsistent about whether text/copy is inside the box or outside. want to evaluate that and see whether were beign consistent or if differences make sense"
+   },
+   "v": "other",
+   "seconds": 33,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T10:13:59Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "58a6a274fefdc830547edcb05b80b41b2eee1071",
+  "spec_sha256": "a6421802ddbf8b9cc966fdcbb9213c454d0b840c7e5b2fa02132e10c824d6027",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest"
+  ]
+ }
+}

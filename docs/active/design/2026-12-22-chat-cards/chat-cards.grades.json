@@ -1,0 +1,151 @@
+{
+  "W-ask/layout": {
+    "verdict": "built differently",
+    "what": "Title, explanation, box, buttons order is as drawn. The file-change box differs from the drawings: no line numbers, no unchanged lines around the change, no '+1 −1' count, and a thin border with red/green edge bars. File cards are titled 'Change Header.tsx?' rather than a sentence such as 'Change the page title?'.",
+    "why": "AskChange passes placeUnknown for Edit because the position in the file is unknown; no reason found for the missing count or context lines.",
+    "proof": "scratch/shoot/grader/chat#edit-choices/youcoded.png; scratch/shoot/grader/chat#ask-outside/youcoded.png; youcoded/desktop/src/renderer/components/ask-card/AskChange.tsx:48; real Claude Code /tmp/claude-1000/s/108646015606/scratchpad/dev5a.png"
+  },
+  "W-ask/colors": {
+    "verdict": "built differently",
+    "what": "Pale green, red and blue in fixed places, and a menu only when there is more than one kind: built. The menu's contents differ from the approved drawing: drawing shows two short entries each with the command in code ('Always, this command / npm run build', 'Always, any project script / npm run …'); built shows 'This exact command' and 'Each part on its own' with paragraphs of explanation.",
+    "why": "Reason not found. The entries carry the engine's own limit sentences (always-choices.ts).",
+    "proof": "scratch/shoot/grader/chat#grant-chain/youcoded.png; scratch/shoot/grader/chat#grant-chain-risky/youcoded.png; youcoded/desktop/src/renderer/components/tool-card/PermissionAsk.tsx (menu items)"
+  },
+  "W-ask/one": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#ask-count/youcoded.png ('1 of 3'); youcoded/desktop/src/renderer/components/ask-card/AskSlot.tsx; tests/ask-queue.test.tsx — in a run of 5 files: Tests 69 passed (69)"
+  },
+  "W-ask/danger": {
+    "verdict": "built",
+    "proof": "Red tint and triangle: scratch/shoot/grader/chat#delete-ask/youcoded.png, ask-secret, ask-outside, ask-password; youcoded/desktop/src/renderer/components/ask-card/danger.ts; main/ask-risk.ts for Claude Code. Limit (follows the existing list, see W-behind/mark): Linux 'mkfs.ext4', 'git clean -fd' and 'git checkout -- .' are not marked red (checked by calling dangerClause/askRisk); 'format' and 'git reset --hard' are."
+  },
+  "W-ask/confirm": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#push-choices/youcoded.png (Always allow blue left, Just this once green right); real app /tmp/claude-1000/s/108646015606/scratchpad/n234.png. Always allow is narrower than Just this once (equal in the drawing)."
+  },
+  "W-ask/loop": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/ask-card/tool-words.tsx:152-159 puts the repeated command in the box; main/harness/harness-session.ts:2228 sends it. The practice screen chat#ask-loop sends no step, so its picture has NO box (scratch/shoot/grader/chat#ask-loop/youcoded.png): not proven by picture."
+  },
+  "W-ask/money": {
+    "verdict": "built differently",
+    "what": "'Made by' is a filled dropdown pill that repeats the price ('Nano Banana 2.1, from Google · about $0.03'); the drawing shows plain text with a small chevron. Rows, buttons and the limit card otherwise match.",
+    "why": "Reason not found (appears to reuse the app's dropdown).",
+    "proof": "scratch/shoot/grader/chat#media-ask-approve/youcoded.png; scratch/shoot/grader/chat#media-ask-limit/youcoded.png"
+  },
+  "W-ask/hand": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#ask-hire/youcoded.png (Task / Can / Can't in one panel, buttons across the bottom). It also has a 'Runs on' row and an Always allow button that the drawing does not."
+  },
+  "W-ask/plan": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#plan-native/youcoded.png; youcoded/desktop/src/renderer/components/PlanApprovalCard.tsx:36-38 (scrolls inside the white box, scroll-mask fade, ask-card.css:79 max-height 300px) and :130-137 (Claude Code's Yes opens its choices); tests/native-plan-card.test.tsx — passed. Scrolling and fade are proven by code only: no practice screen has a long plan, and Claude Code's Yes menu was not pictured."
+  },
+  "W-steps/closed": {
+    "verdict": "built",
+    "proof": "utils/tool-group-summary.ts:352 (only change: an optional leading 'reasoned'); scratch/shoot/grader/chat#steps-open/youcoded.png"
+  },
+  "W-steps/rows": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#steps-open/youcoded.png; styles/ask-card.css:54 (max-height 330px); tests/step-list.test.tsx — in a run of 3 files: Tests 22 passed (22)"
+  },
+  "W-steps/command": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#steps-command/youcoded.png (numbered lines, output as the last line, error tinted); Failed label only when closed: scratch/shoot/grader/chat#steps-open/youcoded.png"
+  },
+  "W-steps/reason": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#steps-open/youcoded.png ('Reasoning' step); youcoded/desktop/src/renderer/components/tool-card/StepList.tsx ReasoningRow; no 'Show reasoning' line left in components; a reply with reasoning only shows the words directly under 'Reasoned' (scratch/shoot/grader/chat#steps-reasoned/youcoded.png)"
+  },
+  "W-steps/spinner": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#steps-working/youcoded.png (braille spinner, '17s' label); youcoded/desktop/src/renderer/components/tool-card/StepList.tsx imports BrailleSpinner"
+  },
+  "W-steps/denied": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#steps-denied/youcoded.png (red 'Permission denied', command, what you wrote); tests/tool-card-declined.test.tsx — in a run of 3 files: Tests 10 passed (10)"
+  },
+  "W-steps/read": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/tool-card/step-words.tsx commandWords; shared/command-title.ts; tests/command-title.test.ts — Tests 34 passed (34); scratch/shoot/grader/chat#steps-open/youcoded.png"
+  },
+  "W-quest/form": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#questions-cc/youcoded.png, scratch/shoot/grader/chat#questions-native/youcoded.png; real Claude Code dev8c.png (Back, box, '2 of 2', Send on one line). Back is an arrow (drawing: chevron) and there is a × at the top right."
+  },
+  "W-quest/startup": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#theme-cc/youcoded.png (two previews, More, Continue); youcoded/desktop/src/renderer/components/PromptCard.tsx"
+  },
+  "W-quest/trust": {
+    "verdict": "built",
+    "proof": "scratch/shoot/grader/chat#trust-cc/youcoded.png; real Claude Code dev1.png"
+  },
+  "W-quest/signin": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/PromptCard.tsx (three tiles when wide; list with tapered lines when narrow) and SIGN_IN words ~line 90; tests/prompt-card.test.tsx passed. Code only: no practice screen shows Claude Code's sign-in menu (the signin-expired screens are the reply notice), so it was not compared with the drawing."
+  },
+  "W-behind/safe": {
+    "verdict": "built",
+    "proof": "Chat-card commits change no permission decision: main/harness/permission-broker.ts and ipc/permissions.ts add only the note with a No; main/ask-risk.ts is display only"
+  },
+  "W-behind/name": {
+    "verdict": "built",
+    "proof": "shared/command-title.ts is local string matching; no network call"
+  },
+  "W-behind/whole": {
+    "verdict": "built",
+    "proof": "shared/command-lines.ts; tests/command-title.test.ts 34 passed (tangled text shown whole, nothing lost); tests/card-shows-whole-request.test.tsx — Tests 16 passed (16)"
+  },
+  "W-behind/mark": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/ask-card/danger.ts uses dangerClause/deny list; main/ask-risk.ts uses the engine's judge"
+  },
+  "W-behind/answer": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/tool-card/PermissionAsk.tsx send() uses respondToPermission as before; website line 'Yes covers this website for the rest of this chat.'"
+  },
+  "W-choices/base": {
+    "verdict": "built",
+    "proof": "git merge-base --is-ancestor session/polish-campaign HEAD = true"
+  },
+  "W-choices/no": {
+    "verdict": "built differently",
+    "what": "Ordinary permission cards open the box (Back / Say no). Browser-request cards, picture/video/sound cards and Antigravity requests still answer No in one press, with no box.",
+    "why": "Those cards use their own answer route with nowhere to put a note: PermissionAsk.tsx hasNote = !custom && !noNote && not 'agy:'.",
+    "proof": "youcoded/desktop/src/renderer/components/tool-card/PermissionAsk.tsx (hasNote); scratch/shoot/grader/chat#ask-no/youcoded.png; real app dev5a.png"
+  },
+  "W-choices/always": {
+    "verdict": "not built",
+    "what": "The 'Allow edits in this chat' button does not exist. Claude Code file-change cards show only No and Yes. (The first sentence, listing only what can be remembered, is built.) The approved one-of-three drawing also shows this button.",
+    "proof": "rg 'Allow edits' in src/renderer finds no button; shared/cc-permission-updates.ts rememberableUpdates drops Claude Code's mode switch, so no choice is offered; real Claude Code /tmp/claude-1000/s/108646015606/scratchpad/dev3.png (No/Yes only)"
+  },
+  "W-choices/names": {
+    "verdict": "built",
+    "proof": "No 'Run it', 'Approve', 'Deny' or 'Decline' left on permission cards (searched components; hits are social/games only). Spending-limit card says Stop / Raise limit and continue; the second ask says Just this once."
+  },
+  "W-choices/others": {
+    "verdict": "built",
+    "proof": "Same AskFrame layout: browser (scratch/shoot/grader/chat#browser-site/youcoded.png), Codex/OpenCode asks (scratch/shoot/grader/chat#linked-agents-step/youcoded.png), 'Draft this automation?' (ask-card/tool-words.tsx:45), rarer startup menus (PromptCard.tsx)"
+  },
+  "W-choices/notices": {
+    "verdict": "built",
+    "proof": "No chat-card commit changes notice or error cards; differences in error-card-copy.ts / notice-words.ts come from the merged polish work"
+  },
+  "W-choices/height": {
+    "verdict": "built",
+    "proof": "ask-card.css:54; StepList.tsx follow logic; tests/step-list.test.tsx 'follows the newest step while working' and 'stops following when the reader scrolls up' passed"
+  },
+  "W-choices/phone": {
+    "verdict": "built",
+    "proof": "styles/ask-card.css:27-29, 70-71 (wraps; the long button takes its own full line, No and Yes stay paired). The phone pictures taken all fit on one line, so stacking is proven by CSS only."
+  },
+  "W-choices/raw": {
+    "verdict": "built",
+    "proof": "youcoded/desktop/src/renderer/components/tool-views/NamedFields.tsx (named values, original under Details); scratch/shoot/grader/chat#steps-service/youcoded.png, steps-service-phone"
+  },
+  "W-choices/old": {
+    "verdict": "built",
+    "proof": "Cards are drawn from the stored tool call at render; no chat-card commit rewrites saved chats"
+  }
+}

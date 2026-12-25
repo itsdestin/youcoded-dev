@@ -1,0 +1,100 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T05:15:13.011Z",
+ "submitted": "2026-12-23T05:25:14Z",
+ "cur": 1,
+ "answers": {
+  "S-steps": {
+   "v": "yes",
+   "t": 1798003212375,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "S-ask": {
+   "v": "yes",
+   "t": 1798003212375,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "S-always": {
+   "v": "yes",
+   "t": 1798003212375,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "S-raw": {
+   "v": "yes",
+   "t": 1798003212375,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "S-keep": {
+   "v": "yes",
+   "t": 1798003212375,
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "Q-scope": {
+   "v": "picks",
+   "picks": [
+    "steps",
+    "asks",
+    "questions"
+   ],
+   "t": 1798003512705,
+   "note": "not \"notices and errors\" really, but also like claude parsed menu items (like the theme prompt for fresh claude installs, trust this folder, etc)",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "Q-exact": {
+   "note": "bro. \"exact thing\" are you fr? what does that mean? you really need to get better at providing context when you ask questions and explaining thoroughly from first principles. i have no idea what this question wants from me.",
+   "t": 1798003512705,
+   "v": "other",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "Q-words": {
+   "v": "other",
+   "t": 1798003512705,
+   "note": "idk. you havent explained this sufficiently. what do competitors/alternatives do? hermes? claude code? opencode?",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "Q-answers": {
+   "v": "other",
+   "t": 1798003512705,
+   "note": "?",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "Q-picture": {
+   "v": "wrote",
+   "text": "no but i'd like you to show me a bunch of different approaches/alternatives, including your own mockups and screenshots and images of alternative/compettitors uis. ",
+   "t": 1798003512705,
+   "seconds": 60,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T04:33:49Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "2c97719ca30b8fecd41cfb51ce6aeaefc1df9a5b",
+  "spec_sha256": "87ffd16ebc79653a522e10d485f0d4f85cae1b5e09d8824fa384c3d04992b443",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-exact",
+   "Q-words",
+   "Q-answers",
+   "Q-picture"
+  ]
+ },
+ "pageNotes": {
+  "P-rules": "context bro. you're truly terrible at it. most of this page was just entirely incomprehensible word salad"
+ }
+}

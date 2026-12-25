@@ -1,0 +1,70 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T08:03:35.331Z",
+ "submitted": "2026-12-23T08:09:47Z",
+ "cur": 2,
+ "answers": {
+  "D-steps": {
+   "v": "pick",
+   "pick": "list",
+   "t": 1798013281789,
+   "note": "i still want to try a few different ways of styling the rows",
+   "seconds": 89,
+   "theme": "golden-sunbreak"
+  },
+  "D-long-task": {
+   "v": "pick",
+   "pick": "today",
+   "t": 1798013281789,
+   "note": "kinda tangential, but i also want to move reasoning from being its own separate line to appearing more like separate tool cards",
+   "seconds": 89,
+   "theme": "golden-sunbreak"
+  },
+  "D-long-question": {
+   "v": "pick",
+   "pick": "entry",
+   "t": 1798013386158,
+   "note": "this. not just when long, this is  should just be our standard form. ",
+   "seconds": 21,
+   "theme": "golden-sunbreak"
+  },
+  "D-small-cards": {
+   "v": "pick",
+   "pick": "tiles",
+   "t": 1798013386158,
+   "seconds": 21,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T07:15:42Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "dc8ce26a701321b11ce83ec00825e9acdf7b9531",
+  "spec_sha256": "3a216ea56a8e370a2d1840b196bfc7346c968355c186fd54e7bfddd6028833e8",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards"
+  ]
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T06:52:34.081Z",
+ "submitted": "2026-12-23T07:03:52Z",
+ "cur": 3,
+ "answers": {
+  "D-waiting": {
+   "v": "pick",
+   "pick": "count",
+   "t": 1798008839042,
+   "seconds": 17,
+   "theme": "golden-sunbreak"
+  },
+  "L-ask-more": {
+   "v": "skip",
+   "seconds": 17,
+   "theme": "golden-sunbreak",
+   "t": 1798008839042
+  },
+  "D-steps": {
+   "note": "these are all still worse than what currently exits. i also feel like none of these really scale well in 100+ turn tool calls with complex command chains and such. ",
+   "t": 1798008956564,
+   "v": "other",
+   "seconds": 59,
+   "theme": "golden-sunbreak"
+  },
+  "D-place": {
+   "v": "pick",
+   "pick": "foot",
+   "t": 1798009431439,
+   "seconds": 95,
+   "theme": "golden-sunbreak"
+  },
+  "D-question": {
+   "v": "pick",
+   "pick": "top",
+   "t": 1798009431439,
+   "note": "put 2 of 3 between \"Back\" and Next",
+   "seconds": 95,
+   "theme": "golden-sunbreak"
+  },
+  "L-long": {
+   "v": "skip",
+   "seconds": 95,
+   "theme": "golden-sunbreak",
+   "t": 1798009431439
+  },
+  "L-startup": {
+   "v": "skip",
+   "seconds": 95,
+   "theme": "golden-sunbreak",
+   "t": 1798009431439
+  }
+ },
+ "built": {
+  "at": "2026-12-23T06:41:08Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "8edb0ccd2a781d7325a07790987dd2da25fb29bc",
+  "spec_sha256": "f06fb20219fae4358d125401b614d0fb53ae81afc4485c8f011b9e1c0cbddd98",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-steps",
+   "D-words",
+   "D-place",
+   "D-question",
+   "L-long",
+   "D-startup",
+   "L-startup"
+  ]
+ },
+ "pageNotes": {
+  "P-questions": "i dont really love how the longer questions wrap before the buttons. also dont like the narrow screen look. the buttons and text just sit really weird next to eachother. i also dont love trust this folder or signing in. those cards just have oto much deadspcae. which is kinda why i wondered about putting the buttons at the top right in line with name. idk how to make these look cleaner or more polished...\n"
+ }
+}
