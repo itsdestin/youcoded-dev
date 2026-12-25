@@ -39,11 +39,11 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing; both step 3 helpers still run. Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Name the route. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers, even for a small screen; doing it yourself does not count.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
-- **Asked in words, early:** scope and hard rules (money, privacy, anything that removes or changes a control, where understandings differ).
+- **Asked in words, early:** scope and hard rules (money, privacy, removed or changed controls, where understandings differ).
 - **Decided on drawings, early, never in words:** layout, placement, the path between screens, how parts interact.
 - **Listed as rows:** defaults and phone layout first, then failure states, sizes, order, speed. Unsure: list it.
 - **Wording:** last, on real screens (early only if he asks, on a mockup).
@@ -65,7 +65,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 **Invariant:** `docs/**/*.answers.json` are tracked; older decks live in `earlier-rounds/`. **Guard:** `test_grows.py`.
 
 ## The build stage
-**Invariant:** design → reviewer rounds in `docs/active/reviews/` (cap three) → tasks → build (`.claude/rules/performance.md`).
+**Invariant:** design → up to three reviews in `docs/active/reviews/` → tasks → build (`.claude/rules/performance.md`).
 
 ## Older work with a contract
 **Invariant:** a feature with a signed `<feature>.contract.json` finishes under it (`contract-check`, `close-out.sh`). Write no new contract.
