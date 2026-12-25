@@ -126,3 +126,20 @@ Step 2 is built (page, cards, pin, dots, amber chats). More for the After build 
 - Undrawn wording: already answered, closed, failed, the amber card, saved cards, "Back tomorrow at …".
 
 **Before any dev copy runs this branch:** the automatic pin must not write the pins file a dev copy shares with the installed app.
+
+Step 3 is built (stops, carrying on, `inbox:stopped-action`; a dev copy no longer writes the shared pins file).
+
+**Promises that need his decision:**
+- A weekly Claude limit does not carry on by itself. Claude Code shows its own menu, which blocks typing; the card says so and opens the chat. Five-hour limits do carry on, by Claude Code itself, so the app never arms itself for those chats.
+- Antigravity chats never carry on by themselves.
+
+More for the After build deck:
+- ChatGPT plan limits now start already waiting. Pressing Stop cancels a limit wait. Typing in a chat's terminal turns off carrying on for that stop.
+- A card that will carry on by itself lights no dot but counts in "N stopped". A snoozed one still carries on.
+- A crashed chat gets "Open the chat". A failed reply's card shows the error's first line. The detail lines are new wording.
+- Offline, stuck, crashed and failed cards are forgotten when YouCoded restarts.
+- Claude Code cut-off by closing shows only once the chat is reopened, and can be missed when the computer itself shuts down.
+- A paired phone can press these buttons (needs his sign-off with the other channels).
+
+**To prove in a dev copy:** reading Claude Code's limit line and pressing Esc, what it writes when the connection drops, a real cut-off chat, answering a saved question, the phone path.
+**For step 4:** stopped cards take the chat's job. **For step 5:** a page never gets `stop.detail`.
