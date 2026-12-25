@@ -873,9 +873,9 @@
     {
      "id": "k7",
      "call": "The full set of automatic tests",
-     "why": "Still running.",
+     "why": "Every test, screen and saved click path passed, plus the phone app's own 156 tests.",
      "from": "W-5/c7",
-     "result": "unclear"
+     "result": "pass"
     },
     {
      "id": "k8",
