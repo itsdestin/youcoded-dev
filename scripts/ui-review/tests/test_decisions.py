@@ -599,7 +599,8 @@ class RealExample(Base):
     def test_his_third_answers_become_a_page(self):
         for f in glob.glob(os.path.join(REAL, 'agent-workflow*.json')):
             shutil.copy(f, self.d)
-        self.path = os.path.join(self.d, 'agent-workflow.json'); spec = load_spec(self.path); state = json.loads(D._read(os.path.join(self.d, 'agent-workflow.answers.json')))
+        # The deck keeps growing; these answers belong to the version he was shown.
+        self.path = os.path.join(self.d, 'agent-workflow.json'); shutil.copy(os.path.join(self.d, 'agent-workflow.as-built.2066eef4d38a.json'), self.path); spec = load_spec(self.path); state = json.loads(D._read(os.path.join(self.d, 'agent-workflow.answers.json')))
         write(self.page, START); D.copy_submit(spec, state, lambda m: None)
         words = [e['words'] for e in self.unsorted() if e['words']]
         self.assertEqual(sorted(words), sorted([*state['answers']['L-decide']['changes'].values(), state['pageNotes']['P-mesh']])); self.assertEqual(len(self.unsorted()), 10)

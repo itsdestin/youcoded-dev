@@ -7,9 +7,381 @@
  "stage": "understanding",
  "steps": [
   {
+   "id": "P-built",
+   "page": "What was built overnight",
+   "intro": "You approved this on December 25. No other chat works this way yet.",
+   "stage": "understanding"
+  },
+  {
+   "id": "C-built",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What is new",
+   "headline": "Five things that are different, each tested",
+   "calls": [
+    {
+     "id": "page",
+     "call": "Everything you approve is kept on one page, in full.",
+     "why": "A helper working on Mesh’s devices page, for example, starts with every decision you made about it.",
+     "result": "pass"
+    },
+    {
+     "id": "check",
+     "call": "Finished work is checked against your decisions before you see it.",
+     "why": "A new helper goes through them one by one.",
+     "result": "pass"
+    },
+    {
+     "id": "decks",
+     "call": "Decks open with the goal and its parts.",
+     "why": "Each choice also says when you would run into it.",
+     "result": "pass"
+    },
+    {
+     "id": "screens",
+     "call": "A finished screen appears beside the one you approved.",
+     "why": "Versions you did not pick are removed from the app first.",
+     "result": "pass"
+    },
+    {
+     "id": "simple",
+     "call": "Simple screen mistakes are caught before you see them.",
+     "why": "Lines across boxes, sharp cut-offs, button order, uneven heights, and labels written as questions.",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "P-how",
+   "page": "How it did",
+   "intro": "Agents did old work again, both the usual way and the new way. They were not told what you had corrected.",
+   "stage": "understanding"
+  },
+  {
+   "id": "C-how",
+   "words": true,
+   "surface": "How features get built",
+   "path": "The results",
+   "headline": "Much better at remembering, only a little better at designing",
+   "_comment_third_number": "THE THIRD NUMBER GOES HERE: add {id, call, why, result: pass|unclear|fail} to calls, between \"again\" and \"honest\"",
+   "calls": [
+    {
+     "id": "mesh",
+     "call": "Mesh decisions they got wrong: 2 of 230 the new way, about 24 of 115 the usual way.",
+     "why": "Agents wrote plans for four Mesh jobs, once the usual way and twice the new way. Pairing and closing chats were two of them.",
+     "result": "pass"
+    },
+    {
+     "id": "again",
+     "call": "Your old corrections they repeated: 23 of 42 the new way, 31 of 42 the usual way.",
+     "why": "Agents built three finished features again from only your first request: the Context popup, “What the assistant was given”, and Office’s front page. Office barely improved.",
+     "result": "unclear"
+    },
+    {
+     "id": "honest",
+     "call": "Screens still need you.",
+     "why": "Many of your corrections were choices you made after seeing a design. Agents did not guess those either way.",
+     "result": "fail"
+    }
+   ]
+  },
+  {
+   "id": "Q-look",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What the difference looks like",
+   "headline": "Is the new way’s screen closer to your finished one?",
+   "today": "This is the Context popup, built from only your first request. The usual way repeated 9 of your 10 corrections, and the new way 8. I chose this feature because it was closest to the overall result. These are the first tries.",
+   "problem": "Both still show far more than yours does. Your eye matters more than my count.",
+   "proposal": "Yes means it already helps a little with screens. No means it only helps agents remember, and designing needs a different fix.",
+   "checked": "Pictures of each build, taken on December 25. Whoever counted the corrections did not know which was which.",
+   "screens": [
+    {
+     "picture": "pictures/built-today.png",
+     "label": "The usual way",
+     "shows": "built"
+    },
+    {
+     "picture": "pictures/built-new.png",
+     "label": "The new way",
+     "shows": "built"
+    },
+    {
+     "picture": "pictures/built-yours.png",
+     "label": "Your finished version",
+     "shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-on",
+   "page": "Turning it on",
+   "intro": "Two separate choices. The second is a small fix that does not depend on the first.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-when",
+   "words": true,
+   "surface": "How features get built",
+   "path": "When it starts",
+   "headline": "When should other chats start working this way?",
+   "today": "No other chat has any of this. You chose Review renders as the first feature to build this way: a Page for comparing your newest renders and marking what is wrong.",
+   "problem": "The tests used old work. Nobody has built a new feature with you this way yet, so a check could still stop a deck for no good reason.",
+   "proposal": "Build Review renders this way, then show you how it went. If it is clearly better, it goes on everywhere, as you approved. Either way, decks already open keep the old rules.",
+   "checked": "Checked on December 25: the shared instructions other chats use do not include it.",
+   "options": [
+    {
+     "id": "first",
+     "label": "Review renders first",
+     "pros": [
+      "If something goes wrong, it slows down one feature, not all of them.",
+      "You judge it on real work."
+     ],
+     "cons": [
+      "Other chats keep losing decisions until then."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "Every new chat now",
+     "pros": [
+      "Every new feature remembers your decisions from the start."
+     ],
+     "cons": [
+      "Work starts a little slower in every new chat.",
+      "One faulty check could hold up several decks at once."
+     ]
+    },
+    {
+     "id": "not",
+     "label": "Not yet",
+     "pros": [
+      "Nothing changes while you think about it."
+     ],
+     "cons": [
+      "You keep repeating yourself, and Review renders waits."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-saved",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Decks that say “NOT saved”",
+   "headline": "When should other chats get the fix for “NOT saved”?",
+   "today": "On December 25, this deck said “NOT saved” when you came back to it partway through. That is fixed here, but not in other chats.",
+   "problem": "It can still happen on a Mesh deck, for example. If you leave halfway and come back, your new answers may stop saving.",
+   "proposal": "Give other chats only this fix now. It changes nothing else about their decks.",
+   "checked": "Checked on December 25: the fix is missing from the shared copy and from the Mesh chat.",
+   "options": [
+    {
+     "id": "now",
+     "label": "Just this fix, now",
+     "pros": [
+      "Your answers are safe in new chats right away."
+     ],
+     "cons": [
+      "Chats already open need to pick up the fix first."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "with",
+     "label": "With everything else",
+     "pros": [
+      "One change instead of two."
+     ],
+     "cons": [
+      "Your answers can fail to save until the rest is turned on."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-words",
+   "page": "Wording",
+   "intro": "Only what changed since you ticked the wording rules. The rest is as you approved it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-words",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What agents are told",
+   "headline": "Four changes to the wording rules",
+   "calls": [
+    {
+     "id": "chat",
+     "call": "“Chat”, “conversation” and “session” are all in use: match the screen you are on, do not convert one to another.",
+     "when": "When a new screen mentions a chat",
+     "then": "It uses the word already on that screen. This replaces “Chat, not conversation or session”, which you rejected."
+    },
+    {
+     "id": "tech",
+     "call": "The rule about technical names is gone.",
+     "when": "When a screen needs a technical name",
+     "then": "No rule decides it. “GPU acceleration” stays on the word list because you chose it."
+    },
+    {
+     "id": "old",
+     "call": "Existing app text that breaks this is changed only when he has seen it.",
+     "when": "When an agent finds old wording that breaks a rule",
+     "then": "You see the new wording before it changes. “He” is you."
+    },
+    {
+     "id": "cause",
+     "call": "Never guess a cause.",
+     "when": "When something fails and a message appears",
+     "then": "It does not blame your internet, for example, unless the app knows that is the reason."
+    }
+   ]
+  },
+  {
+   "id": "P-small",
+   "page": "Small things in the app today",
+   "intro": "The new screen check found most of these. Tick what you want fixed. Write “leave it” on anything you like as it is.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-small",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Possible fixes",
+   "headline": "Which of these should be fixed?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "folder",
+     "call": "Remove the line across each folder.",
+     "when": "When you look at files in Projects",
+     "then": "The name sits below the files with only space between. This one may be a look you like.",
+     "picture": "pictures/app-folder-line.png",
+     "shows": "today"
+    },
+    {
+     "id": "skills",
+     "call": "Remove the line under the filters in the skills drawer.",
+     "when": "When you open your skills",
+     "then": "Space separates the filters from Favorites instead.",
+     "picture": "pictures/app-skills-line.png",
+     "shows": "today"
+    },
+    {
+     "id": "menu",
+     "call": "Fade the ends of the line above Resume and New session.",
+     "when": "When you open the session menu on a computer",
+     "then": "It matches the phone, where the line already fades at both ends.",
+     "picture": "pictures/app-menu-line.png",
+     "shows": "today"
+    },
+    {
+     "id": "files",
+     "call": "Make “+ Add file” as tall as the search box.",
+     "when": "When you look at files in Projects",
+     "then": "The two line up. Today the button is shorter.",
+     "picture": "pictures/app-projects-heights.png",
+     "shows": "today"
+    },
+    {
+     "id": "market",
+     "call": "Make the Marketplace tabs, menus and search box the same height.",
+     "when": "When you browse the Marketplace",
+     "then": "They line up. The difference today is small.",
+     "picture": "pictures/app-market-heights.png",
+     "shows": "today"
+    },
+    {
+     "id": "edit",
+     "call": "Move Edit to the right of Reveal and Copy path.",
+     "when": "When you open a project’s instructions",
+     "then": "The main button is on the right, as in the rest of the app.",
+     "picture": "pictures/app-edit-order.png",
+     "shows": "today"
+    },
+    {
+     "id": "theme",
+     "call": "Change “What’s a theme?” to “Themes”.",
+     "when": "When you press the (i) in Appearance",
+     "then": "The heading is a statement, like the others.",
+     "picture": "pictures/app-theme-question.png",
+     "shows": "today"
+    },
+    {
+     "id": "resume",
+     "call": "Change “Resume on Next Launch?” to “Resume on next launch”.",
+     "when": "When you close a window with chats still open",
+     "then": "You typed the original yourself. It breaks the newer rule that a switch is not a question.",
+     "picture": "pictures/app-resume-question.png",
+     "shows": "today"
+    },
+    {
+     "id": "skip",
+     "call": "Change “Enable skip permissions mode?” to “Enable skip permissions mode”.",
+     "when": "When you open Permissions in Assistant settings",
+     "then": "You typed this one yourself too. Only the question mark goes.",
+     "picture": "pictures/app-skip-question.png",
+     "shows": "today"
+    }
+   ]
+  },
+  {
+   "id": "P-name",
+   "page": "One Mesh question",
+   "intro": "I will pass your answer to the Mesh chat.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-oldchats",
+   "words": true,
+   "surface": "How features get built",
+   "path": "A switch on Mesh’s devices page",
+   "headline": "What should the “Save old chats in full” switch be called?",
+   "today": "Chats are always kept on every device. This switch is only about the work helpers did in chats older than 30 days. It keeps that work on this computer, so you can open it while your other devices are off.",
+   "problem": "The name sounds as if old chats are lost without it. You once called it “keep old chats”, and said an earlier draft’s wording was bad.",
+   "proposal": "Pick a name, or write your own under Other. The line below the switch says when you would need it.",
+   "checked": "Read in the Mesh code on December 25.",
+   "options": [
+    {
+     "id": "helpers",
+     "label": "Keep helpers’ work from old chats",
+     "pros": [
+      "Says exactly what is kept.",
+      "Nobody will think their chats are at risk."
+     ],
+     "cons": [
+      "The longest name.",
+      "Someone who has never noticed helpers may not know what it means."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "copies",
+     "label": "Keep full copies of old chats",
+     "pros": [
+      "Closest to your own “keep old chats”."
+     ],
+     "cons": [
+      "Can still sound as if chats are incomplete without it."
+     ]
+    },
+    {
+     "id": "here",
+     "label": "Keep helpers’ work on this computer",
+     "pros": [
+      "Makes clear that it applies to one computer."
+     ],
+     "cons": [
+      "Does not say it is about old chats. Recent work is kept anyway."
+     ]
+    }
+   ]
+  },
+  {
    "id": "P-start",
    "page": "Start here",
-   "intro": "The plan to stop agents losing your decisions, updated with your answers. Nothing is built yet.",
+   "intro": "The plan to stop agents losing your decisions, with your answers so far. The first version is now built.",
    "stage": "understanding"
   },
   {
@@ -22,7 +394,7 @@
     {
      "id": "why",
      "call": "On December 23 you stopped the Mesh chat. It kept showing you things you had already rejected.",
-     "why": "Mesh is the feature that connects your devices so chats and projects can move between them. It is paused until you say otherwise."
+     "why": "Mesh is the feature that connects your devices so chats and projects can move between them. Its chat has been working again since December 25."
     },
     {
      "id": "who",
@@ -1434,9 +1806,7 @@
       "About 300 existing files change at once. If GitHub sync breaks, turning Mesh off would not fix it."
      ]
     }
-   ],
-   "reopened": "You asked how the conflict with GitHub sync would be handled, and I did not answer.",
-   "reframed": "The clash is now explained step by step below, including why “turned off” is not enough for Mesh."
+   ]
   },
   {
    "id": "C-clash",
@@ -1562,7 +1932,8 @@
      "call": "One short line if people need it to decide. Anything extra goes behind an (i).",
      "why": "You have chosen each of these at different times."
     }
-   ]
+   ],
+   "resolved": "Both rules you rejected are gone. The six you ticked are in use."
   },
   {
    "id": "L-rules",
@@ -1805,6 +2176,7 @@
  ],
  "notes_handled": {
   "P-start": "Your comments since October were read and counted. There is now a page on wording and screens.",
-  "P-cause": "Made part of the plan, with its own page on prototypes that become the real screen."
+  "P-cause": "Made part of the plan, with its own page on prototypes that become the real screen.",
+  "P-mesh": "Mesh stays apart until it can fully replace GitHub sync, so you can review all of it at once."
  }
 }
