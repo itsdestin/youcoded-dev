@@ -40,6 +40,8 @@ Never a separate deck per question, round or step; `templates/<kind>.json` only 
 **Why:** boxes were "terrible". **Guard:** `deck-render.test.mjs`, `freeze.test.mjs`.
 
 ## A slide decides, not the deck
+**Invariant:** a row he can change says `when` he runs into it and what `then` changes for him. **Guard:** `test_designs.py`.
+
 **Invariant:** `runs`/`labels`, `"pick": "several"`, `"answer": "words"` sit on the SLIDE. **Guard:** `test_spec.py`, `test_words.py`.
 
 ## Questions have four fields
