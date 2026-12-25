@@ -148,3 +148,7 @@ Seven things only he can check, with two computers signed in to Antigravity, in 
 - **DRAFT, new sentence:** "Unable to turn on sync." with Try again, in the Enable sync window when turning a stopped project back on fails. The window's own Enable sync button is hidden while it shows.
 - **Approved words in a new place:** a project waiting for a device that is off shows the chip "Waiting"; opened, it says "<device> is off. This carries on by itself when it is back on." with Stop syncing. In the New chat project list, its dot reads "Waiting for <device>".
 - **DRAFT, other device's name:** "Not enough room. <free> free on <device>." when a chat is moved to a device without room. On the full device itself the approved line "Not enough room. <free> free on this device." is reused.
+- **DRAFT, half of the approved pairing-code sentence used alone:** "This device is offline right now." when the system itself reports no network: bar above the message box, popup title, inside a waiting project's box, above the device lists, and when something that needs another device is pressed.
+- **DRAFT:** "Not sent. This device is offline right now." and, when YouCoded's server can't be reached, "Not sent."
+- **Approved words in a new place:** "Waiting" on that bar and in the project list when YouCoded's server can't be reached; "This chat runs on <device>." as a popup title when nothing else is known.
+- **No words yet:** devices that can't be picked because YouCoded's server can't be reached are grey without a reason.
