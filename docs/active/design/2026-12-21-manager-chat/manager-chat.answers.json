@@ -1,30 +1,9 @@
 {
  "deck": "manager-chat",
- "started": "2026-12-25T10:54:59.027Z",
- "submitted": "2026-12-25T10:56:25Z",
- "cur": 2,
+ "started": "2026-12-25T11:09:57.861Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "B-6": {
-   "ok": {
-    "late": true,
-    "perm": true,
-    "which": true,
-    "off": true,
-    "other": true,
-    "cost": true
-   },
-   "t": 1798196184025,
-   "v": "yes",
-   "seconds": 2,
-   "theme": "youcoded"
-  },
-  "L-1": {
-   "v": "pick",
-   "pick": "sides",
-   "t": 1798196180579,
-   "seconds": 27,
-   "theme": "youcoded"
-  },
   "B-3": {
    "ok": {
     "inbox": true,
@@ -40,31 +19,28 @@
     "phone": true,
     "phonemanager": true
    },
-   "t": 1798196180579,
    "v": "yes",
-   "seconds": 27,
-   "theme": "youcoded"
+   "t": 1798196997908
   },
-  "L-2": {
+  "B-6": {
    "ok": {
-    "open": true,
-    "icons": true,
-    "none": true,
-    "long": true,
-    "pages": true
+    "late": true,
+    "perm": true,
+    "cost": true,
+    "which": true,
+    "off": true,
+    "other": true
    },
-   "t": 1798196180579,
    "v": "yes",
-   "seconds": 27,
-   "theme": "youcoded"
+   "t": 1798196997908
   }
  },
  "built": {
-  "at": "2026-12-25T09:32:36Z",
+  "at": "2026-12-25T11:09:57Z",
   "branch": "session/workflow-review",
-  "commit": "d0e78710637ec5e8fcce6e50a04e5ebd99523caa",
-  "spec_sha256": "b327a3d577a97bd3f73f9f0701e521c6332ce9bf8e21964a26613e701d62a7a3",
-  "spec_dirty": false,
+  "commit": "20b9a94fa76ff3eb07cfc79371164f7957efa82a",
+  "spec_sha256": "b38d4f1de28d92e2ee316965575b6bdbdf7bcf60608b6e0e208bb68266810430",
+  "spec_dirty": true,
   "ids": [
    "U-1",
    "U-2",
@@ -94,6 +70,9 @@
    "L-1",
    "B-3",
    "L-2",
+   "N-1",
+   "N-2",
+   "N-3",
    "B-4",
    "B-5",
    "B-6",
@@ -103,9 +82,24 @@
   ]
  },
  "carried": {
+  "B-3": [
+   "inbox",
+   "permission",
+   "file",
+   "stopped",
+   "snooze",
+   "snoozed",
+   "away",
+   "manager",
+   "notes",
+   "empty",
+   "phone",
+   "phonemanager"
+  ],
   "B-6": [
    "late",
    "perm",
+   "cost",
    "which",
    "off",
    "other"

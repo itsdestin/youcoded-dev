@@ -1492,6 +1492,184 @@
       ]
     },
     {
+      "id": "R-6",
+      "page": "What the build plan turned up",
+      "intro": "Before building, a reviewer checked my plan against the app. Some promises on this deck need a change to be true.",
+      "stage": "before"
+    },
+    {
+      "id": "N-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "late": "The reviewer found that the app answers No for you after two hours.",
+      "headline": "How long should a Claude Code chat wait for your answer?",
+      "today": "When a Claude Code chat asks you something, YouCoded waits two hours. Then it answers No for you, and the chat carries on without you. YouCoded's own assistant chats wait as long as it takes.",
+      "problem": "Leave for an evening, and the question is gone when you're back. The Inbox can't show you something that has already been answered.",
+      "proposal": "Wait much longer. A waiting chat uses none of your Claude allowance. This covers questions and permissions, while YouCoded stays open.",
+      "checked": "Read in the app's code by a separate reviewer on December 25, 2026.",
+      "options": [
+        {
+          "id": "long",
+          "label": "Up to three weeks",
+          "recommended": true,
+          "pros": [
+            "You can go away and still find the question waiting.",
+            "Nothing is ever refused for you overnight."
+          ],
+          "cons": [
+            "A chat you forget stays paused until you answer.",
+            "I still have to test that Claude Code allows a wait this long."
+          ]
+        },
+        {
+          "id": "two",
+          "label": "Keep two hours",
+          "pros": [
+            "Nothing changes, and it's known to work.",
+            "A forgotten chat moves on by itself."
+          ],
+          "cons": [
+            "Most questions would be gone the next morning.",
+            "The chat may carry on in a way you didn't want."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "late": "You approved using your Claude allowance. Some chats charge real money for each message instead.",
+      "headline": "Should cards be explained in chats that charge per message?",
+      "today": "Some chats use a monthly plan, like Claude. Others use a service that charges a little for each message, such as OpenRouter.",
+      "problem": "Writing the background on a card is an extra message or two. On those services, that's real money you haven't agreed to.",
+      "proposal": "Decide if those chats get the background too. Without it, the card still shows the question, the choices and which chat it's from.",
+      "checked": "Read in the app's code by a separate reviewer on December 25, 2026.",
+      "options": [
+        {
+          "id": "plan",
+          "label": "Only chats on a plan",
+          "recommended": true,
+          "pros": [
+            "The Inbox never costs you money without asking."
+          ],
+          "cons": [
+            "Cards from other chats are harder to understand weeks later."
+          ]
+        },
+        {
+          "id": "all",
+          "label": "Every chat",
+          "pros": [
+            "Every card explains itself, whichever service it uses."
+          ],
+          "cons": [
+            "Each question costs a small extra amount. I haven't measured how much."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "N-3",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "What has to work differently",
+      "calls": [
+        {
+          "id": "quit",
+          "call": "Questions are still there after you close YouCoded",
+          "why": "Your answer opens the chat again and sends it.",
+          "more": {
+            "today": "Closing YouCoded throws away any question that was waiting.",
+            "problem": "A snoozed card would never have come back, though you were told it would.",
+            "change": "The Inbox keeps a copy. Permissions are different: the chat has to ask again, so that card only offers to open it."
+          },
+          "picture": "pictures/new-saved.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "writing",
+          "call": "You can answer while the background is being written",
+          "why": "It fills in a few seconds later.",
+          "more": {
+            "today": "You haven't seen this moment drawn.",
+            "problem": "Waiting for the background would hold the question back.",
+            "change": "The question and its choices show right away."
+          },
+          "picture": "pictures/new-writing.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "thin",
+          "call": "A card leaves out what nobody really knows",
+          "why": "\"Holds up\" and \"Takes\" only show when the chat really said so.",
+          "more": {
+            "today": "The drawings show both on every card.",
+            "problem": "The chat often never says them. Filling them in would mean making them up.",
+            "change": "Some cards are shorter, but you can trust what's on them. The same goes for \"easy to change later\"."
+          },
+          "picture": "pictures/new-thin.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "beside",
+          "call": "A separate helper writes the background",
+          "why": "It reads the chat and writes the card. Another helper checks that it's clear.",
+          "more": {
+            "today": "The plan said the chat itself would write it.",
+            "problem": "A chat that's waiting for you is paused, so it can't write anything.",
+            "change": "You see the same card. It uses the same Claude account as the chat. Antigravity chats, and models that run on your computer, get no background."
+          }
+        },
+        {
+          "id": "carry",
+          "call": "When a stopped chat won't carry on by itself",
+          "why": "If you stopped it, or if it was cut off halfway through changing something.",
+          "more": {
+            "today": "The plan said it carries on when that's safe.",
+            "problem": "If it was cut off mid-change, carrying on could do the same thing twice.",
+            "change": "It waits for you to press the button. If you cancel, it stays cancelled."
+          }
+        },
+        {
+          "id": "closed",
+          "call": "After YouCoded closes, a cut-off chat may not say so",
+          "why": "For Claude Code chats, I have to build a way to notice it.",
+          "more": {
+            "today": "Only YouCoded's own assistant chats record being cut off.",
+            "problem": "A Claude Code chat that was halfway through would just look quiet.",
+            "change": "I'll build it. If it can't be made reliable, I'll tell you before you check the finished work."
+          }
+        },
+        {
+          "id": "open",
+          "call": "Some things open the chat instead of being answered on the card",
+          "why": "Passwords, website steps and Claude Code's plans.",
+          "more": {
+            "today": "Claude Code only accepts a yes to a plan inside its own window.",
+            "problem": "A button on the card would look like it worked, and do nothing.",
+            "change": "The card says what's waiting and takes you there. Questions and permissions are still answered on the card."
+          }
+        },
+        {
+          "id": "alone",
+          "call": "No manager side until the manager is built",
+          "why": "The list has the page to itself at first.",
+          "more": {
+            "today": "The drawings show both together.",
+            "problem": "You're trying the Inbox before I start on the manager, so its side would be empty.",
+            "change": "The manager's button on each card is hidden too. Both arrive with the manager."
+          }
+        }
+      ]
+    },
+    {
       "id": "R-3",
       "page": "Behind the scenes",
       "intro": "What happens where you can't see it, in order.",

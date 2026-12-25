@@ -78,7 +78,21 @@ New connection kind `inbox`, modelled on `chats`: title, kind, job, project, wai
 - Plans, passwords and Browser asks open the chat instead of being answered on the card.
 - A chat closed by quitting is listed again once it is reopened.
 
-## Open points for the reviewer
-- Should a finished chat light the Inbox dot?
-- Is `--restricted` enough to stop the user's hooks and settings loading in `claude -p`?
-- Can `holds` and `takes` be stated honestly from a transcript, or do they invite invention?
+## Corrections after review 1 (these win over anything above)
+Numbers are the findings in `docs/active/reviews/2026-12-25-inbox-build-review-1.md`. Deck topics N-1, N-2 and N-3 hold what the owner decides; do not build those parts before the answers.
+
+- **Dot and pin** (deck E-2, already approved): no dot for finished work. The Inbox takes one of the four pin places; with four already pinned it is not pinned. Order: questions and permissions, stopped, finished; oldest first.
+- **3, expired asks:** `openAsks` exposes `expired`. An expired ask is "elsewhere" and goes when its tool result arrives.
+- **4, snooze:** keyed by item (request id, stop id), never by chat. A saved question keeps its item id across a restart.
+- **5, who answered:** an id counts as answered only from a successful `permission:respond`, or a Resolved with no Expired after it. Otherwise the card says "This question closed".
+- **6, phone:** after a successful Inbox answer, dispatch `PERMISSION_RESPONDED` for that chat and request.
+- **7, carrying on:** one counter for limit and offline, reset by a finished turn or a message from the person. Cancel is remembered per stop; a wait restored after a restart is never armed by itself. Interrupt cancels. Nothing continues after a changing tool call was cut off. Find out if Claude Code's limit menu blocks the send.
+- **8, stops:** a stop record (reason, id, name, folder, time) taken at the event. A crash clears its asks and `working`. The internet check runs only while an offline stop exists; `offline` is claimed only when that check fails.
+- **9, 10, background call:** `claude -p --tools "" --safe-mode --system-prompt … --json-schema … --output-format json`, prompt on stdin, killed on timeout. Skipped when user settings choose another provider or key.
+- **11, 12, writer:** global daily cap in calls; no local models. `holds`, `takes`, `undo` optional and only when the chat said so. Secrets are stripped before saving; saved text goes when the chat is deleted.
+- **13, jobs:** the writer is given the job names already in use and picks one when it fits.
+- **14, sources:** working rows use the running tool's plain title, else nothing. Card title is the question itself. "Suggested" only when the option says "(Recommended)". Browser, media and terminal-menu asks come from their own record fields, worded by `describeWait`.
+- **15, plans:** `NativePlanCard` on the card for the built-in assistant; Claude Code plans open the chat.
+- **Saved questions:** the store keeps an open question's content. After a restart, answering resumes the chat and sends the question and answer as a message. A saved permission can only open the chat.
+- **Snapshot size:** `tool_input` strings are capped in the push; the full ask is fetched when its card opens.
+- Pages get a generic title for permissions, never a command or file name.
