@@ -1625,6 +1625,43 @@
       "reframed": "The list above now walks through how a card is written. This question is only about who pays for the helpers."
     },
     {
+      "id": "N-4",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "late": "Testing how Claude Code behaves when a plan runs out showed that weekly limits work differently.",
+      "headline": "What should happen when your weekly Claude limit runs out?",
+      "today": "Claude plans have two limits: one that resets every five hours, and one that resets every week. After the five-hour one, a chat carries on by itself, as you approved.",
+      "problem": "At the weekly limit, Claude Code shows a menu asking what to do. The chat can't carry on until something on that menu is chosen.",
+      "proposal": "Decide who answers that menu: you, or YouCoded for you.",
+      "checked": "Tested with Claude Code and a pretend server on December 25, 2026.",
+      "options": [
+        {
+          "id": "me",
+          "label": "I choose in the chat",
+          "recommended": true,
+          "pros": [
+            "Nothing is ever picked for you.",
+            "It's already built. The card tells you, and one press opens the chat."
+          ],
+          "cons": [
+            "Until you answer the menu, that chat stays stopped, even after your limit resets."
+          ]
+        },
+        {
+          "id": "app",
+          "label": "YouCoded picks \"wait\" for me",
+          "pros": [
+            "The chat could carry on by itself days later, with nothing for you to do."
+          ],
+          "cons": [
+            "If Claude Code changes its menu, YouCoded could pick the wrong thing.",
+            "I haven't built or tested it, so it may not work."
+          ]
+        }
+      ]
+    },
+    {
       "id": "N-3",
       "words": true,
       "surface": "Manager and inbox",
