@@ -4,7 +4,7 @@
  "out": "local-engine-settings.html",
  "grows": true,
  "tag": "feature",
- "stage": "design",
+ "stage": "before",
  "steps": [
   {
    "id": "P-1",
@@ -676,8 +676,7 @@
       "Close in colour to the rows under it, so it is easier to overlook."
      ]
     }
-   ],
-   "reopened": "You picked the line that shows only after a change, said nothing should jump and it should float over the options, and still disliked the styling."
+   ]
   },
   {
    "id": "P-7",
@@ -835,8 +834,420 @@
       ]
      }
     }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "What you asked for, and what you will get",
+   "intro": "One row per thing you asked for, in your own words. Tick what is right; use the pencil to change it.",
+   "stage": "before"
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "What you asked for, and what you will get",
+   "calls": [
+    {
+     "id": "a-controls",
+     "call": "Eighteen engine settings get a real control, with no flags to type",
+     "why": "Lists, switches, a slider and number boxes. Eight are for every model, ten are per model. The Extra engine flags box stays as the last row for anything else.",
+     "decided": "People and power users should be able to change the llama.cpp settings they'd actually want to play with, without typing raw flags."
+    },
+    {
+     "id": "a-simple",
+     "call": "Every-model settings show three everyday rows; the rest sit under Advanced",
+     "why": "Context length, sleep time and Guess ahead are on top. A model's own window shows all its settings in groups, as you picked.",
+     "decided": "Simple by default: a normal person sees a few plain-language choices, and power users can open everything."
+    },
+    {
+     "id": "a-notice",
+     "call": "Every row says what you would notice and what it costs",
+     "why": "One plain line under each title, and an (i) with the fuller story: memory, speed or quality.",
+     "decided": "Each setting says what I'd notice if I changed it, including the downside (memory, speed or quality)."
+    },
+    {
+     "id": "a-wins",
+     "call": "A model's own setting wins, and a setting left alone shows the value it follows",
+     "why": "The two windows are titled Every model and the model's name. A model's untouched row reads 'Same as every model' with the value.",
+     "decided": "It's clear what is engine-wide, what is per model, and which one wins."
+    },
+    {
+     "id": "a-mark",
+     "call": "A changed setting gets a dot and a reset arrow; Reset all is the last row",
+     "why": "The arrow puts that one setting back to its default.",
+     "decided": "Easy reset to default, a clear mark on anything I've changed, and a clear notice when a change reloads the model or restarts the engine."
+    },
+    {
+     "id": "a-apply",
+     "call": "Changes wait in a filled bar that floats over the list and says what Apply will reload or restart",
+     "why": "Nothing reloads until you press Apply; Discard backs out. No row moves when the bar appears.",
+     "decided": "nothing should jump, it should float over the options"
+    },
+    {
+     "id": "a-checked",
+     "call": "No value is saved until this computer's engine has accepted it",
+     "why": "Controls only offer values the engine takes, and the whole settings file is tried on the real engine before it replaces the old one.",
+     "decided": "One bad line there stops EVERY local model from loading, so every value must be checked before it is saved"
+    },
+    {
+     "id": "a-undo",
+     "call": "A model that stops loading after a change says which change, quotes the engine and offers Undo",
+     "why": "One press puts the setting back and reloads the model.",
+     "decided": "If a setting stops a model loading, say so plainly and offer to undo it."
+    },
+    {
+     "id": "a-speed",
+     "call": "A Test speed button on each model, keeping the result from before your last change",
+     "why": "The same short task each time: reading speed, writing speed and memory, side by side.",
+     "decided": "Consider an easy way to compare speed before and after a change."
+    },
+    {
+     "id": "a-lab",
+     "call": "The fuller testing space is its own later piece of work",
+     "why": "Filed as work item 391. Not in this build.",
+     "decided": "and maybe we add a follow-up card for a more robust benchmarking/experimentation environment inside youcoded, possible as a page"
+    },
+    {
+     "id": "a-presets",
+     "call": "No presets; starting values are reviewed instead",
+     "why": "Guess-ahead distance already moved to 2. Maker's reply values are added for the five models that lack them. Two more starting values need measuring first; they are on the Choices page.",
+     "decided": "just smart defaults that most users, developers, hobbyists, etc would find acceptable and well-considered"
+    },
+    {
+     "id": "a-sent",
+     "call": "Reply length and thinking get no engine setting; the five reply settings do",
+     "why": "The app sends reply length and thinking with every message, which would override an engine setting. It sends none of the five reply settings; a test copy of the engine confirmed a model's own values then apply.",
+     "decided": "First check which of these the app already sends with each message, because those would override an engine setting"
+    },
+    {
+     "id": "a-phone",
+     "call": "A phone on its own never shows this page; a phone managing a computer does, named for that computer",
+     "why": "The first half is already in the app. The second is new: the window's header names the computer being changed.",
+     "decided": "The local engine can't run on a phone, and the Android app currently shows this page anyway (#177)."
+    }
+   ]
+  },
+  {
+   "id": "P-9",
+   "page": "Every screen that changes",
+   "intro": "All the pictures in one place, in the design you picked. Values and wording are practice ones.",
+   "stage": "before"
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Every screen that changes",
+   "calls": [
+    {
+     "id": "g-engine",
+     "call": "Engine settings, with two changes waiting",
+     "why": "Opened by a new Settings button on the engine card. The card itself loses its settings rows and keeps status and the build.",
+     "visual": true,
+     "picture": "pictures/plan-engine.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "g-model",
+     "call": "A model's settings, with three changes waiting",
+     "why": "Replaces the small window with four settings.",
+     "visual": true,
+     "picture": "pictures/plan-model.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "g-idle",
+     "call": "A model's settings, nothing changed",
+     "why": "No bar until something changes.",
+     "visual": true,
+     "picture": "pictures/plan-model-idle.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "g-failed",
+     "call": "A model that stopped loading after a change",
+     "why": "The red box sits above the settings until the model loads again.",
+     "visual": true,
+     "picture": "pictures/plan-model-failed.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "g-speed",
+     "call": "After a speed test",
+     "why": "The newest result over the one from before your last change.",
+     "visual": true,
+     "picture": "pictures/plan-model-speed.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "g-phone",
+     "call": "On a phone managing a computer",
+     "why": "Full-width controls; the computer's name in the header.",
+     "visual": true,
+     "picture": "pictures/plan-model-phone.png",
+     "shows": "proposed"
+    }
    ],
-   "reopened": "You said the phone layout looked quite bad: dead space, and janky alignment and text wrapping. It is rebuilt; your other five ticks are kept."
+   "gallery": true
+  },
+  {
+   "id": "P-10",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen, in order.",
+   "stage": "before"
+  },
+  {
+   "id": "W-3",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "What happens when you press Apply",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Each control only offers values the engine takes",
+     "why": "A number box refuses letters and out-of-range numbers as you type, so most mistakes never reach Apply."
+    },
+    {
+     "id": "b2",
+     "call": "Apply writes your changes to a trial copy of the settings file and starts the real engine on it for a moment",
+     "why": "This is the check that protects every other model. It takes a second or two. If the engine refuses the file, nothing is saved and the bar shows the engine's own words."
+    },
+    {
+     "id": "b3",
+     "call": "Once accepted, the trial copy replaces the settings file in one step",
+     "why": "There is never a half-written file, even if the app closes at that moment."
+    },
+    {
+     "id": "b4",
+     "call": "The app waits for any reply in progress, then reloads that model, or restarts the engine for an every-model change",
+     "why": "A reply is never cut off. A reload makes that model's next reply start slower; a restart unloads every model."
+    },
+    {
+     "id": "b5",
+     "call": "The app remembers the last change made to each model",
+     "why": "If that model then fails to load, the red box can name the change and Undo can put it back. With no recent change it shows the engine's message alone and invents no cause."
+    },
+    {
+     "id": "b6",
+     "call": "Anything already typed in Extra engine flags that now has a control moves into that control, once",
+     "why": "Your current settings keep working after the update, and one setting can never be set in two places."
+    },
+    {
+     "id": "b7",
+     "call": "Test speed loads the model, runs one fixed task for about a minute and stores three numbers per model on this computer",
+     "why": "Nothing is sent anywhere. The stored result is what the next test is compared with."
+    },
+    {
+     "id": "b8",
+     "call": "From a phone or browser, every step above runs on the computer",
+     "why": "The phone only shows the controls. A failed check or save comes back to the phone with the same message the computer would show."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-11",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided without asking. Change any of them.",
+   "stage": "before"
+  },
+  {
+   "id": "W-4",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "c-replies",
+     "call": "The five smaller models get their maker's reply values after the update",
+     "why": "Three small Qwen models and both GPT-OSS models run on generic values now. Their replies will read slightly differently, usually steadier.",
+     "more": {
+      "today": "Those five model files carry no reply values, so the engine uses its own generic ones.",
+      "change": "The app's model list carries the maker's published values, which I look up on the makers' own pages during the build and list for you afterwards. A value you set yourself always wins.",
+      "cons": [
+       "Replies from those five models change without you touching anything."
+      ]
+     }
+    },
+    {
+     "id": "c-ctx",
+     "call": "Context length keeps starting at 64k in this build",
+     "why": "Fitting the starting value to each computer's memory needs measured cut-off points, which I do not have yet. It stays a follow-up rather than a guess.",
+     "more": {
+      "today": "64k on every computer.",
+      "change": "No change now. The row shows the memory each choice needs, so a low-memory computer can be turned down by hand. The measured version is added to work item 391."
+     }
+    },
+    {
+     "id": "c-threads",
+     "call": "Processor threads keep starting at Auto, on every system",
+     "why": "The engine's own choice looks wrong on Windows and some Intel chips, but nothing is measured. The row lets anyone set a number meanwhile.",
+     "more": {
+      "today": "The engine works it out per computer.",
+      "change": "No change now. Measuring it is added to work item 391."
+     }
+    },
+    {
+     "id": "c-compress",
+     "call": "Compression is one list: Off, Half, Both; Both is offered only where this computer's graphics support it",
+     "why": "On a computer without that support, Both stops every model loading, so it is not shown there at all."
+    },
+    {
+     "id": "c-rows",
+     "call": "Two rows appear only where they apply",
+     "why": "Which graphics chip shows only with two or more chips. Keep expert layers on the processor shows only on models built from experts."
+    },
+    {
+     "id": "c-ranges",
+     "call": "Number boxes have limits",
+     "why": "Temperature 0 to 2, top-k 0 to 200, top-p and min-p 0 to 1, repeat penalty 1 to 2. Outside those, replies turn to nonsense or loop. Extra engine flags stays open for anyone who wants more."
+    },
+    {
+     "id": "c-close",
+     "call": "Closing with changes waiting asks Apply, Discard or Keep editing",
+     "why": "As you ticked. With nothing waiting, the window just closes."
+    },
+    {
+     "id": "c-busy",
+     "call": "While Apply is checking and reloading, the bar shows it is working and both buttons are off",
+     "why": "A second press cannot start a second reload. If it fails, the bar stays with the reason and your changes are still there to fix."
+    },
+    {
+     "id": "c-test",
+     "call": "Test speed is off while changes are waiting",
+     "why": "It would measure the old settings and label them new."
+    },
+    {
+     "id": "c-one",
+     "call": "The speed test keeps one earlier result per model",
+     "why": "Enough for before and after. A longer history belongs to the fuller testing space."
+    }
+   ]
+  },
+  {
+   "id": "P-12",
+   "page": "Checks",
+   "intro": "Checks I suggest for this build. Switch any on or off, or leave a comment for a checker.",
+   "stage": "before"
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Checks I will run",
+   "calls": [
+    {
+     "id": "k-review",
+     "call": "A fresh reviewer reads the finished change",
+     "why": "Looks for anything that breaks a rule or could surprise you.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who has seen none of this conversation reads the changed code and this plan, then lists anything wrong, risky or different from what you approved.",
+      "returns": "One status row, and each finding as its own row saying what was done about it.",
+      "why": "This build rewrites the one file where a bad line stops every local model. A second pair of eyes is worth it."
+     }
+    },
+    {
+     "id": "k-trace",
+     "call": "Every row you approved is traced to what was built",
+     "why": "Nothing you asked for is silently dropped.",
+     "result": "run",
+     "more": {
+      "does": "Goes through every row of these pages and your earlier answers, and matches each to the built screen or behaviour.",
+      "returns": "A list of rows built as planned, and any that were adjusted, with the reason.",
+      "why": "There are about forty rows across this deck; tracing is how none gets lost."
+     }
+    },
+    {
+     "id": "k-grader",
+     "call": "A fresh grader compares the built screens with the pictures you picked",
+     "why": "Catches drift between the drawing and the real thing.",
+     "result": "run",
+     "more": {
+      "does": "Someone who did not build it photographs the finished screens in several themes and compares them with the pictures on the screens page.",
+      "returns": "Pass, or each difference as a row with both pictures.",
+      "why": "You rejected the look of this twice; the built version must match what you finally picked."
+     }
+    },
+    {
+     "id": "k-gate",
+     "call": "The done gate",
+     "why": "The work is not called finished until every request has a result and you change nothing.",
+     "result": "run",
+     "more": {
+      "does": "An automatic check that every request on the first page has an after-build row, every check left on has a result, and your last pass changed nothing.",
+      "returns": "Finished or not, with what is missing.",
+      "why": "Standard for every feature."
+     }
+    },
+    {
+     "id": "k-engine",
+     "call": "Every setting is saved and loaded on a real engine in a separate test copy of the app",
+     "why": "Your own app and its engine are never touched.",
+     "result": "run",
+     "more": {
+      "does": "In a test copy of the app with its own engine: set every setting, press Apply, confirm the engine reports the new value, then force one bad value and confirm nothing is saved and Undo works.",
+      "returns": "One row per setting, and a picture of the failure and Undo.",
+      "why": "The only real proof that a control does what its row says."
+     }
+    },
+    {
+     "id": "k-themes",
+     "call": "Every screen photographed in every theme, on a computer and a phone",
+     "why": "Includes the loud pink theme, where a filled bar is at its loudest.",
+     "result": "run",
+     "more": {
+      "does": "Takes each of the six screens in all seven themes at computer and phone size and reads every picture.",
+      "returns": "The pictures, with any that look wrong called out.",
+      "why": "The filled bar and the phone layout are the two things most likely to look off in another theme."
+     }
+    },
+    {
+     "id": "k-ux",
+     "call": "An outsider tries the screens cold",
+     "why": "Someone with no knowledge of this work tries to change a setting and says where they got lost.",
+     "result": "skip",
+     "more": {
+      "does": "A tester who has seen nothing but the app is asked to make a model's replies steadier and to give it a longer memory, and reports every point of confusion.",
+      "returns": "Their findings as rows, with shorter wording they suggest.",
+      "why": "Off unless you ask. Worth switching on here: these screens are full of terms most people have never met."
+     }
+    }
+   ]
+  },
+  {
+   "id": "W-6",
+   "words": true,
+   "surface": "Local models",
+   "path": "Settings, Local models",
+   "headline": "Left for you to try, after the build",
+   "calls": [
+    {
+     "id": "t-feel",
+     "call": "Change two settings on a model you use, press Apply, and see whether the wait feels acceptable",
+     "why": "Only you can judge the pause on your real models.",
+     "result": "todo"
+    },
+    {
+     "id": "t-speed",
+     "call": "Run Test speed, change How far to guess ahead, apply, and run it again",
+     "why": "The two lines should make it obvious which was faster.",
+     "result": "todo"
+    },
+    {
+     "id": "t-phone",
+     "call": "Open a model's settings from your phone while it manages this computer",
+     "why": "I can photograph a phone-sized window, not hold your phone.",
+     "result": "todo"
+    }
+   ]
   }
  ]
 }

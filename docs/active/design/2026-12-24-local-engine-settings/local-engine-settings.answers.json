@@ -1,25 +1,37 @@
 {
  "deck": "local-engine-settings",
- "started": "2026-12-25T09:26:35.540Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-25T10:30:59.550Z",
+ "submitted": "2026-12-25T10:31:27Z",
+ "cur": 2,
  "answers": {
   "L-3": {
    "ok": {
     "s-failed": true,
     "s-speed": true,
     "s-inherit": true,
-    "s-close": true
+    "s-close": true,
+    "s-phone": true,
+    "s-engine": true
    },
-   "t": 1798190795564
+   "t": 1798194686942,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "D-4": {
+   "v": "pick",
+   "pick": "accent",
+   "t": 1798194670793,
+   "seconds": 6,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T09:26:35Z",
+  "at": "2026-12-25T09:26:51Z",
   "branch": "session/388-local-engine-settings",
-  "commit": "5e9b72ded48fe032a51383559cce29ae10469b64",
+  "commit": "709b1576eee3479cc965c03519e51f7b5c853463",
   "spec_sha256": "bf8a13022ffd47ea8ffce804f4ae38b14c3ac2c033717de6f45a25a7d641d773",
-  "spec_dirty": true,
+  "spec_dirty": false,
   "ids": [
    "T-1",
    "S-1",
