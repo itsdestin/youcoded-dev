@@ -13,7 +13,7 @@ from test_grows import base_spec, question
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
 REAL = next(iter(glob.glob(os.path.join(REPO, 'docs', '*', 'design', '2026-12-23-agent-workflow'))), None)
-START = '# Grow\nGoal: Grow things.\n## looks | How it looks | current\n## unsorted | Not filed yet | current\n'
+START = '# Grow\nGoal: Grow things.\n## looks | How it looks | current\n## other | Other things | planned\n## unsorted | Not filed yet | current\n'
 FULL = '''# Mesh
 Goal: your devices act as one.
 ## closing | Close a chat, or quit | built
@@ -39,6 +39,8 @@ Not current. Do not build from this page.
   Closed only when marked complete.
   > if i mark it
 '''
+
+ONE = START.replace('## other | Other things | planned\n', '')   # with one part, what he only accepts files itself
 
 
 write = D._write
@@ -294,7 +296,7 @@ def yesno(sid, headline, **kw):
 class ApprovedText(Base):
     """An entry without his words keeps the deck's own text that he approved, labelled as that and never as his."""
     def notes(self):
-        return {e['source']: e.get('notes') or [] for e in self.unsorted()}
+        return {e['source']: [n for n in e.get('notes') or [] if n != D.EASY] for e in self.unsorted()}
 
     def test_a_yes_keeps_the_whole_card_and_a_no_never_looks_approved(self):
         spec = self.deck(yesno('S-1', 'It depends.'), yesno('S-2', 'It depends.'), yesno('S-3', 'Said more.'), yesno('S-4', "Don't know."), yesno('S-5', 'Same.', changed='Same.', risk='It may stack.\n\nRarely.'))
@@ -323,7 +325,7 @@ class ApprovedText(Base):
         a, b, c = ['Approved row a: Because.', 'Approved row a: z'], ['Approved row b.1: Because.', 'Approved row b.1: z'], ['Approved row c: Because.', 'Approved row c: Longer.']
         self.assertEqual(self.notes(), {'grow#L-1/a+b.1+c': a + b + c})
         self.dec('part', 'moving', '--name', 'Move'); self.dec('file', 'D1/b.1', 'moving', 'new')
-        e = self.book().entries(); self.assertEqual((e['D2']['notes'], e['D1']['notes']), (b, a + c))
+        e = self.book().entries(); self.assertEqual((e['D2']['notes'], e['D1']['notes']), (b, [*a, *c, D.EASY]))
         self.dec('file', 'D1', 'looks', 'new'); self.submit(spec, {'L-1': {'v': 'other', 'ok': {'c': True}, 'changes': {'a': 'no'}}}, '2026-12-26T18:00:00Z')
         self.assertEqual(self.book().entries()['D1']['notes'], a + c); self.dec('file', 'D3', 'looks', 'replaces', 'D1/a', '--why', 'He said no to a.')
         book = self.book(); self.assertEqual(book.entries()['D1']['notes'], c); self.assertEqual(book.history()[0]['notes'], a)
@@ -337,6 +339,16 @@ class ApprovedText(Base):
         self.assertEqual(got, [('grow#L-1/a', 'What gets built → Row a is so. (Will run) (accepted as listed)', None, 'Approved row a: Because.'), ('grow#L-1/d', 'He asked for a change to: Row d is so.', 'also this', ''),
                                ('grow#L-1/b', 'He set this to Passed: Row b is so. (answered)', None, 'Approved row b: Because.'), ('grow#L-1/c', 'He set this to Skip: Row c is so. (answered)', None, 'Not approved row c: Because.')])
         self.assertEqual(D.tick_rows(self.unsorted()[0]), {'a': 'Row a is so. (Will run)'})
+
+    def test_no_text_twice_and_nothing_he_did_not_approve(self):
+        spec = self.deck(yesno('S-1', 'It opens at once', changed='It opens at once.', notice='A list. It opens at once', risk='a list'), question('Q-1', 'Which?', checked='Read it.'), rows('L-1', 'a', 'b'))
+        spec['steps'][2]['options'][0]['summary'] = 'first!'; a, b = spec['steps'][3]['calls']; b['result'] = 'skip'; a.update(when='You press it', then='Row a is so', more={'change': 'you press it.'})
+        self.submit(spec, {'S-1': {'v': 'yes'}, 'Q-1': {'v': 'pick', 'pick': 'a'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}); n = self.notes()
+        self.assertEqual(n['grow#S-1'], ['Approved notice: A list. It opens at once'])
+        self.assertEqual(n['grow#Q-1'], ['Proposed before his pick: Do it the other way.', 'Approved option pro: Quick.', 'Approved option con: Plain.'])   # no Today, Problem, how it was checked, or the other option
+        spec['steps'][2]['proposal'] = 'Either: the second way.'; self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'b'}}, '2026-12-26T18:00:00Z')
+        self.assertIn('Approved option text: The second way.', self.notes()['grow#Q-1'])   # what was turned down never stands in for it
+        self.assertEqual(n['grow#L-1/a+b'], ['Approved row a: You press it'])   # a check left at Skip is not going to happen
 
     def test_a_page_without_the_text_sees_no_changed_entries(self):
         spec = self.deck(yesno('S-1', 'It depends.'), rows('L-1', 'a', 'b')); a = {'S-1': {'v': 'yes'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}
@@ -462,6 +474,40 @@ class Filing(Base):
         self.dec('start', 'Grow', 'A goal.'); self.assertEqual(self.book().page['goal'], 'A goal.')
 
 
+class FilesItself(Base):
+    """What he only accepted needs no session: it goes under the part its step names, or the only part there is."""
+    def where(self):
+        return {e['source'].partition('#')[2]: p['id'] for p in self.book().page['parts'] for e in p['entries']}
+
+    def test_with_one_part_only_his_words_and_changes_wait(self):
+        spec = self.deck(question('Q-1', 'Which?'), question('Q-2', 'And?'), question('Q-3', 'Type.'), yesno('S-1', 'A.'), yesno('S-2', 'B.'), yesno('S-3', 'C.'), yesno('S-4', 'D.'),
+                         rows('L-1', 'a', 'b'), rows('C-1', 'x', 'y'), question('Q-4', 'Pasted?'), question('Q-5', 'Blue or red?', settles=['D1']), page=ONE)
+        for c in spec['steps'][-3]['calls']:
+            c['result'] = 'run'
+        log = self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}, 'Q-2': {'v': 'pick', 'pick': 'a', 'note': 'but blue'}, 'Q-3': {'v': 'wrote', 'text': 'mine'}, 'S-1': {'v': 'yes'}, 'S-2': {'v': 'no'}, 'S-3': {'v': 'other'},
+                                 'S-4': {'v': 'other', 'dk': True}, 'L-1': {'v': 'other', 'ok': {'a': True}, 'changes': {'b': 'smaller'}}, 'C-1': {'v': 'yes', 'ok': {'x': True, 'y': True}, 'results': {}},
+                                 'Q-4': {'v': 'pick', 'pick': 'a', 'attach': {'note': [{'path': 'p.png'}]}}, 'Q-5': {'v': 'pick', 'pick': 'a'}})
+        self.assertEqual({k for k, p in self.where().items() if p == 'looks'}, {'Q-1', 'S-1', 'L-1/a', 'C-1/x+y'})
+        self.assertRegex(log, r'filed by itself: D1, .* under looks'); self.assertRegex(log, r'to file: D2, D3')
+
+    def test_a_step_or_its_page_names_the_part(self):
+        spec = self.deck(question('Q-1', 'Which?', part='other'), question('Q-2', 'And?'), question('Q-3', 'More?', part='nope')); spec['steps'][0]['part'] = 'looks'
+        a = {q: {'v': 'pick', 'pick': 'a'} for q in ('Q-1', 'Q-2', 'Q-3')}; self.submit(spec, a)
+        self.assertEqual(self.where(), {'Q-1': 'other', 'Q-2': 'looks', 'Q-3': 'unsorted'}); self.assertNotIn('Only accepted', D._read(self.page).split('## unsorted')[0])
+        self.assertTrue(any('Q-3' in e and 'no part "nope"' in e for e in D.check(spec)[0]))
+        spec['steps'][3]['part'] = 'other'; self.assertEqual(D.check(spec)[0], []); self.assertEqual(self.where()['Q-3'], 'other')   # named later: the next build files it
+        self.submit(spec, a); self.assertEqual(len(self.book().entries()), 3)
+
+    def test_an_answer_that_replaces_one_goes_where_that_was_and_a_possible_clash_waits(self):
+        spec = self.deck(question('Q-1', 'Which?'), rows('L-1', 'a', 'b')); self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}, 'L-1': {'v': 'other', 'ok': {}, 'note': 'all smaller'}})
+        self.dec('file', 'D1,D2', 'looks', 'new'); self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'b'}, 'L-1': {'v': 'other', 'ok': {'a': True}}}, '2026-12-26T18:00:00Z')
+        self.assertEqual(self.where(), {'Q-1': 'looks', 'L-1': 'looks', 'L-1/a': 'unsorted'})
+
+    def test_a_full_part_keeps_it_waiting(self):
+        spec = self.deck(yesno('S-1', 'A.', changed='w' * 5900), yesno('S-2', 'B.', changed='v' * 900), page=ONE); self.submit(spec, {'S-1': {'v': 'yes'}, 'S-2': {'v': 'yes'}})
+        self.assertEqual(sorted(self.where().values()), ['looks', 'unsorted'])
+
+
 class Chat(Base):
     def setUp(self):
         super().setUp(); self.spec = self.deck()
@@ -543,6 +589,21 @@ class Chat(Base):
         self.assertIn('not an exact piece', self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'Make it "blue"', ok=False))
         self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'make it "blue"'); self.assertEqual(self.book().entries()['D1']['words'], 'make it "blue"')
         self.assertIn('no message of his', self.dec('file', 'chat:99999999', 'looks', 'new', ok=False))
+
+    def test_a_new_page_starts_at_the_latest_message_and_says_what_it_left_out(self):
+        os.remove(self.page); self.chat('fix the engine', 'let me pin a chat', 'ok go')
+        out = self.dec('start', 'Pin', 'Pin a chat.'); self.assertIn('2 earlier messages of his in this chat are left out', out); self.assertIn('--from', out); self.assertIn('let me pin a chat', out)
+        out = self.dec('chat'); self.assertIn('ok go', out); self.assertNotIn('fix the engine', out); self.assertIn('2 earlier messages', out)
+        self.assertTrue(any('2 earlier messages' in w for w in D.check(self.spec)[1]))
+        self.assertIn('fix the engine', self.dec('chat', '--all')); self.assertIn('pin a chat', self.dec('chat', '--from', '00000001'))
+        out = self.dec('chat'); self.assertIn('let me pin a chat', out); self.assertIn('1 earlier message of his', out); self.assertNotIn('2026-12-25\nfix the engine', out)
+        self.dec('rest', '--through', '00000002'); self.assertEqual(D.check(self.spec)[0], []); self.dec('chat', '--from', '99999999', ok=False)
+        self.dec('chat', '--from', '00000000'); out = self.dec('chat'); self.assertIn('fix the engine', out); self.assertNotIn('left out', out)
+
+    def test_the_start_can_be_named_with_the_page_and_a_chat_without_one_is_asked_about_all(self):
+        os.remove(self.page); self.chat('fix the engine', 'let me pin a chat', 'ok go'); self.dec('start', 'Pin', 'Pin a chat.', '--from', '00000001')
+        self.assertIn('let me pin', self.dec('chat')); self.assertIn('1 earlier message of his', self.dec('chat'))
+        self.chat('another', 'chat', sid='22222222-aaaa-bbbb-cccc-000000000000'); self.assertIn('another', self.dec('chat'))
 
     def test_what_is_left_of_a_message_filed_in_part_must_be_filed_or_passed_over(self):
         self.chat('Make the header blue. Also never sync photos.', 'Red. Red.', 'thanks')
