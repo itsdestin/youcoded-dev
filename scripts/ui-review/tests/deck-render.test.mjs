@@ -1219,6 +1219,8 @@ print(p)`;
     await sleep(800);
     const c = await cdp(await freePort(), 1440, 900);
     try {
+      // The page is short until its pictures arrive, so a loaded machine can show the screen for a moment first; then it is rightly set up.
+      await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(function look() { const f = document.querySelector('.screenframe'), r = f && f.parentElement.getBoundingClientRect(); if (r && r.height && r.top < innerHeight && r.bottom > 0) window.__wasSeen = true; requestAnimationFrame(look); })()` });
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.qpic img') && document.querySelector('.qpic img').complete").catch(() => false)); i++) await sleep(250);
       assert.equal(await c.evaluate("document.querySelectorAll('.how .tip').length"), 1, 'Today carries its how-it-was-checked note');
@@ -1247,7 +1249,7 @@ print(p)`;
       // Waiting-notice wording pass: a screen still out of sight is not set up yet (the browser draws
       // nothing there to judge), and is the moment it scrolls into view.
       await c.evaluate("scrollTo(0, 0)"); await sleep(300);
-      if (await c.evaluate("document.querySelector('.screenframe').parentElement.getBoundingClientRect().top >= innerHeight"))
+      if (await c.evaluate("!window.__wasSeen && document.querySelector('.screenframe').parentElement.getBoundingClientRect().top >= innerHeight"))
         assert.equal(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length"), 0, 'out of sight: not set up yet');
       await c.evaluate("document.querySelector('.screenframe').scrollIntoView({block: 'center'})");
       for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length === 5").catch(() => false)); i++) await sleep(250);
@@ -2213,7 +2215,7 @@ p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1 = raw['steps'][0]
 def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
 row = b'\\x00' + b'\\x40\\x60\\x80' * 400
-png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
+png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
 for n in ('a.png', 'b.png'): open(os.path.join(os.path.dirname(p), n), 'wb').write(png)
 opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'shows': 'proposed', 'caption': 'On hover.'},
         {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'shows': 'proposed', 'caption': 'Always shown.'}]
@@ -2237,6 +2239,7 @@ json.dump(raw, open(p, 'w')); print(p)`;
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
       // the open question draws a picture in each option; clicking the picture opens the viewer WITHOUT picking the option behind it
+      assert.deepEqual(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-2\"] .variant .qpic .notapp')].map(p => p.innerText)"), Array(2).fill('Not the app: plain test squares'), 'he reads what a picture is when it is not the app');
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant .qpic img').length"), 2, 'an open pick between pictures shows both pictures');
       await ev("document.querySelector('article.q[data-id=\"Q-2\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(200);
       assert.equal(await ev("document.querySelectorAll('.viewer .vstage img').length"), 1, 'clicking an option picture opens the viewer');
@@ -2520,7 +2523,7 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); d = os.path.dirname(p)
 def chunk(t, x): return struct.pack('>I', len(x)) + t + x + struct.pack('>I', zlib.crc32(t + x) & 0xffffffff)
-def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
+def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
 for n, rgb in (('a.png', (200, 210, 230)), ('b.png', (210, 230, 205))): open(os.path.join(d, n), 'wb').write(png(1000, 560, rgb))
 for n in ('before.png', 'after.png'): open(os.path.join(d, n), 'wb').write(png(600, 380, (220, 220, 220)))
 def q(i, h, **kw): return {'id': i, 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': h, 'today': 'Plain today.', 'problem': 'Hard to find.', 'proposal': 'Make it clearer.', 'checked': 'read it', **kw}

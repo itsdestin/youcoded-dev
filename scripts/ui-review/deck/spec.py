@@ -682,7 +682,7 @@ def tickable(step):
         and bool(step['calls']) and not any(c.get('result') for c in step['calls'])
 
 
-# Which of a row's pictures an area was drawn on. Twin: page.js ROW_PIC.
+# Which of a row's pictures an area was drawn on. page.js reads this same pattern from the deck data, so keep it valid in both languages.
 ROW_PIC = re.compile(r'^row (.+?)( before| (?:screen|approved|finished) \d+)?$')
 
 

@@ -4,6 +4,7 @@ before a design counts as approved or finished. `check` runs when a page is buil
 
 The refusals apply only to decks started under these rules (`started_new`), so a deck already in progress keeps building."""
 import glob
+import hashlib
 import json
 import os
 import re
@@ -13,7 +14,8 @@ from . import mistakes
 from .boxes import diff_regions, image_size
 from .choices import fold_choices
 from .grows import STAGES, STAGE_NAMES, _steps, earlier_rounds, is_grows, real, step_info
-from .spec import SpecError, banned_in, is_page, load_spec, picture_problem, tickable, word_count
+from .shotmark import read_mark
+from .spec import SpecError, _not_the_app, banned_in, is_page, load_spec, picture_problem, tickable, word_count
 
 WAY = 2                  # the build stamp of a deck held to these rules
 STATES = {'loading': 'Loading', 'empty': 'Empty', 'error': 'Something went wrong', 'offline': 'Offline', 'phone': 'On a phone'}
@@ -153,26 +155,90 @@ def _row_problems(spec, info):
 
 # ── designs: seen in every state, one version left in the app, compared with what was built ──────
 
-def _proposed(x):
-    return any(p.get('picture') and p.get('shows') == 'proposed' for p in [x, *_screens(x)])
-
-
-def is_design(st):
-    """A card showing him something not built yet. Rows are small choices and are not one."""
-    return not st.get('calls') and any(map(_proposed, [st] + [o for o in st.get('options') or [] if isinstance(o, dict)]))
+def _pics(x):
+    """[(file, what it says it shows)] of one card, option or row."""
+    return [(p['picture'], p.get('shows')) for p in [x, *_screens(x)] if p.get('picture')]
 
 
 def _drawn_apart(st):
-    return sum(_proposed(o) for o in st.get('options') or [] if isinstance(o, dict)) > 1
+    """A pick between pictured options. Told by the kind of card, never by a label: designs are made in the app, so "built" on one is an
+    easy slip, and "today" on another would let it past every check here."""
+    return not st.get('calls') and sum(bool(_pics(o)) for o in st.get('options') or [] if isinstance(o, dict)) > 1
+
+
+def is_design(st, stage):
+    """A card showing him something he has not approved yet. Rows are small choices and are not one. Before the build nothing is
+    finished, so there a picture of anything but today's app is a design."""
+    new = ('proposed',) if stage == 'after' else ('proposed', 'built')
+    return not st.get('calls') and (_drawn_apart(st) or any(shows in new for x in [st, *(o for o in st.get('options') or [] if isinstance(o, dict))] for _, shows in _pics(x)))
+
+
+def _about_the_app(spec, st):
+    """A real screenshot is the app, whatever `not_the_app` says about the deck."""
+    return not _not_the_app(spec) or any(read_mark(os.path.join(spec['_base'], p)) for x in [st, *(st.get('options') or [])] for p, _ in _pics(x))
+
+
+def not_app_pictures(spec):
+    """{why, files} for the page: under every picture that is not a real screenshot he reads what it is instead."""
+    if not started_new(spec) or not _not_the_app(spec):
+        return None
+    files = {p for _, x in _places(spec) for p in [*(p for p, _s in _pics(x)), x.get('before')] if p}
+    return {'why': spec['not_the_app'], 'files': sorted(p for p in files if read_mark(os.path.join(spec['_base'], p)) is None)}
+
+
+def _stages(spec):
+    out, stage = {}, None
+    for st in spec['steps']:
+        if is_page(st):
+            stage = st.get('stage')
+        else:
+            out[st['id']] = stage
+    return out
+
+
+def _listed(st, key):
+    v = st.get(key)
+    return v if isinstance(v, list) else [v] if v else []
 
 
 def _covers(st):
-    s = st.get('states_of')
-    return s if isinstance(s, list) else [s] if s else []
+    return _listed(st, 'states_of')
 
 
 def _v(info, sid):
     return ((info[sid].get('_last') or {}).get('_a') or {}).get('v')
+
+
+def _approved(info, sid):
+    """Yes, or a pick. Other, a typed answer and No are not. An answer noted by hand carries no choice to read and counts."""
+    return info[sid]['answered'] and _v(info, sid) in ('yes', 'pick', 'picks', None)
+
+
+def _chosen(info, sid, upto=None):
+    """The option ids he picked: in his latest answer, or in the latest one up to round `upto`."""
+    story = [e for e in info[sid].get('_story') or [] if e.get('_a') and (upto is None or (e.get('_n') or 0) <= upto)]
+    a = story[-1]['_a'] if story else {}
+    return [a.get('pick')] if a.get('v') == 'pick' else list(a.get('picks') or []) if a.get('v') == 'picks' else []
+
+
+def _still_covers(info, states, sid):
+    """False when he picked another design after he saw these states: they show the one he left."""
+    n = (info[states].get('_last') or {}).get('_n')
+    return n is None or not _chosen(info, sid) or not _chosen(info, sid, n) or _chosen(info, sid) == _chosen(info, sid, n)
+
+
+def _replaced(spec, info):
+    """Ids of designs a later card he approved stands for: one that `replaces` it, or newer states of the same design."""
+    steps, out, more = _steps(spec), set(), True
+    while more:
+        more = False
+        for i, st in enumerate(steps):
+            sid, covers = st['id'], set(_covers(st))
+            if sid not in out and (covers and covers <= out or any(
+                    (s['id'] in out or _approved(info, s['id'])) and (sid in _listed(s, 'replaces') or covers and covers <= set(_covers(s))) for s in steps[i + 1:])):
+                out.add(sid)
+                more = True
+    return out
 
 
 def _missing_states(st):
@@ -183,6 +249,8 @@ def _missing_states(st):
 def _states_shape(spec):
     errs, steps = [], {st['id']: st for st in _steps(spec)}
     for sid, st in steps.items():
+        before = list(steps)[:list(steps).index(sid)]
+        errs += [f'{sid}: replaces names an earlier card in this deck, the design he has now seen redrawn; "{o}" is not one' for o in _listed(st, 'replaces') if o not in before]
         cannot = st.get('cannot')
         if cannot is not None:
             if not isinstance(cannot, dict) or not all(k in STATES and isinstance(v, str) and word_count(v) >= 3 and word_count(v) <= WHY_WORDS_MAX and not banned_in(v) for k, v in cannot.items()):
@@ -203,14 +271,15 @@ def _states_shape(spec):
 
 
 def _designs(spec, info):
-    """[(card, stage of its page, the card that shows its states or None)] for every design he answered and did not turn down."""
-    out, stage, steps = [], None, _steps(spec)
-    for st in spec['steps']:
-        if is_page(st):
-            stage = st.get('stage')
-        elif is_design(st) and info[st['id']]['answered'] and _v(info, st['id']) != 'no':
-            by = next((s for s in steps if st['id'] in _covers(s) and info[s['id']]['answered'] and _v(info, s['id']) in ('yes', 'pick', 'picks', None)), None)
-            out.append((st, stage, by or (st if not _missing_states(st) else None)))
+    """[(card, stage of its page, the card that shows its states or None)] for every design that stands: he answered it, did not turn it down,
+    and no later one he approved took its place."""
+    out, stages, steps, old = [], _stages(spec), _steps(spec), _replaced(spec, info)
+    for st in steps:
+        sid = st['id']
+        if _covers(st) or sid in old or not is_design(st, stages[sid]) or not info[sid]['answered'] or _v(info, sid) == 'no':
+            continue
+        by = next((s for s in reversed(steps) if sid in _covers(s) and _approved(info, s['id']) and _still_covers(info, s['id'], sid)), None)
+        out.append((st, stages[sid], (by or (st if not _missing_states(st) else None)) if _approved(info, sid) else None))
     return out
 
 
@@ -220,18 +289,24 @@ def _state_problems(spec, info, done=False):
     for st, stage, by in _designs(spec, info):
         if by:
             continue
-        line = (f'{st["id"]}: "{st.get("headline")}" is not approved yet: he has not seen and said yes to it as it looks {", ".join(_missing_states(st))}. '
-                f'Show them on one card with "states_of": "{st["id"]}"')
+        sid = st['id']
+        if _approved(info, sid):
+            line = (f'{sid}: "{st.get("headline")}" is not approved yet: he has not seen and said yes to it as it looks {", ".join(_missing_states(st) or STATES)}. '
+                    f'Show them on one card with "states_of": "{sid}"')
+        else:
+            line = (f'{sid}: "{st.get("headline")}" is not approved: he asked for something else. Show him the redraw: reopen this card, or make a later card with '
+                    f'"replaces": "{sid}". If the idea is dropped, reopen it and let him say no')
         if done or stage in STAGES and STAGES.index(stage) < cur:
             errs.append(line)
-        elif not any(st['id'] in _covers(s) and not info[s['id']]['answered'] for s in _steps(spec)):   # its states are in front of him now
+        elif not any(sid in _covers(s) + _listed(s, 'replaces') and not info[s['id']]['answered'] for s in _steps(spec)):   # it is in front of him now
             warns.append(line)
     return errs, warns
 
 
 # Destin: "When you choose between designs, the others are removed from the app straight away." Nothing marks a design as a
 # spare in the app: sessions switch between them with an address-bar word of their own invention. So the pick names those words;
-# the build proves each is in the app while he chooses, and nothing passes later while one is still there.
+# the build proves each is in the app while he chooses, and nothing passes later while one is still there. A piece only one design
+# uses is named on that option, so it may stay when he picks it.
 
 def app_folder(spec):
     from .serve import resolve_worktree
@@ -255,9 +330,17 @@ def _files_with(app, name, commit=None):
     return r.stdout.split('\n')[:-1]
 
 
-def _names(st):
-    n = st.get('in_app')
-    return [n] if isinstance(n, str) else [x for x in n or [] if isinstance(x, str)] if isinstance(n, list) else []
+REMOVED = 'removed'   # `in_app` of a pick he reopened after the other designs were taken out
+
+
+def _names(x):
+    n = x.get('in_app')
+    return [] if n == REMOVED else [i for i in _listed(x, 'in_app') if isinstance(i, str)]
+
+
+def _named(st):
+    """[(word in the app's code, the option it belongs to or None for the card's own)]"""
+    return [(n, None) for n in _names(st)] + [(n, o.get('id')) for o in st.get('options') or [] if isinstance(o, dict) for n in _names(o)]
 
 
 def _seen_steps(spec):
@@ -272,14 +355,9 @@ def _seen_steps(spec):
 
 
 def _leftover_problems(spec, info, done=False):
-    errs, warns, open_names, asked, stage_of, stage = [], [], set(), {}, {}, None
-    for st in spec['steps']:
-        if is_page(st):
-            stage = st.get('stage')
-            continue
-        stage_of[st['id']] = stage
-    app = None
-    now = {st['id']: st for st in _steps(spec)}
+    errs, warns, open_names, asked, stage_of = [], [], set(), {}, _stages(spec)
+    app, now, old = None, {st['id']: st for st in _steps(spec)}, _replaced(spec, info)
+    seen = list(_seen_steps(spec))
 
     def search(name, commit=None):
         nonlocal app
@@ -288,35 +366,52 @@ def _leftover_problems(spec, info, done=False):
             raise SpecError('the app this deck is about was not found, so what is left in it cannot be checked; name its worktree in "live": {"worktree": "<name>"}')
         return _files_with(app, name, commit)
 
+    def left(name, files):
+        return f'"{name}" is in {", ".join(files[:3])}{" and more" if len(files) > 3 else ""}'
+
     try:
         for st in now.values():
-            if info[st['id']]['answered'] or not _drawn_apart(st) or spec.get('not_the_app'):
+            sid = st['id']
+            if info[sid]['answered'] or not _drawn_apart(st) or not _about_the_app(spec, st):
                 continue
-            names = _names(st)
-            if not names or any(not re.fullmatch(r'[\w-]{4,}', n) for n in names):
-                errs.append(f'{st["id"]}: in_app names what keeps these designs side by side in the app: the word that switches between them, and any piece of the app only one of them '
-                            f'uses, e.g. "in_app": ["contextDesign", "ContextRowsDesign"]. The deck cannot move on until none of them is left')
+            if st.get('in_app') == REMOVED:
+                was = {n for s, _ in seen if s['id'] == sid for n, _o in _named(s)}
+                still = [left(n, f) for n in sorted(was) for f in [search(n)] if f]
+                if not was:
+                    errs.append(f'{sid}: "in_app": "removed" is for a pick he saw before, whose designs were then taken out of the app. This one never named any; name what holds its designs apart')
+                elif still:
+                    errs.append(f'{sid}: in_app says the designs were removed, but {"; ".join(still)}')
                 continue
-            open_names.update(names)
+            named, drawn = _named(st), [o for o in st['options'] if _pics(o)]
+            words = [n for n, _ in named]
+            if any(not re.fullmatch(r'[\w-]{4,}', n) for n in words) or not _names(st) and sum(bool(_names(o)) for o in drawn) < len(drawn) - 1:
+                errs.append(f'{sid}: in_app names what keeps these designs side by side in the app: on the card, the word that switches between them ("in_app": ["contextDesign"]); on an option, '
+                            f'a piece of the app only that one uses, which may stay if he picks it. With no switch, every option but one names its own. The deck cannot move on until what he did not pick is gone'
+                            + ('. If the designs were already taken out, say "in_app": "removed"' if st.get('reopened') else ''))
+                continue
+            errs += [f'{sid}: in_app names "{n}" twice; a piece named on an option is used by that one only' for n in sorted({n for n in words if words.count(n) > 1})]
+            open_names.update(words)
             base = subprocess.run(['git', '-C', app_folder(spec) or '.', 'merge-base', 'HEAD', 'origin/master'], capture_output=True, text=True).stdout.strip()
-            for n in names:
+            for n in words:
                 if not search(n):
-                    errs.append(f'{st["id"]}: in_app names "{n}", which is nowhere in the app ({app}), so nobody could tell when the designs are gone. Name what is really there')
+                    errs.append(f'{sid}: in_app names "{n}", which is nowhere in the app ({app}), so nobody could tell when the designs are gone. Name what is really there'
+                                + (', or say "in_app": "removed" if they were all taken out' if st.get('reopened') else ''))
                 elif base and search(n, base):
-                    errs.append(f'{st["id"]}: in_app names "{n}", which the app already used before these designs, so it will never be gone. Give the switch a name of its own')
-        for st, answered in _seen_steps(spec):
-            for n in _names(st):
-                asked[n] = st
-            if answered and _drawn_apart(st) and st['id'] not in now:
-                errs.append(f'{st["id"]}: keep the card "{st.get("headline")}" and its pictures in the deck; that is how he can ask for one of the other designs back')
+                    errs.append(f'{sid}: in_app names "{n}", which the app already used before these designs, so it will never be gone. Give the switch a name of its own')
+        stay = {n for s, _ in seen if s['id'] in now and s['id'] not in old and _approved(info, s['id']) for n, o in _named(s) if o in _chosen(info, s['id'])}
+        for st, answered in seen:
+            sid = st['id']
+            mine = _chosen(info, sid) if sid in now and sid not in old and _approved(info, sid) else []
+            for n, o in _named(st):
+                if not (o and o in mine) and not (n in stay and sid in old):
+                    asked[n] = st
+            if answered and _drawn_apart(st) and sid not in now:
+                errs.append(f'{sid}: keep the card "{st.get("headline")}" and its pictures in the deck; that is how he can ask for one of the other designs back')
         for n, st in asked.items():
-            if n in open_names:
-                continue
-            files = search(n)
+            files = [] if n in open_names else search(n)
             if not files:
                 continue
-            line = (f'{st["id"]}: designs he did not pick are still in the app: "{n}" is in {", ".join(files[:3])}{" and more" if len(files) > 3 else ""}. '
-                    f'Remove them, so the one he picked is the only way it works')
+            line = f'{st["id"]}: designs he did not pick are still in the app: {left(n, files)}. Remove them, so the one he picked is the only way it works'
             over = STAGES.index(stage_of.get(st['id']) or 'design') < STAGES.index(spec['stage'])
             (errs if done or over else warns).append(line)
     except SpecError as e:
@@ -328,14 +423,48 @@ def _leftover_problems(spec, info, done=False):
 
 def _approved_pictures(st, info):
     """[(label, file)] he said yes to on this card; the label is '' when there is only one."""
-    a = (info[st['id']].get('_last') or {}).get('_a') or {}
-    ids = [a.get('pick')] if a.get('v') == 'pick' else a.get('picks') or []
+    ids = _chosen(info, st['id'])
     chosen = [o for o in st.get('options') or [] if o.get('id') in ids]
     out = []
     for x in chosen or [st]:
         pics = ([(x.get('caption') or 'The screen', x['picture'])] if x.get('picture') else []) + [(label_of(s), s.get('picture')) for s in _screens(x)]
         out += [(f'{x["label"]}: {lab}' if len(chosen) > 1 else lab, p) for lab, p in pics]
     return out if len(out) != 1 else [('', out[0][1])]
+
+
+def _sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def _bytes(path):
+    try:
+        with open(path, 'rb') as f:
+            return f.read()
+    except OSError:
+        return None
+
+
+def picture_stamps(spec):
+    """["<file name, hashed> <its content, hashed>"] of every picture on the deck's cards. It rides in the build stamp into his answers, so
+    what he approved can be told from a file changed since. Hashed names: the stamp is read by a pattern that ends at the first brace."""
+    files = {p for _, x in _places(spec) for p, _s in _pics(x) if isinstance(p, str)}
+    return [f'{_sha(p.encode())[:12]} {_sha(data)[:20]}' for p in sorted(files) for data in [_bytes(os.path.join(spec['_base'], p))] if data is not None]
+
+
+def _not_his(spec, st, info, file, data):
+    """Why the picture in `file` cannot be taken for the one he said yes to, or None."""
+    built = (info[st['id']].get('_last') or {}).get('_built')
+    stamps = dict(x.split(' ') for x in (built or {}).get('pics') or [] if isinstance(x, str) and x.count(' ') == 1) if isinstance(built, dict) else {}
+    was = stamps.get(_sha(file.encode())[:12])
+    return 'there is no record of the picture he saw' if not was else 'the approved picture was changed after he answered' if was != _sha(data)[:20] else None
+
+
+def _is_copy(a, b):
+    """The same photograph: the same bytes, or a label saying it was taken at the very same moment."""
+    if _bytes(a) == _bytes(b):
+        return True
+    one, two = ((read_mark(p) or {}).get('taken') for p in (a, b))
+    return bool(one) and one == two
 
 
 def compare(spec, c):
@@ -352,8 +481,10 @@ def compare(spec, c):
             a, b = (os.path.join(spec['_base'], p or '') for p in (was, now))
             if not now or not os.path.isfile(a) or not os.path.isfile(b):
                 pair['why'] = 'one of the two pictures is missing'
-            elif os.path.realpath(a) == os.path.realpath(b):
-                pair['why'] = 'the approved picture was given as the finished one'
+            elif _not_his(spec, st, info, was, _bytes(a)):
+                pair['why'] = _not_his(spec, st, info, was, _bytes(a))
+            elif _is_copy(a, b):
+                pair['why'] = 'the finished picture is a copy of the approved one'
             else:
                 try:
                     if image_size(a)[0] != image_size(b)[0]:
@@ -377,6 +508,9 @@ def _compare_problems(spec, info, done=False):
             continue
         if c.get('dropped'):
             continue
+        if info[c['approved']]['answered'] and not _approved(info, c['approved']) or c['approved'] in _replaced(spec, info):
+            errs.append(f'{at}: approved names "{c["approved"]}", which is not the design he settled on; name the later one he said yes to')
+            continue
         for lab, p in (c['finished'].items() if isinstance(c.get('finished'), dict) else [('', c.get('finished'))]):
             why = picture_problem(spec, sid, p)
             if why:
@@ -398,9 +532,11 @@ def _compare_problems(spec, info, done=False):
         for k in ('differs', 'not_compared'):
             if c.get(k) is not None and (not isinstance(c[k], str) or not c[k].strip() or word_count(c[k]) > WHY_WORDS_MAX or banned_in(c[k])):
                 errs.append(f'{at}: {k} is one plain line ({WHY_WORDS_MAX} words at most)')
-    if spec['stage'] == 'after' and (done or started_new(spec)):
+    if done or spec['stage'] == 'after' and started_new(spec):
         shown = {c['approved'] for _, c in rows}
         for st, _stage, by in _designs(spec, info):
+            if not _approved(info, st['id']):
+                continue   # said by _state_problems
             want = by or st
             if want['id'] not in shown and _approved_pictures(want, info):
                 shown.add(want['id'])

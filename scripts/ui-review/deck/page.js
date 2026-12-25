@@ -259,7 +259,9 @@
   // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments and
   // such inside the clicked/expanded view. with more helpful click/hover effects"): matches the attachment tile chip,
   // shows a top-left comment count once marked, and opens the full-window viewer where drag-to-comment lives.
-  const pictureFig = (x, cls, pk, boxes) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${pk ? ` data-pk="${esc(pk)}"` : ''}${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt="">${(boxes || []).map(b => `<span class="diffbox" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></span>`).join('')}<span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}</figure>` : '';
+  // A picture that is not a real screenshot of the app says what it is, right under it.
+  const notApp = (...files) => DECK.notApp && files.some(f => DECK.notApp.files.includes(f)) ? `<p class="notapp">Not the app: ${esc(DECK.notApp.why)}</p>` : '';
+  const pictureFig = (x, cls, pk, boxes) => x.picture ? `<figure class="qpic${cls || ''}"><a href="${esc(x.picture)}" title="Click to open larger and comment"${pk ? ` data-pk="${esc(pk)}"` : ''}${x.shows ? ` data-shows="${esc(x.shows)}"` : ''}><img src="${esc(x.picture)}" alt="">${(boxes || []).map(b => `<span class="diffbox" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%"></span>`).join('')}<span class="piccm" hidden></span><span class="picchip${x.shows ? ` ${x.shows}` : ''}">${shownTag(x.shows) || '<span class="picopenlbl">Open</span>'}<span class="tileopen" aria-hidden="true">${ATT_ARROW}</span></span></a>${x.caption ? `<figcaption>${esc(x.caption)}</figcaption>` : ''}${notApp(x.picture)}</figure>` : '';
   // Pictures side by side: the steps of a path (numbered), or one screen in its different states. `pk` starts the name an area on one is saved under.
   const screensRow = (x, pk) => !(x.screens || []).length ? '' : `<div class="screens">${x.screens.map((s, i) => pictureFig({ picture: s.picture, shows: s.shows, caption: (x.in_order ? i + 1 + '. ' : '') + (s.label || STATE_NAME[s.state]) }, '', `${pk} ${i + 1}`)).join('')}</div>`;
   const STATE_NAME = { loading: 'Loading', empty: 'Empty', error: 'Something went wrong', offline: 'Offline', phone: 'On a phone' };
@@ -502,7 +504,7 @@
       + `<div class="attbody"${open ? '' : ' hidden'}><div class="attstrip scroll-mask-x">`
       + (c.before ? attTile(st, c, c.before, 'row ' + c.id + ' before', c.before_name || 'Before', c.before_shows || 'today', !!c.before_name) : '')
       + (c.picture ? attTile(st, c, c.picture, 'row ' + c.id, c.picture_name || (c.before ? 'After' : 'Open larger'), c.shows || (c.before ? 'built' : ''), !!c.picture_name) : '')
-      + `</div></div></div>`;
+      + `</div>${notApp(c.before, c.picture)}</div></div>`;
   };
   // WHY marks on an answered card (Destin, round 12: "why are the pictures missing?... we've lost some of our earlier design/feedback work"): the areas he drew on a
   // picture in an earlier round are in his saved answer (`grow.given.marks`). A settled card shows them on its picture and in the popup, read-only.
@@ -539,7 +541,7 @@
   // round 10 (accepted, or changes with no `ok` at all: the untouched rows were fine).
   // WHY a mark on a row's picture is the row's response (Destin, round 13: "just commenting on an image should count as a response/pencil/edit click"):
   // an area he drew on a row's picture (the popup's `row <id>` or `row <id> before`) changes that row exactly as a pencil comment does.
-  const ROW_PIC = /^row (.+?)( before| (?:screen|approved|finished) \d+)?$/;   // twin of spec.ROW_PIC
+  const ROW_PIC = new RegExp(DECK.rowPic);   // spec.ROW_PIC
   const rowMarks = (a, cid) => ((a || {}).marks || []).filter(m => (ROW_PIC.exec(m.pic || '') || [])[1] === cid);
   const rowOfPic = (st, pic) => { if (!st || !tickable(st)) return null; const m = ROW_PIC.exec(pic || ''); return m && st.calls.some(c => c.id === m[1]) ? m[1] : null; };
   // WHY marks and comments are required (code review F4): see spec.row_states, its twin. A bare area on a non-row picture is not the old shape.
@@ -2252,7 +2254,7 @@
     // {from, to} from a screen he retyped words on; a plain string from a round-3 wording row.
     for (const [k, t] of Object.entries(a.edits || {})) out.push(t && typeof t === 'object' ? '\n    reword "' + t.from + '" → "' + t.to + '"' + (t.state ? ' — seen with: ' + t.state : '') : '\n    reword ' + k + ' — "' + String(t || '').trim() + '"');
     // WHY the row's own words (round 13): an area on a row's picture is that row's comment, so the line says which row, by its words.
-    const picName = pic => { const r = /^row (.+?)( before)?$/.exec(pic || ''), c = r && (st.calls || []).find(x => x.id === r[1]); return c ? pic + ' ("' + c.call + '")' : pic; };
+    const picName = pic => { const r = ROW_PIC.exec(pic || ''), c = r && (st.calls || []).find(x => x.id === r[1]); return c ? pic + ' ("' + c.call + '")' : pic; };
     (a.marks || []).forEach((m, i) => out.push('\n    area ' + (i + 1) + ' on ' + picName(m.pic) + ' (left ' + m.x + '%, top ' + m.y + '%, ' + m.w + '% wide, ' + m.h + '% tall) — "' + String(m.text || '').trim() + '"'));
     // Pictures and file paths he pasted into a box (round 7): the path is what a session opens.
     for (const [k, l] of Object.entries(a.attach || {})) (l || []).forEach(p => out.push('\n    attached to ' + attachLabel(k) + ' — ' + pillWords(p)));

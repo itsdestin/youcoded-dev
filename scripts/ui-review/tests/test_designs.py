@@ -1,7 +1,9 @@
 """What a feature's growing deck must show about its goal, its rows and its designs (deck/designs.py): the refusals, which decks
 they apply to, the alternatives left in the app, and the finished screen compared with the approved one."""
+import itertools
 import json
 import os
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -25,6 +27,7 @@ cli = importlib.util.module_from_spec(_s)
 _s.loader.exec_module(cli)
 
 HEAD = {'Q-1': 'How the list looks', 'Q-2': 'The list in every state', 'L-1': 'What the list does', 'L-2': 'More about the list', 'L-9': 'What changed while building'}
+MOMENT = map(str, itertools.count())   # when each picture was taken: a real retake of an unchanged screen differs in this
 STATES = ['loading', 'empty', 'error', 'offline', 'phone']
 
 
@@ -37,8 +40,8 @@ def words(i, **kw):
 
 
 def pick(**kw):
-    return words('Q-1', today='It is one way.', problem='That is slow.', proposal='Draw it another way.', in_app=['chatListDesign'], variants=[
-        {'id': k, 'label': f'Design {k}', 'summary': 'Drawn.', 'picture': f'{k}.png', 'shows': 'proposed'} for k in ('a', 'b')], **kw)
+    return words('Q-1', today='It is one way.', problem='That is slow.', proposal='Draw it another way.', **{'in_app': ['chatListDesign'], **kw}, variants=[
+        {'id': k, 'label': f'Design {k}', 'summary': 'Drawn.', 'picture': f'{k}.png', 'shows': 'proposed'} for k in ('a', 'b')])
 
 
 def states(**kw):
@@ -78,7 +81,7 @@ class Case(unittest.TestCase):
         with open(p, 'rb') as f:
             raw = f.read()
         with open(p, 'wb') as f:
-            f.write(_with_mark(raw, {'by': 'shoot', 'screen': 'chat', 'theme': 'light', **(label or {}), **({'checks': {'v': 1, 'mistakes': list(mistakes)} if checks == 0 else checks} if checks is not None else {})}))
+            f.write(_with_mark(raw, {'by': 'shoot', 'screen': 'chat', 'theme': 'light', 'taken': next(MOMENT), **(label or {}), **({'checks': {'v': 1, 'mistakes': list(mistakes)} if checks == 0 else checks} if checks is not None else {})}))
 
     def spec(self, steps, stage='design', **kw):
         return {'title': 'D', 'key': 'd', 'out': 'd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'feature', 'stage': stage, 'live': {'worktree': self.app},
@@ -150,6 +153,43 @@ class WhichDecks(Case):
     def test_a_new_deck_stays_new_after_its_first_build(self):
         self.answer(self.spec([page('P-1', 'design'), rows()]), {'L-1': {'v': 'yes', 'ok': {'r': True}}})
         self.has(self.check(self.spec([page('P-1', 'design'), rows(), words('L-2', calls=self.BAD['calls'])]))[0], 'L-2/r: say when')
+
+
+class WhichCardIsADesign(Case):
+    """Told by the stage and the kind of card: the label he reads on a picture is easy to get wrong on a design made in the app."""
+    def test_options_called_built_or_today_are_still_designs(self):
+        for labels in (('built', 'built'), ('today', 'proposed'), ('today', 'built')):
+            q = pick()
+            for o, shows in zip(q['variants'], labels):
+                o['shows'] = shows
+            del q['in_app']
+            self.has(self.check(self.spec([page('P-1', 'design'), q]))[0], 'in_app names')
+
+    def test_a_design_called_built_needs_its_states(self):
+        q = words('Q-1', screens=[{'picture': 'a.png', 'label': 'The list', 'shows': 'built'}])
+        self.answer(self.spec([page('P-1', 'design'), q]), {'Q-1': {'v': 'yes'}})
+        self.code('')
+        self.has(self.check(self.spec([page('P-1', 'design'), q, page('P-2', 'before'), rows()], 'before'))[0], 'not approved yet')
+
+    def test_a_finished_screen_after_the_build_is_not(self):
+        q = words('Q-1', screens=[{'picture': 'a.png', 'label': 'The list', 'shows': 'built'}])
+        self.assertFalse(designs.is_design(q, 'after'))
+        self.assertTrue(designs.is_design(q, 'design'))
+
+    def test_not_the_app_does_not_hide_a_real_screenshot(self):
+        q = pick()
+        del q['in_app']
+        s = self.spec([page('P-1', 'design'), q], not_the_app='rough drawings on paper')
+        self.has(self.check(s)[0], 'in_app names')
+        for k in 'ab':
+            subprocess.run(['magick', '-size', '80x60', 'xc:#123', os.path.join(self.tmp, k + '.png')], check=True)
+        self.assertEqual(self.check(s)[0], [])
+        self.assertEqual(designs.not_app_pictures(self.load(s)), {'why': 'rough drawings on paper', 'files': ['a.png', 'b.png']})
+
+    def test_visual_is_satisfied_by_pictures_side_by_side(self):
+        two = [{'picture': 'a.png', 'label': 'The list', 'shows': 'proposed'}]
+        self.assertEqual(validate(self.load(self.spec([page('P-1', 'design'), words('Q-1', visual=True, screens=two), rows(visual=True, screens=two)])))[0], [])
+        self.has(validate(self.load(self.spec([page('P-1', 'design'), rows(visual=True)])))[0], 'flagged visual')
 
 
 class Overview(Case):
@@ -242,6 +282,52 @@ class States(Case):
         self.has(self.check(s)[0], 'not approved yet')
 
 
+class Replaced(Case):
+    """The latest design he approved stands for the ones before it."""
+    def move_on(self, *steps):
+        self.code('')
+        return self.check(self.spec([page('P-1', 'design'), *steps, page('P-2', 'before'), rows()], 'before'))[0]
+
+    def other_then_redraw(self, **redraw):
+        self.answer(self.spec([page('P-1', 'design'), pick()]), {'Q-1': {'v': 'other', 'note': 'make it a menu'}})
+        again = words('L-2', screens=[{'picture': 'new.png', 'label': 'As a menu', 'shows': 'proposed'}], **redraw)
+        first = pick(resolved='Drawn as a menu.')
+        self.answer(self.spec([page('P-1', 'design'), first, again]), {'L-2': {'v': 'yes'}}, '20261202')
+        seen = {**states(), 'states_of': 'L-2'}
+        self.answer(self.spec([page('P-1', 'design'), first, again, seen]), {'Q-2': {'v': 'yes'}}, '20261203')
+        return first, again, seen
+
+    def test_he_answers_other_and_approves_the_redraw(self):
+        self.assertEqual(self.move_on(*self.other_then_redraw(replaces='Q-1')), [])
+
+    def test_without_the_link_it_says_how(self):
+        self.has(self.move_on(*self.other_then_redraw()), '"replaces": "Q-1"')
+
+    def test_replaces_names_an_earlier_card(self):
+        for other in ('Q-9', 'Q-1'):
+            self.has(self.check(self.spec([page('P-1', 'design'), pick(replaces=other)]))[0], 'replaces names an earlier card')
+
+    def test_he_comments_on_the_states_and_approves_their_replacement(self):
+        self.answer(self.spec([page('P-1', 'design'), pick()]), {'Q-1': {'v': 'pick', 'pick': 'a'}})
+        self.answer(self.spec([page('P-1', 'design'), pick(), states()]), {'Q-2': {'v': 'other', 'note': 'the empty one is dull'}}, '20261202')
+        old, new = states(resolved='Redrawn.'), {**states(), 'id': 'L-2', 'headline': 'The list in every state, redrawn'}
+        self.has(self.move_on(pick(), old), 'not approved yet')
+        self.answer(self.spec([page('P-1', 'design'), pick(), old, new]), {'L-2': {'v': 'yes'}}, '20261203')
+        self.assertEqual(self.move_on(pick(), old, new), [])
+        # After the build only the settled states are compared, and the ones he sent back cannot stand in for them.
+        def after(card):
+            row = rows(approved=card, finished={'With chats': 'new.png', 'Loading': 'f-loading.png', 'Empty': 'f-empty.png', 'Something went wrong': 'f-error.png', 'On a phone': 'f-phone.png'})
+            return self.check(self.spec([page('P-1', 'design'), pick(), old, new, page('P-2', 'after'), row, CHANGED], 'after'))[0]
+        self.assertEqual(after('L-2'), [])
+        self.has(after('Q-2'), 'not the design he settled on')
+
+    def test_states_of_the_design_he_left_do_not_count(self):
+        self.approved()
+        self.code('')
+        self.answer(self.spec([page('P-1', 'design'), pick(reopened='You asked for the other one.', in_app='removed'), states()]), {'Q-1': {'v': 'pick', 'pick': 'b'}}, '20261203')
+        self.has(self.move_on(pick(), states()), 'not approved yet')
+
+
 class OneVersionLeft(Case):
     def test_the_names_are_required_and_must_really_be_in_the_app(self):
         s = self.spec([page('P-1', 'design'), pick()])
@@ -265,6 +351,29 @@ class OneVersionLeft(Case):
         self.has(self.check(moved)[0], 'did not pick are still in the app')
         self.code('')
         self.assertEqual(self.check(moved)[0], [])
+
+    def test_a_piece_only_one_design_uses_may_stay_when_he_picks_it(self):
+        q = pick()
+        del q['in_app']
+        q['variants'][0]['in_app'] = 'WideRows'
+        self.code('WideRows TallRows')
+        self.assertEqual(self.check(self.spec([page('P-1', 'design'), q]))[0], [])
+        for chosen, left, gone in (('a', 'WideRows', True), ('b', 'WideRows', False)):
+            self.answer(self.spec([page('P-1', 'design'), q]), {'Q-1': {'v': 'pick', 'pick': chosen}}, '2026120' + ('1' if chosen == 'a' else '2'))
+            self.code(left)
+            found = designs._leftover_problems(self.load(self.spec([page('P-1', 'design'), q])), designs.step_info(self.load(self.spec([page('P-1', 'design'), q]))), True)[0]
+            self.assertEqual(found == [], gone, (chosen, found))
+            os.remove(os.path.join(self.tmp, 'd.answers.2026120' + ('1' if chosen == 'a' else '2') + '.json'))
+            self.code('WideRows TallRows')
+
+    def test_reopening_after_the_others_were_removed(self):
+        again = lambda **kw: self.spec([page('P-1', 'design'), pick(reopened='You asked to see them again.', **kw), states()])   # noqa: E731
+        self.has(self.check(self.spec([page('P-1', 'design'), {**pick(), 'in_app': 'removed'}]))[0], 'a pick he saw before')
+        self.approved()
+        self.has(self.check(again(in_app='removed'))[0], 'says the designs were removed, but "chatListDesign" is in')
+        self.code('')
+        self.has(self.check(again())[0], '"in_app": "removed"')
+        self.assertEqual(self.check(again(in_app='removed'))[0], [])
 
     def test_the_other_designs_stay_in_the_deck(self):
         self.approved()
@@ -306,7 +415,29 @@ class Compared(Case):
         self.has(self.check(self.after())[0], 'different widths')
         self.assertIsNone(self.pairs(self.after())[0]['boxes'])
         self.assertEqual(self.check(self.after(not_compared='This window cannot be made the same width.'))[0], [])
-        self.has(self.check(self.after(finished={'With chats': 'a.png'}))[0], 'approved picture was given as the finished one')
+        self.has(self.check(self.after(finished={'With chats': 'a.png'}))[0], 'copy of the approved one')
+
+    def test_the_approved_picture_is_the_one_he_saw(self):
+        self.shot('a', draw='rectangle 10,10 20,20')
+        self.shot('new', draw='rectangle 10,10 20,20')
+        self.has(self.check(self.after())[0], 'changed after he answered')
+        self.assertIsNone(self.pairs(self.after())[0]['boxes'])
+
+    def test_a_copy_is_told_from_a_retake(self):
+        shutil.copy(os.path.join(self.tmp, 'a.png'), os.path.join(self.tmp, 'new.png'))
+        self.has(self.check(self.after())[0], 'copy of the approved one')
+        with open(os.path.join(self.tmp, 'new.png'), 'ab') as f:
+            f.write(b'touched')
+        self.has(self.check(self.after())[0], 'copy of the approved one')
+        self.shot('new')
+        self.assertEqual(self.check(self.after())[0], [])
+
+    def test_the_gate_reads_the_growing_deck_beside_a_separate_after_file(self):
+        self.code('chatListDesign')
+        self.load(self.spec([page('P-1', 'design'), pick(), states(), page('P-2', 'before'), rows()], 'before'))
+        with open(os.path.join(self.tmp, 'd.after.json'), 'w') as f:
+            json.dump({'title': 'After', 'steps': []}, f)
+        self.has(check_gate(self.path, os.path.join(self.tmp, 'd.after.json'))[0], 'did not pick are still in the app')
 
     def test_an_after_build_deck_without_the_pair_is_refused(self):
         self.has(self.check(self.after(approved=None, finished=None))[0], 'show the finished screen beside the one he approved')

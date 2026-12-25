@@ -17,6 +17,7 @@ from .grows import _steps
 from .shotmark import _with_mark, read_mark
 from .spec import SpecError, _not_the_app, _settled
 
+TYPED = 'He reworded “'      # on the decisions page: words he typed over the app's own (screen-mistakes.mjs `rewordings`)
 BEFORE_DIR = 'app-before'   # beside the spec: the pictures `app_before` took
 CACHE = os.path.expanduser('~/.cache/youcoded-app-before')
 SHOOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'shoot', 'shoot.mjs')
@@ -25,16 +26,24 @@ EDGE = 6
 
 
 def _pictures(spec):
-    """(where, file) of every picture that says it is proposed or finished work, on cards still open to him."""
+    """(where, file) of every picture of proposed or finished work, on cards still open to him. In a pick between pictures every option
+    counts, whatever it says it shows. A picture without the app's own label is skipped only where the deck says it is not of the app."""
+    from .designs import _drawn_apart
+    foreign = lambda p: _not_the_app(spec) and read_mark(os.path.join(spec['_base'], p)) is None   # noqa: E731
+    yield from (x for x in _claimed(spec, _drawn_apart) if not foreign(x[1]))
+
+
+def _claimed(spec, drawn_apart):
     for st in _steps(spec):
-        if _settled(spec, st['id']):
+        if _settled(spec, st['id']) or st.get('answered') and not st.get('reopened'):
             continue
+        apart = drawn_apart(st)
         for where, x in [(st['id'], st)] + [(f'{st["id"]}/{o.get("id")}', o) for k in ('options', 'calls') for o in st.get(k) or [] if isinstance(o, dict)]:
             if x.get('dropped'):
                 continue
             # A row's picture beside a "before" is the finished one unless it says otherwise.
             shown = [(x.get('picture'), x.get('shows') or ('built' if x.get('before') else None))] + [(s.get('picture'), s.get('shows')) for s in x.get('screens') or [] if isinstance(s, dict)]
-            yield from ((where, p) for p, shows in shown if p and shows in ('proposed', 'built') and not p.lower().endswith(('.webm', '.mp4')))
+            yield from ((where, p) for p, shows in shown if p and (shows in ('proposed', 'built') or apart and x is not st) and not p.lower().endswith(('.webm', '.mp4')))
             done = x.get('finished')
             yield from ((where, p) for p in (done.values() if isinstance(done, dict) else [done]) if isinstance(p, str))
 
@@ -116,15 +125,18 @@ def _sorted_out(spec):
 
 def problems(spec):
     """(refusals, warnings) for the pictures of proposed or finished work in this deck."""
-    if _not_the_app(spec):
-        return [], []
+    from .decisions import _read, page_path   # here: decisions imports grows, which spec imports late
     errs, told = [], {}
+    page = page_path(spec)
+    typed = page if page and TYPED in _read(page) else None
     try:
         for where, pic, info, new, known, sha in _sorted_out(spec):
             if new is None:
                 why = (info.get('checks') or {}).get('failed') if isinstance(info.get('checks'), dict) else None
                 errs.append(f'{where}: {pic} was not checked for simple screen mistakes{f" ({why})" if why else ""}. Take it again with `shoot` or `explore`')
-            elif new:
+            elif typed and 'words' not in (info['checks'].get('ran') or []):
+                errs.append(f'{where}: {pic} was not checked against the words he typed himself ({typed}). Take it again with `--decisions {typed}`')
+            if new:
                 errs.append(f'{where}: {pic} shows {"a mistake" if len(new) == 1 else f"{len(new)} mistakes"}: {"; ".join(m["say"] for m in new)}. Fix the screen and take the picture again. '
                             f'If the screen is right, the check is wrong: correct it in scripts/shoot/screen-mistakes.mjs, with the case in its tests. '
                             f'If the app had it before this work: `review-cards.py app-before <this deck>`')

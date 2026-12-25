@@ -63,13 +63,38 @@ class Mistakes(Case):
         s['steps'][1]['calls'][0] = {**rows()['calls'][0], 'screens': [{'picture': 'new.png', 'label': 'The list', 'shows': 'built'}]}
         self.has(self.errs(s)[0], 'L-1/r')
 
+    def test_every_option_of_a_pick_counts_whatever_it_says_it_shows(self):
+        self.shot('a', mistakes=[ORDER])
+        s = self.deck()
+        for shows in ('today', 'built'):
+            s['steps'][1]['variants'][0]['shows'] = shows
+            self.has(self.errs(s)[0], 'Save')
+
+    def test_his_own_words_unchecked_is_said(self):
+        s = self.deck()
+        del s['goal'], s['parts']
+        page_ = os.path.join(self.tmp, 'decisions.md')
+        for typed in (False, True):
+            with open(page_, 'w') as f:
+                f.write('# Chats\nGoal: Never lose a chat.\n## list | The chat list | current\n' + ('- D1 | 2026-12-01 | asked | deck\n  He reworded “Old” to:\n  > New\n' if typed else ''))
+            errs = mistakes.problems(self.load(s))[0]
+            self.assertEqual(any('words he typed' in e and page_ in e for e in errs), typed, errs)
+        for k in 'ab':
+            self.shot(k, checks={'v': 2, 'ran': ['line', 'words'], 'mistakes': []})
+        self.assertEqual(mistakes.problems(self.load(s))[0], [])
+
     def test_the_finished_side_of_a_before_and_after_counts(self):
         self.shot('new', mistakes=[ORDER])
         self.has(self.errs(self.spec([page('P-1', 'design'), rows(picture='new.png', before='a.png')]))[0], 'new.png')
 
     def test_a_deck_not_about_the_app_and_an_older_deck_are_left_alone(self):
         self.shot('a', checks=None)
+        self.has(self.errs(self.deck(not_the_app='plain test squares'))[0], 'a.png was not checked')
+        for k in 'ab':
+            subprocess.run(['magick', '-size', '80x60', 'xc:#123', os.path.join(self.tmp, k + '.png')], check=True)
         self.assertEqual(self.errs(self.deck(not_the_app='plain test squares'))[0], [])
+        self.shot('a', checks=None)
+        self.shot('b')
         with open(os.path.join(self.tmp, 'd.answers.json'), 'w') as f:
             json.dump({'deck': 'd', 'built': {'at': '2026-12-01T09:00:00Z'}, 'answers': {}}, f)
         self.assertEqual(self.errs()[0], [])

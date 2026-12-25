@@ -1315,3 +1315,4 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .cmpsaid.notrun{color:var(--no);font-weight:600}
 .diffbox{position:absolute;box-sizing:border-box;border:2px solid #e5484d;box-shadow:0 0 0 1px #fff;border-radius:4px;pointer-events:none}
 @media (max-width:700px){.screens.two{gap:8px} .screens .qpic>a img{max-height:200px}}
+.notapp{margin:0;font-size:12.5px;line-height:1.4;color:var(--fg-muted)}

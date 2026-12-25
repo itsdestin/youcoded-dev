@@ -15,7 +15,7 @@ from .crops import image_name, is_focus_crop
 from .live import APP_PANE_HEIGHT, APP_PANE_WIDTH, is_app_pane, has_live, is_live, live_base, pane_url, pane_width
 from . import designs, reopen_diff
 from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data
-from .spec import (QUESTION_FIELDS, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
+from .spec import (QUESTION_FIELDS, ROW_PIC, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
                     is_decide, is_dev, is_page, is_question, is_words, pages, run_names, step_runs, step_themes, validate,
                     workspace_root)
 
@@ -374,6 +374,8 @@ def _built(spec):
         pass
     if is_grows(spec):
         built['ids'] = [st['id'] for st in spec['steps'] if isinstance(st, dict) and not is_page(st) and st.get('id')]
+    if is_grows(spec):
+        built['pics'] = designs.picture_stamps(spec)
     if designs.started_new(spec):
         built['way'] = designs.WAY   # read back by the next build and the done gate: this deck is held to designs.py
     spec['_last_built'] = built   # review-cards.py build() keeps a copy of the spec as built when it was not committed
@@ -531,7 +533,8 @@ def deck_data(spec, boxes):
             on = [steps_by_id[i] for i in pgd['steps'] if i in steps_by_id and not steps_by_id[i].get('context')]
             if on and not pgd.get('record') and all((s_.get('grow') or {}).get('new') for s_ in on):
                 pgd['new'] = True
-    return {**live, **paged, **grown, **_built(spec), **({} if is_grows(spec) else _history(spec)), 'title': spec['title'], 'tag': (spec.get('tag') or '').strip() or None, 'key': spec['key'], 'runs': runs,
+    not_app = designs.not_app_pictures(spec)
+    return {**live, **paged, **grown, **({'notApp': not_app} if not_app else {}), 'rowPic': ROW_PIC.pattern, **_built(spec), **({} if is_grows(spec) else _history(spec)), 'title': spec['title'], 'tag': (spec.get('tag') or '').strip() or None, 'key': spec['key'], 'runs': runs,
             # Any other run name (`round3`) shows as written unless `labels` names it.
             'runLabels': {**{r: r for r in spec['runs']}, 'before': 'Before', 'after': 'After', 'today': 'Today', **spec.get('labels', {})},
             'themes': spec['themes'], 'themeNames': {t: NICE.get(t, t.replace('-', ' ').title()) for t in every},

@@ -57,6 +57,11 @@ def real(a):
     return bool(a) and bool(a.get('v')) and a.get('v') != 'skip'
 
 
+def pictured(x):
+    """One picture, several side by side, or the finished one beside the approved one."""
+    return bool(x.get('picture') or x.get('screens') or x.get('finished'))
+
+
 def answer_view(st, a):
     """(answer, notes) for one step and his saved answer to it, in plain words.
     WHY one function (it used to live inside build._history): the History panel and a growing deck's
@@ -312,7 +317,7 @@ def step_info(spec, **kw):
                 sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
                 old_st = (old_by_round.get(sha) or {}).get(sid) if sha else None
                 ans, notes = answer_view(old_st or st, a)
-                story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a})
+                story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a, '_n': r['n'], '_built': r.get('built')})
         hand = st.get('answered')
         latest = story[-1] if story else None
         hand_story = []
@@ -338,7 +343,7 @@ def step_info(spec, **kw):
             if s_['_a'] is not None and tickable(st):
                 s_['ticked'] = sum(1 for v in row_states(st, s_['_a']).values() if v == 'ok')
                 s_['rows'] = len(st.get('calls') or [])
-        info['story'] = [{k: v for k, v in s_.items() if k != '_a'} for s_ in story]
+        info['story'] = [{k: v for k, v in s_.items() if not k.startswith('_')} for s_ in story]
         # WHY (Destin, round 11: the answered card must show "how my response differed"): for a tick-or-change list
         # the card says how many rows he ticked; his comments on rows are already in `notes`.
         if last and info['answered'] and last['_a'] is not None:
@@ -361,6 +366,7 @@ def step_info(spec, **kw):
             info['late'] = st['late'].strip()
         info['_latest'] = latest
         info['_last'] = last
+        info['_story'] = story
         out[sid] = info
     return out
 
@@ -490,12 +496,12 @@ def problems(spec):
         if info[st.get('id')]['answered']:
             continue
         sid = st.get('id')
-        if st.get('visual') and not (st.get('picture') or (st.get('options') and all(o.get('picture') for o in st['options'] if isinstance(o, dict)))):
+        if st.get('visual') and not (pictured(st) or (st.get('options') and all(pictured(o) for o in st['options'] if isinstance(o, dict)))):
             errs.append(f'{sid}: "{st.get("headline", sid)}" is flagged visual but has no picture; a change he would see is judged from a picture, so add "picture" (a file beside the spec)')
         for c in st.get('calls') or []:
             if not isinstance(c, dict):
                 continue
-            if c.get('visual') and not c.get('picture'):
+            if c.get('visual') and not pictured(c):
                 errs.append(f'{sid}/{c.get("id")}: this row is flagged visual but has no picture; add "picture" (and "before" when it changed), or take "visual" off')
             m = c.get('more')
             if tickable(st) and m is not None and not (isinstance(m, dict) and any(m.get(k) for k in ('today', 'problem', 'change'))):

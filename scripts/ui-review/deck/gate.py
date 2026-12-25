@@ -360,7 +360,7 @@ def check_gate(before_path, after=None):
         for line in unlooked_in(aft, a_ans, settled):
             problems.append(f'after-build walkthrough, not finished: row {line} was not looked at - he neither ticked it nor asked for a change')
     from .designs import finish_problems   # here: designs reads what he saw through this module
-    problems += [f'not finished: {line}' for line in finish_problems(after)]
+    problems += [f'not finished: {line}' for path in dict.fromkeys((before_path, after)) for line in finish_problems(path)]
     for k, t in also_check(before, b_ans).items():
         notes.append(f'also check ({k}): {t}')
     if not problems:
