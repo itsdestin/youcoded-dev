@@ -1,0 +1,126 @@
+{
+ "W-1/first": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/remote-gate.tsx:473 (SetupFirst) and components/FirstRunView.tsx CHOICES_FIRST; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; phone-opens-at-once 'shows the sign-in choices at once and lets the logo go'; docs/active/design/2026-12-25-phone-instant-open/pictures/after-setup-phone.png; timings.md install to setup 0.666 s"
+ },
+ "W-1/chat": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/MainActivity.kt loadPage/Cover (no words); no 'Starting/Restarting the assistant' string left in renderer or app/src/main; docs/active/design/2026-12-25-phone-instant-open/pictures/after-last-chat.png; timings.md. Openings with no saved copy show the logo and then go to the chat as before"
+ },
+ "W-1/layout": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/styles/brand.css:149-154; docs/active/design/2026-12-25-phone-instant-open/pictures/after-setup-phone.png beside plan-setup.png"
+ },
+ "W-1/press": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/FirstRunView.tsx GettingReadyCard; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; phone-opens-at-once early-press, Cancel and API-key tests; docs/active/design/2026-12-25-phone-instant-open/pictures/after-getting-ready.png"
+ },
+ "W-1/size": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/first-run/SignInChoices.tsx:150-151, styles/brand.css:149-154; scratch/shoot/20261225-112155/first-run#phone-plan matches docs/active/design/2026-12-25-phone-instant-open/pictures/plan-setup-open.png"
+ },
+ "W-1/ts": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/hooks/useTailscaleOff.ts, remote-gate.tsx, components/ConnectionStrip.tsx; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; ConnectionStrip and remote-gate; scratch/shoot/20261225-112155/dev (dev/gate#tailscale-off), docs/active/design/2026-12-25-phone-instant-open/pictures/after-tailscale-off.png; timings.md 0.16 s / 0.52 s"
+ },
+ "W-1/cause": {
+  "verdict": "built differently",
+  "what": "Two parts are short. Each cause was to be timed before and after on the phone: assistant start (about 0.6 s) and restart have no 'after' number. And that start-up cause has no targeted fix beyond bundling (see W-3/b2).",
+  "why": "reason not found",
+  "proof": "docs/active/design/2026-12-25-phone-instant-open/timings.md 'After the build' has no backend-start or restart figure"
+ },
+ "W-2/s1": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-25-phone-instant-open/pictures/after-setup-phone.png beside plan-setup.png (real phone)"
+ },
+ "W-2/s2": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261225-112155/first-run#phone-plan (two themes) beside docs/active/design/2026-12-25-phone-instant-open/pictures/plan-setup-open.png; not pictured on the real phone"
+ },
+ "W-2/s3": {
+  "verdict": "built",
+  "proof": "docs/active/design/2026-12-25-phone-instant-open/pictures/after-getting-ready.png beside plan-wait.png; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; phone-opens-at-once"
+ },
+ "W-2/s4": {
+  "verdict": "built",
+  "proof": "scratch/shoot/20261225-112155/first-run#phone-no-room beside docs/active/design/2026-12-25-phone-instant-open/pictures/plan-full.png; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; phone-opens-at-once full-phone test. Not forced on a really full phone"
+ },
+ "W-2/s5": {
+  "verdict": "built differently",
+  "what": "The saved copy does not look exactly like the chat for every theme: a theme's downloaded (Google) font is not in the copy and particle effects are removed, so both can appear or change when the live chat takes over. Checked in code only, not seen on a phone.",
+  "why": "The copy keeps only <style> elements from the page head (the font is a <link>) and drops <canvas>",
+  "proof": "youcoded/desktop/src/renderer/saved-chat/capture.ts:16 (NOT_THE_CHAT) and the 'style[id]' line; youcoded/desktop/src/renderer/themes/theme-engine.ts:105 (font link). Default look matches: docs/active/design/2026-12-25-phone-instant-open/pictures/after-last-chat.png"
+ },
+ "W-2/s6": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/remote-gate.tsx SavedChatGate; docs/active/design/2026-12-25-phone-instant-open/pictures/after-tailscale-off.png beside plan-ts-bar.png; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; saved-last-chat and remote-gate"
+ },
+ "W-2/s7": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/remote-gate.tsx SavedKeyScreen tailscaleOff; scratch/shoot/20261225-112155/dev (dev/gate#tailscale-off); vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; remote-gate"
+ },
+ "W-2/s8": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/remote-gate.tsx COMPUTER_SLOW_AFTER_MS = 4_000; scratch/shoot/20261225-112155/dev/gate#slow; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; remote-gate"
+ },
+ "W-3/b1": {
+  "verdict": "built",
+  "proof": "youcoded/app/runtime/bundle-backend.mjs, build-backend.sh; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; android-backend-bundle; timings.md unpack 2.1 s to 0.25 s"
+ },
+ "W-3/b2": {
+  "verdict": "built differently",
+  "what": "Nothing was changed to load only what is needed first. The assistant's code is now one bundled file (still loaded whole), with the same compile cache it already had; no desktop/src/main file changed. No measurement shows it starting sooner.",
+  "why": "reason not found",
+  "proof": "git diff --stat origin/session/polish-campaign...HEAD -- desktop/src/main is empty; bundle-backend.mjs STARTER; the compile cache was already in headless-main.ts on the base branch; timings.md has no new backend-start figure"
+ },
+ "W-3/b3": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/MainActivity.kt loadPage (page loads without waiting); BackendService.kt pageToken; timings.md"
+ },
+ "W-3/b4": {
+  "verdict": "built differently",
+  "what": "The copy is taken when you leave the APP, not when you leave a chat. Leaving from a chat's terminal view takes none, and closing within about 1 s of leaving takes none, so an OLDER chat's copy can be what opens next.",
+  "why": "Android reports the app as left about 1 s late (timings.md); the terminal is deliberately not copied",
+  "proof": "youcoded/desktop/src/renderer/saved-chat/SavedChatHandOver.tsx:630-638; youcoded/app/src/main/kotlin/com/youcoded/app/bridge/LastChat.kt (one private file); vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; saved-last-chat"
+ },
+ "W-3/b5": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/saved-chat/saved-chat.ts takenOver/holdReadersPlace; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; saved-last-chat 'hands over what was typed', 'keeps to its own chat'; timings.md 'Filmed: no visible change' (font/effects caveat: W-2/s5)"
+ },
+ "W-3/b6": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/runtime/BackendService.kt:381-405 (first pause 0, then 1 s doubling to 30 s); vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; phone-opens-at-once 'at once after a restart'; timings.md filmed"
+ },
+ "W-4/logo": {
+  "verdict": "built",
+  "proof": "timings.md 0.45-0.67 s for the openings measured; youcoded/app/src/main/kotlin/com/youcoded/app/ui/BrandLoading.kt (no words). NOT measured: openings with no saved copy (first one after this update, after sign-out or closing that chat, from a notification), which may exceed 0.8 s"
+ },
+ "W-4/send": {
+  "verdict": "built differently",
+  "what": "(1) Returning to a computer: if it takes more than 4 s, the message is put back in the box and does NOT go by itself when the connection arrives. (2) Before the live app takes over, the sent message is held only in memory, so it is lost if Android stops the app then. (3) In the 25 s last-resort fallback, words for a phone-only chat are saved under a key that is never read back.",
+  "why": "(1) deliberate: the 'slow' state counts as nothing able to take it; (2) and (3) reason not found",
+  "proof": "youcoded/desktop/src/renderer/remote-gate.tsx SavedChatGate (stuck = trouble && !ownBackend); saved-chat/saved-chat.ts:806-842 (in-memory 'sent'), leaveSavedChat writes place 'phone' while state/draft-recovery.ts keyFor uses '' for the phone; docs/active/design/2026-12-25-phone-instant-open/pictures/after-early-send.png; vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; saved-last-chat 'goes back in the box when nothing can take it' (covers the return, not these three)"
+ },
+ "W-4/newer": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/saved-chat/SavedChatHandOver.tsx look(); vitest, 11 files matched by the eight names — 'Tests  127 passed | 8 skipped (135)'; saved-last-chat 'gives way to a newer chat when nothing was typed' and 'keeps to its own chat when something was typed'"
+ },
+ "W-4/noti": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/ui/AppWebView.kt lastChat() returns 404 when hasPendingSession(); read in code only, no test of this path found"
+ },
+ "W-4/forget": {
+  "verdict": "built differently",
+  "what": "Deleted on: closing a chat on the phone, disconnecting, and signing out of the YouCoded account, ChatGPT or Antigravity. NOT on signing out of Claude Code: the app tells you to type /logout and nothing listens for it (the copy goes only if Claude Code then ends that chat, which is untested). NOT on removing a pay-as-you-go API key. A desktop chat closed on the computer while the phone app was closed is not deleted either: it is drawn again at the next opening, and if no chat is open there the file stays and is drawn every time.",
+  "why": "reason not found",
+  "proof": "youcoded/desktop/src/renderer/remote-shim.ts signOut hooks (chatgpt, antigravity only); state/account-context.tsx; state/chat-notice-store.ts markChatClosed; components/ModelProviderBlocks.tsx:268-277 (/logout dialog); components/ProvidersSection.tsx:50 (providers.remove, no forget); saved-chat/SavedChatHandOver.tsx finish(null) calls endSavedChat only, never forgetLastChat"
+ },
+ "W-4/fail": {
+  "verdict": "built",
+  "proof": "youcoded/app/src/main/kotlin/com/youcoded/app/MainActivity.kt (Failed surface over the page when setup is done); setup unfinished: FirstRunView startFailed; docs/active/design/2026-12-25-phone-instant-open/pictures/after-cannot-start-phone.png; timings.md forced storage failure"
+ },
+ "W-4/narrow": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/first-run/SignInChoices.tsx:150-151 (max-sm sizes only); styles/brand.css layout scoped to .brand-stage--phone, applied only inPhoneApp()"
+ }
+}

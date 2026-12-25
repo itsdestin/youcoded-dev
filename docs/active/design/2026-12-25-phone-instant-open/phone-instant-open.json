@@ -4,7 +4,7 @@
  "out": "phone-instant-open.html",
  "grows": true,
  "tag": "feature",
- "stage": "before",
+ "stage": "after",
  "themes": [
   "light"
  ],
@@ -600,6 +600,371 @@
      }
     }
    ]
+  },
+  {
+   "id": "A-1",
+   "page": "What you got",
+   "intro": "One row per thing you asked for. Tick what is right; use the pencil to change one.",
+   "stage": "after"
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The YouCoded phone app",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "first",
+     "call": "A new install opens on setup in 0.67 seconds. It took 4.1.",
+     "why": "Three runs on your phone. No waiting screen.",
+     "from": "W-1/first",
+     "decided": "never let the user see any like \"starting your assistant\" or other waiting screens before the sign-in/setup screen"
+    },
+    {
+     "id": "chat",
+     "call": "Every later opening goes to your last chat in about 0.45 seconds. It took 1.5.",
+     "why": "After an update it is the same 0.46. A restart keeps the chat on screen.",
+     "from": "W-1/chat",
+     "decided": "it should just go straight to last chat. no more \"starting your assistant\" screen"
+    },
+    {
+     "id": "layout",
+     "call": "Setup choices sit between A and B, with the logo slightly lower.",
+     "why": "Photographed on your phone.",
+     "from": "W-1/layout",
+     "decided": "move it back up slightly, so its kinda betweena/b. move title down just a smidge"
+    },
+    {
+     "id": "press",
+     "call": "The \"getting ready\" card shows only after Log in is pressed too early.",
+     "why": "On your phone the assistant is ready about 1.1 seconds after opening, so you will rarely see it.",
+     "from": "W-1/press",
+     "decided": "wait till after the user presses sign in … then show a \"still getting ready\" progress card"
+    },
+    {
+     "id": "size",
+     "call": "Opening a choice keeps the text size and the heading in place.",
+     "why": "As you saw in the pictures.",
+     "from": "W-1/size",
+     "decided": "the scaling between the first screen with sign in options, then the open sign in menu, is wonky"
+    },
+    {
+     "id": "ts",
+     "call": "With Tailscale off, the app says so in 0.2 to 0.5 seconds and offers to open it.",
+     "why": "Timed on your phone. It reconnected by itself about 6 seconds after Tailscale came back.",
+     "from": "W-1/ts",
+     "decided": "doesn't accurately point out that tailscale is off, despite the fact that the app can check for this"
+    },
+    {
+     "id": "cause",
+     "call": "The causes were fixed first. Unpacking went from 2.1 seconds to about 0.3.",
+     "why": "The assistant itself starts in about 0.45 seconds instead of 0.6.",
+     "from": "W-1/cause",
+     "decided": "possibly move or hide that waiting time into the background after optimziing the cause"
+    }
+   ]
+  },
+  {
+   "id": "A-2",
+   "page": "The screens",
+   "intro": "Every screen that looks different. Open one to see it large; drag on it to comment.",
+   "stage": "after"
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The YouCoded phone app",
+   "headline": "Every screen that changed",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "Setup, the first thing a new person sees",
+     "why": "From your phone.",
+     "from": "W-2/s1",
+     "visual": true,
+     "picture": "pictures/after-setup-phone.png",
+     "shows": "built"
+    },
+    {
+     "id": "s3",
+     "call": "Log in pressed too early",
+     "why": "From a stand-in phone on this computer.",
+     "from": "W-2/s3",
+     "visual": true,
+     "picture": "pictures/after-getting-ready.png",
+     "shows": "built"
+    },
+    {
+     "id": "s4",
+     "call": "The assistant cannot start, during setup",
+     "why": "From your phone, with its storage blocked. A full phone says so by name on the same card.",
+     "from": "W-2/s4",
+     "visual": true,
+     "picture": "pictures/after-cannot-start-phone.png",
+     "shows": "built"
+    },
+    {
+     "id": "s5",
+     "call": "Opening the app later: your last chat",
+     "why": "Stand-in phone with made-up messages.",
+     "from": "W-2/s5",
+     "visual": true,
+     "picture": "pictures/after-last-chat.png",
+     "shows": "built"
+    },
+    {
+     "id": "send",
+     "call": "A message sent before the assistant is ready",
+     "why": "It shows at once and goes out by itself.",
+     "from": "W-4/send",
+     "visual": true,
+     "picture": "pictures/after-early-send.png",
+     "shows": "built"
+    },
+    {
+     "id": "s6",
+     "call": "Reopening with Tailscale off",
+     "why": "Stand-in phone. Your phone showed the same.",
+     "from": "W-2/s6",
+     "visual": true,
+     "picture": "pictures/after-tailscale-off.png",
+     "shows": "built"
+    },
+    {
+     "id": "s9",
+     "call": "The assistant restarting while a chat is open",
+     "why": "The chat and your half-written message stay.",
+     "from": "W-3/b6",
+     "visual": true,
+     "picture": "pictures/after-restart.png",
+     "shows": "built"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "A-3",
+   "page": "What changed",
+   "intro": "Where the finished app differs from the plan you approved.",
+   "stage": "after"
+  },
+  {
+   "id": "F-3",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The YouCoded phone app",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "Going back to a computer that takes over 4 seconds, an early message returns to the box.",
+     "why": "You press Send again. After a wait that long, sending by itself could surprise you.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c2",
+     "call": "Typing /logout in Claude Code may leave the saved chat on the phone.",
+     "why": "The app is not told about that command. Closing the chat deletes it. Every sign-out button in the app deletes it too.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c3",
+     "call": "Openings with no saved chat take longer than my 0.8 second goal.",
+     "why": "Up to 1.7 seconds on your phone with only the logo. That is the first opening after this update, after a sign-out, or if you close the app within a second of leaving it.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c4",
+     "call": "The assistant starts a little faster, but still loads everything at once.",
+     "why": "Loading parts later would gain little now that your chat shows first.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c5",
+     "call": "Moving theme effects, such as falling particles, start when the live chat takes over.",
+     "why": "The saved copy holds no moving parts.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c6",
+     "call": "Until the live chat takes over, only the message box, Send and notices respond.",
+     "why": "That lasts about a second. Other taps do nothing.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c7",
+     "call": "Leaving from the terminal view keeps no saved chat.",
+     "why": "Otherwise an older chat would open next time.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c8",
+     "call": "New messages can appear if a chat will not open or the saved copy cannot be deleted.",
+     "why": "They say what happened and where your words are.",
+     "built": "adjusted"
+    },
+    {
+     "id": "c9",
+     "call": "Everything else was built as planned.",
+     "why": "A second fresh reviewer checked all 28 approved rows and found none missing.",
+     "built": "as planned"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "A-4",
+   "page": "Checks",
+   "intro": "What was tested, what it found, and what was not tested.",
+   "stage": "after"
+  },
+  {
+   "id": "F-4",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The YouCoded phone app",
+   "headline": "Checks and their results",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "Timed every opening on your phone",
+     "why": "Old and new took turns. I did not time a restart on your phone; the stand-in reconnected in 0.1 to 0.3 seconds.",
+     "from": "W-5/c1",
+     "result": "pass"
+    },
+    {
+     "id": "k2",
+     "call": "Turned Tailscale off and on once on your phone",
+     "why": "It found the notice showing twice in one case. That is fixed and has an automatic test, but was not repeated on your phone.",
+     "from": "W-5/c2",
+     "result": "pass"
+    },
+    {
+     "id": "k3",
+     "call": "Made things go wrong on purpose",
+     "why": "Interrupted unpacking, a stopped assistant and blocked storage all behaved. A truly full phone was not forced: that would mean filling 157 GB.",
+     "from": "W-5/c3",
+     "result": "pass"
+    },
+    {
+     "id": "k4",
+     "call": "A fresh reviewer read the change",
+     "why": "13 problems found, all fixed. They are listed below.",
+     "from": "W-5/c4",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "k5",
+     "call": "Matched every approved row to the finished app",
+     "why": "The differences are on the \"What changed\" page.",
+     "from": "W-5/c5",
+     "result": "pass"
+    },
+    {
+     "id": "k6",
+     "call": "A fresh grader scored the result",
+     "why": "23 rows as approved, 5 built differently, none missing. I closed some of those gaps afterwards.",
+     "from": "W-5/c6",
+     "result": "pass"
+    },
+    {
+     "id": "k7",
+     "call": "The full set of automatic tests",
+     "why": "Still running.",
+     "from": "W-5/c7",
+     "result": "unclear"
+    },
+    {
+     "id": "k8",
+     "call": "The last fixes, on your phone",
+     "why": "The finished version has not been on your phone. Its last fixes were checked on the stand-in only.",
+     "result": "todo"
+    },
+    {
+     "id": "k9",
+     "call": "The folded outer screen and the iPhone app",
+     "why": "Neither was run.",
+     "result": "todo"
+    }
+   ]
+  },
+  {
+   "id": "F-5",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The YouCoded phone app",
+   "headline": "What the fresh reviewer found, all fixed",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "Early words could go to a different chat.",
+     "why": "They now wait for their own chat."
+    },
+    {
+     "id": "f2",
+     "call": "Words typed after an early Send were lost.",
+     "why": "They now stay in the box."
+    },
+    {
+     "id": "f3",
+     "call": "Early words were lost if the chat never appeared.",
+     "why": "They go back in the box with a notice."
+    },
+    {
+     "id": "f4",
+     "call": "An open Settings panel, or a typed key, could be saved in the copy.",
+     "why": "Panels and other typed fields are left out."
+    },
+    {
+     "id": "f5",
+     "call": "After signing out, the copy was saved again on leaving the app.",
+     "why": "That chat is no longer saved."
+    },
+    {
+     "id": "f6",
+     "call": "A computer removing your phone left its chat saved there.",
+     "why": "The copy is now deleted."
+    },
+    {
+     "id": "f7",
+     "call": "A phone chat could be mistaken for a computer chat, or the reverse.",
+     "why": "The copy now records where it really came from."
+    },
+    {
+     "id": "f8",
+     "call": "A slow start pulled a sent message back into the box.",
+     "why": "On the phone itself it now still goes by itself."
+    },
+    {
+     "id": "f9",
+     "call": "If the app broke, the saved picture could hide it for good.",
+     "why": "The picture now goes away by itself."
+    },
+    {
+     "id": "f10",
+     "call": "Downloading a file from a web address could fail on the phone.",
+     "why": "The missing piece is now included."
+    },
+    {
+     "id": "f11",
+     "call": "The app kept checking Tailscale while off screen.",
+     "why": "It now stops, which saves battery."
+    },
+    {
+     "id": "f12",
+     "call": "A login pressed before setup failed could open the browser later.",
+     "why": "The press is now forgotten."
+    },
+    {
+     "id": "f13",
+     "call": "Two connection attempts could cancel each other.",
+     "why": "Only the newest one counts."
+    }
+   ],
+   "list": "found-in-review"
   }
  ]
 }
