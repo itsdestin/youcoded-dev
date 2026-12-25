@@ -11,8 +11,8 @@ why: Destin: would it make sense to start using our own fork of llama.cpp in you
 work: session/338-youcoded-llama, session/338-own-engine
 ---
 Progress
-Done: Finding 2026-12-12: the app runs llama.cpp's VULKAN build on AMD by default (ROCm is an opt-in labelled 'usually slower in real use', gpu-detector.ts BACKEND_LABELS); our patches only change the ROCm/CUDA builds, so a straight swap speeds up nobody by default. Older unpinned numbers: patched ROCm beats stock Vulkan on prompt reading (Qwen4 ~1176 vs ~771 t/s d0) but Vulkan writes replies faster at depth (Qwen4 d64k 35.7 vs 27.5). Linux ROCm also needs system ROCm libraries.
-Next: Destin to choose: head-to-head patched-ROCm vs stock-Vulkan in app-like conditions first (recommended), then decide whether ROCm becomes the Strix Halo default and whether we build our own ROCm archives
+Done: Our Vulkan engine (public fork, branch strix-halo-vulkan) works in a test copy of the app: chat, files, long file and images all correct; long-file reading about 34 s to 20 s with Qwen4 on Strix Halo. Destin said yes to putting it in the app, Strix Halo on Linux first (2026-12-24).
+Next: Hosted build plus automatic choice by chip with fallback to the standard engine, being built on session/338-engine-by-chip; guess-ahead re-check; then Destin tries it before it merges.
 Blocked: nothing.
 
 Chats
