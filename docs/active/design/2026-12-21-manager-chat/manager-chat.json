@@ -1269,74 +1269,227 @@
     {
       "id": "R-2",
       "page": "Every screen",
-      "intro": "All redrawn to match your choices. The chats in them are made up.",
+      "intro": "Rebuilt from the app's own cards and the new permission cards. The chats in them are made up.",
       "stage": "before"
+    },
+    {
+      "id": "L-1",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "late": "You said the manager left too much empty space and that there must be a better way.",
+      "headline": "Where should the manager live?",
+      "today": "In the last drawings it floated in the bottom corner, with empty space above it and beside the list.",
+      "checked": "Compared with the app's other screens on December 25, 2026. Comments in Office documents already use a full-height side.",
+      "problem": "You disliked the empty space, and the round button on phones.",
+      "proposal": "The cards are the same in both layouts. What changes is where you talk to the manager, and how much of the window it uses.",
+      "options": [
+        {
+          "id": "sides",
+          "label": "Two full-height sides",
+          "recommended": true,
+          "picture": "pictures/new-two-sides.png",
+          "shows": "proposed",
+          "pros": [
+            "You can read a card and talk to the manager at the same time.",
+            "The whole window is used."
+          ],
+          "cons": [
+            "The manager's side is partly empty after a short conversation.",
+            "The list is narrower."
+          ]
+        },
+        {
+          "id": "column",
+          "label": "One column",
+          "picture": "pictures/new-one-column.png",
+          "shows": "proposed",
+          "pros": [
+            "Simpler, and nearly the same on a phone.",
+            "The manager stays small until you open it."
+          ],
+          "cons": [
+            "Opening it covers most of the list.",
+            "Wide windows have empty space on both sides."
+          ]
+        }
+      ]
     },
     {
       "id": "B-3",
       "words": true,
       "surface": "Manager and inbox",
       "path": "A new way to run several chats",
-      "headline": "Every screen",
+      "headline": "Every screen, rebuilt",
       "calls": [
         {
           "id": "inbox",
           "call": "The Inbox",
-          "why": "Grouped by job, with the first card open.",
-          "picture": "pictures/plan-inbox.png",
+          "why": "Chips are on the right. \"Step 4 of 5\", the Notes button and the row of outlined buttons are gone. The background sits in its own panel.",
+          "picture": "pictures/new-inbox.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "permission",
+          "call": "A permission card",
+          "why": "It's the new card from your chats, with the real command and the same three buttons. Red means it can't be undone.",
+          "picture": "pictures/new-permission.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "file",
+          "call": "Permission to change a file",
+          "why": "It shows exactly what will change.",
+          "picture": "pictures/new-permission-file.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "stopped",
           "call": "Stopped chats",
-          "why": "What happened, and one button to carry on.",
-          "picture": "pictures/plan-stopped.png",
+          "why": "A small icon in line with the title, what happened, and one button.",
+          "picture": "pictures/new-stopped.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "snooze",
+          "call": "Snoozing a card",
+          "why": "The clock at the top right opens your six times.",
+          "picture": "pictures/new-snooze.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "snoozed",
           "call": "Working and snoozed chats",
-          "why": "Both sit below what needs you.",
-          "picture": "pictures/plan-snoozed.png",
+          "why": "What each one is doing sits under its name. The arrow brings a snoozed card back.",
+          "picture": "pictures/new-working.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "away",
           "call": "After a few days away",
-          "why": "The catch-up comes first.",
-          "picture": "pictures/plan-away.png",
+          "why": "What finished, what's waiting, and one button to start.",
+          "picture": "pictures/new-away.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "manager",
-          "call": "The manager, open beside the Inbox",
-          "why": "It has just started fresh and written its briefing.",
-          "picture": "pictures/plan-manager.png",
+          "call": "The manager, just after a reset",
+          "why": "It fills the whole height of the window, with Notes as a second tab.",
+          "picture": "pictures/new-manager.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "notes",
           "call": "A manager's notes",
-          "why": "Archived work sits apart, at the bottom.",
-          "picture": "pictures/plan-notes.png",
+          "why": "Five sections that fold open. Archived is last.",
+          "picture": "pictures/new-notes.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "empty",
+          "call": "When nothing needs you",
+          "why": "This one is new. It hadn't been drawn before.",
+          "picture": "pictures/new-empty.png",
           "shows": "proposed",
           "visual": true
         },
         {
           "id": "phone",
           "call": "On a phone",
-          "why": "The round button opens the manager.",
-          "picture": "pictures/plan-phone.png",
+          "why": "The round button is gone. A full-width button opens the manager.",
+          "picture": "pictures/new-phone.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "phonemanager",
+          "call": "The manager on a phone",
+          "why": "The same two tabs, filling the screen.",
+          "picture": "pictures/new-phone-manager.png",
           "shows": "proposed",
           "visual": true
         }
       ],
-      "gallery": true
+      "gallery": true,
+      "reopened": "You said these screens were quite bad and asked for a rebuild based on the app's other screens. An Opus agent redrew all of them.",
+      "reframed": "Every screen is redrawn, and each row now says what changed. Permission cards and an empty Inbox are added."
+    },
+    {
+      "id": "L-2",
+      "words": true,
+      "surface": "Manager and inbox",
+      "path": "A new way to run several chats",
+      "headline": "Small choices in the new screens",
+      "calls": [
+        {
+          "id": "open",
+          "call": "In one column, the manager opens over the list",
+          "why": "It only matters if you pick one column.",
+          "more": {
+            "today": "It floated in a corner.",
+            "problem": "You can't see most of your cards while you talk to it.",
+            "change": "It grows up from the bottom, and the arrow closes it."
+          },
+          "picture": "pictures/new-column-manager.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "icons",
+          "call": "Three small icons replace the outlined buttons",
+          "why": "Open the chat, ask the manager, and snooze.",
+          "more": {
+            "today": "Three outlined buttons ran along the bottom.",
+            "problem": "You disliked them, but icons are harder to recognise.",
+            "change": "On a computer, pointing at one shows its name. A phone can't do that, so you'd learn them by using them."
+          },
+          "picture": "pictures/new-inbox.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "none",
+          "call": "No answer is picked for you",
+          "why": "\"Suggested\" is only a label.",
+          "more": {
+            "today": "Each choice had its own button.",
+            "problem": "If the suggestion came already picked, one stray press could send it.",
+            "change": "You pick, then press Send. That's one more press, the same as questions in your chats."
+          }
+        },
+        {
+          "id": "long",
+          "call": "A question fills most of a phone screen",
+          "why": "Send can be just below the bottom edge.",
+          "more": {
+            "today": "The old card was even longer.",
+            "problem": "All the background takes room on a small screen.",
+            "change": "You may need to scroll a little to answer. Nothing is left out, as you asked."
+          },
+          "picture": "pictures/new-phone.png",
+          "shows": "proposed",
+          "visual": true
+        },
+        {
+          "id": "pages",
+          "call": "The Inbox opens without the list of pages",
+          "why": "The button at the top left still opens your pages.",
+          "more": {
+            "today": "The page list took up the left side.",
+            "problem": "With the manager open too, the cards were squeezed.",
+            "change": "The Inbox gets the full window."
+          }
+        }
+      ]
     },
     {
       "id": "R-3",
@@ -1444,12 +1597,12 @@
         },
         {
           "id": "cost",
-          "call": "Cards use a little of your plan",
-          "why": "Each question costs one short extra piece of writing, plus one quick read by a small model.",
+          "call": "Explaining a question uses a little of your Claude allowance",
+          "why": "Your subscription only lets you use Claude so much before you have to wait. Writing the background on a card counts towards that.",
           "more": {
-            "today": "A question costs nothing extra.",
-            "problem": "Clear cards take work to write.",
-            "change": "You get clear cards for a small amount of use. I'll measure it and show you before you approve the finished work."
+            "today": "A chat asks its question in a sentence or two, with no background.",
+            "problem": "You want cards that make sense weeks later. Something has to write that background and check that it's clear.",
+            "change": "I expect it to be about as much as one short extra reply per question. I haven't measured it yet. I'll show you the real number before you approve the finished work."
           }
         },
         {
@@ -1482,7 +1635,9 @@
             "change": "It's off until you allow it, page by page. A page can see them, but can't answer for you."
           }
         }
-      ]
+      ],
+      "reopened": "You said the row about cards using your plan was confusing. The other five were fine.",
+      "reframed": "It now says what \"your plan\" means, what uses it up, and how much I expect."
     },
     {
       "id": "B-7",

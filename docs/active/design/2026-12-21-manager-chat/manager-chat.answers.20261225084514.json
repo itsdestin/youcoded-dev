@@ -1,0 +1,176 @@
+{
+ "deck": "manager-chat",
+ "started": "2026-12-25T08:30:33.634Z",
+ "submitted": "2026-12-25T08:45:14Z",
+ "cur": 4,
+ "answers": {
+  "B-1": {
+   "ok": {
+    "page": true,
+    "jobs": true,
+    "cold": true,
+    "answer": true,
+    "snooze": true,
+    "stopped": true,
+    "away": true,
+    "phone": true
+   },
+   "t": 1798187577215,
+   "v": "yes",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "B-2": {
+   "ok": {
+    "both": true,
+    "run": true,
+    "notes": true,
+    "fresh": true,
+    "rot": true,
+    "ask": true
+   },
+   "t": 1798187577215,
+   "v": "yes",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "B-3": {
+   "ok": {},
+   "t": 1798188117516,
+   "marks": [
+    {
+     "pic": "row inbox",
+     "x": 15.7,
+     "y": 2.4,
+     "w": 69.6,
+     "h": 97.6,
+     "text": "on second review, this ui is all quite bad. please use a separate subagent to review the apps otehr screens, then rebuild this. tags/chips should be on the righthand side, the \"step 4 of 5\" thing is kinda unclear/unnecessary (and i don't like how square it is, or that it adds deadspace under the main lefthand side icon.the buttons in the bottom row suck, i really am not a huge fan of the bare outline styling. the iconography needs work. i dont like the notes button on the top right, or the layering of headings. i dont like how all of the \"why this edists\" etc box are like bare grey text on the main card background. i dont like how the options are styled. permissions cards should probably have the actual permissions (reference new permission cards on latest master). this just needs a lot of work and refinement."
+    }
+   ],
+   "v": "other",
+   "changes": {
+    "stopped": "smae as above. hate the bare gray text to the righthand side of model chip. i also hate how the title of the card is like centered against a huge icon with a lot of deadspace above/below it",
+    "snoozed": "polish further, same as above",
+    "away": "needs polish/redesign",
+    "manager": "i hate how much dead spcae this leaves on the page. i feel like theres definitely a better way to do this,",
+    "notes": "this is really bad ui. also make sure u use opus agent for hte rebuild",
+    "phone": "i hate this icon/button style. doesnt match anything else in the app. fix it"
+   },
+   "seconds": 540,
+   "theme": "youcoded"
+  },
+  "B-4": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true,
+    "s5": true
+   },
+   "t": 1798188168250,
+   "v": "yes",
+   "seconds": 26,
+   "theme": "youcoded"
+  },
+  "B-5": {
+   "ok": {
+    "m1": true,
+    "m2": true,
+    "m3": true,
+    "m4": true
+   },
+   "t": 1798188168250,
+   "v": "yes",
+   "seconds": 26,
+   "theme": "youcoded"
+  },
+  "B-6": {
+   "ok": {
+    "late": true,
+    "perm": true,
+    "which": true,
+    "off": true,
+    "other": true
+   },
+   "t": 1798188297221,
+   "v": "other",
+   "changes": {
+    "cost": "confused"
+   },
+   "seconds": 65,
+   "theme": "youcoded"
+  },
+  "B-7": {
+   "ok": {
+    "start": true,
+    "archive": true,
+    "newest": true,
+    "label": true,
+    "where": true
+   },
+   "t": 1798188297221,
+   "v": "yes",
+   "seconds": 65,
+   "theme": "youcoded"
+  },
+  "B-9": {
+   "ok": {
+    "pages": true,
+    "try": true,
+    "words": true
+   },
+   "t": 1798188313460,
+   "v": "yes",
+   "seconds": 8,
+   "theme": "youcoded"
+  },
+  "B-8": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 8,
+   "theme": "youcoded",
+   "t": 1798188313460
+  }
+ },
+ "built": {
+  "at": "2026-12-25T07:57:35Z",
+  "branch": "session/workflow-review",
+  "commit": "7466bda762f18ea97a56c3e0fe229647a480a99f",
+  "spec_sha256": "04fbb0d99e8f7251c8f46f94ae727e45a5c3d94ee3dc0d7e1a94b734a8521df9",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "E-1",
+   "E-2",
+   "E-3",
+   "E-4",
+   "M-1",
+   "M-4",
+   "M-5",
+   "M-2",
+   "M-3",
+   "F-1",
+   "F-2",
+   "F-3",
+   "B-1",
+   "B-2",
+   "B-3",
+   "B-4",
+   "B-5",
+   "B-6",
+   "B-7",
+   "B-8",
+   "B-9"
+  ]
+ }
+}
