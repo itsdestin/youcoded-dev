@@ -1,36 +1,98 @@
 {
  "deck": "local-engine-settings",
- "started": "2026-12-25T10:30:59.550Z",
- "submitted": "2026-12-25T10:31:27Z",
- "cur": 2,
+ "started": "2026-12-25T10:36:43.642Z",
+ "submitted": "2026-12-25T10:38:02Z",
+ "cur": 4,
  "answers": {
-  "L-3": {
+  "W-1": {
    "ok": {
-    "s-failed": true,
-    "s-speed": true,
-    "s-inherit": true,
-    "s-close": true,
-    "s-phone": true,
-    "s-engine": true
+    "a-controls": true,
+    "a-simple": true,
+    "a-notice": true,
+    "a-wins": true,
+    "a-mark": true,
+    "a-apply": true,
+    "a-checked": true,
+    "a-undo": true,
+    "a-speed": true,
+    "a-lab": true,
+    "a-presets": true,
+    "a-sent": true,
+    "a-phone": true
    },
-   "t": 1798194686942,
+   "t": 1798195050008,
    "v": "yes",
-   "seconds": 8,
+   "seconds": 46,
    "theme": "youcoded"
   },
-  "D-4": {
-   "v": "pick",
-   "pick": "accent",
-   "t": 1798194670793,
-   "seconds": 6,
+  "W-2": {
+   "ok": {
+    "g-engine": true,
+    "g-model": true,
+    "g-idle": true,
+    "g-failed": true,
+    "g-speed": true,
+    "g-phone": true
+   },
+   "t": 1798195063907,
+   "v": "yes",
+   "seconds": 14,
    "theme": "youcoded"
+  },
+  "W-3": {
+   "ok": {
+    "b1": true,
+    "b2": true,
+    "b3": true,
+    "b4": true,
+    "b5": true,
+    "b6": true,
+    "b7": true,
+    "b8": true
+   },
+   "t": 1798195068047,
+   "v": "yes",
+   "seconds": 4,
+   "theme": "youcoded"
+  },
+  "W-4": {
+   "ok": {
+    "c-replies": true,
+    "c-ctx": true,
+    "c-threads": true,
+    "c-rows": true,
+    "c-compress": true,
+    "c-ranges": true,
+    "c-close": true,
+    "c-busy": true,
+    "c-test": true,
+    "c-one": true
+   },
+   "t": 1798195078670,
+   "v": "yes",
+   "seconds": 11,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1798195082092
+  },
+  "W-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1798195082092
   }
  },
  "built": {
-  "at": "2026-12-25T09:26:51Z",
+  "at": "2026-12-25T10:34:24Z",
   "branch": "session/388-local-engine-settings",
-  "commit": "709b1576eee3479cc965c03519e51f7b5c853463",
-  "spec_sha256": "bf8a13022ffd47ea8ffce804f4ae38b14c3ac2c033717de6f45a25a7d641d773",
+  "commit": "2e5b3af1f7baa8180446791a3d1c7c59bf1d6933",
+  "spec_sha256": "cb9cf810878eea9b66b502344c4f30cae36596f004cd85d424d27d60294bf231",
   "spec_dirty": false,
   "ids": [
    "T-1",
@@ -51,15 +113,13 @@
    "D-3",
    "D-4",
    "L-2",
-   "L-3"
-  ]
- },
- "carried": {
-  "L-3": [
-   "s-failed",
-   "s-speed",
-   "s-inherit",
-   "s-close"
+   "L-3",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6"
   ]
  }
 }
