@@ -393,3 +393,5 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **A moved chat opens right away** [Q-75 "now"], showing "Initializing session..." while the assistant starts. If it can't start, the usual message and way out show in the opened chat.
 - **Titles approved** [L-27]: "Choose a backup to restore"; "Choose how "Recipes" works".
 - **Old test data** [chat, Dec 25]: "ok" to deleting it, keeping last night's. Done.
+- **"Save old chats in full" is now "Keep helpers’ work from old chats"** [agent-workflow deck, Q-oldchats "helpers", submitted Dec 25, 3:37 pm].
+- **"Enable cloud caching?" keeps its question mark**, as he wrote it in rounds 3 and 6. On the same deck he said "i like the question for some of these toggles", so the round 14 line that removed it was too broad. The two popup titles he ticked in round 15 stay as approved.
