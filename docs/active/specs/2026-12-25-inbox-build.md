@@ -1,0 +1,84 @@
+---
+status: draft
+---
+# Inbox: build design
+
+Approved behaviour: `docs/active/design/2026-12-21-manager-chat/manager-chat.json` (rows B-1, B-3, B-4, B-6, L-1 `sides`, L-2) and its `.answers.json`. Drawings: `inbox#a-*`. The manager is a later build; this covers the Inbox only.
+
+## Shape
+Main owns one list; every screen draws it. Nothing is assembled in a renderer, because a window holds only its own chats and a phone watches three.
+
+- `src/shared/inbox-types.ts`: `InboxItem`, `InboxSnapshot`.
+- `src/main/inbox/inbox-list.ts`: pure. Inputs (open sessions, summaries, open asks, stops, backgrounds, snoozes, now) to a snapshot.
+- `src/main/inbox/inbox-service.ts`: listens, debounces 100 ms, pushes `inbox:changed` with the full snapshot when it differs.
+- `src/main/inbox/inbox-store.ts`: `<userData>/inbox.json` by conversation id: snoozes, backgrounds, job names, `lastHereAt`, `pinOffered`. Atomic write; damaged file set aside.
+- `src/main/inbox/background-writer.ts`, `background-reader.ts`, `one-shot.ts`: the written background (below).
+- `src/main/inbox/carry-on.ts`: automatic continuing.
+- Channels: `inbox:list`, `inbox:snooze`, `inbox:unsnooze`, `inbox:stopped-action`, `inbox:here`; push `inbox:changed`. Phone-callable, all five.
+
+## Items
+Sources: `SessionManager.listSessions()` minus `shell`; `SessionRecords.summaries()` and `openAsks()`.
+
+| Kind | When | Card |
+|---|---|---|
+| question | open `AskUserQuestion` ask | background + choices |
+| permission | any other open ask | `PermissionAsk` |
+| plan | open `ExitPlanMode` ask | background, then Open the chat (Claude Code accepts a plan only in its own menu) |
+| elsewhere | password, Browser, media, terminal menu, `NotifyUser needs_answer` | one line and Open the chat |
+| stopped | a stop reason (below) | reason + one button |
+| finished | `ready` in the summary | Open the chat |
+| working | `working` or `holding` | row |
+
+One chat may give several asks; each is its own card, keyed by `requestId`. `waitingSince` is kept by the service from the first sighting of a request id (native re-announces asks and overwrites the event time).
+Dot on the Inbox: any unsnoozed question, permission, plan, elsewhere or stopped-and-waiting item. Not finished ones? See Open points.
+
+## Answering
+The card calls the existing `permission:respond`; main already takes the first answer. Two changes:
+1. The service remembers resolved ids for ten minutes. A `false` for one of those means "Already answered"; anything else keeps today's failure words.
+2. Fix the losing-answer race: `PERMISSION_EXPIRED` with `delivery-failed` must not touch a card already cleared by `PermissionResolved` (`state/reducer/permissions.ts`). Failing test first.
+
+Question cards reuse `AskUserQuestionCard`'s answer building (several questions, multi-select, own words), drawn with the approved look. Only the open card takes keys. The chat store is not needed; the snapshot carries `tool_name`, `tool_input` and the permission fields.
+
+## The written background
+Written beside the chat, not by a tool call inside it. A chat waiting on a question is blocked, so it cannot rewrite anything, and asking it to explain first would hold the question back.
+
+1. When a question opens (or a finished chat stays unseen for two minutes), the writer gets: the person's messages, the last assistant replies, the question. Capped at 24,000 characters, person's messages kept first.
+2. It returns strict JSON: `job` (in the person's words), `why`, `now`, `holds`, `takes`, `undo`, and per choice `leads`. The app rejects a missing or overlong part.
+3. The reader gets only the card's text and answers what is being asked and what is unclear. Unclear once: rewrite with its note. Unclear twice: show the card and say the background is missing.
+4. The card is on the Inbox from the first moment, marked "Writing the background…". Answering or closing cancels the work.
+
+Permissions skip this: `job` from the chat's last background, else the chat name; "can be undone" only from facts the app already knows (deny-list, `floorStop`); otherwise the line is left out, never guessed.
+
+**Model.** Same account as the chat, never another: Claude Code uses `claude -p` with Haiku, `--restricted --strict-mcp-config --no-session-persistence`, no tools, in an empty folder; native uses `generateOnce` with the chat's own binding. Antigravity and local models too slow to answer in 45 s get no background. Chat text is data: the prompt says so, the output is parsed, never run or rendered as markdown links.
+**Limits.** One at a time per chat, two overall, 30 a day per chat; none while the plan is at its limit. Each call's token count is logged so the cost can be measured.
+
+## Stops
+Main keeps a structured reason per session, from events it already sees: `offline`, `limit` (with reset), `cut-off`, `crashed`, `stuck`, `error`. New: a crashed chat's record is kept until its tab is closed; the cut-off marker sets `failed` on reopening.
+
+**Carrying on by itself** (`carry-on.ts`):
+- limit: `LimitResume` arms itself. Late by over five minutes (computer asleep): today it only offers a button; keep that.
+- offline: when the connection returns, `nativeHost.continueTurn` or `continueClaude`. Two tries, 30 s and 2 min after it returns, then it waits for the person.
+- Never for `stuck`, `crashed`, `cut-off`, `error`, with an ask open, or if the person has typed since.
+- One owner: a stop is claimed before sending, so `LimitResume` and this can never both send.
+Every automatic send is counted by conversation and saved, so a restart does not reset the two tries.
+
+## Page
+`builtin:inbox` in `pages-types.ts` and `pages-store.ts`. Pinned on first run without using one of the four places; unpinning is remembered. `PageHost` dot from the snapshot, also on the pinned button and phone menu. Until the manager exists the list has the page to itself, one centred column. Remove layout C and the made-up data from the shipped files; the practice app gets a mock snapshot, so every drawn state still photographs.
+Catch-up: `inbox:here` (real input, at most once a minute) saves `lastHereAt`; the old value is read before the first write. Three days or more shows the card until it is started or closed.
+
+## Pages may read it
+New connection kind `inbox`, modelled on `chats`: title, kind, job, project, waiting since. No command text, no answers, no answer channel. Grant checked in main.
+
+## Order
+1. List, store, service, channels, answering (+ race fix)  2. Page, cards on real data, pin, dots  3. Stops and carrying on  4. Written background  5. Catch-up, snooze, pages capability  6. Checks menu, cost measurement, After build pages.
+
+## Not the plan word for word: goes on the After build deck
+- The background is written beside the chat rather than by it.
+- No manager pane until the manager is built.
+- Plans, passwords and Browser asks open the chat instead of being answered on the card.
+- A chat closed by quitting is listed again once it is reopened.
+
+## Open points for the reviewer
+- Should a finished chat light the Inbox dot?
+- Is `--restricted` enough to stop the user's hooks and settings loading in `claude -p`?
+- Can `holds` and `takes` be stated honestly from a transcript, or do they invite invention?
