@@ -4,7 +4,7 @@
    "id": "P-37",
    "stage": "design",
    "page": "A missing folder, and names Windows can’t use",
-   "intro": "Three things to decide. The pictures are drawn in the app; nothing here is built yet."
+   "intro": "Four things to decide. The pictures are drawn in the app; nothing here is built yet."
   },
   {
    "id": "Q-76",
@@ -71,6 +71,132 @@
      "before": "images-r16/page-phone.png",
      "before_name": "Phone",
      "before_shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "Q-77",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "A project’s page, under the counts",
+   "headline": "One status per project",
+   "today": "A project’s chip can say “Synced” while a small orange “Sync problem” mark beside it opens a popup. You once approved “a quiet mark plus a list” for sync problems.",
+   "checked": "Read the sync problem code; both pictures are drawn in the app with made-up projects.",
+   "problem": "Since then every project got a chip, so there are now two answers to “is this synced?”.",
+   "proposal": "The chip is the only status, and its box holds the sentences. It turns red only when you have to do something or a file isn’t getting across. The list below says which is which.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "The chip only",
+     "picture": "images-r16/one-status-a.png",
+     "shows": "proposed",
+     "summary": "Red “Sync problem”, or “Synced” with the smaller notice in its box. The mark and popup go. In Resume, which has no project chip, the mark stays and opens the project’s page.",
+     "pros": [
+      "One status, the same words in the list and on the page."
+     ],
+     "cons": [
+      "A smaller notice is only seen if you press the chip."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "As today",
+     "picture": "images-r16/one-status-b.png",
+     "shows": "today",
+     "summary": "The chip, the orange mark and the popup.",
+     "pros": [
+      "Every notice shows without pressing the chip."
+     ],
+     "cons": [
+      "“Synced” and “Sync problem” can show together.",
+      "The Windows and missing-folder sentences below would show in the popup instead."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-31",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project’s chip",
+   "headline": "Which messages turn the chip red",
+   "calls": [
+    {
+     "id": "diverged",
+     "call": "Two copies don’t match: red chip",
+     "why": "“These copies have diverged”, with “Is this the same project?”."
+    },
+    {
+     "id": "stopped",
+     "call": "Sync stopped and can’t restart by itself: red chip",
+     "why": "“Sync stopped for this project and cannot start by itself.”, with “Set up sync again”."
+    },
+    {
+     "id": "gone",
+     "call": "The project folder is missing, and no other device has it: red chip",
+     "why": "If Laptop has it, the chip stays “Only on Laptop”."
+    },
+    {
+     "id": "unreadable",
+     "call": "The folder can’t be read: red chip",
+     "why": "“This project's location cannot be read right now. Sync carries on by itself when it can.”"
+    },
+    {
+     "id": "empty",
+     "call": "The folder is empty: red chip",
+     "why": "“This project's location is empty, so nothing was synced. This keeps your other devices' files safe.”"
+    },
+    {
+     "id": "other",
+     "call": "A different project is in its place: red chip",
+     "why": "“A different project is at this project's location now, so sync is paused for this one.”"
+    },
+    {
+     "id": "windows",
+     "call": "Windows can’t save a file name: red chip",
+     "why": "The sentence below on this page."
+    },
+    {
+     "id": "arrived",
+     "call": "An update from another device hasn’t arrived in an hour: red chip",
+     "why": "“An update from Laptop has not arrived yet. It will carry on by itself.”"
+    },
+    {
+     "id": "refused",
+     "call": "Another device keeps refusing updates: red chip",
+     "why": "“Another device keeps refusing updates for this project. Sync for it has stopped.”"
+    },
+    {
+     "id": "changing",
+     "call": "A file keeps changing, so it isn’t synced yet: red chip",
+     "why": "“A file kept changing, so it was not synced yet. It will be tried again by itself.”"
+    },
+    {
+     "id": "notstarted",
+     "call": "Sync didn’t start, or the project’s record is damaged: red chip",
+     "why": "“This project's sync needs a look.”"
+    },
+    {
+     "id": "repair",
+     "call": "A repair has waited an hour, often a full disk: “Synced”, sentence in the box",
+     "why": "“Sync for this project needs a repair that could not run right now, often because the disk is full. Nothing was changed, and it will be tried again later.”"
+    },
+    {
+     "id": "rebuilt",
+     "call": "A damaged history was repaired and is catching up: “Synced”, sentence in the box",
+     "why": "“Sync for this project had a problem and was repaired. It is catching up with your other devices by itself.”"
+    },
+    {
+     "id": "trash",
+     "call": "A file deleted elsewhere couldn’t go to the trash here: “Synced”, sentence in the box",
+     "why": "“A file deleted on another device could not be moved to the trash, so it was left in place here.”"
+    },
+    {
+     "id": "history",
+     "call": "A copied project came without its change history: “Synced”, sentence in the box",
+     "why": "New sentence, instead of “needs a look”: “The files are here, but their change history could not be copied.”"
     }
    ]
   },
