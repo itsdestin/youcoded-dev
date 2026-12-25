@@ -8,7 +8,7 @@ vision: chat.converse.local
 branch: 338-our-own-amd-engine-patches
 created: 2026-12-08
 why: Destin: would it make sense to start using our own fork of llama.cpp in youcoded? maybe create some automations to automatically update/repatch it when mainline llama updates? ... this can be a follow-up that we explore more after we've actually finished building/testing/etc all engine fixes. Proposed shape (2026-12-07): a short patch list applied to newest llama.cpp, AMD RDNA3/3.5 builds only, other chips stay on stock llama.cpp, fall back to stock if a patch stops applying, shrink as fixes merge upstream; speed checks need a real AMD machine. Patches and measurements: ~/local-ai-lab/investigation (branch rdna35-opt in ~/local-ai-lab/src/lcpp-opt). Start only after the engine-fix testing finishes.
-work: session/338-youcoded-llama, session/338-own-engine
+work: session/338-youcoded-llama, session/338-own-engine, session/338-engine-by-chip
 ---
 Progress
 Done: Our Vulkan engine (public fork, branch strix-halo-vulkan) works in a test copy of the app: chat, files, long file and images all correct; long-file reading about 34 s to 20 s with Qwen4 on Strix Halo. Destin said yes to putting it in the app, Strix Halo on Linux first (2026-12-24).
@@ -16,5 +16,6 @@ Next: Hosted build plus automatic choice by chip with fallback to the standard e
 Blocked: nothing.
 
 Chats
+- 2026-12-25 session/338-engine-by-chip: chat started
 - 2026-12-25 session/338-own-engine: chat started
 - 2026-12-12 session/338-youcoded-llama: chat started
