@@ -3,7 +3,7 @@ status: active
 ---
 # #338: our llama.cpp build on AMD Strix Halo (engine chosen by chip)
 
-Approved to build. **Not approved to merge or release.** Don't touch `session/338-own-engine` (a test window runs from it).
+Approved to build. **Not approved to merge or release.** (Earlier test workspace `338-own-engine` is retired.)
 
 ## Where it is
 - App branch `session/338-engine-by-chip` (youcoded), head `db9f9031a`, pushed. Draft PR https://github.com/itsdestin/youcoded/pull/898
@@ -48,3 +48,17 @@ Approved to build. **Not approved to merge or release.** Don't touch `session/33
 2. `run-dev.sh` with own `--profile`, `--offset` (not 340), `--label`: fresh install picks ours; break a copy of ours,
    confirm the standard engine answers; close it.
 3. Independent code review of the diff, then `verify.sh --final`; report to Destin before any merge.
+4. Before merge, also:
+   - Guess-ahead re-check: `~/local-ai-lab/investigation/app-engine/ga/run.sh` (12 prompts; ours, previous version, b13146), then `summ.py`. An earlier 3-prompt run hinted code -6% and rewrite -10% against our previous version. `raw/` holds one failed start; clear it first.
+   - Compare memory use of our engine and b13146 with the same model and context (needed since the freeze, #389).
+   - Say how #389 (memory protection) and this change fit together: both edit engine-manager and engine-supervisor.
+
+## Trial already done (local build of the same source, not the published file)
+Test copy, Qwen4 Q4, graphics clock pinned, two alternating rounds, b13146 / ours: opening read 18.5 / 13.3 s; 868-line file 34 / 20 s; longer replies about 51 / 56 tokens/s. All answers correct. Scripts and output: `~/local-ai-lab/investigation/app-engine/` (`fair.txt`).
+
+## llama.cpp submissions (nothing posted)
+- Destin wants the biggest speed gain first: `mmid-rows`. Draft, evidence and plain walkthrough: `~/local-ai-lab/investigation/pr-drafts/mmid-rows*`. Branch `pr-draft/mmid-rows-v2` @ d920c17ae on the fork.
+- Still to do on that version: `~/local-ai-lab/investigation/pr-verify3/all.sh` (tests, accuracy, speed), then replace the older numbers (+18% / +13%) and clear the TODO lines. Then walk him through it; send only on his word.
+- Others ready: test-nmse-inf, coopmat-16byte-stores-v2, moe-sum-fusion. mtp-cache-only waits for upstream #33921.
+- No upstream issues or discussions. AI must not write review replies; Destin answers in his own words.
+- Lab rules: `~/local-ai-lab/investigation/AGENT-RULES-20261221.md`.
