@@ -70,7 +70,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deck.build import build_page, save_as_built                       # noqa: E402
-from deck import decisions, designs                              # noqa: E402
+from deck import decisions, designs, mistakes                              # noqa: E402
 from deck.contract import AcceptanceError, acceptance_spec, acceptance_status, check_contract, contract_steps, signoff   # noqa: E402
 from deck.gate import after_path, check_gate            # noqa: E402
 from deck.crops import crop_images                      # noqa: E402
@@ -185,6 +185,8 @@ def main(argv):
     cs.add_argument('src', help='a picture taken by shoot or explore')
     cs.add_argument('dst', help='where the cropped picture goes (usually the deck folder\'s pictures/)')
     cs.add_argument('box', nargs=4, type=int, metavar=('LEFT', 'TOP', 'WIDTH', 'HEIGHT'), help='the part to keep, in pixels')
+    ab = sub.add_parser('app-before', help="photograph the app without this feature, to show which mistakes in the deck's pictures it already had")
+    ab.add_argument('spec')
     # `import-earlier` (round 18): an older, separate deck's answers become answered topics of the feature's growing deck.
     ie = sub.add_parser('import-earlier')
     ie.add_argument('spec', help="the feature's growing deck (<feature>.json)")
@@ -205,6 +207,12 @@ def main(argv):
             return 1
         print(f'wrote {a.dst} (still labelled as a real screenshot)')
         return 0
+    if a.cmd == 'app-before':
+        try:
+            return mistakes.app_before(load_spec(a.spec))
+        except (ValueError, OSError, SpecError) as e:
+            print(str(e), file=sys.stderr)
+            return 1
     if a.cmd == 'import-earlier':
         from deck.importer import import_earlier
         try:

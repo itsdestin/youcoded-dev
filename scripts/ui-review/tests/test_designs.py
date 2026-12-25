@@ -72,13 +72,13 @@ class Case(unittest.TestCase):
         with open(os.path.join(self.app, 'desktop', 'src', 'ChatList.tsx'), 'w') as f:
             f.write(text)
 
-    def shot(self, name, colour='#223344', draw=None, size='80x60'):
+    def shot(self, name, colour='#223344', draw=None, size='80x60', mistakes=(), checks=0, label=None):
         p = os.path.join(self.tmp, name + '.png')
         subprocess.run(['magick', '-size', size, 'xc:' + colour, *(['-fill', 'white', '-draw', draw] if draw else []), 'PNG24:' + p], check=True)
         with open(p, 'rb') as f:
             raw = f.read()
         with open(p, 'wb') as f:
-            f.write(_with_mark(raw, {'by': 'shoot'}))
+            f.write(_with_mark(raw, {'by': 'shoot', 'screen': 'chat', 'theme': 'light', **(label or {}), **({'checks': {'v': 1, 'mistakes': list(mistakes)} if checks == 0 else checks} if checks is not None else {})}))
 
     def spec(self, steps, stage='design', **kw):
         return {'title': 'D', 'key': 'd', 'out': 'd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'feature', 'stage': stage, 'live': {'worktree': self.app},

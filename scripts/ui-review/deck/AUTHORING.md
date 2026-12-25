@@ -205,6 +205,8 @@ One deck per feature (`templates/growing.json`, code `deck/grows.py`). `"grows":
 
 **Finished beside approved.** On an After build page every approved design has a row with `"approved": "<card id>"` and `"finished": "<picture>"`, or `{"<label>": "<picture>"}` for several (a pick with a states card needs only the states card). Take it the same way as the approved one. The build compares them and outlines each place that differs; `differs` says what they are. Different widths, or a missing or reused picture, is "not compared": refused unless `not_compared` says why, and drawn as such.
 
+**No simple screen mistakes** (`deck/mistakes.py`). A picture shown as `proposed` or `built`, and every `finished` one, is refused when its label lists a mistake (`scripts/shoot/README.md`, "Screen mistakes") or it was never checked. Fix the screen and retake it; a wrong finding is corrected in `screen-mistakes.mjs` with a test. A crop answers only for what is inside it. `today` pictures may show mistakes. If the app had the mistake before this work, `app-before <spec>` photographs the same screen from the commit this branch left master at, into `app-before/`; the same mistake there turns the refusal into a warning: file it as a card. Changed wording of his is never excused.
+
 These rules hold for decks first built under them (`"way"` in the build stamp); a deck already in progress keeps its own.
 
 **Stage.** Top-level `"stage"` (required): `understanding`, `design`, `before`, `after`, in that order; the deck is AT one. Every page marker carries a `stage` too, stages in order. Refused: a page of a LATER stage, no page at the deck's stage, an OPEN topic on a page of an EARLIER stage (answer it or move it), a `reopened` topic outside the current stage. Advance `stage` when a stage is done; finished stages become the record.
@@ -347,6 +349,7 @@ Buttons follow the design guide: one filled button per view (the foot's Next / D
 | `wait <spec> [--timeout MIN]` | block on the answers file alone |
 | `record <spec> '<pasted summary>'` | write the submitted answers file from the page's copy box, for a deck he answered as a plain file |
 | `selfie [--before <ref>] [--out DIR] [--dry-run]` | the deck code reviewed on a deck: renders a fixture of every kind with the code at `--before` (default `origin/master`) and with this worktree's, writing an approve deck of the two. Run it for any change to `page.css`, `page.js`, `page.html.tmpl` or `deck/fixture/`. It does not serve; every `headline` / `changed` comes out `TODO:` for you to write |
+| `app-before <spec>` | photographs the app without this feature, for each picture that has a mistake (see "No simple screen mistakes") |
 | `walkthrough-check <before.json> [<after.json>]` | the done gate (above); one argument that is a hands-off deck uses the hands-off gate |
 | `contract-check <feature>.contract.json`, `acceptance <contract>` | old contract work only |
 
@@ -358,7 +361,7 @@ A deck he has ALREADY answered is re-served with `serve --no-build`, never rebui
 
 ## Tests
 
-`cd scripts/ui-review && python3 -m unittest discover -s tests -p 'test_*.py'` (specs, words, grows, gate, rethink, serve, build, cli; no browser for most), `node --test tests/deck-render.test.mjs` (renders the page; needs Chrome, about four minutes) and `bash tests/close-out-contract.test.sh`. Tests that pin the rules above: `test_words.py` (questions), `test_rethink.py` (lists, after-build lists, summaries), `test_grows.py` (growing decks and earlier-round isolation), `test_gate.py` (the done gate), `test_designs.py` (goal, rows, states, leftovers, finished beside approved), `test_spec.py`, `test_serve.py`.
+`cd scripts/ui-review && python3 -m unittest discover -s tests -p 'test_*.py'` (specs, words, grows, gate, rethink, serve, build, cli; no browser for most), `node --test tests/deck-render.test.mjs` (renders the page; needs Chrome, about four minutes) and `bash tests/close-out-contract.test.sh`. Tests that pin the rules above: `test_words.py` (questions), `test_rethink.py` (lists, after-build lists, summaries), `test_grows.py` (growing decks and earlier-round isolation), `test_gate.py` (the done gate), `test_designs.py` (goal, rows, states, leftovers, finished beside approved), `test_mistakes.py` (screen mistakes in pictures), `test_spec.py`, `test_serve.py`.
 
 ## The header and the kind of work
 The yellow header reads `REVIEW DECK | <TAG>: <title> | <date built>`. `"tag"` is required on a growing deck: `"feature"`, `"bug"`, `"optimization"`, or one short word of your own (up to 20 letters, no colon); it is shown in capitals before the title. The date stands alone; the round and the version are only in its hover text and the answers file (Destin, 2026-11-18). A words step's `changed` box is headed by its page's stage: "What this means" (Understanding), "What would change" (Design), "What will change" (Before build), "What changed" (After build and decks without stages).
