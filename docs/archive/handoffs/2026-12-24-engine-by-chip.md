@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 ---
 # #338: our llama.cpp build on AMD Strix Halo (engine chosen by chip)
 
@@ -37,9 +37,8 @@ Approved to build. **Not approved to merge or release.** (Earlier test workspace
 - Guess-ahead re-check, Qwen4 Q4, clock pinned at 1600 MHz, 12 prompts, two alternating rounds, published engine vs b13146 (round 1 / round 2, tokens/s): chat 57.0 vs 51.6 / 55.9 vs 49.9; code 68.3 vs 61.3 / 66.8 vs 51.3; rewrite 88.0 vs 75.8 / 85.5 vs 71.3. Round 1 had the matching machine load (19 and 19); round 2 did not. Against our previous version, round 1: -1%, -2%, +2% (the earlier -6%/-10% hint did not repeat).
 - Memory, same model and 128k context: graphics memory after loading 28.9 GB ours, 30.0 GB b13146; after the 12 prompts 29.1 vs 30.4. Data: `~/local-ai-lab/investigation/app-engine/ga/raw/`.
 
-## Next steps
-1. Destin tries it in a test copy and approves. Nothing merges before that.
-2. #389 (memory protection) edits the same files (engine-manager, engine-supervisor); whichever lands second rebases.
+## Landed
+Destin tried the test copy and approved. Merged 2026-12-25: youcoded#898 (merge `3491d5714`). #389 (memory protection) edits the same files and rebases onto it.
 
 ## Trial already done (local build of the same source, not the published file)
 Test copy, Qwen4 Q4, graphics clock pinned, two alternating rounds, b13146 / ours: opening read 18.5 / 13.3 s; 868-line file 34 / 20 s; longer replies about 51 / 56 tokens/s. All answers correct. Scripts and output: `~/local-ai-lab/investigation/app-engine/` (`fair.txt`).
