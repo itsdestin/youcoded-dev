@@ -33,13 +33,13 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
 2. **First deck.** "Here is how I understand this" (Holds / Fails), then scope and hard-rule questions, and one skippable box for how he pictures the screens.
-3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made in the app where it will live, with a fake backend. A fresh helper on `wording-editor.md` edits the words before he sees them. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if this is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
+3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made in the app where it will live, on a fake backend. A fresh helper on `wording-editor.md` edits the words first. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
 5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
 6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing; both step 3 helpers still run. Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Name the route first. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing; both step 3 helpers still run. Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Name the route. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
