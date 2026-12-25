@@ -33,7 +33,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
 2. **First deck.** "Here is how I understand this" (Holds / Fails), scope and hard-rule questions, one skippable box for how he pictures it.
-3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made in the app where it will live, on a fake backend. A fresh helper on `wording-editor.md` edits the words first. Give both the brief's name and the deck's path; the deck needs their records. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
+3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made where it will live, with fake data. A fresh helper on `wording-editor.md` edits the words first. Give both the brief's name and the deck's path; the deck needs their records. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
 5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
 6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
@@ -47,7 +47,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 - **Decided on drawings, early, never in words:** layout, placement, the path between screens, how parts interact.
 - **Listed as rows:** defaults and phone layout first, then failure states, sizes, order, speed. 
 - **Wording:** last, on real screens (early only if he asks, on a mockup).
-- **Never shown:** code organisation, libraries, raw reviews. Tests added or removed ARE shown.
+- **Never shown:** code organisation, libraries, raw reviews. Tests added or removed are shown.
 
 
 ## Reuse the app's own parts
