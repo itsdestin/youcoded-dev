@@ -30,7 +30,10 @@ note: |
   (hover hint anchored to its control), ModelPickerPopup.tsx (2026-09-29,
   ui-model-picker#MP-1: the model menu is position:fixed with left/bottom
   computed from the status-bar model chip's getBoundingClientRect, no scrim —
-  it hangs above the chip like the sessions menu hangs from its pill). The full evidence for each is in the
+  it hangs above the chip like the sessions menu hangs from its pill),
+  local-settings/ApplyLine.tsx (a bar docked to the foot of an open <Dialog>,
+  position:absolute bottom/left/right inside the dialog's footer, no scrim of
+  its own). The full evidence for each is in the
   NOT_DIALOGS comments of tests/dialog-shell.test.tsx's git history.
   SHAPE: the retired test was `src.includes('<OverlayPanel')` on RAW text, so
   it matched a JSX tag whose name STARTS with OverlayPanel (open or
@@ -57,6 +60,7 @@ ignores:
   - "**/ReadAloudHost.tsx"
   - "**/Tooltip.tsx"
   - "**/ModelPickerPopup.tsx"
+  - "**/local-settings/ApplyLine.tsx"
   - "**/components/artifact-views/**"
   - "**/components/assistant-settings/**"
   - "**/components/buddy/**"
