@@ -378,3 +378,9 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **The character goes from every screen** [L-24, six places; the floating buddy stays]: the first-ever welcome screen, the welcome screen with no chat, "Initializing session...", "taken over on another device", the no-projects card, and the tour (its pointer goes too).
   - "Initializing session...": "add a braille spinner to left of initizalizing".
   - The no-projects card: "i think these should be more centeered in the window. with text left-justified. remove the separate "projects" line above the "keep your work together" line".
+
+### Round 14 (deck submitted Dec 25, 3:30 am)
+
+- **Grey chips: B, with a chip on every project** [Q-74 "drop"]: "including an "only on this device" for local unsyned projects. every project should have a chip. and, again, the chip should be at the top right in-line with the name. and as i've already said, the file/chat count should be directly below the chip". Together with rounds 12 and 13 ("counds in line with filepath") every row is: line 1, the name at the left and the chip at the right edge; line 2, the folder at the left and the file/chat counts at the right, directly below the chip.
+- So "Not synced" becomes "Only on this device". (The same words on the project's own page, because it is the same thing.)
+- **Rows approved** [L-25]: the same on a phone; sorted by last use; "Waiting"; "Turn on sync" becomes "Enable sync" everywhere.
