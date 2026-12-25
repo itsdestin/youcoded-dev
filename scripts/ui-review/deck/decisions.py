@@ -20,9 +20,11 @@ An entry with no words of his ends its plain line with how he said it: (ticked),
 Picked, ticked or approved, with or without words of his, it carries the deck's own text, whole: `  Approved change: <...>`, `  Approved option con: <...>`, `  Approved row wifi: <...>`;
 `  Not approved change: <...>` under a No, or a row he did not pass; `  Proposed before his pick: <...>` when he took another option than the
 recommended one, since the proposal may be what he turned down. Text of a row follows that row when a ticked list is split.
-Where his words beside such text differ from it, his words win. Never copied: Today, Problem, how it was checked, the options he did not pick, checks left at Skip, and any text the entry already holds.
-What he only accepted (a Yes, ticks, a pick, without words of his) files itself under the part its step or page names (`"part": "<id>"`), or the only part there is;
-until it can, it waits in `unsorted` with the remark `  Only accepted: ...`.
+Where his words beside such text differ from it, his words win. Never copied: Today, Problem, how it was checked, the options he did not pick, how a check came out, and any text the entry already holds.
+A list or screen he only moved past is not on the page at all: that approves nothing.
+What he only accepted (a Yes, ticks, a pick, with nothing of his own anywhere on that step) files itself under the part its step or page names (`"part": "<id>"`), or the only part there is;
+until it can, it waits in `unsorted` with the remark `  Only accepted: ...`. An entry that waits says which part it is `  For the part: ...`, when that is known, and whoever
+is given the page is told of it.
 Source: `<deck>#<step>[/<row>]` (several ticked rows: `/<row>+<row>`), `<deck>#<page>` or `<deck>#general` for a comment, or
 `chat:<message id>`. The page has no size limit. The text a chat is given at its start has (cut at 10,000 characters; a helper's
 prompt is not cut), so a part holds at most 6,000 and `everywhere`, the optional part delivered with every other, 4,000.
@@ -73,7 +75,10 @@ UNSURE = 'Unsettled: the deck was changed after he answered, so the text he appr
 ABOUT = ('About the page “', 'About anything else:')   # comments that belong to no question
 CHOSE = ('yes', 'no', 'pick', 'picks', 'wrote')   # the answers that settle a step; any other only adds a comment to it
 EASY = 'Only accepted: this files itself once its part is known, has room, and nothing filed on the same question stands beside it.'
+FOR = 'For the part: '
+WAITS = ('Only accepted: ', FOR)   # remarks an entry carries only while it is not filed
 RESULTS = {'pass': 'Passed', 'fail': 'Failed', 'unclear': 'Unclear', 'todo': 'Not tried', 'run': 'Will run', 'skip': 'Skip'}
+RECENT = 20   # messages listed when a page is started
 SHOWN_MAX = 1500   # characters of one chat message printed in the list; filing always copies the whole
 
 
@@ -128,6 +133,10 @@ def _parse_entries(lines, name, history=False):
     if e and not e['plain']:
         bad(lines[-1][0], e['id'], 'the last entry has no plain line')
     return items
+
+
+def _lasting(e):
+    return [n for n in e.get('notes') or [] if not n.startswith(WAITS)]
 
 
 def _entry_text(e):
@@ -196,6 +205,13 @@ def deliver(path, part_ids=()):
 def _head(page, path):
     out = [f'# {page["title"]}', f'Goal: {page["goal"]}', 'Parts:'] + [f'{p["id"]} | {p["name"]} | {p["state"]} | {len(p["entries"])} entries' for p in page['parts']]
     waiting = sum(len(b.get('groups') or b['state'].get('answers') or [1]) for b in read_waiting(os.path.join(os.path.dirname(path), WAITING)))
+    loose = {}
+    for e in (e for p in page['parts'] if p['id'] == UNSORTED for e in p['entries']):
+        loose.setdefault(next((f'for {n[len(FOR):]}' for n in e.get('notes') or [] if n.startswith(FOR)), 'part not known'), []).append(e['id'])
+    if loose:
+        script = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'review-cards.py')
+        out.append('NOT FILED YET, and it may change what is written here: ' + '; '.join(f'{k}: {", ".join(loose[k])}' for k in sorted(loose))
+                   + f'. Read it first: python3 {shlex.quote(script)} decisions show {shlex.quote(path)} {UNSORTED}')
     return '\n'.join(out + ([f'{waiting} of his newer answers are not on this page yet.'] if waiting else []))
 
 
@@ -300,7 +316,7 @@ class Book:
         p, e = self.part_of(eid), self.entries()[eid]
         p['entries'].remove(e)
         e.pop('clash', None)
-        e['notes'] = [n for n in e.get('notes') or [] if n != EASY]
+        e['notes'] = _lasting(e)
         if not any(h['id'] == p['id'] for h in self.past):
             self.past.append({'id': p['id'], 'entries': []})
         next(h for h in self.past if h['id'] == p['id'])['entries'].append({**e, 'replaced-by': [by, one_line(why)]})
@@ -479,10 +495,16 @@ def _as_he_saw_it(spec, state):
     return spec['steps'], True
 
 
+def _checks_set(a):
+    """The checks he switched on or off himself. How a check came out is not a decision."""
+    return {k: r for k, r in (a.get('results') or {}).items() if r in ('run', 'skip')}
+
+
 def _step_entries(st, a, key, spec):
     """His saved answer to one step as entries, or [] when he only passed over it."""
     out, title, base = [], st.get('headline') or st.get('id'), spec['_base']
     calls = {c.get('id'): c for c in st.get('calls') or [] if isinstance(c, dict)}
+    alone = not any(a.get(k) for k in ('text', 'note', 'marks', 'edits', 'changes', 'asks', 'results', 'attach'))   # nothing of his own anywhere on the step
     rel = lambda p: os.path.relpath(p, base) if os.path.isabs(p) else p   # noqa: E731
 
     def add(source, plain, words=None, pics=(), box=None, how='answered', text=(), yes=True, easy=False):
@@ -492,23 +514,24 @@ def _step_entries(st, a, key, spec):
         more = f' (also: {", ".join(pics[1:])})' if pics[1:] else ''
         words = words if isinstance(words, str) and words.strip() else None
         out.append({'source': source, 'pic': one_line(pics[0]) if pics else 'none', 'plain': one_line(plain) + more + ('' if words else f' ({how})'), 'words': words,
-                    'notes': _copied(text, one_line(plain), yes), 'easy': easy and not words and not (a.get('attach') or {}).get(box)})
+                    'notes': _copied(text, one_line(plain), yes), 'easy': easy and alone})
 
     def row(rid):
         return f'{key}/{_slug(rid)}'
 
     def listed(ids, how):
-        said = {_slug(r): one_line(calls[r].get('call') or r).replace('•', '-') + (f' ({RESULTS.get(calls[r]["result"], calls[r]["result"])})' if calls[r].get('result') else '') for r in ids}
+        said = {_slug(r): one_line(calls[r].get('call') or r).replace('•', '-') for r in ids}
         if said:
             e = {**_ticks(key, one_line(title).replace(HEAD, ' - '), said, how), 'pic': 'none', 'words': None}
-            out.append({**e, 'notes': _copied([t for r in ids if calls[r].get('result') != 'skip' for t in _row_text(calls[r])], e['plain']), 'easy': True})
+            out.append({**e, 'notes': _copied([t for r in ids for t in _row_text(calls[r])], e['plain']), 'easy': alone})
 
-    v, note = a.get('v') or 'skip', a.get('note')
+    # WHY `accepted`: the page then wrote the Yes itself because he moved on, so it approves nothing.
+    v, note = 'skip' if a.get('accepted') else a.get('v') or 'skip', a.get('note')
     if tickable(st):
-        listed([r for r, v_ in row_states(st, a).items() if v_ == 'ok'], TICKED)
-    if calls and v == 'yes' and not st.get('context') and not out:
-        spoke = {k for f in ('changes', 'edits', 'results') for k in a.get(f) or {}} | set(a.get('asks') or [])
-        listed([r for r in calls if r not in spoke], ACCEPTED)
+        states = row_states(st, {**a, 'accepted': False})
+        listed([r for r, v_ in states.items() if v_ == 'ok' and (a.get('ok') or {}).get(r)], TICKED)
+        if v == 'yes' and 'ok' not in a:   # the "All fine" button of older decks
+            listed([r for r, v_ in states.items() if v_ != 'changed' and r not in (a.get('edits') or {}) and r not in (a.get('asks') or [])], ACCEPTED)
     texts = [t for t in (a.get('text'), note) if isinstance(t, str) and t.strip()]
     text = _card_text(st) if v in ('yes', 'no') and not a.get('dk') and not calls and not st.get('none') else []
     if v == 'pick' or v == 'picks':
@@ -541,8 +564,8 @@ def _step_entries(st, a, key, spec):
         was, now = (t.get('from'), t.get('to')) if isinstance(t, dict) else ((calls.get(k) or {}).get('call') or k, t)
         seen = f' (seen with: {t["state"]})' if isinstance(t, dict) and t.get('state') else ''
         add(row(k), f'He reworded “{was}”{seen} to:', now)
-    for k, r in (a.get('results') or {}).items():
-        add(row(k), f'He set this to {RESULTS.get(r, r)}: {(calls.get(k) or {}).get("call") or k}', text=_row_text(calls.get(k) or {'id': k}), yes=r in ('pass', 'run'))
+    for k, r in _checks_set(a).items():
+        add(row(k), f'He set this to {RESULTS[r]}: {(calls.get(k) or {}).get("call") or k}', text=_row_text(calls.get(k) or {'id': k}), yes=r == 'run')
     for k in a.get('asks') or []:
         add(row(k), f'He wants more context on: {(calls.get(k) or {}).get("call") or k}')
     return out
@@ -594,7 +617,7 @@ def groups_of(spec, state):
         if not sure:
             entries = [{**e, 'notes': [UNSURE] if e['notes'] else []} for e in entries]
         rows = sorted({r for e in entries if '/' in e['source'] for r in e['source'].partition('/')[2].split('+')}) if st.get('calls') else None
-        put(key, entries, rows, a.get('v') in CHOSE and not a.get('dk'), {r for e in entries for r in tick_rows(e)} | {_slug(r) for r in a.get('results') or {}})
+        put(key, entries, rows, a.get('v') in CHOSE and not a.get('dk') and not a.get('accepted'), {r for e in entries for r in tick_rows(e)} | {_slug(r) for r in _checks_set(a)})
     boxes = [(k, f'{ABOUT[0]}{pages.get(k) or k}”:', (state.get('pageNotes') or {}).get(k), (state.get('pageAttach') or {}).get(k))
              for k in {**(state.get('pageNotes') or {}), **(state.get('pageAttach') or {})}]
     for k, plain, words, pics in boxes + [('general', ABOUT[1], state.get('notes'), state.get('notesAttach'))]:
@@ -628,14 +651,19 @@ def _same(a, b):
 
 
 def file_easy(book, parts):
-    """File every waiting entry he only accepted, where its part is known: the one its step names, or the only one there is."""
+    """File every waiting entry he only accepted, where its part is known: the one its step names, that of an entry on the same question, or the only one
+    there is. The others are marked with that part."""
     ids = [p['id'] for p in book.page['parts'] if p['id'] != UNSORTED]
     only = [i for i in ids if i != EVERYWHERE] or ids
-    for e in [e for e in book.part(UNSORTED)['entries'] if EASY in (e.get('notes') or [])]:
-        pid = parts.get(e['source'].partition('/')[0]) or (only[0] if len(only) == 1 else None)
-        if pid not in ids or beside(book, e):
+    for e in list(book.part(UNSORTED)['entries']):
+        pid = parts.get(e['source'].partition('/')[0]) or next(iter({book.part_of(i)['id'] for i in beside(book, e)}), None) or (only[0] if len(only) == 1 else None)
+        if pid not in ids:
             continue
-        to, notes = book.part(pid), [n for n in e['notes'] if n != EASY]
+        easy, notes = EASY in (e.get('notes') or []), _lasting(e)
+        e['notes'] = [n for n in e.get('notes') or [] if not n.startswith(FOR)] + [FOR + pid]   # so whoever is given that part hears of it
+        if not easy or beside(book, e):
+            continue
+        to = book.part(pid)
         if not too_long({**to, 'entries': [*to['entries'], {**e, 'notes': notes}]}):
             book.part(UNSORTED)['entries'].remove(e)
             to['entries'].append({**e, 'notes': notes})
@@ -900,13 +928,11 @@ def _say_left_out(path, transcript, deck):
                       f'If it began earlier, name its first message: {_cmd("chat", deck, "--from <id>")}   (every message: {_cmd("chat", deck, "--all")})') or ''
 
 
-def _start_at(path, transcript, mid=None):
-    """Remember the first message about this feature in this chat; without an id, his latest."""
-    m = _find_message(transcript, mid.removeprefix('chat:')) if mid else next(iter(his_messages(transcript)[-1:]), None)
-    if m:
-        s = read_state(_session_of(transcript))
-        s.setdefault('from', {})[path] = m['id']
-        _write_state(_session_of(transcript), s)
+def _start_at(path, transcript, mid):
+    """Remember the first message about this feature in this chat."""
+    m, s = _find_message(transcript, mid.removeprefix('chat:')), read_state(_session_of(transcript))
+    s.setdefault('from', {})[path] = m['id']
+    _write_state(_session_of(transcript), s)
 
 
 def unlooked(book, transcript):
@@ -993,7 +1019,8 @@ def add_parser(sub):
         return p
     s = action('start', 'make an empty page beside the deck')
     s.add_argument('title'); s.add_argument('goal', help='one sentence')
-    s.add_argument('--from', dest='first', metavar='ID', help='the first chat message about this feature; earlier ones are never asked about (default: his latest)')
+    s.add_argument('--from', dest='first', metavar='ID', help='the first chat message about this feature; earlier ones are never asked about')
+    s.add_argument('--all', action='store_true', help='without --from: list every message to choose from, not only the recent ones')
     p = action('show', 'what an agent is given: the goal, the list of parts, `everywhere`, and each part named, word for word')
     p.add_argument('parts', nargs='*', metavar='part'); p.add_argument('--json', action='store_true', help='all of it in pieces, for a program')
     p = d.add_parser('use', help='tie this chat to a page, so it and its helpers are given it', description='tie this chat to a page, or untie it with --none')
@@ -1068,7 +1095,7 @@ def _file(book, a):
         filed = [entry(r) for r in dict.fromkeys(a.entry.split(','))]
         for e in filed:
             book.part_of(e['id'])['entries'].remove(e)
-            e['notes'] = [n for n in e.get('notes') or [] if n != EASY]
+            e['notes'] = _lasting(e)
     also = beside(book, filed[0]) if a.how == 'new' else []
     part['entries'] += filed
     e = filed[0]
@@ -1124,12 +1151,18 @@ def run(a, log=print):
         if not one_line(a.title) or not one_line(a.goal):
             raise DecisionsError('give the feature a name and a one-sentence goal')
         path = os.path.join(os.path.abspath(base), PAGE)
+        transcript = _transcript(a) if a.first or a.transcript else find_transcript()[0]
+        said = his_messages(transcript) if transcript else []
         if a.first:
-            _find_message(_transcript(a), a.first.removeprefix('chat:'))
+            _find_message(transcript, a.first.removeprefix('chat:'))
+        elif said:
+            shown = said if a.all else said[-RECENT:]
+            older = f'\n({len(said) - len(shown)} older: add --all)' if len(shown) < len(said) else ''
+            raise DecisionsError('name his first message about this feature, usually the one that asked for it, with --from <id>. Earlier ones are then never asked about. His messages in this chat:\n'
+                                 + '\n'.join(f'chat:{_short(m["id"])} | {one_line(m["text"])[:160]}' for m in shown) + older)
         _write(path, page_text({'title': one_line(a.title), 'goal': one_line(a.goal), 'parts': [{'id': UNSORTED, 'name': 'Not filed yet', 'state': 'current', 'entries': []}]}))
         log('wrote ' + path)
-        transcript = _transcript(a) if a.first or a.transcript else find_transcript()[0]
-        if transcript:
+        if a.first:
             _start_at(path, transcript, a.first)
             early = _say_left_out(path, transcript, shlex.quote(a.deck))
             log(early or 'every message of his in this chat counts as about this feature')
