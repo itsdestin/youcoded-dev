@@ -39,7 +39,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers, even for a small screen; doing it yourself does not count.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers, even for a small screen; never do it yourself.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
