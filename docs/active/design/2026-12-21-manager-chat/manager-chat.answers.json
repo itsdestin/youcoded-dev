@@ -1,8 +1,8 @@
 {
  "deck": "manager-chat",
- "started": "2026-12-25T11:09:57.861Z",
- "submitted": null,
- "cur": 0,
+ "started": "2026-12-25T22:23:33.137Z",
+ "submitted": "2026-12-25T22:26:56Z",
+ "cur": 2,
  "answers": {
   "B-3": {
    "ok": {
@@ -20,7 +20,9 @@
     "phonemanager": true
    },
    "v": "yes",
-   "t": 1798196997908
+   "t": 1798237444684,
+   "seconds": 11,
+   "theme": "youcoded"
   },
   "B-6": {
    "ok": {
@@ -32,15 +34,45 @@
     "other": true
    },
    "v": "yes",
-   "t": 1798196997908
+   "t": 1798237413183
+  },
+  "N-1": {
+   "v": "pick",
+   "pick": "long",
+   "t": 1798237615599,
+   "seconds": 57,
+   "theme": "youcoded"
+  },
+  "N-2": {
+   "v": "other",
+   "t": 1798237615599,
+   "note": "i'm still confused about how you're proposing these cards be written. you have given me no clarity about hte underlying architecture of this",
+   "seconds": 57,
+   "theme": "youcoded"
+  },
+  "N-3": {
+   "ok": {
+    "quit": true,
+    "writing": true,
+    "thin": true,
+    "beside": true,
+    "carry": true,
+    "open": true,
+    "alone": true,
+    "closed": true
+   },
+   "t": 1798237615599,
+   "v": "yes",
+   "seconds": 57,
+   "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T11:09:57Z",
+  "at": "2026-12-25T11:10:30Z",
   "branch": "session/workflow-review",
-  "commit": "20b9a94fa76ff3eb07cfc79371164f7957efa82a",
+  "commit": "166d5bf6e0cdecd7972f83053ec953457d5c501a",
   "spec_sha256": "b38d4f1de28d92e2ee316965575b6bdbdf7bcf60608b6e0e208bb68266810430",
-  "spec_dirty": true,
+  "spec_dirty": false,
   "ids": [
    "U-1",
    "U-2",
