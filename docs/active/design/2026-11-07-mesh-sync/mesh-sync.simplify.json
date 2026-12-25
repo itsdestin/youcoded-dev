@@ -3513,7 +3513,7 @@
    "id": "P-34",
    "page": "Too many grey chips",
    "stage": "design",
-   "intro": "One choice. “Sync stopped” is gone in both: a stopped project now reads like one never synced."
+   "intro": "One choice, then four rows. “Sync stopped” is gone in both: a stopped project now reads like one never synced."
   },
   {
    "id": "Q-74",
@@ -3561,11 +3561,11 @@
    "words": true,
    "surface": "Projects on a phone",
    "path": "Projects, press the project name",
-   "headline": "On a phone",
+   "headline": "Yours to change",
    "calls": [
     {
      "id": "phone",
-     "call": "Your choice above applies on a phone too",
+     "call": "Your grey-chip choice applies on a phone too",
      "why": "A on the left, B on the right.",
      "more": {
       "today": "The phone list has the same chips.",
@@ -3578,6 +3578,57 @@
      "picture_name": "B",
      "before": "images-r13/chips-a-phone.png",
      "before_name": "A",
+     "before_shows": "built"
+    },
+    {
+     "id": "sort",
+     "call": "The list is sorted by when you last used each project",
+     "why": "Here or elsewhere, together. Unknown ones go last. Rows stay put while the list is open.",
+     "more": {
+      "today": "The first build took turns: one from here, one from elsewhere.",
+      "problem": "Under “Recent”, taking turns means nothing.",
+      "change": "Newest use first, from any device."
+     },
+     "visual": true,
+     "picture": "images-r13/chips-a-pc.png",
+     "shows": "built",
+     "picture_name": "By last use",
+     "before": "images-r13/sort-before.png",
+     "before_name": "Taking turns",
+     "before_shows": "built"
+    },
+    {
+     "id": "waiting",
+     "call": "A download waiting its turn says “Waiting”",
+     "why": "In the list and on the page. You can still stop it.",
+     "more": {
+      "today": "The first build showed an empty ring with no words.",
+      "problem": "It looked stuck.",
+      "change": "“Waiting” under the name, or under the ring."
+     },
+     "visual": true,
+     "picture": "images-r13/waiting-list.png",
+     "shows": "built",
+     "picture_name": "In the list",
+     "before": "images-r13/waiting-page.png",
+     "before_name": "On the page",
+     "before_shows": "built"
+    },
+    {
+     "id": "enable",
+     "call": "“Turn on sync” becomes “Enable sync” everywhere",
+     "why": "Four places: a project’s button; the empty list in Backup & sync; and two “once you turn on Sync in Settings” notes, when adding or importing.",
+     "more": {
+      "today": "A project here says “Turn on sync”; one elsewhere says “Enable sync”.",
+      "problem": "Two names for one action.",
+      "change": "All four say “enable”. Nothing else changes. Built once you tick it."
+     },
+     "visual": true,
+     "picture": "images-r13/enable-after.png",
+     "shows": "proposed",
+     "picture_name": "Enable sync",
+     "before": "images-r13/enable-before.png",
+     "before_name": "Turn on sync",
      "before_shows": "built"
     }
    ]
