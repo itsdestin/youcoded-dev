@@ -13,7 +13,6 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D38 | 2026-12-22 | mesh-sync.simplify#Q-25 | pic: none
   His words go in unchanged, typos aside.
   > if we need to shorten it, i want to do it
-## wording | Words on any screen: labels, buttons, popups | current
 - D39 | 2026-12-25 | agent-workflow#L-decide/sync | pic: none
   "Enable sync", not "Turn on sync". (ticked)
   Approved row sync: “Enable sync”, not “Turn on sync”.
@@ -53,6 +52,12 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Quitting the app is not closing its chats: other devices keep them and offer to continue. The normal close window shows first.
   > it should show the normal close window/end sessions menu
   > the session should remain in the session list on all other network devices
+  Question: What should closing the window do on a computer that is hosting chats?
+  Approved proposal: Pick one.
+  Approved option: Finish the reply, then quit
+  Approved option pro: Closing still means closing; nothing lingers once the work is done.
+  Approved option pro: An opt-in setting, Keep this computer available, adds running in the background and starting with the computer for people who want an always-ready host.
+  Approved option con: Without the setting, a closed app is an offline host and other devices see Continue here.
 - D75 | 2026-11-10 | mesh-sync.questions-5#S-1 | pic: none
   It quits at once when every finished reply has reached the other devices. It does not wait for a running reply. (approved)
   Approved headline: Closing the host: the normal close menu, then quit at once, as long as every finished reply has already reached your other devices.
@@ -69,7 +74,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved option con: For up to 48 hours those lines exist only on the device you just quit and on the relay, in locked form.
   Outdated: the 48 hours. Our server now holds messages up to 30 days (D247).
 - D77 | 2026-11-12 | mesh-sync.questions-9#Q-4 | pic: none
-  Unsent project files get a few seconds to go first. (picked)
+  Unsent project files get a few seconds to go first.
+  > kinda confused about this flow still. how would another device learn if it may not have newer files from the host? and how would we reconcile
   Question: Should quitting wait for unsent project file changes?
   Approved proposal: Pick one.
   Approved option: Send them first, for a few seconds at most, then quit and say so if anything is left
@@ -79,6 +85,12 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D78 | 2026-11-10 | mesh-sync.questions-5#Q-5 | pic: none
   If something could not be sent, it still quits, and the close window says so.
   > offline - some chats may not have synced.
+  Question: You close the host while it is offline, so its finished replies cannot reach your other devices. What should happen?
+  Approved proposal: The replies are safe on this computer either way. The question is only whether you are told.
+  Approved option: Quit, and say so in the close menu
+  Approved option pro: The close menu shows one line: 2 replies have not reached your other devices; they will go out when this computer is next on.
+  Approved option pro: You are never stuck unable to close.
+  Approved option con: Until this computer is next on, other devices show the chat without those replies, and say so.
 - D79 | 2026-11-13 | mesh-sync.questions-13#S-1 | pic: none
   That line depends on having other devices. (approved)
   Approved headline: The quit warning depends on how many devices you have.
@@ -147,6 +159,11 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D9 | 2026-12-22 | mesh-sync.simplify#Q-17 | pic: images-simplify/r4-fail-signin.png
   Signed out: the chat stays, with Sign in and Send back, and starts by itself after signing in.
   > for "claude isn't signed in on this device", we should probably offer a signe in button?
+  Question: A moved chat will not start. Where do you see that?
+  Approved proposal: Say the reason, with Try again and Send back to Laptop.
+  Approved option: Above message box
+  Approved option pro: Stays until dealt with. You can still read the chat.
+  Approved option con: Easy to overlook on a big screen.
 - D92 | 2026-12-22 | mesh-sync.simplify#L-8/install | pic: none
   Claude Code missing: an Install button, before the move. (ticked)
   Approved row install: Checked before the move. The button exists today.
@@ -176,6 +193,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D11 | 2026-12-22 | mesh-sync.simplify#Q-28 | pic: none
   Won't start, cause unknown: retry once, then the red error box with Report bug and Send back.
   > buttons should be in same row as text. simplify to "Chat failed" on narrow screens
+  Approved headline: A chat that won’t start for an unknown reason: right?
+  Approved proposal: The app retries once by itself. If that fails: the error box, with Report bug and Send back. Every sentence shown already exists. Sending the real reason is still to build.
 ## continuing | Continue a chat here that ran on another device | built
 - D7 | 2026-12-11 | mesh-sync.project-copy-3#T-1 | pic: none
   That popup is titled "Continue on this device". Its two buttons; the first opens "Enable sync for this project?".
@@ -190,12 +209,22 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D90 | 2026-11-09 | mesh-sync.questions-4#Q-11 | pic: none
   Without its files, the assistant gets a note saying so.
   > attached at the end of the transcript or injected before the first response on a new device
+  Question: How should a chat open on a device that does not have its folder?
+  Approved proposal: Pick one. Where the folder is a synced project, each also offers to fetch it, with the storage confirmation you asked for.
+  Approved option: Talk here; files stay there
+  Approved option pro: The assistant has the whole chat and can answer, explain and plan, and is told plainly that the files are on another device.
+  Approved option pro: A banner names that device. If it is online, the chat can simply run there and you type from here.
+  Approved option con: It cannot read or change that folder's files from here, and says so when asked.
 - D91 | 2026-11-09 | mesh-sync.questions-4#Q-12 | pic: none
   The chat keeps its settings.
   > we should default to using the exact existing model/provider/project/etc settings of a chat
 - D99 | 2026-12-07 | mesh-sync.design-watching#W-10 | pic: none
   A half-finished reply is dropped without a notice.
   > automatically replace-in-place with the newer version of the chat and let the user continue
+  Approved headline: Do these two notices read right? They use the same band.
+  Approved change: Two sentences from your list, drawn in the band: one for a device that needs the app updated, one for a chat that carried on somewhere else while this device was off.
+  Approved notice: The out-of-date one is your sentence. The other is yours too, with the device names filled in. The Update and Dismiss buttons are drafts: wording to confirm later.
+  Approved risk: This shows the band only. Whichever place you pick above is where these go.
 - D12 | 2026-12-07 | mesh-sync.design-chats-3#O-1 | pic: none
   Opening a chat whose device is off. The popup has Continue here and Cancel.
   > this should just be a normal "resume session" button, then offer a popup that explains "phone is offline"
@@ -203,20 +232,6 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Popup text: "Phone is offline", "Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version." (ticked)
   Approved row poptitle: Keep “Phone is offline” and “Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version.”
   Approved row poptitle: The window that opens before you continue here.
-- D13 | 2026-12-23 | mesh-sync.simplify#Q-59 | pic: images-last-open/deck-unsent-c.png
-  Messages left unsent when a chat moves keep their usual rows, labelled "Not sent". (picked)
-  Question: How the waiting messages look here
-  Approved proposal: Say “Not sent”. Pick how much else changes.
-  Approved option: One word
-  Approved option pro: Nothing new to learn, and you can still edit.
-  Approved option pro: One line each on a phone.
-  Approved option con: Drops your words “Send here” and “Discard”.
-  Approved option con: A phone cuts long messages short.
-- D101 | 2026-12-23 | mesh-sync.simplify#L-13/send | pic: none
-  Sending one puts it in the chat where it runs now. (ticked)
-  Approved row send: Sending a not-sent message puts it in the chat where it runs now
-  Approved row send: The chat doesn’t come back to this device.
-  Approved row send: It goes to the running device.
 - D102 | 2026-12-23 | mesh-sync.simplify#L-13/limit | pic: none
   "Continue when it resets" moves with the chat. (ticked)
   Approved row limit: “Continue when it resets” moves with a chat, and stops on a device the chat was taken from
@@ -247,14 +262,6 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D107 | 2026-12-09 | mesh-sync.built-screens#C-2p | pic: none
   The chip for the device in your hand.
   > on a phone, the line should say "This phone"
-- D15 | 2026-12-25 | mesh-sync.simplify#Q-65 | pic: images-runson/deck-a.png
-  New chat: a "Runs on" box, starting on this device, hidden with one device. The open list's corners match the box.
-  > inside container doesn't feel like it matches outside container
-- D108 | 2026-11-13 | mesh-sync.questions-12#S-3 | pic: none
-  Devices that are off are greyed there, with "offline". (approved)
-  Approved headline: A new chat can be started only on a device that is on. Devices that are off or asleep are shown greyed, with 'offline'.
-  Approved change: You decided a chat can be started on one device to run on another. Nothing in the design can wake a sleeping device, so the picker would list every device and grey out the ones that cannot be reached. A super-host is always available.
-  Approved notice: No means you want something else, for example queuing the chat to start when that device wakes; say so in the note.
 - D109 | 2026-12-25 | mesh-sync.simplify#Q-66 | pic: none
   A computer's terminal on a phone works as it does in Remote access.
   > i feel like the existing remote access approach is pretty decent?
@@ -282,6 +289,11 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D124 | 2026-11-14 | mesh-sync.questions-15#P-9 | pic: none
   No switch to keep a chat on one device.
   > from a ux/ui perspective, this would be fucking miserable
+  Question: Should a chat be able to stay on one device only?
+  Proposed before his pick: An optional switch per chat: never synced, never in a backup. It is a new feature with a real downside.
+  Approved option: Do not add it
+  Approved option pro: Simpler.
+  Approved option con: No way to protect such a chat.
 - D125 | 2026-12-22 | mesh-sync.simplify#L-10/pictures | pic: none
   Attached pictures show on every device.
   > this kinda seems like a core chat feature that should work across devices?
@@ -373,6 +385,35 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   This app is too old: "Update YouCoded to keep using this chat." (ticked)
   Approved row update: Keep “Update YouCoded to keep using this chat.”
   Approved row update: When this app is older than the other one.
+- D13 | 2026-12-23 | mesh-sync.simplify#Q-59 | pic: images-last-open/deck-unsent-c.png
+  Messages left unsent when a chat moves keep their usual rows, labelled "Not sent". (picked)
+  Question: How the waiting messages look here
+  Approved proposal: Say “Not sent”. Pick how much else changes.
+  Approved option: One word
+  Approved option pro: Nothing new to learn, and you can still edit.
+  Approved option pro: One line each on a phone.
+  Approved option con: Drops your words “Send here” and “Discard”.
+  Approved option con: A phone cuts long messages short.
+- D101 | 2026-12-23 | mesh-sync.simplify#L-13/send | pic: none
+  Sending one puts it in the chat where it runs now. (ticked)
+  Approved row send: Sending a not-sent message puts it in the chat where it runs now
+  Approved row send: The chat doesn’t come back to this device.
+  Approved row send: It goes to the running device.
+## starting | Start a new chat on a device you choose | current
+- D15 | 2026-12-25 | mesh-sync.simplify#Q-65 | pic: images-runson/deck-a.png
+  New chat: a "Runs on" box, starting on this device, hidden with one device. The open list's corners match the box.
+  > inside container doesn't feel like it matches outside container
+  Question: How do you pick which device a new chat runs on?
+  Approved proposal: A “Runs on” choice at the top, because the folders and models below it are that device’s own. It starts on this device and is hidden if you have only one.
+  Approved option: A box, like the others
+  Approved option pro: Matches Project folder and Model.
+  Approved option pro: Easy to tap; long names fit.
+  Approved option con: Makes the form one box taller.
+- D108 | 2026-11-13 | mesh-sync.questions-12#S-3 | pic: none
+  Devices that are off are greyed there, with "offline". (approved)
+  Approved headline: A new chat can be started only on a device that is on. Devices that are off or asleep are shown greyed, with 'offline'.
+  Approved change: You decided a chat can be started on one device to run on another. Nothing in the design can wake a sleeping device, so the picker would list every device and grey out the ones that cannot be reached. A super-host is always available.
+  Approved notice: No means you want something else, for example queuing the chat to start when that device wakes; say so in the note.
 ## resume | The Resume list | built
 - D132 | 2026-12-06 | mesh-sync.design-chats#C-1 | pic: none
   One row per chat. The model shows only in the opened card.
@@ -402,9 +443,16 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D139 | 2026-12-22 | mesh-sync.simplify#Q-18 | pic: none
   The button, a split arrow, on the Resume card.
   > it should be a button in the top near tag/complete
+  Question: Which button should open a chat’s second version?
+  Approved proposal: A small button on that chat in Resume. It opens a popup saying what happened, with “Read it”.
+  Approved option: Corner icon
+  Approved option pro: Exactly where you marked. The card stays the same height.
+  Approved option con: An icon alone may not say what it is; a computer names it on hover.
 - D37 | 2026-12-22 | mesh-sync.simplify#Q-29 | pic: images-simplify/r6-popup.png
   Its popup: "Second version", Read it, Resume conversation, Delete. ("An": typo.)
   > An copy of this conversation was continued differently on another device. You may read the outdated copy here.
+  Approved headline: Does the second-version popup look right?
+  Approved proposal: Says where you continued and whose messages were set aside. Sending the date to the screen is still to build.
 - D140 | 2026-12-23 | mesh-sync.simplify#Q-35 | pic: none
   Several: "Other versions", "Copies of this conversation were continued differently on other devices. You may read the outdated copies here." (approved)
   Approved headline: Three versions: the title and sentence are our plural drafts. Click any words to rewrite them.
@@ -417,10 +465,9 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved headline: Reading an old version: are the two buttons right?
   Approved proposal: “Delete” and “Resume conversation” sit at the bottom.
 - D143 | 2026-12-23 | mesh-sync.simplify#Q-37 | pic: none
-  Delete asks: "Delete this version?", "This can't be undone. The original conversation isn't affected." (approved)
+  Delete asks: "Delete this version?", "It will be deleted from all of your devices. This can't be undone. The original conversation isn't affected." (approved)
   Approved headline: “Are you sure?”: the title and sentence are our draft, not yours. Click them to rewrite.
   Approved screen: images-simplify/words-r6-delete.html
-  Approved screen text: Delete this version? It will be deleted from all of your devices. This can’t be undone. The original conversation isn’t affected.
 - D144 | 2026-12-23 | mesh-sync.simplify#L-19/comeback | pic: none
   A deleted version that comes back is not explained. (ticked)
   Approved row comeback: A deleted second version that comes back, or its tab closing, stays unexplained
@@ -435,6 +482,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D17 | 2026-12-10 | mesh-sync.project-copy-2#S-6 | pic: none
   Enabling sync keeps the project in sync from then on.
   > this should actually enable sync for the project going forward
+  Approved headline: The copy carries on when you leave or close the chat. Reopening it shows the strip again.
+  Approved change: Leaving does not stop the copy. Reopening the chat shows the strip at the point it has reached. Only Stop, or no space, ends it.
+  Approved notice: If the whole app is closed, the copy waits and carries on when the app is open again.
+  Approved risk: A copy you forgot about keeps using mobile data on a phone until it ends or you press Stop.
 - D147 | 2026-12-10 | mesh-sync.project-copy#E-9 | pic: none
   It is the existing sync, history included.
   > this should literally be the same as enabling the existing sycn feature for a project
@@ -450,6 +501,12 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D23 | 2026-12-25 | mesh-sync.simplify#Q-67 | pic: images-other-projects/list-a-pc.png
   Projects on other devices sit among yours, with a grey chip.
   > we should move the status chip to the top line in-line with names, then the file/chat counts under
+  Question: How should a project that is only on another device look in the list?
+  Approved proposal: List it, with the device that has it where the folder would be.
+  Approved option: Mixed in
+  Approved option text: Among your projects, with the same small device label as the Resume list.
+  Approved option pro: One list; search finds everything.
+  Approved option con: Only the missing folder and counts say it is not here.
 - D149 | 2026-12-25 | mesh-sync.simplify#L-20/press | pic: none
   Pressing one opens "Enable sync for this project?" at once. (ticked)
   Approved row press: Pressing one opens the “Enable sync for this project?” window you approved, at once
@@ -501,10 +558,9 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved row offstop: With sync off in Settings, the box has no “Stop syncing”
   Approved row offstop: Turn sync on first to stop one project.
 - D159 | 2026-12-23 | mesh-sync.simplify#Q-56 | pic: none
-  It asks first: "The folder stays on all your devices but stops syncing." (approved)
+  It asks first: "The folder stays on all your devices but stops syncing. You can't undo this here." (approved)
   Approved headline: The check before “Stop syncing”. Right as it is? Click any words to change them.
   Approved screen: images-synced/words/confirm.html
-  Approved screen text: The folder stays on all your devices but stops syncing. You can’t undo this here.
   Outdated: "You can’t undo this here." A stopped project can sync again (D24).
 - D24 | 2026-12-25 | mesh-sync.simplify#Q-70 | pic: none
   A stopped project can sync again, on all devices. (picked)
@@ -530,7 +586,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved change: Today the copy arriving from GitHub keeps the name and this device's becomes 'name (from Device, date)'. Without GitHub in the middle, each device would see the other as the arriving one and they would never agree. So a fixed rule picks the same winner everywhere. You still get both copies. One real change: if one device edited a file and another deleted it, the edited file is kept; today the deletion wins.
   Approved notice: No means you want deletions to keep winning, or something else; say which in the note.
 - D162 | 2026-11-13 | mesh-sync.questions-12#Q-5 | pic: none
-  Two devices may work in one project at once, with no notice. (picked)
+  Two devices may work in one project at once, with no notice.
+  > shouldn't git resolve any encountered duplication or nah? how will users notice duplicate file versions?
   Question: Should two different devices be allowed to host chats in the same project at the same time?
   Proposed before his pick: Under every option, one device running several chats in a project is unchanged.
   Approved option: Allow it with no notice
@@ -571,9 +628,14 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved change: The question you already decided for pairing, now also asked here. Same project: combined, no file replaced. Different or not sure: both kept, the copy renamed, for example 'website (from Phone)'.
   Approved notice: You see it only when a project with that name already exists on this device.
   Approved risk: Some people will not know the answer, so 'not sure' keeps both and loses nothing.
+## downloading | While a project downloads, and when it is done | current
 - D169 | 2026-12-10 | mesh-sync.project-copy-2#Q-2 | pic: none
   In a chat, a strip above the message box shows the bar, the sizes and Stop.
   > remove the bottom "you can keep chatting" line
+  Question: Which strip should show the copy while it runs?
+  Proposed before his pick: A strip that shows the bar and sizes with a Stop button, drawn three ways.
+  Approved option: Two lines
+  Approved option text: Title and sizes, the bar, then a plain sentence, with Stop at the right. Pro: tells you what to expect. Con: about twice as tall as the slim one.
 - D170 | 2026-12-10 | mesh-sync.project-copy#P-7 | pic: none
   An interrupted copy carries on from where it was.
   > shouldnt fully restart the download from scratch
@@ -596,6 +658,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D174 | 2026-12-10 | mesh-sync.project-copy-2#S-4 | pic: none
   When done, one line without a bar; the chat then uses the files by itself.
   > Project name sync is complete. The assistant may now access this project's files
+  Approved headline: When it finishes the chat switches by itself, and if the assistant is mid-reply the switch waits for the reply to end.
+  Approved change: The bar reaches 100% and says the project is here; a moment later the strip goes (shown on the phone slide; on the computer the chat is simply the plain one). If the assistant is still replying, the strip says its files switch on when the reply ends.
+  Approved notice: Nothing for you to press. The assistant simply starts seeing the files from the next reply.
+  Approved risk: The strip disappears by itself, so a very short glance could miss that the copy finished.
 - D175 | 2026-12-23 | mesh-sync.simplify#L-15/late | pic: none
   That line shows only once the files can be used; nothing is added under it.
   > what?
@@ -622,6 +688,11 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D180 | 2026-12-23 | mesh-sync.simplify#Q-49 | pic: none
   Opening one uses the usual file screen.
   > x should be at the top right. like every single other page in the app
+  Question: Opening a file that isn’t here
+  Proposed before his pick: Either stay where you are, or open the usual file screen.
+  Approved option: The usual file screen
+  Approved option pro: The reason stays on screen.
+  Approved option con: A nearly empty screen, and one more step to close it.
 - D181 | 2026-12-23 | mesh-sync.simplify#L-9/open | pic: none
   It opens when done if you are still looking. (ticked)
   Approved row open: The file opens when it’s done
@@ -664,6 +735,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D190 | 2026-12-13 | mesh-sync.design-2#S-3 | pic: none
   Files that sync removed: a row in Backup & sync.
   > match the styling of "sync log" under history and have it say "restore deleted files"
+  Question: How should a phone get back files that sync removed?
+  Approved option: A row in Backup & sync, by project
+  Approved option text: Next to the other backup settings. Files are grouped by project.
+  Approved option risk: Backup & sync is already a long screen.
 ## pairing | Pair devices | built
 - D191 | 2026-11-14 | mesh-sync.questions-14#U-5 | pic: none
   No account. A device joins by pairing with one you have. (approved)
@@ -719,6 +794,11 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   > Pair this device?
   > Pair (bold *Device name*)? It should should show this number:
   > This will unify additional paired devices into a network consisting of:
+  Question: How should the pairing screen say who ends up together?
+  Proposed before his pick: List them under the number, on both screens. The new device now confirms too.
+  Approved option: One per line
+  Approved option pro: Easy to check name by name. Marks the super-host.
+  Approved option con: Taller: on a computer you scroll to see the last line.
 - D199 | 2026-12-22 | mesh-sync.simplify#L-1/match | pic: none
   Both devices confirm the number. (ticked)
   Approved row match: The new device also asks “do both screens show 123 456?”
@@ -742,15 +822,27 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D29 | 2026-12-22 | mesh-sync.simplify#Q-23 | pic: images-simplify/r5-paired.png
   A device that followed shows this, then the names.
   > just keep "this phone is now paired with:"
+  Approved headline: Does the “paired” window look right?
+  Approved proposal: A window with the names. The title, first sentence and “Done” are my words.
 - D200 | 2026-11-12 | mesh-sync.questions-11#Q-1 | pic: none
   Both sides hold chats: combine everything, or cancel.
   > need to be weary of potential data loss or duplication
+  Question: What should pairing offer when both devices already hold their own chats and projects?
+  Approved proposal: Under every option, pairing first shows what each device holds, for example 'This device: 212 chats, 4 projects. Desktop: 630 chats, 9 projects', and Cancel is always there. Nothing is ever deleted by pairing.
+  Approved option: Combine everything, or cancel
+  Approved option pro: One clear choice. After pairing, both devices list everything, as the design promises.
+  Approved option pro: Because projects download only when turned on per device, combining adds list entries, not gigabytes.
+  Approved option con: No way to keep some chats on one device only. That would need a separate 'private to this device' feature.
 - D28 | 2026-12-23 | mesh-sync.simplify#Q-63 | pic: none
   "Combine your devices?" shows the two counts, with no sentence above.
   > remove the notihing is deleted line
 - D201 | 2026-12-07 | mesh-sync.review-devices#R-6 | pic: none
   Nor any extra text under them.
   > everything below the device groups is just confusing and wasting space
+  Approved headline: When both sides hold chats, a Combine screen says what happens to them.
+  Approved change: Clearer, as you asked: Both sides already hold chats and projects. Combining puts them together. Nothing is deleted. Joining or combining is one confirm, no lock step.
+  Approved notice: Then: A chat on both shows once. A chat that differs keeps both versions.
+  Approved risk: Keeping both versions can leave two copies of a chat to tidy.
 - D202 | 2026-12-12 | mesh-sync.walkthrough-1#W-2/d | pic: none
   It is skipped when neither device has anything. (ticked)
   Approved row d: Combine your devices? is skipped when neither device has anything.
@@ -792,6 +884,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D210 | 2026-12-07 | mesh-sync.review-devices#R-2 | pic: none
   This device first, then the others, then Add a device and Join.
   > change "your other devices" to "paired devices" and make the "join another set of devices" button look like an actual button
+  Approved headline: The device list shows this device first, then your others, with Add a device and Join another set of devices.
+  Approved change: One plain row per device: online or last on, Always on for the ones that stay on, and Remove.
+  Approved notice: Phones and tablets both read Android device, because the app cannot tell them apart.
+  Approved risk: Someone with a tablet may wonder why it says Android device.
 - D211 | 2026-12-05 | mesh-sync.design-devices#C-1 | pic: none
   Devices are listed as rows. (picked)
   Question: Which layout should the list of your devices use?
@@ -804,25 +900,6 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   That switch has no line under it. (ticked)
   Approved row wifidrop: Drop “Devices on the same wifi talk to each other directly, without the relay.”
   Approved row wifidrop: The title says it, and “relay” means nothing to most people.
-- D32 | 2026-12-22 | mesh-sync.simplify#Q-25 | pic: none
-  Switch "Enable cloud caching", on to start. Its description:
-  > Temporarily hold your encrypted messages on youcoded's server if any of your devices are offline, so they can catch up later. All content is deleted immediately upon confirmation of delivery to all devices.
-  Unsettled: 2026-12-22, mesh-sync.simplify#Q-15: "Enable cloud caching?" The question mark goes by his tick of 2026-12-25. The deck also says a message a device never collects is deleted after 30 days, not on delivery.
-- D213 | 2026-12-22 | mesh-sync.simplify#L-4/hold | pic: none
-  It counts for all your devices; press it on one. (ticked)
-  Approved row hold: The server switch counts for all your devices
-  Approved row hold: Press it on one. Today only hidden code can do this; making it reach every device is still to build.
-- D33 | 2026-12-22 | mesh-sync.simplify#Q-11 | pic: none
-  Switch "Save old chats in full", computers only, on for the super-host.
-  > any computer with the "keep old chats" enabled should.
-  Unsettled: 2026-12-22, mesh-sync.simplify#Q-16: "this needs work. copy is ass." The name shown since is not his.
-- D214 | 2026-12-23 | mesh-sync.simplify#Q-39 | pic: none
-  It shows the space really used on this computer. (picked)
-  Question: What should “Save old chats in full” say about space?
-  Approved proposal: Say how much this computer really stores, or give no figure. The words are yours to write, in the note.
-  Approved option: Their real figure
-  Approved option pro: True for each person, and shows what is stored on this computer now.
-  Approved option con: Right after switching on it reads small, then grows. It has to be built.
 - D34 | 2026-12-13 | mesh-sync.design-2#S-4 | pic: none
   A connected device says how it is connected, not "Online".
   > "Direct local connection", "connected via youcoded mesh relay"
@@ -830,6 +907,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D215 | 2026-12-17 | mesh-sync.self-hosting#S-4 | pic: none
   Where the tag sits.
   > a "super-host" tag. on the righthand side of the card
+  Question: How should the always-on computer look in your device list?
+  Approved option: A small tag by the name
+  Approved option text: A quiet tag, Always on, next to the name.
+  Approved option risk: A new tag beside the status dot.
 - D216 | 2026-12-23 | mesh-sync.simplify#L-17/unpaired | pic: none
   Nothing paired: no sentence, just the buttons. (ticked)
   Approved row unpaired: Drop “This device is not paired with any other yet.”
@@ -851,6 +932,10 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D226 | 2026-11-14 | mesh-sync.questions-14#U-11 | pic: none
   Every paired device is fully trusted, and the (i) says what that risks.
   > adequeately explain risks
+  Approved headline: Every paired device is fully trusted: it can type into chats on your other devices, where the assistant can run commands.
+  Approved change: That is what the feature is. The guard rails are: the unlock before adding or removing a device, the 'Laptop was added by Phone' notice on the others, and removing a device locks it out of everything new. A removed or stolen device keeps what it already held.
+  Approved notice: Fails means you want extra limits on what one device may do to another.
+  Outdated: the unlock before adding or removing a device (D30).
 ## removing | Rename, remove or re-pair a device | built
 - D36 | 2026-12-17 | mesh-sync.self-hosting#S-1 | pic: none
   The cog opens a small menu; on a phone, Rename only. Only this device can be renamed.
@@ -859,12 +944,16 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Remove asks in a short window. Devices it added are listed, with a line on why.
   > i think we should default to not ticking them
   > if your laptop was lost or stolen, you may want to review these devices added by laptop
+  Question: When you remove a device, what should happen to the devices it added?
+  Approved option: A: list them, ticked
+  Approved option text: The popup lists them, ticked to remove too. Untick any you want to keep.
 - D217 | 2026-12-23 | mesh-sync.simplify#L-17/remove | pic: none
   It says "Laptop stops getting new chats. Chats that run on it move to your other devices." and "Anything it had not sent is lost unless you add it again." (ticked)
   Approved row remove: Keep “Laptop stops getting new chats. Chats that run on it move to your other devices.” and “Anything it had not sent is lost unless you add it again.”
   Approved row remove: The Remove window.
 - D218 | 2026-12-22 | mesh-sync.simplify#Q-12 | pic: none
-  A removed device is out for good unless paired again. (picked)
+  A removed device is out for good unless paired again.
+  > i still feel like this is much more complicated than it needs to be? but your explanations have also been quite bad tbh.
   Question: Which should the app protect?
   Approved proposal: Removed means gone for good.
   Approved option: Gone for good
@@ -891,10 +980,41 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   A phone that must pair again: a red box in place of its own row. Other devices get red dots.
   > this, but red with the "pair again" button inside it at the bottom.
   > make dots red with "Unavailable - please re-pair your device."
+## storing | Choose what our server and your computers store | built
+- D32 | 2026-12-22 | mesh-sync.simplify#Q-25 | pic: none
+  Switch "Enable cloud caching", on to start. Its description:
+  > Temporarily hold your encrypted messages on youcoded's server if any of your devices are offline, so they can catch up later. All content is deleted immediately upon confirmation of delivery to all devices.
+  Unsettled: 2026-12-22, mesh-sync.simplify#Q-15: "Enable cloud caching?" The question mark goes by his tick of 2026-12-25. The deck also says a message a device never collects is deleted after 30 days, not on delivery.
+- D213 | 2026-12-22 | mesh-sync.simplify#L-4/hold | pic: none
+  It counts for all your devices; press it on one. (ticked)
+  Approved row hold: The server switch counts for all your devices
+  Approved row hold: Press it on one. Today only hidden code can do this; making it reach every device is still to build.
+- D33 | 2026-12-22 | mesh-sync.simplify#Q-11 | pic: none
+  Switch "Save old chats in full", computers only, on for the super-host.
+  > any computer with the "keep old chats" enabled should.
+  Question: Who should keep a spare copy of old helpers’ work?
+  Approved proposal: Your super-host quietly keeps a copy.
+  Approved option: The super-host
+  Approved option pro: One spare copy, with nothing to do.
+  Approved option con: About 20 GB there for you today. Without a super-host there is no spare.
+  Unsettled: 2026-12-22, mesh-sync.simplify#Q-16: "this needs work. copy is ass." The name shown since is not his.
+- D214 | 2026-12-23 | mesh-sync.simplify#Q-39 | pic: none
+  It shows the space really used on this computer. (picked)
+  Question: What should “Save old chats in full” say about space?
+  Approved proposal: Say how much this computer really stores, or give no figure. The words are yours to write, in the note.
+  Approved option: Their real figure
+  Approved option pro: True for each person, and shows what is stored on this computer now.
+  Approved option con: Right after switching on it reads small, then grows. It has to be built.
 ## superhost | Keep one computer always on as the super-host | built
 - D227 | 2026-12-17 | mesh-sync.self-hosting#Q-4 | pic: none
   One at most. Choosing another moves the role, after a confirm.
   > no reason to have multiple always-on once you have the first already
+  Question: May you have more than one always-on computer?
+  Proposed before his pick: Pick how many.
+  Approved option: Only one
+  Approved option pro: Simple to explain.
+  Approved option con: Turning on a second must move or refuse.
+  Approved option con: No spare if it breaks.
 - D228 | 2026-12-17 | mesh-sync.self-hosting#Q-1 | pic: none
   It is the normal app with a switch, off to start.
   > basically the full youcoded app with the switch
@@ -1004,7 +1124,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Say "end-to-end encrypted", with a few short, honest caveats.
   > with a handful of honest (but much more clear/concise) caveats
 - D246 | 2026-11-14 | mesh-sync.questions-14#U-7 | pic: none
-  Three routes, none required: same wifi, your super-host, our server. (approved)
+  Three routes, none required: same wifi, your super-host, our server.
+  > does "straight over the same wifi" mean we're basically getting tailscale-backed live syncing for free as an alternative option?
   Approved headline: Three paths, none required: straight over the same wifi, through your own always-on device, or through our relay.
   Approved change: Your own always-on device (the super-host) is a full YouCoded with no window on a computer at home; it holds everything and can read it. Our relay is on from the first pairing with a switch to turn it off. With neither, devices catch each other up whenever two are on together.
   Approved notice: Fails means one of these is wrong or one should be required.
@@ -1043,10 +1164,22 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D252 | 2026-11-11 | mesh-sync.questions-7#Q-8 | pic: none
   What it costs people.
   > for the time being it's just going to be free for everyone at our current fixed limits
+  Question: What principle should guide paying for our relay later?
+  Proposed before his pick: This records a principle only. Self-hosting stays free and equal under every option.
+  Approved option: Leave it open
+  Approved option pro: No commitment before real costs are measured.
+  Approved option con: The limits may get designed without knowing which of them a paid tier would change.
 ## backup | Backup & sync after the switch | current
 - D41 | 2026-11-13 | mesh-sync.questions-13#Q-1 | pic: none
   GitHub stops syncing at the update, whether or not a second device is paired.
   > it should switch to github 1-way backup
+  Question: Should a device leave GitHub chat sync when it is updated, or when it is paired with another device?
+  Proposed before his pick: Under both options no single device ever runs both systems, each device does one last ordinary GitHub sync before it stops, and a one-time message explains what to do.
+  Approved option: When it is updated
+  Approved option pro: Matches your words exactly: updated means switched.
+  Approved option con: Devices you have not yet updated or paired go quiet toward the updated ones, possibly for days.
+  Approved option con: More chats end up as two versions.
+  Unsettled: D258 says the switch-over needs no notice; whether that covers this one-time message is not said.
 - D253 | 2026-11-13 | mesh-sync.questions-13#Q-2 | pic: none
   Everyone gets one-way backup to any of the three.
   > all cross-device live syncing happens through the new system
@@ -1062,6 +1195,12 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D256 | 2026-12-12 | mesh-sync.walkthrough-1#Q-1 | pic: none
   "Restore from backup" sits in Backup & sync.
   > the post-mesh goal is for all of google drive, github, and icloud to be treated as equals?
+  Question: Where should Restore from GitHub live on a new device?
+  Approved proposal: One button, shown on computers and Android only. On iPhone it does not appear, because that app cannot use GitHub backup yet, so there is no dead button.
+  Approved option: Inside Backup & sync
+  Approved option pro: Always findable, where the GitHub backup lives
+  Approved option pro: Works on a device that is already paired
+  Approved option con: A brand new device may not think to look there
   Unsettled: 2026-11-14, mesh-sync.questions-14#U-14: he approved leaving the backup rebuild out of this build. Whether Drive and iCloud restore wait is not said.
 - D257 | 2026-12-12 | mesh-sync.walkthrough-1#Q-2 | pic: images-walkthrough-1/q-status-pill.png
   The last upload shows as a tinted pill. (picked)
@@ -1074,12 +1213,26 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D258 | 2026-12-12 | mesh-sync.walkthrough-1#Q-3 | pic: none
   The switch-over sorts itself out without a notice.
   > a user really shouldnt have to think about this
+## backup-later | The later backup rebuild | planned
 - D259 | 2026-11-12 | mesh-sync.questions-10#Q-4 | pic: none
   The later rebuild: a switch for each kind of content.
   > switches for individual/specific projects
+  Question: What should a backup contain?
+  Approved proposal: Under every option secrets and rebuilt folders are skipped, as today.
+  Approved option: Everything, with a switch for each kind: chats, projects, the assistant's setup
+  Approved option pro: A full restore gives a lost user everything back.
+  Approved option pro: Your round 4 wish is met: chats can be switched off.
+  Approved option pro: Large projects can be left out to save cloud space.
+  Approved option con: Three switches to understand in place of none.
 - D260 | 2026-11-12 | mesh-sync.questions-10#Q-5 | pic: none
   In it, unlocked backup is the starting choice.
   > with honest warnings and confirmation
+  Question: When a user sets up a backup, which choice is already selected: locked with a passphrase, or not locked?
+  Proposed before his pick: Under both options the user can change the choice at setup, and the passphrase is never stored on any server.
+  Approved option: Not locked is selected; the user can switch it on
+  Approved option pro: Nobody loses a backup to a forgotten passphrase unless they chose the lock.
+  Approved option pro: Files stay readable on the cloud's website, as today.
+  Approved option con: Most users keep whatever is selected, so most backups stay readable by whoever gets into the account.
 - D261 | 2026-11-12 | mesh-sync.questions-11#Q-3 | pic: none
   In it, any one device backs up for all. (picked)
   Question: Which of your devices should send the backup to your cloud?
@@ -1157,7 +1310,7 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved headline: One release for everyone. When a device updates, GitHub two-way sync stops there for good and GitHub becomes upload-only backup.
   Approved change: Old and new sync never run together on a device. Devices that update at different times stop exchanging new chats and file changes until all are updated and paired; nothing is lost, and a one-time message names the devices still to update. Existing chats need no moving.
   Approved notice: Fails means the switch should happen differently.
-  Outdated: the one-time message. The switch-over now happens without a notice (D258).
+  Unsettled: D258 says the switch-over needs no notice; whether that covers this one-time message is not said.
 - D42 | 2026-12-22 | mesh-sync.simplify#Q-7 | pic: none
   Home wifi syncing is in the first release. (picked)
   Question: Should syncing directly over your home wifi wait until after the first release?
@@ -1194,11 +1347,14 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D278 | 2026-11-14 | mesh-sync.questions-14#U-17 | pic: none
   That check also attacks the system.
   > check it against standards and also do basic whitehat styling pen-testing on the system
+  Approved headline: 'Extensive audits of our own' means fresh AI reviewers that did not write the code check it against published security standards before release.
+  Approved change: Before the release, the pairing, key and relay code is audited against published standards by separate sessions that did not write it, with every finding written down and closed. No paid outside security firm is hired. On that basis the app may say 'end-to-end encrypted' from launch.
+  Approved notice: Fails means you intended a human or outside audit, or a different bar for using the phrase.
 - D279 | 2026-11-14 | mesh-sync.questions-15#R-1 | pic: none
   Paying for the server.
   > not going to pay just yet
 - D280 | 2026-11-14 | mesh-sync.questions-14#U-14 | pic: none
-  Not in this build: alerts across devices, syncing the assistant's setup, word-by-word Claude Code chats. (approved)
+  Not in this build: alerts across devices, syncing the assistant's setup, word-by-word Claude Code chats, the backup rebuild. Undo history does not travel between devices either. (approved)
   Approved headline: Not part of this build: alerts across devices, syncing the assistant's setup, word-by-word Claude Code chats, and the backup rebuild.
   Approved change: Those are cards 242 and 248, separate streaming work, and the backup rebuild that follows the mesh with its own design. Undo history also does not travel.
   Approved notice: Fails means one of these should be pulled into this build.
