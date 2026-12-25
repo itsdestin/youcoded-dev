@@ -1,36 +1,53 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-25T10:28:50.094Z",
- "submitted": "2026-12-25T10:30:42Z",
- "cur": 0,
+ "started": "2026-12-25T22:12:28.476Z",
+ "submitted": "2026-12-25T22:15:19Z",
+ "cur": 2,
  "answers": {
-  "Q-74": {
-   "v": "pick",
-   "t": 1798194641524,
-   "pick": "drop",
-   "note": "including an \"only on this device\" for local unsyned projects. every project should have a chip. and, again, the chip should be at the top right in-line with the name. and as i've already said, the file/chat count should be directly below the chip",
-   "seconds": 56,
+  "L-26": {
+   "ok": {
+    "corner": true,
+    "counts": true,
+    "page": true,
+    "download": true,
+    "waiting": true,
+    "long": true,
+    "bin": true,
+    "away-counts": true
+   },
+   "t": 1798236889091,
+   "changes": {
+    "every": "still seeing \"not synced\" chip on recipes?",
+    "stopped": "change to \"Sync paused\""
+   },
+   "v": "other",
+   "seconds": 141,
    "theme": "youcoded"
   },
-  "L-25": {
+  "Q-75": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1798236918377,
+   "seconds": 15,
+   "theme": "youcoded"
+  },
+  "L-27": {
    "ok": {
-    "phone": true,
-    "sort": true,
-    "enable": true,
-    "waiting": true
+    "restore": true,
+    "add": true
    },
-   "t": 1798194641524,
+   "t": 1798236918377,
    "v": "yes",
-   "seconds": 56,
+   "seconds": 15,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T09:32:08Z",
+  "at": "2026-12-25T13:21:39Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "c0e017a7640acfb468e40fa3be682cf9373ec4a4",
-  "spec_sha256": "65f5f5a744848f9f88da669d9441d80146d05470f8517c221d0e347ead008a1f",
-  "spec_dirty": false,
+  "commit": "851c968b49086c63ee5b3f7c9208076259babcf9",
+  "spec_sha256": "03c47f66eda34b97f84aef9754267807f0ff519362dd378c5a733de6f8b3614a",
+  "spec_dirty": true,
   "ids": [
    "F-1",
    "F-2",
@@ -125,7 +142,10 @@
    "L-23",
    "L-24",
    "Q-74",
-   "L-25"
+   "L-25",
+   "L-26",
+   "Q-75",
+   "L-27"
   ]
  }
 }

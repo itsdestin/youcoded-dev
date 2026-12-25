@@ -385,3 +385,11 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - So "Not synced" becomes "Only on this device". (The same words on the project's own page, because it is the same thing.)
 - **Rows approved** [L-25]: the same on a phone; sorted by last use; "Waiting"; "Turn on sync" becomes "Enable sync" everywhere.
 - **From the agent-workflow deck, Dec 25 (applies here too):** "Yes-or-no popups may ask a question. Everything else is a statement", so the switch is "Enable cloud caching" without the question mark (supersedes the title in rounds 3 and 6); and "Helper", not "specialist" or "sub-agent". [L-decide ask, helper]
+
+### Round 15 (deck submitted Dec 25, 3:15 pm)
+
+- **A project you stopped syncing reads "Sync paused"** [L-26 stopped]: "change to "Sync paused"". It replaces "Not synced" everywhere for that case: the chip in the list, on the project's page, and its spoken label. The practice picture's "recipes" row was that case ("still seeing "not synced" chip on recipes?" [L-26 every]), so no project says "Not synced" any more.
+- **The other rows of the projects list approved** [L-26]: corner, counts, page, download, waiting, long names, bin, counts from another device.
+- **A moved chat opens right away** [Q-75 "now"], showing "Initializing session..." while the assistant starts. If it can't start, the usual message and way out show in the opened chat.
+- **Titles approved** [L-27]: "Choose a backup to restore"; "Choose how "Recipes" works".
+- **Old test data** [chat, Dec 25]: "ok" to deleting it, keeping last night's. Done.
