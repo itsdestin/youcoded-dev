@@ -129,7 +129,7 @@
     {
      "id": "missing",
      "call": "“This project's location is missing on this device. Sync carries on by itself when it is back.”",
-     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”.",
+     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”. This page also loses “New conversation” and “Only on this device”.",
      "more": {
       "today": "This sentence shows, as a draft.",
       "problem": "“By itself” is only true when the folder returns to the same place.",
