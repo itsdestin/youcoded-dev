@@ -39,5 +39,21 @@ Old and new installed in turns, 2 rounds of 5 openings each, phone awake and unl
 
 Unpacking itself: 2.1 s before, about 0.25 s after. The assistant answers about 0.77-0.9 s after a normal opening.
 
-Not valid: the runs of commit 0fac73f02 (1.0-1.3 s). The phone was folded and locked, and Android does not draw an app there.
-Still to do on the phone: that commit again, a brand-new first launch, restart with a chat open, Tailscale off and on, forced failures.
+Commit 0fac73f02 (all review fixes), same phone, awake and unlocked:
+
+| What | Before | After |
+|---|---|---|
+| Normal opening onto the last chat (6 runs) | 1.5 s | 0.452 s (0.430-0.492) |
+| Brand-new install to setup (3 runs) | 4.1 s | 0.666 s (0.648-0.676) |
+| Opening onto the desktop's chat (5 runs) | 2.1 s | 0.492 s (0.449-0.497) |
+| Tailscale off, app was in the background: notice | 15 s limit in code | 0.16 s |
+| Tailscale off, app had been closed: notice | 15 s limit in code | 0.52 s |
+| Tailscale back on: reconnected by itself | not timed | 5.7 s |
+
+Filmed: no visible change when the live chat takes over; a stopped assistant leaves the chat on screen.
+Forced on the phone: app closed 0.35 s and 0.5 s into unpacking (next opening recovers by itself); storage that refuses
+writes ("Setup stopped / YouCoded couldn't start its assistant", Try again works once fixed).
+Discarded: runs with the phone folded and locked (Android does not draw an app there), and desktop openings closed 0.9 s
+after Home (Android tells the app it was left about 1 s after Home, so no copy was saved: 1.4 s).
+Not forced: a really full phone (it would mean filling 157 GB); its card is checked by picture and test only.
+Not measured: the outer screen of the folded phone; the iPhone app.
