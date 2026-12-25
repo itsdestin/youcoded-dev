@@ -1,0 +1,67 @@
+{
+ "deck": "local-engine-settings",
+ "started": "2026-12-25T09:21:29.150Z",
+ "submitted": "2026-12-25T09:23:46Z",
+ "cur": 2,
+ "answers": {
+  "L-3": {
+   "ok": {
+    "s-failed": true,
+    "s-speed": true,
+    "s-inherit": true,
+    "s-engine": true,
+    "s-close": true
+   },
+   "t": 1798190625203,
+   "changes": {
+    "s-phone": "this looks quite bad. tons of deadpace and the alignemnt and text wrapping are all kinds of janky."
+   },
+   "v": "other",
+   "seconds": 34,
+   "theme": "youcoded"
+  },
+  "D-4": {
+   "v": "pick",
+   "pick": "appears",
+   "t": 1798190556710,
+   "note": "i still dont like how this is styled. and nothing should jump, it should float over the options",
+   "seconds": 34,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T09:12:38Z",
+  "branch": "session/388-local-engine-settings",
+  "commit": "5e9b72ded48fe032a51383559cce29ae10469b64",
+  "spec_sha256": "1d27f96bbd3bcb3549a8e2904a0d2a26123f3b3284ab4b45e1d88df082460e3c",
+  "spec_dirty": false,
+  "ids": [
+   "T-1",
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "L-1",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "L-2",
+   "L-3"
+  ]
+ },
+ "carried": {
+  "L-3": [
+   "s-failed",
+   "s-speed",
+   "s-inherit"
+  ]
+ }
+}

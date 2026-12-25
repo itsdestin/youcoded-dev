@@ -642,43 +642,42 @@
    "words": true,
    "surface": "Applying a change",
    "path": "Any setting on these screens",
-   "headline": "How should the Apply line behave?",
+   "headline": "How should the floating Apply line look?",
    "today": "Every change saves the moment you make it. A model change reloads that model; an engine change restarts the engine and unloads every model.",
    "checked": "Read in the settings code and the engine notes, 24 December.",
-   "problem": "The first drawing put Apply in a blue notice box at the end of the list. It looked like a warning, scrolled out of view in the long grouped layout, and matched nothing else in the app.",
-   "proposal": "Apply and Discard sit on the window's bottom line, always in view, the way Close session and Submit a ticket place their buttons. The sentence about what will reload appears above them once something changed. Drawn in the layout you picked.",
+   "problem": "The last drawing was plain words and buttons on the window's bottom edge, and the list shifted when it appeared.",
+   "proposal": "The line now floats over the foot of the list once you change something, so no row moves; the list scrolls underneath it. It goes away after Apply or Discard. Two looks to choose from.",
    "variants": [
     {
-     "id": "pinned",
-     "label": "Always there",
-     "summary": "The bottom line is always shown. Apply and Discard are greyed until you change something; Reset all to defaults sits at its left. Shown with three changes waiting.",
-     "picture": "pictures/final-model-pinned.png",
+     "id": "accent",
+     "label": "Filled bar",
+     "summary": "Filled with the theme's accent colour, like the app's main buttons.",
+     "picture": "pictures/final-model-accent.png",
      "shows": "proposed",
      "recommended": true,
      "pros": [
-      "Nothing jumps when you make your first change.",
-      "You can see from the start that changes need Apply, and Reset all is always one press away."
+      "Impossible to miss: you see at once that changes are waiting.",
+      "Clearly a different thing from the setting rows beneath it."
      ],
      "cons": [
-      "Takes a strip of the window even when nothing has changed, which is felt most on a phone."
+      "The strongest thing on the screen; in a theme with a loud accent colour, such as hot pink, it is loud too."
      ]
     },
     {
-     "id": "appears",
-     "label": "Only after a change",
-     "summary": "No bottom line until you change something; then the same line with Apply and Discard appears. Reset all becomes a last row in the list. Shown before any change.",
-     "picture": "pictures/final-model-appears-idle.png",
+     "id": "plain",
+     "label": "Quiet panel",
+     "summary": "The same look as the app's small floating notices: a solid dark panel with an outlined Discard and a filled Apply.",
+     "picture": "pictures/final-model.png",
      "shows": "proposed",
      "pros": [
-      "More room for settings while you are only looking."
+      "Calm, and matches the notices that already float over a chat."
      ],
      "cons": [
-      "The list shifts when the line appears, and nothing tells you beforehand that changes wait for Apply.",
-      "Reset all is at the far end of a long scroll."
+      "Close in colour to the rows under it, so it is easier to overlook."
      ]
     }
    ],
-   "reopened": "You picked the Apply bar and said its look felt inconsistent and poorly designed. The blue notice box is redrawn as the window's own bottom line."
+   "reopened": "You picked the line that shows only after a change, said nothing should jump and it should float over the options, and still disliked the styling."
   },
   {
    "id": "P-7",
@@ -759,14 +758,18 @@
    "calls": [
     {
      "id": "s-phone",
-     "call": "On a phone, wide controls drop under their words and the header names the computer",
-     "why": "A phone managing a computer sees which machine it is changing, and nothing runs off the side.",
+     "call": "On a phone every list, number box and slider takes its own full line under the words; only switches stay beside them",
+     "why": "Words get the full width so they stop wrapping into a thin column, and every control lines up on the same left and right edges.",
      "visual": true,
      "picture": "pictures/final-model-phone.png",
      "shows": "proposed",
      "more": {
       "today": "The window has no phone layout and never says whose settings these are.",
-      "change": "Sliders and wide lists move under the description on a narrow screen. The header reads the model, then 'on' and the computer's name. In the grouped layout a phone scrolls through about five screens of settings; the Apply line stays at the bottom."
+      "problem": "The last drawing kept small controls beside the words, which squeezed titles onto two lines and left gaps beside the wide ones.",
+      "change": "Controls go full width under their description, with the reset arrow at the right end of the same line. Switches and the Run test button stay beside the words. The header reads the model, then 'on' and the computer's name. The Apply line floats at the bottom, shown here in the quiet look.",
+      "cons": [
+       "Each setting is taller, so a phone scrolls further: about six screens for one model."
+      ]
      }
     },
     {
@@ -817,7 +820,7 @@
      "shows": "proposed",
      "more": {
       "today": "These settings sit inside the engine card and save at once.",
-      "change": "Opened by a Settings button on the engine card. Everyday settings first, the rest under Advanced. The bottom line shown is the 'always there' kind; it follows your pick on the Apply line."
+      "change": "Opened by a Settings button on the engine card. Everyday settings first, the rest under Advanced. The floating line is shown in the quiet look; it follows your pick."
      }
     },
     {
@@ -833,7 +836,7 @@
      }
     }
    ],
-   "reopened": "You ticked all four. The phone picture is retaken in the grouped layout you picked, and two rows are added for the every-model window and for closing with changes waiting."
+   "reopened": "You said the phone layout looked quite bad: dead space, and janky alignment and text wrapping. It is rebuilt; your other five ticks are kept."
   }
  ]
 }

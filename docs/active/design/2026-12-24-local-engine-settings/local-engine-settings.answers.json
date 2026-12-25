@@ -1,6 +1,6 @@
 {
  "deck": "local-engine-settings",
- "started": "2026-12-25T09:12:00.825Z",
+ "started": "2026-12-25T09:26:35.540Z",
  "submitted": null,
  "cur": 0,
  "answers": {
@@ -8,16 +8,17 @@
    "ok": {
     "s-failed": true,
     "s-speed": true,
-    "s-inherit": true
+    "s-inherit": true,
+    "s-close": true
    },
-   "t": 1798189920851
+   "t": 1798190795564
   }
  },
  "built": {
-  "at": "2026-12-25T09:12:00Z",
+  "at": "2026-12-25T09:26:35Z",
   "branch": "session/388-local-engine-settings",
-  "commit": "41fd260afaedc3b1e8fa64abc1687796d9c3b954",
-  "spec_sha256": "1d27f96bbd3bcb3549a8e2904a0d2a26123f3b3284ab4b45e1d88df082460e3c",
+  "commit": "5e9b72ded48fe032a51383559cce29ae10469b64",
+  "spec_sha256": "bf8a13022ffd47ea8ffce804f4ae38b14c3ac2c033717de6f45a25a7d641d773",
   "spec_dirty": true,
   "ids": [
    "T-1",
@@ -45,7 +46,8 @@
   "L-3": [
    "s-failed",
    "s-speed",
-   "s-inherit"
+   "s-inherit",
+   "s-close"
   ]
  }
 }
