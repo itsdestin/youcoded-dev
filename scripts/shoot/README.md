@@ -119,7 +119,8 @@ To start a folder over, delete it first.
 ## Screen mistakes
 
 Every picture is also checked for the simple mistakes a script can see (`screen-mistakes.mjs`; rules from the
-design guide). `shoot` prints `MISTAKE <screen> — <what and where>`; `--check` prints none and does not fail on them.
+design guide). `shoot` prints `MISTAKE <screen> — <what and where>`; `--check` prints none and does not
+fail on them. A check that could not run prints `NOT CHECKED`, and does fail `--check`.
 
 | `kind` | A mistake | Fine |
 |---|---|---|
@@ -132,7 +133,7 @@ design guide). `shoot` prints `MISTAKE <screen> — <what and where>`; `--check`
 
 Not looked at: tool, permission and question cards (the guide does not rule them), rendered documents, the terminal,
 and the inside of a Page or the Office editor. `words` reads only entries saying `He reworded “…” to:` on the
-feature's `decisions.md`: `--decisions <file>`, else the one above `--out`, else the page this chat is on. Any other
+feature's `decisions.md`, for `shoot` and `explore start` alike: `--decisions <file>`, else the one above `--out`, else the page this chat is on. Any other
 quote may be a remark, so those stay with `scripts/ui-review/decision-checker.md`.
 
 **No ignore list and no off switch.** A finding that is fine means the rule is wrong: correct it in
@@ -143,12 +144,15 @@ quote may be a remark, so those stay with `scripts/ui-review/decision-checker.md
 
 ```
 {"by": "shoot", "screen": "settings/sync", "theme": "light",
- "checks": {"v": 1, "mistakes": [{"kind": "order", "say": "the filled button …", "at": [x, y, w, h]}]}}
+ "checks": {"v": 2, "ran": ["height", "line", "cutoff", "order", "question"],
+            "mistakes": [{"kind": "order", "say": "the filled button …", "at": [x, y, w, h]}]}}
 ```
 
-`mistakes: []` = checked and clean. `at` is in pixels of the full picture, so a crop compares it with its own
-`crop` box. `checks.failed` (a reason, and no `mistakes`) = could not be checked. No `checks` = taken before this
-existed. Neither of those two is clean. `v` goes up when a rule changes.
+`ran` = the kinds looked for; `mistakes: []` means clean of those only. `words` is in `ran` only when a decisions page
+was known: without it, his words were not checked. `at` is in pixels of the full picture, so a crop compares it with
+its own `crop` box. `failed` (a reason) = a check broke: `mistakes` then holds what the others found, and the picture is
+not clean. No `checks` = taken before this existed, not clean. `v` goes up when a rule or this format changes (`v: 1`
+had no `ran`).
 
 ## The icon sheet
 

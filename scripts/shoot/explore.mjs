@@ -4,7 +4,7 @@
 // of what can be clicked, and the stack of open layers; you pick a number.
 //
 //   explore start [--scenario empty] [--screen settings] [--width 390] [--theme light]
-//                 [--latency 150] [--params gpus=2&sync=auth-error] [--worktree X] [--dev]
+//                 [--latency 150] [--params gpus=2&sync=auth-error] [--worktree X] [--decisions <decisions.md>] [--dev]
 //   explore look [--all]            picture + controls (--all: also those scrolled out of view)
 //   explore click 7 | double-click 7 | right-click 7 | hover 7
 //   explore type "hello"            types into whatever has focus (type 7 "hello": click 7 first)
@@ -38,7 +38,7 @@ import { attachPage, ensureBuild, findDevWindow, openBrowser, resolveCheckout, s
 import { hideTags, inPage, listControls, listLayers, showTags } from './explore-page.mjs';
 import { makeDriver, openApp, stepText } from './driver.mjs';
 import { markShot } from './shotmark.mjs';
-import { checkScreen } from './screen-mistakes.mjs';
+import { checkScreen, findDecisions, readRewordings } from './screen-mistakes.mjs';
 
 const SELF = fileURLToPath(import.meta.url);
 const HERE = dirname(SELF);
@@ -89,7 +89,7 @@ async function client(argv) {
 function help() { return readFileSync(SELF, 'utf8').split('\n').slice(1).filter((l, i, a) => a.slice(0, i + 1).every((x) => x.startsWith('//'))).map((l) => l.replace(/^\/\/ ?/, '')).join('\n'); }
 
 function parseStart(args) {
-  const o = { scenario: 'default', screen: null, width: 1440, height: null, theme: 'meadow-mist', latency: 0, params: '', worktree: null, dev: false };
+  const o = { scenario: 'default', screen: null, width: 1440, height: null, theme: 'meadow-mist', latency: 0, params: '', worktree: null, decisions: null, dev: false };
   for (let i = 0; i < args.length; i++) {
     const a = args[i]; const next = () => { const v = args[++i]; if (v === undefined) throw new Error(`${a} needs a value`); return v; };
     if (a === '--scenario') o.scenario = next();
@@ -100,6 +100,7 @@ function parseStart(args) {
     else if (a === '--latency') o.latency = Number(next());
     else if (a === '--params') o.params = next();
     else if (a === '--worktree') o.worktree = next();
+    else if (a === '--decisions') { o.decisions = resolve(next()); if (!existsSync(o.decisions)) throw new Error(`--decisions: there is no ${o.decisions}`); }
     else if (a === '--dev') o.dev = true;
     else throw new Error(`unknown start option ${a} (see explore --help)`);
   }
@@ -171,6 +172,8 @@ async function daemon(o) {
   const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
   const outDir = join(WORKSPACE, 'scratch', 'explore', stamp);
   mkdirSync(outDir, { recursive: true });
+  // Read again for each picture: a session outlives edits to the page.
+  const checksNow = async () => (await checkScreen(tab, { pairs: readRewordings(findDecisions(o.decisions, outDir)) })).checks;
 
   let server = null, browser = null, tab = null, base = '';
   const allErrors = []; let newErrors = [];
@@ -229,7 +232,7 @@ async function daemon(o) {
     const png = await tab.png();
     // WHY the label (shotmark.mjs): a deck accepts a design picture only when it proves it is the real app. The
     // .numbers.png copy below has tags drawn over the controls, so it stays unlabelled.
-    writeFileSync(`${file}.png`, markShot(png, { by: 'explore', step: label, checks: (await checkScreen(tab)).checks }));
+    writeFileSync(`${file}.png`, markShot(png, { by: 'explore', step: label, checks: await checksNow() }));
     await tab.evaluate(inPage(showTags, controls));
     try { writeFileSync(`${file}.numbers.png`, await tab.png()); } finally { await tab.evaluate(inPage(hideTags)).catch(() => {}); }
     const unchanged = !first && lastPng && png.equals(lastPng);
@@ -292,7 +295,7 @@ async function daemon(o) {
         try { await perform(s); steps.push(s); }
         catch (e) { return { text: `JOURNEY FAILED at step ${i + 1} of ${journeySteps.length}: ${stepText(s)}\n${e.message}\n\n${await report(`failed-${s.do}`)}`, exit: 1 }; }
         await tab.still(3000);
-        const png = await tab.png(); writeFileSync(join(outDir, `${String(stepNo).padStart(2, '0')}-${s.do}.png`), markShot(png, { by: 'explore', step: s.do, checks: (await checkScreen(tab)).checks }));
+        const png = await tab.png(); writeFileSync(join(outDir, `${String(stepNo).padStart(2, '0')}-${s.do}.png`), markShot(png, { by: 'explore', step: s.do, checks: await checksNow() }));
       }
       return `journey passed: ${journeySteps.length} step(s), pictures in ${outDir}\n\n${await report('end')}`;
     }

@@ -11,7 +11,9 @@ import { inPage } from './explore-page.mjs';
 import { MEASURE_PARTS, PARTS_SELECTOR, partsProblems } from './parts-agree.mjs';
 
 /** Raise when a rule changes what it finds, so a reader can tell an old result from a current one. */
-export const MISTAKES_VERSION = 1;
+export const MISTAKES_VERSION = 2;
+/** As long as shoot gives a busy page to answer its other questions: a slow computer must not read as a broken check. */
+const CHECK_MS = 20_000;
 
 /**
  * Runs INSIDE the page (no imports, no closures). Returns [{kind, say, at: [x, y, w, h]}], boxes in CSS pixels.
@@ -264,18 +266,22 @@ export function findDecisions(named, outDir) {
   const states = process.env.YOUCODED_DECISIONS_STATE || join(process.env.XDG_STATE_HOME || join(homedir(), '.local/state'), 'youcoded/decision-pages');
   try { const { page } = JSON.parse(readFileSync(join(states, `${(process.env.CLAUDE_CODE_SESSION_ID || '').replace(/[^\w.-]/g, '-')}.json`), 'utf8')); return page && existsSync(page) ? page : null; } catch { return null; }
 }
-export const readRewordings = (file) => (file ? rewordings(readFileSync(file, 'utf8')) : []);
+/** null when no page is known: his words were then not checked, which is not the same as none being wrong. */
+export const readRewordings = (file) => (file ? rewordings(readFileSync(file, 'utf8')) : null);
 
 /**
- * Every check on the tab as it stands → the record a picture carries: {v, mistakes: [{kind, say, at}], …}. `at` is in PICTURE
- * pixels, not the page's. A check that could not run is `failed`, never an empty list, so it cannot pass for a clean screen.
+ * Every check on the tab as it stands → the record a picture carries: {v, ran: [kinds looked for], mistakes: [{kind, say, at}]}.
+ * `at` is in PICTURE pixels, not the page's. A check that could not run sets `failed` beside whatever the others found.
  */
-export async function checkScreen(tab, { pairs = [] } = {}) {
-  try {
-    const parts = partsProblems(await tab.evaluate(MEASURE_PARTS, 10_000));
-    const mistakes = [...parts.map((p) => ({ kind: 'height', ...p })), ...await tab.evaluate(inPage(findMistakes, PARTS_SELECTOR), 10_000)];
-    const scale = await tab.evaluate('devicePixelRatio', 10_000);
-    if (pairs.length) mistakes.push(...wordFindings(await tab.evaluate(inPage(readWords), 10_000), pairs));
-    return { parts: parts.map((p) => p.say), checks: { v: MISTAKES_VERSION, mistakes: mistakes.map((m) => ({ ...m, at: m.at.map((n) => Math.round(n * scale)) })) } };
-  } catch (e) { return { parts: [], checks: { v: MISTAKES_VERSION, failed: String(e.message ?? e).slice(0, 200) } }; }
+export async function checkScreen(tab, { pairs = null } = {}) {
+  const parts = [], mistakes = [], ran = []; let failed, scale = 1;
+  const step = async (work) => { try { await work(); return true; } catch (e) { failed ??= String(e.message ?? e).split('\n')[0].slice(0, 200) || 'no reason given'; return false; } };
+  await step(async () => { scale = await tab.evaluate('devicePixelRatio', CHECK_MS); });
+  const rows = await step(async () => { parts.push(...partsProblems(await tab.evaluate(MEASURE_PARTS, CHECK_MS))); mistakes.push(...parts.map((p) => ({ kind: 'height', ...p }))); });
+  if (await step(async () => mistakes.push(...await tab.evaluate(inPage(findMistakes, PARTS_SELECTOR), CHECK_MS)))) ran.push(...(rows ? ['height'] : []), 'line', 'cutoff', 'order', 'question');
+  if (pairs && await step(async () => { const seen = await tab.evaluate(inPage(readWords), CHECK_MS); mistakes.push(...wordFindings(seen, pairs)); })) ran.push('words');
+  return { parts: parts.map((p) => p.say), checks: { v: MISTAKES_VERSION, ran, ...(failed && { failed }), mistakes: mistakes.map((m) => ({ ...m, at: m.at.map((n) => Math.round(n * scale)) })) } };
 }
+
+/** One line per taken picture whose checks could not all run. */
+export const notChecked = (results) => results.filter((r) => r.ok && r.checks?.failed).map((r) => `${r.name} · ${r.theme} — ${r.checks.failed}`);

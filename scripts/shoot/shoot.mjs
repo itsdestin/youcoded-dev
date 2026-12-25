@@ -30,7 +30,7 @@ import { CONTRAST_PROBE } from '../ui-review/cdp-helpers.mjs';
 import { inPage, listLayers } from './explore-page.mjs';
 import { makeDriver, markOf, openSteps, pointerRestsOnClick, splitForSide, stepText } from './driver.mjs';
 import { ensureOfficeEditor } from './office-editor.mjs';
-import { checkScreen, findDecisions, readRewordings } from './screen-mistakes.mjs';
+import { checkScreen, findDecisions, notChecked, readRewordings } from './screen-mistakes.mjs';
 import { mergeManifest, readManifest } from './manifest.mjs';
 import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
@@ -495,10 +495,12 @@ function summarize(label, { results, screens }, outDir) {
   // person would see, found before anyone looks (parts-agree.mjs says which rows are read).
   const parts = ok.flatMap((r) => (r.parts ?? []).map((p) => `${r.name} · ${r.theme} — ${p}`));
   for (const p of parts) console.log(`  PARTS      ${p}`);
+  const unchecked = notChecked(ok);
+  for (const u of unchecked) console.log(`  NOT CHECKED ${u}`);
   // Printed, not a failure of --check: the deck builder is where a mistake stops a picture reaching Destin.
   if (!opt.check) {
     const same = new Map();
-    for (const r of ok) for (const m of r.checks?.failed ? [{ say: `could not be checked: ${r.checks.failed}` }] : r.checks?.mistakes ?? []) {
+    for (const r of ok) for (const m of r.checks?.mistakes ?? []) {
       if (r.parts?.includes(m.say)) continue;
       const k = `${r.name} — ${m.say}`; same.set(k, (same.get(k) ?? new Set()).add(r.theme));
     }
@@ -519,7 +521,7 @@ function summarize(label, { results, screens }, outDir) {
     writeFileSync(join(outDir, 'contrast.md'), rep.stdout || rep.stderr);
     log(`contrast report: ${join(outDir, 'contrast.md')}`);
   }
-  return { bad: bad.length, same: same.length, parts: parts.length };
+  return { bad: bad.length, same: same.length, parts: parts.length, unchecked: unchecked.length };
 }
 
 // ─── Before / after ─────────────────────────────────────────────────────────
@@ -545,7 +547,7 @@ const outDir = opt.out ?? join(WORKSPACE, 'scratch', 'shoot', stamp);
 if (!opt.list && !opt.all && !opt.check && !opt.names.length && !opt.tags.length) die('name some screens (shoot --list), or pass --all / --check');
 
 // The wordings Destin typed for this feature, if its decisions page is known (screen-mistakes.mjs → wordFindings).
-let wordings = [];
+let wordings = null;
 try { wordings = readRewordings(findDecisions(opt.decisions, outDir)); } catch (e) { die(`--decisions: ${e.message}`); }
 
 const t0 = Date.now();
@@ -588,10 +590,10 @@ if (opt.list) {
 }
 if (r.empty) die('nothing matched');
 if (r.reused) process.exit(0);
-const { bad, same, parts } = summarize('', r, outDir);
+const { bad, same, parts, unchecked } = summarize('', r, outDir);
 if (!opt.check) for (const f of sheet(r.results, outDir)) console.log(`  contact sheet: ${f}`);
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${outDir}`);
-const failed = bad > 0 || same > 0 || parts > 0;
+const failed = bad > 0 || same > 0 || parts > 0 || unchecked > 0;
 r.gate?.finish({ ok: !failed, overloaded: r.overloaded, count: `${r.results.length} screens` });
 if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
 process.exit(opt.check && failed ? 1 : 0);

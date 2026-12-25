@@ -7,7 +7,7 @@ import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'nod
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { openBrowser } from '../engine.mjs';
-import { checkScreen, findDecisions, rewordings, wordFindings } from '../screen-mistakes.mjs';
+import { checkScreen, findDecisions, notChecked, readRewordings, rewordings, wordFindings } from '../screen-mistakes.mjs';
 import { markShot, readShotMark } from '../shotmark.mjs';
 
 const hasChrome = spawnSync('google-chrome-stable', ['--version']).status === 0;
@@ -126,5 +126,26 @@ test('the result rides inside the picture, in any alphabet, and a check that bro
   const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
   const info = { by: 'shoot', checks: { v: 1, mistakes: [{ kind: 'order', say: '“Save” … ✕ 😀', at: [1, 2, 3, 4] }] } };
   assert.deepEqual(readShotMark(markShot(png, info)), info);
-  const { checks } = await checkScreen({ evaluate: async () => { throw new Error('gone'); } }); assert.equal(checks.failed, 'gone'); assert.equal(checks.mistakes, undefined);
+  const { checks } = await checkScreen({ evaluate: async () => { throw new Error('gone'); } }); assert.equal(checks.failed, 'gone'); assert.deepEqual(checks.ran, []);
+});
+
+// A tab that answers each question in turn; an Error is thrown, like a page that stopped answering.
+const tabSaying = (...answers) => ({ evaluate: async () => { const a = answers.shift(); if (a instanceof Error) throw a; return a; } });
+const ROW = [{ row: 'buttons', clips: false, at: [1, 2, 3, 4], children: [{ label: 'a', height: 20 }, { label: 'b', height: 30 }] }];
+const SEEN = ['height', 'line', 'cutoff', 'order', 'question'];
+
+test('the picture says which kinds were looked for: his words only when his page is known', async () => {
+  assert.deepEqual((await checkScreen(tabSaying(1, [], []))).checks, { v: 2, ran: SEEN, mistakes: [] });
+  assert.deepEqual((await checkScreen(tabSaying(1, [], []), { pairs: null })).checks.ran, SEEN);
+  assert.deepEqual((await checkScreen(tabSaying(1, [], []), { pairs: [] })).checks.ran, [...SEEN, 'words']);
+  assert.equal(readRewordings(null), null);
+});
+test('what was found before a check broke is kept, and the picture still does not read as clean', async () => {
+  const { parts, checks } = await checkScreen(tabSaying(2, ROW, new Error('gone'), []), { pairs: rewordings(PAGE) });
+  assert.equal(parts.length, 1); assert.equal(checks.failed, 'gone'); assert.deepEqual(checks.ran, ['words']);
+  assert.deepEqual(checks.mistakes.map((m) => [m.kind, m.at]), [['height', [2, 4, 6, 8]]]);
+});
+test('a taken picture whose checks could not run is listed, with why', () => {
+  const r = (name, checks) => ({ name, theme: 'light', ok: true, checks });
+  assert.deepEqual(notChecked([r('a', { failed: 'gone', mistakes: [] }), r('b', { ran: SEEN, mistakes: [] }), { ...r('c', { failed: 'x' }), ok: false }]), ['a · light — gone']);
 });
