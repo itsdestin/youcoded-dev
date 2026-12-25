@@ -1,0 +1,245 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T14:42:59.991Z",
+ "submitted": "2026-12-23T18:46:24Z",
+ "cur": 3,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "closed": true,
+    "read": true,
+    "rows": true,
+    "reason": true,
+    "spinner": true,
+    "denied": true
+   },
+   "t": 1798051133986,
+   "changes": {
+    "command": "rgis doesnt look right at all. the white inner section should have clear top/bottom eges/corners, and should not be obscured by the fade effect. look how janky this 1-tool version looks compared to the multi-tool version in \"proposed\""
+   },
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row command",
+     "x": 13.9,
+     "y": 22.6,
+     "w": 77.3,
+     "h": 4.4,
+     "text": "also i DID still want to improve how this line on grouped cards is displayed/parsed/writted. we can definitely show something more helpful/interesting here."
+    }
+   ],
+   "seconds": 78,
+   "theme": "youcoded"
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798051575068,
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true,
+    "no": true
+   },
+   "t": 1798051575068,
+   "v": "other",
+   "changes": {
+    "always": "confused. we shouldn't be altering when or how claude code offers always allow. this should literally be a straightforward and direct passthrough of claudes permissions and options"
+   },
+   "seconds": 27,
+   "theme": "youcoded"
+  },
+  "A-ask": {
+   "ok": {
+    "layout": true,
+    "colors": true,
+    "one": true,
+    "danger": true,
+    "confirm": true,
+    "loop": true,
+    "money": true,
+    "hand": true,
+    "plan": true
+   },
+   "t": 1798051133986,
+   "v": "yes",
+   "seconds": 78,
+   "theme": "youcoded"
+  },
+  "A-quest": {
+   "ok": {
+    "form": true,
+    "startup": true,
+    "trust": true,
+    "signin": true
+   },
+   "t": 1798051133986,
+   "v": "yes",
+   "seconds": 78,
+   "theme": "youcoded"
+  },
+  "A-changed": {
+   "ok": {
+    "edits": true,
+    "nobox": true,
+    "names": true,
+    "ring": true,
+    "covers": true,
+    "date": true,
+    "noline": true,
+    "time": true,
+    "follow": true,
+    "rest": true
+   },
+   "t": 1798051520906,
+   "changes": {
+    "checked": "what? i did not approve this ui. i dont know what this means. and once again, your copy skills are flaming garbage. \"stopped by the check\" actually sounds like we let a toddler write our copy.",
+    "check": "what? i have not seen or approved this. i need additional context here.",
+    "dots": "these choice are like EXTREMELY OBVIOUSLY inconsistent with ALL of hte other ui we've build and worked on this session. cmon bruh",
+    "menu": "what?",
+    "back": "what?"
+   },
+   "v": "other",
+   "seconds": 194,
+   "theme": "youcoded"
+  },
+  "A-review": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f4": true,
+    "f6": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true,
+    "f14": true
+   },
+   "t": 1798051520906,
+   "changes": {
+    "f5": "what? this is 90% of cards the assistant runs. just throwing bare commands at our non-technical users is a genuinely terrible idea.",
+    "f15": "what? box?"
+   },
+   "v": "other",
+   "seconds": 194,
+   "theme": "youcoded"
+  },
+  "A-checks": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "youcoded",
+   "t": 1798051583927
+  },
+  "A-left": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "youcoded",
+   "t": 1798051583927
+  }
+ },
+ "built": {
+  "at": "2026-12-23T14:42:59Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "791e098da02f5c0ef98610ef3efb40cbc06e8268",
+  "spec_sha256": "60200e8d77fdf0970f71024d2ad12850c8bd6c64e40ff2cc7f42d1a6856b1fd8",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "closed",
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

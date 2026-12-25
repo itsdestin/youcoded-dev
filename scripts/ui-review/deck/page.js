@@ -600,7 +600,7 @@
     ? (/tick|pencil/i.test((PAGES && PAGES[cur] && PAGES[cur].intro) || '') ? '' : `<p class="listhelp">Tick each one that is fine as it is. Press the pencil to say what should change.</p>`)
     // WHY no comment-box sentence on a finished stage (Destin: a finished page must never promise a comment box it does not have): renderFinished draws no
     // "Anything else about this page" box and no answering, so the line is dropped there, whichever list asks for it.
-    : st.context ? (document.body.classList.contains('finview') ? `<p class="listhelp">Nothing to answer here.</p>` : `<p class="listhelp">Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.</p>`) : '';
+    : st.context ? (document.body.classList.contains('finview') ? `<p class="listhelp">Nothing to answer here.</p>` : `<p class="listhelp">${st.calls.some(c => c.picture || c.before) ? 'Nothing to answer here. To comment on a picture, open it and drag across the part you mean.' : 'Nothing to answer here. Anything wrong goes in the comment box at the foot of the page.'}</p>`) : '';
   const groupHead = (label, n) => `<h4 class="grph">${label}<span class="grpn">${n}</span></h4>`;
   const callsCard = st => {
     const ul = rows => `<ul>${rows.map(c => callLi(st, c)).join('')}</ul>`;
@@ -2209,7 +2209,11 @@
     const counts = { yes: 0, no: 0, other: 0, pick: 0, picks: 0, wrote: 0, skip: 0 }; const lines = [];
     const reopenedIn = S.reopened || {};
     for (const st of DECK.steps) {
-      if (st.context) continue;   // a background-only list asks nothing: no answer, no line
+      if (st.context) {   // asks nothing, so it is never counted; areas he drew on its pictures still print
+        const c = (S.answers || {})[st.id] || {};
+        if ((c.marks || []).length && !(GROWS && st.grow && st.grow.answered && !reopenedIn[st.id])) lines.push(st.id + ' comments' + extras(c, st));
+        continue;
+      }
       if (GROWS && st.grow && st.grow.answered && !reopenedIn[st.id]) continue;   // answered in an earlier round: nothing is asked, so nothing is summed
       const a = (S.answers || {})[st.id] || {}; const v = a.v || 'skip'; counts[v] = (counts[v] || 0) + 1;
       const what = v === 'pick' ? 'pick ' + (a.pick || '?') : v === 'picks' ? 'picks ' + (a.picks || []).join(', ') : v === 'wrote' ? 'wrote "' + String(a.text || '').trim() + '"' : (v === 'no' && (st.variants || st.none) ? 'none' : (v === 'other' && a.dk ? "don't know" : v));
@@ -2248,7 +2252,7 @@
     // {from, to} from a screen he retyped words on; a plain string from a round-3 wording row.
     for (const [k, t] of Object.entries(a.edits || {})) out.push(t && typeof t === 'object' ? '\n    reword "' + t.from + '" → "' + t.to + '"' + (t.state ? ' — seen with: ' + t.state : '') : '\n    reword ' + k + ' — "' + String(t || '').trim() + '"');
     // WHY the row's own words (round 13): an area on a row's picture is that row's comment, so the line says which row, by its words.
-    const picName = pic => { const r = rowOfPic(st, pic), c = r && st.calls.find(x => x.id === r); return c ? pic + ' ("' + c.call + '")' : pic; };
+    const picName = pic => { const r = /^row (.+?)( before)?$/.exec(pic || ''), c = r && (st.calls || []).find(x => x.id === r[1]); return c ? pic + ' ("' + c.call + '")' : pic; };
     (a.marks || []).forEach((m, i) => out.push('\n    area ' + (i + 1) + ' on ' + picName(m.pic) + ' (left ' + m.x + '%, top ' + m.y + '%, ' + m.w + '% wide, ' + m.h + '% tall) — "' + String(m.text || '').trim() + '"'));
     // Pictures and file paths he pasted into a box (round 7): the path is what a session opens.
     for (const [k, l] of Object.entries(a.attach || {})) (l || []).forEach(p => out.push('\n    attached to ' + attachLabel(k) + ' — ' + pillWords(p)));
@@ -2364,7 +2368,7 @@
   };
   function renderResponses() {
     const counts = { yes: 0, no: 0, other: 0, pick: 0, skip: 0 };
-    const rows = askedNow().map((st, i) => {
+    const rows = askedNow().concat(DECK.steps.filter(st => st.context && !settled(st) && ((state.answers[st.id] || {}).marks || []).length)).map((st, i) => {
       const a = state.answers[st.id] || {}; const v = a.v || 'skip'; counts[v] = (counts[v] || 0) + 1;
       const note = [(a.note || '').trim()].concat(Object.entries(a.changes || {}).map(([k, t]) => k + ': ' + String(t || '').trim()), (a.asks || []).map(k => 'More context: ' + k), Object.entries(a.edits || {}).map(([k, t]) => t && typeof t === 'object' ? '“' + t.from + '” → “' + t.to + '”' + (t.state ? ' (seen with: ' + t.state + ')' : '') : k + ' reworded: ' + String(t || '').trim()),
         (a.marks || []).map((m, j) => 'Area ' + (j + 1) + ' on ' + m.pic + ': ' + String(m.text || '').trim()),
@@ -2643,10 +2647,10 @@
   // question's picture is a link. The window needs the same six facts from either.
   const picOf = el => el.classList.contains('atttile')
     ? { sid: el.dataset.sid, pk: el.dataset.pk, src: el.dataset.src, video: el.dataset.video === '1',
-        // A clip cannot be pointed at (the area would point at nothing), and a background-only list is never answered.
-        markable: el.dataset.video !== '1' && !el.closest('.card.calls.context'),
+        // A clip cannot be pointed at (the area would point at nothing). A "For your information" picture can: it asks nothing, but he may still object to it.
+        markable: el.dataset.video !== '1',
         what: (el.closest('.call').querySelector('.callwhat') || {}).textContent || '', cap: el.dataset.name, shows: el.dataset.shows || '' }
-    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: !el.closest('.card.calls.context'), shows: el.dataset.shows || '' }, picTitle(el));
+    : Object.assign({ sid: el.dataset.sid || '', pk: el.dataset.pk || '', src: el.getAttribute('href'), video: false, markable: true, shows: el.dataset.shows || '' }, picTitle(el));
   const sibsOf = a => { const row = a.closest('.attstrip,.screens'); return row ? [...row.querySelectorAll('.atttile,.qpic>a')] : []; };
   function openBig(a) {
     viewA = a;

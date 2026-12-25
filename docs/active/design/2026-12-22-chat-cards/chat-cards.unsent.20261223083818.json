@@ -1,0 +1,57 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T08:35:18.462Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "L-rest": {
+   "ok": {
+    "short": true
+   },
+   "t": 1798014918609
+  }
+ },
+ "built": {
+  "at": "2026-12-23T08:35:17Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "9907cf2a166cebec9d27611b8dffca9ed225a967",
+  "spec_sha256": "a2234690f9750435b50e5f0559d5062bfe7584bf89b1fda953c923eed821c35a",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "D-risk",
+   "D-hand",
+   "D-plan",
+   "L-rest"
+  ]
+ },
+ "carried": {
+  "L-rest": [
+   "short"
+  ]
+ }
+}

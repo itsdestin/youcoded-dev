@@ -1,0 +1,102 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T08:38:18.588Z",
+ "submitted": "2026-12-23T09:04:34Z",
+ "cur": 2,
+ "answers": {
+  "L-rest": {
+   "ok": {
+    "short": true,
+    "running": true,
+    "signin": true
+   },
+   "t": 1798016673237,
+   "changes": {
+    "saidno": "make this a red \"permission denied\" kinda like the \"failed\" pill"
+   },
+   "v": "other",
+   "seconds": 61,
+   "theme": "golden-sunbreak"
+  },
+  "D-rows": {
+   "note": "neither of htese is doing it for me yet. definiely hat the flat purple-on-purple of b. dont love the way commands/errors are styled yet. want to see a few more variants/recombinations of these elements.",
+   "t": 1798016428970,
+   "v": "other",
+   "seconds": 23,
+   "theme": "golden-sunbreak"
+  },
+  "D-command": {
+   "v": "pick",
+   "pick": "parts",
+   "t": 1798016428970,
+   "note": "i feel like the error text can be hiddern withing/behind full output?",
+   "seconds": 23,
+   "theme": "golden-sunbreak"
+  },
+  "D-risk": {
+   "note": "definitely not a. dont entirely love b or c. want more alternatives and also want to better understand the various types of alternative cards and stylings that currently exist",
+   "t": 1798016673237,
+   "v": "other",
+   "seconds": 61,
+   "theme": "golden-sunbreak"
+  },
+  "D-hand": {
+   "v": "pick",
+   "pick": "facts",
+   "t": 1798016673237,
+   "seconds": 61,
+   "theme": "golden-sunbreak"
+  },
+  "D-plan": {
+   "v": "pick",
+   "pick": "card",
+   "t": 1798016673237,
+   "note": "the plan should scroll within the white box though, and the fade should cover the edges of the white box itself. also idk what \"open full size\" is.",
+   "seconds": 61,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T08:38:17Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "9907cf2a166cebec9d27611b8dffca9ed225a967",
+  "spec_sha256": "845038c474d079788d9ae80895a10ab0d8e7589bc036d32164bf250f730d3b8f",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "D-risk",
+   "D-hand",
+   "D-plan",
+   "L-rest"
+  ]
+ },
+ "carried": {
+  "L-rest": [
+   "short"
+  ]
+ }
+}

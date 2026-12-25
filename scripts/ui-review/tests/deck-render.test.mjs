@@ -2152,6 +2152,59 @@ print(summary(load_spec(${JSON.stringify(spec)}), json.loads(sys.stdin.read())))
   } finally { srv.kill(); }
 });
 
+test('a picture on an information list takes comments, which are never lost', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-markinfo-'));
+  const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)})
+raw = json.load(open(p))
+def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+row = b'\\x00' + b'\\x40\\x60\\x80' * 400
+png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
+open(os.path.join(os.path.dirname(p), 'pic.png'), 'wb').write(png)
+raw['steps'] = [{'id': 'L-2', 'words': True, 'surface': 'Games', 'path': 'Rows', 'headline': 'Other screens', 'gallery': True, 'context': True,
+  'calls': [{'id': 'a', 'call': 'No sound.', 'why': 'None else.', 'picture': 'pic.png'}, {'id': 'b', 'call': 'Five rows.', 'why': 'Matches.'}]}]
+json.dump(raw, open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      assert.match(await ev("document.querySelector('.listhelp').textContent"), /open it and drag/, 'it says how to comment');
+      await ev("document.querySelector('.atttile').click()"); await sleep(400);
+      const r = await ev("(()=>{const i=document.querySelector('.viewer .lbbox img').getBoundingClientRect();return {x:i.left,y:i.top,w:i.width,h:i.height}})()");
+      const x0 = r.x + r.w * 0.3, y0 = r.y + r.h * 0.3, x1 = r.x + r.w * 0.6, y1 = r.y + r.h * 0.6;
+      await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y0 });
+      await c.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x0, y: y0, button: 'left', clickCount: 1 });
+      for (let i = 1; i <= 4; i++) await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0 + (x1 - x0) * i / 4, y: y0 + (y1 - y0) * i / 4, button: 'left', buttons: 1 });
+      await c.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x1, y: y1, button: 'left', clickCount: 1 }); await sleep(200);
+      await ev("(()=>{const t=document.querySelector('.viewer .markt');t.value='too quiet';t.dispatchEvent(new Event('input',{bubbles:true}))})()"); await sleep(200);
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      assert.equal(await ev("document.querySelector('.atttile .tilecm').textContent"), '1 comment');
+      const st = JSON.parse(await ev("localStorage.getItem('deck:' + DECK.key)"));
+      assert.equal(st.answers['L-2'].marks[0].text, 'too quiet');
+      const mine = await ev(`window.__deckSummaryOf(${JSON.stringify(st)})`);
+      assert.match(mine, /area 1 on row a \("No sound\."\)/); assert.match(mine, /0 other/, 'an information list is still not counted as answered');
+      const theirs = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(join(HERE, '..'))});
+from deck.spec import load_spec; from deck.serve import summary
+print(summary(load_spec(${JSON.stringify(spec)}), json.loads(sys.stdin.read())))`], { input: JSON.stringify(st), encoding: 'utf8' }).stdout;
+      for (const line of mine.split('\n').filter(l => /area 1|ticked/.test(l))) assert.ok(theirs.includes(line.trim()), 'the server prints it the same way: ' + line);
+      // the next round must say what became of it
+      const kept = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(join(HERE, '..'))});
+from deck.grows import is_plain_acceptance
+print(is_plain_acceptance({'id': 'L-2', 'context': True, 'calls': [{'id': 'a', 'call': 'No sound.'}]}, json.loads(sys.stdin.read())['answers']['L-2']))`], { input: JSON.stringify(st), encoding: 'utf8' });
+      assert.equal(kept.stdout.trim(), 'False', kept.stderr);
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
 test('round 15: a pick between pictures in a growing deck shows its pictures once answered, with his pick and his marks, and the picture opens', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'deck-pickpic-'));
   const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
