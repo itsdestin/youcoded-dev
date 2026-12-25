@@ -6,7 +6,7 @@ status: active
 Approved to build. **Not approved to merge or release.** (Earlier test workspace `338-own-engine` is retired.)
 
 ## Where it is
-- App branch `session/338-engine-by-chip` (youcoded), head `db9f9031a`, pushed. Draft PR https://github.com/itsdestin/youcoded/pull/898
+- App branch `session/338-engine-by-chip` (youcoded), head `c8712b297`, pushed. Draft PR https://github.com/itsdestin/youcoded/pull/898
 - Engine file: prerelease https://github.com/itsdestin/llama.cpp/releases/tag/yc-strix-halo-1
   (`llama-yc-strix-halo-1-bin-ubuntu-vulkan-x64.tar.gz`, sha256 `67c75d1285501d119eb2503612df6b0b3f24656e8042c9c648d8ad86a830e872`)
 - Build workflow: fork branch `yc-release-build` @ `ba7b38a` (`yc-engine.yml`, tag-triggered; removes on that branch only
@@ -16,8 +16,7 @@ Approved to build. **Not approved to merge or release.** (Earlier test workspace
 - `OWN_ENGINE_ASSETS` (engine-pin.ts), `own-engine.ts`, changes in engine-manager/acquisition/supervisor/gpu-detector.
   Docs: app repo `docs/engine-dependencies.md` → "Our own build" (also how to rebuild and re-pin).
 - Match: Linux x64, Vulkan backend, AMD, every KFD GPU node `gfx1151`, no NVIDIA. Unsure → standard. ROCm/CPU picks → standard.
-- Fallback to standard: fails to start (install or later) or finds no graphics chip; model processes die 3× in 5 min
-  (not counting out-of-memory or bad model files); wrong checksum/HTTP 4xx twice. Network failures never count.
+- Fallback to standard: ours will not start, finds no graphics chip, or model processes die 3x in 5 min. Ours is given up only once the standard one has started here. Details and what does not count: `docs/engine-dependencies.md`.
   Remembered in `<userData>/engine/own-engine-failures.json` per version of ours.
 - One standard Vulkan install is kept beside ours as the spare.
 - `--cache-disk` and `--service-sock` (only in ours) are refused in a model's extra options.
@@ -31,27 +30,16 @@ Approved to build. **Not approved to merge or release.** (Earlier test workspace
 - A model that crashes ours can fail that message; later ones use the standard engine.
 - A bumped standard pin no longer moves these users (they stay on ours).
 
-## Checked
-- Published file vs upstream b13146: same highest GLIBC (2.34) and GLIBCXX (3.4.30), same layout; checksum matches.
-- `--help`: only additions (8 aliases added to `ARG_ALIASES`), nothing renamed.
-- Unit tests for the above; typecheck, lint, knip clean. Last quick `verify.sh` passed (after fixing one load-sensitive test).
-
-## Not verified
-- None of the nine `test-engine` probes has run against the published file (models SSD dropped out after the
-  2026-12-24 18:50 out-of-memory freeze). `probe-presets.mjs` was edited and has not been run on either engine.
-- No isolated app copy: fresh install picking ours, and a broken copy falling back, are untested for real.
-- That a signal-killed model process is reported with a non-zero status by the router (assumed for the crash count).
-- `verify.sh --final` was stopped partway (static checks had passed; no verdict). Android not run. No independent code review.
+## Checked (2026-12-25, app head `c8712b297`)
+- `verify.sh --final`: FINAL PASS. Independent review, four rounds: every must-fix and should-fix resolved, "safe to merge from a code point of view". Android beyond GitHub's own checks not run.
+- Published file: all nine `test-engine` probes pass. `probe-speed` fails with the 0.6B IQ1_S model on BOTH engines (27% ours, 33% b13146); it passes on both with Qwen3-0.6B Q4_K_M (97%) and Qwen3.5-4B Q8 (94%).
+- Isolated app copy (`run-dev.sh`, profile `engchip`, offset 440): fresh install picked ours; a standard install updated itself to ours and kept the spare; ours broken on purpose moved to the standard engine in 0.3 s with a spare, about 9 s with a download (engine.log timestamps).
+- Guess-ahead re-check, Qwen4 Q4, clock pinned at 1600 MHz, 12 prompts, two alternating rounds, published engine vs b13146 (round 1 / round 2, tokens/s): chat 57.0 vs 51.6 / 55.9 vs 49.9; code 68.3 vs 61.3 / 66.8 vs 51.3; rewrite 88.0 vs 75.8 / 85.5 vs 71.3. Round 1 had the matching machine load (19 and 19); round 2 did not. Against our previous version, round 1: -1%, -2%, +2% (the earlier -6%/-10% hint did not repeat).
+- Memory, same model and 128k context: graphics memory after loading 28.9 GB ours, 30.0 GB b13146; after the 12 prompts 29.1 vs 30.4. Data: `~/local-ai-lab/investigation/app-engine/ga/raw/`.
 
 ## Next steps
-1. When the SSD is back: run the nine probes against the downloaded release file (`lab.sh gpu`, small model).
-2. `run-dev.sh` with own `--profile`, `--offset` (not 340), `--label`: fresh install picks ours; break a copy of ours,
-   confirm the standard engine answers; close it.
-3. Independent code review of the diff, then `verify.sh --final`; report to Destin before any merge.
-4. Before merge, also:
-   - Guess-ahead re-check: `~/local-ai-lab/investigation/app-engine/ga/run.sh` (12 prompts; ours, previous version, b13146), then `summ.py`. An earlier 3-prompt run hinted code -6% and rewrite -10% against our previous version. `raw/` holds one failed start; clear it first.
-   - Compare memory use of our engine and b13146 with the same model and context (needed since the freeze, #389).
-   - Say how #389 (memory protection) and this change fit together: both edit engine-manager and engine-supervisor.
+1. Destin tries it in a test copy and approves. Nothing merges before that.
+2. #389 (memory protection) edits the same files (engine-manager, engine-supervisor); whichever lands second rebases.
 
 ## Trial already done (local build of the same source, not the published file)
 Test copy, Qwen4 Q4, graphics clock pinned, two alternating rounds, b13146 / ours: opening read 18.5 / 13.3 s; 868-line file 34 / 20 s; longer replies about 51 / 56 tokens/s. All answers correct. Scripts and output: `~/local-ai-lab/investigation/app-engine/` (`fair.txt`).
