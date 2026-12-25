@@ -381,7 +381,7 @@ async function quietly(fn, warnings, what) {
 
 /**
  * Waits for one freshly-resumed session to finish initialising. The overlay text is
- * `Initializing session...` (App.tsx:2871).
+ * `Initializing session...` in older builds; newer ones mark the bottom bar `data-chat-starting` instead.
  *
  * Two phases, copied in spirit from scenario-workload's private helper (it is not
  * exported, and that file is off-limits this session): a bare "wait until the text is
@@ -394,7 +394,7 @@ async function quietly(fn, warnings, what) {
  * ready is a warning about what we could not confirm, not a reason to discard the run.
  */
 async function waitForSessionReady(cdp, { appearMs = 1500, clearMs = 30000, pollMs = 25 } = {}) {
-  const gone = `!document.body.innerText.includes('Initializing session')`;
+  const gone = `!document.body.innerText.includes('Initializing session') && !document.querySelector('[data-chat-starting]')`;
   const read = () => withTimeout(cdp.evaluate(gone), Math.max(5000, clearMs), 'session-ready probe');
   const t0 = Date.now();
   let appeared = false;

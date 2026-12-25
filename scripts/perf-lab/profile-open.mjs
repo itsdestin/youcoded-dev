@@ -158,7 +158,7 @@ async function main() {
       } catch (e) { return { error: (e && e.message) ? e.message : String(e) }; }
     })()`);
     if (!made?.id) throw new Error(`session.create failed in the app: ${made?.error ?? JSON.stringify(made)}`);
-    await waitFor(cdp, `!document.body.innerText.includes('Initializing session')`, { timeoutMs: 60000, everyMs: 100 });
+    await waitFor(cdp, `!document.body.innerText.includes('Initializing session') && !document.querySelector('[data-chat-starting]')`, { timeoutMs: 60000, everyMs: 100 });
 
     await registerArtifacts(cdp, fixture.projects.alpha, made.id, files);
 
