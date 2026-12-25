@@ -807,8 +807,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved row match: It waits for your yes. This closes a gap the security check found.
 - D30 | 2026-12-06 | chat:design.md | pic: none
   No fingerprint, PIN or password to add or remove a device. (no exact words found)
-  Settled: 2026-12-07, mesh-sync.review-devices#R-5, approved: The same number shows on both. You say yes with one tap on Add this device. No fingerprint, PIN or password step, as you decided.
-  Settled: 2026-12-07, mesh-sync.review-devices#R-8, approved: Remove, then one confirm. No lock step, as you decided.
+  Settled: 2026-12-07, mesh-sync.review-devices#R-5, Yes: The same number shows on both. You say yes with one tap on Add this device. No fingerprint, PIN or password step, as you decided.
+  Settled: 2026-12-07, mesh-sync.review-devices#R-8, Yes: Remove, then one confirm. No lock step, as you decided.
 - D206 | 2026-11-14 | mesh-sync.questions-15#P-3 | pic: none
   Linux without a password safe: it refuses and explains. (picked)
   Question: On a Linux computer with no built-in password safe, should the feature refuse to turn on, or just warn?
