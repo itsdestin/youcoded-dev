@@ -356,3 +356,15 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **"Its files switch on when the reply ends": gone** [L-15 late]: "what?" So: "sync is complete" shows only once the files can really be used.
 - **Every switch in Devices sits below the lists of devices** [L-17 wifi]: "as i've already said, these toggle should all be below the lists of devices".
 - **Deck stage** [page note]: "why is this deck suddnly back in "design" i though we had already built this feature?" The feature is built; the deck moves to After build.
+
+### Round 12 (deck submitted Dec 25, 1:12 am)
+
+- **"Runs on" for a new chat: the box** [Q-65 "box"], with: "dont like the corder rounding. inside container doesn't feel like it matches outside container." So the open list's corners are redrawn to match the box around it.
+- **A computer's terminal on a phone** [Q-66 "other"]: "how does this currently work on remote access? i feel like the existing remote access approach is pretty decent?" Remote access re-fits the running terminal to the phone's width, at a readable size, with no sideways scrolling. Neither drawn option was picked; the Mesh follows Remote access.
+- **A stopped project can sync again** [Q-70 "again"]. It starts again on all devices. "You can't undo this here." is then untrue and goes; the rest of that window stays.
+- **Projects only on another device: mixed in** [Q-67 "mixed"], with: "we should move the status chip to the top line in-line with names, then the file/chat counts under. then add a new grey chip for the laptop-only item."
+- **A device with no projects of its own: both cards rejected** [Q-68 "other"]: "these are terrible. separately i think i want to check for any other screens that have this same buddy image thing and possible remove it across the board lmao. we should probably show the projects page with the unsynced project selected, and then new copy that basically says (this project is not synced, enable? or create a new project?) kinda thing". Redraw. The character's other screens are shown to him before anything is removed.
+- **The enable-sync window, his words** [Q-69], top to bottom: "Files for "[project name]" are stored only on your laptop. Enabling sync to access project files on this device." Then the last paragraph: "after downloading, changes to the project's files will automatically sync across your devices." and, moved into it, "Sensitive files like x, and rebuildable files like y, are not transfered between devices". x and y are his placeholders. REPLACES the approved first sentence and "Secret files and files the project can rebuild stay on …".
+- **Rows approved** [L-20]: the list on a phone; pressing one opens the window at once; device off greys the button; no size box until the size is known; Stop puts the row back; and the done, silent, two and stopped rows.
+- **Rows to redraw** [L-20]: the card on a phone "needs work"; the downloading row "we can clean this up significantly. look for exisitng similar ui elsewhere"; the same row in the card "no. clean this up".
+- **Page note, a question answered in chat:** "can u further explain which files aren't synced?"

@@ -1,108 +1,107 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-23T22:58:19.865Z",
- "submitted": "2026-12-23T23:09:37Z",
- "cur": 6,
+ "started": "2026-12-25T07:57:10.145Z",
+ "submitted": "2026-12-25T08:12:26Z",
+ "cur": 4,
  "answers": {
-  "L-14": {
+  "Q-65": {
+   "v": "pick",
+   "pick": "box",
+   "t": 1798185480230,
+   "note": "dont like the corder rounding. inside container doesn't feel like it matches outside container.",
+   "seconds": 50,
+   "theme": "youcoded"
+  },
+  "Q-66": {
+   "v": "other",
+   "t": 1798185527847,
+   "note": "how does this currently work on remote access? i feel like the existing remote access approach is pretty decent?",
+   "seconds": 48,
+   "theme": "youcoded"
+  },
+  "Q-70": {
+   "v": "pick",
+   "pick": "again",
+   "t": 1798185539450,
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Q-67": {
+   "v": "pick",
+   "pick": "mixed",
+   "t": 1798186345670,
+   "note": "we should move the status chip to the top line in-line with names, then the file/chat counts under. then add a new grey chip for the laptop-only item.",
+   "seconds": 202,
+   "theme": "youcoded"
+  },
+  "Q-68": {
+   "note": "these are terrible. separately i think i want to check for any other screens that have this same buddy image thing and possible remove it across the board lmao. we should probably show the projects page with the unsynced project selected, and then new copy that basically says (this project is not synced, enable? or create a new project?) kinda thing",
+   "t": 1798186345670,
+   "v": "other",
+   "seconds": 202,
+   "theme": "youcoded"
+  },
+  "Q-69": {
+   "t": 1798186345670,
+   "marks": [
+    {
+     "pic": "the picture",
+     "x": 2.8,
+     "y": 43.7,
+     "w": 85.3,
+     "h": 16.1,
+     "text": "after downloading, changes to the project's files will automatically sync across your devices."
+    },
+    {
+     "pic": "the picture",
+     "x": 4.1,
+     "y": 18.3,
+     "w": 82.9,
+     "h": 15.1,
+     "text": "Files for \"[project name]\" are stored only on your laptop. Enabling sync to access project files on this device."
+    },
+    {
+     "pic": "the picture",
+     "x": 4,
+     "y": 34,
+     "w": 78.8,
+     "h": 8,
+     "text": "*move this to bottom paragraph* Sensitive files like x, and rebuildable files like y, are not transfered between devices"
+    }
+   ],
+   "v": "other",
+   "seconds": 202,
+   "theme": "youcoded"
+  },
+  "L-20": {
    "ok": {
+    "phone-list": true,
+    "press": true,
     "off": true,
-    "chip": true,
-    "update": true,
-    "connect": true,
-    "poptitle": true,
-    "popfirst": true,
-    "resume": true
+    "nosize": true,
+    "stop": true,
+    "done": true,
+    "silent": true,
+    "two": true,
+    "stopped": true
    },
-   "t": 1798066853915,
+   "t": 1798186345670,
    "changes": {
-    "closed": "confused. i thought we had established (multiple times across many decks atp) that *intentionally* closing a chat is a single action that closes the chat's window on every connected device. when would this warning show? what is the point?"
+    "phone-empty": "needs work",
+    "downloading": "we can clean this up significantly. look for exisitng similar ui elsewhere",
+    "card-downloading": "no. clean this up"
    },
    "v": "other",
-   "seconds": 154,
-   "theme": "youcoded"
-  },
-  "L-15": {
-   "ok": {
-    "wait": true,
-    "helpers": true,
-    "commands": true
-   },
-   "t": 1798067129629,
-   "changes": {
-    "files": "what does this mean? this is confusing? when have we ever used the term \"shared\" for projects? do you mean synced? and if so, where does our whole \"sync this project first?\" ui that we built come into play?",
-    "refused": "what the fuck is this? again, i thought we had built an entire process/ui to sync projects first if not yet present? ",
-    "late": "what?"
-   },
-   "v": "other",
-   "seconds": 276,
-   "theme": "youcoded"
-  },
-  "L-16": {
-   "ok": {
-    "scan": true,
-    "type": true,
-    "conn": true,
-    "bg": true,
-    "bgdrop": true
-   },
-   "t": 1798067155965,
-   "v": "yes",
-   "seconds": 26,
-   "theme": "youcoded"
-  },
-  "L-17": {
-   "ok": {
-    "unpaired": true,
-    "host": true,
-    "wifidrop": true,
-    "ask": true,
-    "remove": true,
-    "removedrop": true,
-    "stale": true,
-    "staledrop": true,
-    "clock": true
-   },
-   "t": 1798067320984,
-   "changes": {
-    "wifi": "as i've already said, these toggle should all be below the lists of devices"
-   },
-   "v": "other",
-   "seconds": 165,
-   "theme": "youcoded"
-  },
-  "L-18": {
-   "ok": {
-    "fifty": true,
-    "kept": true,
-    "deleted": true,
-    "byitself": true
-   },
-   "t": 1798067364350,
-   "v": "yes",
-   "seconds": 43,
-   "theme": "youcoded"
-  },
-  "L-19": {
-   "ok": {
-    "terminal": true,
-    "confirm": true,
-    "space": true,
-    "comeback": true,
-    "branch": true
-   },
-   "t": 1798067375637,
-   "v": "yes",
-   "seconds": 11,
+   "seconds": 202,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-23T22:52:49Z",
+  "at": "2026-12-24T13:06:48Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "b0b9ebd51c108329cbf6084cba9001eda88ea5f5",
-  "spec_sha256": "10e0647817e59b94e178c809f8d508300e0b35eb8242d31f6a352f062b133bf8",
-  "spec_dirty": false,
+  "commit": "71b69138218a3b0a042b867740e3025ad170e2e6",
+  "spec_sha256": "760ee3198e6d051f5a89687e06f7eb08bf2563228f694ae3d1cfaaf5904712e8",
+  "spec_dirty": true,
   "ids": [
    "F-1",
    "F-2",
@@ -181,10 +180,17 @@
    "L-16",
    "L-17",
    "L-18",
-   "L-19"
+   "L-19",
+   "Q-65",
+   "Q-66",
+   "Q-70",
+   "Q-67",
+   "Q-68",
+   "Q-69",
+   "L-20"
   ]
  },
  "pageNotes": {
-  "P-21": "why is this deck suddnly back in \"design\" i though we had already built this feature?"
+  "P-29": "can u further explain which files aren't synced?"
  }
 }
