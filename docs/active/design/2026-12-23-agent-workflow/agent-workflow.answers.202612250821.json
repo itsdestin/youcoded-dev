@@ -1,0 +1,148 @@
+{
+ "deck": "agent-workflow",
+ "started": "2026-12-25T00:10:04.763Z",
+ "submitted": "2026-12-25T08:21:52Z",
+ "cur": 4,
+ "answers": {
+  "Q-merge": {
+   "v": "pick",
+   "pick": "apart",
+   "t": 1798157568158,
+   "seconds": 54,
+   "theme": "youcoded"
+  },
+  "L-decide": {
+   "ok": {
+    "sync": true,
+    "ask": true,
+    "caps": true,
+    "helper": true,
+    "next": true,
+    "info": true
+   },
+   "t": 1798157979671,
+   "changes": {
+    "chat": "no i dont like this. ",
+    "tech": "idk where your pulling these rules from bruv. alos, you're doing the thing where you ask questions without providing sufficient context or examples."
+   },
+   "v": "other",
+   "seconds": 206,
+   "theme": "youcoded"
+  },
+  "L-rules": {
+   "ok": {
+    "r1": true,
+    "r2": true,
+    "r3": true,
+    "r4": true,
+    "r5": true,
+    "r6": true,
+    "r7": true,
+    "r8": true,
+    "r9": true,
+    "r10": true,
+    "r11": true
+   },
+   "t": 1798157979671,
+   "v": "yes",
+   "seconds": 206,
+   "theme": "youcoded"
+  },
+  "L-first": {
+   "ok": {
+    "page": true,
+    "chat": true,
+    "main": true,
+    "help": true,
+    "exists": true,
+    "test": true,
+    "gone": true
+   },
+   "t": 1798186838094,
+   "v": "yes",
+   "seconds": 86,
+   "theme": "youcoded"
+  },
+  "L-second": {
+   "ok": {
+    "deck": true,
+    "proto": true,
+    "checks": true,
+    "cost": true
+   },
+   "t": 1798186838094,
+   "v": "yes",
+   "seconds": 86,
+   "theme": "youcoded"
+  },
+  "Q-studio": {
+   "v": "pick",
+   "pick": "review",
+   "t": 1798186908835,
+   "seconds": 36,
+   "theme": "youcoded"
+  },
+  "L-not": {
+   "ok": {
+    "n1": true,
+    "n2": true,
+    "n3": true
+   },
+   "t": 1798186908835,
+   "v": "yes",
+   "seconds": 36,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-24T02:35:55Z",
+  "branch": "session/agent-workflow-redesign",
+  "commit": "5b125991a764c7f07d7f93a777991a9ce746c208",
+  "spec_sha256": "2066eef4d38abb0333ce4e12daa4a493bb576bfdbb341041ec04f250cf56984b",
+  "spec_dirty": true,
+  "ids": [
+   "C-start",
+   "L-want",
+   "C-story",
+   "L-cause",
+   "C-page",
+   "Q-page",
+   "Q-chat",
+   "L-rot",
+   "Q-settled",
+   "Q-sibling",
+   "Q-cut",
+   "C-map",
+   "Q-big",
+   "L-proto",
+   "L-looks",
+   "C-words",
+   "C-screens",
+   "L-fix",
+   "Q-guide",
+   "L-team",
+   "Q-model",
+   "L-decks",
+   "Q-reader",
+   "Q-stuck",
+   "L-own",
+   "Q-first",
+   "Q-which",
+   "L-try",
+   "Q-judge",
+   "Q-free",
+   "Q-merge",
+   "C-clash",
+   "C-block",
+   "L-decide",
+   "L-rules",
+   "L-first",
+   "L-second",
+   "Q-studio",
+   "L-not"
+  ]
+ },
+ "pageNotes": {
+  "P-mesh": "yeah nah. i think, for me, its conceptually easier to maintain mesh as its own branch until it is ready to fully replace/remove github sync. it also makes reviewing the feature more straightforward to me, becuase i can diff the entire feature buildout against master."
+ }
+}

@@ -17,6 +17,7 @@
 //   shoot settings/about --page                       also save the screen as one still web page (words editable on a deck)
 // Options: --worktree <name|branch|path> (default: the checkout this script sits in, else
 // the main one) · --themes a,b | all · --width N [--height N] · --contrast · --collect <classes.json> · --out <dir>
+//   · --decisions <decisions.md> (his exact words; found by itself when --out is inside the feature's folder)
 //
 // A picture only counts when its screen proved it is showing (the <ScreenMark> inside its
 // panel is on screen and not covered). Anything else is listed with a reason, never shown.
@@ -29,7 +30,7 @@ import { CONTRAST_PROBE } from '../ui-review/cdp-helpers.mjs';
 import { inPage, listLayers } from './explore-page.mjs';
 import { makeDriver, markOf, openSteps, pointerRestsOnClick, splitForSide, stepText } from './driver.mjs';
 import { ensureOfficeEditor } from './office-editor.mjs';
-import { MEASURE_PARTS, partsFindings } from './parts-agree.mjs';
+import { checkScreen, findDecisions, notChecked, readRewordings } from './screen-mistakes.mjs';
 import { mergeManifest, readManifest } from './manifest.mjs';
 import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES } from './themes.mjs';
@@ -50,7 +51,7 @@ const THUMB_W = 480;
 
 // ─── Arguments ───────────────────────────────────────────────────────────────
 const args = process.argv.slice(2);
-const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], list: false, all: false, check: false, page: false, fresh: false };
+const opt = { names: [], tags: [], themes: null, width: 1440, height: null, contrast: false, collect: null, out: null, worktree: null, before: null, after: null, beforeFiles: [], decisions: null, list: false, all: false, check: false, page: false, fresh: false };
 for (let i = 0; i < args.length; i++) {
   const a = args[i]; const next = () => { const v = args[++i]; if (v === undefined) die(`${a} needs a value`); return v; };
   if (a === '--tag') opt.tags.push(next());
@@ -64,6 +65,7 @@ for (let i = 0; i < args.length; i++) {
   else if (a === '--before') opt.before = next();
   else if (a === '--after') opt.after = next();
   else if (a === '--before-file') opt.beforeFiles.push(parseBeforeFile(next()));
+  else if (a === '--decisions') opt.decisions = next();
   else if (a === '--list') opt.list = true;
   else if (a === '--all') opt.all = true;
   else if (a === '--check') opt.check = true;
@@ -80,7 +82,7 @@ for (let i = 0; i < args.length; i++) {
   else opt.names.push(a);
 }
 function die(msg) { console.error(`shoot: ${msg}`); process.exit(2); }
-function readHelp() { return spawnSync('sed', ['-n', '2,19p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
+function readHelp() { return spawnSync('sed', ['-n', '2,20p', fileURLToPath(import.meta.url)], { encoding: 'utf8' }).stdout.replace(/^\/\/ ?/gm, ''); }
 
 // WHY 1.5× by default for review pictures (marketplace-detail friction, proposal 1): Destin
 // works at 1.5×, and a clipped chip border (M5-3) was invisible in every 1× picture read for
@@ -328,7 +330,11 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     const dir = join(outDir, ...screen.name.split('/')); mkdirSync(dir, { recursive: true });
     r.file = join(dir, `${theme}.png`);
     // WHY the label (shotmark.mjs): a deck accepts a design picture only when it proves it is the real app.
-    writeFileSync(r.file, markShot(png, { by: 'shoot', screen: screen.name, theme }));
+    // Taken right after the picture, so what it says is about what the picture shows (screen-mistakes.mjs).
+    const t2 = Date.now();
+    const { parts, checks } = await checkScreen(tab, { pairs: wordings });
+    r.parts = parts; r.checks = checks; r.checkMs = Date.now() - t2;
+    writeFileSync(r.file, markShot(png, { by: 'shoot', taken: new Date().toISOString(), screen: screen.name, theme, checks }));
     // --page: the same screen as one still web page beside its picture, for a deck's
     // edit-the-words-in-place step (freeze.mjs says why). A failure here is reported on the
     // record and does not cost the picture.
@@ -348,8 +354,6 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     const small = await tab.png({ clip: { x: 0, y: 0, width: w, height: h, scale: THUMB_W / w } });
     r.thumb = await tab.evaluate(THUMB(small.toString('base64')), 10_000).catch(() => null);
     if (opt.contrast) r.contrastFails = JSON.parse(await tab.evaluate(CONTRAST_PROBE, 15_000));
-    // Parts agree (parts-agree.mjs): marked chip and button rows — one height, room inside a clip.
-    r.parts = partsFindings((await tab.evaluate(MEASURE_PARTS, 10_000).catch(() => null)) ?? []);
     // --collect <classes.json>: every visible element carrying one of those classes, with its
     // full class list and box — the design check (scripts/ui-review/design-check/) matches a
     // lint warning to its element by the whole class combination on the warned source line.
@@ -491,6 +495,17 @@ function summarize(label, { results, screens }, outDir) {
   // person would see, found before anyone looks (parts-agree.mjs says which rows are read).
   const parts = ok.flatMap((r) => (r.parts ?? []).map((p) => `${r.name} · ${r.theme} — ${p}`));
   for (const p of parts) console.log(`  PARTS      ${p}`);
+  const unchecked = notChecked(ok);
+  for (const u of unchecked) console.log(`  NOT CHECKED ${u}`);
+  // Printed, not a failure of --check: the deck builder is where a mistake stops a picture reaching Destin.
+  if (!opt.check) {
+    const same = new Map();
+    for (const r of ok) for (const m of r.checks?.mistakes ?? []) {
+      if (r.parts?.includes(m.say)) continue;
+      const k = `${r.name} — ${m.say}`; same.set(k, (same.get(k) ?? new Set()).add(r.theme));
+    }
+    for (const [k, on] of same) console.log(`  MISTAKE    ${k} (${[...on].join(', ')})`);
+  }
   const errs = ok.filter((r) => r.errors.length);
   for (const r of errs) console.log(`  PAGE ERROR ${r.name} · ${r.theme} — ${r.errors[0].split('\n')[0].slice(0, 160)}`);
   // A re-shoot into an existing run folder keeps that folder's other pictures in the manifest
@@ -506,7 +521,7 @@ function summarize(label, { results, screens }, outDir) {
     writeFileSync(join(outDir, 'contrast.md'), rep.stdout || rep.stderr);
     log(`contrast report: ${join(outDir, 'contrast.md')}`);
   }
-  return { bad: bad.length, same: same.length, parts: parts.length };
+  return { bad: bad.length, same: same.length, parts: parts.length, unchecked: unchecked.length };
 }
 
 // ─── Before / after ─────────────────────────────────────────────────────────
@@ -530,6 +545,10 @@ function compare(before, after, outDir) {
 const stamp = new Date().toISOString().replace(/[-:]/g, '').replace('T', '-').slice(0, 15);
 const outDir = opt.out ?? join(WORKSPACE, 'scratch', 'shoot', stamp);
 if (!opt.list && !opt.all && !opt.check && !opt.names.length && !opt.tags.length) die('name some screens (shoot --list), or pass --all / --check');
+
+// The wordings Destin typed for this feature, if its decisions page is known (screen-mistakes.mjs → wordFindings).
+let wordings = null;
+try { wordings = readRewordings(findDecisions(opt.decisions, outDir)); } catch (e) { die(`--decisions: ${e.message}`); }
 
 const t0 = Date.now();
 // --before-file <path>@<ref> (repeatable): the before side is the after checkout (default:
@@ -571,10 +590,10 @@ if (opt.list) {
 }
 if (r.empty) die('nothing matched');
 if (r.reused) process.exit(0);
-const { bad, same, parts } = summarize('', r, outDir);
+const { bad, same, parts, unchecked } = summarize('', r, outDir);
 if (!opt.check) for (const f of sheet(r.results, outDir)) console.log(`  contact sheet: ${f}`);
 console.log(`done in ${((Date.now() - t0) / 1000).toFixed(1)}s → ${outDir}`);
-const failed = bad > 0 || same > 0 || parts > 0;
+const failed = bad > 0 || same > 0 || parts > 0 || unchecked > 0;
 r.gate?.finish({ ok: !failed, overloaded: r.overloaded, count: `${r.results.length} screens` });
 if (r.overloaded) { console.log(NO_RESULT_SAY); process.exit(NO_RESULT); }
 process.exit(opt.check && failed ? 1 : 0);

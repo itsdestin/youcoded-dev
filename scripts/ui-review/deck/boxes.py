@@ -2,8 +2,10 @@
  - the rig measured an element (window pixels) → rect_to_pct maps it into the crop;
  - nothing was named → diff_bbox finds what changed between the before and after crops.
 WHY: v1 decks carried hand-estimated percentages (hand-off gap 3) and the rings drifted."""
+import os
 import re
 import subprocess
+import tempfile
 
 GEO = re.compile(r'(\d+)x(\d+)\+(\d+)\+(\d+)')
 
@@ -71,3 +73,39 @@ def diff_bbox(a, b, threshold='6%', pad=6):
     x0, y0 = max(0, x - pad), max(0, y - pad)
     x1, y1 = min(W, x + w + pad), min(H, y + h + pad)
     return {'x': x0, 'y': y0, 'w': x1 - x0, 'h': y1 - y0}
+
+
+REGION = re.compile(r'^\s*(\d+): (\d+)x(\d+)\+(\d+)\+(\d+) \S+ (\d+) (?:gray|srgb|rgb)?\(?(\d+)')
+
+
+def diff_regions(a, b, threshold='1.5%', join=12, pad=4):
+    """Every separate place that differs between two same-width PNGs, top to bottom, as [x%, y%, w%, h%] of `b`; [] only when a comparison
+    ran and found nothing. Changes within `join` pixels of each other are one place. A longer picture is compared over both lengths: what only
+    one of them has is a difference. Raises when it cannot compare."""
+    (W, ha), (wb, hb) = image_size(a), image_size(b)
+    if W != wb:
+        raise ValueError(f'different widths ({W} and {wb})')
+    H = max(ha, hb)
+    # WHY the strongest colour, at a low threshold: a grey mix hides a change of blue, and two dark greys of the app are 3% apart.
+    # WHY two fills: the missing foot of the shorter picture must differ from whatever the longer one has there, black or white included.
+    with tempfile.TemporaryDirectory() as tmp:
+        masks = []
+        for fill in ('black', 'white') if ha != hb else ('black',):
+            full = [arg for p, h in ((a, ha), (b, hb)) for arg in ('(', p, '-alpha', 'off', '-background', fill, '-extent', f'{W}x{H}', ')')]
+            masks.append(os.path.join(tmp, fill + '.png'))
+            subprocess.run(['magick', *full, '-compose', 'difference', '-composite',
+                            '-channel', 'RGB', '-separate', '-evaluate-sequence', 'Max', '-threshold', threshold, masks[-1]], capture_output=True, text=True, check=True)
+        merge = [masks[0]] if len(masks) == 1 else [*masks, '-compose', 'lighten', '-composite']
+        out = subprocess.run(['magick', *merge, '-morphology', 'Dilate', f'Square:{join // 2}', '-type', 'bilevel', '-define', 'connected-components:verbose=true',
+                              '-connected-components', '8', 'null:'], capture_output=True, text=True, check=True).stdout
+    boxes = []
+    for m in filter(None, map(REGION.match, out.splitlines())):
+        w, h, x, y = map(int, m.groups()[1:5])
+        if m[7] == '0':
+            continue
+        r = join // 2 - pad   # take back what the dilate added, less a little air
+        x0, y0, x1, y1 = max(0, x + r), max(0, y + r), min(W, x + w - r), min(hb, y + h - r)
+        # The foot the finished screen no longer has is marked along its bottom edge, where he can see it.
+        y0 = min(y0, hb - 2)
+        boxes.append(px_to_pct({'x': x0, 'y': y0, 'w': max(2, x1 - x0), 'h': max(2, y1 - y0)}, (W, hb)))
+    return sorted(boxes, key=lambda q: (q[1], q[0]))

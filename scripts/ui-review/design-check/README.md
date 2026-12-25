@@ -5,6 +5,9 @@ warning is about. Used for `docs/archive/design/2026-09-14-design-check-in-conte
 `docs/archive/design/2026-09-16-design-check-fixes`. The scripts were rebuilt once after living only in a
 scratch folder that a reboot wiped — keep them here.
 
+This is about source code (class names). Mistakes seen on the drawn screen are found by every `shoot` picture:
+`scripts/shoot/README.md` → Screen mistakes.
+
 1. `cd <app worktree>/youcoded/desktop && npx oxlint -c .oxlintrc.design.json -f json > design.json`
 2. `node gen-data.mjs design.json items.json` — `[rule, file, line, class, message]` per warning.
 3. Write the flagged class names to a JSON list and photograph every screen with the collector on:

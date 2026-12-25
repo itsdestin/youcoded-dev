@@ -13,9 +13,9 @@ import subprocess
 
 from .crops import image_name, is_focus_crop
 from .live import APP_PANE_HEIGHT, APP_PANE_WIDTH, is_app_pane, has_live, is_live, live_base, pane_url, pane_width
-from . import reopen_diff
-from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data
-from .spec import (QUESTION_FIELDS, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
+from . import designs, helpers, reopen_diff
+from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data, step_info, unseen_pages
+from .spec import (QUESTION_FIELDS, ROW_PIC, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
                     is_decide, is_dev, is_page, is_question, is_words, pages, run_names, step_runs, step_themes, validate,
                     workspace_root)
 
@@ -115,6 +115,7 @@ def _option(o):
             # WHY: a written option may show a picture of itself (spec.py _validate_pictures).
             **({'picture': o['picture']} if o.get('picture') else {}),
             **({'caption': o['caption']} if o.get('caption') else {}),
+            **{k: o[k] for k in ('screens', 'in_order') if o.get(k)},
             # WHY: the small corner label of a picture (today / proposed / built).
             **({'shows': o['shows']} if o.get('shows') else {}),
             # WHY (round 7): what the design reuses from the app, behind a small (i) on the option.
@@ -181,7 +182,7 @@ def _words_step(spec, st):
         # Small choices the assistant made itself: one line and its reason each; page.js gives
         # every line its own pencil and comment box.
         d['kind'] = 'calls'
-        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'picture', 'before', 'before_name', 'picture_name', 'shows', 'before_shows', 'decided', 'result', 'trail', 'state', 'more', 'reuse', 'approved_before') if c.get(k)} for c in st['calls']]
+        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'when', 'then', 'screens', 'in_order', 'differs', 'not_compared', 'picture', 'before', 'before_name', 'picture_name', 'shows', 'before_shows', 'decided', 'result', 'trail', 'state', 'more', 'reuse', 'approved_before') if c.get(k)} for c in st['calls']]
         if st.get('numbered'):
             d['numbered'] = True   # a behind-the-scenes story: the rows are steps, in order
         if st.get('context'):
@@ -210,9 +211,12 @@ def _words_step(spec, st):
         d['kind'] = 'question'
     # The three parts of a question ride as their own keys; page.js draws one card each.
     # `picture`/`caption` ride with them: a file beside the spec, shown above the three cards.
-    for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'checked', 'trail', 'state', 'reuse'):
+    for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'screens', 'in_order', 'cannot', 'unchanged', 'checked', 'trail', 'state', 'reuse'):
         if st.get(k):
             d[k] = st[k]
+    matched = helpers.drawn(spec, st)
+    if matched:
+        d['matched'] = matched
     return d
 
 
@@ -339,6 +343,8 @@ def _answer_shape(st):
         d['pick'] = 'several'
     if st.get('answer') == 'words':
         d['answer'] = 'words'
+        if st.get('optional'):
+            d['optional'] = True
         if st.get('prompt'):
             d['prompt'] = st['prompt']
     return d
@@ -373,6 +379,10 @@ def _built(spec):
         pass
     if is_grows(spec):
         built['ids'] = [st['id'] for st in spec['steps'] if isinstance(st, dict) and not is_page(st) and st.get('id')]
+    if is_grows(spec):
+        built['pics'] = designs.picture_stamps(spec)
+    if designs.started_new(spec):
+        built['way'] = designs.WAY   # read back by the next build and the done gate: this deck is held to designs.py
     spec['_last_built'] = built   # review-cards.py build() keeps a copy of the spec as built when it was not committed
     return {'built': built}
 
@@ -504,7 +514,12 @@ def deck_data(spec, boxes):
                 st['grow'] = gd[st['id']]
                 if st['id'] in rdiffs:
                     st['grow']['diff'] = rdiffs[st['id']]
-        grown = {'grows': {'round': round_number(spec), 'stages': STAGE_NAMES, 'stage': spec.get('stage'),
+        for st, src in zip(steps, [x for x in spec['steps'] if not is_page(x)]):
+            for row, c in zip(st.get('calls') or [], src.get('calls') or []):
+                if c.get('approved') and not c.get('dropped'):
+                    row['compared'] = designs.compare(spec, c)
+        top = designs.overview(spec)
+        grown = {'grows': {'round': round_number(spec), 'stages': STAGE_NAMES, 'stage': spec.get('stage'), **({'overview': top} if top else {}),
                            # WHY (Destin, 2026-11-18): a hands-off deck quotes his words on its first page and shows the three earlier stages skipped.
                            **({'hands_off': spec['hands_off']} if isinstance(spec.get('hands_off'), str) and spec['hands_off'].strip() else {})}}
         # WHY (Destin, round 15: "if a full page is new, a big NEW tag next to the title without tags on individual cards"): a page is new
@@ -519,11 +534,16 @@ def deck_data(spec, boxes):
                      for k, lst in hv.items() for h in lst if k == pgd['id'] or k in pgd['steps'] or (k == 'general' and pgd is paged['pages'][0])]
             if mine_:
                 pgd['handled'] = mine_
+        unseen = unseen_pages(spec, step_info(spec))
         for pgd in paged.get('pages', []):
-            on = [steps_by_id[i] for i in pgd['steps'] if i in steps_by_id and not steps_by_id[i].get('context')]
+            on = [steps_by_id[i] for i in pgd['steps'] if i in steps_by_id]
+            on = [s_ for s_ in on if not s_.get('context')] or on
+            if pgd['id'] in unseen:
+                pgd['unseen'] = True
             if on and not pgd.get('record') and all((s_.get('grow') or {}).get('new') for s_ in on):
                 pgd['new'] = True
-    return {**live, **paged, **grown, **_built(spec), **({} if is_grows(spec) else _history(spec)), 'title': spec['title'], 'tag': (spec.get('tag') or '').strip() or None, 'key': spec['key'], 'runs': runs,
+    not_app = designs.not_app_pictures(spec)
+    return {**live, **paged, **grown, **({'notApp': not_app} if not_app else {}), 'rowPic': ROW_PIC.pattern, **_built(spec), **({} if is_grows(spec) else _history(spec)), 'title': spec['title'], 'tag': (spec.get('tag') or '').strip() or None, 'key': spec['key'], 'runs': runs,
             # Any other run name (`round3`) shows as written unless `labels` names it.
             'runLabels': {**{r: r for r in spec['runs']}, 'before': 'Before', 'after': 'After', 'today': 'Today', **spec.get('labels', {})},
             'themes': spec['themes'], 'themeNames': {t: NICE.get(t, t.replace('-', ' ').title()) for t in every},

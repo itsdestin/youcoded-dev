@@ -1285,3 +1285,35 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 @media (max-width:700px){
   .rowmore .parts,.rowmore .parts:has(> :nth-child(4):last-child),.rowmore .proscons,.rowmore .morelines{grid-template-columns:1fr}
 }
+
+/* The goal and the parts, above the page the deck opens on. */
+.overview{padding:12px 16px;border:1px solid var(--edge);border-radius:var(--radius-lg);background:var(--inset)}
+.overview .ovgoal{margin:0;font-size:15px;font-weight:600;line-height:1.45;color:var(--fg)}
+.overview dl{margin:8px 0 0;display:grid;gap:3px}
+.ovline{display:grid;grid-template-columns:44px minmax(0,1fr);gap:8px;font-size:13px;line-height:1.5}
+.ovline dt{color:var(--fg-muted)} .ovline dd{margin:0;color:var(--fg-2)}
+.ovline.now dt,.ovline.now dd{color:var(--fg);font-weight:600}
+/* Pictures side by side, all one height so a phone beside a wide window reads as a phone. */
+.screens{display:flex;flex-wrap:wrap;gap:12px;margin-top:10px}
+.screens .qpic{flex:0 1 auto;min-width:0;max-width:100%;margin:0;gap:5px}
+.screens .qpic>a{width:auto;max-width:100%;align-self:flex-start}
+.screens .qpic>a img{width:auto;max-width:100%;height:auto;max-height:230px}
+.screens .qpic figcaption{font:500 12.5px/1.3 var(--font);letter-spacing:0;text-transform:none;color:var(--fg-2);min-height:0;margin:0}
+/* The label sits under a small picture, never on it: on a phone screen it would cover the part being shown. */
+.screens .qpic>a{overflow:visible;margin-bottom:24px} .screens .qpic>a img{border-radius:var(--radius-md)}
+.screens .qpic .picchip,.screens .qpic>a:hover .picchip{top:100%;right:auto;left:0;padding:4px 2px;border:0;background:none;box-shadow:none}
+.screens.two .qpic>a{margin-bottom:0} .screens.two .qpic .picchip{display:none}
+.screens.two{flex-wrap:nowrap}
+.screens.two .qpic{flex:0 1 auto;max-width:calc(50% - 6px)} .screens.two .qpic>a img{max-height:380px}
+.q>.qbody>.screens{margin-top:0}
+.cannot{margin:0;font-size:13px;line-height:1.5;color:var(--fg-2)}
+.calltext .when{color:var(--fg-muted)}
+.cmps{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:10px} .cmp{min-width:0;max-width:100%}
+.cmp .screens{margin-top:4px}
+.cmpsaid,.cmpwhy,.cmpsame summary{margin:0;font-size:13px;line-height:1.45;color:var(--fg-2)} .cmpsaid::first-letter{text-transform:uppercase}
+.cmpwhy,.cmpsame{margin-top:8px} .cmpsame summary{cursor:pointer}
+.cmpsaid.notrun{color:var(--no);font-weight:600}
+.matched{margin-top:12px;font-size:13px;line-height:1.45;color:var(--fg-2)} .matched p{margin:0} .matched .cmpsame{margin-top:4px} .matched .screens{margin-top:10px;align-items:flex-end} .matched .screens .qpic{max-width:min(170px,calc(50% - 8px))}
+.diffbox{position:absolute;box-sizing:border-box;border:2px solid #e5484d;box-shadow:0 0 0 1px #fff;border-radius:4px;pointer-events:none}
+@media (max-width:700px){.screens.two{gap:8px} .screens .qpic>a img{max-height:200px}}
+.notapp{margin:0;font-size:12.5px;line-height:1.4;color:var(--fg-muted)}

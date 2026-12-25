@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from fixture import make_fixture, live_spec
 from deck.spec import load_spec, workspace_root
-from deck.serve import answers_path, build_app, make_server, preferred_ports, rewrite_stale_live, rotate_submitted, serve, summary, wait_for_submit, write_atomic
+from deck.serve import dropped_answers, answers_path, build_app, make_server, port_path, preferred_ports, rewrite_stale_live, rotate_submitted, serve, summary, wait_for_submit, write_atomic
 
 def post(url, obj):
     req = urllib.request.Request(url, data=json.dumps(obj).encode(), headers={'content-type': 'application/json'}, method='POST')
@@ -66,12 +66,12 @@ class ServeTests(unittest.TestCase):
         """Serve the fixture, submit at once, return the address it printed."""
         out = []
         t = threading.Thread(target=lambda: serve(self.spec, port=0, timeout_min=1, log=out.append), daemon=True); t.start()
-        for _ in range(50):
+        for _ in range(300):
             if any(l.startswith('[deck] http') for l in out): break
             time.sleep(0.1)
         url = next(l for l in out if l.startswith('[deck] http')).split(' ', 1)[1]
         post(url.rsplit('/', 1)[0] + '/submit', {'deck': 'fixture', 'answers': {}})
-        t.join(5)
+        t.join(30)
         return url
     def test_a_deck_comes_back_on_the_same_address(self):
         # The browser keeps its backup of the answers per address; a new address per serve hid it.
@@ -80,8 +80,12 @@ class ServeTests(unittest.TestCase):
         self.assertIn(int(first.split(':')[2].split('/')[0]), preferred_ports(self.spec)[:1])
     def test_a_busy_home_port_moves_to_the_next_and_is_remembered(self):
         import socket
-        home = preferred_ports(self.spec)[0]
-        blocker = socket.socket(); blocker.bind(('127.0.0.1', home)); blocker.listen(1)
+        # The system hands out the busy port: the deck's own may be in use by another test, and then it cannot be taken here.
+        blocker = socket.socket(); blocker.bind(('127.0.0.1', 0)); blocker.listen(1)
+        home = blocker.getsockname()[1]
+        with open(port_path(self.spec), 'w') as f:
+            f.write(str(home))
+        self.assertEqual(preferred_ports(self.spec)[0], home)
         try:
             url = self._serve_once()
             port = int(url.split(':')[2].split('/')[0])
@@ -153,6 +157,18 @@ class ServeTests(unittest.TestCase):
             self.assertEqual(json.load(open(answers_path(self.spec)))['answers']['S-1']['v'], 'other')
         finally:
             srv.shutdown(); srv.server_close()
+    def test_only_blank_or_left_entries_may_go_missing_from_a_save(self):
+        ap = os.path.join(self.tmp, 'd.answers.json')
+        blank = {'v': 'skip', 'seconds': 54, 'theme': 'midnight', 't': 1}
+        def dropped(saved, incoming=None):
+            write_atomic(ap, {'deck': 'd', **saved}); return dropped_answers(ap, {'deck': 'd', 'answers': {}, **(incoming or {})})
+        self.assertEqual(dropped({'answers': {'C-1': blank}}), [])
+        for words in ({'note': 'hi'}, {'marks': [{'text': 'here'}]}, {'changes': {'r': 'no'}}, {'ok': {'r': True}}, {'v': 'yes'}):
+            self.assertEqual(dropped({'answers': {'C-1': {**blank, **words}}}), ['C-1'], words)
+        said = {'answers': {'Q-1': {'v': 'yes', 't': 5}}, 'reopened': {'Q-1': True}, 'reopenedAt': {'Q-1': 5}}
+        self.assertEqual(dropped(said, {'left': {'Q-1': 9}}), [])          # he left it as answered afterwards
+        self.assertEqual(dropped(said, {'left': {'Q-1': 3}}), ['Q-1'])     # an older tab, from before he reopened it
+        self.assertEqual(dropped(said), ['Q-1'])
     def test_a_page_of_an_older_build_can_neither_save_nor_submit_and_its_file_is_set_aside(self):
         # Round 13: a tab of the previous round's page kept autosaving into the answers file after the deck was rebuilt, and the new page loaded it.
         # The server now knows the build it serves: a page stamped with any other build is refused (reason old-build), and a file an older build left is

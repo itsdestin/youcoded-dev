@@ -298,6 +298,8 @@ def check_gate(before_path, after=None):
     if not b_ans or not b_ans.get('submitted'):
         problems.append('the before-build walkthrough has not been submitted — he has not answered it yet')
         b_ans = b_ans or {}
+    if not os.path.exists(after) and before.get('grows') is True:
+        return problems + ['Move this deck to stage `after` and add its After build pages.'], notes
     if not os.path.exists(after):
         problems.append(f'no after-build walkthrough yet ({os.path.basename(after)}) — build it from the same pages and show it to him')
         return problems, notes
@@ -359,6 +361,8 @@ def check_gate(before_path, after=None):
                                '_stem': os.path.basename(os.path.splitext(after)[0])}, a_ans)
         for line in unlooked_in(aft, a_ans, settled):
             problems.append(f'after-build walkthrough, not finished: row {line} was not looked at - he neither ticked it nor asked for a change')
+    from .designs import finish_problems   # here: designs reads what he saw through this module
+    problems += [f'not finished: {line}' for path in dict.fromkeys((before_path, after)) for line in finish_problems(path)]
     for k, t in also_check(before, b_ans).items():
         notes.append(f'also check ({k}): {t}')
     if not problems:

@@ -146,7 +146,7 @@ class Gate(unittest.TestCase):
         os.remove(os.path.join(self.tmp, 'x.walkthrough.answers.202611100900.json'))
         # Still at the before stage: no after-build pages yet, so the gate still says so.
         self.put(before={**one, 'stage': 'before'}, after=None, b_ans=TICKED, a_ans=None)
-        self.has(check_gate(self.b)[0], 'no after-build walkthrough yet')
+        self.has(check_gate(self.b)[0], 'Move this deck to stage `after`')
 
     def test_changes_requested_empty(self):
         self.assertEqual(changes_requested(SUB), [])

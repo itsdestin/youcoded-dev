@@ -1035,6 +1035,44 @@ test('a save that fails says so and retries, and a restart or a stale page loses
   } finally { c.close(); srv.kill(); }
 });
 
+test('a growing deck reopened part-way still saves, and keeps what he said on a list that asks nothing', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-reopen-'));
+  const opt = (id, label) => ({ id, label, summary: 'About ' + label, pros: ['Good.'], cons: ['Bad.'] });
+  const list = id => ({ id, words: true, context: true, surface: 'S', path: 'P', headline: 'Some facts', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] });
+  const page = (id, title) => ({ id, page: title, intro: 'Pick.', stage: 'design' });
+  const qn = id => ({ id, words: true, surface: 'S', path: 'P', headline: 'Which one?', today: 't', problem: 'p', proposal: 'x', options: [opt('a', 'Alpha'), opt('b', 'Beta')], late: 'A test fixture.' });
+  const spec = join(tmp, 'ro.json'), file = join(tmp, 'ro.answers.json');
+  writeFileSync(spec, JSON.stringify({ title: 'RO', key: 'ro', out: 'ro.html', themes: ['midnight'], grows: true, goal: 'A quicker way in.', parts: [{ name: 'The first piece', state: 'current' }], tag: 'f', stage: 'design',
+    steps: [page('P-1', 'One'), qn('Q-1'), list('C-1'), list('C-2'), page('P-2', 'Two'), qn('Q-2')] }));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  const disk = () => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return { answers: {} }; } };
+  const until = async (f, what) => { for (let i = 0; i < 60; i++) { if (await f()) return; await sleep(100); } assert.fail('timed out waiting for ' + what); };
+  let c;
+  try {
+    c = await cdp(await freePort(), 1280, 800);
+    const open = async n => { await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/ro.html?step=${n}` }); await sleep(300); await until(() => c.evaluate('!!window.__deckReady').catch(() => false), 'the deck'); };
+    const pick = (q, o) => c.evaluate(`document.querySelector('article.q[data-id="${q}"] .variant[data-pick="${o}"]').click()`);
+    await until(() => fetch(`http://127.0.0.1:${port}/ro.html`).then(r => r.ok, () => false), 'the server');
+    await open(1); await pick('Q-1', 'a');
+    await c.evaluate("document.querySelector('#next').click()");
+    await until(() => disk().answers['Q-1']?.v === 'pick' && disk().cur === 1, 'the first page to reach the file');
+    assert.equal(disk().answers['C-1'], undefined, 'passing a list that asks nothing records nothing');
+    // A file from before this: one list passed over, one he commented on.
+    const d = disk(), mark = { pic: 'row r', x: 1, y: 1, w: 9, h: 9, text: 'too dark' };
+    d.answers['C-1'] = { v: 'skip', seconds: 54, theme: 'midnight', t: 1 };
+    d.answers['C-2'] = { v: 'skip', seconds: 54, theme: 'midnight', t: 1, marks: [mark] };
+    writeFileSync(file, JSON.stringify(d));
+    await open(2); await pick('Q-2', 'b');
+    await until(() => disk().answers['Q-2']?.pick === 'b', 'an answer given after reopening to reach the file');
+    assert.equal(await c.evaluate("document.querySelector('#saved').textContent"), 'Saved ✓');
+    assert.equal(disk().answers['Q-1'].pick, 'a');
+    assert.deepEqual(disk().answers['C-2'].marks, [mark], 'his comment on a list that asks nothing survives');
+    assert.deepEqual(c.errors.filter(e => !/409/.test(String(e))), []);
+  } finally { if (c) c.close(); srv.kill(); }
+});
+
 // WHY (submit-ticket friction, proposal 10): a tall popup's before/after (a 620×750 close-up
 // shot at 1.5×) scored under the 50% floor side by side, so the page fell back to COMPACT and
 // stacked the two pictures at full size — only the top of "Today" was on screen until you
@@ -1181,6 +1219,8 @@ print(p)`;
     await sleep(800);
     const c = await cdp(await freePort(), 1440, 900);
     try {
+      // The page is short until its pictures arrive, so a loaded machine can show the screen for a moment first; then it is rightly set up.
+      await c.send('Page.addScriptToEvaluateOnNewDocument', { source: `(function look() { const f = document.querySelector('.screenframe'), r = f && f.parentElement.getBoundingClientRect(); if (r && r.height && r.top < innerHeight && r.bottom > 0) window.__wasSeen = true; requestAnimationFrame(look); })()` });
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.qpic img') && document.querySelector('.qpic img').complete").catch(() => false)); i++) await sleep(250);
       assert.equal(await c.evaluate("document.querySelectorAll('.how .tip').length"), 1, 'Today carries its how-it-was-checked note');
@@ -1209,7 +1249,7 @@ print(p)`;
       // Waiting-notice wording pass: a screen still out of sight is not set up yet (the browser draws
       // nothing there to judge), and is the moment it scrolls into view.
       await c.evaluate("scrollTo(0, 0)"); await sleep(300);
-      if (await c.evaluate("document.querySelector('.screenframe').parentElement.getBoundingClientRect().top >= innerHeight"))
+      if (await c.evaluate("!window.__wasSeen && document.querySelector('.screenframe').parentElement.getBoundingClientRect().top >= innerHeight"))
         assert.equal(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length"), 0, 'out of sight: not set up yet');
       await c.evaluate("document.querySelector('.screenframe').scrollIntoView({block: 'center'})");
       for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length === 5").catch(() => false)); i++) await sleep(250);
@@ -1741,7 +1781,7 @@ p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1, q2 = raw['steps'][0], raw['steps'][1]
 q1 = {**q1, 'options': q1['options'] + [{'id': 'b', 'label': 'Elsewhere', 'summary': 'Somewhere else.', 'pros': ['Quiet.'], 'cons': ['Hidden.']}]}
 def q(i, h, **kw): return {**q1, 'id': i, 'headline': h, **kw}
-raw['grows'] = True; raw['tag'] = 'feature'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'
 raw['rounds_before'] = 3
 # WHY round 1 is AT understanding (round 11): a deck is at one stage, so its only page is that stage's.
 raw['stage'] = 'understanding'
@@ -1762,7 +1802,7 @@ by['Q-3']['reopened'] = 'You asked for it bigger.'; by['Q-3']['reframed'] = 'Sai
 # Q-5 was answered in an earlier, separate deck too: one topic, two rounds
 by['Q-5']['answered'] = [{'round': 'Round 2', 'answer': 'An older pick', 'notes': ['first thoughts']}]
 q4 = dict(by['Q-2'], id='Q-4', headline='Fourth topic?'); q4.pop('resolved')
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'calls': [{'id': 'r1', 'call': 'A row.', 'why': 'Because.', 'more': {'today': 'Where it came from: earlier.', 'change': 'Now it is different.', 'pros': ['Clear.']}}]}
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'calls': [{'id': 'r1', 'call': 'A row.', 'when': 'When you open it', 'then': 'It fits.', 'more': {'today': 'Where it came from: earlier.', 'change': 'Now it is different.', 'pros': ['Clear.']}}]}
 q6 = dict(by['Q-2'], id='Q-6', headline='Sixth topic?'); q6.pop('resolved'); q6['answered'] = {'round': 'Round 2', 'answer': 'Yes'}
 raw['stage'] = 'design'
 raw['notes_handled'] = {'P-2': 'Rewrote the page line.'}   # code review F3: his page comment is acknowledged, and shown on that page
@@ -2167,6 +2207,12 @@ print(is_plain_acceptance({'id': 'L-2', 'context': True, 'calls': [{'id': 'a', '
   } finally { srv.kill(); }
 });
 
+// What the wording editor leaves behind, recorded with no chat to look it up in.
+const wordsRead = (spec, ...pics) => {
+  const r = spawnSync('python3', [RC, 'worded', spec, ...pics.map(p => join(dirname(spec), p)), '--no-changes'], { encoding: 'utf8', env: { ...process.env, CLAUDE_CODE_SESSION_ID: '' } });
+  assert.equal(r.status, 0, r.stderr);
+};
+
 test('round 15: a pick between pictures in a growing deck shows its pictures once answered, with his pick and his marks, and the picture opens', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'deck-pickpic-'));
   const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
@@ -2175,19 +2221,20 @@ p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1 = raw['steps'][0]
 def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
 row = b'\\x00' + b'\\x40\\x60\\x80' * 400
-png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
+png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
 for n in ('a.png', 'b.png'): open(os.path.join(os.path.dirname(p), n), 'wb').write(png)
 opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'shows': 'proposed', 'caption': 'On hover.'},
         {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'shows': 'proposed', 'caption': 'Always shown.'}]
 given = {'v': 'pick', 'pick': 'b', 'marks': [{'pic': 'option a', 'x': 10, 'y': 10, 'w': 30, 'h': 30, 'text': 'too busy'}]}
 old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True, 'options': opts, 'answered': [{'round': 'Round 1', 'given': given}]}
 new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['not_the_app'] = 'plain test squares'; raw['tag'] = 'feature'; raw['stage'] = 'design'
 raw['steps'] = [{'id': 'P-1', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'}, old, new]
 for _s in raw['steps']:
     if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  wordsRead(spec, 'a.png', 'b.png');
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
   const port = await freePort();
   const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -2199,6 +2246,7 @@ json.dump(raw, open(p, 'w')); print(p)`;
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
       // the open question draws a picture in each option; clicking the picture opens the viewer WITHOUT picking the option behind it
+      assert.deepEqual(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-2\"] .variant .qpic .notapp')].map(p => p.innerText)"), Array(2).fill('Not the app: plain test squares'), 'he reads what a picture is when it is not the app');
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant .qpic img').length"), 2, 'an open pick between pictures shows both pictures');
       await ev("document.querySelector('article.q[data-id=\"Q-2\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(200);
       assert.equal(await ev("document.querySelectorAll('.viewer .vstage img').length"), 1, 'clicking an option picture opens the viewer');
@@ -2231,8 +2279,8 @@ def png(name, w, h):
     data = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + b'\\x40\\x60\\x80' * w) * h)) + chunk(b'IEND', b'')
     open(os.path.join(os.path.dirname(p), name), 'wb').write(data)
 png('strip.png', 1400, 300); png('normal.png', 400, 300)
-raw['grows'] = True; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png', 'shows': 'today'}]}
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'when': 'When you open it', 'then': 'It fits.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'when': 'When you open it', 'then': 'It fits.', 'picture': 'normal.png', 'shows': 'today'}]}
 steps = []
 for i in range(1, 13):
     steps.append({'id': 'P-%d' % i, 'page': 'Page %d' % i, 'intro': 'Intro.', 'stage': 'design'})
@@ -2312,7 +2360,7 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); q1 = raw['steps'][0]
 def q(i, h, **kw): return {**q1, 'id': i, 'headline': h, **kw}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['stage'] = 'design'
 os.makedirs(os.path.join(os.path.dirname(p), 'mock'), exist_ok=True)
 open(os.path.join(os.path.dirname(p), 'mock', 'menu.html'), 'w').write('<!doctype html><html data-frozen="600x400"><head><meta charset="utf-8"></head><body><div><p>Pick a game</p></div></body></html>')
 mock = {'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'Mockup', 'headline': 'The words on the menu mockup', 'screen': 'mock/menu.html'}
@@ -2433,11 +2481,11 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p))
 def lst(i, h, kind, calls): return {'id': i, 'words': True, 'surface': 'App', 'path': 'Somewhere', 'headline': h, 'list': kind, 'calls': calls}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'after'; raw['hands_off'] = 'do all of this without me please'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['tag'] = 'feature'; raw['stage'] = 'after'; raw['hands_off'] = 'do all of this without me please'
 raw['steps'] = [{'id': 'P-1', 'page': 'What you asked for', 'intro': 'Your words, then what you asked for.', 'stage': 'after'},
   lst('L-1', 'What you asked for', 'asked-for', [{'id': 'a1', 'call': 'Searches can be saved.', 'why': 'A star saves them.'}]),
   {'id': 'P-2', 'page': 'Choices I made for you', 'intro': 'Everything I decided in your place.', 'stage': 'after'},
-  lst('L-2', 'Choices I made for you', 'choices-made', [{'id': 'c1', 'call': 'The star sits at the right.', 'why': 'It matches the other buttons.'}]),
+  lst('L-2', 'Choices I made for you', 'choices-made', [{'id': 'c1', 'call': 'The star sits at the right.', 'when': 'When you save a search', 'then': 'It is where the other buttons are.'}]),
   {'id': 'P-3', 'page': 'What changed', 'intro': 'What moved, and what the review found.', 'stage': 'after'},
   lst('L-3', 'What changed while building', 'changed-while-building', [{'id': 'b1', 'call': 'Star at the right.', 'why': 'As planned.', 'built': 'as planned'}]),
   lst('L-4', 'Found in review', 'found-in-review', [{'id': 'f1', 'call': 'Nothing found.', 'why': 'Read every file.', 'none_found': True}])]
@@ -2482,30 +2530,34 @@ from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
 raw = json.load(open(p)); d = os.path.dirname(p)
 def chunk(t, x): return struct.pack('>I', len(x)) + t + x + struct.pack('>I', zlib.crc32(t + x) & 0xffffffff)
-def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
+def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
 for n, rgb in (('a.png', (200, 210, 230)), ('b.png', (210, 230, 205))): open(os.path.join(d, n), 'wb').write(png(1000, 560, rgb))
 for n in ('before.png', 'after.png'): open(os.path.join(d, n), 'wb').write(png(600, 380, (220, 220, 220)))
 def q(i, h, **kw): return {'id': i, 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': h, 'today': 'Plain today.', 'problem': 'Hard to find.', 'proposal': 'Make it clearer.', 'checked': 'read it', **kw}
 def done(i, h): return q(i, h, answered=[{'round': 'Round 1', 'given': {'v': 'yes'}}])
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['grows'] = True; raw['goal'] = 'A quicker way in.'; raw['parts'] = [{'name': 'The first piece', 'state': 'current'}]; raw['not_the_app'] = 'plain test squares'; raw['tag'] = 'feature'; raw['stage'] = 'design'
 raw['steps'] = [
   {'id': 'P-0', 'page': 'Understood', 'intro': 'Facts.', 'stage': 'understanding'},
   {'id': 'F-0', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'What exists', 'list': 'x', 'context': True, 'calls': [{'id': 'f1', 'call': 'A fact.', 'why': 'Seen.'}]},
   {'id': 'P-1', 'page': 'First', 'intro': 'Settled.', 'stage': 'design'}, done('Q-1', 'Is the first thing right?'),
   {'id': 'P-2', 'page': 'Menu', 'intro': 'Settled too.', 'stage': 'design'}, done('Q-2', 'Is the menu name right?'), done('Q-3', 'Should the menu close itself?'),
   {'id': 'P-3', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'},
-  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', variants=[
+  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', matched='look', variants=[
     {'id': 'a', 'label': 'Hover', 'summary': 'On hover.', 'picture': 'a.png', 'shows': 'proposed'},
     {'id': 'b', 'label': 'Always', 'summary': 'Always.', 'picture': 'b.png', 'shows': 'proposed'}]),
   q('Q-5', 'Is this right?', picture='after.png', shows='built'),
   {'id': 'K-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Changes', 'list': 'x', 'calls': [
-    {'id': 'r1', 'call': 'Moved', 'why': 'Beside.', 'picture': 'after.png', 'before': 'before.png'},
-    {'id': 'r2', 'call': 'New tip', 'why': 'Once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+    {'id': 'r1', 'call': 'Moved', 'when': 'When you open it', 'then': 'It sits beside.', 'picture': 'after.png', 'before': 'before.png'},
+    {'id': 'r2', 'call': 'New tip', 'when': 'The first time', 'then': 'A tip shows once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+import hashlib
+sha = lambda n: hashlib.sha256(open(os.path.join(d, n), 'rb').read()).hexdigest()[:20]
+json.dump({'references': {'look': {'code': 'x', 'chat': '', 'new': ['a round dial'], 'screens': [{'picture': n, 'label': 'Settings', 'take': 'the spacing', 'sha': sha(n), 'taken': None} for n in ('a.png', 'b.png', 'before.png')]}}}, open(p[:-5] + '.helpers.json', 'w'))
 json.dump(raw, open(p, 'w')); print(p)`;
 
 test('rethink: finished pages fold into one page, a pick between pictures answers with None of these, every picture is labelled, the finish dialog names each page once', async () => {
   const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink-'));
   const spec = spawnSync('python3', ['-c', growSpecPy(tmp)], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  wordsRead(spec, 'a.png', 'b.png', 'after.png');
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
   const port = await freePort();
   const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
@@ -2516,6 +2568,10 @@ test('rethink: finished pages fold into one page, a pick between pictures answer
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      const matched = "document.querySelector('article.q[data-id=\"Q-4\"] .matched";
+      assert.equal(await ev(matched + " p').innerText"), 'New in this design: a round dial', 'what the app does not have yet is in view');
+      assert.equal(await ev(matched + " details').open"), false, 'the screens it was matched to are folded');
+      assert.deepEqual(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-4\"] .matched figcaption')].map(f => f.textContent)"), Array(3).fill('Settings: the spacing'));
       await ev("document.querySelectorAll('#steps span')[0].click()"); await sleep(300);   // the deck opens on the first page that needs him; go back to the folded one
       // ITEM 4: two settled pages and one open page are TWO pages (one bar each); the first is "Answered earlier" with a section per folded page.
       assert.equal(await ev("document.querySelectorAll('#steps span').length"), 2, 'the two settled pages share one bar');
@@ -2732,4 +2788,76 @@ p = os.path.join(d, 'd.json'); json.dump(deck(after, 'after'), open(p, 'w')); pr
     assert.equal(saved.answers.WA.ok.a, true, 'his earlier tick comes with the row');
     assert.ok(!(saved.answers.WA.ok || {}).b, 'the changed row is still his to look at');
   } finally { c.close(); srv.kill(); }
+});
+
+test('designs: the goal and parts open the deck, screens sit side by side, and a finished screen beside the approved one never says "no differences" unless they were compared', async () => {
+  const py = `import sys; sys.path[:0] = [${JSON.stringify(HERE)}, ${JSON.stringify(join(HERE, '..'))}]
+import test_designs as t
+c = t.Compared('test_no_differences_only_when_it_ran_and_found_none'); c.setUp()
+c.shot('new', draw='rectangle 10,10 20,20'); c.shot('f-empty', size='90x60')
+c.load(c.after(differs='A white square was added.', not_compared='This window cannot be made the same width.'))
+code, said = c.cli('build', c.path); assert code == 0, said
+print(c.path)`;
+  const r = spawnSync('python3', ['-c', py], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr);
+  const spec = r.stdout.trim();
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  const c = await cdp(await freePort(), 1440, 1000);
+  const ev = e => c.evaluate(e);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/d.html` });
+    for (let i = 0; i < 40 && !(await ev('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    assert.equal(await ev("document.querySelector('.overview').innerText.replace(/\\s+/g, ' ')"), 'Find any chat in one press. Done The list Now Search Next Filters');
+    assert.equal(await ev("document.querySelector('.call .src').innerText.trim()"), 'When you open a chat: Long names fit.');
+    assert.deepEqual(await ev("[...document.querySelectorAll('.call > .cmps .cmpsaid')].map(p => p.innerText)"), ['With chats: 1 place differs', 'Empty: not compared, the two pictures were taken at different widths']);
+    assert.equal(await ev("document.querySelector('.cmpsame summary').innerText"), 'No differences: Loading, Something went wrong, On a phone', 'a pair that was not compared is never in this line');
+    assert.equal(await ev("document.querySelectorAll('.call > .cmps .diffbox').length"), 1);
+    // The box is drawn on the finished picture, over the place that differs.
+    assert.ok(await ev("(() => { const b = document.querySelector('.diffbox').getBoundingClientRect(), i = document.querySelector('.diffbox').parentElement.querySelector('img').getBoundingClientRect(); const x = (b.x - i.x) / i.width; return document.querySelector('.diffbox').closest('.qpic').innerText.includes('Finished') && x > 0 && x < .13; })()"));
+    // Opened large: the outline comes along, and the approved one is one press away.
+    await ev("document.querySelector('.diffbox').closest('a').click()"); await sleep(400);
+    assert.equal(await ev("document.querySelectorAll('.diffbox').length - document.querySelectorAll('#cards .diffbox').length"), 1);
+    assert.equal(await ev("document.querySelector('.diffbox').closest('a').dataset.pk"), 'row r finished 1', 'the name an area drawn on it is saved under');
+    assert.deepEqual(await ev("[...document.querySelectorAll('[data-sib]')].map(b => b.innerText)"), ['You approved', 'Finished']);
+    await ev("document.querySelector('[data-sib=\"0\"]').click()"); await sleep(300);
+    assert.equal(await ev("document.querySelectorAll('.diffbox').length - document.querySelectorAll('#cards .diffbox').length"), 0, 'the approved picture has nothing outlined');
+  } finally { c.close(); srv.kill(); }
+});
+
+test('a fact page he has not seen keeps its place, opens the deck and turns green once passed; a skippable box holds nothing up; a preview saves nothing', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-facts-')), spec = join(tmp, 'fa.json');
+  const page = (id, title) => ({ id, page: title, intro: 'Read.', stage: 'understanding' }), base = { words: true, surface: 'S', path: 'P' };
+  writeFileSync(spec, JSON.stringify({ title: 'FA', key: 'fa', out: 'fa.html', themes: ['midnight'], grows: true, goal: 'A quicker way in.', parts: [{ name: 'The first piece', state: 'current' }], tag: 'f', stage: 'understanding', steps: [
+    page('P-1', 'How it did'), { ...base, id: 'F-1', context: true, headline: 'What was found', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] },
+    page('P-2', 'Your picture of it'), { ...base, id: 'B-1', headline: 'How do you picture it?', today: 't', problem: 'p', proposal: 'x', answer: 'words', optional: true },
+    page('P-3', 'More facts'), { ...base, id: 'F-2', context: true, headline: 'What else', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] }] }));
+  { const r = spawnSync('python3', [RC, 'preview', spec, '--sizes', '900x700'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  assert.ok(!existsSync(join(tmp, 'fa.answers.json')), 'the preview answered nothing for him');
+  const port = await freePort(), srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  let c;
+  try {
+    for (let i = 0; i < 60 && !(await fetch(`http://127.0.0.1:${port}/fa.html`).then(r => r.ok, () => false)); i++) await sleep(100);
+    c = await cdp(await freePort(), 1280, 800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/fa.html` });
+    for (let i = 0; i < 60 && !(await c.evaluate('!!window.__deckReady').catch(() => false)); i++) await sleep(100);
+    const title = () => c.evaluate("document.querySelector('.ptitle').textContent"), green = () => c.evaluate("[...document.querySelectorAll('#steps span')].map(s => s.classList.contains('done'))");
+    assert.equal(await title(), 'How it did');
+    assert.deepEqual(await green(), [false, false, false]);
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(200);
+    assert.equal(await title(), 'Your picture of it');
+    assert.equal(await c.evaluate("document.querySelector('.qstate').textContent"), 'You can skip this');
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(200);
+    assert.deepEqual(await green(), [true, true, false]);
+    // a picture alone answers the box; taking it away leaves it open again
+    await c.evaluate("document.querySelector('#back').click()"); await sleep(200);
+    await c.evaluate("(()=>{const b=document.querySelector('.ans-write'),d=new DataTransfer();d.items.add(new File([new Uint8Array([137,80,78,71,13,10,26,10,0,0])],'sketch.png',{type:'image/png'}));b.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))})()"); await sleep(900);
+    const saved = () => JSON.parse(readFileSync(join(tmp, 'fa.answers.json'), 'utf8')).answers['B-1'];
+    assert.equal(saved().v, 'wrote');
+    assert.match(await c.evaluate("document.querySelector('.qstate').textContent"), /^Answered/);
+    await c.evaluate("document.querySelector('.attpill .px').click()"); await sleep(500);
+    assert.notEqual(saved().v, 'wrote');
+    assert.equal(await c.evaluate("document.querySelector('.qstate').textContent"), 'You can skip this');
+    assert.deepEqual(c.errors, []);
+  } finally { if (c) c.close(); srv.kill(); }
 });

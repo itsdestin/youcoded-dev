@@ -23,7 +23,8 @@ import sys
 import threading
 import time
 
-from .grows import settled_ids
+from .decisions import copy_submit, record_session
+from .grows import settled_ids, verb
 from .live import has_live
 from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, listed_row_of_pic, row_states, tickable, workspace_root
 
@@ -150,10 +151,24 @@ def save_state(apath, state, submit=False, served_build=None, log=None):
     return 200, {'ok': True}
 
 
+def is_blank(a):
+    """True for a step he only passed over: no choice, no words, no marks (page.js `isBlank`)."""
+    return not a or (isinstance(a, dict) and (a.get('v') or 'skip') == 'skip' and not set(a) - {'v', 'seconds', 'theme', 'zoom', 't'})
+
+
+def _left_as_answered(sid, saved, incoming):
+    """True when he pressed "Leave as answered" on this topic after the file last had it reopened."""
+    def at(state, key):
+        v = (state.get(key) or {}).get(sid)
+        return v if isinstance(v, (int, float)) else 0
+    return at(incoming, 'left') > at(saved, 'reopenedAt')
+
+
 def dropped_answers(apath, incoming):
     """Step ids whose saved answer the incoming state would erase — the reason a write is refused.
-    A step counts as answered when its entry is non-empty; an empty file, a missing file, or a
-    file for a different deck never blocks anything."""
+    A blank entry, or a topic he has since left as answered, is not a loss: the page drops both
+    on reload, so refusing would block every later save. An empty file, a missing file, or a file
+    for a different deck never blocks anything."""
     try:
         with open(apath) as f:
             saved = json.load(f)
@@ -161,7 +176,7 @@ def dropped_answers(apath, incoming):
         return []
     if not isinstance(saved, dict) or saved.get('deck') != (incoming or {}).get('deck'):
         return []
-    have = {k for k, v in (saved.get('answers') or {}).items() if v}
+    have = {k for k, v in (saved.get('answers') or {}).items() if not is_blank(v) and not _left_as_answered(k, saved, incoming)}
     keep = {k for k, v in ((incoming or {}).get('answers') or {}).items() if v}
     return sorted(have - keep)
 
@@ -294,7 +309,7 @@ def summary(spec, state):
                 lines.append(f'{st["id"]} comments' + extras(a, st))
             continue
         a = (state.get('answers') or {}).get(st['id']) or {}
-        v = a.get('v') or 'skip'
+        v = verb(a)
         counts[v] = counts.get(v, 0) + 1
         note = (a.get('note') or '').strip()
         # A choice step answers with the variant it picked ("P-19 pick B"); "no" there means none of them.
@@ -375,7 +390,8 @@ def preferred_ports(spec):
     return ports
 
 
-def make_server(spec, port, on_submit, serve_app=True, log=print):
+def make_server(spec, port, on_submit, serve_app=True, log=print, read_only=False):
+    """`read_only`: every press is taken and nothing is kept. The page saves by itself, and a preview must never leave answers he did not give."""
     apath = answers_path(spec)
     # One dev window per try-it slide, so pressing the button twice does not leave two apps
     # fighting over the same profile. Keyed by step id; a dead entry is forgotten.
@@ -511,6 +527,10 @@ def make_server(spec, port, on_submit, serve_app=True, log=print):
             if n < 0:
                 self.close_connection = True
                 return self._json(400, {'error': 'bad content-length'})
+            if read_only:
+                self.close_connection = True
+                self.rfile.read(min(n, JSON_MAX))
+                return self._json(200, {'ok': True})
             if self.path.split('?')[0] == '/attach':
                 # A pasted picture arrives as the raw bytes (never JSON). The same Host/Origin check
                 # as every other POST ran above. Too large is refused before the body is read.
@@ -556,6 +576,7 @@ def make_server(spec, port, on_submit, serve_app=True, log=print):
                     return self._json(code, reply)
                 if self.path == '/answers':
                     return self._json(200, reply)
+                copy_submit(spec, state, log)
                 self._json(200, reply)
                 on_submit(state)
                 return
@@ -899,6 +920,7 @@ def record(spec, text, log=print):
     rotate_submitted(spec, log)
     state['submitted'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     write_atomic(answers_path(spec), state)
+    copy_submit(spec, state, log)
     log(f'[deck] recorded {len(state["answers"])} answers from the paste → {os.path.basename(answers_path(spec))}')
     log(summary(spec, state))
     return 0
@@ -1002,6 +1024,7 @@ def serve(spec, port=0, timeout_min=1440, log=print, live=True):
     if other is not None:
         log(f'REFUSING: {spec["_stem"]} is already served by pid {other["pid"]} at {other["url"]}')
         return 3
+    record_session(spec)
     rotate_submitted(spec, log, resume=True)
     # A page built before this deck served its own live panes still bakes the old fixed-port
     # address — fix it on disk once, so it behaves like a freshly built page from here on.

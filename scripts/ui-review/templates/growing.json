@@ -24,6 +24,19 @@
   "_comment_after_build": "WHEN THE DECK MOVES TO STAGE \"after\" the builder REQUIRES two lists on its after pages (they cannot sit here, a page of a later stage is refused). Add a page marker {id, page, intro, stage: \"after\"} and then: (1) {id, words: true, surface, path, headline: \"What changed while building\", list: \"changed-while-building\", calls: [{id, call, why, built: \"as planned\"}, {id, call, why: \"the reason, in words\", built: \"adjusted\"}]} - at least one row; (2) when the code review ran (a result row carrying check: \"code-review\" with pass / fail / unclear): {id, words: true, surface, path, headline: \"Found in review\", list: \"found-in-review\", calls: [one row per finding]} - or ONE row with none_found: true and a plain sentence. The done gate also fails while he has not ticked or changed a row of either list. Full shapes: templates/walkthrough.json.",
   "retired": {},
   "_comment_retired": "retired: {\"<step id>\": \"why it went\"}. A topic he answered earlier cannot just disappear from the deck; list it here when you remove it on purpose.",
+  "_comment_goal": "goal and parts: shown above the page the deck opens on (state: planned, current, built). Leave both out when the feature has a decisions.md: they are read from it.",
+  "goal": "Run a search you use often in one press.",
+  "parts": [
+    {
+      "name": "Saving a search",
+      "state": "current"
+    },
+    {
+      "name": "Sharing one",
+      "state": "planned"
+    }
+  ],
+  "_comment_designs": "DRAWN DESIGNS: each names the finished screens it was matched to (\"matched\", recorded by the reference-finder helper), and the wording-editor helper has recorded every picture; a pick between pictures names what holds them side by side in the app (\"in_app\"); once he picks, one card with \"states_of\" shows loading, empty, error, offline and phone; after the build a row with \"approved\" + \"finished\" puts the finished screen beside it. AUTHORING.md, \"A deck that grows\".",
   "steps": [
     {
       "_comment": "A page marker. On a deck that grows every page names its STAGE (understanding, design, before, after), and the stages go in that order.",

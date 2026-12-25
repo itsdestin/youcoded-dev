@@ -1,0 +1,198 @@
+{
+ "deck": "agent-workflow",
+ "started": "2026-12-24T02:12:37.741Z",
+ "submitted": "2026-12-24T02:26:31Z",
+ "cur": 6,
+ "answers": {
+  "C-page": {
+   "v": "skip",
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798078428906
+  },
+  "L-rot": {
+   "v": "yes",
+   "seconds": 10,
+   "theme": "youcoded",
+   "t": 1798078428906,
+   "ok": {
+    "date": true,
+    "replace": true,
+    "clash": true,
+    "show": true,
+    "tidy": true,
+    "close": true
+   }
+  },
+  "C-start": {
+   "v": "skip",
+   "seconds": 1,
+   "theme": "youcoded",
+   "t": 1798078396479
+  },
+  "C-story": {
+   "v": "skip",
+   "seconds": 1,
+   "theme": "youcoded",
+   "t": 1798078396479
+  },
+  "Q-cut": {
+   "v": "pick",
+   "pick": "chapters",
+   "t": 1798078647707,
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "Q-merge": {
+   "v": "pick",
+   "pick": "off",
+   "t": 1798078647707,
+   "note": "i think this question is an example of bad elaboration. i asked you a few specific questions, and you really didnt answer how to conflicts would be handled. i dont see how \"feature that completely competes with and replaces github sync\" and be inserted in a \"turned off\" state? especially without breaking the competing feature? idk. ",
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "C-map": {
+   "v": "skip",
+   "seconds": 44,
+   "theme": "youcoded",
+   "t": 1798078647707
+  },
+  "C-hidden": {
+   "v": "skip",
+   "seconds": 44,
+   "theme": "youcoded",
+   "t": 1798078647707
+  },
+  "L-proto": {
+   "ok": {
+    "same": true,
+    "pick": true,
+    "states": true,
+    "connect": true,
+    "check": true
+   },
+   "t": 1798078717780,
+   "v": "yes",
+   "seconds": 70,
+   "theme": "youcoded"
+  },
+  "L-looks": {
+   "ok": {
+    "ignored": true,
+    "missing": true,
+    "full": true
+   },
+   "t": 1798079019983,
+   "v": "yes",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "L-fix": {
+   "changes": {
+    "copy": "wont always necessarily be \"the same job\", but it should look through a bunch of screens and choose a handful that will provide the best visual/vibe reference for whatever we're building"
+   },
+   "v": "other",
+   "ok": {
+    "words": true,
+    "auto": true,
+    "early": true,
+    "warn": true
+   },
+   "t": 1798079019983,
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "Q-guide": {
+   "v": "pick",
+   "t": 1798079019983,
+   "note": "",
+   "pick": "three",
+   "seconds": 60,
+   "theme": "youcoded"
+  },
+  "C-words": {
+   "v": "skip",
+   "seconds": 60,
+   "theme": "youcoded",
+   "t": 1798079019983
+  },
+  "C-screens": {
+   "v": "skip",
+   "seconds": 60,
+   "theme": "youcoded",
+   "t": 1798079019983
+  },
+  "L-own": {
+   "ok": {
+    "this": true,
+    "inbox": true,
+    "back": true
+   },
+   "t": 1798079042684,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Q-which": {
+   "note": "uh what? doesn't A already completely exist? iand if so, how did you miss that (its exactly the kind of problem we keep having. idk what this means. and i dont like b/c here. there's gotta be better/more interesting/useful options. maybe basic tools/studios for ai-native image/video/blender-style management? i do a lot of video and 3d work, and it would be cool to have (as Pages) better environments to help me work with that content. ",
+   "t": 1798079190416,
+   "v": "other",
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "L-try": {
+   "ok": {
+    "t2": true,
+    "t3": true,
+    "t4": true,
+    "t5": true,
+    "t1": true
+   },
+   "t": 1798079190416,
+   "v": "yes",
+   "seconds": 30,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-24T02:04:24Z",
+  "branch": "session/agent-workflow-redesign",
+  "commit": "382e77787616fb63ec30f20d89ae7be1c37a99ba",
+  "spec_sha256": "7b3bb2af9dced36162c774a56e7e914508482198b09e8ed9f2a0f8a13e236e64",
+  "spec_dirty": true,
+  "ids": [
+   "C-start",
+   "L-want",
+   "C-story",
+   "L-cause",
+   "C-page",
+   "Q-page",
+   "Q-chat",
+   "L-rot",
+   "Q-settled",
+   "Q-sibling",
+   "Q-cut",
+   "C-map",
+   "Q-big",
+   "Q-merge",
+   "C-hidden",
+   "L-proto",
+   "L-looks",
+   "C-words",
+   "C-screens",
+   "L-fix",
+   "Q-guide",
+   "L-team",
+   "Q-model",
+   "L-decks",
+   "Q-reader",
+   "Q-stuck",
+   "L-own",
+   "Q-first",
+   "Q-which",
+   "L-try",
+   "Q-judge",
+   "Q-free"
+  ]
+ }
+}
