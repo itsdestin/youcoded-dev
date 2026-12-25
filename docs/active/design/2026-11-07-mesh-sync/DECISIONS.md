@@ -395,3 +395,12 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Old test data** [chat, Dec 25]: "ok" to deleting it, keeping last night's. Done.
 - **"Save old chats in full" is now "Keep helpers’ work from old chats"** [agent-workflow deck, Q-oldchats "helpers", submitted Dec 25, 3:37 pm].
 - **"Enable cloud caching?" keeps its question mark**, as he wrote it in rounds 3 and 6. On the same deck he said "i like the question for some of these toggles", so the round 14 line that removed it was too broad. The two popup titles he ticked in round 15 stay as approved.
+
+### Round 16 (deck submitted Dec 25, 3:45 pm)
+
+- **A synced project whose folder is gone from this device: one row, "Only on Laptop"** [Q-76 "a"], with a question, answered in chat: "is sync still technically enabled in this case? if so, it seems like we should auto-restore hte missing files? but idk". OPEN: how the files come back.
+- **That project's page is to be redrawn** [L-28]: "i think we can clean this up a bit".
+- **One label per project** [Q-77 "a"]: the orange mark and its popup go; the label turns red "Sync problem" only when the person must do something or a file isn't getting across; smaller notices sit inside the label's box.
+- **One file Windows can't save: approved** [L-29 one]: "Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there."
+- **Many such files: rejected** [L-29 many]: "this is kinda terrible ui/ux". To be redrawn.
+- **The three "paused" sentences approved** [L-32]: "Sync paused. Each device keeps its copy."; "A different project is at this project’s location now, so this one isn’t syncing."; "This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing."

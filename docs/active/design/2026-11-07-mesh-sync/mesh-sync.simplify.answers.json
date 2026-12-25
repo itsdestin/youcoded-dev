@@ -1,53 +1,64 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-25T22:12:28.476Z",
- "submitted": "2026-12-25T22:15:19Z",
- "cur": 2,
+ "started": "2026-12-25T22:42:34.880Z",
+ "submitted": "2026-12-25T22:45:41Z",
+ "cur": 0,
  "answers": {
-  "L-26": {
-   "ok": {
-    "corner": true,
-    "counts": true,
-    "page": true,
-    "download": true,
-    "waiting": true,
-    "long": true,
-    "bin": true,
-    "away-counts": true
-   },
-   "t": 1798236889091,
-   "changes": {
-    "every": "still seeing \"not synced\" chip on recipes?",
-    "stopped": "change to \"Sync paused\""
-   },
-   "v": "other",
-   "seconds": 141,
-   "theme": "youcoded"
-  },
-  "Q-75": {
+  "Q-76": {
    "v": "pick",
-   "pick": "now",
-   "t": 1798236918377,
-   "seconds": 15,
+   "pick": "a",
+   "t": 1798238740307,
+   "note": "is sync still technically enabled in this case? if so, it seems like we should auto-restore hte missing files? but idk",
+   "seconds": 37,
    "theme": "youcoded"
   },
-  "L-27": {
-   "ok": {
-    "restore": true,
-    "add": true
+  "L-28": {
+   "ok": {},
+   "v": "other",
+   "t": 1798238740307,
+   "changes": {
+    "page": "i think we can clean this up a bit"
    },
-   "t": 1798236918377,
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "Q-77": {
+   "v": "pick",
+   "pick": "a",
+   "t": 1798238740307,
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "L-29": {
+   "ok": {
+    "one": true
+   },
+   "t": 1798238740307,
+   "v": "other",
+   "changes": {
+    "many": "this is kinda terrible ui/ux"
+   },
+   "seconds": 37,
+   "theme": "youcoded"
+  },
+  "L-32": {
+   "ok": {
+    "stopped": true,
+    "other": true,
+    "hidden": true
+   },
+   "t": 1798238740307,
    "v": "yes",
-   "seconds": 15,
+   "seconds": 37,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T13:21:39Z",
+  "at": "2026-12-25T22:37:58Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "851c968b49086c63ee5b3f7c9208076259babcf9",
-  "spec_sha256": "03c47f66eda34b97f84aef9754267807f0ff519362dd378c5a733de6f8b3614a",
-  "spec_dirty": true,
+  "commit": "9a072ea17b80483461a00220999ec2eaf9ebcf38",
+  "spec_sha256": "321cf6fc8d65334b0ad5785a7b69ef1d288623ae84e254abb1f65de670a42bf4",
+  "spec_dirty": false,
   "ids": [
    "F-1",
    "F-2",
@@ -145,7 +156,12 @@
    "L-25",
    "L-26",
    "Q-75",
-   "L-27"
+   "L-27",
+   "Q-76",
+   "L-28",
+   "Q-77",
+   "L-29",
+   "L-32"
   ]
  }
 }
