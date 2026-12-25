@@ -1723,7 +1723,7 @@ recurred — the repetition is the data.
 - deleted/merged: code-shape rules 190 to 163, the knip baseline and its script, the usePtyRawBytes bullet in chat-reducer.md, the test copy's 2.2 GB.
 
 ## 2026-12-24 — our own llama.cpp engine: speed work, app trial, freeze (#338, #389; youcoded#897 merged, #898 draft)
-- RECURRED (2026-08-16): two local models together used up memory and closed the app and the desktop panel; August's fix was better numbers and a dismissible warning, and only the new-chat form runs that check → card: #389, which now asks for a gate and a watcher in code; facts in `docs/active/investigations/2026-12-24-local-model-memory-freeze.md`.
+- RECURRED (2026-08-16): two local models together used up memory and closed the app; August's fix was better numbers and a dismissible warning, and only the new-chat form runs that check → card: #389, which now asks for a gate and a watcher in code; facts in `docs/active/investigations/2026-12-24-local-model-memory-freeze.md`.
 - The low-memory warning says an older model will be unloaded; nothing does that when two are loaded → in #389.
 - I told Destin my background test was using the graphics chip during the freeze; the kernel's process list showed it was still waiting for the lock → corrected in chat. Same lesson as 12-19: read the proof before telling him.
 - First speed runs of the two engines, taken one after another at whatever speed the laptop chose, disagreed by 2.5 times → applied: alternating runs at a fixed clock (`fair.sh` in the engine lab).

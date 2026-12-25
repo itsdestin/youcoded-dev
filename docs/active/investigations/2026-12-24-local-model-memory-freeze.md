@@ -11,16 +11,23 @@ card: 389
 
 **Destin's rule:** "loading a local model should never be able to entirely freeze my pc, even if the model turns out to be too big or it would take too much memory", on Windows, Mac and Linux. This replaces his earlier answer "warn, and let him choose" (#226). Same class of failure as `2026-08-16-dual-model-oom-desktop-crash.md`.
 
-## Timeline (test copy, 121 GB shared-memory laptop)
+## Timeline (test copy, 121 GiB (130 GB) shared-memory laptop)
 
 - About 55 GB in use by other programs. Qwen3.5-9B loaded, then Qwen4-35B Q6 picked at 18:40; both stayed loaded, about 79 GB of address space together.
 - 18:42:58 the external models drive disconnected (PCIe link down). Its cause, and whether it added to the stall, are unknown.
-- Replies fell from 48 to 0.1 tokens a second. 18:50:06 the kernel killed `llama-server`; about 10 s later systemd closed the whole test app.
+- Replies fell from 48 to 0.1 tokens a second. 18:50:00 the desktop asked to suspend and 18:50:04 the lid was opened (effect on the timing unknown). 18:50:06 the kernel killed `llama-server`; about 10 s later systemd closed the whole test app. The desktop panel restarted at about 18:50:17 (cause inferred).
 - No benchmark was running on the graphics chip; two were waiting for the lock.
 - The engine was our own llama.cpp build (#338). Its memory use has NOT been compared with the standard b13146 build: do that.
-- Vulkan reported 115 GB free while about 57 GB was available.
+- At 17:18, with no model loaded, the engine's own device list said 115,089 MiB (112 GiB) free while the system had about 57 GiB available. Free memory at the moment the Q6 model was picked was not recorded.
 
 Labels: **V** verified, **D** documented, **I** inferred. Line numbers are `origin/master` 97d25397f.
+
+**Corrections from an independent check; these win over Part 1 and Part 2 below:**
+
+- An out-of-memory load CAN be retried: `engine/mtp-fallback.ts` retries any failed load once without guess-ahead when the model had it on, whatever the failure (`engine-manager.ts:1076`, V).
+- One gate at `loadModel` plus the local `fetchImpl` misses `probeModelLoad`, the test load after a backend switch, which calls `supervisor.trackedFetch` directly (`engine-manager.ts:1420`, V).
+- llama.cpp line numbers are from branch `strix-halo-vulkan` @ b8d25ff50 of the fork (upstream b13569 + 20), not the pinned b13146. On b13146 the ignored fit result and the `--models-memory-margin` limits also hold; its lines differ.
+- "Probably no warning" rests on an estimate of about 55 GiB free against a 53.1 GiB need. It is close enough to have gone either way.
 
 # Part 1: what the app does
 
@@ -55,7 +62,7 @@ I ran the real `checkMemoryForLoad` with the cached file headers and published f
 | 9B already resident (weights, vision, KV) | 15.1 |
 
 - **It could not have blocked (V).** On shared memory, "too-large" means need > total RAM (`fit-estimator.ts:283-296`). Already-loaded models don't enter that ceiling.
-- **"tight" (dismissible) only if free memory < 53.1 GiB; otherwise silent "ok" (V, ran).** From your figures I estimate about 55 GiB was free, so probably **no warning** (I). Whether a check ran at all depends on where it was picked.
+- **"tight" (dismissible) only if free memory < 53.1 GiB; otherwise silent "ok" (V, ran).** Free memory then was not recorded; an estimate of about 55 GiB suggests **no warning** (I). Whether a check ran at all depends on where it was picked.
 - **4 slots:** handled correctly. The log confirms 4 slots sharing one KV (V).
 - **Not counted (V: no term in the code):**
   - Guess-ahead (MTP) draft context.
