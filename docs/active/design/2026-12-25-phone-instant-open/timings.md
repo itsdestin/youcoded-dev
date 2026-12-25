@@ -57,3 +57,10 @@ Discarded: runs with the phone folded and locked (Android does not draw an app t
 after Home (Android tells the app it was left about 1 s after Home, so no copy was saved: 1.4 s).
 Not forced: a really full phone (it would mean filling 157 GB); its card is checked by picture and test only.
 Not measured: the outer screen of the folded phone; the iPhone app.
+
+## Last check on the phone, final version (02868dede)
+
+- Opening to the last chat: 0.52, 0.46, 0.49, 0.46 s. After an update: 0.58, 0.60 s.
+- Tailscale off, app in the background: notice in 0.15 s. App closed: 1.0 s in one run (0.52 s the night before).
+- One notice each time, below the chips and above the message box, with the chat frame ending above it. Reconnected by itself in 5.1 s.
+- No copy button on replies in the live chat.
