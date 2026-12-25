@@ -6,7 +6,7 @@ status: shipped
 Merged; not released yet. (Earlier test workspace `338-own-engine` is retired.)
 
 ## Where it is
-- App branch `session/338-engine-by-chip` (youcoded), head `c8712b297`, pushed. Draft PR https://github.com/itsdestin/youcoded/pull/898
+- App branch `session/338-engine-by-chip` (youcoded), head `c8712b297`, merged and removed. PR https://github.com/itsdestin/youcoded/pull/898
 - Engine file: prerelease https://github.com/itsdestin/llama.cpp/releases/tag/yc-strix-halo-1
   (`llama-yc-strix-halo-1-bin-ubuntu-vulkan-x64.tar.gz`, sha256 `67c75d1285501d119eb2503612df6b0b3f24656e8042c9c648d8ad86a830e872`)
 - Build workflow: fork branch `yc-release-build` @ `ba7b38a` (`yc-engine.yml`, tag-triggered; removes on that branch only
@@ -43,9 +43,7 @@ Destin tried the test copy and approved. Merged 2026-12-25: youcoded#898 (merge 
 ## Trial already done (local build of the same source, not the published file)
 Test copy, Qwen4 Q4, graphics clock pinned, two alternating rounds, b13146 / ours: opening read 18.5 / 13.3 s; 868-line file 34 / 20 s; longer replies about 51 / 56 tokens/s. All answers correct. Scripts and output: `~/local-ai-lab/investigation/app-engine/` (`fair.txt`).
 
-## llama.cpp submissions (nothing posted)
-- Destin wants the biggest speed gain first: `mmid-rows`. Draft, evidence and plain walkthrough: `~/local-ai-lab/investigation/pr-drafts/mmid-rows*`. Branch `pr-draft/mmid-rows-v2` @ d920c17ae on the fork.
-- Still to do on that version: `~/local-ai-lab/investigation/pr-verify3/all.sh` (tests, accuracy, speed), then replace the older numbers (+18% / +13%) and clear the TODO lines. Then walk him through it; send only on his word.
-- Others ready: test-nmse-inf, coopmat-16byte-stores-v2, moe-sum-fusion. mtp-cache-only waits for upstream #33921.
-- No upstream issues or discussions. AI must not write review replies; Destin answers in his own words.
-- Lab rules: `~/local-ai-lab/investigation/AGENT-RULES-20261221.md`.
+## llama.cpp submissions and what is left
+Kept in the lab repo, not here: `~/local-ai-lab/README.md` → "Where things stand" (then its `deliverables/upstream-prs/STATUS.md` for the queue and rules). As of 2026-12-25: `mmid-rows` is posted as https://github.com/ggml-org/llama.cpp/pull/35907 and waiting for review.
+
+Left on the app side: moving our engine to a newer llama.cpp when the standard pin is bumped (`docs/engine-dependencies.md` in the app repo → "Our own build"), and doing that automatically (#338, not built).
