@@ -101,3 +101,17 @@ Numbers are the findings in `docs/active/reviews/2026-12-25-inbox-build-review-1
 - **N-1:** Claude Code questions and permissions wait up to three weeks while the app is open. Raise the app hold, the relay and the hook timeout together, below the 2,147,483,647 ms timer ceiling, keeping the margins `tests/permission-timeout-margins.test.ts` pins. Prove Claude Code honours the long hook timeout before relying on it.
 - **N-3:** all eight rows accepted as written.
 - **N-2 and B-4 are open again:** build nothing of the written background (order step 4) until they are answered. Steps 1 to 3 do not depend on them.
+
+## Built so far, and what the After build deck must list
+Step 1 is built (list, store, service, channels, answering, three-week wait). Choices made there that he would notice:
+- Declining a saved question removes it; the chat is not opened or told.
+- A saved question survives quitting, a crash, or closing a window that keeps its chats. It goes when the chat is closed, moves to another device, or gets a typed message.
+- A chat reopened to take an answer always asks for permissions again.
+- The message it sends: `Answering a question you asked before the app restarted. "<question>" My answer: <answer>`.
+- Sending can fail if Claude Code shows its own menu or takes over 20 s; the chat is then open and the question stays.
+- A forgotten Claude Code chat stays paused, and its program running, for up to three weeks.
+- A paired phone can use the Inbox channels (needs his sign-off).
+
+**Three-week wait:** Claude Code 2.1.358 ran a hook past 20 days and ended it at 22 with its clock moved forward, in `claude -p` only. The normal screen and a real long wait are unproven. A dev copy and the installed app share one settings file, so an older app started later cuts the wait to three hours.
+
+**Amber chats** ("May need you") are "elsewhere" items: one line and Open the chat. Failed replies come with step 3.
