@@ -17,7 +17,9 @@ Approved by Destin on the deck `docs/active/design/2026-12-23-agent-workflow/` (
 Earlier answers that bind this: one page per feature holding only what is current; replaced decisions move to a separate history; every entry dated; an unclear clash goes to him.
 
 ## Files
-`decisions.md` and `decisions-history.md` beside the deck. The page is at most 9,000 characters (hook text is cut at 10,000).
+`decisions.md` and `decisions-history.md` beside the deck. The page has no size limit: everything current stays on it. The limit is on one delivery (hook text is cut at 10,000 characters), so each part is at most 6,000 characters, and `everywhere` at most 2,000. A part that outgrows this is split, never trimmed.
+
+The optional part `everywhere` holds decisions every helper needs (wording, for example); it is delivered along with any other part.
 
 ```
 # Mesh
@@ -36,6 +38,12 @@ Part line: `id | plain name | state` (planned, current, built). Entry: `Dn | dat
 - **B. Delivery:** `.claude/hooks/decisions.mjs` and `.claude/settings.json`: SessionStart, and PreToolUse on `Agent` needing `Decisions: <part>` or `Decisions: none`. Chats not tied to a feature are untouched. `review-cards.py` records session id → page.
 - **C. Mesh page:** seeded from the records of `session/64-mesh-sync-build`, read only.
 - **D. Trial:** four neutral tasks (devices page, closing chats, moving a chat with a missing project, pairing window), today's setup against the new one.
+
+## Hook facts (tested 2026-12-25, Claude Code 2.1.358)
+- SessionStart text arrives on `startup`, `resume`, `compact` and `fork`. Old copies stay in the chat on resume, so each is dated and says the latest wins.
+- PreToolUse on `Agent`: a deny reason reaches the model; `updatedInput` must hold every original field. Works in default, auto and bypass, and for nested helpers and forks.
+- Not covered by the `Agent` hook: `SendMessage` follow-ups and helpers started by `Workflow`. Each needs its own matcher.
+- `CLAUDE_CODE_SESSION_ID` equals the hook's `session_id`, also after resume and compaction.
 
 ## Boundaries
 `session/workflow-review` owns `find-answers.mjs`, `workspace-start.mjs`, `CLAUDE.md` edits, `ux-tester.md`, and lines in `feature-flow.md` and `review-deck.md`. Do not edit those here. Never write to the Mesh worktree.
