@@ -404,3 +404,4 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **One file Windows can't save: approved** [L-29 one]: "Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there."
 - **Many such files: rejected** [L-29 many]: "this is kinda terrible ui/ux". To be redrawn.
 - **The three "paused" sentences approved** [L-32]: "Sync paused. Each device keeps its copy."; "A different project is at this project’s location now, so this one isn’t syncing."; "This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing."
+- **The word is "specialists", not "helpers" or "sub-agents"** [audit chat, Dec 25, 4:01 pm: "i prefer specialists i think"; also Sep 5: "we should unify around Specialists naming"]. SUPERSEDES "Helper" (round 14) and the switch name above, which is now "Keep specialists’ work from old chats". Mesh screens only here; the audit chat handles the rest of the app.
