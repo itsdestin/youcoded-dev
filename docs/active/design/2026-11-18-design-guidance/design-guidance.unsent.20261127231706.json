@@ -1,0 +1,45 @@
+{
+ "deck": "design-guidance",
+ "started": "2026-11-27T23:06:45.087Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "K-4": {
+   "v": "pick",
+   "pick": "facts-left",
+   "t": 1795820819707
+  }
+ },
+ "built": {
+  "at": "2026-11-27T23:06:32Z",
+  "branch": "session/150-design-guidance-rebuild",
+  "commit": "abcd586e66f77b4ddf1e9a3726b882381a4db546",
+  "spec_sha256": "238a2e9fb1569837ffbc58bd81cc930c588c60ff3f5dcd8153da241d94bacaad",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "Q-1",
+   "Q-2",
+   "L-1",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-9",
+   "U-9",
+   "K-1",
+   "K-2",
+   "K-3",
+   "K-4"
+  ]
+ }
+}
