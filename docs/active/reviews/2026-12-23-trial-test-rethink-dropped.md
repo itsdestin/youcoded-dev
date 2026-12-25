@@ -133,3 +133,22 @@ Checks removed inside kept files:
   log box height.
 - Looks checks kept with a `styling-hook` reason (jsdom has no layout): wrap/clip, drawer on screen, keyboard focus mark,
   touch reveal, phone show/hide.
+
+# Second join: with the polish campaign (app 1af006be2, then a5c9d78d9)
+
+Product changed, so the old check no longer applies:
+- The "Long command. Scroll to…" notice tests: replaced by a check that a long command can be scrolled and reached by keyboard.
+- The "Using a website" / "Sending a form" headings: the site's name is checked instead.
+- "Helpers are listed with no folder", and the old hire-card layout checks.
+
+Looks only: two report-window sizing classes, the admin card's compact width, one max-height rule.
+
+Possibly weaker: one Antigravity check no longer requires the word "File" right before the path.
+
+Shortened to key facts: exact wording in about 20 new polish test files. Two `styling-hook` notes were added (long-command scrolling, large-file banner wrapping).
+
+Not carried: a teardown tweak in the old engine test; polish's "stays calm when the skill list was withheld but there are no skills" (session-context-banner already has "claims nothing was left out for a small model with no skills to leave out").
+
+Not separately proven: per-name parity formerly in `ipc-channels` and `remote-shim-refusals` relies on existing tests.
+
+Workspace: the status-bar time-format code rule went with master's deliberate retirement; nothing now guards that one fact.
