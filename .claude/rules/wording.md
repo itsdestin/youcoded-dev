@@ -15,7 +15,7 @@ last_verified: 2026-12-25
 4. **Say what it means for the person.** State the next step only when it is not obvious: "Sign in successful." → "Sign in successful. Send another message to continue."
 5. **A warning earns its place.** In order: can we prevent it, can it fix itself, can the person do something? If none, leave it out, unless it is about safety, privacy or losing work. Never guess a cause (`docs/error-message-standards.md`).
 6. **Do not explain how the app works inside.**
-7. **Labels and headings are statements, never riddles.** Only a yes-or-no popup may ask a question. "what it does, when it runs" → "Schedule".
+7. **Labels and headings are statements, never riddles.** A yes-or-no popup may ask a question. So may a switch: he likes "Enable skip permissions mode?", so never add or drop a "?" there without showing him. "what it does, when it runs" → "Schedule".
 8. **A button says exactly what pressing it does.** "Turn on sync and copy" → "Enable sync and download".
 9. **One thing, one name.** Check the list below, then search the app, before choosing a word.
 10. **His words go in unchanged.** Fix only typing slips and capitals, and tell him. If they do not fit or are not quite true, he rewrites them.

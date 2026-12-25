@@ -181,10 +181,13 @@ export function findMistakes(marked) {
     const answers = (box) => [...box.querySelectorAll('button,[role=button]')].filter((b) => /\p{L}{2}/u.test(b.innerText || '') && !b.matches(CHOICE) && !bare(b)).length;
     let box = e.parentElement; while (box && box !== document.body && !isBox(box)) box = box.parentElement;
     let answered = !!box && box !== document.body && answers(box) >= 2;
+    // A switch answers yes or no, so its own name may ask: the nearest control to the words is the switch. A heading is never a switch's name.
+    let near = e.parentElement; while (near && near !== document.body && !near.querySelector('button,[role=button],input,select,textarea,[role=switch]')) near = near.parentElement;
+    if (near && near !== document.body && !e.closest('h1,h2,h3,h4,h5,h6,[role=heading]') && near.querySelector('[role=switch]')) answered = true;
     // A popup's own title asks for the whole popup, which may answer it with a switch and one button.
     const popup = e.closest(POPUP);
     if (!answered && popup && popup.querySelector('h1,h2,h3,[role=heading]') === e.closest('h1,h2,h3,[role=heading]')) answered = answers(popup) + popup.querySelectorAll('[role=switch]').length >= 2;
-    if (!answered) report('question', `the label "${own}" is written as a question${place(e)}. Only a yes-or-no popup may ask one`, r.left, r.top, r.width, r.height);
+    if (!answered) report('question', `the label "${own}" is written as a question${place(e)}. Only a yes-or-no popup or a switch may ask one`, r.left, r.top, r.width, r.height);
   }
   return found;
 }

@@ -128,7 +128,7 @@ fail on them. A check that could not run prints `NOT CHECKED`, and does fail `--
 | `cutoff` | a scrolling area with more to show, cut sharply at that edge | the window's own edge; areas holding frosted cards, which a fade would un-frost (`scroll-mask.test.ts` names them) |
 | `order` | one filled button left of, or stacked under, an outlined one | tabs, filters and other choices; a red-outlined delete at the far left |
 | `height` | buttons, dropdowns, tab strips or search boxes on one line over 2px apart; also every `PARTS` finding | icon-only buttons, multi-line boxes |
-| `question` | a heading, field name or setting name ending in "?" with no two answer buttons in its box | a yes-or-no question |
+| `question` | a heading, field name or setting name ending in "?" with no two answer buttons in its box | a yes-or-no question; the name of a switch |
 | `words` | a sentence (6+ words) he retyped, now worded differently, or still the wording he replaced | capitals, punctuation, spelling, a name filled in |
 
 Not looked at: tool, permission and question cards (the guide does not rule them), rendered documents, the terminal,
