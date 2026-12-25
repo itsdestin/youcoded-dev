@@ -3554,7 +3554,8 @@
      ],
      "recommended": true
     }
-   ]
+   ],
+   "resolved": "Every project now has a chip, at the top right beside the name, with the counts under it. Built."
   },
   {
    "id": "L-25",
@@ -3630,6 +3631,203 @@
      "before": "images-r13/enable-before.png",
      "before_name": "Turn on sync",
      "before_shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-35",
+   "page": "The rows, built",
+   "stage": "design",
+   "intro": "Your three notes on the list, built. Each row is one thing you will see."
+  },
+  {
+   "id": "L-26",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "Check the built rows",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "corner",
+     "call": "The chip is at the top right, on the same line as the name",
+     "why": "The same on every row.",
+     "more": {
+      "today": "The chip sat halfway down the row.",
+      "problem": "You asked for it in line with the name.",
+      "change": "Moved to the name’s line, at the right edge."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "counts",
+     "call": "The file and chat counts are directly under the chip",
+     "why": "Same line as the folder.",
+     "more": {
+      "today": "The counts sat in front of the folder.",
+      "problem": "You asked for them under the chip.",
+      "change": "Folder on the left, counts on the right. Only the folder gets cut off."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "every",
+     "call": "Every project has a chip: “Not synced” now reads “Only on this device”",
+     "why": "Also on projects that never left this device while Sync is off; those said “Sync off” or nothing.",
+     "more": {
+      "today": "Some projects said “Not synced”, some had no chip.",
+      "problem": "You asked for a chip on every project.",
+      "change": "All chips use the status dot."
+     },
+     "visual": true,
+     "picture": "images-r14/list-download-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-download-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "stopped",
+     "call": "One case still reads “Not synced”: a project you stopped syncing",
+     "why": "Its copies are still on your other devices, so “Only on this device” would be false. It stays until you press Enable sync.",
+     "more": {
+      "today": "It read “Not synced”, like any other.",
+      "problem": "A different thing from never synced.",
+      "change": "Unchanged words; its box says the copies are kept."
+     },
+     "visual": true,
+     "picture": "images-r14/page-stopped-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/page-stopped-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "page",
+     "call": "The project’s own page uses the same words, once",
+     "why": "The box under the chip is now just the button.",
+     "more": {
+      "today": "Chip “Not synced”; box “Only on this device.”",
+      "problem": "Both would now say the same thing.",
+      "change": "The sentence is gone from the box."
+     },
+     "visual": true,
+     "picture": "images-r14/page-here-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/page-here-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "download",
+     "call": "Downloading: the ring is at the right, under the chip",
+     "why": "The chip does not move.",
+     "more": {
+      "today": "The ring pushed the chip left.",
+      "problem": "You want the chip at the edge.",
+      "change": "The ring sits where the counts would be."
+     },
+     "visual": true,
+     "picture": "images-r14/list-download-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-download-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "waiting",
+     "call": "“Waiting” and “Offline” sit where the counts would be",
+     "why": "Right side, under the chip.",
+     "more": {
+      "today": "They sat under the name, on the left.",
+      "problem": "One place for the second line.",
+      "change": "Moved to the right."
+     },
+     "visual": true,
+     "picture": "images-r14/list-waiting-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-waiting-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "long",
+     "call": "Long names get cut off; so does a very long device name",
+     "why": "The long device name is cut on a phone only.",
+     "more": {
+      "today": "A long name could crowd the chip.",
+      "problem": "Something has to give.",
+      "change": "Name and folder shorten first. A device name only when it would fill most of the row."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "bin",
+     "call": "The bin sits just left of the chip",
+     "why": "So the chip and counts never move. A phone always shows it; a computer shows it on the row you point at.",
+     "more": {
+      "today": "The bin had its own column at the far right.",
+      "problem": "It pushed the chip away from the edge.",
+      "change": "Names get a little less room on a phone."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-phone.png",
+     "shows": "built",
+     "picture_name": "Phone"
+    },
+    {
+     "id": "blank",
+     "call": "A project only on another device has an empty second line",
+     "why": "It has no folder or counts here until it is downloaded.",
+     "more": {
+      "today": "Its name sat halfway down the row.",
+      "problem": "Nothing true to put there.",
+      "change": "Left empty, so every row has the same two lines."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "enable",
+     "call": "“Turn on sync” now reads “Enable sync” everywhere",
+     "why": "The buttons and the sentences that mention it.",
+     "more": {
+      "today": "Two different phrasings.",
+      "problem": "You asked for “Enable”.",
+      "change": "Changed in every place."
+     },
+     "visual": true,
+     "picture": "images-r14/page-here-phone.png",
+     "shows": "built",
+     "picture_name": "Phone"
     }
    ]
   }
