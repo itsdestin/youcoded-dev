@@ -16,7 +16,7 @@ from deck.build import deck_data                              # noqa: E402
 from deck.gate import check_gate                              # noqa: E402
 from deck.preview import page_count                           # noqa: E402
 from deck.spec import load_spec                                # noqa: E402
-from deck.serve import answers_path, make_server              # noqa: E402
+from deck.serve import answers_path, make_server, summary              # noqa: E402
 
 
 def step(i, head, **kw):
@@ -60,6 +60,30 @@ class Skipping(Case):
     def test_what_he_typed_after_all_still_counts(self):
         self.answer(self.spec([page('P-1', 'understanding'), box(optional=True)], 'understanding'), {'B-1': {'v': 'wrote', 'text': 'like a map'}})
         self.has([self.moved(optional=True)[1]], 'asked for a change')
+
+    def test_a_pasted_picture_is_an_answer_even_with_no_words(self):
+        pic = {'attach': {'text': [{'kind': 'image', 'name': 'sketch.png', 'path': '/d/a.png'}]}}
+        for given in ({'v': 'skip', **pic}, {'v': 'wrote', **pic}):   # a page saved it as a skip before
+            for kw in ({}, {'optional': True}):
+                for f in os.listdir(self.tmp):
+                    if f.startswith('d.'):
+                        os.remove(os.path.join(self.tmp, f))
+                self.answer(self.spec([page('P-1', 'understanding'), box(**kw)], 'understanding'), {'B-1': given})
+                code, said = self.moved(**kw)
+                self.assertEqual(code, 1)
+                self.assertNotIn('skipped', said)
+                self.has([said], 'asked for a change')
+                self.assertIn('a picture (sketch.png)', said)
+                code, said = self.moved(resolved='The list follows your sketch.', **kw)
+                self.assertEqual(code, 0, said)
+                s = next(s for s in deck_data(load_spec(self.path), {})['steps'] if s['id'] == 'B-1')
+                self.assertEqual(s['grow']['answer'], 'You attached a picture (sketch.png)')
+        self.assertIn('0 skipped', summary({**load_spec(self.path), 'steps': [box()], 'grows': False}, {'answers': {'B-1': {'v': 'skip', **pic}}}))
+
+    def test_a_picture_left_as_the_note_on_an_open_question_is_not_lost(self):
+        from deck.grows import round_notes
+        a = {'v': 'skip', 'attach': {'note': [{'kind': 'image', 'name': 's.png', 'path': '/d/s.png'}]}}
+        self.assertEqual(list(round_notes({'answers': {'Q-1': a}}, ())), ['Q-1'])
 
     def test_only_a_typed_answer_can_be_skippable(self):
         s = self.load(self.spec([page('P-1', 'design'), ticks(optional=True)]))

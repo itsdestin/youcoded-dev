@@ -198,7 +198,8 @@ def _shown(spec):
     from .designs import _drawn_apart
     out = {}
     for where, pic in mistakes._claimed(spec, _drawn_apart):
-        out.setdefault(pic, where)
+        if os.path.isfile(os.path.join(spec['_base'], pic)):   # a missing one is refused with the row that names it
+            out.setdefault(pic, where)
     return out
 
 

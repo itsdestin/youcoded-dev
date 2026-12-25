@@ -1839,7 +1839,7 @@
   function writeAnswer(id, text) {
     if (state.submitted) return;
     const a = { ...(state.answers[id] || {}) };
-    if (text.trim()) { a.v = 'wrote'; a.text = text; delete a.dk; } else { delete a.v; delete a.text; }
+    if (text.trim()) { a.v = 'wrote'; a.text = text; delete a.dk; } else { delete a.text; if (!((a.attach || {}).text || []).length) delete a.v; }
     state.answers[id] = a; paintState(); clearTimeout(noteTimer); noteTimer = setTimeout(save, 300);
   }
   function toggleCall(sid, cid, remove) {
@@ -2357,7 +2357,7 @@
     const label = id => { const o = (pickList(st) || st.options || []).find(x => x.id === id); return o ? o.label : id; };
     if (v === 'pick') return label(a.pick);
     if (v === 'picks') return (a.picks || []).map(label).join('; ');
-    if (v === 'wrote') return '“' + String(a.text || '').trim() + '”';
+    if (v === 'wrote') return String(a.text || '').trim() ? '“' + String(a.text).trim() + '”' : 'A picture or file';
     if (listy(st) && v === 'other') { const n = openRows(a) + (a.marks || []).length + Object.keys(a.results || {}).length; return n + (n === 1 ? ' change' : ' changes'); }
     if (v === 'other' && (a.changes || a.asks)) return openRows(a) + ' flagged';
     if (v === 'other') return a.dk ? "Don't know" : 'Something else';
@@ -2851,7 +2851,9 @@
       const a = { ...(state.answers[sid] || {}) }, at = { ...(a.attach || {}) };
       if (l.length) at[key] = l; else delete at[key];
       if (Object.keys(at).length) a.attach = at; else delete a.attach;
-      state.answers[sid] = a; } };
+      // A picture alone answers a typed-answer box.
+      if (key === 'text') { if (l.length || String(a.text || '').trim()) a.v = 'wrote'; else delete a.v; }
+      state.answers[sid] = a; paintState(); } };
   }
   const pillHtml = (p, i, ro) => {
     const x = ro ? '' : `<button type="button" class="px" data-i="${i}" title="Take this away" aria-label="Take ${esc(p.name)} away">×</button>`;

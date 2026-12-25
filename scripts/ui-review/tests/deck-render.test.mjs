@@ -2849,6 +2849,15 @@ test('a fact page he has not seen keeps its place, opens the deck and turns gree
     assert.equal(await c.evaluate("document.querySelector('.qstate').textContent"), 'You can skip this');
     await c.evaluate("document.querySelector('#save').click()"); await sleep(200);
     assert.deepEqual(await green(), [true, true, false]);
+    // a picture alone answers the box; taking it away leaves it open again
+    await c.evaluate("document.querySelector('#back').click()"); await sleep(200);
+    await c.evaluate("(()=>{const b=document.querySelector('.ans-write'),d=new DataTransfer();d.items.add(new File([new Uint8Array([137,80,78,71,13,10,26,10,0,0])],'sketch.png',{type:'image/png'}));b.dispatchEvent(new ClipboardEvent('paste',{clipboardData:d,bubbles:true,cancelable:true}))})()"); await sleep(900);
+    const saved = () => JSON.parse(readFileSync(join(tmp, 'fa.answers.json'), 'utf8')).answers['B-1'];
+    assert.equal(saved().v, 'wrote');
+    assert.match(await c.evaluate("document.querySelector('.qstate').textContent"), /^Answered/);
+    await c.evaluate("document.querySelector('.attpill .px').click()"); await sleep(500);
+    assert.notEqual(saved().v, 'wrote');
+    assert.equal(await c.evaluate("document.querySelector('.qstate').textContent"), 'You can skip this');
     assert.deepEqual(c.errors, []);
   } finally { if (c) c.close(); srv.kill(); }
 });

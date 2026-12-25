@@ -52,9 +52,19 @@ def is_grows(spec):
     return spec.get('grows') is True
 
 
+def verb(a):
+    """How he answered: yes / no / pick / wrote ... A picture pasted into the typed-answer box is an answer, though a page may have saved it as `skip`."""
+    v = (a or {}).get('v') or 'skip'
+    return 'wrote' if v == 'skip' and _pasted(a, 'text') else v
+
+
+def _pasted(a, box):
+    return ((a or {}).get('attach') or {}).get(box) or []
+
+
 def real(a):
-    """A real answer: something chosen, not left or skipped."""
-    return bool(a) and bool(a.get('v')) and a.get('v') != 'skip'
+    """A real answer: something chosen, typed or pasted, not left or skipped."""
+    return verb(a) != 'skip'
 
 
 def pictured(x):
@@ -69,13 +79,13 @@ def answer_view(st, a):
     rows = {c.get('id'): c.get('call', '') for c in st.get('calls') or [] if isinstance(c, dict)}
     opts = {o.get('id'): o.get('label', '') for o in st.get('options') or [] if isinstance(o, dict)}
     a = a or {}
-    v = a.get('v') or 'skip'
+    v = verb(a)
     if v == 'pick':
         answer = opts.get(a.get('pick')) or str(a.get('pick') or '')
     elif v == 'picks':
         answer = ', '.join(opts.get(p) or str(p) for p in a.get('picks') or [])
     elif v == 'wrote':
-        answer = ''
+        answer = 'You attached ' + ', '.join(f'a {"picture" if p.get("kind") == "image" else "file"} ({p.get("name")})' for p in _pasted(a, 'text')) if _pasted(a, 'text') else ''
     elif v == 'no' and st.get('none'):
         answer = 'None of these'   # a pick between pictures (deck/choices.py)
     elif st.get('calls') and v == 'yes':
@@ -114,7 +124,7 @@ def is_plain_acceptance(st, a):
     """True when his answer asked for nothing: a plain yes / a pick / a typed answer, with no note,
     no marks on a picture, no row changes and no row left unlooked. Anything else is a request the
     next round must say what became of."""
-    v = a.get('v')
+    v = verb(a)
     if v not in ('yes', 'pick', 'picks', 'wrote'):
         return False
     if (a.get('note') or '').strip() or a.get('marks') or a.get('changes') or a.get('edits') or a.get('asks'):
@@ -123,7 +133,7 @@ def is_plain_acceptance(st, a):
         return False
     # WHY a typed answer is never "nothing asked" (Destin approved 2026-12-13: "Written answers are tracked like notes"; the Dec 3 audit found
     # a session silently dropped his typed vision, "filterable and sortable"): what he typed must get a "resolved" or "reopened" line next round.
-    if v == 'wrote' and (a.get('text') or '').strip():
+    if v == 'wrote' and ((a.get('text') or '').strip() or _pasted(a, 'text')):
         return False
     if tickable(st) and unlooked_rows(st, a):
         return False
@@ -419,8 +429,8 @@ def round_notes(rnd, step_ids):
     elif rnd.get('notesAttach'):
         out['general'] = pics
     for sid, a in rnd['answers'].items():
-        if isinstance(a, dict) and not real(a) and (a.get('note') or '').strip():
-            out[sid] = a['note'].strip()
+        if isinstance(a, dict) and not real(a) and ((a.get('note') or '').strip() or _pasted(a, 'note')):
+            out[sid] = (a.get('note') or '').strip() or pics
     return out
 
 

@@ -197,6 +197,19 @@ class HandsOff(Helpers):
         self.edit('new')
         self.assertEqual(self.errs(self.hands_off(matched='list')), [])
 
+    def test_a_mistyped_finished_picture_is_refused_by_name(self):
+        for kw in ({}, {'approved': 'D-1'}):
+            s = self.hands_off()
+            row = s['steps'][3]['calls'][0]
+            for k in ('picture', 'shows', 'visual'):
+                row.pop(k)
+            row.update(finished='typo.png', **kw)
+            with open(self.deck, 'w') as f:
+                json.dump(s, f)
+            code, said = self.cli('build', self.deck)
+            self.assertEqual(code, 1)
+            self.assertRegex(said, r'L-2/c: [^\n]*typo\.png')
+
     def test_work_with_nothing_to_see_needs_neither(self):
         self.assertEqual(self.errs(self.hands_off(pic=False)), [])
 

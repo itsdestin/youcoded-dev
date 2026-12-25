@@ -24,7 +24,7 @@ import threading
 import time
 
 from .decisions import copy_submit, record_session
-from .grows import settled_ids
+from .grows import settled_ids, verb
 from .live import has_live
 from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, listed_row_of_pic, row_states, tickable, workspace_root
 
@@ -309,7 +309,7 @@ def summary(spec, state):
                 lines.append(f'{st["id"]} comments' + extras(a, st))
             continue
         a = (state.get('answers') or {}).get(st['id']) or {}
-        v = a.get('v') or 'skip'
+        v = verb(a)
         counts[v] = counts.get(v, 0) + 1
         note = (a.get('note') or '').strip()
         # A choice step answers with the variant it picked ("P-19 pick B"); "no" there means none of them.
