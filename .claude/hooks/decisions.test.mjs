@@ -63,6 +63,13 @@ test('the chat is given the goal, the parts, everywhere and the current part, da
   }
 });
 
+test('the chat is told to have finished work checked decision by decision, by a brief that exists', (t) => {
+  const text = rig(t).start().out.additionalContext;
+  const brief = text.match(/Follow (\S+decision-checker\.md)/)?.[1];
+  assert.ok(brief && fs.existsSync(brief));
+  assert.match(text, /fresh helper on opus that did not make it/);
+});
+
 test('too much for one message: whole parts that fit, and the command for the rest', (t) => {
   const long = (id, n) => part(id, `Part ${id}`, 'current', 'w'.repeat(3900), n);
   const r = rig(t, `# K\nGoal: g.\n${long('a', 1)}${long('b', 2)}${long('c', 3)}`);

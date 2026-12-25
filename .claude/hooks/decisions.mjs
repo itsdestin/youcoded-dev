@@ -18,6 +18,7 @@ import { fileURLToPath } from 'node:url';
 
 const START_MAX = 9500;   // Claude Code cuts one hook's text at 10,000 characters
 const SCRIPT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'scripts', 'ui-review', 'review-cards.py');
+const CHECKER = path.resolve(path.dirname(SCRIPT), 'decision-checker.md');
 // His words and every page line but a heading are indented, so no page text can look like these two lines.
 const BEGIN = '[Decisions page: start | ', END = '[Decisions page: end]';
 const BLOCK = /\n*^\[Decisions page: start \| [^\n]*\n[\s\S]*?^\[Decisions page: end\]$/gm;
@@ -69,6 +70,10 @@ function startText(page) {
       `Decisions page for this chat, copied ${now()} from ${page.file}. If this chat holds several copies, the latest one wins.`,
       `What Destin decided. ${READ} Build to it. ` + 'To start a helper, put a line "Decisions: <part>[, <part>]" or "Decisions: none" in its prompt; the parts are then added for you. '
         + `Print any part before working on it: ${show(page.file)} <part>`,
+      'Before Destin sees finished work on these parts (a specification, deck, drawing or screen), start a fresh helper on opus that did not make it: '
+        + `"Follow ${CHECKER}", where the work is, and "Decisions: <every part it touches>". Give it no account of the work. `
+        + 'It must answer for every decision number. Have each contradicted or missing one fixed, then have the same helper check those again. '
+        + 'After two checks, tell Destin what is still wrong; never call the work finished without saying so. A lookup or a question needs no check.',
       `Answers of his not filed under a part yet: ${page.unfiled}.${page.unfiled ? ` Read them: ${show(page.file, 'unsorted')}` : ''}`,
       ...(left.length ? [`NOT in this message, for lack of room, though current: ${left.join(', ')}. Before working on one, print it: ${show(page.file)} <part>`] : []),
       '', head, ...given.map((p) => p.text),
