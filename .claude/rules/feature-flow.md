@@ -36,7 +36,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made in the app where it will live, with a fake backend. A fresh helper on `wording-editor.md` edits the words before he sees them. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if this is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
 5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
-6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
+6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
 **Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing; both step 3 helpers still run. Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. Name the route first. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
@@ -62,7 +62,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 **Guard:** `test_gate.py`.
 
 ## Records
-**Invariant:** `docs/**/*.answers.json` are tracked; older separate decks of a feature live in its `earlier-rounds/`. **Guard:** `test_grows.py`.
+**Invariant:** `docs/**/*.answers.json` are tracked; older decks live in `earlier-rounds/`. **Guard:** `test_grows.py`.
 
 ## The build stage
 **Invariant:** design → reviewer rounds in `docs/active/reviews/` (cap three) → tasks → build (`.claude/rules/performance.md`).
