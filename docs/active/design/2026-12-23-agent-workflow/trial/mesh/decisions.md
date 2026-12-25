@@ -63,7 +63,6 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved headline: Closing the host: the normal close menu, then quit at once, as long as every finished reply has already reached your other devices.
   Approved change: Closing shows today's close menu, where you set flags or mark chats complete. A chat you mark complete closes on every device. A chat you do not mark stays in the list on your other devices with a notice that its host disconnected and an offer to host it there.
   Approved notice: The app does not wait for a reply that is still running. That half-finished reply is dropped, and whichever device hosts the chat next carries on from the last finished reply.
-  Outdated: that only a chat marked complete closes on every device. Closing any chat now does (D1).
 - D76 | 2026-11-12 | mesh-sync.questions-9#Q-3 | pic: none
   Reaching our server or the super-host counts as sent. (picked)
   Question: When you quit the host and none of your other devices is on, what counts as safely sent?
@@ -607,7 +606,9 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   > Files for "[project name]" are stored only on your laptop. Enabling sync to access project files on this device.
   > after downloading, changes to the project's files will automatically sync across your devices.
   > Sensitive files like x, and rebuildable files like y, are not transfered between devices
-  Unsettled: 2026-12-11, mesh-sync.project-copy-3#T-2: "This chat's project folder is on Desktop, but is not stored on this device." The newer words answered for Projects only; a chat can open the window too. "Enabling" may be a typo for "Enable".
+  Settled: 2026-12-25, mesh-sync.simplify#L-22, ticked: Opened from Projects or a chat, one other device has the files. “Your laptop” is shown as the device’s own name.
+  Settled: 2026-12-25, mesh-sync.simplify#L-22, ticked: These slips of typing are fixed, nothing else. “after” → “After”; “transfered” → “transferred”; “Enabling sync to access” → “Enable sync to access”; straight quote marks → curly ones.
+  Settled: 2026-12-25, mesh-sync.simplify#L-22, ticked: x is “passwords and keys”; y is “installed packages”. Your two placeholders, filled with real examples. Change either.
 - D165 | 2026-12-10 | mesh-sync.project-copy#Q-4 | pic: none
   One card shows the space needed against the space free. (picked)
   Question: How should the confirmation show what is missing, why it is needed, and the space it takes against the space free?
@@ -806,7 +807,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved row match: It waits for your yes. This closes a gap the security check found.
 - D30 | 2026-12-06 | chat:design.md | pic: none
   No fingerprint, PIN or password to add or remove a device. (no exact words found)
-  Unsettled: 2026-12-05, mesh-sync.design-devices#B-6: he approved a screen where adding or removing needs the device's own unlock.
+  Settled: 2026-12-07, mesh-sync.review-devices#R-5, approved: The same number shows on both. You say yes with one tap on Add this device. No fingerprint, PIN or password step, as you decided.
+  Settled: 2026-12-07, mesh-sync.review-devices#R-8, approved: Remove, then one confirm. No lock step, as you decided.
 - D206 | 2026-11-14 | mesh-sync.questions-15#P-3 | pic: none
   Linux without a password safe: it refuses and explains. (picked)
   Question: On a Linux computer with no built-in password safe, should the feature refuse to turn on, or just warn?
@@ -880,7 +882,7 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved headline: Devices has its own row in Settings (computer)
   Approved change: New screen, built.
   Approved notice: You open Settings.
-  Unsettled: 2026-12-13, mesh-sync.design-2#S-6: "devices should become a "pair devices" row inside the backup and sync panel that opens this secondary page? idk"
+  Settled: 2026-12-23, mesh-sync.simplify#Q-62, his words, so its own row stands: "open youcoded, then Settings > Devices > Join."
 - D210 | 2026-12-07 | mesh-sync.review-devices#R-2 | pic: none
   This device first, then the others, then Add a device and Join.
   > change "your other devices" to "paired devices" and make the "join another set of devices" button look like an actual button
@@ -984,7 +986,8 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
 - D32 | 2026-12-22 | mesh-sync.simplify#Q-25 | pic: none
   Switch "Enable cloud caching", on to start. Its description:
   > Temporarily hold your encrypted messages on youcoded's server if any of your devices are offline, so they can catch up later. All content is deleted immediately upon confirmation of delivery to all devices.
-  Unsettled: 2026-12-22, mesh-sync.simplify#Q-15: "Enable cloud caching?" The question mark goes by his tick of 2026-12-25. The deck also says a message a device never collects is deleted after 30 days, not on delivery.
+  Settled: 2026-12-25, agent-workflow#L-decide/ask, ticked, so the title has no question mark: Yes-or-no popups may ask a question. Everything else is a statement. You wrote “Pair this device?” yourself. You also wrote “Enable cloud caching?” for a switch, which would become “Enable cloud caching”.
+  Unsettled: the deck also says a message a device never collects is deleted after 30 days, not on delivery.
 - D213 | 2026-12-22 | mesh-sync.simplify#L-4/hold | pic: none
   It counts for all your devices; press it on one. (ticked)
   Approved row hold: The server switch counts for all your devices
@@ -1201,7 +1204,7 @@ Goal: your devices act as one YouCoded, all showing every chat and project, with
   Approved option pro: Always findable, where the GitHub backup lives
   Approved option pro: Works on a device that is already paired
   Approved option con: A brand new device may not think to look there
-  Unsettled: 2026-11-14, mesh-sync.questions-14#U-14: he approved leaving the backup rebuild out of this build. Whether Drive and iCloud restore wait is not said.
+  Record: 2026-12-13, card 353, an agent's note and not his exact words: "Drive/iCloud restore can come later."
 - D257 | 2026-12-12 | mesh-sync.walkthrough-1#Q-2 | pic: images-walkthrough-1/q-status-pill.png
   The last upload shows as a tinted pill. (picked)
   Question: How should the GitHub backup show when it last uploaded?
