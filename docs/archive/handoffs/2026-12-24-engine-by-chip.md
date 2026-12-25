@@ -3,7 +3,7 @@ status: shipped
 ---
 # #338: our llama.cpp build on AMD Strix Halo (engine chosen by chip)
 
-Approved to build. **Not approved to merge or release.** (Earlier test workspace `338-own-engine` is retired.)
+Merged; not released yet. (Earlier test workspace `338-own-engine` is retired.)
 
 ## Where it is
 - App branch `session/338-engine-by-chip` (youcoded), head `c8712b297`, pushed. Draft PR https://github.com/itsdestin/youcoded/pull/898
