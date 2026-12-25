@@ -1730,3 +1730,11 @@ recurred — the repetition is the data.
 - A fresh workspace's first test copy re-downloads the Office add-on and Electron although other workspaces hold the same versions; two failed launches → card: #390. [about 5 min]
 - `cards.mjs stage` refuses #338 because it overlaps #388 and #389 → dropped: the tool is right that the three touch; its progress note carries the state.
 - deleted/merged: 13 lab copies of llama.cpp, our row-list change (an upstream one is faster).
+
+## 2026-12-25 — a 38-second resume that froze the app (session/resume-freeze: youcoded#899, merged into session/polish-campaign)
+- Destin's "some of this may already be underway" was right: the freeze fix I was about to ask him to approve had been built four days earlier under #377, on the Mesh branch → dropped: `cards.mjs index` was searched for "freez|slow|stall" and #377's title says "pauses". Search the symptom's cause (git, spawn) too, before a deck asks him to decide.
+- My first Stop fix had a test that passed without the fix (the write was refused for another reason), found only by removing the fix and rerunning → applied: every new Stop test in #899 was shown red first.
+- Two review rounds each found a Stop fault: one mine, one already there (a queued edit ran after Stop) → applied: fixed in #899; the last narrow gap → card: #393.
+- RECURRED (2026-12-24): the final check failed twice because a fresh install has no Electron and the Office editor start gives up at 30 s while it downloads; I blamed the add-on download first and told Destin so, then corrected it → card: #390. [about 40 min]
+- A workspace started from master and then moved onto an unmerged app branch keeps old packages: `fill-missing-deps.mjs` said "nothing missing" with vite a major version behind; `--fresh` fixed it → dropped: the flag exists and works. [about 10 min]
+- deleted/merged: the depth-limited search of a chat's whole folder.
