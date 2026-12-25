@@ -11,9 +11,9 @@ why: Destin: would it make sense to start using our own fork of llama.cpp in you
 work: session/338-youcoded-llama, session/338-own-engine, session/338-engine-by-chip
 ---
 Progress
-Done: Our engine tried in a test copy (long file 34 s to 20 s with Qwen4). Published as prerelease yc-strix-halo-1. App picks it on Strix Halo Linux and falls back to the standard engine: draft PR youcoded#898.
-Next: Real test of the published file and the fallback, guess-ahead and memory comparison, independent review, final checks, then Destin tries it. Biggest llama.cpp speed-up (mmid-rows) needs its tests rerun, then a walkthrough. All in docs/active/handoffs/2026-12-24-engine-by-chip.md on session/338-engine-by-chip.
-Blocked: The models drive dropped out on 2026-12-24 and needs replugging.
+Done: Our engine is in the app (youcoded#898, merged 2026-12-25, not released yet): Strix Halo on Linux gets yc-strix-halo-1, everyone else the standard one, silent fallback. Qwen4 writes 10-16% faster than b13146 and uses about 1 GB less graphics memory. First Vulkan submission posted by Destin 2026-12-25: https://github.com/ggml-org/llama.cpp/pull/35907. Start here: ~/local-ai-lab/README.md, Where things stand.
+Next: See llama.cpp #35907 through review. Then the next submission in the lab's queue, on Destin's word. Not built: moving our engine to newer llama.cpp automatically.
+Blocked: nothing (waiting on llama.cpp reviewers)
 
 Chats
 - 2026-12-25 session/338-engine-by-chip: chat started
