@@ -3896,7 +3896,7 @@
   {
    "id": "P-37",
    "stage": "design",
-   "page": "Missing folders, file names, status, and a stuck chat",
+   "page": "Missing folders, one status, and file names",
    "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet."
   },
   {
@@ -3982,9 +3982,9 @@
     {
      "id": "a",
      "label": "A: one label",
-     "picture": "images-r16/one-status-a.png",
+     "picture": "images-r16/one-status-a-notice.png",
      "shows": "proposed",
-     "summary": "Smaller notices sit inside the label’s box. Left: two made-up projects, each with its label pressed. Right: a phone.",
+     "summary": "A made-up project with only a small notice, its label pressed: it stays “Synced”, and the notice is inside. The question about Windows below shows a red one.",
      "pros": [
       "One answer to “is this synced?”."
      ],
@@ -4004,47 +4004,6 @@
      ],
      "cons": [
       "“Synced” and “Sync problem” can show together."
-     ]
-    }
-   ]
-  },
-  {
-   "id": "Q-78",
-   "words": true,
-   "visual": true,
-   "surface": "A chat running on another computer",
-   "path": "Open the chat while that computer is frozen or asleep",
-   "headline": "The other computer is on but not answering. Should “Continue here” appear?",
-   "today": "You are reading a chat that runs on your other computer. If that computer freezes, this stays on “Connecting to …” with no button. In a test it still counted as on after 7 minutes.",
-   "checked": "Paused one test copy and watched it from a second one for 7 minutes; read the take-over code.",
-   "problem": "You can wait forever. “Continue here” only appears when the computer counts as off.",
-   "proposal": "After about 40 seconds, add “Continue here” to the same line. It takes the chat without waiting for the other computer.",
-   "variants": [
-    {
-     "id": "a",
-     "label": "A: add the button",
-     "picture": "images-r16/noanswer-button.png",
-     "shows": "proposed",
-     "summary": "The same line with the button. Top: computer (middle cut out). Bottom: phone. The chat is a made-up example.",
-     "pros": [
-      "You can carry on working."
-     ],
-     "cons": [
-      "If the other computer was only slow, what it did meanwhile shows up later as a second version of the chat."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "b",
-     "label": "B: leave it as it is",
-     "picture": "images-r16/noanswer-today.png",
-     "shows": "today",
-     "summary": "No button. Top: computer (middle cut out). Bottom: phone.",
-     "pros": [
-      "The chat never splits into two versions."
-     ],
-     "cons": [
-      "You are stuck until that computer wakes up or is turned off."
      ]
     }
    ]
