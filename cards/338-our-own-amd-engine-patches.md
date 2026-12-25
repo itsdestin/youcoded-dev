@@ -12,7 +12,7 @@ work: session/338-youcoded-llama, session/338-own-engine, session/338-engine-by-
 ---
 Progress
 Done: Our engine is in the app (youcoded#898, merged 2026-12-25): Strix Halo on Linux gets yc-strix-halo-1, everyone else the standard one, silent fallback. Destin tried it and approved. Qwen4 writes 10-16% faster than b13146 and uses about 1 GB less graphics memory. Handoff: docs/archive/handoffs/2026-12-24-engine-by-chip.md.
-Next: Finish the mmid-rows speed tests, walk Destin through that llama.cpp submission, send only on his OK. Not built: re-applying our patches automatically when llama.cpp updates.
+Next: Destin reads the mmid-rows llama.cpp submission (measured on current llama.cpp: +17/+11/+6/+4% prompt reading) and says send or not. Not built: re-applying our patches automatically when llama.cpp updates.
 Blocked: 
 
 Chats
