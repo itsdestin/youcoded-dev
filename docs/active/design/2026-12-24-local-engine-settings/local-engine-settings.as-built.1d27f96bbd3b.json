@@ -1,0 +1,839 @@
+{
+ "title": "Local engine and model settings",
+ "key": "local-engine-settings",
+ "out": "local-engine-settings.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "How I understand this",
+   "intro": "Mark each one Holds or Fails. These are the facts the design will be built on.",
+   "stage": "understanding"
+  },
+  {
+   "id": "T-1",
+   "words": true,
+   "context": true,
+   "surface": "Settings, Local models",
+   "path": "Settings, Assistant settings, Local models",
+   "headline": "The two screens this replaces",
+   "calls": [
+    {
+     "id": "engine",
+     "call": "Engine settings, for every model",
+     "why": "Under Advanced on the engine card: two switches, a typed context length and the engine build.",
+     "picture": "pictures/today-engine.png",
+     "shows": "today"
+    },
+    {
+     "id": "model",
+     "call": "One model's settings",
+     "why": "Opened from a model's Settings button: context length, Keep loaded, graphics-chip layers and the Extra engine flags box.",
+     "picture": "pictures/today-model.png",
+     "shows": "today"
+    }
+   ]
+  },
+  {
+   "id": "S-1",
+   "words": true,
+   "surface": "Replies",
+   "path": "Every message sent to a local model",
+   "headline": "The app already sets reply length and thinking on every message, so an engine setting for those would do nothing.",
+   "changed": "With each message the app sends a maximum reply length (worked out from the model's memory size) and thinking on, off or a budget (from the effort choice in the chat's model picker). Whatever comes with the message wins over the engine's own setting.",
+   "notice": "I would leave both off this screen. Thinking stays where it is today, in the chat's model picker.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-2",
+   "words": true,
+   "surface": "Replies",
+   "path": "Every message sent to a local model",
+   "headline": "The app never sends temperature, top-k, top-p, min-p or repeat penalty, so those can be real per-model settings.",
+   "changed": "None of the five is sent with a message, so a value saved for a model is the value used. Today the only way to set one is typing it into Extra engine flags. I read this in the code; I have not yet watched it on a running engine and will prove it with a test before building on it.",
+   "notice": "Each could be a control on a model, starting at \"the model's own\" so nothing changes for anyone who never opens it.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-3",
+   "words": true,
+   "surface": "Engine and model settings",
+   "path": "Settings, Local models",
+   "headline": "A model's own setting wins over the all-models setting; a few settings can only be for all models.",
+   "changed": "Context length and most other settings can be set once for all models and overridden on one model. Guess-ahead on or off, context memory compression and chats at once are fixed when the engine starts, so they apply to every model alike.",
+   "notice": "Every setting would be marked All models or This model. A model's row left alone shows the value it inherits, so you can always see which one is in force.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-4",
+   "words": true,
+   "surface": "Saving a setting",
+   "path": "Any control on these screens",
+   "headline": "Nothing is saved until the real engine accepts it, and the controls only offer values it accepts.",
+   "changed": "Each control is a switch, a short list or a number inside limits, so a typing mistake cannot happen. Before saving, the app already test-runs the engine on the new settings and refuses the save if the engine rejects them; every new control goes through that same gate.",
+   "notice": "A bad value is refused on the spot with the engine's reason, instead of taking every local model down at the next start. A value the engine accepts but that then stops a model loading (usually too little memory) shows a plain notice on the model with an Undo button for the last change.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-5",
+   "words": true,
+   "surface": "Applying a change",
+   "path": "Any control on these screens",
+   "headline": "A change either reloads one model or restarts the whole engine, and it waits for the current reply first.",
+   "changed": "Per-model changes unload that model; it loads again on its next message (seconds to a minute). All-models changes made when the engine starts unload every local model. As today, neither interrupts a reply that is being written.",
+   "notice": "Each row would say \"Reloads this model\" or \"Restarts the engine\" before you touch it, and the screen shows \"Applies after the current reply\" while it waits.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-6",
+   "words": true,
+   "surface": "Phone",
+   "path": "Android app, Settings, Assistant settings",
+   "headline": "The phone problem is already fixed in the current code: a phone on its own no longer lists Local models.",
+   "changed": "The page is hidden when the Android app runs by itself. A phone or a browser that is managing a computer still shows it and can change that computer's settings. The work item still said this was waiting; I will correct it.",
+   "notice": "Nothing more to build for the phone itself. The new screens still need a phone-width layout, because a phone managing a computer opens them.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-2",
+   "page": "Where each setting goes",
+   "intro": "Tick a row that is right; use the pencil to move a setting up, down or out.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Engine and model settings",
+   "path": "Settings, Local models",
+   "headline": "Main control, Advanced, or left out",
+   "calls": [
+    {
+     "id": "ctx",
+     "call": "Context length: main control, for all models and per model",
+     "why": "You'd notice longer chats before the model forgets the start. Each step up costs memory: a 9 GB model at 128k needs about 16 GB more.",
+     "more": {
+      "today": "A typed number in both places (65536), with no hint of what it costs.",
+      "problem": "Nobody knows what 65536 means, or whether the next size up still fits this computer.",
+      "change": "A short list of sizes, each showing the memory it needs on this computer, stopping at what the model supports. A custom number stays possible under Advanced."
+     }
+    },
+    {
+     "id": "sleep",
+     "call": "Keep loaded and sleep time: main control",
+     "why": "You'd notice replies starting at once after a break. The cost is memory held while nothing is happening.",
+     "more": {
+      "today": "Keep loaded is a per-model switch. Sleep time is fixed at 15 minutes for every model.",
+      "problem": "Someone short on memory cannot choose 5 minutes; someone with plenty cannot choose an hour.",
+      "change": "One all-models choice, \"Put idle models to sleep after\" 5, 15, 30 or 60 minutes. Keep loaded stays per model and wins over it."
+     }
+    },
+    {
+     "id": "guess",
+     "call": "Guess-ahead on or off: main control, all models",
+     "why": "You'd notice faster replies, most when text repeats (editing a file). The words are exactly the same. Off is only for hunting a problem.",
+     "more": {
+      "today": "A switch called Speculative decoding, under Advanced.",
+      "problem": "The name means nothing to a normal person, and it is the biggest speed setting there is.",
+      "change": "Same switch, plain name, out of Advanced. Changing it restarts the engine."
+     }
+    },
+    {
+     "id": "guess-n",
+     "call": "How far to guess ahead: Advanced, per model",
+     "why": "You'd notice a speed change either way: further ahead can help code and hurt ordinary chat. No effect on memory or quality.",
+     "more": {
+      "today": "Fixed at 3. The open change that makes it 2 measured chat 49 to 60 and code 66 to 73 per second on one model, one computer.",
+      "problem": "The best value differs by model and nobody can try another without typing a flag.",
+      "change": "A choice of 1 to 4, shown only on models that carry their own guesser. The default assumes the change to 2 lands."
+     }
+    },
+    {
+     "id": "compress",
+     "call": "Compress context memory: Advanced, all models",
+     "why": "You'd notice a bigger model or longer chat fitting in memory. Long chats run somewhat slower, much slower on the optional AMD build.",
+     "more": {
+      "today": "A switch under Advanced, off unless turned on.",
+      "problem": "On the current engine it costs speed, so it is a last resort for fitting, not an everyday choice.",
+      "change": "Stays under Advanced, with the memory it saves on this computer shown beside it. Restarts the engine."
+     }
+    },
+    {
+     "id": "compress-v",
+     "call": "Compress the other half of context memory too: Advanced, guarded",
+     "why": "You'd notice roughly the same saving again. On a computer without the right graphics support, no model loads at all with it on.",
+     "more": {
+      "today": "Not offered. The app deliberately never turns it on because of that failure.",
+      "problem": "It is the strongest memory saver, and also the one setting here that can stop everything loading. Its speed effect on the current engine is not measured.",
+      "change": "The compression control becomes Off, Half or Both. Both can be chosen only after the app has test-loaded a model with it on this computer; otherwise it is greyed with the reason.",
+      "alternatives": "Leave it out entirely until it is measured."
+     }
+    },
+    {
+     "id": "layers",
+     "call": "Layers on the graphics chip: Advanced, per model",
+     "why": "You'd notice a too-big model running at all (slower), or room left for a second model. Auto is right nearly always.",
+     "more": {
+      "today": "A list under Advanced in the model's settings: Auto, a few fixed numbers, All.",
+      "change": "Stays where it is. The list would show the model's real layer count instead of fixed numbers."
+     }
+    },
+    {
+     "id": "moe",
+     "call": "Keep expert layers on the processor: Advanced, per model, only on models built that way",
+     "why": "You'd notice a model too big for the graphics chip fitting, with replies clearly slower.",
+     "more": {
+      "today": "Not offered; reachable only by typing a flag.",
+      "change": "A switch shown only on mixture-of-experts models (the app can tell from the file). Hidden everywhere else."
+     }
+    },
+    {
+     "id": "chunk",
+     "call": "Prompt chunk size: Advanced, all models",
+     "why": "You'd notice long messages read 4 to 8% sooner at the middle size, for about 0.8 GB more memory. The largest size helped one model and slowed another.",
+     "more": {
+      "today": "Fixed at the engine's own size (512). Measured on one computer only.",
+      "problem": "Whether bigger is better depends on the machine, which is exactly what a person would want to try.",
+      "change": "A choice of three sizes with the extra memory beside each. The default does not change here; that is its own work item."
+     }
+    },
+    {
+     "id": "flash",
+     "call": "Flash attention: left out",
+     "why": "The engine already turns it on wherever it works. Off only makes everything slower and breaks memory compression.",
+     "more": {
+      "today": "Automatic, no control.",
+      "change": "Nothing. Still reachable through Extra engine flags if that box stays."
+     }
+    },
+    {
+     "id": "threads",
+     "call": "Processor threads: Advanced, all models",
+     "why": "You'd notice a difference only when a model runs partly or fully on the processor. A wrong number slows everything.",
+     "more": {
+      "today": "Automatic, no control.",
+      "change": "Auto, or a number up to this computer's core count."
+     }
+    },
+    {
+     "id": "parallel",
+     "call": "Chats at once: Advanced, all models",
+     "why": "You'd notice more open chats keeping their place instead of re-reading. They share one memory pool, so more chats means each fits less.",
+     "more": {
+      "today": "Fixed at four, no control.",
+      "change": "A choice of 1 to 8. Restarts the engine."
+     }
+    },
+    {
+     "id": "cache",
+     "call": "Prompt cache size: left out",
+     "why": "The app keeps each chat's place in the model's own memory instead of using this cache, so changing it would do almost nothing.",
+     "more": {
+      "today": "Not offered, and effectively unused by how the app runs the engine.",
+      "change": "Nothing."
+     }
+    },
+    {
+     "id": "device",
+     "call": "Which graphics chip: Advanced, all models, only with two or more chips",
+     "why": "You'd notice models running on the stronger chip. On a one-chip computer there is nothing to choose, so the row is not shown.",
+     "more": {
+      "today": "The engine uses its first chip; no control.",
+      "change": "A list of the chips this computer has, by name. Restarts the engine."
+     }
+    },
+    {
+     "id": "temp",
+     "call": "Temperature: Advanced, per model, in a Replies group",
+     "why": "You'd notice steadier, more repeatable replies when lower; more varied ones, with more slips in code, when higher.",
+     "more": {
+      "today": "The model's own value, changeable only by typing a flag.",
+      "change": "A slider with a \"Model's own\" resting position. Reloads the model."
+     }
+    },
+    {
+     "id": "samplers",
+     "call": "Top-k, top-p, min-p, repeat penalty: Advanced, per model, in the same Replies group",
+     "why": "You'd notice subtler shifts in word choice and repetition. Poor values make replies odd or loop; speed and memory are untouched.",
+     "more": {
+      "today": "The model's own values, changeable only by typing flags.",
+      "change": "Four number boxes inside limits, each starting at \"Model's own\", each with one line saying what it does."
+     }
+    },
+    {
+     "id": "max-reply",
+     "call": "Maximum reply length: left out",
+     "why": "The app sets it on every message from the model's memory size, so an engine setting would be ignored.",
+     "more": {
+      "today": "Worked out by the app: half the context, 32,000 at most.",
+      "change": "Nothing here. Letting people change the app's own limit would be separate work."
+     }
+    },
+    {
+     "id": "thinking",
+     "call": "Thinking on or off and its budget: left out here",
+     "why": "It is already chosen per chat in the model picker, and that choice is sent with every message.",
+     "more": {
+      "today": "The effort choice in the chat's model picker.",
+      "change": "Nothing here; a second control would disagree with the first."
+     }
+    }
+   ],
+   "resolved": "Both rows stay under Advanced. How each starting value is picked today, and where it looks wrong for some computers, is now its own list on the Design pages."
+  },
+  {
+   "id": "P-3",
+   "page": "Scope and rules",
+   "intro": "Four decisions that set how much gets built. The last box is optional.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "One model's settings",
+   "path": "Settings, Local models, a model's Settings, Advanced",
+   "headline": "What happens to the Extra engine flags box?",
+   "today": "A text box takes anything the engine accepts on its command line. The engine checks it before it is saved.",
+   "checked": "Read in the model settings screen and the save check, 24 December.",
+   "problem": "It is the raw typing you want people spared, but it is also the only way to reach the engine's two hundred other options.",
+   "proposal": "Keep it as the last row of Advanced. Anything typed there that now has a real control is moved into that control.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep, last row",
+     "recommended": true,
+     "pros": [
+      "Power users lose nothing; a brand-new engine option works the day it appears."
+     ],
+     "cons": [
+      "One row of jargon remains at the bottom of Advanced."
+     ]
+    },
+    {
+     "id": "remove",
+     "label": "Remove it",
+     "pros": [
+      "Every setting on the screen is plain and guarded."
+     ],
+     "cons": [
+      "Flags people already typed stop applying, and anything without a control becomes unreachable."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Speed",
+   "path": "Settings, Local models",
+   "headline": "How should someone compare speed before and after a change?",
+   "today": "The engine card shows reading and writing speed of the last reply from whichever model answered, forgotten when the app closes. The status bar shows the last turn's writing speed.",
+   "checked": "Read in the engine card and status bar code, 24 December.",
+   "problem": "Two real replies are never the same length or kind, so their speeds do not tell you whether a setting helped.",
+   "proposal": "A Test speed button on a model runs the same short task every time and keeps the result, so the screen can show before and after side by side.",
+   "options": [
+    {
+     "id": "test",
+     "label": "Test speed button",
+     "recommended": true,
+     "pros": [
+      "Same task each time, so before and after can be compared fairly.",
+      "Shows reading speed, writing speed and memory used, kept per model."
+     ],
+     "cons": [
+      "Takes about a minute, loads the model and keeps the computer busy meanwhile.",
+      "Numbers wobble if other programs are working at the same time."
+     ]
+    },
+    {
+     "id": "remember",
+     "label": "Remember real replies",
+     "pros": [
+      "No waiting: each model's recent reply speeds are simply kept and shown."
+     ],
+     "cons": [
+      "Replies differ, so the comparison is rough and can mislead."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Not now",
+     "pros": [
+      "Smallest build."
+     ],
+     "cons": [
+      "People change settings blind."
+     ]
+    }
+   ],
+   "resolved": "Building the Test speed button; a drawing of it is on the Design pages. The fuller testing space is filed as its own work item, number 391."
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Presets",
+   "path": "Settings, Local models",
+   "headline": "Should there be saved presets such as Fastest, Least memory and Longest chats?",
+   "today": "Measurements exist mainly from one computer (the Strix Halo laptop) and a few from one NVIDIA card. Nothing from a Mac, a Windows AMD machine or a processor-only one.",
+   "checked": "Read in the engine notes and the speed lab's summary, 24 December.",
+   "problem": "A preset tuned on one machine would promise \"fastest\" to people it may slow down.",
+   "proposal": "Ship the controls and the speed test first, with no presets. Add presets once wider testing has numbers behind them.",
+   "options": [
+    {
+     "id": "later",
+     "label": "No presets yet",
+     "recommended": true,
+     "pros": [
+      "Nothing is promised that has not been measured."
+     ],
+     "cons": [
+      "People pick settings one at a time until the testing is done."
+     ]
+    },
+    {
+     "id": "own",
+     "label": "Measured on device",
+     "pros": [
+      "The app tries a few combinations with the speed test and offers the winners, so each preset is true for this computer."
+     ],
+     "cons": [
+      "Several minutes of testing per model, and a much larger build that needs the speed test first."
+     ]
+    },
+    {
+     "id": "fixed",
+     "label": "Fixed presets now",
+     "pros": [
+      "One press for a normal person."
+     ],
+     "cons": [
+      "Backed by one computer's numbers; wrong for many others."
+     ]
+    }
+   ],
+   "resolved": "No presets. Each setting's starting value is checked and listed for you on the Design pages instead."
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Phone or browser managing a computer",
+   "path": "Android app or remote browser, Settings, Local models",
+   "headline": "May a phone that is managing a computer change that computer's engine settings?",
+   "today": "It can change every engine and model setting except model folders. Nothing on the page says the settings belong to the computer.",
+   "checked": "Read in the settings channels and the page filter, 24 December.",
+   "problem": "More settings that restart the engine means more ways to disturb the computer from another room without realising whose settings they are.",
+   "proposal": "Keep it allowed, and head the page with the computer's name so it is clear what is being changed.",
+   "options": [
+    {
+     "id": "allow",
+     "label": "Allow, name computer",
+     "recommended": true,
+     "pros": [
+      "You can tune the computer from the sofa, and the page says which machine it is."
+     ],
+     "cons": [
+      "A restart from the phone unloads models someone at the computer was about to use."
+     ]
+    },
+    {
+     "id": "view",
+     "label": "View only",
+     "pros": [
+      "The computer's engine can only be changed at the computer."
+     ],
+     "cons": [
+      "Takes away something a phone can do today."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Engine and model settings",
+   "path": "Settings, Local models",
+   "headline": "Optional: how do you picture these screens?",
+   "today": "Engine settings fold open inside the engine card; a model's settings open in a small window from its Settings button.",
+   "checked": "Seen in today's screenshots, 24 December.",
+   "problem": "Twenty settings will not fit either place as it is.",
+   "proposal": "Next I draw two to four layouts for you to pick from. Anything you write here steers them; leave it empty to see my drawings cold.",
+   "answer": "words",
+   "prompt": "For example: one page with tabs, a side-by-side all-models and this-model view, anything you have seen elsewhere and liked",
+   "resolved": "Drew the layouts without steering."
+  },
+  {
+   "id": "P-4",
+   "page": "Settings for every model",
+   "intro": "Rough builds in the real app with practice values. Judge where things sit, not the wording.",
+   "stage": "design"
+  },
+  {
+   "id": "D-1",
+   "words": true,
+   "surface": "Settings for every model",
+   "path": "Settings, Local models, the engine card",
+   "headline": "Where should the settings for every model live?",
+   "today": "They fold open inside the engine card: two switches, a typed number and the engine build.",
+   "checked": "Seen in today's screenshot of the engine card, 24 December.",
+   "problem": "Eight settings in the card push the list of your models far down the page, and nothing says these apply to every model.",
+   "proposal": "Give them a window of their own, opened by a Settings button on the engine card, the same way a model's settings open.",
+   "variants": [
+    {
+     "id": "window",
+     "label": "Own window",
+     "summary": "A Settings button on the engine card opens a window headed Every model.",
+     "picture": "pictures/engine-settings.png",
+     "shows": "proposed",
+     "pros": [
+      "The Local models page stays short; your models are still in view.",
+      "Works the same way as a model's settings, so there is one habit to learn."
+     ],
+     "cons": [
+      "One more press to reach the three everyday settings."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "card",
+     "label": "Inside the card",
+     "summary": "The three everyday settings always show in the engine card; the rest fold open under Advanced.",
+     "picture": "pictures/engine-card.png",
+     "shows": "proposed",
+     "pros": [
+      "Context length, sleep time and Guess ahead are visible without a press."
+     ],
+     "cons": [
+      "With Advanced open the card is taller than the window, and the models list is pushed below it."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Settings rows with a switch or list (Settings, Sound)",
+     "The fold-open Advanced row (today's engine card)",
+     "The tab row (Help, Submit a ticket)",
+     "The notice box with its buttons (engine restart notice)",
+     "The slider (Settings, Sound volume)",
+     "The small status pill (engine Running / Stopped)",
+     "The settings window (today's Model settings)"
+    ],
+    "new": [
+     "The small reset arrow",
+     "The before and after speed table"
+    ],
+    "note": "Every control is one the app already has; only the reset arrow and the speed table are drawn new."
+   }
+  },
+  {
+   "id": "P-5",
+   "page": "One model's settings",
+   "intro": "The same settings in three arrangements. Tabs fit without scrolling; the other two scroll.",
+   "stage": "design"
+  },
+  {
+   "id": "D-2",
+   "words": true,
+   "surface": "One model's settings",
+   "path": "Settings, Local models, a model's Settings button",
+   "headline": "How should one model's settings be arranged?",
+   "today": "A small window with two settings and an Advanced fold holding two more.",
+   "checked": "Seen in today's screenshot of Model settings, 24 December.",
+   "problem": "A model now has about twelve settings. In one list they run well past the bottom of the window.",
+   "proposal": "Four tabs: Basics, Speed, Memory and Replies. Each tab fits the window without scrolling, on a computer and on a phone.",
+   "variants": [
+    {
+     "id": "tabs",
+     "label": "Four tabs",
+     "summary": "Basics, Speed, Memory, Replies. Basics opens first.",
+     "picture": "pictures/model-tabs.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing scrolls; the first view is two plain settings.",
+      "Fits a phone as it is."
+     ],
+     "cons": [
+      "A change made on another tab is out of sight until you open that tab."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fold",
+     "label": "Advanced fold",
+     "summary": "Everyday settings and Test speed on top; everything else under one Advanced fold, in groups.",
+     "picture": "pictures/model-fold.png",
+     "shows": "proposed",
+     "pros": [
+      "Closest to today; one press shows every advanced setting together."
+     ],
+     "cons": [
+      "Opened, it is a long scroll: Replies starts below the bottom of the window."
+     ]
+    },
+    {
+     "id": "groups",
+     "label": "All in groups",
+     "summary": "No fold and no tabs: every setting on one page under Speed, Memory and Replies headings.",
+     "picture": "pictures/model-groups.png",
+     "shows": "proposed",
+     "pros": [
+      "Everything is visible by scrolling; nothing is hidden."
+     ],
+     "cons": [
+      "The longest scroll, and a first-time user meets temperature and layers straight away."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-6",
+   "page": "Changing a setting",
+   "intro": "How a changed setting is marked, and when a change takes effect.",
+   "stage": "design"
+  },
+  {
+   "id": "D-3",
+   "words": true,
+   "surface": "A changed setting",
+   "path": "Any setting on these screens",
+   "headline": "How should a setting you have changed be marked?",
+   "today": "Nothing marks a changed setting, and the only way back to a default is remembering what it was.",
+   "checked": "Read in both settings screens, 24 December.",
+   "problem": "After trying a few things you cannot tell what you changed, or what it was before.",
+   "proposal": "A Changed pill beside the name, the default written in the row, and a Reset button in words. Reset all to defaults sits at the bottom either way.",
+   "variants": [
+    {
+     "id": "pill",
+     "label": "Pill and Reset",
+     "summary": "A Changed pill, the default spelled out, and a Reset button.",
+     "picture": "pictures/model-mark-pill.png",
+     "shows": "proposed",
+     "pros": [
+      "Says in words what changed, what the default is and how to go back."
+     ],
+     "cons": [
+      "A changed row is one line taller and busier."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "dot",
+     "label": "Dot and arrow",
+     "summary": "A small dot before the name and a round arrow that resets it.",
+     "picture": "pictures/model-mark-dot.png",
+     "shows": "proposed",
+     "pros": [
+      "Quiet; the row keeps its size."
+     ],
+     "cons": [
+      "The arrow's meaning has to be guessed or hovered, and the default is not shown."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "D-4",
+   "words": true,
+   "surface": "Applying a change",
+   "path": "Any setting on these screens",
+   "headline": "How should the Apply line behave?",
+   "today": "Every change saves the moment you make it. A model change reloads that model; an engine change restarts the engine and unloads every model.",
+   "checked": "Read in the settings code and the engine notes, 24 December.",
+   "problem": "The first drawing put Apply in a blue notice box at the end of the list. It looked like a warning, scrolled out of view in the long grouped layout, and matched nothing else in the app.",
+   "proposal": "Apply and Discard sit on the window's bottom line, always in view, the way Close session and Submit a ticket place their buttons. The sentence about what will reload appears above them once something changed. Drawn in the layout you picked.",
+   "variants": [
+    {
+     "id": "pinned",
+     "label": "Always there",
+     "summary": "The bottom line is always shown. Apply and Discard are greyed until you change something; Reset all to defaults sits at its left. Shown with three changes waiting.",
+     "picture": "pictures/final-model-pinned.png",
+     "shows": "proposed",
+     "recommended": true,
+     "pros": [
+      "Nothing jumps when you make your first change.",
+      "You can see from the start that changes need Apply, and Reset all is always one press away."
+     ],
+     "cons": [
+      "Takes a strip of the window even when nothing has changed, which is felt most on a phone."
+     ]
+    },
+    {
+     "id": "appears",
+     "label": "Only after a change",
+     "summary": "No bottom line until you change something; then the same line with Apply and Discard appears. Reset all becomes a last row in the list. Shown before any change.",
+     "picture": "pictures/final-model-appears-idle.png",
+     "shows": "proposed",
+     "pros": [
+      "More room for settings while you are only looking."
+     ],
+     "cons": [
+      "The list shifts when the line appears, and nothing tells you beforehand that changes wait for Apply.",
+      "Reset all is at the far end of a long scroll."
+     ]
+    }
+   ],
+   "reopened": "You picked the Apply bar and said its look felt inconsistent and poorly designed. The blue notice box is redrawn as the window's own bottom line."
+  },
+  {
+   "id": "P-7",
+   "page": "Everything else you would notice",
+   "intro": "Tick a row that is right; use the pencil to change it. Starting values first, then the remaining screens.",
+   "stage": "design"
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Starting values",
+   "path": "Every setting on these screens",
+   "headline": "What each setting starts at, and how that is chosen",
+   "calls": [
+    {
+     "id": "d-ctx",
+     "call": "Context length starts at 64k on every computer",
+     "why": "The app sets it, the same for a small laptop and a large desktop. I would make the starting value depend on this computer's memory.",
+     "more": {
+      "today": "64k for everyone, chosen for chat length, not for the computer. The engine will not shrink a length the app has set.",
+      "problem": "On a computer short of graphics memory, 64k pushes part of the model onto the processor and replies slow down a lot.",
+      "change": "The app picks the largest length that keeps the default model fully on the graphics chip, marks it Recommended in the list, and never changes a value you chose.",
+      "cons": [
+       "The cut-off points need measuring on low-memory machines before this ships; until then it stays 64k."
+      ]
+     }
+    },
+    {
+     "id": "d-threads",
+     "call": "Processor threads start at Auto, which the engine works out per computer",
+     "why": "On Linux and Mac it uses the full-speed cores. On Windows it also counts the slow cores, which the engine's own notes say hurts.",
+     "more": {
+      "today": "The engine counts cores when it starts; the app sends nothing. Read in the engine's code; not measured by us on any computer.",
+      "problem": "Windows computers with slow cores probably get too many threads, and some newer Intel chips on Linux probably too few. It only matters when a model runs partly on the processor.",
+      "change": "Keep Auto as the start. Measure on a Windows and an Intel machine first; if confirmed, the app sets the full-speed core count itself. Filed with the testing work rather than guessed now.",
+      "affects": "Models too big for the graphics chip. Models that fit are untouched."
+     }
+    },
+    {
+     "id": "d-replies",
+     "call": "Reply settings start at the model maker's values only for some models",
+     "why": "The engine reads them from the model file when the file carries them. The smaller Qwen models and GPT-OSS carry none and run on generic values.",
+     "more": {
+      "today": "Of the eleven models in the app's list, six carry the maker's temperature and top-k (larger Qwen models, Gemma). Five get the engine's generic 0.8 and 40. Min-p and repeat penalty are generic for all. Read from the files' headers on 25 December.",
+      "problem": "Starting at 'the model's own' would be untrue for five models, and their replies may be less steady than the maker intended.",
+      "change": "The app's model list carries the maker's published values for models whose file lacks them, and each row shows where its starting value came from. I must check each maker's page first.",
+      "cons": [
+       "Replies from those five models would read a little differently after the update, with no setting touched."
+      ]
+     }
+    },
+    {
+     "id": "d-guess",
+     "call": "Guess ahead starts on; how far starts at 2 once the open change lands",
+     "why": "On is faster with the same words. The distance is 3 today; 2 measured faster for chat and code on the one model and computer tested.",
+     "more": {
+      "today": "On, distance 3. The change to 2 is open and not merged.",
+      "change": "Nothing beyond that change. The per-model control lets other models be tried."
+     }
+    },
+    {
+     "id": "d-rest",
+     "call": "Sleep 15 minutes, four chats at once, standard chunk size, compression off, layers on Auto",
+     "why": "These stay as they are. Each is either the engine's own choice fitted to the computer, or a value with no measurement yet that would justify moving it.",
+     "more": {
+      "today": "Layers are fitted to free graphics memory with a 1 GB margin. Four chats share one context pool on every computer. A larger chunk size is being tested as its own work item. Compression is slower on the current engine.",
+      "change": "No change to any of the five."
+     }
+    }
+   ]
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Engine and model settings",
+   "path": "Settings, Local models",
+   "headline": "The remaining screens",
+   "calls": [
+    {
+     "id": "s-phone",
+     "call": "On a phone, wide controls drop under their words and the header names the computer",
+     "why": "A phone managing a computer sees which machine it is changing, and nothing runs off the side.",
+     "visual": true,
+     "picture": "pictures/final-model-phone.png",
+     "shows": "proposed",
+     "more": {
+      "today": "The window has no phone layout and never says whose settings these are.",
+      "change": "Sliders and wide lists move under the description on a narrow screen. The header reads the model, then 'on' and the computer's name. In the grouped layout a phone scrolls through about five screens of settings; the Apply line stays at the bottom."
+     }
+    },
+    {
+     "id": "s-failed",
+     "call": "A model that stops loading after a change says which change, quotes the engine, and offers Undo",
+     "why": "You see what you did and what the engine said, and one press puts it back.",
+     "visual": true,
+     "picture": "pictures/model-failed.png",
+     "shows": "proposed",
+     "more": {
+      "today": "A red box quotes the engine's message with no button and no mention of what you changed.",
+      "change": "The box names the last change to that model and has Undo the change. With no recent change it shows the message alone and invents no cause."
+     }
+    },
+    {
+     "id": "s-speed",
+     "call": "Test speed sits in a model's settings and keeps the result from before your last change",
+     "why": "The same short task each time, so the two lines can be compared: reading speed, writing speed and memory.",
+     "visual": true,
+     "picture": "pictures/model-speed.png",
+     "shows": "proposed",
+     "more": {
+      "today": "Only the last real reply's speed is shown, on the engine card.",
+      "change": "A Run test button; about a minute; loads the model and keeps the computer busy. The numbers here are practice values.",
+      "cons": [
+       "Results wobble if other programs are working during the test."
+      ]
+     }
+    },
+    {
+     "id": "s-inherit",
+     "call": "A model setting left alone says it is following the setting for every model, with the value",
+     "why": "You can always see which value is in force and where it comes from.",
+     "visual": true,
+     "picture": "pictures/model-tabs.png",
+     "shows": "proposed",
+     "more": {
+      "today": "The box is blank with the hint 'Same as engine'; the value in force is not shown.",
+      "change": "The list's first choice reads 'Same as every model' with the current value beside it."
+     }
+    },
+    {
+     "id": "s-engine",
+     "call": "The window for every model uses the same dot, reset arrow and bottom line",
+     "why": "Both windows work the same way; only the sentence differs, because here Apply restarts the engine and unloads every model.",
+     "visual": true,
+     "picture": "pictures/final-engine.png",
+     "shows": "proposed",
+     "more": {
+      "today": "These settings sit inside the engine card and save at once.",
+      "change": "Opened by a Settings button on the engine card. Everyday settings first, the rest under Advanced. The bottom line shown is the 'always there' kind; it follows your pick on the Apply line."
+     }
+    },
+    {
+     "id": "s-close",
+     "call": "Closing a window with changes waiting asks: Apply, Discard or Keep editing",
+     "why": "A change you forgot to apply is never lost silently and never applied behind your back.",
+     "more": {
+      "today": "Nothing to ask, because every change saves at once.",
+      "change": "The same three-button question the app already shows when you close a file with unsaved changes. With nothing waiting the window just closes.",
+      "cons": [
+       "One extra press when you close without applying."
+      ]
+     }
+    }
+   ],
+   "reopened": "You ticked all four. The phone picture is retaken in the grouped layout you picked, and two rows are added for the every-model window and for closing with changes waiting."
+  }
+ ]
+}

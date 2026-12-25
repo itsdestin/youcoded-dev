@@ -1,122 +1,24 @@
 {
  "deck": "local-engine-settings",
- "started": "2026-12-25T07:29:38.554Z",
- "submitted": "2026-12-25T07:39:58Z",
- "cur": 2,
+ "started": "2026-12-25T09:12:00.825Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "S-1": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "S-2": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "S-3": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "S-4": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "S-5": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "S-6": {
-   "v": "yes",
-   "t": 1798183821221,
-   "seconds": 6,
-   "theme": "youcoded"
-  },
-  "T-1": {
-   "v": "skip",
-   "seconds": 6,
-   "theme": "youcoded",
-   "t": 1798183821221
-  },
-  "L-1": {
+  "L-3": {
    "ok": {
-    "ctx": true,
-    "sleep": true,
-    "guess": true,
-    "guess-n": true,
-    "compress": true,
-    "compress-v": true,
-    "layers": true,
-    "moe": true,
-    "chunk": true,
-    "flash": true,
-    "parallel": true,
-    "cache": true,
-    "device": true,
-    "temp": true,
-    "max-reply": true,
-    "thinking": true
+    "s-failed": true,
+    "s-speed": true,
+    "s-inherit": true
    },
-   "t": 1798184093967,
-   "changes": {
-    "threads": "we should also figure out how this default is picked and ensure we're always choosing the best default settings for each device",
-    "samplers": "and we should ensure either we or llama.cpp are pciking the best possible defaults for each device"
-   },
-   "v": "other",
-   "seconds": 273,
-   "theme": "youcoded"
-  },
-  "Q-1": {
-   "v": "pick",
-   "pick": "keep",
-   "t": 1798184397101,
-   "seconds": 61,
-   "theme": "youcoded"
-  },
-  "Q-2": {
-   "v": "other",
-   "t": 1798184397101,
-   "note": "and maybe we add a follow-up card for a more robust benchmarking/experimentation environment inside youcoded, possible as a page",
-   "seconds": 61,
-   "theme": "youcoded"
-  },
-  "Q-3": {
-   "v": "pick",
-   "pick": "later",
-   "t": 1798184397101,
-   "note": "just smart defaults that most users, developers, hobbyists, etc would find acceptable and well-considered",
-   "seconds": 61,
-   "theme": "youcoded"
-  },
-  "Q-4": {
-   "v": "pick",
-   "pick": "allow",
-   "t": 1798184397101,
-   "seconds": 61,
-   "theme": "youcoded"
-  },
-  "Q-5": {
-   "v": "wrote",
-   "text": "not specifically.",
-   "t": 1798184397101,
-   "seconds": 61,
-   "theme": "youcoded"
+   "t": 1798189920851
   }
  },
  "built": {
-  "at": "2026-12-25T01:53:59Z",
+  "at": "2026-12-25T09:12:00Z",
   "branch": "session/388-local-engine-settings",
-  "commit": "6e58fc44ab18c4ac8f1f9f8538585c4ea77647c0",
-  "spec_sha256": "46096d935617b7c9be9f313fbe4b9e907a4af402126401f2707326e2ff61e957",
-  "spec_dirty": false,
+  "commit": "41fd260afaedc3b1e8fa64abc1687796d9c3b954",
+  "spec_sha256": "1d27f96bbd3bcb3549a8e2904a0d2a26123f3b3284ab4b45e1d88df082460e3c",
+  "spec_dirty": true,
   "ids": [
    "T-1",
    "S-1",
@@ -130,7 +32,20 @@
    "Q-2",
    "Q-3",
    "Q-4",
-   "Q-5"
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "L-2",
+   "L-3"
+  ]
+ },
+ "carried": {
+  "L-3": [
+   "s-failed",
+   "s-speed",
+   "s-inherit"
   ]
  }
 }
