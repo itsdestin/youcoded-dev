@@ -87,7 +87,7 @@ jobs:
       # does not silently skip them.
       - name: Test the workspace hooks
         if: ${{ !cancelled() }}
-        run: node --test .claude/hooks/context-inject.test.mjs .claude/hooks/glob-guard.test.mjs .claude/hooks/cards-edit-check.test.mjs
+        run: node --test .claude/hooks/context-inject.test.mjs .claude/hooks/glob-guard.test.mjs .claude/hooks/cards-edit-check.test.mjs .claude/hooks/decisions.test.mjs
 
       # Card #19 (g) backstop: the pre-commit hook refuses merge-conflict markers, but hooks only
       # exist on clones where setup.sh was re-run (and --no-verify skips them). This scans every

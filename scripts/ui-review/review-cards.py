@@ -19,7 +19,7 @@
   python3 scripts/ui-review/review-cards.py record <spec.json> ['<pasted summary>' | < file]
         the page's copy box, pasted back, becomes the submitted answers file — for a deck he answered as a
         plain file (no server to submit to); newlines optional, a chat paste flattens them
-  python3 scripts/ui-review/review-cards.py decisions start|show|part|file|chat|rest <spec.json> ...
+  python3 scripts/ui-review/review-cards.py decisions start|use|show|part|file|chat|rest <spec.json> ...
         the feature's page of what he decided, in his exact words (deck/decisions.py; AUTHORING.md "The decisions page"):
         a submitted deck copies his answers onto it, and the next build waits until each is filed and his chat messages are looked at
   python3 scripts/ui-review/review-cards.py contract-check <feature>.contract.json

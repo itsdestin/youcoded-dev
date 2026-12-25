@@ -235,9 +235,14 @@ One deck per feature (`templates/growing.json`, code `deck/grows.py`). `"grows":
 | Make the page | `start <deck> "<feature>" "<goal, one sentence>"` |
 | Add, rename or move on a part | `part <deck> <id> --name "<plain name>" --state planned\|current\|built` |
 | Read what an agent is given | `show <deck> [part ...]` (`show <deck> unsorted` for what is not filed) |
+| Tie this chat to the page, or untie it | `use <deck>`, `use --none` (building or serving the deck also ties it) |
 | File an answer | `file <deck> D12 <part> new`, or `... <part> replaces D4 --why "<one line>"`; several at once as `D12,D14`; some rows of a ticked list as `D12/row+row` |
 | Go through his chat messages | `chat <deck>`, then `file <deck> chat:<id> <part> new [--about "<topic>"] [--text "<exact piece>"]`, then `rest <deck> --through <last id you read>` for the ones that decide nothing |
 | Two decisions clash and it is unclear which wins | `file <deck> D12 <part> clash D4 --why "..."`, and a question on the deck with `"settles": ["D12"]`; then file his answer as `replaces D4` (or `D12`), or `settles D12` when both stand |
+
+`chat` also lists what he answered in a pop-up, one line a question (`chat:<id>/2` is the second), and what he said while refusing a step.
+
+**A tied chat is given the page by `.claude/hooks/decisions.mjs`:** at start and after every memory reset the goal, the parts, `everywhere` and the current parts that fit. Its helpers are given parts by a line of its own in their prompt, `Decisions: <part>[, <part>]` or `Decisions: none`; without it they are refused. The same line in a follow-up message to a helper's agent id adds the parts; a follow-up without it is sent as it is. A workflow script says `// Decisions: <part>` and puts `${args.decisions}` in its prompts.
 
 **On Submit** each answer lands under `unsorted`; answering a topic again moves the earlier answer to the history (for a list, only the rows he looked at this time). **The next build is refused** while anything is unsorted, a chat message has not been looked at, or a clash has no question; `serve --no-build` never is. A part holds at most 6,000 characters and `everywhere` (given with every part) 2,000: split a part that outgrows it, never shorten it.
 

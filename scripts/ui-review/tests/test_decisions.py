@@ -331,6 +331,53 @@ class Chat(Base):
         write(path, D._read(path) + '{"type":"user", broken\n')
         self.assertEqual([m['text'] for m in D.his_messages(path)], ['make it blue', 'while you work', 'keep me', 'with a picture', 'i wanna fly', 'sent mid-turn'])
 
+    def popup(self, i, answers, notes=None, multi=False, **over):
+        labels = ['Blue', 'Red, dark', 'Red']
+        qs = [{'question': q, 'header': 'h', 'multiSelect': multi, 'options': [{'label': x, 'description': 'd'} for x in labels]} for q in answers]
+        r = {'questions': qs, 'answers': answers, 'annotations': {q: {'notes': n} for q, n in (notes or {}).items()}, **over}
+        return said(i, [{'type': 'tool_result', 'tool_use_id': 't', 'content': 'Your questions have been answered: ...'}], origin=None, promptSource=None, toolUseResult=r)
+
+    def test_answers_to_a_popup_are_his_one_message_a_question(self):
+        self.chat(self.popup(1, {'Which colour?': 'Red, dark', 'How big?': 'as big as\na barn', 'Where?': 'Blue'}, {'Where?': 'but not on top'}),
+                  self.popup(2, {'Which ones?': 'Red, dark, Blue'}, multi=True), self.popup(3, {'And these?': 'Blue, maybe pink'}, multi=True),
+                  self.popup(4, {'Gone?': 'Blue'}, afkTimeoutMs=60000), self.popup(5, {'Yes?': 'Blue'}, response='ask me later'), self.popup(6, {}))
+        got = [(m['id'].replace('-0000-4000-8000-000000000000', ''), m['plain'], m['words']) for m in D.his_messages(D.find_transcript()[0])]
+        self.assertEqual(got, [('00000001/1', 'Which colour? He picked: Red, dark (picked)', None), ('00000001/2', 'How big? He wrote his own answer.', 'as big as\na barn'),
+                               ('00000001/3', 'Where? He picked: Blue', 'but not on top'), ('00000002', 'Which ones? He picked: Red, dark, Blue (picked)', None),
+                               ('00000003', 'And these? He wrote his own answer.', 'Blue, maybe pink'), ('00000005/1', 'Yes? He picked: Blue (picked)', None),
+                               ('00000005/2', 'Below the questions in a pop-up: He wrote this.', 'ask me later')])
+        out = self.dec('chat'); self.assertIn('chat:00000001/2 | 2026-12-25\nHow big?', out); self.assertIn('--through 00000005/2', out)
+        self.dec('file', 'chat:00000001', 'looks', 'new', ok=False)
+        self.dec('file', 'chat:00000001/1', 'looks', 'new'); self.dec('file', 'chat:00000001/2', 'looks', 'new', '--about', 'the kite')
+        e = self.book().entries(); self.assertEqual((e['D1']['plain'], e['D1']['words']), ('Which colour? He picked: Red, dark (picked)', None))
+        self.assertEqual((e['D2']['plain'], e['D2']['words'], e['D2']['source'][-3:]), ('the kite: How big? He wrote his own answer.', 'as big as\na barn', '0/2'))
+        self.assertIn('not an exact piece', self.dec('file', 'chat:00000002', 'looks', 'new', '--text', 'Red', ok=False))
+        out = self.dec('chat'); self.assertNotIn('00000001/1', out); self.assertIn('00000001/3', out)
+        self.assertIn('3 marked as looked at; 2 left', self.dec('rest', '--through', '00000003'))
+
+    def test_what_he_says_while_refusing_a_step_is_his(self):
+        no = D.DECLINED + ' The tool use was rejected (eg. if it was a file edit, the new_string was NOT written to the file). '
+        note = "\n\nNote: The user's next message may contain a correction or preference. Pay close attention."
+        def result(i, text, err=True, **over):
+            return said(i, [{'type': 'tool_result', 'tool_use_id': 't', 'is_error': err, 'content': text}], origin=None, promptSource=None, **over)
+        told = no + 'To tell you how to proceed, the user said:\n'
+        path = self.chat(result(1, told + 'not there,\n\nput it left' + note), result(2, told + 'no note'), result(3, no + 'STOP what you are doing and wait.' + note),
+                         result(4, told + 'x', err=False), result(5, 'a file with: ' + told + 'x'), result(6, told + 'x', isSidechain=True), result(7, [{'type': 'text', 'text': told + 'in a list'}]))
+        self.assertEqual([m['words'] for m in D.his_messages(path)], ['not there,\n\nput it left', 'no note', 'in a list'])
+        self.dec('file', 'chat:00000001', 'looks', 'new'); e = self.book().entries()['D1']
+        self.assertEqual((e['plain'], e['words']), ('Said while refusing a step.', 'not there,\n\nput it left'))
+
+    def test_use_ties_the_chat_and_none_unties_it(self):
+        self.chat('hi', 'ho'); sid = os.environ['CLAUDE_CODE_SESSION_ID']
+        self.dec('rest', '--through', '00000000'); self.assertIn('tied to "Grow"', self.dec('use'))
+        s = D.read_state(sid); self.assertEqual((s['page'], s['deck']), (self.page, self.path)); self.assertIn(self.page, s['looked'])
+        self.assertEqual(self.cli('decisions', 'use', '--none')[0], 0); self.assertEqual(list(D.read_state(sid)), ['looked'])
+        os.environ['CLAUDE_CODE_SESSION_ID'] = 'other'; self.cli('decisions', 'use', self.d); self.assertNotIn('deck', D.read_state('other'))
+        self.cli('decisions', 'use', '--none'); self.assertEqual(D.read_state('other'), {})
+        for args in ((), (self.d, '--none'), (self.tmp,)):
+            self.assertEqual(self.cli('decisions', 'use', *args)[0], 1)
+        os.environ['CLAUDE_CODE_SESSION_ID'] = ''; self.assertIn('no chat to tie', self.dec('use', ok=False))
+
     def test_list_file_and_mark_the_rest(self):
         self.chat('make it blue\nand round', 'ok', 'thanks', 'one more')
         out = self.dec('chat'); self.assertIn('chat:00000000 | 2026-12-25\nmake it blue\nand round', out); self.assertIn('--through 00000003', out)

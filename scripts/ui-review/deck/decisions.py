@@ -30,7 +30,8 @@ WHICH PAGE A CHAT IS ON, for hooks: `<state>/<session id>.json`, where <state> i
 ${XDG_STATE_HOME:-~/.local/state}/youcoded/decision-pages. One file per chat, so two chats never overwrite each other:
     {"page": "/abs/decisions.md", "deck": "/abs/<feature>.json", "at": "2026-12-25T18:00:00Z",
      "looked": {"/abs/decisions.md": ["<chat message id>", ...]}}
-`page` is the last one this chat built or served; it can be absent. No file: the chat is on no feature."""
+`page` is the last one this chat built, served or named with `decisions use`; it can be absent. No file: the chat is on no feature.
+`.claude/hooks/decisions.mjs` reads it, and gives the chat and its helpers the page."""
 import contextlib
 import datetime
 import glob
@@ -174,10 +175,20 @@ def deliver(path, part_ids=()):
     missing = [i for i in part_ids if i not in have]
     if missing:
         raise DecisionsError(f'there is no part "{missing[0]}"; the parts are: {", ".join(have)}')
+    return '\n'.join([_head(page, path)] + [part_text(have[i]) for i in dict.fromkeys([EVERYWHERE, *part_ids]) if i in have])
+
+
+def _head(page, path):
     out = [f'# {page["title"]}', f'Goal: {page["goal"]}', 'Parts:'] + [f'{p["id"]} | {p["name"]} | {p["state"]} | {len(p["entries"])} entries' for p in page['parts']]
     waiting = sum(len(b.get('groups') or b['state'].get('answers') or [1]) for b in read_waiting(os.path.join(os.path.dirname(path), WAITING)))
-    out += [f'{waiting} of his newer answers are not on this page yet.'] if waiting else []
-    return '\n'.join(out + [part_text(have[i]) for i in dict.fromkeys([EVERYWHERE, *part_ids]) if i in have])
+    return '\n'.join(out + ([f'{waiting} of his newer answers are not on this page yet.'] if waiting else []))
+
+
+def pieces(path):
+    """What `deliver` joins, apart, for the hook that chooses by size."""
+    page = parse_page(_read(path))
+    return {'head': _head(page, path), 'unfiled': sum(len(p['entries']) for p in page['parts'] if p['id'] == UNSORTED),
+            'parts': [{'id': p['id'], 'name': p['name'], 'state': p['state'], 'text': part_text(p)} for p in page['parts']]}
 
 
 def _read(path):
@@ -557,8 +568,46 @@ def find_transcript(given=None):
     return (found[0], None) if found else (None, f'no chat record for {sid} under {home}/projects')
 
 
+DECLINED = "The user doesn't want to proceed with this tool use."
+HE_SAID = re.compile(r'To tell you how to proceed, the user said:\n(.*?)(?:\n\nNote: The user\'s next message may contain a correction or preference\.[^\n]*)?\Z', re.S)
+
+
+def _in_a_result(o, blocks):
+    """His words inside a tool result: [{'id', 'text', 'words', 'plain'}]. One per pop-up question, since each may belong to another part."""
+    r, asked = o.get('toolUseResult'), []
+    # WHY not with afkTimeoutMs: the pop-up closed by itself, so what was marked in it was never sent.
+    if isinstance(r, dict) and isinstance(r.get('answers'), dict) and isinstance(r.get('questions'), list) and not r.get('afkTimeoutMs'):
+        for q in r['questions']:
+            q = q if isinstance(q, dict) else {}
+            a, note = r['answers'].get(q.get('question')), ((r.get('annotations') or {}).get(q.get('question')) or {}).get('notes')
+            note = note if isinstance(note, str) and note.strip() else None
+            if not (isinstance(a, str) and a.strip()):
+                if not note:
+                    continue
+                a = ''
+            left = a   # several picks arrive as "label, label", and a label may hold a comma
+            for label in sorted((str(x.get('label')) for x in q.get('options') or [] if isinstance(x, dict)), key=len, reverse=True):
+                if a == label or q.get('multiSelect'):
+                    left = re.sub(rf'(^|, ){re.escape(label)}(?=, |$)', '', left, count=1)
+            typed = a if left.strip(', ') else None
+            said = 'He wrote his own answer.' if typed else 'He picked: ' + one_line(a) if a else 'He left a note.'
+            words = '\n\n'.join(t for t in (typed, note) if t) or None
+            asked.append({'words': words, 'plain': _join(q['question'], said) + ('' if words else ' (picked)')})
+        if isinstance(r.get('response'), str) and r['response'].strip():
+            asked.append({'words': r['response'], 'plain': _join('Below the questions in a pop-up', 'He wrote this.')})
+        return [{'id': o['uuid'] + (f'/{n}' if len(asked) > 1 else ''), 'text': m['plain'] + ('\n' + m['words'] if m['words'] else ''), **m} for n, m in enumerate(asked, 1)]
+    for b in blocks:
+        t = b.get('content')
+        t = '\n'.join(x.get('text') or '' for x in t if isinstance(x, dict)) if isinstance(t, list) else t
+        m = HE_SAID.search(t) if b.get('type') == 'tool_result' and b.get('is_error') and isinstance(t, str) and t.startswith(DECLINED) else None
+        if m and m[1].strip():
+            asked.append({'id': o['uuid'], 'text': m[1], 'words': m[1], 'plain': 'Said while refusing a step.'})
+    return asked
+
+
 def his_messages(path):
-    """[{'id', 'at', 'text'}]: what he typed, oldest first. A message sent while the agent works is an attachment, not a user line."""
+    """[{'id', 'at', 'text'}], oldest first: what he typed, and with 'words' and 'plain' what he answered in a pop-up or said while refusing a step.
+    A message sent while the agent works is an attachment, not a user line."""
     out = []
     with open(path, encoding='utf-8', errors='replace') as f:
         for line in f:
@@ -583,6 +632,7 @@ def his_messages(path):
             if isinstance(content, list):
                 blocks = [b for b in content if isinstance(b, dict)]
                 if any(b.get('type') == 'tool_result' for b in blocks):
+                    out += [{'at': o.get('timestamp') or '', **m} for m in _in_a_result(o, blocks)] if o.get('uuid') else []
                     continue
                 content = '\n'.join(b.get('text') or '' for b in blocks if b.get('type') == 'text' and not NOT_HIS.match(b.get('text') or ''))
             text = re.sub(r'<system-reminder>.*?</system-reminder>', '', content, flags=re.S) if isinstance(content, str) else ''
@@ -624,6 +674,17 @@ def record_session(spec):
                                'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
 
 
+def _short(mid):
+    head, sep, n = mid.partition('/')
+    return head[:8] + sep + n
+
+
+def _is_message(m, ref):
+    """Does `ref`, a full or shortened id, name this message? Without its "/2", one answer of several is not named."""
+    (a, _, n), (b, _, k) = m['id'].partition('/'), ref.partition('/')
+    return a.startswith(b) and n == k
+
+
 def _session_of(transcript):
     return os.path.splitext(os.path.basename(transcript))[0]
 
@@ -632,7 +693,7 @@ def unlooked(book, transcript):
     """His chat messages neither filed on this page nor marked as looked at."""
     looked = (read_state(_session_of(transcript)).get('looked') or {}).get(book.path) or []
     filed = [e['source'][5:] for e in [*book.entries().values(), *book.history()] if e['source'].startswith('chat:') and len(e['source']) > 10]
-    return [m for m in his_messages(transcript) if m['id'] not in looked and not any(m['id'].startswith(f) for f in filed)]
+    return [m for m in his_messages(transcript) if m['id'] not in looked and not any(_is_message(m, f) for f in filed)]
 
 
 # ── what stops a build ───────────────────────────────────────────────────────────────────────────
@@ -691,7 +752,9 @@ def add_parser(sub):
     p = action('start', 'make an empty page beside the deck')
     p.add_argument('title'); p.add_argument('goal', help='one sentence')
     p = action('show', 'what an agent is given: the goal, the list of parts, `everywhere`, and each part named, word for word')
-    p.add_argument('parts', nargs='*', metavar='part')
+    p.add_argument('parts', nargs='*', metavar='part'); p.add_argument('--json', action='store_true', help='all of it in pieces, for a program')
+    p = d.add_parser('use', help='tie this chat to a page, so it and its helpers are given it', description='tie this chat to a page, or untie it with --none')
+    p.add_argument('deck', nargs='?', help='the growing deck, its folder, or decisions.md itself'); p.add_argument('--none', action='store_true')
     p = action('part', 'add a part, rename it, or set its state')
     p.add_argument('id'); p.add_argument('--name'); p.add_argument('--state', choices=STATES)
     p = action('file', 'put an entry, or a chat message, under a part')
@@ -710,7 +773,7 @@ def add_parser(sub):
 
 
 def _find_message(transcript, mid):
-    hits = [m for m in his_messages(transcript) if m['id'].startswith(mid)] if len(mid) >= 6 else []
+    hits = [m for m in his_messages(transcript) if _is_message(m, mid)] if len(mid) >= 6 else []
     if len(hits) != 1:
         raise DecisionsError(f'{"no" if not hits else "more than one"} message of his has the id "{mid}" (give at least 6 characters, as `chat` prints them)')
     return hits[0]
@@ -741,11 +804,14 @@ def _file(book, a):
         return book.split(eid, rows.split('+')) if rows else book.entries()[eid]
     if a.entry.startswith('chat:'):
         m = _find_message(_transcript(a), a.entry[5:])
-        words = m['text'] if a.text is None else a.text
-        if not words.strip() or words not in m['text']:
+        his = m.get('words', m['text'])   # None: he only picked, and the words in `text` are the agent's
+        words = his if a.text is None else a.text
+        if words is not None and (not words.strip() or words not in (his or '')):
             raise DecisionsError('--text is not an exact piece of that message; copy it letter for letter, or leave it out to file the whole message')
         e = {'date': _day(m['at']), 'source': 'chat:' + m['id'], 'pic': 'none', 'words': words,
              'plain': f'Said in chat, about: {one_line(a.about)}' if one_line(a.about) else 'Said in chat.'}
+        if m.get('plain'):
+            e['plain'] = _join(a.about, one_line(m['plain'])) if one_line(a.about) else one_line(m['plain'])
         twin = next((x for x in [*book.entries().values(), *book.history()] if x['source'] == e['source'] and x['words'] == words), None)
         if twin:
             raise DecisionsError(f'those words are already filed as {twin["id"]}')
@@ -777,8 +843,31 @@ def _file(book, a):
         f'. The build now needs a question with "settles": ["{e["id"]}"]' if a.how == 'clash' else '')
 
 
+def _use(a, log):
+    sid = os.environ.get('CLAUDE_CODE_SESSION_ID')
+    if not sid:
+        raise DecisionsError('CLAUDE_CODE_SESSION_ID is not set, so there is no chat to tie')
+    if bool(a.deck) == a.none:
+        raise DecisionsError('name a page, or say --none')
+    s = {k: v for k, v in read_state(sid).items() if k not in ('page', 'deck', 'at')}
+    if a.none:
+        _write_state(sid, s)   # kept even when empty: a forked chat with no file takes its parent's page
+        log('this chat is tied to no page now (building or serving a deck that has one ties it again)')
+        return 0
+    path = page_path(a.deck)
+    if not path:
+        raise DecisionsError(f'no {PAGE} at or beside {a.deck}')
+    title = parse_page(_read(path))['title']
+    deck = {'deck': os.path.abspath(a.deck)} if a.deck.endswith('.json') else {}
+    _write_state(sid, {**s, 'page': path, **deck, 'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+    log(f'this chat is tied to "{title}" ({path}). Its helpers are given it from now on; the chat itself from its next start or memory reset. Read it now: {_cmd("show", shlex.quote(path), "<part>")}')
+    return 0
+
+
 def run(a, log=print):
     """One `decisions` command. Returns the exit code; DecisionsError is a refusal that changed nothing."""
+    if a.action == 'use':
+        return _use(a, log)
     path = page_path(a.deck)
     if a.action == 'start':
         base = a.deck if os.path.isdir(a.deck) else os.path.dirname(os.path.abspath(a.deck))
@@ -793,6 +882,9 @@ def run(a, log=print):
     if not path:
         raise DecisionsError(f'no {PAGE} beside {a.deck}. Make one: {_cmd("start", shlex.quote(a.deck), "<feature> <goal>")}')
     if a.action == 'show':
+        if a.json:
+            log(json.dumps(pieces(path)))
+            return 0
         text = deliver(path, a.parts)
         log(text)
         if len(text) > HOOK_MAX:
@@ -822,13 +914,13 @@ def run(a, log=print):
             if a.action == 'chat':
                 for m in left:
                     more = len(m['text']) - SHOWN_MAX
-                    log(f'chat:{m["id"][:8]} | {_day(m["at"])}\n{m["text"][:SHOWN_MAX]}' + (f'\n… ({more} more characters)' if more > 0 else '') + '\n')
+                    log(f'chat:{_short(m["id"])} | {_day(m["at"])}\n{m["text"][:SHOWN_MAX]}' + (f'\n… ({more} more characters)' if more > 0 else '') + '\n')
                 if not left:
                     log('every chat message of his is filed or looked at')
                 else:
                     given = ['--transcript', shlex.quote(a.transcript)] if a.transcript else []
                     log(f'A decision: {_cmd("file", shlex.quote(a.deck), "chat:<id> <part> new", *given)}\n'
-                        f'None of the rest: {_cmd("rest", shlex.quote(a.deck), "--through", left[-1]["id"][:8], *given)}')
+                        f'None of the rest: {_cmd("rest", shlex.quote(a.deck), "--through", _short(left[-1]["id"]), *given)}')
             else:
                 last, sid = _find_message(transcript, a.through.removeprefix('chat:')), _session_of(transcript)
                 ids = [m['id'] for m in his_messages(transcript)]

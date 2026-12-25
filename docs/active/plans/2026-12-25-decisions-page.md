@@ -43,6 +43,8 @@ Part line: `id | plain name | state` (planned, current, built). Entry: `Dn | dat
 - SessionStart text arrives on `startup`, `resume`, `compact` and `fork`. Old copies stay in the chat on resume, so each is dated and says the latest wins.
 - PreToolUse on `Agent`: a deny reason reaches the model; `updatedInput` must hold every original field. Works in default, auto and bypass, and for nested helpers and forks.
 - Not covered by the `Agent` hook: `SendMessage` follow-ups and helpers started by `Workflow`. Each needs its own matcher.
+- `SendMessage` and `Workflow` accept `updatedInput` too. A workflow is handed the text as `args.decisions`. Only an agent id (`recipient_kind: "agent"`) is certainly a helper; a bare name can be another session.
+- A forked chat has a new session id, and its record does not exist yet at SessionStart; its first helper call ties it to its parent's page.
 - `CLAUDE_CODE_SESSION_ID` equals the hook's `session_id`, also after resume and compaction.
 
 ## Boundaries
