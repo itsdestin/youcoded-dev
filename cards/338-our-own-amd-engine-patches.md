@@ -11,9 +11,9 @@ why: Destin: would it make sense to start using our own fork of llama.cpp in you
 work: session/338-youcoded-llama, session/338-own-engine, session/338-engine-by-chip
 ---
 Progress
-Done: Our Vulkan engine (public fork, branch strix-halo-vulkan) works in a test copy of the app: chat, files, long file and images all correct; long-file reading about 34 s to 20 s with Qwen4 on Strix Halo. Destin said yes to putting it in the app, Strix Halo on Linux first (2026-12-24).
-Next: Hosted build plus automatic choice by chip with fallback to the standard engine, being built on session/338-engine-by-chip; guess-ahead re-check; then Destin tries it before it merges.
-Blocked: nothing.
+Done: Our engine tried in a test copy (long file 34 s to 20 s with Qwen4). Published as prerelease yc-strix-halo-1. App picks it on Strix Halo Linux and falls back to the standard engine: draft PR youcoded#898.
+Next: Real test of the published file and the fallback, guess-ahead and memory comparison, independent review, final checks, then Destin tries it. Biggest llama.cpp speed-up (mmid-rows) needs its tests rerun, then a walkthrough. All in docs/active/handoffs/2026-12-24-engine-by-chip.md on session/338-engine-by-chip.
+Blocked: The models drive dropped out on 2026-12-24 and needs replugging.
 
 Chats
 - 2026-12-25 session/338-engine-by-chip: chat started
