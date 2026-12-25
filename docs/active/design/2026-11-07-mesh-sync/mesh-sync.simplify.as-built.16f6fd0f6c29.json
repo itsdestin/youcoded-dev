@@ -1,0 +1,4329 @@
+{
+ "title": "Simplifying the Mesh before it merges",
+ "key": "mesh-simplify",
+ "out": "mesh-sync.simplify.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What the review found",
+   "stage": "understanding",
+   "intro": "The Mesh lets your own devices share chats and projects. All of this comes from reading the code; nothing was run or released."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Where the Mesh stands.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "The foundations are sound",
+     "why": "It is not being rewritten."
+    },
+    {
+     "id": "b",
+     "call": "Moving a chat between devices should be rebuilt, more simply",
+     "why": "It takes many messages back and forth, and has needed fix after fix."
+    },
+    {
+     "id": "c",
+     "call": "Pairing two groups of devices can leave one behind",
+     "why": "For example, your phone stops getting your laptop's chats and nothing says so."
+    },
+    {
+     "id": "d",
+     "call": "Helpers' own work and long saved results don't travel with a chat",
+     "why": "You said they must. After a move the chat and each helper's final report are there, but not its working records."
+    },
+    {
+     "id": "e",
+     "call": "Projects you already sync through GitHub stop syncing between devices",
+     "why": "There is no way to turn it back on."
+    },
+    {
+     "id": "f",
+     "call": "Some failures are silent",
+     "why": "A chat can stop reaching your other devices with nothing on screen. Damaged project history is never repaired. Tags and pins can revert."
+    },
+    {
+     "id": "g",
+     "call": "Some built parts can't be reached by anyone",
+     "why": "Deleting a chat everywhere, syncing over home wifi, and opening a chat's second version."
+    },
+    {
+     "id": "h",
+     "call": "It is not switched on for anyone",
+     "why": "The Mesh is off, and the app doesn't yet have our server's address."
+    }
+   ]
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What I will do without asking you.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "One check before any chat starts",
+     "why": "So two devices can't both run it. If another device has it, it opens for watching, as you already approved."
+    },
+    {
+     "id": "b",
+     "call": "Projects synced through GitHub will be recognised as the same project",
+     "why": "“Turn on sync” will sync between your devices. You see any changed screen first."
+    },
+    {
+     "id": "c",
+     "call": "Make helpers' work and long results travel with a chat",
+     "why": "As you already decided."
+    },
+    {
+     "id": "d",
+     "call": "Fix the silent failures",
+     "why": "Repair project history, keep tags and pins, and say when a chat stops syncing. You approve where and how that is said."
+    },
+    {
+     "id": "e",
+     "call": "Remove leftover code nothing uses, and tidy the rest",
+     "why": "Nothing you can see changes."
+    },
+    {
+     "id": "f",
+     "call": "Then run all the tests again",
+     "why": "Including the two-computer and super-host tests. Earlier passes don't count."
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "Settled last time",
+   "stage": "understanding",
+   "intro": "Nothing to do on this page."
+  },
+  {
+   "id": "Q-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Before merging, should I rebuild how a chat moves from one device to another?",
+   "today": "You tap the device chip and pick another device. The two devices then pass messages back and forth: the new one takes the chat while the old one is only asked to pause.",
+   "problem": "If the running device takes over 4 seconds to answer, the move goes ahead anyway, and a reply being written can be cut off. The cut part is saved, but you can't open it.",
+   "proposal": "The device running the chat hands it over itself, in one step, after any reply has finished and the new device says it is ready.",
+   "checked": "Read in the app code on 2026-12-22, not run: the pause request is tried once with a 4-second limit.",
+   "options": [
+    {
+     "id": "rebuild",
+     "label": "Rebuild it now",
+     "pros": [
+      "Much less that can get out of step.",
+      "Nothing is released, so there are no older versions to stay compatible with."
+     ],
+     "cons": [
+      "The riskiest part: all its tests run again, so it takes longer.",
+      "If the new device can't start the chat, the old one closes it, then reopens it. Today it usually just stays open."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "patch",
+     "label": "Patch it, rebuild later",
+     "pros": [
+      "Merge sooner."
+     ],
+     "cons": [
+      "Keeps the complicated version, so more surprises are likely.",
+      "Rebuilding after release must also work with older installed versions."
+     ]
+    }
+   ],
+   "resolved": "Gemini and I debated it in three rounds. We agreed on one simpler way to move a chat, described in this round."
+  },
+  {
+   "id": "Q-4",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "In the first release, should a phone keep every chat, or only recent ones?",
+   "today": "A phone first downloads every chat. After 30 days unused, it drops the older ones once another device has them. Nothing on screen says so or changes it. Chats run on the phone are always kept.",
+   "problem": "A dropped chat shows a download bar that never finishes, with no Resume button, while its computer is on. For scale: your chats on this computer are about 10 GB, 2.5 GB from the last month.",
+   "proposal": "Every device keeps every conversation for now; a space-saving choice comes later, with its own screen. Helpers' records for old chats still download only when opened. This changes your choice that phones keep recent chats.",
+   "checked": "Read in the app code on 2026-12-22, not run on a phone. Sizes are the chat files on this computer, without helpers' records, which would add more.",
+   "options": [
+    {
+     "id": "all",
+     "label": "Every chat, for now",
+     "pros": [
+      "Any chat opens, even with your computers off.",
+      "Nothing is ever removed from a phone."
+     ],
+     "cons": [
+      "Uses more phone space, about 10 GB for you today, and it keeps growing."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fetch",
+     "label": "Recent, fetch on opening",
+     "pros": [
+      "Your original choice. Frees space on the phone after a month."
+     ],
+     "cons": [
+      "An old chat opens only if a device that has it is on.",
+      "Doesn't shrink the first download. More to finish and test before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should deleting a chat everywhere, with 30 days in “Recently deleted”, be in the first release?",
+   "today": "YouCoded has no way to delete a chat, with or without the Mesh. You approved delete-everywhere. Some inner workings exist, but no button, no “Recently deleted” list, and no clean-up after 30 days.",
+   "problem": "With the Mesh, a chat you would rather not keep is copied to every device, and you can't remove it from any of them in the app.",
+   "proposal": "Leave it for right after the first release, designed on drawings.",
+   "checked": "Searched the app on 2026-12-22: no delete button for chats, and nothing calls the inner delete.",
+   "options": [
+    {
+     "id": "after",
+     "label": "After the first release",
+     "pros": [
+      "Release isn't delayed, and nothing you can do today is lost.",
+      "Deleting is hard to undo, so it gets proper design and testing."
+     ],
+     "cons": [
+      "Until then chats can't be removed through the app."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Build it now",
+     "pros": [
+      "You can remove a chat from every device from day one."
+     ],
+     "cons": [
+      "More design, building and testing before release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should syncing directly over your home wifi wait until after the first release?",
+   "today": "You approved three routes: home wifi, your own super-host, and our server (the YouCoded mesh relay). The wifi route is built but switched off. A super-host is currently reached through our server too.",
+   "problem": "Without it, devices side by side send everything over the internet, and nothing syncs when the internet is down.",
+   "proposal": "Leave it out of the first release and add it later.",
+   "checked": "Read in the app code on 2026-12-22: only test setups switch the wifi route on.",
+   "options": [
+    {
+     "id": "later",
+     "label": "Add it later",
+     "pros": [
+      "One route to get right.",
+      "No “allow network access” questions from Windows or Mac."
+     ],
+     "cons": [
+      "Changes your three-route choice.",
+      "All syncing crosses our server, which may cost us more, and needs internet."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "now",
+     "label": "Include it now",
+     "pros": [
+      "What you approved: faster at home and works without internet."
+     ],
+     "cons": [
+      "Much more to test on every system, which delays release."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-8",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should an outside security expert check pairing and encryption?",
+   "today": "Pairing and encryption were assembled by us from standard parts. AI reviewers checked them, including mock attacks. No outside person has. A paired device can run commands on your others.",
+   "problem": "AI reviewers can share blind spots, a flaw here could let a stranger into your devices, and the app will say “end-to-end encrypted”.",
+   "proposal": "I find out prices and timing before release, and you decide whether to pay once you see them.",
+   "checked": "Checked the project's review records on 2026-12-22: none is by an outside person.",
+   "options": [
+    {
+     "id": "before",
+     "label": "Before release",
+     "pros": [
+      "A flaw is found before anyone relies on it."
+     ],
+     "cons": [
+      "Costs money; I don't know how much yet.",
+      "Release waits for their schedule."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "after",
+     "label": "Soon after release",
+     "pros": [
+      "Release isn't held up."
+     ],
+     "cons": [
+      "Same cost, and any flaw is already on people's devices."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Not at all",
+     "pros": [
+      "Costs nothing."
+     ],
+     "cons": [
+      "We rely only on our own checks."
+     ]
+    }
+   ],
+   "resolved": "Gemini and Claude each reviewed the security on their own. No money spent. What they found is described in this round."
+  },
+  {
+   "id": "P-3",
+   "page": "What changed, and small choices",
+   "intro": "Read the news, then the small choices: they stand unless you change one.",
+   "stage": "understanding"
+  },
+  {
+   "id": "F-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What changed since your last answers.",
+   "context": true,
+   "calls": [
+    {
+     "id": "a",
+     "call": "Gemini and Claude agreed on a simpler way to move a chat",
+     "why": "1. Your laptop checks the desktop is ready. 2. It closes the chat. 3. It records “this is the desktop’s now”. 4. The desktop starts it."
+    },
+    {
+     "id": "b",
+     "call": "Both checked the security: the encryption is sound",
+     "why": "The rules for removing and adding devices need fixing first."
+    },
+    {
+     "id": "c",
+     "call": "Removing an old laptop today loses things. I’m fixing it",
+     "why": "Chat names typed on it can vanish, and its chats arrive empty on a device you pair later."
+    },
+    {
+     "id": "d",
+     "call": "One device can only ever add four others. I’m fixing it",
+     "why": "Pairing the same device again counts too."
+    }
+   ]
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "I will do these unless you object.",
+   "calls": [
+    {
+     "id": "match",
+     "call": "The new device also asks “do both screens show 123 456?”",
+     "why": "One extra tap when pairing.",
+     "more": {
+      "today": "The new device shows the number but does not wait for you to confirm it.",
+      "change": "It waits for your yes. This closes a gap the security check found."
+     }
+    },
+    {
+     "id": "mode",
+     "call": "Mode and model can’t be changed while a chat is moving",
+     "why": "For the few moments a move takes.",
+     "more": {
+      "today": "Nothing stops you changing them in the middle of a move.",
+      "change": "The controls refuse until the move ends."
+     }
+    },
+    {
+     "id": "unsent",
+     "call": "A move is refused while a message isn’t confirmed as sent",
+     "why": "The app says why.",
+     "more": {
+      "today": "It stops waiting for confirmation after 10 seconds.",
+      "change": "It waits until it knows, so a chat may stay put until you sort that message out."
+     }
+    },
+    {
+     "id": "taken",
+     "call": "If a chat is taken over, unsent messages show as “not sent”",
+     "why": "With Send here and Discard. Nothing is sent by itself.",
+     "more": {
+      "today": "Messages waiting on the old device have no clear way out.",
+      "change": "You decide what happens to each one."
+     }
+    },
+    {
+     "id": "anti",
+     "call": "Antigravity chats stay on one device in the first release",
+     "why": "The Mesh setup screen says so.",
+     "more": {
+      "today": "They are not copied between devices, and nothing says so.",
+      "change": "Same behaviour, but you are told."
+     }
+    },
+    {
+     "id": "over",
+     "call": "“Start this chat over” stays out of the first release",
+     "why": "You approved it once; it has no button.",
+     "more": {
+      "today": "The inner part exists, but nothing on screen reaches it.",
+      "change": "It waits for a later release."
+     }
+    },
+    {
+     "id": "hold",
+     "call": "The switch that stops our server holding chats gets a button",
+     "why": "You asked for this switch. I draw it for you first.",
+     "more": {
+      "today": "The inner part exists, but there is no button.",
+      "change": "A switch you can reach, shown on drawings before it is built."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-4",
+   "page": "Pairing a new desktop",
+   "intro": "Your laptop is already paired with your phone. You get a new desktop, and type the code on the desktop’s screen into your laptop.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "What should the laptop do?",
+   "today": "The laptop leaves to join the desktop. Your phone is left behind and nothing says so.",
+   "problem": "The phone stops getting chats. It’s easy to do: the desktop’s screen says to type its code “on the new device”.",
+   "proposal": "I’ve changed my advice from “the app sorts it out”, which needs far more work. Instead the laptop asks you to show the code on it. A new device’s Add a device screen starts: “Already have YouCoded on another device? Show the code there and type it here.”",
+   "checked": "Read in the app code: the screen says “On the new device, open YouCoded… Join. Scan this code.” The security check covered both options.",
+   "options": [
+    {
+     "id": "swap",
+     "label": "Ask you to swap",
+     "pros": [
+      "The secure pairing steps don’t change.",
+      "Your phone stays, and most people should never see the message."
+     ],
+     "cons": [
+      "If you do meet it, you start again, maybe after already saying yes on the desktop."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "auto",
+     "label": "App sorts it out",
+     "pros": [
+      "The desktop joins your group. No second try."
+     ],
+     "cons": [
+      "About six times the work, a new step in the secure pairing, and an extra confirmation."
+     ]
+    }
+   ],
+   "resolved": "Likely not needed now: everyone joins whichever device shows the code. Listed in this round."
+  },
+  {
+   "id": "P-5",
+   "page": "Two pairs of devices",
+   "intro": "Laptop and phone are paired. So are desktop and tablet. You type the desktop’s code into the laptop.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "How should your phone come along?",
+   "today": "Only the laptop moves to the desktop’s group. The phone is told nothing.",
+   "problem": "The phone stops getting chats and you don’t know why. You once chose that it gets asked and can refuse.",
+   "proposal": "The phone is told, and rejoins.",
+   "checked": "Read in the app code on 2026-12-22: the question is prepared inside the app, but no screen shows it.",
+   "options": [
+    {
+     "id": "notice",
+     "label": "Notice, pair again",
+     "pros": [
+      "Uses the pairing you already know.",
+      "Far less hidden machinery to go wrong."
+     ],
+     "cons": [
+      "A code for each left-behind device."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "tap",
+     "label": "Ask, one tap",
+     "pros": [
+      "No code to type. What you chose before."
+     ],
+     "cons": [
+      "Much hidden machinery to keep working and testing."
+     ]
+    }
+   ],
+   "resolved": "Changed: pairing now brings every device of both, by itself. The new screens are in this round."
+  },
+  {
+   "id": "P-6",
+   "page": "A move that fails",
+   "intro": "You move a chat from laptop to desktop. The desktop says it’s ready, but its Claude sign-in has just expired, so the chat won’t start.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-9",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Where should the chat end up?",
+   "today": "The app tries to give the chat back to the laptop by itself.",
+   "problem": "That is a second move you didn’t ask for, and it can fail too.",
+   "proposal": "The chat stays on the desktop and says why, with Try again and “Send back to Laptop”.",
+   "checked": "Read in the app code. Gemini and Claude both recommend the first answer.",
+   "options": [
+    {
+     "id": "stay",
+     "label": "Stay and ask",
+     "pros": [
+      "Simpler. The chat never moves by itself."
+     ],
+     "cons": [
+      "If you’ve walked away, it waits there until you come back."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "back",
+     "label": "Go back by itself",
+     "pros": [
+      "The chat is usable on the laptop again without you."
+     ],
+     "cons": [
+      "It moves on its own, and there is more that can go wrong."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "Helpers, and your phone",
+   "intro": "On your desktop, three helpers researched something. Later, on the bus, you pick up your phone.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-10",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "When should your phone download the helpers’ work?",
+   "today": "Helpers’ work records aren’t copied between devices yet. You said they must be.",
+   "problem": "They are big: about 10 GB for a month of heavy use like yours.",
+   "proposal": "The phone downloads them when you open the chat. This is an exception to “a phone syncs everything”.",
+   "checked": "Read in the app code: only the main chat file is copied. Sizes measured on this computer on 2026-12-22.",
+   "options": [
+    {
+     "id": "open",
+     "label": "When you open it",
+     "pros": [
+      "Saves gigabytes of space and mobile data."
+     ],
+     "cons": [
+      "If the desktop is off, the phone can’t show the helpers’ steps."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "always",
+     "label": "Always",
+     "pros": [
+      "There even when the desktop is off."
+     ],
+     "cons": [
+      "Could be about 10 GB on your phone and data plan."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "An old chat’s helpers",
+   "intro": "A chat from last spring used helpers on your desktop. Nobody has opened it since. One day the desktop dies.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-11",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Who should keep a spare copy of old helpers’ work?",
+   "today": "You were told old records download only when opened. The chat itself is on every device.",
+   "problem": "Until then only the desktop has the helpers’ work, so it may be lost with the desktop.",
+   "proposal": "Your super-host quietly keeps a copy.",
+   "checked": "Measured on this computer on 2026-12-22: about 20 GB of helpers’ work and saved results in all.",
+   "options": [
+    {
+     "id": "super",
+     "label": "The super-host",
+     "pros": [
+      "One spare copy, with nothing to do."
+     ],
+     "cons": [
+      "About 20 GB there for you today. Without a super-host there is no spare."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "every",
+     "label": "Every computer",
+     "pros": [
+      "Safe even without a super-host."
+     ],
+     "cons": [
+      "About 20 GB on every computer."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Nobody",
+     "pros": [
+      "No extra space."
+     ],
+     "cons": [
+      "Old helpers’ work can be lost with one computer."
+     ]
+    }
+   ],
+   "resolved": "Drawn this round: one switch per computer, on for the super-host, off elsewhere."
+  },
+  {
+   "id": "P-9",
+   "page": "Two versions of a chat",
+   "intro": "Your desktop did an hour of work, then went off before your laptop got it. On the laptop you press “Continue here”.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Should you be able to open the desktop’s version?",
+   "today": "You see the laptop’s version. The desktop’s extra work is kept, but nothing opens it.",
+   "problem": "Under the new way of moving, the version you continued always wins, so the hidden one can hold more work.",
+   "proposal": "One small way to open the other version and read it, drawn for you first.",
+   "checked": "The new move design says a version you pressed Continue here on wins, however short it is.",
+   "options": [
+    {
+     "id": "small",
+     "label": "Small read-only way",
+     "pros": [
+      "Nothing you did is out of reach."
+     ],
+     "cons": [
+      "Read only. A little more to build."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Keep waiting",
+     "pros": [
+      "Your earlier answer; nothing new to build."
+     ],
+     "cons": [
+      "That work stays invisible."
+     ]
+    }
+   ],
+   "resolved": "Drawn this round: two ways to find it."
+  },
+  {
+   "id": "P-10",
+   "page": "A stolen laptop",
+   "intro": "Your old laptop is stolen. You remove it using your phone.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-12",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Before the Mesh is merged",
+   "headline": "Which should the app protect?",
+   "today": "The rules for removing a device have faults that must be fixed, and the fix has a trade-off.",
+   "problem": "No automatic rule can both never ask you anything and never let the thief disturb your other devices.",
+   "proposal": "Removed means gone for good.",
+   "checked": "From the two security reviews.",
+   "options": [
+    {
+     "id": "gone",
+     "label": "Gone for good",
+     "pros": [
+      "A thief with the stolen laptop can’t get back in.",
+      "No new screens."
+     ],
+     "cons": [
+      "At worst the thief could make you pair your other devices again. Chats stay.",
+      "Two devices that remove each other while apart are both removed."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Ask me which",
+     "pros": [
+      "No device is dropped without your say."
+     ],
+     "cons": [
+      "A new screen a thief could trigger repeatedly, and your devices disagree until you answer."
+     ]
+    }
+   ],
+   "resolved": "Removed is gone for good. The one limit is now said plainly in this round."
+  },
+  {
+   "id": "P-12",
+   "page": "Second version and old chats",
+   "stage": "design",
+   "intro": "What you decided about second versions, drawn, plus one line about old chats."
+  },
+  {
+   "id": "Q-34",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "One other version: is this popup right?",
+   "today": "The popup only offered “Read it”.",
+   "problem": "You also wanted to resume it as its own chat, or delete it.",
+   "proposal": "Your sentence, then “Read it”, “Resume conversation” and “Delete”.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-popup.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-35",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with three other versions",
+   "headline": "Three versions: the title and sentence are our plural drafts. Click any words to rewrite them.",
+   "screen": "images-simplify/words-r6-three.html"
+  },
+  {
+   "id": "Q-36",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "Reading an old version: are the two buttons right?",
+   "today": "The read view could only be closed.",
+   "problem": "After reading, you would have to close it to act.",
+   "proposal": "“Delete” and “Resume conversation” sit at the bottom.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-read.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-37",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, Delete on a version",
+   "headline": "“Are you sure?”: the title and sentence are our draft, not yours. Click them to rewrite.",
+   "screen": "images-simplify/words-r6-delete.html"
+  },
+  {
+   "id": "Q-38",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "Keep your sentence, now that there are two more buttons?",
+   "today": "It says: “You may read the outdated copy here.”",
+   "problem": "You can now also resume or delete that copy.",
+   "proposal": "Your sentence stays as it is unless you change it. To change it, type the new one in the note.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-popup-pc.png",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "summary": "The buttons already say what else you can do."
+    },
+    {
+     "id": "change",
+     "label": "Change it",
+     "summary": "Type your new sentence in the note."
+    }
+   ]
+  },
+  {
+   "id": "Q-39",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "Resume list, a chat with another version",
+   "headline": "What should “Save old chats in full” say about space?",
+   "today": "The line ends “Uses about 10 GB”.",
+   "problem": "That is your own laptop’s figure; most people’s will be far smaller. The switch also keeps saved long results, plans and attachments, not only sub-agents’ work.",
+   "proposal": "Say how much this computer really stores, or give no figure. The words are yours to write, in the note.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r6-old.png",
+   "options": [
+    {
+     "id": "real",
+     "label": "Their real figure",
+     "recommended": true,
+     "pros": [
+      "True for each person, and shows what is stored on this computer now."
+     ],
+     "cons": [
+      "Right after switching on it reads small, then grows. It has to be built."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "No figure",
+     "pros": [
+      "Never wrong. Nothing to build."
+     ],
+     "cons": [
+      "You switch it on without knowing whether it costs megabytes or gigabytes."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep 10 GB",
+     "pros": [
+      "Warns that it can be large."
+     ],
+     "cons": [
+      "Wrong for most people, and may put them off switching it on."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-11",
+   "page": "Redrawn screens",
+   "stage": "design",
+   "intro": "Seven screens changed since you last looked."
+  },
+  {
+   "id": "Q-25",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Is the cloud caching card right now?",
+   "today": "Neither this switch nor “Save old chats in full” exists.",
+   "problem": "One part of your text is not the whole story: a message a device never collects is deleted after 30 days, not on delivery.",
+   "proposal": "Your words unchanged. Also: turning caching off leaves waiting messages until delivered or expired. Edit the text in a note if you want either said.",
+   "checked": "Read in the app's relay code on 2026-12-22.",
+   "picture": "images-simplify/r5-cache.png",
+   "yes": "Looks right",
+   "no": "Change something",
+   "resolved": "Your sentence is now the card’s description, word for word."
+  },
+  {
+   "id": "Q-23",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Is the “paired” window right now?",
+   "today": "Nothing tells you a device was added.",
+   "problem": "You should know who it shares with.",
+   "proposal": "Your sentence, then the names. The title and “Done” are unchanged.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r5-paired.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-27",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Still downloading: right now?",
+   "today": "The move says to try again in a moment.",
+   "problem": "You have to keep trying.",
+   "proposal": "It starts by itself when the download ends.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r5-downloading.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-31",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Is the move window right now?",
+   "today": "A window asks before moving a folder into sync.",
+   "problem": "The paths were hard to pick out.",
+   "proposal": "Three changes: your title, both paths bold, “move” not bold. The false “Sync is turned off” line is hidden for paired devices.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r5-move.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-29",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Is the second-version popup right now?",
+   "today": "You can’t see the other copy.",
+   "problem": "You need to know it exists and be able to read it.",
+   "proposal": "Your sentence, then “Read it”.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r5-popup.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-18",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Which icon should open the second version?",
+   "today": "There is no button for the second version.",
+   "problem": "The icon has to say what it opens, without reading as “copy”.",
+   "proposal": "Pick one. A computer names it “Second version” on hover.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "reuse": {
+    "from": [
+     "Resume chat cards",
+     "the small one-button popups"
+    ],
+    "new": [
+     "the button",
+     "the popup"
+    ]
+   },
+   "picture": "images-simplify/r5-icons.png",
+   "options": [
+    {
+     "id": "fork",
+     "label": "Split arrow",
+     "summary": "Says the chat went two ways. It could be read as a “branch” control.",
+     "recommended": true
+    },
+    {
+     "id": "clock",
+     "label": "Clock turning back",
+     "summary": "Says “an older version”. It could be read as chat history."
+    },
+    {
+     "id": "bubble",
+     "label": "Bubble with a 2",
+     "summary": "Says “two chats”. The 2 is very small and could read as unread messages."
+    }
+   ]
+  },
+  {
+   "id": "Q-28",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "A chat that won’t start for an unknown reason: right?",
+   "today": "The app sends the chat back by itself and you never see why.",
+   "problem": "This should not happen. When it does, it is our fault and we need the report.",
+   "proposal": "The app retries once by itself. If that fails: the error box, with Report bug and Send back. Every sentence shown already exists. Sending the real reason is still to build.",
+   "checked": "The detail line in the picture is made up.",
+   "picture": "images-simplify/r5-error.png",
+   "yes": "Looks right",
+   "no": "Change something",
+   "resolved": "Buttons are on the text’s row, and narrow screens say “Chat failed”."
+  },
+  {
+   "id": "Q-13",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "How should the pairing screen say who ends up together?",
+   "today": "Both screens show a number. Nothing says which devices are about to join.",
+   "problem": "You could bring in a device you forgot about.",
+   "proposal": "List them under the number, on both screens. The new device now confirms too.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "line",
+     "label": "One sentence",
+     "picture": "images-simplify/pair-line.png",
+     "pros": [
+      "Short. Fits without scrolling."
+     ],
+     "cons": [
+      "Names run together."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "rows",
+     "label": "One per line",
+     "picture": "images-simplify/pair-rows.png",
+     "pros": [
+      "Easy to check name by name. Marks the super-host."
+     ],
+     "cons": [
+      "Taller: on a computer you scroll to see the last line."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Devices → Add a device"
+    ],
+    "new": [
+     "the list of names",
+     "the new device’s yes button"
+    ]
+   },
+   "resolved": "Built with your words, one device per line. See “Your words, built in” below."
+  },
+  {
+   "id": "Q-14",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "What should your phone say when this happens?",
+   "today": "You did not touch your phone. It was in your pocket.",
+   "problem": "It now shares with devices it never saw. You should know which.",
+   "proposal": "It joins by itself and tells you once, with names. No question. A computer that follows shows the same.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "line",
+     "label": "Small notice",
+     "picture": "images-simplify/note-line.png",
+     "pros": [
+      "Out of your way. Stays until you close it."
+     ],
+     "cons": [
+      "Names are inside a sentence."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "list",
+     "label": "A window",
+     "picture": "images-simplify/note-list.png",
+     "pros": [
+      "Each name on its own line."
+     ],
+     "cons": [
+      "Covers what you were doing."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the notice for “Phone added Laptop”",
+     "small one-button windows"
+    ],
+    "new": [
+     "the words"
+    ]
+   },
+   "resolved": "Built as a window with the names, saying “paired”. See the card below."
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "away",
+     "call": "Away more than three months, and nobody found: pair again",
+     "why": "A computer says “This computer”.",
+     "visual": true,
+     "picture": "images-simplify/away.png"
+    },
+    {
+     "id": "code",
+     "call": "The “show the code on your other device” message is dropped",
+     "why": "You picked it. Not needed now: everyone joins whichever device shows the code."
+    },
+    {
+     "id": "count",
+     "call": "The screen that counts chats and projects still follows the number",
+     "why": "So the device showing the code presses yes twice, as today."
+    },
+    {
+     "id": "stolen",
+     "call": "Know this: remove a stolen laptop soon",
+     "why": "Until you do, it counts as yours and could take another of your devices with it. You’d pair that one again."
+    }
+   ],
+   "resolved": "Your wording is in, with 90 days, which is what the app uses. The other three rows stand."
+  },
+  {
+   "id": "Q-22",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the pairing screen look right?",
+   "today": "The screens show a number. Nothing says who ends up together.",
+   "problem": "You could bring in a device you forgot about.",
+   "proposal": "Your words, on both screens. The joining device can’t name the other one yet; sending that name is still to build.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-pair.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-24",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does the 90-day message look right?",
+   "today": "It only says the device was unpaired.",
+   "problem": "You can’t tell why, or what you still have.",
+   "proposal": "Your wording with 90 days. I added “This computer was” or “This phone was”. Telling this case apart is still to build.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-away.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-15",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Where should the server switch go?",
+   "today": "Our server holds chats for a device that is away. You cannot turn that off.",
+   "problem": "You asked for a button to stop it.",
+   "proposal": "A switch, on to start. Off: a device that was away gets nothing until another device with the news is on too.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "bottom",
+     "label": "Under devices",
+     "picture": "images-simplify/relay-bottom.png",
+     "pros": [
+      "Sits with the home wifi switch. Your devices stay first."
+     ],
+     "cons": [
+      "On a computer you may scroll to reach it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "top",
+     "label": "At top",
+     "picture": "images-simplify/relay-top.png",
+     "pros": [
+      "Seen at once."
+     ],
+     "cons": [
+      "Pushes your devices down for a switch you rarely touch."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Devices → the home wifi switch"
+    ],
+    "new": [
+     "the switch and its words"
+    ]
+   },
+   "resolved": "Placed under the devices with your title and words. The deleted-at-once sentence was not true, so it is corrected."
+  },
+  {
+   "id": "Q-16",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Where should “keep old helpers’ work” go?",
+   "today": "Old helpers’ work downloads only when you open the chat. There is no switch.",
+   "problem": "You said any computer with this turned on should keep it.",
+   "proposal": "One switch per computer: on for the super-host, off elsewhere. I read your “keep old chats” as this.",
+   "checked": "Measured on your computer on 2026-12-22: older helpers’ work is about 10 GB.",
+   "options": [
+    {
+     "id": "row",
+     "label": "A row",
+     "picture": "images-simplify/help-row.png",
+     "pros": [
+      "Visible, with the space it takes."
+     ],
+     "cons": [
+      "One more row in Devices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "gear",
+     "label": "Behind the gear",
+     "picture": "images-simplify/help-cog.png",
+     "pros": [
+      "The list stays as it is."
+     ],
+     "cons": [
+      "Hard to find. You can’t see if it’s on."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the Devices rows",
+     "the gear menu"
+    ],
+    "new": [
+     "the switch and its words"
+    ]
+   },
+   "resolved": "Rewritten: a plain name and one line. See the card below."
+  },
+  {
+   "id": "Q-17",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "A moved chat will not start. Where do you see that?",
+   "today": "Not built: the chat should stay where you moved it, with two ways out.",
+   "problem": "Claude may be signed out there. You need the reason and a way back.",
+   "proposal": "Say the reason, with Try again and Send back to Laptop.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "strip",
+     "label": "Above message box",
+     "picture": "images-simplify/fail-strip.png",
+     "pros": [
+      "Stays until dealt with. You can still read the chat."
+     ],
+     "cons": [
+      "Easy to overlook on a big screen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "popup",
+     "label": "A window",
+     "picture": "images-simplify/fail-popup.png",
+     "pros": [
+      "Cannot be missed."
+     ],
+     "cons": [
+      "Closing it leaves a chat that won’t answer, with no reason shown."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "the “Laptop is offline · Continue here” strip",
+     "the move window"
+    ],
+    "new": [
+     "the words"
+    ]
+   },
+   "resolved": "Redrawn: the app fixes or offers the fix where it can. See the cards below."
+  },
+  {
+   "id": "Q-26",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Claude is signed out after a move. Right?",
+   "today": "The app sends the chat back by itself.",
+   "problem": "You asked for a way to fix it where you are.",
+   "proposal": "The chat stays, with Sign in and Send back to Laptop. After signing in, it starts by itself.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-fail-signin.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "open",
+     "call": "Read it opens this. You get back with the ✕",
+     "why": "Read only: you cannot type in it.",
+     "visual": true,
+     "picture": "images-simplify/ver-open.png"
+    },
+    {
+     "id": "why",
+     "call": "A reason is shown only when the app truly knows it",
+     "why": "Otherwise it just says the chat didn’t start, with the same two buttons."
+    }
+   ]
+  },
+  {
+   "id": "Q-30",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Does reading the second version look right?",
+   "today": "You cannot read it.",
+   "problem": "It may hold something you want.",
+   "proposal": "Read only, closed with the ✕.",
+   "checked": "Read in the app code on 2026-12-22; the picture is a rough build with made-up devices.",
+   "picture": "images-simplify/r4-ver-read.png",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "L-8",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "The other reasons a moved chat won’t start.",
+   "calls": [
+    {
+     "id": "install",
+     "call": "Claude Code missing: an Install button",
+     "why": "Checked before the move. The button exists today."
+    },
+    {
+     "id": "folder",
+     "call": "Project folder missing: copy it here, or chat without files",
+     "why": "Checked before the move. Both choices exist today."
+    },
+    {
+     "id": "model",
+     "call": "Model not set up here: a button to choose another",
+     "why": "Checked before the move. Exists for Claude chats; new for other models."
+    },
+    {
+     "id": "busy",
+     "call": "Other device still replying: the move waits, then happens",
+     "why": "New. Today it refuses and you try again."
+    },
+    {
+     "id": "checking",
+     "call": "Devices still comparing the chat: the app retries itself",
+     "why": "New. Today you try again."
+    },
+    {
+     "id": "off",
+     "call": "Other device off or silent: “Continue here”",
+     "why": "Exists today."
+    },
+    {
+     "id": "space",
+     "call": "No room, or chat too big: it says so and does not move",
+     "why": "No button: the app has no safe way to free space for you."
+    },
+    {
+     "id": "limit",
+     "call": "Usage limit or no internet: the chat still starts",
+     "why": "Claude shows its own message in the chat. The app adds nothing."
+    },
+    {
+     "id": "fallback",
+     "call": "If the device or date isn’t known",
+     "why": "The popup says only: “This chat went two different ways. The other version is kept.”"
+    }
+   ]
+  },
+  {
+   "id": "Q-19",
+   "words": true,
+   "visual": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "What should “Move and sync this folder?” say without GitHub?",
+   "today": "It says “Sync is currently turned off” and tells you to turn on Sync.",
+   "problem": "With paired devices and no GitHub, that is wrong.",
+   "proposal": "Say when your other devices get it.",
+   "checked": "Read in the app code on 2026-12-22; pictures are rough builds with made-up devices.",
+   "options": [
+    {
+     "id": "new",
+     "label": "New line",
+     "picture": "images-simplify/sync-new.png",
+     "pros": [
+      "Tells you what will happen."
+     ],
+     "cons": [
+      "One more thing to read."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "none",
+     "label": "No line",
+     "picture": "images-simplify/sync-none.png",
+     "pros": [
+      "Shorter."
+     ],
+     "cons": [
+      "“Sync across your devices” above it sounds instant."
+     ]
+    }
+   ],
+   "reuse": {
+    "from": [
+     "Projects → Move and sync"
+    ],
+    "new": [
+     "the line"
+    ]
+   },
+   "picture": "images-simplify/sync-today.png",
+   "caption": "Today",
+   "resolved": "Rewritten short, with only the two folder paths bold. See the card below."
+  },
+  {
+   "id": "L-4",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "New screens",
+   "headline": "Change these if you like.",
+   "calls": [
+    {
+     "id": "anti",
+     "call": "The setup screen says Antigravity chats stay on one device",
+     "why": "Shown to everyone, even if you never use Antigravity.",
+     "visual": true,
+     "picture": "images-simplify/anti.png"
+    },
+    {
+     "id": "hold",
+     "call": "The server switch counts for all your devices",
+     "why": "Press it on one. Today only hidden code can do this; making it reach every device is still to build."
+    },
+    {
+     "id": "phone",
+     "call": "Phones get no “keep old helpers’ work” switch",
+     "why": "A phone downloads it when you open the chat."
+    }
+   ],
+   "resolved": "The “stays on one device” line is gone. Antigravity chats will sync; see the last page. The other two rows stand."
+  },
+  {
+   "id": "P-13",
+   "page": "Big files",
+   "stage": "design",
+   "intro": "Project files over about 10 MB wait on a phone until you tap them. Computers get them by themselves."
+  },
+  {
+   "id": "Q-40",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "A file that isn’t on this phone, and one downloading",
+   "today": "Not built. The app has no look for a file that is not on the phone.",
+   "problem": "You need to tell at a glance which files are there, and get one.",
+   "proposal": "Phone at the top (cards, list, a chat’s files), computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "one",
+     "label": "In the picture",
+     "picture": "images-bigfiles/deck-states-A.png",
+     "shows": "proposed",
+     "pros": [
+      "Easy to spot and to tap."
+     ],
+     "cons": [
+      "Louder. Tight on the small cards inside a phone chat."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "two",
+     "label": "Under the name",
+     "picture": "images-bigfiles/deck-states-B.png",
+     "shows": "proposed",
+     "pros": [
+      "Calm, and the same everywhere."
+     ],
+     "cons": [
+      "Easy to miss. Only small words say “Tap to get”."
+     ]
+    }
+   ],
+   "resolved": "You picked “In the picture”. It is redrawn tighter below."
+  },
+  {
+   "id": "Q-41",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "The opened file: not here, downloading, waiting, no room",
+   "today": "Not built. An opened file has no look for these.",
+   "problem": "Opening a file that is not there must say why.",
+   "proposal": "One card for each. Comments, Open and Reveal are hidden, as they cannot work yet. Phone at the top, computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles/deck-opened.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something",
+   "resolved": "Redrawn as two choices below."
+  },
+  {
+   "id": "Q-42",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "No device that has it is on, or there isn’t room",
+   "today": "Not built. The list has no way to say either.",
+   "problem": "A file that can’t come needs a reason.",
+   "proposal": "One short line under its name. Phone at the top, computer below.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles/deck-stuck.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something",
+   "resolved": "Approved: one short line under the name."
+  },
+  {
+   "id": "Q-43",
+   "words": true,
+   "visual": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Show how much is still to come?",
+   "today": "Not built. “Synced” opens a box with no amount in it.",
+   "problem": "You can’t tell how much is not on the phone.",
+   "proposal": "At most one quiet line inside that box, on the phone only.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "line",
+     "label": "One quiet line",
+     "picture": "images-bigfiles/deck-total-line.png",
+     "shows": "proposed",
+     "pros": [
+      "Says how much is missing, only when you look."
+     ],
+     "cons": [
+      "Hidden until you tap “Synced”."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "none",
+     "label": "Nothing",
+     "picture": "images-bigfiles/deck-total-none.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing new to read. Each file already shows its size."
+     ],
+     "cons": [
+      "No total anywhere."
+     ]
+    }
+   ],
+   "resolved": "No total anywhere."
+  },
+  {
+   "id": "Q-44",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Our words: “Not enough room”, and “Tap to get” (only for “Under the name”). Click to rewrite.",
+   "screen": "images-bigfiles/words/tap-to-get.html",
+   "resolved": "Words accepted."
+  },
+  {
+   "id": "Q-45",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "The two waiting sentences. Click any words to rewrite them.",
+   "screen": "images-bigfiles/words/waiting.html",
+   "resolved": "Words accepted."
+  },
+  {
+   "id": "Q-46",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "Our line: “1.8 GB not on this phone”. Click it to rewrite.",
+   "screen": "images-bigfiles/words/total.html",
+   "resolved": "The total line is gone."
+  },
+  {
+   "id": "L-9",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files on a phone",
+   "headline": "What happens by itself. Change any.",
+   "calls": [
+    {
+     "id": "tap",
+     "call": "A tap downloads straight away, on mobile data too",
+     "why": "The size is shown first."
+    },
+    {
+     "id": "open",
+     "call": "The file opens when it’s done",
+     "why": "Only if you are still looking at it."
+    },
+    {
+     "id": "room",
+     "call": "“Not enough room” carries on by itself",
+     "why": "As soon as there is space."
+    },
+    {
+     "id": "stop",
+     "call": "A download you stop stays stopped",
+     "why": "Until you tap it again."
+    },
+    {
+     "id": "computers",
+     "call": "Computers get everything by themselves",
+     "why": "Nothing to tap there."
+    }
+   ],
+   "resolved": "All five stand."
+  },
+  {
+   "id": "P-14",
+   "page": "Big files, redrawn",
+   "stage": "design",
+   "intro": "One round button downloads a file and stops it. Phone first, computer below."
+  },
+  {
+   "id": "Q-47",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "A file that isn’t on this device",
+   "visual": true,
+   "today": "Not built. No file has a look for this yet.",
+   "problem": "You need to spot it and get it.",
+   "proposal": "One round button in the same place everywhere, with the size beside or under it. A computer shows this only after you stop a download.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/phone-not-here.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-48",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "The same file, downloading",
+   "visual": true,
+   "today": "Not built. The app’s only ring is on voice downloads, and it has no stop.",
+   "problem": "You need to see it coming, and stop it.",
+   "proposal": "The button becomes a ring with stop inside. Nothing else moves.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/phone-downloading.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-53",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Both, on a computer",
+   "visual": true,
+   "today": "Not built.",
+   "problem": "The same file has to read the same on a wide screen.",
+   "proposal": "The same button, at the end of the row or in the middle of the card.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/computer.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something"
+  },
+  {
+   "id": "Q-49",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Opening a file that isn’t here",
+   "visual": true,
+   "today": "Not built.",
+   "problem": "A file that isn’t here has nothing to show.",
+   "proposal": "Either stay where you are, or open the usual file screen.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "stay",
+     "label": "No extra screen",
+     "picture": "images-bigfiles-3/open-A.png",
+     "shows": "proposed",
+     "pros": [
+      "You never leave what you were reading.",
+      "A short message says why when it can’t come."
+     ],
+     "cons": [
+      "The message goes away after a few seconds."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "viewer",
+     "label": "The usual file screen",
+     "picture": "images-bigfiles-3/open-B.png",
+     "shows": "proposed",
+     "pros": [
+      "The reason stays on screen."
+     ],
+     "cons": [
+      "A nearly empty screen, and one more step to close it."
+     ]
+    }
+   ],
+   "resolved": "You picked the usual file screen, with the close button at the top right."
+  },
+  {
+   "id": "Q-50",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "The box behind “Synced”",
+   "visual": true,
+   "today": "A box that repeats the status, explains it, and has two wide buttons.",
+   "problem": "You said these boxes don’t match the app.",
+   "proposal": "The app’s small menu.",
+   "checked": "Read in the app code on 2026-12-23; the new one is a rough build.",
+   "variants": [
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-bigfiles-3/synced-today.png",
+     "shows": "today",
+     "pros": [
+      "Says what syncing does."
+     ],
+     "cons": [
+      "Says “Synced” twice. Unlike the app’s other menus."
+     ]
+    },
+    {
+     "id": "menu",
+     "label": "The small menu",
+     "picture": "images-bigfiles-3/synced-new.png",
+     "shows": "proposed",
+     "pros": [
+      "Two choices and nothing else."
+     ],
+     "cons": [
+      "Nothing explains what syncing does."
+     ],
+     "recommended": true
+    }
+   ],
+   "resolved": "Redrawn on the page “The Synced box”."
+  },
+  {
+   "id": "Q-51",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "That menu after “Stop syncing”, when sync fails, and when it is off",
+   "visual": true,
+   "today": "The same box as above, with other words; the last check before stopping sits on the project card.",
+   "problem": "These need their sentence in a small menu too.",
+   "proposal": "The same small menu, with the app’s existing sentences.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds with made-up files.",
+   "picture": "images-bigfiles-3/synced-states.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change something",
+   "resolved": "Redrawn on the page “The Synced box”."
+  },
+  {
+   "id": "Q-52",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Our two sentences. Click any words to rewrite them.",
+   "screen": "images-bigfiles-3/words/say.html"
+  },
+  {
+   "id": "L-11",
+   "words": true,
+   "surface": "Project files",
+   "path": "Big files, redrawn",
+   "headline": "Two smaller things. Change any.",
+   "calls": [
+    {
+     "id": "video",
+     "call": "A video says “Video”, with a film icon",
+     "why": "Today it says “Code”.",
+     "visual": true,
+     "picture": "images-bigfiles-3/video.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "wait",
+     "call": "Copy path and comments wait until the file is here",
+     "why": "With no extra screen, there is nowhere to reach them."
+    }
+   ]
+  },
+  {
+   "id": "P-15",
+   "page": "The Synced box",
+   "stage": "design",
+   "intro": "Small real buttons, nothing repeated. Phone first, computer below."
+  },
+  {
+   "id": "Q-54",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "The box behind “Synced”",
+   "visual": true,
+   "today": "The status again, a sentence, a dividing line and two wide buttons.",
+   "problem": "You wanted something between this box and a menu.",
+   "proposal": "The app’s own two buttons, side by side, in a small box.",
+   "checked": "Read in the app code on 2026-12-23; new boxes are rough builds with made-up files.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: small box",
+     "picture": "images-synced/deck-box-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Smallest box. The usual button is filled, on the right."
+     ],
+     "cons": [
+      "“Stop syncing” sits close to “Sync now”."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: two equal buttons",
+     "picture": "images-synced/deck-box-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Both buttons are big and even."
+     ],
+     "cons": [
+      "Wider, and neither looks like the usual choice."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-synced/deck-box-today.png",
+     "shows": "today",
+     "pros": [
+      "Says what syncing does."
+     ],
+     "cons": [
+      "Says “Synced” twice and is much bigger."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-55",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Its other states",
+   "visual": true,
+   "today": "The same large box, with a different sentence in each.",
+   "problem": "Each needs to be as short as the main one.",
+   "proposal": "A failure is the app’s red notice with Try again. The others are one line.",
+   "checked": "Read in the app code on 2026-12-23; pictures are rough builds.",
+   "picture": "images-synced/deck-states.png",
+   "shows": "proposed",
+   "yes": "Looks right",
+   "no": "Change"
+  },
+  {
+   "id": "Q-56",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "The check before “Stop syncing”. Right as it is? Click any words to change them.",
+   "screen": "images-synced/words/confirm.html"
+  },
+  {
+   "id": "Q-57",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Our other words, gathered on one card. Click any to change them.",
+   "screen": "images-synced/words/words.html"
+  },
+  {
+   "id": "L-12",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "Two things that change. Change either.",
+   "calls": [
+    {
+     "id": "offstop",
+     "call": "With sync off in Settings, the box has no “Stop syncing”",
+     "why": "Turn sync on first to stop one project."
+    },
+    {
+     "id": "twice",
+     "call": "A second failure in a row adds Report bug and Diagnose",
+     "why": "The first shows Try again only, when the cause is unknown.",
+     "visual": true,
+     "picture": "images-synced/deck-failed2.png",
+     "shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "Q-58",
+   "late": "It came up with downloading big files: what a file on the phone is good for.",
+   "words": true,
+   "surface": "Project files",
+   "path": "The Synced box",
+   "headline": "A Download button in the Android app?",
+   "today": "The app used by itself can’t save a file to the phone’s Downloads. A file it can’t show, such as a zip, is a dead end.",
+   "problem": "You can get a big file onto the phone and still not use it.",
+   "proposal": "Add Download, saving to the phone’s Downloads folder.",
+   "checked": "Read in the app code on 2026-12-23: the button shows only when connected to a computer.",
+   "options": [
+    {
+     "id": "add",
+     "label": "Add the button",
+     "summary": "Download saves the file to the phone’s Downloads.",
+     "pros": [
+      "Any file can be used in other apps."
+     ],
+     "cons": [
+      "Small addition; needs a try on a real phone."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "summary": "No change.",
+     "pros": [
+      "Nothing new to test."
+     ],
+     "cons": [
+      "Files it can’t show stay a dead end."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-16",
+   "page": "Messages that weren't sent",
+   "stage": "design",
+   "intro": "Another device took the chat over while messages were still waiting here. They never left this device, so the other one shows nothing."
+  },
+  {
+   "id": "Q-59",
+   "words": true,
+   "surface": "Chat",
+   "path": "A chat taken over by another device",
+   "headline": "How the waiting messages look here",
+   "visual": true,
+   "today": "They show as “Paused”, with pencil, bin and send arrow.",
+   "problem": "“Paused” doesn’t say they never went. You chose the words “Send here” and “Discard” earlier. “Your buttons” has them. “One word” uses neither: the send arrow and bin do those jobs.",
+   "proposal": "Say “Not sent”. Pick how much else changes.",
+   "checked": "Read in the app code on 2026-12-23. Posed with made-up messages, not a real takeover.",
+   "variants": [
+    {
+     "id": "c",
+     "label": "One word",
+     "picture": "images-last-open/deck-unsent-c.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing new to learn, and you can still edit.",
+      "One line each on a phone."
+     ],
+     "cons": [
+      "Drops your words “Send here” and “Discard”.",
+      "A phone cuts long messages short."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "a",
+     "label": "Your buttons",
+     "picture": "images-last-open/deck-unsent-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Has your words “Send here” and “Discard”."
+     ],
+     "cons": [
+      "No editing. Discard loses the words.",
+      "Two lines each on a phone."
+     ]
+    },
+    {
+     "id": "b",
+     "label": "One box",
+     "picture": "images-last-open/deck-unsent-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Tidiest with several messages.",
+      "Has your two words."
+     ],
+     "cons": [
+      "All or nothing: you can’t keep just one.",
+      "No editing."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-17",
+   "page": "Models in a chat on another device",
+   "stage": "design",
+   "intro": "The chat runs on the Laptop. You are watching it from here."
+  },
+  {
+   "id": "Q-60",
+   "words": true,
+   "surface": "Chat",
+   "path": "The model button, built-in assistant chats",
+   "headline": "Which models the list shows",
+   "visual": true,
+   "today": "It lists this device’s models.",
+   "problem": "The other device refuses a model it doesn’t have.",
+   "proposal": "List the models of the device running the chat.",
+   "checked": "Read in the app code on 2026-12-23; model names are made up.",
+   "variants": [
+    {
+     "id": "host",
+     "label": "Laptop’s models",
+     "picture": "images-last-open/deck-models-host.png",
+     "shows": "proposed",
+     "pros": [
+      "Every model listed can be picked."
+     ],
+     "cons": [
+      "Your favourites and “add providers” aren’t there."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "label": "Keep today’s",
+     "picture": "images-last-open/deck-models-today.png",
+     "shows": "today",
+     "pros": [
+      "Your favourites stay on top."
+     ],
+     "cons": [
+      "Some picks are refused."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-61",
+   "words": true,
+   "surface": "Chat",
+   "path": "The model button, when that device is off",
+   "headline": "When the Laptop is off",
+   "visual": true,
+   "today": "The list opens with this device’s models, though nothing can change.",
+   "problem": "It offers choices that can’t work.",
+   "proposal": "Dim the model button. The line above the message box already says why.",
+   "checked": "Read in the app code on 2026-12-23.",
+   "variants": [
+    {
+     "id": "b",
+     "label": "Dimmed button",
+     "picture": "images-last-open/deck-off-b.png",
+     "shows": "proposed",
+     "pros": [
+      "Nothing opens, nothing said twice."
+     ],
+     "cons": [
+      "A dimmed button gives no reason when tapped."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "a",
+     "label": "Small note",
+     "picture": "images-last-open/deck-off-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Tapping it answers you."
+     ],
+     "cons": [
+      "Says “Laptop is offline.” a second time."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-18",
+   "page": "Joining: the words",
+   "stage": "design",
+   "intro": "Three changes. Type your own words in any box. Your sentence about unifying paired devices stays as it is."
+  },
+  {
+   "id": "Q-62",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The instruction beside the code",
+   "today": "“On the new device, open YouCoded, go to Settings, then Devices, then Join. Scan this code.”",
+   "problem": "No button is called just “Join”. It reads “Join your devices”, or “Join another set of devices” once a device has others.",
+   "proposal": "“…then Devices, then the Join button. Scan this code.” Right for both, and the smallest change, though it doesn’t give the button’s full name.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: On the new device, open YouCoded, go to Settings, then Devices, then the Join button. Scan this code.",
+   "picture": "images-last-open/deck-join-how.png",
+   "shows": "proposed",
+   "visual": true,
+   "resolved": "Built with your words, capitals corrected. The two separate lines are gone."
+  },
+  {
+   "id": "Q-63",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The line above the two counts",
+   "today": "“Both sides already hold chats and projects. Combining puts them together. Nothing is deleted.”",
+   "problem": "The title and the two counts already say the first two sentences.",
+   "proposal": "“Nothing is deleted.” Read at a glance, but no longer says in words that both get everything.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: Nothing is deleted.",
+   "picture": "images-last-open/deck-join-combine.png",
+   "shows": "proposed",
+   "visual": true,
+   "resolved": "The line is removed. Nothing sits above the two counts."
+  },
+  {
+   "id": "Q-64",
+   "words": true,
+   "surface": "Devices",
+   "path": "Joining two groups",
+   "headline": "The title while the adding device waits",
+   "today": "“Join your devices”, although you started at “Add a device”.",
+   "problem": "The title changes halfway, as if you were somewhere else.",
+   "proposal": "“Add a device” from start to end: one name for one task, though the two devices then show different titles.",
+   "checked": "Read in the app code on 2026-12-23; pictures use made-up devices.",
+   "answer": "words",
+   "prompt": "Type the words you want. Proposed: Add a device",
+   "picture": "images-last-open/deck-join-title.png",
+   "shows": "proposed",
+   "visual": true,
+   "resolved": "The waiting screen is now the same window with your words; only the button shows it is waiting."
+  },
+  {
+   "id": "P-19",
+   "page": "How these work",
+   "stage": "design",
+   "intro": "Each row is my suggestion. Change any."
+  },
+  {
+   "id": "L-13",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "What you would notice",
+   "headline": "Five things that happen across devices",
+   "calls": [
+    {
+     "id": "limit",
+     "call": "“Continue when it resets” moves with a chat, and stops on a device the chat was taken from",
+     "why": "You see the same waiting line on the new device.",
+     "more": {
+      "today": "That feature isn’t in this version yet. As written, moving a chat cancels the wait without saying so.",
+      "change": "The wait travels with the chat.",
+      "pros": [
+       "Nothing is silently lost.",
+       "No stray “continue” into an old copy."
+      ],
+      "cons": [
+       "On a different account, it waits longer than needed; Cancel is there."
+      ]
+     }
+    },
+    {
+     "id": "send",
+     "call": "Sending a not-sent message puts it in the chat where it runs now",
+     "why": "The chat doesn’t come back to this device.",
+     "more": {
+      "today": "There is no way to send it after a takeover.",
+      "change": "It goes to the running device.",
+      "pros": [
+       "The chat doesn’t jump between devices."
+      ],
+      "cons": [
+       "Files attached to it may be refused by the other device."
+      ]
+     }
+    },
+    {
+     "id": "maybe",
+     "call": "A message that may already have arrived still says “Unconfirmed”",
+     "why": "So it isn’t sent twice by accident.",
+     "more": {
+      "today": "“Unconfirmed” with Dismiss and a check button.",
+      "change": "No change.",
+      "pros": [
+       "You check the chat before sending again."
+      ],
+      "cons": [
+       "Two labels can show at once."
+      ]
+     }
+    },
+    {
+     "id": "search",
+     "call": "Searching past chats finds a chat’s words only if the chat has run on this computer",
+     "why": "Suggested for the first release; searching the rest comes later.",
+     "more": {
+      "today": "A chat that only ran elsewhere is kept here in another form, which search doesn’t read.",
+      "change": "No change in this release.",
+      "pros": [
+       "Nothing more to build before release."
+      ],
+      "cons": [
+       "A search can miss a chat you know you had."
+      ]
+     }
+    },
+    {
+     "id": "waiting",
+     "call": "A big file waiting on an unnamed device just says “Waiting”",
+     "why": "Normally it says “Waiting for Laptop”.",
+     "more": {
+      "today": "Built this way on the Mesh branch.",
+      "change": "No change.",
+      "pros": [
+       "Never shows a blank or made-up name."
+      ],
+      "cons": [
+       "Doesn’t say what it is waiting for."
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-20",
+   "page": "Words: chat bars",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-14",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Chat screen",
+   "headline": "Bars and notices in a chat",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "off",
+     "call": "Keep “Laptop is offline.”",
+     "why": "The bar when the other device is off.",
+     "picture": "images-wording/crop-offline.png",
+     "shows": "built"
+    },
+    {
+     "id": "chip",
+     "call": "Drop “(offline)” from the device button below",
+     "why": "The bar above it already says so."
+    },
+    {
+     "id": "update",
+     "call": "Keep “Update YouCoded to keep using this chat.”",
+     "why": "When this app is older than the other one.",
+     "picture": "images-wording/crop-update.png",
+     "shows": "built"
+    },
+    {
+     "id": "closed",
+     "call": "Keep “Phone no longer has this chat open.” and “Continue here”",
+     "why": "When the chat was closed over there.",
+     "picture": "images-wording/crop-closed.png",
+     "shows": "built"
+    },
+    {
+     "id": "connect",
+     "call": "Keep “Connecting to Phone…”",
+     "why": "Shown for a moment while connecting.",
+     "picture": "images-wording/crop-connecting.png",
+     "shows": "built"
+    },
+    {
+     "id": "poptitle",
+     "call": "Keep “Phone is offline” and “Continuing here moves it to this device, and anything Phone has not sent yet shows up as a second version.”",
+     "why": "The window that opens before you continue here.",
+     "picture": "images-wording/crop-chat-off-popup.png",
+     "shows": "built"
+    },
+    {
+     "id": "popfirst",
+     "call": "Drop “This chat runs on Phone.” from that window",
+     "why": "Its title already names the phone."
+    },
+    {
+     "id": "resume",
+     "call": "Keep “This chat isn't on this device yet.”",
+     "why": "In the list of past chats.",
+     "picture": "images-wording/crop-resume-away.png",
+     "shows": "built"
+    }
+   ],
+   "resolved": "That bar is going. Closing a chat closes it everywhere; if the app only quit or crashed there, the chat starts again by itself."
+  },
+  {
+   "id": "P-21",
+   "page": "Words: moving a chat",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-15",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Move window",
+   "headline": "Moving a chat to another device",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "wait",
+     "call": "Keep “The switch waits for a running reply to end.”",
+     "why": "The move window.",
+     "picture": "images-wording/crop-move-here.png",
+     "shows": "built"
+    },
+    {
+     "id": "helpers",
+     "call": "Keep “2 helpers still working on Phone will stop.”",
+     "why": "Same window, when helpers are working."
+    },
+    {
+     "id": "files",
+     "call": "Keep “This project's files are not shared, so files changed on Phone are not on this device.”",
+     "why": "Same window, when the project is not shared."
+    },
+    {
+     "id": "commands",
+     "call": "Keep “2 commands running in the background will stop.” and “1 helper still working will stop.”",
+     "why": "Moving away from this device.",
+     "picture": "images-wording/crop-move-commands.png",
+     "shows": "built"
+    },
+    {
+     "id": "refused",
+     "call": "Keep “Phone can't take this chat” and “That device does not have this chat's project.”",
+     "why": "When the other device cannot take it.",
+     "picture": "images-wording/crop-move-refused.png",
+     "shows": "built"
+    },
+    {
+     "id": "late",
+     "call": "Keep “The assistant is still replying. Its files switch on when the reply ends.”",
+     "why": "Under your “sync is complete” line, after a project copy.",
+     "picture": "images-wording/crop-copy-done-late.png",
+     "shows": "built"
+    }
+   ],
+   "resolved": "Your “Enable sync for this project?” window now opens in both directions, in place of these lines."
+  },
+  {
+   "id": "P-22",
+   "page": "Words: pairing and phone",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-16",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Pairing",
+   "headline": "Pairing a new device",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "scan",
+     "call": "Keep “Join your devices”, “On a device you already use, open Settings > Devices > Add a device. Point this camera at the code.” and “Type a code instead”",
+     "why": "The camera screen on the new device.",
+     "picture": "images-wording/crop-pair-scan.png",
+     "shows": "built"
+    },
+    {
+     "id": "type",
+     "call": "Keep “Type the code” and “The code is on your other device, under Settings > Devices > Add a device.”",
+     "why": "Typing instead of scanning.",
+     "picture": "images-wording/crop-pair-type.png",
+     "shows": "built"
+    },
+    {
+     "id": "conn",
+     "call": "Keep “Connecting to the other device”",
+     "why": "While the two find each other.",
+     "picture": "images-wording/crop-pair-connecting.png",
+     "shows": "built"
+    },
+    {
+     "id": "bg",
+     "call": "Keep “Keep syncing when the app is closed” and “Allow YouCoded to keep running so your devices stay up to date.”",
+     "why": "Asked once on a phone, after pairing. The phone cuts the title off, as pictured; a shorter one would fit.",
+     "picture": "images-wording/crop-phone-background.png",
+     "shows": "built"
+    },
+    {
+     "id": "bgdrop",
+     "call": "Drop “Android can stop YouCoded in the background, which pauses syncing between your devices.”",
+     "why": "From that same window. The next sentence still says what to do."
+    }
+   ]
+  },
+  {
+   "id": "P-23",
+   "page": "Words: Devices",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone."
+  },
+  {
+   "id": "L-17",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Devices",
+   "headline": "Settings, Devices",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "unpaired",
+     "call": "Drop “This device is not paired with any other yet.”",
+     "why": "With nothing paired, the button below already says what to do.",
+     "picture": "images-wording/crop-devices-unpaired.png",
+     "shows": "built"
+    },
+    {
+     "id": "host",
+     "call": "Keep “Not reachable since 5:59 AM” and “Our server is holding your chats until the super-host is back. Check that it is on and online.”",
+     "why": "When the super-host can't be reached.",
+     "picture": "images-wording/crop-devices-superhost-off.png",
+     "shows": "built"
+    },
+    {
+     "id": "wifi",
+     "call": "Keep “Connect directly on home wifi”",
+     "why": "The switch at the top.",
+     "picture": "images-wording/crop-devices-wifi.png",
+     "shows": "built"
+    },
+    {
+     "id": "wifidrop",
+     "call": "Drop “Devices on the same wifi talk to each other directly, without the relay.”",
+     "why": "The title says it, and “relay” means nothing to most people."
+    },
+    {
+     "id": "ask",
+     "call": "Keep “Allow YouCoded on your network?” and “Your computer is about to ask whether YouCoded may find other devices on your network. Choose Allow, so your devices can connect directly on your wifi.”",
+     "why": "Shown just before the computer's own question.",
+     "picture": "images-wording/crop-wifi-ask.png",
+     "shows": "built"
+    },
+    {
+     "id": "remove",
+     "call": "Keep “Laptop stops getting new chats. Chats that run on it move to your other devices.” and “Anything it had not sent is lost unless you add it again.”",
+     "why": "The Remove window.",
+     "picture": "images-wording/crop-devices-remove.png",
+     "shows": "built"
+    },
+    {
+     "id": "removedrop",
+     "call": "Drop “It keeps what it has and can be added again.”",
+     "why": "From the Remove window. The warning that follows stays."
+    },
+    {
+     "id": "stale",
+     "call": "Keep “Not on for 34 days” and “Remove it from your devices?”",
+     "why": "A device not on for a month.",
+     "picture": "images-wording/crop-devices-stale.png",
+     "shows": "built"
+    },
+    {
+     "id": "staledrop",
+     "call": "Drop “Tablet has not been on for 34 days.”",
+     "why": "From that window: the title says it and the button names the device."
+    },
+    {
+     "id": "clock",
+     "call": "Keep “Clocks don't match” and “Laptop's clock is about 5 minutes behind this device's, so direct connections at home are paused. Turn on automatic date and time on both devices.”",
+     "why": "When two clocks disagree.",
+     "picture": "images-wording/crop-devices-clock.png",
+     "shows": "built"
+    }
+   ],
+   "resolved": "All three switches go below the device lists."
+  },
+  {
+   "id": "P-24",
+   "page": "Sentences that aren't true",
+   "stage": "design",
+   "intro": "Tick = yes. Pencil = your own words, or “keep”. Pictures show computer and phone. These four only cut words."
+  },
+  {
+   "id": "L-18",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "Words to fix",
+   "headline": "Four sentences the app no longer lives up to",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "fifty",
+     "call": "Drop “files over 50 MB” from “Secret files, files over 50 MB, and files the project can rebuild stay on the other device.”",
+     "why": "Big files now travel between paired devices. Only the old GitHub backup still skips them.",
+     "picture": "images-wording/crop-copy-window.png",
+     "shows": "built"
+    },
+    {
+     "id": "kept",
+     "call": "Drop “and are not kept” from “Messages sent while you are away from home pass through our server and are not kept.”",
+     "why": "With cloud caching on, our server holds a locked copy. You asked for “without being kept” before caching existed.",
+     "picture": "images-wording/crop-superhost-window.png",
+     "shows": "built"
+    },
+    {
+     "id": "deleted",
+     "call": "Drop “It will be deleted from all of your devices.” from Delete",
+     "why": "Copies can stay in old GitHub backups, Google's memory of an Antigravity chat, or a chat file the app can't fully read.",
+     "picture": "images-wording/crop-delete-version.png",
+     "shows": "built"
+    },
+    {
+     "id": "byitself",
+     "call": "Drop “This carries on by itself.” under a waiting file when no device is named",
+     "why": "A drive that refuses a big file for good shows it too, and then nothing carries on."
+    }
+   ]
+  },
+  {
+   "id": "P-26",
+   "page": "Small things",
+   "stage": "design",
+   "intro": "Each row is my suggestion. Tick it, or say what you want instead."
+  },
+  {
+   "id": "L-19",
+   "words": true,
+   "surface": "Devices and chats",
+   "path": "What you would notice",
+   "headline": "Small behaviours",
+   "calls": [
+    {
+     "id": "terminal",
+     "call": "With the Laptop off, the terminal view shows the same bar as the chat view: “Laptop is offline.” with Continue here",
+     "why": "Today it only says “This lives on Laptop.” and you have to switch back to the chat to carry on."
+    },
+    {
+     "id": "confirm",
+     "call": "If Check Delivery finds a message did arrive, the messages waiting behind it go by themselves",
+     "why": "Today they stay stopped until you press Dismiss."
+    },
+    {
+     "id": "space",
+     "call": "When there isn't room to copy a project, show the free space only once",
+     "why": "Today the size bar and the red box both say it. The red box would say “Not enough room.”"
+    },
+    {
+     "id": "comeback",
+     "call": "A deleted second version that comes back, or its tab closing, stays unexplained",
+     "why": "It comes back when newer words were written in it elsewhere. Explaining it needs a new sentence."
+    },
+    {
+     "id": "branch",
+     "call": "Switching branches in a synced code project also changes the files on your other devices",
+     "why": "Files the new branch lacks go to their trash."
+    }
+   ]
+  },
+  {
+   "id": "P-27",
+   "page": "Starting a chat on another device",
+   "stage": "design",
+   "intro": "You approved this long ago and it was never built. The part behind the screen is ready; only the look is yours to pick."
+  },
+  {
+   "id": "Q-65",
+   "words": true,
+   "visual": true,
+   "surface": "New session",
+   "path": "Choosing the device",
+   "headline": "How do you pick which device a new chat runs on?",
+   "today": "A new chat always runs on the device you are using.",
+   "problem": "From your phone you can’t start a chat that runs on your computer.",
+   "proposal": "A “Runs on” choice at the top, because the folders and models below it are that device’s own. It starts on this device and is hidden if you have only one.",
+   "checked": "Rough builds with made-up devices, 2026-12-23, shown on a phone; the computer’s form is the same. A and C show the list open; B has no list.",
+   "variants": [
+    {
+     "id": "box",
+     "label": "A box, like the others",
+     "picture": "images-runson/deck-a.png",
+     "shows": "proposed",
+     "pros": [
+      "Matches Project folder and Model.",
+      "Easy to tap; long names fit."
+     ],
+     "cons": [
+      "Makes the form one box taller."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "buttons",
+     "label": "A button per device",
+     "picture": "images-runson/deck-b.png",
+     "shows": "proposed",
+     "pros": [
+      "One tap; you see at once what is off."
+     ],
+     "cons": [
+      "Wraps to two lines with three devices, and grows with each one."
+     ]
+    },
+    {
+     "id": "chip",
+     "label": "A small chip",
+     "picture": "images-runson/deck-c.png",
+     "shows": "proposed",
+     "pros": [
+      "Shortest. Looks like the chip under a chat."
+     ],
+     "cons": [
+      "Smaller to tap; easy to overlook."
+     ]
+    }
+   ],
+   "resolved": "The open list now uses the app’s own dropdown, so its corners match the box. Shown on the next page."
+  },
+  {
+   "id": "P-28",
+   "page": "The terminal of a chat on another device",
+   "stage": "design",
+   "intro": "This is built. On a computer it simply fits; a phone needs your pick."
+  },
+  {
+   "id": "Q-66",
+   "words": true,
+   "visual": true,
+   "surface": "Terminal",
+   "path": "On a phone",
+   "headline": "How should a computer’s wide terminal fit on a phone?",
+   "today": "The terminal view only says “This lives on Laptop.”",
+   "problem": "A computer’s terminal is about three times as wide as a phone, and its lines can’t be re-wrapped.",
+   "proposal": "Show it live at a size you can read. What you type goes in as a chat message.",
+   "checked": "Taken from the built screen with a made-up chat, 2026-12-23.",
+   "variants": [
+    {
+     "id": "scroll",
+     "label": "Readable, scroll sideways",
+     "picture": "images-runson/deck-term-scroll.png",
+     "shows": "proposed",
+     "pros": [
+      "You can read it."
+     ],
+     "cons": [
+      "Long lines run off the right until you scroll."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "fit",
+     "label": "Shrunk to fit",
+     "picture": "images-runson/deck-term-fit.png",
+     "shows": "proposed",
+     "pros": [
+      "You see the whole width at once."
+     ],
+     "cons": [
+      "The text is too small to read on a real phone."
+     ]
+    }
+   ],
+   "resolved": "You asked how Remote access does it: it re-fits the running terminal to the phone’s width, readable, no sideways scrolling. The Mesh follows that."
+  },
+  {
+   "id": "P-30",
+   "page": "After “Stop syncing”",
+   "stage": "design",
+   "intro": "The question I asked in chat, so everything waiting for you is in one place."
+  },
+  {
+   "id": "Q-70",
+   "words": true,
+   "surface": "Projects",
+   "path": "Synced, then Stop syncing",
+   "headline": "Should a project you stopped syncing be able to sync again?",
+   "today": "“Stop syncing” stops the project on all your devices for good. The window says “You can’t undo this here.”",
+   "problem": "One wrong press and that project can’t sync again until you rename its folder.",
+   "proposal": "Let it be turned back on, because stopping should be a safe thing to press.",
+   "checked": "Tried on your two computers on 2026-12-24: stopping reaches both, and both keep their files. Turning it back on is designed, not built.",
+   "options": [
+    {
+     "id": "again",
+     "label": "It can be turned back on",
+     "pros": [
+      "A mistaken press is easy to fix.",
+      "“Is this the same project?” still protects your files."
+     ],
+     "cons": [
+      "It starts again on all your devices, not only one.",
+      "You’d need to change “You can’t undo this here.”",
+      "About 3 hours more work, plus a review."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "forgood",
+     "label": "Stopping is for good",
+     "pros": [
+      "Works like this today; less to build."
+     ],
+     "cons": [
+      "A wrong press blocks the project until its folder is renamed.",
+      "You’d need to write what people see when they try again."
+     ]
+    }
+   ],
+   "late": "The two-computer tests showed that a stopped project can’t sync again."
+  },
+  {
+   "id": "P-29",
+   "page": "Projects on your other devices",
+   "stage": "design",
+   "intro": "You decided a project is listed everywhere. The list was never built that way."
+  },
+  {
+   "id": "Q-67",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Press the project name to open the list",
+   "headline": "How should a project that is only on another device look in the list?",
+   "today": "You decided a project is listed everywhere and downloads only when you turn sync on for it there. The list shows only this device’s projects.",
+   "problem": "A project on your laptop does not appear on your desktop at all.",
+   "proposal": "List it, with the device that has it where the folder would be.",
+   "variants": [
+    {
+     "id": "mixed",
+     "label": "Mixed in",
+     "picture": "images-other-projects/list-a-pc.png",
+     "shows": "proposed",
+     "summary": "Among your projects, with the same small device label as the Resume list.",
+     "pros": [
+      "One list; search finds everything."
+     ],
+     "cons": [
+      "Only the missing folder and counts say it is not here."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "grouped",
+     "label": "Grouped by device",
+     "picture": "images-other-projects/list-b-pc.png",
+     "shows": "proposed",
+     "summary": "Below your projects, under each device’s name.",
+     "pros": [
+      "Very clear which ones are not here."
+     ],
+     "cons": [
+      "Easy to miss under a long list.",
+      "A project on two devices appears under only one."
+     ]
+    }
+   ],
+   "resolved": "Redrawn: status chip beside the name, counts under it, a new grey chip."
+  },
+  {
+   "id": "Q-68",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, on a device with none of its own",
+   "headline": "What should Projects show when your only projects are on other devices?",
+   "today": "The card says what a project is and offers “Add a project”. Projects on your other devices are not mentioned.",
+   "problem": "It reads as if you have no projects.",
+   "proposal": "Put their rows inside that card.",
+   "variants": [
+    {
+     "id": "rows",
+     "label": "Text gone",
+     "picture": "images-other-projects/empty-rows-pc.png",
+     "shows": "proposed",
+     "summary": "The heading, your projects, then “Add a project”.",
+     "pros": [
+      "Your projects are the first thing you see."
+     ],
+     "cons": [
+      "Loses the explanation of what a project is."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep",
+     "label": "Text stays",
+     "picture": "images-other-projects/empty-keep-pc.png",
+     "shows": "proposed",
+     "summary": "Today’s card, with the rows above “Add a project”.",
+     "pros": [
+      "Still explains what a project is."
+     ],
+     "cons": [
+      "“Pick the folder you use most to start.” sits above projects you already have.",
+      "On a phone the rows start low."
+     ]
+    }
+   ],
+   "resolved": "Redrawn as the Projects page with the unsynced project selected. The character’s other screens are listed for you."
+  },
+  {
+   "id": "Q-69",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "The window that opens when you press one",
+   "headline": "The window’s first sentence: what should it say when no chat opened it?",
+   "today": "It says: “This chat’s project folder is on Laptop, but is not stored on this device.”",
+   "problem": "Opened from Projects there is no chat, so “This chat’s” is wrong.",
+   "proposal": "Rewrite that one sentence. The rest of the window stays as you approved it.",
+   "picture": "images-other-projects/window-pc.png",
+   "shows": "proposed",
+   "answer": "words",
+   "prompt": "Your sentence",
+   "resolved": "The window is redrawn with your words, in your order."
+  },
+  {
+   "id": "L-20",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects on your other devices",
+   "headline": "Yours to change",
+   "calls": [
+    {
+     "id": "phone-list",
+     "call": "The list on a phone",
+     "why": "Drawn both ways. Same label, a narrower row.",
+     "more": {
+      "today": "The phone has this list.",
+      "problem": "These projects are missing there too.",
+      "change": "They appear in it."
+     },
+     "visual": true,
+     "picture": "images-other-projects/list-a-phone.png",
+     "shows": "proposed",
+     "picture_name": "Mixed in",
+     "before": "images-other-projects/list-b-phone.png",
+     "before_name": "Grouped"
+    },
+    {
+     "id": "phone-empty",
+     "call": "The card on a phone",
+     "why": "Drawn both ways.",
+     "more": {
+      "today": "The same card, centred.",
+      "problem": "The text fills most of the screen.",
+      "change": "It follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-other-projects/empty-rows-phone.png",
+     "shows": "proposed",
+     "picture_name": "Text gone",
+     "before": "images-other-projects/empty-keep-phone.png",
+     "before_name": "Text stays"
+    },
+    {
+     "id": "press",
+     "call": "Pressing one opens the “Enable sync for this project?” window you approved, at once",
+     "why": "It downloads only when you turn sync on there. Cancel leaves you where you were.",
+     "more": {
+      "today": "Nothing is listed to press.",
+      "problem": "You need a way to bring it here.",
+      "change": "No page in between: its files are not here to look at."
+     },
+     "visual": true,
+     "picture": "images-other-projects/window-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-other-projects/window-phone.png",
+     "before_name": "Phone"
+    },
+    {
+     "id": "off",
+     "call": "Device off: the window opens with the download button greyed",
+     "why": "Hovering or holding it will show “Living room Mac mini is off. Turn it on to copy the project.”",
+     "more": {
+      "today": "The greyed button you approved explains itself that way.",
+      "problem": "Nothing can download from a device that is off.",
+      "change": "Same rule here. The row already says “(offline)”."
+     },
+     "visual": true,
+     "picture": "images-other-projects/window-off-pc.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "nosize",
+     "call": "Until the size arrives, the window has no size box",
+     "why": "The download button stays greyed, with no words saying why, until the other device answers.",
+     "more": {
+      "today": "The window opens once the size is known.",
+      "problem": "Here it opens as soon as you press.",
+      "change": "The size box appears when the number does."
+     },
+     "visual": true,
+     "picture": "images-other-projects/window-nosize-pc.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "downloading",
+     "call": "While it downloads, its row shows “Copying the project”, a bar and Stop",
+     "why": "No chat asked, so the row carries it. It keeps going if you close Projects.",
+     "more": {
+      "today": "The bar sits above the message box of the chat that asked.",
+      "problem": "There is no message box here.",
+      "change": "The bar is on the row, in the list and in the card."
+     },
+     "visual": true,
+     "picture": "images-other-projects/copying-row-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-other-projects/copying-row-phone.png",
+     "before_name": "Phone"
+    },
+    {
+     "id": "card-downloading",
+     "call": "The same row inside the card",
+     "why": "A device with no projects of its own shows the download there.",
+     "more": {
+      "today": "The card has no rows.",
+      "problem": "The download needs a place.",
+      "change": "The row carries the bar and Stop."
+     },
+     "visual": true,
+     "picture": "images-other-projects/empty-copying-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-other-projects/empty-copying-phone.png",
+     "before_name": "Phone"
+    },
+    {
+     "id": "stop",
+     "call": "“Stop” puts the row back as it was",
+     "why": "The line “Copy stopped. Nothing was kept. The project is still on Laptop.” is not shown here.",
+     "more": {
+      "today": "That line shows above the message box.",
+      "problem": "There is no message box here.",
+      "change": "The row simply returns to naming Laptop."
+     }
+    },
+    {
+     "id": "done",
+     "call": "When it finishes, it becomes an ordinary project marked “Synced”",
+     "why": "The line “Tax return 2026 sync is complete. The assistant may now access this project’s files.” is not shown here.",
+     "more": {
+      "today": "That line shows above the message box.",
+      "problem": "There is no message box here.",
+      "change": "The row changes, and nothing else announces it."
+     }
+    },
+    {
+     "id": "silent",
+     "call": "Nothing announces that a project is waiting elsewhere",
+     "why": "No pop-up or one-time hint. You see it when you open Projects.",
+     "more": {
+      "today": "Nothing mentions it.",
+      "problem": "You might not think to look.",
+      "change": "It is listed, and nothing more."
+     }
+    },
+    {
+     "id": "two",
+     "call": "On two devices, the row names one",
+     "why": "The one that is on; if both are off, the first.",
+     "more": {
+      "today": "Resume rows name one device.",
+      "problem": "Two names crowd the row.",
+      "change": "One name."
+     }
+    },
+    {
+     "id": "stopped",
+     "call": "“Stop syncing” takes it off the list on devices that don’t have it",
+     "why": "Devices that hold a copy keep their project.",
+     "more": {
+      "today": "Each device keeps its own copy.",
+      "problem": "A device without one has nothing left to get.",
+      "change": "The row disappears there."
+     }
+    }
+   ],
+   "resolved": "The card and both downloading rows are redrawn on the next page."
+  },
+  {
+   "id": "P-31",
+   "page": "Projects and sync, redrawn",
+   "stage": "design",
+   "intro": "Your changes, drawn. Copied from the project list, the project card, the big-file download and the Resume list’s loading bar."
+  },
+  {
+   "id": "Q-71",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "The list: where should the file and chat counts sit?",
+   "today": "You asked for the status chip beside the name, counts under it, and a grey chip for a project only on another device.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "The folder line and description still need a place.",
+   "proposal": "The chip reads “Only on Laptop”. These words are mine; change them if you like.",
+   "variants": [
+    {
+     "id": "under",
+     "label": "Counts on their own line",
+     "picture": "images-r12/list-a-pc.png",
+     "shows": "proposed",
+     "summary": "Name and chip, then counts, then folder, then description.",
+     "pros": [
+      "Easy to scan."
+     ],
+     "cons": [
+      "Each row is taller."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "joined",
+     "label": "Counts beside the folder",
+     "picture": "images-r12/list-b-pc.png",
+     "shows": "proposed",
+     "summary": "Name and chip, then counts and folder on one line.",
+     "pros": [
+      "Fits more projects on screen."
+     ],
+     "cons": [
+      "Long folder names get cut off."
+     ]
+    }
+   ],
+   "resolved": "Chips moved to the right edge with a status dot, counts onto the folder’s line. The grey chips are asked below."
+  },
+  {
+   "id": "Q-72",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, on a device with no projects of its own",
+   "headline": "A device with none of its own: where should the message go?",
+   "today": "The page shows a card about what a project is. Projects on your other devices are not mentioned.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "It reads as if you have no projects.",
+   "proposal": "The Projects page opens on the project from your other device. DRAFT words: “This project is not synced to this device. Enable sync, or create a new project.”",
+   "variants": [
+    {
+     "id": "body",
+     "label": "In the page",
+     "picture": "images-r12/page-a-pc.png",
+     "shows": "proposed",
+     "summary": "The card names the project; the message and buttons sit in the page below.",
+     "pros": [
+      "Looks like the app’s other empty pages."
+     ],
+     "cons": [
+      "Far from the project’s name on a big screen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "card",
+     "label": "Inside the card",
+     "picture": "images-r12/page-b-pc.png",
+     "shows": "proposed",
+     "summary": "Name, message and buttons together in one card.",
+     "pros": [
+      "Everything in one place."
+     ],
+     "cons": [
+      "The rest of the page is blank."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-73",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, after Enable sync and download",
+   "headline": "Downloading: which shape?",
+   "today": "The row you rejected had a label, a bar, a size and buttons over several lines.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "It was too busy.",
+   "proposal": "One small piece taken from elsewhere in the app. The same piece is used in the list and on the page.",
+   "variants": [
+    {
+     "id": "ring",
+     "label": "Ring with stop inside",
+     "picture": "images-r12/dl-ring-pc.png",
+     "shows": "proposed",
+     "summary": "The big-file download you approved: a ring, the total size, press to stop.",
+     "pros": [
+      "Smallest.",
+      "Already approved for big files."
+     ],
+     "cons": [
+      "Does not show how much has arrived as a number."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "line",
+     "label": "Loading bar with MB",
+     "picture": "images-r12/dl-line-pc.png",
+     "shows": "proposed",
+     "summary": "The Resume list’s loading bar: spinner, bar, “1.2 / 2.6 GB”, then Stop.",
+     "pros": [
+      "Shows exactly how far it is."
+     ],
+     "cons": [
+      "Takes a second line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-21",
+   "words": true,
+   "surface": "Projects",
+   "path": "The same screens, other sizes and the window",
+   "headline": "Yours to change",
+   "calls": [
+    {
+     "id": "phone-list",
+     "call": "The list on a phone",
+     "why": "Drawn both ways.",
+     "more": {
+      "today": "The phone has this list.",
+      "problem": "It needs the same chips.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/list-a-phone.png",
+     "shows": "proposed",
+     "picture_name": "Counts under",
+     "before": "images-r12/list-b-phone.png",
+     "before_name": "Counts beside",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "phone-page",
+     "call": "The page on a phone",
+     "why": "Drawn both ways. This also redraws the card you marked “needs work”.",
+     "more": {
+      "today": "The phone shows the same card as a computer.",
+      "problem": "The old card filled the screen with text.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-phone.png",
+     "shows": "proposed",
+     "picture_name": "In the page",
+     "before": "images-r12/page-b-phone.png",
+     "before_name": "Inside the card",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "one-several",
+     "call": "One project or several, the page is the same; the arrow beside the name opens the rest",
+     "why": "Nothing extra to learn.",
+     "more": {
+      "today": "The name opens the list of projects.",
+      "problem": "With several, you need to reach the others.",
+      "change": "The first is selected; the arrow lists the rest."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-pc.png",
+     "shows": "proposed",
+     "picture_name": "The page",
+     "before": "images-r12/list-a-pc.png",
+     "before_name": "Arrow pressed",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-phone",
+     "call": "Downloading in the list on a phone",
+     "why": "Both shapes drawn.",
+     "more": {
+      "today": "No phone design yet.",
+      "problem": "Less width.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/dl-ring-phone.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/dl-line-phone.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-page",
+     "call": "Downloading on the page, computer",
+     "why": "Both shapes, where the buttons were.",
+     "more": {
+      "today": "The page has buttons.",
+      "problem": "They are done with once pressed.",
+      "change": "The piece you picked takes their place."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-ring-pc.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/page-a-line-pc.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-card",
+     "call": "Downloading inside the card, phone",
+     "why": "If you pick “Inside the card”.",
+     "more": {
+      "today": "The card has buttons.",
+      "problem": "They are done with once pressed.",
+      "change": "The piece you picked takes their place."
+     },
+     "visual": true,
+     "picture": "images-r12/page-b-ring-phone.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/page-b-line-phone.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "stop",
+     "call": "Remove only “You can’t undo this here.” from Stop syncing",
+     "why": "You chose that a stopped project can sync again, so the sentence is untrue.",
+     "more": {
+      "today": "The window ends with that sentence.",
+      "problem": "It is no longer true.",
+      "change": "Only that sentence goes."
+     },
+     "visual": true,
+     "picture": "images-r12/stop-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/stop-before.png",
+     "before_name": "Today"
+    }
+   ]
+  },
+  {
+   "id": "P-32",
+   "page": "The window, the files, and Runs on",
+   "stage": "design",
+   "intro": "The window in your words, which files stay behind, and the new list’s corners."
+  },
+  {
+   "id": "L-22",
+   "words": true,
+   "surface": "Projects",
+   "path": "The window after pressing Enable sync",
+   "headline": "Your words, in the window",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "one",
+     "call": "Opened from Projects or a chat, one other device has the files",
+     "why": "“Your laptop” is shown as the device’s own name.",
+     "more": {
+      "today": "The window starts “This chat’s project folder is on Laptop”.",
+      "problem": "From Projects there is no chat.",
+      "change": "Your two paragraphs."
+     },
+     "visual": true,
+     "picture": "images-r12/win-projects-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-projects-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "several",
+     "call": "Several devices have the files: both are named",
+     "why": "Same words, two names.",
+     "more": {
+      "today": "Only one device was named.",
+      "problem": "Several may hold it.",
+      "change": "“Laptop and Desktop”."
+     },
+     "visual": true,
+     "picture": "images-r12/win-several-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-several-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "send",
+     "call": "Sending a chat to a device that lacks the project: name that device, not “this device”",
+     "why": "The files are on the device in your hand.",
+     "more": {
+      "today": "“This device” would be wrong here.",
+      "problem": "You would be told the opposite of the truth.",
+      "change": "“stored only on this device … on Desktop.”"
+     },
+     "visual": true,
+     "picture": "images-r12/win-send-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-send-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "slips",
+     "call": "These slips of typing are fixed, nothing else",
+     "why": "“after” → “After”; “transfered” → “transferred”; “Enabling sync to access” → “Enable sync to access”; straight quote marks → curly ones."
+    },
+    {
+     "id": "examples",
+     "call": "x is “passwords and keys”; y is “installed packages”",
+     "why": "Your two placeholders, filled with real examples. Change either."
+    },
+    {
+     "id": "which",
+     "call": "Which files aren’t synced",
+     "why": "Passwords, keys and sign-in files. Parts a program can rebuild, like installed packages and built output. Computer clutter files. Anything the project’s own ignore list names. Names some computers can’t hold. Large files and ordinary documents do sync."
+    }
+   ]
+  },
+  {
+   "id": "L-23",
+   "words": true,
+   "surface": "New chat",
+   "path": "New session, Runs on",
+   "headline": "Runs on",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "corners",
+     "call": "The open list’s corners match the box",
+     "why": "It is now the app’s own dropdown, built and working.",
+     "more": {
+      "today": "The drawn list had rounder corners than its box.",
+      "problem": "They did not feel like a pair.",
+      "change": "One shape for both."
+     },
+     "visual": true,
+     "picture": "images-r12/runson-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r12/runson-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "draft",
+     "call": "One new sentence, DRAFT: “This chat may already have started on Laptop. Check there before starting another.”",
+     "why": "Said only if the other device restarted in the middle of starting it. Change it if you like."
+    }
+   ]
+  },
+  {
+   "id": "P-33",
+   "page": "The character, screen by screen",
+   "stage": "design",
+   "intro": "Every screen that draws it. Tick a row to remove it there; write “keep” to keep it. The floating buddy stays."
+  },
+  {
+   "id": "L-24",
+   "words": true,
+   "surface": "Whole app",
+   "path": "Screens that draw the character",
+   "headline": "Remove the character?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "first",
+     "call": "Remove it from the first-ever welcome screen",
+     "why": "Computer only; on a phone this screen has no character today.",
+     "more": {
+      "today": "It stands beside “Start your first session”.",
+      "problem": "You may not want it here.",
+      "change": "The words centre on their own."
+     },
+     "visual": true,
+     "picture": "images-r12/c-first-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-first-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "returning",
+     "call": "Remove it from the welcome screen with no chat open",
+     "why": "Computer picture.",
+     "more": {
+      "today": "It stands above “New session”.",
+      "problem": "You may not want it here.",
+      "change": "The buttons stay."
+     },
+     "visual": true,
+     "picture": "images-r12/c-returning-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-returning-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "init",
+     "call": "Remove it from “Initializing session...”",
+     "why": "Shown while a chat starts.",
+     "more": {
+      "today": "It sits above the words.",
+      "problem": "You may not want it here.",
+      "change": "Words only."
+     },
+     "visual": true,
+     "picture": "images-r12/init-after-pc.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/init-before-pc.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "moved",
+     "call": "Remove it from the “taken over on another device” screen",
+     "why": "Shown on the device a chat left.",
+     "more": {
+      "today": "It sits above the message.",
+      "problem": "You may not want it here.",
+      "change": "Message and buttons only."
+     },
+     "visual": true,
+     "picture": "images-r12/moved-after-pc.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/moved-before-pc.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "empty",
+     "call": "Remove it from the card for no projects",
+     "why": "The card you called terrible.",
+     "more": {
+      "today": "It sits beside the text.",
+      "problem": "You may not want it here.",
+      "change": "Text and button only."
+     },
+     "visual": true,
+     "picture": "images-r12/c-empty-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-empty-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "tour",
+     "call": "Remove it from the tour’s speech bubble",
+     "why": "The bubble then has no speaker or pointer beside it.",
+     "more": {
+      "today": "It stands beside the bubble, as if talking.",
+      "problem": "Without it the bubble is just a note.",
+      "change": "The bubble stays; its pointer goes too."
+     },
+     "visual": true,
+     "picture": "images-r12/c-tour-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-tour-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "phones",
+     "call": "On a phone, the same choices apply",
+     "why": "The card and tour, shown as examples.",
+     "more": {
+      "today": "Phones show the character on the card and tour.",
+      "problem": "One choice should cover both sizes.",
+      "change": "Your ticks above apply to phones too."
+     },
+     "visual": true,
+     "picture": "images-r12/empty-after-phone.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/empty-before-phone.png",
+     "before_name": "Today"
+    }
+   ],
+   "resolved": "Removed on every screen; spinner added; the card centred with text on the left. Built."
+  },
+  {
+   "id": "P-34",
+   "page": "Too many grey chips",
+   "stage": "design",
+   "intro": "One choice, then four rows. “Sync stopped” is gone in both: a stopped project now reads like one never synced."
+  },
+  {
+   "id": "Q-74",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "Which grey chips should the list keep?",
+   "today": "Grey means two things: “Not synced” is a project only here; “Only on Laptop” is one only there.",
+   "checked": "Read sync-dot-state.ts and ProjectSwitcher.tsx in the built list; both pictures are the built app in the workbench.",
+   "problem": "You said there are too many grey chips and the difference is unclear.",
+   "proposal": "Drop the chip on projects that are only here, so grey always means “it’s on another device”.",
+   "variants": [
+    {
+     "id": "keep",
+     "label": "A: keep both",
+     "picture": "images-r13/chips-a-pc.png",
+     "shows": "built",
+     "summary": "Grey “Not synced” and grey “Only on Laptop”.",
+     "pros": [
+      "Every project says where it stands."
+     ],
+     "cons": [
+      "Two kinds of grey chip."
+     ]
+    },
+    {
+     "id": "drop",
+     "label": "B: only elsewhere",
+     "picture": "images-r13/chips-b-pc.png",
+     "shows": "proposed",
+     "summary": "No chip on a project that is only here.",
+     "pros": [
+      "Fewer chips. Grey always means another device."
+     ],
+     "cons": [
+      "The list no longer shows which projects aren’t synced, even with one device. Open one: its card still says “Not synced”, with “Turn on sync”."
+     ],
+     "recommended": true
+    }
+   ],
+   "resolved": "Every project now has a chip, at the top right beside the name, with the counts under it. Built."
+  },
+  {
+   "id": "L-25",
+   "words": true,
+   "surface": "Projects on a phone",
+   "path": "Projects, press the project name",
+   "headline": "Yours to change",
+   "calls": [
+    {
+     "id": "phone",
+     "call": "Your grey-chip choice applies on a phone too",
+     "why": "A on the left, B on the right.",
+     "more": {
+      "today": "The phone list has the same chips.",
+      "problem": "One choice should cover both sizes.",
+      "change": "A or B, same as the computer."
+     },
+     "visual": true,
+     "picture": "images-r13/chips-b-phone.png",
+     "shows": "proposed",
+     "picture_name": "B",
+     "before": "images-r13/chips-a-phone.png",
+     "before_name": "A",
+     "before_shows": "built"
+    },
+    {
+     "id": "sort",
+     "call": "The list is sorted by when you last used each project",
+     "why": "Here or elsewhere, together. Unknown ones go last. Rows stay put while the list is open.",
+     "more": {
+      "today": "The first build took turns: one from here, one from elsewhere.",
+      "problem": "Under “Recent”, taking turns means nothing.",
+      "change": "Newest use first, from any device."
+     },
+     "visual": true,
+     "picture": "images-r13/chips-a-pc.png",
+     "shows": "built",
+     "picture_name": "By last use",
+     "before": "images-r13/sort-before.png",
+     "before_name": "Taking turns",
+     "before_shows": "built"
+    },
+    {
+     "id": "waiting",
+     "call": "A download waiting its turn says “Waiting”",
+     "why": "In the list and on the page. You can still stop it.",
+     "more": {
+      "today": "The first build showed an empty ring with no words.",
+      "problem": "It looked stuck.",
+      "change": "“Waiting” under the name, or under the ring."
+     },
+     "visual": true,
+     "picture": "images-r13/waiting-list.png",
+     "shows": "built",
+     "picture_name": "In the list",
+     "before": "images-r13/waiting-page.png",
+     "before_name": "On the page",
+     "before_shows": "built"
+    },
+    {
+     "id": "enable",
+     "call": "“Turn on sync” becomes “Enable sync” everywhere",
+     "why": "Four places: a project’s button; the empty list in Backup & sync; and two “once you turn on Sync in Settings” notes, when adding or importing.",
+     "more": {
+      "today": "A project here says “Turn on sync”; one elsewhere says “Enable sync”.",
+      "problem": "Two names for one action.",
+      "change": "All four say “enable”. Nothing else changes. Built once you tick it."
+     },
+     "visual": true,
+     "picture": "images-r13/enable-after.png",
+     "shows": "proposed",
+     "picture_name": "Enable sync",
+     "before": "images-r13/enable-before.png",
+     "before_name": "Turn on sync",
+     "before_shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-35",
+   "page": "The rows, built",
+   "stage": "design",
+   "intro": "Your three notes on the list, built. Each row is one thing you will see."
+  },
+  {
+   "id": "L-26",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "Check the built rows",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "corner",
+     "call": "The chip is at the top right, on the same line as the name",
+     "why": "The same on every row.",
+     "more": {
+      "today": "The chip sat halfway down the row.",
+      "problem": "You asked for it in line with the name.",
+      "change": "Moved to the name’s line, at the right edge."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "counts",
+     "call": "The file and chat counts are directly under the chip",
+     "why": "Same line as the folder.",
+     "more": {
+      "today": "The counts sat in front of the folder.",
+      "problem": "You asked for them under the chip.",
+      "change": "Folder on the left, counts on the right. Only the folder gets cut off."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "every",
+     "call": "Every project has a chip: “Not synced” now reads “Only on this device”",
+     "why": "Also on projects that never left this device while Sync is off; those said “Sync off” or nothing.",
+     "more": {
+      "today": "Some projects said “Not synced”, some had no chip.",
+      "problem": "You asked for a chip on every project.",
+      "change": "All chips use the status dot."
+     },
+     "visual": true,
+     "picture": "images-r14/list-download-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-download-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "stopped",
+     "call": "One case still reads “Not synced”: a project you stopped syncing",
+     "why": "Its copies are still on your other devices, so “Only on this device” would be false. It stays until you press Enable sync.",
+     "more": {
+      "today": "It read “Not synced”, like any other.",
+      "problem": "A different thing from never synced.",
+      "change": "Unchanged words; its box says the copies are kept."
+     },
+     "visual": true,
+     "picture": "images-r14/page-stopped-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/page-stopped-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "page",
+     "call": "The project’s own page uses the same words, once",
+     "why": "The box under the chip is now just the button.",
+     "more": {
+      "today": "Chip “Not synced”; box “Only on this device.”",
+      "problem": "Both would now say the same thing.",
+      "change": "The sentence is gone from the box."
+     },
+     "visual": true,
+     "picture": "images-r14/page-here-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/page-here-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "download",
+     "call": "Downloading: the ring is at the right, under the chip",
+     "why": "The ring is smaller here, to fit its line; you can still press around it. The chip does not move.",
+     "more": {
+      "today": "The ring pushed the chip left.",
+      "problem": "You want the chip at the edge.",
+      "change": "The ring sits where the counts would be."
+     },
+     "visual": true,
+     "picture": "images-r14/list-download-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-download-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "waiting",
+     "call": "“Waiting” and “Offline” sit where the counts would be",
+     "why": "Right side, under the chip.",
+     "more": {
+      "today": "They sat under the name, on the left.",
+      "problem": "One place for the second line.",
+      "change": "Moved to the right."
+     },
+     "visual": true,
+     "picture": "images-r14/list-waiting-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-waiting-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "long",
+     "call": "Long names get cut off; so does a very long device name",
+     "why": "The long device name is cut on a phone only.",
+     "more": {
+      "today": "A long name could crowd the chip.",
+      "problem": "Something has to give.",
+      "change": "Name and folder shorten first. A device name only when it would fill most of the row."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-long-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "bin",
+     "call": "On a phone the bin sits left of the chip, so the chip keeps the corner",
+     "why": "A computer shows the bin the same way, on the row you point at.",
+     "more": {
+      "today": "The bin had its own column at the far right.",
+      "problem": "It pushed the chip away from the edge.",
+      "change": "Names get a little less room on a phone."
+     },
+     "visual": true,
+     "picture": "images-r14/list-long-phone.png",
+     "shows": "built",
+     "picture_name": "Phone"
+    },
+    {
+     "id": "away-counts",
+     "call": "A project only on another device has its file and chat counts under the chip too",
+     "why": "The same numbers that device shows. Offline reads “Offline”. A device on an older version sends only the size, so that shows.",
+     "more": {
+      "today": "Nothing was under the chip.",
+      "problem": "You asked for counts under every chip.",
+      "change": "The other device now sends the two numbers."
+     },
+     "visual": true,
+     "picture": "images-r14/list-counts-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r14/list-counts-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    }
+   ],
+   "resolved": "Done: a project you stopped syncing now reads “Sync paused”. The other rows are approved."
+  },
+  {
+   "id": "P-36",
+   "page": "Moves and two titles",
+   "stage": "design",
+   "intro": "One choice about moving a chat, and two titles that break your “only yes-or-no popups ask” rule."
+  },
+  {
+   "id": "Q-75",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat, Move to, another computer",
+   "headline": "Open the moved chat before Claude has started there?",
+   "today": "You press “Move to Desktop”. “Moving…” stays up until Claude is running on the desktop. Then the chat opens.",
+   "checked": "Read the move code (move-chat.ts, mesh-move-host.ts). The time saved is not measured yet; that run is going now.",
+   "problem": "By then the chat already belongs to the desktop. You wait at a window that protects nothing.",
+   "proposal": "Open the chat as soon as it belongs to the desktop. It shows “Initializing session...” while Claude starts.",
+   "options": [
+    {
+     "id": "now",
+     "label": "A: open it right away",
+     "summary": "The chat opens, showing “Initializing session...”.",
+     "pros": [
+      "You see the chat sooner."
+     ],
+     "cons": [
+      "If Claude can’t start there, you find out after the chat has opened. The usual message and way out show there."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "B: keep it as it is",
+     "summary": "“Moving…” until Claude is running.",
+     "pros": [
+      "When the chat opens, it is ready to use."
+     ],
+     "cons": [
+      "You wait longer at the “Moving…” window."
+     ]
+    }
+   ],
+   "late": "Timing moves on the two real computers tonight.",
+   "resolved": "Your pick is being built: the moved chat opens right away."
+  },
+  {
+   "id": "L-27",
+   "words": true,
+   "surface": "Popup titles",
+   "path": "Backup & sync; Add a project",
+   "headline": "Two titles that aren’t yes-or-no questions",
+   "calls": [
+    {
+     "id": "restore",
+     "call": "“Restore from which backup?” becomes “Choose a backup to restore”",
+     "why": "The popup where you pick a backup. Change the words here if you want others.",
+     "more": {
+      "today": "“Restore from which backup?”",
+      "problem": "It asks, but it isn’t yes-or-no.",
+      "change": "A statement."
+     }
+    },
+    {
+     "id": "add",
+     "call": "“How should “Recipes” work?” becomes “Choose how “Recipes” works”",
+     "why": "The second step of Add a project, after you pick a folder. The name is your folder’s.",
+     "more": {
+      "today": "“How should “Recipes” work?”",
+      "problem": "The same.",
+      "change": "A statement."
+     }
+    }
+   ],
+   "resolved": "Both titles are in the app."
+  },
+  {
+   "id": "P-37",
+   "stage": "design",
+   "page": "Missing folders, one status, and file names",
+   "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet."
+  },
+  {
+   "id": "Q-76",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "You moved or deleted a synced folder. How should the project list show it?",
+   "today": "Say “Tax return 2026” is synced with your laptop, then its folder disappears from this computer. The list now shows it twice: once as “Folder missing”, once as “Only on Laptop”.",
+   "checked": "Workbench pictures of the app as it is now, with made-up projects; read the list and project page code.",
+   "problem": "It looks like two projects. There is really one, and your laptop still has the files.",
+   "proposal": "Show one row. Opening it says the folder is gone and offers to download it again.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: one row, “Only on Laptop”",
+     "picture": "images-r16/list-a.png",
+     "shows": "proposed",
+     "summary": "The “Tax return 2026” row says where the files are. The other rows are made-up examples: “recipes” is one you stopped syncing.",
+     "pros": [
+      "Says where the files are and how many."
+     ],
+     "cons": [
+      "You learn the folder is gone only after opening it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "c",
+     "label": "B: one row, “Folder missing”",
+     "picture": "images-r16/list-c.png",
+     "shows": "proposed",
+     "summary": "The “Tax return 2026” row says the folder is gone. The other rows are the same made-up examples.",
+     "pros": [
+      "The list shows something happened."
+     ],
+     "cons": [
+      "The list doesn’t say your laptop still has it."
+     ]
+    }
+   ],
+   "resolved": "One row, built. Sync is still on for such a project; how the files come back is asked on the next page."
+  },
+  {
+   "id": "L-28",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, the project with the missing folder",
+   "headline": "What that project’s page says when you open it",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "page",
+     "call": "It says the folder is gone, that your laptop has the files, and offers “Enable sync”",
+     "why": "The same with either choice above. “New conversation” and the file counts go until the files are back.",
+     "more": {
+      "today": "It says “Only on this device” and offers “New conversation”.",
+      "problem": "Both are wrong for this project.",
+      "change": "The picture: “Tax return 2026” on this computer after its folder was deleted. Your chats, Rename and Remove stay."
+     },
+     "visual": true,
+     "picture": "images-r16/page-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/page-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ],
+   "resolved": "Rejected as drawn (“i think we can clean this up a bit”). Redrawn on the next page."
+  },
+  {
+   "id": "Q-77",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "A project’s page, under the counts",
+   "headline": "Should a project have one status, or two?",
+   "today": "Each project has a small label such as “Synced”. A second orange “Sync problem” mark can appear beside it, so one project can say both.",
+   "checked": "Read the sync problem code; both pictures are drawn in the app with made-up projects.",
+   "problem": "You can’t tell whether it is synced.",
+   "proposal": "Keep only the label. It turns red “Sync problem” only when you must do something or a file isn’t getting across. Pressing it says why.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: one label",
+     "picture": "images-r16/one-status-a-notice.png",
+     "shows": "proposed",
+     "summary": "A made-up project with only a small notice, its label pressed: it stays “Synced”, and the notice is inside. The question about Windows below shows a red one.",
+     "pros": [
+      "One answer to “is this synced?”."
+     ],
+     "cons": [
+      "A small notice is seen only if you press the label."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: keep both, as today",
+     "picture": "images-r16/one-status-b.png",
+     "shows": "today",
+     "summary": "The label, the orange mark and its popup. Top: a made-up project showing both. Bottom: what the mark opens. Right: a phone.",
+     "pros": [
+      "Small notices show without pressing anything."
+     ],
+     "cons": [
+      "“Synced” and “Sync problem” can show together."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-29",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project, press its “Sync problem” label",
+   "headline": "A file whose name Windows can’t use",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "one",
+     "call": "“Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there.”",
+     "why": "Windows can’t have “?” in a file name, so today that file silently never reaches your Windows computer. These words are new.",
+     "more": {
+      "today": "The file never arrives, and nothing says so.",
+      "problem": "You would think it synced.",
+      "change": "The picture: a made-up project with one such file, its label pressed. You rename the file yourself."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-1-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-1-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "many",
+     "call": "Twelve files: “Windows can’t save 12 files. Rename them to sync them there.”",
+     "why": "Three are named with a suggested new name, then “Show all 12”.",
+     "more": {
+      "today": "The same silence.",
+      "problem": "One line each would fill the box.",
+      "change": "The picture: a made-up project with 12 such files."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-12-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-12-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ],
+   "resolved": "One file: approved and built. Many files: rejected as drawn, and redrawn on the next page."
+  },
+  {
+   "id": "L-32",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project’s status label",
+   "headline": "“Paused” now means you stopped it. Three sentences to change",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "stopped",
+     "call": "Under “Sync paused”: “Sync paused. Each device keeps its copy.”",
+     "why": "It reads “Sync stopped. Each device keeps its copy.” today, two words for one thing.",
+     "more": {
+      "today": "The label says “Sync paused”, the box under it says “Sync stopped”.",
+      "problem": "It looks like two different states.",
+      "change": "The box uses the label’s word. The picture is how it looks today: a project you stopped syncing."
+     },
+     "visual": true,
+     "picture": "images-r16/paused-pc.png",
+     "shows": "today",
+     "picture_name": "Computer",
+     "before": "images-r16/paused-phone.png",
+     "before_name": "Phone",
+     "before_shows": "today"
+    },
+    {
+     "id": "other",
+     "call": "“A different project is at this project’s location now, so this one isn’t syncing.”",
+     "why": "Shown if another project’s folder sits where this one was. It says “sync is paused for this one” today, but you did not pause it.",
+     "more": {
+      "today": "“A different project is at this project’s location now, so sync is paused for this one.”",
+      "problem": "“Paused” would suggest you stopped it.",
+      "change": "Only the last words change."
+     }
+    },
+    {
+     "id": "hidden",
+     "call": "“This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing.”",
+     "why": "Shown for a folder someone else gave you with sync data inside. It says “so sync is paused for it” today. The advice after it stays.",
+     "more": {
+      "today": "“…so sync is paused for it.”",
+      "problem": "The same: you did not pause it.",
+      "change": "Only those words change."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-38",
+   "stage": "design",
+   "page": "A missing folder, and many file names",
+   "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet. All the words in the pictures are drafts."
+  },
+  {
+   "id": "Q-78",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, a project whose folder is gone",
+   "headline": "A synced folder is gone from this computer. How should the files come back?",
+   "today": "Say “Tax return 2026” is synced with your laptop, and its folder disappears from this computer. Sync stays on and waits for the folder. Nothing is deleted on your laptop.",
+   "checked": "Read the code that watches for missing folders and copies projects; the pictures are drawn in the app.",
+   "problem": "The project’s page is cluttered, and “Enable sync” is the wrong button for something that is already on.",
+   "proposal": "A clean page that says the folder is gone, with a button to get the files back and one to point to the folder if you moved it.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: you press a button",
+     "picture": "images-r17/gone-a.png",
+     "shows": "proposed",
+     "summary": "Computer, then phone. “Get the files back” copies them from your laptop to where they were. “Find the moved folder” opens a folder chooser.",
+     "pros": [
+      "Nothing lands on your computer unless you ask.",
+      "A folder you moved stays one copy."
+     ],
+     "cons": [
+      "The files stay missing until you press."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: they come back by themselves",
+     "picture": "images-r17/gone-b.png",
+     "shows": "proposed",
+     "summary": "Computer, then phone. No buttons; the files start copying back.",
+     "pros": [
+      "Nothing to do after an accidental delete."
+     ],
+     "cons": [
+      "If you moved the folder somewhere the app can’t see, you end up with two.",
+      "A folder you deleted to free space comes back.",
+      "To get rid of it you must first stop sync or remove the project."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-33",
+   "words": true,
+   "surface": "Projects",
+   "path": "The same page",
+   "headline": "The rest of that page",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "clean",
+     "call": "It drops the description, the counts, the file tabs and “New conversation”",
+     "why": "There are no files to show or work in. The name, where the folder was, your chats, Rename and Remove stay.",
+     "more": {
+      "today": "The page shows “0 files”, empty tabs, “Add a description” and two sentences saying the same thing.",
+      "problem": "Clutter about files that are not there.",
+      "change": "The picture is choice A above."
+     },
+     "visual": true,
+     "picture": "images-r17/gone-a.png",
+     "shows": "proposed",
+     "picture_name": "Computer and phone"
+    },
+    {
+     "id": "drive",
+     "call": "A folder on a drive you unplugged just waits: “The drive with this project isn’t connected.”",
+     "why": "In both choices, with no buttons and nothing copied. The app does not note today which drive a folder is on, so that would be added; folders already missing before then look like any missing folder.",
+     "more": {
+      "today": "It is treated like a deleted folder.",
+      "problem": "Copying it back would put a second copy on your main disk.",
+      "change": "The page says the drive is not connected and carries on when you plug it in."
+     },
+     "visual": true,
+     "picture": "images-r17/gone-drive.png",
+     "shows": "proposed",
+     "picture_name": "Computer and phone"
+    }
+   ]
+  },
+  {
+   "id": "Q-79",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "A project, press its “Sync problem” label",
+   "headline": "Windows can’t use the names of 12 files. How do you rename them?",
+   "today": "Windows does not allow “?” or “:” and a few other things in file names. Such files never reach your Windows computer, and with more than one the app says nothing.",
+   "checked": "Read the code that skips these files on Windows; the one-file sentence you approved is built. The pictures are drawn in the app.",
+   "problem": "You would think the files synced.",
+   "proposal": "One sentence in the box and one button, which opens a window with the old and new names side by side.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: rename all at once",
+     "picture": "images-r17/win-a.png",
+     "shows": "proposed",
+     "summary": "The box, then the window on a computer and on a phone. The names are chosen for you; the list scrolls.",
+     "pros": [
+      "Two presses, and you see every change first."
+     ],
+     "cons": [
+      "You can’t change a suggested name here.",
+      "The new names appear on every device; anything pointing to an old name stops finding it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: edit each name",
+     "picture": "images-r17/win-b.png",
+     "shows": "proposed",
+     "summary": "The same box and window, with each new name in a field you can type in.",
+     "pros": [
+      "You choose the names."
+     ],
+     "cons": [
+      "Long names get cut off in the field on a phone.",
+      "The same renaming on every device, with more to check."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-80",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat with no project folder, Move to, another device",
+   "headline": "The assistant made files in a chat that has no folder. Do they come along when you move the chat?",
+   "today": "A chat started with “No folder” saves its files in one spot on that computer, shared by all such chats. Say you ask for a web page there, then move the chat to your laptop. The chat arrives, the file does not. Only files you attached yourself come along.",
+   "checked": "Read the code (not run). This laptop has 43 such files, 4 MB, made over two days.",
+   "problem": "The moved chat talks about a file that isn’t there.",
+   "proposal": "Sync the “No folder” files on all your devices, the way a project syncs. Copying only this chat’s files isn’t offered: files made by running a command would be missed without you noticing.",
+   "options": [
+    {
+     "id": "all",
+     "label": "A: the same files on every device",
+     "summary": "“No folder” syncs like a project. Today this laptop has 43 such files, 4 MB.",
+     "pros": [
+      "A moved chat’s files are there, including ones made by running a command."
+     ],
+     "cons": [
+      "Leftovers from every such chat reach every device, your phone too. There, files over 10 MB wait until you tap them.",
+      "Deleting a file deletes it everywhere.",
+      "Two chats that make a file with the same name clash, handled as in a project."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "say",
+     "label": "B: say where the file is",
+     "summary": "The moved chat says plainly that the file is on the other computer.",
+     "pros": [
+      "Nothing extra syncs."
+     ],
+     "cons": [
+      "You can’t open it, above all while that computer is off."
+     ]
+    }
+   ],
+   "late": "It came up while checking what a moved chat brings with it."
+  },
+  {
+   "id": "Q-81",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat working in your home folder, Move to, another computer",
+   "headline": "A chat that works in your home folder moves to another computer. Should it use that computer’s home folder?",
+   "today": "Your home folder is the one holding your Documents and Downloads. If both computers have the same user name and the same kind of system, a moved chat already runs in the new computer’s home folder. If they differ, it asks whether to continue without project files.",
+   "checked": "Read the code (not run).",
+   "problem": "The same move behaves differently depending on your user name and the kind of computer.",
+   "proposal": "A moved chat runs in the new computer’s own home folder, with the permissions the chat had.",
+   "options": [
+    {
+     "id": "own",
+     "label": "A: the new computer’s home folder",
+     "summary": "Every such move works the way matching computers do now. On a phone the chat runs with no folder.",
+     "pros": [
+      "One behaviour on every computer, with nothing to answer."
+     ],
+     "cons": [
+      "The assistant works among that computer’s personal files.",
+      "Files made in the old home folder don’t come along."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "B: ask, as today",
+     "summary": "It asks to continue without project files.",
+     "pros": [
+      "You decide each time."
+     ],
+     "cons": [
+      "The question sounds like something is missing when nothing is."
+     ]
+    }
+   ],
+   "late": "It came up while checking what a moved chat brings with it."
+  }
+ ],
+ "retired": {
+  "Q-32": "The (i) it asked about is gone.",
+  "Q-20": "Every not-syncing screen was rejected; the causes get removed first.",
+  "Q-21": "Rejected with the not-syncing screens.",
+  "Q-33": "Rejected with the not-syncing screens.",
+  "L-5": "Rejected with the not-syncing screens.",
+  "L-10": "Antigravity is left out; phones running these chats is its own card."
+ },
+ "notes_handled": {
+  "P-13": "The pictures and boxes are redrawn on the next page.",
+  "P-21": "The feature is built; I had filed those pages in the wrong section.",
+  "P-29": "Answered on the next pages, in “Which files aren’t synced”."
+ }
+}

@@ -3938,7 +3938,8 @@
       "The list doesn’t say your laptop still has it."
      ]
     }
-   ]
+   ],
+   "resolved": "One row, built. Sync is still on for such a project; how the files come back is asked on the next page."
   },
   {
    "id": "L-28",
@@ -3965,7 +3966,8 @@
      "before_name": "Phone",
      "before_shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "Rejected as drawn (“i think we can clean this up a bit”). Redrawn on the next page."
   },
   {
    "id": "Q-77",
@@ -4050,7 +4052,8 @@
      "before_name": "Phone",
      "before_shows": "proposed"
     }
-   ]
+   ],
+   "resolved": "One file: approved and built. Many files: rejected as drawn, and redrawn on the next page."
   },
   {
    "id": "L-32",
@@ -4098,6 +4101,216 @@
      }
     }
    ]
+  },
+  {
+   "id": "P-38",
+   "stage": "design",
+   "page": "A missing folder, and many file names",
+   "intro": "Every picture is drawn in the app with made-up projects. Nothing on this page is built yet. All the words in the pictures are drafts."
+  },
+  {
+   "id": "Q-78",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, a project whose folder is gone",
+   "headline": "A synced folder is gone from this computer. How should the files come back?",
+   "today": "Say “Tax return 2026” is synced with your laptop, and its folder disappears from this computer. Sync stays on and waits for the folder. Nothing is deleted on your laptop.",
+   "checked": "Read the code that watches for missing folders and copies projects; the pictures are drawn in the app.",
+   "problem": "The project’s page is cluttered, and “Enable sync” is the wrong button for something that is already on.",
+   "proposal": "A clean page that says the folder is gone, with a button to get the files back and one to point to the folder if you moved it.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: you press a button",
+     "picture": "images-r17/gone-a.png",
+     "shows": "proposed",
+     "summary": "Computer, then phone. “Get the files back” copies them from your laptop to where they were. “Find the moved folder” opens a folder chooser.",
+     "pros": [
+      "Nothing lands on your computer unless you ask.",
+      "A folder you moved stays one copy."
+     ],
+     "cons": [
+      "The files stay missing until you press."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: they come back by themselves",
+     "picture": "images-r17/gone-b.png",
+     "shows": "proposed",
+     "summary": "Computer, then phone. No buttons; the files start copying back.",
+     "pros": [
+      "Nothing to do after an accidental delete."
+     ],
+     "cons": [
+      "If you moved the folder somewhere the app can’t see, you end up with two.",
+      "A folder you deleted to free space comes back.",
+      "To get rid of it you must first stop sync or remove the project."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-33",
+   "words": true,
+   "surface": "Projects",
+   "path": "The same page",
+   "headline": "The rest of that page",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "clean",
+     "call": "It drops the description, the counts, the file tabs and “New conversation”",
+     "why": "There are no files to show or work in. The name, where the folder was, your chats, Rename and Remove stay.",
+     "more": {
+      "today": "The page shows “0 files”, empty tabs, “Add a description” and two sentences saying the same thing.",
+      "problem": "Clutter about files that are not there.",
+      "change": "The picture is choice A above."
+     },
+     "visual": true,
+     "picture": "images-r17/gone-a.png",
+     "shows": "proposed",
+     "picture_name": "Computer and phone"
+    },
+    {
+     "id": "drive",
+     "call": "A folder on a drive you unplugged just waits: “The drive with this project isn’t connected.”",
+     "why": "In both choices, with no buttons and nothing copied. The app does not note today which drive a folder is on, so that would be added; folders already missing before then look like any missing folder.",
+     "more": {
+      "today": "It is treated like a deleted folder.",
+      "problem": "Copying it back would put a second copy on your main disk.",
+      "change": "The page says the drive is not connected and carries on when you plug it in."
+     },
+     "visual": true,
+     "picture": "images-r17/gone-drive.png",
+     "shows": "proposed",
+     "picture_name": "Computer and phone"
+    }
+   ]
+  },
+  {
+   "id": "Q-79",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "A project, press its “Sync problem” label",
+   "headline": "Windows can’t use the names of 12 files. How do you rename them?",
+   "today": "Windows does not allow “?” or “:” and a few other things in file names. Such files never reach your Windows computer, and with more than one the app says nothing.",
+   "checked": "Read the code that skips these files on Windows; the one-file sentence you approved is built. The pictures are drawn in the app.",
+   "problem": "You would think the files synced.",
+   "proposal": "One sentence in the box and one button, which opens a window with the old and new names side by side.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "A: rename all at once",
+     "picture": "images-r17/win-a.png",
+     "shows": "proposed",
+     "summary": "The box, then the window on a computer and on a phone. The names are chosen for you; the list scrolls.",
+     "pros": [
+      "Two presses, and you see every change first."
+     ],
+     "cons": [
+      "You can’t change a suggested name here.",
+      "The new names appear on every device; anything pointing to an old name stops finding it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "b",
+     "label": "B: edit each name",
+     "picture": "images-r17/win-b.png",
+     "shows": "proposed",
+     "summary": "The same box and window, with each new name in a field you can type in.",
+     "pros": [
+      "You choose the names."
+     ],
+     "cons": [
+      "Long names get cut off in the field on a phone.",
+      "The same renaming on every device, with more to check."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-80",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat with no project folder, Move to, another device",
+   "headline": "The assistant made files in a chat that has no folder. Do they come along when you move the chat?",
+   "today": "A chat started with “No folder” saves its files in one spot on that computer, shared by all such chats. Say you ask for a web page there, then move the chat to your laptop. The chat arrives, the file does not. Only files you attached yourself come along.",
+   "checked": "Read the code (not run). This laptop has 43 such files, 4 MB, made over two days.",
+   "problem": "The moved chat talks about a file that isn’t there.",
+   "proposal": "Sync the “No folder” files on all your devices, the way a project syncs. Copying only this chat’s files isn’t offered: files made by running a command would be missed without you noticing.",
+   "options": [
+    {
+     "id": "all",
+     "label": "A: the same files on every device",
+     "summary": "“No folder” syncs like a project. Today this laptop has 43 such files, 4 MB.",
+     "pros": [
+      "A moved chat’s files are there, including ones made by running a command."
+     ],
+     "cons": [
+      "Leftovers from every such chat reach every device, your phone too. There, files over 10 MB wait until you tap them.",
+      "Deleting a file deletes it everywhere.",
+      "Two chats that make a file with the same name clash, handled as in a project."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "say",
+     "label": "B: say where the file is",
+     "summary": "The moved chat says plainly that the file is on the other computer.",
+     "pros": [
+      "Nothing extra syncs."
+     ],
+     "cons": [
+      "You can’t open it, above all while that computer is off."
+     ]
+    }
+   ],
+   "late": "It came up while checking what a moved chat brings with it."
+  },
+  {
+   "id": "Q-81",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat working in your home folder, Move to, another computer",
+   "headline": "A chat that works in your home folder moves to another computer. Should it use that computer’s home folder?",
+   "today": "Your home folder is the one holding your Documents and Downloads. If both computers have the same user name and the same kind of system, a moved chat already runs in the new computer’s home folder. If they differ, it asks whether to continue without project files.",
+   "checked": "Read the code (not run).",
+   "problem": "The same move behaves differently depending on your user name and the kind of computer.",
+   "proposal": "A moved chat runs in the new computer’s own home folder, with the permissions the chat had.",
+   "options": [
+    {
+     "id": "own",
+     "label": "A: the new computer’s home folder",
+     "summary": "Every such move works the way matching computers do now. On a phone the chat runs with no folder.",
+     "pros": [
+      "One behaviour on every computer, with nothing to answer."
+     ],
+     "cons": [
+      "The assistant works among that computer’s personal files.",
+      "Files made in the old home folder don’t come along."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "B: ask, as today",
+     "summary": "It asks to continue without project files.",
+     "pros": [
+      "You decide each time."
+     ],
+     "cons": [
+      "The question sounds like something is missing when nothing is."
+     ]
+    }
+   ],
+   "late": "It came up while checking what a moved chat brings with it."
   }
  ],
  "retired": {
