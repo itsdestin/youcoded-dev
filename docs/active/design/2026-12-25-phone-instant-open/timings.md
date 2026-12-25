@@ -26,3 +26,18 @@ Setup's own checks finish before the setup screen appears.
 
 First reply arrived 2.3-4.0 s after sending (model and network included).
 Not measured: reopening with Tailscale off (code: 15 s connect limit, behind the loading cover), a hot phone.
+
+## After the build (Galaxy Z Flip7, app start to first useful screen)
+
+Old and new installed in turns, 2 rounds of 5 openings each, phone awake and unlocked. New = commit 0d88fe100.
+
+| Opening | Before (median, range) | After (median, range) |
+|---|---|---|
+| Normal, last chat | 1.49 / 1.52 s (1.41-1.62) | 0.457 / 0.454 s (0.438-0.478) |
+| After an update (3 runs) | 1.9 s (earlier run) | 0.456 s (0.445-0.468) |
+| Everything unpacked again, last chat shown (3 runs) | 4.1 s for a first launch (earlier run) | 0.461 s (0.460-0.462) |
+
+Unpacking itself: 2.1 s before, about 0.25 s after. The assistant answers about 0.77-0.9 s after a normal opening.
+
+Not valid: the runs of commit 0fac73f02 (1.0-1.3 s). The phone was folded and locked, and Android does not draw an app there.
+Still to do on the phone: that commit again, a brand-new first launch, restart with a chat open, Tailscale off and on, forced failures.
