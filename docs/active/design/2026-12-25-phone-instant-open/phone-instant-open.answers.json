@@ -1,83 +1,27 @@
 {
  "deck": "phone-instant-open",
- "started": "2026-12-25T10:22:29.557Z",
- "submitted": "2026-12-25T10:25:29Z",
- "cur": 4,
+ "started": "2026-12-25T22:13:05.169Z",
+ "submitted": null,
+ "cur": 0,
  "answers": {
-  "W-1": {
-   "ok": {
-    "first": true,
-    "chat": true,
-    "layout": true,
-    "press": true,
-    "size": true,
-    "ts": true,
-    "cause": true
-   },
-   "t": 1798194170049,
-   "v": "yes",
-   "seconds": 20,
-   "theme": "youcoded"
-  },
-  "W-2": {
+  "F-2": {
    "ok": {
     "s1": true,
-    "s2": true,
     "s3": true,
     "s4": true,
     "s5": true,
-    "s6": true,
-    "s7": true,
-    "s8": true
-   },
-   "t": 1798194213297,
-   "v": "yes",
-   "seconds": 43,
-   "theme": "youcoded"
-  },
-  "W-3": {
-   "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true
-   },
-   "t": 1798194286934,
-   "v": "yes",
-   "seconds": 74,
-   "theme": "youcoded"
-  },
-  "W-4": {
-   "ok": {
     "send": true,
-    "noti": true,
-    "newer": true,
-    "forget": true,
-    "fail": true,
-    "narrow": true,
-    "logo": true
+    "s9": true
    },
-   "t": 1798194322024,
-   "v": "yes",
-   "seconds": 35,
-   "theme": "youcoded"
-  },
-  "W-5": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 7,
-   "theme": "youcoded",
-   "t": 1798194328727
+   "t": 1798236785197
   }
  },
  "built": {
-  "at": "2026-12-25T10:16:27Z",
+  "at": "2026-12-25T22:13:04Z",
   "branch": "session/phone-instant-open",
-  "commit": "c3954de05e69f657c41dc2a1485f4e9bdc7da142",
-  "spec_sha256": "846a6d7779be3181e577bb2ee41554cf5433d82ab7b6b448c532244e0122cc11",
-  "spec_dirty": false,
+  "commit": "09651362d87d9d0ac5a35c3edaacafcb5f246818",
+  "spec_sha256": "f4b7f03502946e9c65ef01fee58961af925b67e5219b99341df364cd1af0f244",
+  "spec_dirty": true,
   "ids": [
    "Q-1",
    "Q-2",
@@ -86,7 +30,23 @@
    "W-2",
    "W-3",
    "W-4",
-   "W-5"
+   "W-5",
+   "F-1",
+   "F-2",
+   "F-6",
+   "F-3",
+   "F-4",
+   "F-5"
+  ]
+ },
+ "carried": {
+  "F-2": [
+   "s1",
+   "s3",
+   "s4",
+   "s5",
+   "send",
+   "s9"
   ]
  }
 }

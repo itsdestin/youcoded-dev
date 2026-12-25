@@ -618,50 +618,43 @@
      "id": "first",
      "call": "A new install opens on setup in 0.67 seconds. It took 4.1.",
      "why": "Three runs on your phone. No waiting screen.",
-     "from": "W-1/first",
-     "decided": "never let the user see any like \"starting your assistant\" or other waiting screens before the sign-in/setup screen"
+     "from": "W-1/first"
     },
     {
      "id": "chat",
      "call": "Every later opening goes to your last chat in about 0.45 seconds. It took 1.5.",
      "why": "After an update it is the same 0.46. A restart keeps the chat on screen.",
-     "from": "W-1/chat",
-     "decided": "it should just go straight to last chat. no more \"starting your assistant\" screen"
+     "from": "W-1/chat"
     },
     {
      "id": "layout",
      "call": "Setup choices sit between A and B, with the logo slightly lower.",
      "why": "Photographed on your phone.",
-     "from": "W-1/layout",
-     "decided": "move it back up slightly, so its kinda betweena/b. move title down just a smidge"
+     "from": "W-1/layout"
     },
     {
      "id": "press",
      "call": "The \"getting ready\" card shows only after Log in is pressed too early.",
      "why": "On your phone the assistant is ready about 1.1 seconds after opening, so you will rarely see it.",
-     "from": "W-1/press",
-     "decided": "wait till after the user presses sign in … then show a \"still getting ready\" progress card"
+     "from": "W-1/press"
     },
     {
      "id": "size",
      "call": "Opening a choice keeps the text size and the heading in place.",
      "why": "As you saw in the pictures.",
-     "from": "W-1/size",
-     "decided": "the scaling between the first screen with sign in options, then the open sign in menu, is wonky"
+     "from": "W-1/size"
     },
     {
      "id": "ts",
      "call": "With Tailscale off, the app says so in 0.2 to 0.5 seconds and offers to open it.",
      "why": "Timed on your phone. It reconnected by itself about 6 seconds after Tailscale came back.",
-     "from": "W-1/ts",
-     "decided": "doesn't accurately point out that tailscale is off, despite the fact that the app can check for this"
+     "from": "W-1/ts"
     },
     {
      "id": "cause",
      "call": "The causes were fixed first. Unpacking went from 2.1 seconds to about 0.3.",
      "why": "The assistant itself starts in about 0.45 seconds instead of 0.6.",
-     "from": "W-1/cause",
-     "decided": "possibly move or hide that waiting time into the background after optimziing the cause"
+     "from": "W-1/cause"
     }
    ]
   },
@@ -678,6 +671,19 @@
    "path": "The YouCoded phone app",
    "headline": "Every screen that changed",
    "calls": [
+    {
+     "id": "s6",
+     "call": "Reopening with Tailscale off, corrected",
+     "why": "The notice is back in the strip above the message box, below the shortcut chips. It matches the live app.",
+     "from": "W-2/s6",
+     "visual": true,
+     "picture": "pictures/after-tailscale-off.png",
+     "shows": "built",
+     "before": "pictures/after-tailscale-off-wrong.png",
+     "before_name": "What you marked",
+     "before_shows": "built",
+     "picture_name": "Now"
+    },
     {
      "id": "s1",
      "call": "Setup, the first thing a new person sees",
@@ -724,15 +730,6 @@
      "shows": "built"
     },
     {
-     "id": "s6",
-     "call": "Reopening with Tailscale off",
-     "why": "Stand-in phone. Your phone showed the same.",
-     "from": "W-2/s6",
-     "visual": true,
-     "picture": "pictures/after-tailscale-off.png",
-     "shows": "built"
-    },
-    {
      "id": "s9",
      "call": "The assistant restarting while a chat is open",
      "why": "The chat and your half-written message stay.",
@@ -742,7 +739,45 @@
      "shows": "built"
     }
    ],
-   "gallery": true
+   "gallery": true,
+   "reopened": "You marked the Tailscale picture twice: an icon you never approved, and a notice in the wrong place.",
+   "reframed": "The notice was my mistake and is fixed. The icon has its own question below, with where it came from."
+  },
+  {
+   "id": "F-6",
+   "words": true,
+   "surface": "Every chat, on phone and computer",
+   "path": "Any finished reply, bottom right corner",
+   "headline": "Keep the copy button on replies?",
+   "today": "The icon you marked is a copy button. It copies the whole reply. On a phone it always shows faintly; with a mouse it shows on hover.",
+   "checked": "This session did not add it. A helper of your \"1.3.4–1.3.6 active session triage\" chat did, on 22 December, during the \"unlimited credits\" push. I found no approval from you. It is not released.",
+   "problem": "It is on every reply and you never asked for it.",
+   "proposal": "You decide. If you remove it, I take it out on this branch, so it goes everywhere when this work is pulled in.",
+   "options": [
+    {
+     "id": "remove",
+     "label": "Remove it",
+     "recommended": true,
+     "pros": [
+      "Replies look as they did before.",
+      "Nothing stays that you did not ask for."
+     ],
+     "cons": [
+      "With a mouse, right-click then Copy still copies a whole reply. On a phone, holding a reply may copy only the word you held."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "pros": [
+      "One tap copies a whole reply on a phone."
+     ],
+     "cons": [
+      "A small icon on every reply, all the time on a phone."
+     ]
+    }
+   ],
+   "late": "You marked this icon on the Tailscale picture and asked where it came from."
   },
   {
    "id": "A-3",
