@@ -3053,7 +3053,8 @@
       "Long folder names get cut off."
      ]
     }
-   ]
+   ],
+   "resolved": "Chips moved to the right edge with a status dot, counts onto the folder’s line. The grey chips are asked below."
   },
   {
    "id": "Q-72",
@@ -3504,6 +3505,80 @@
      "picture_name": "Without it",
      "before": "images-r12/empty-before-phone.png",
      "before_name": "Today"
+    }
+   ],
+   "resolved": "Removed on every screen; spinner added; the card centred with text on the left. Built."
+  },
+  {
+   "id": "P-34",
+   "page": "Too many grey chips",
+   "stage": "design",
+   "intro": "One choice. “Sync stopped” is gone in both: a stopped project now reads like one never synced."
+  },
+  {
+   "id": "Q-74",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "Which grey chips should the list keep?",
+   "today": "Grey means two things: “Not synced” is a project only here; “Only on Laptop” is one only there.",
+   "checked": "Read sync-dot-state.ts and ProjectSwitcher.tsx in the built list; both pictures are the built app in the workbench.",
+   "problem": "You said there are too many grey chips and the difference is unclear.",
+   "proposal": "Drop the chip on projects that are only here, so grey always means “it’s on another device”.",
+   "variants": [
+    {
+     "id": "keep",
+     "label": "A: keep both",
+     "picture": "images-r13/chips-a-pc.png",
+     "shows": "built",
+     "summary": "Grey “Not synced” and grey “Only on Laptop”.",
+     "pros": [
+      "Every project says where it stands."
+     ],
+     "cons": [
+      "Two kinds of grey chip."
+     ]
+    },
+    {
+     "id": "drop",
+     "label": "B: only elsewhere",
+     "picture": "images-r13/chips-b-pc.png",
+     "shows": "proposed",
+     "summary": "No chip on a project that is only here.",
+     "pros": [
+      "Fewer chips. Grey always means another device."
+     ],
+     "cons": [
+      "The list no longer shows which projects aren’t synced, even with one device. Open one: its card still says “Not synced”, with “Turn on sync”."
+     ],
+     "recommended": true
+    }
+   ]
+  },
+  {
+   "id": "L-25",
+   "words": true,
+   "surface": "Projects on a phone",
+   "path": "Projects, press the project name",
+   "headline": "On a phone",
+   "calls": [
+    {
+     "id": "phone",
+     "call": "Your choice above applies on a phone too",
+     "why": "A on the left, B on the right.",
+     "more": {
+      "today": "The phone list has the same chips.",
+      "problem": "One choice should cover both sizes.",
+      "change": "A or B, same as the computer."
+     },
+     "visual": true,
+     "picture": "images-r13/chips-b-phone.png",
+     "shows": "proposed",
+     "picture_name": "B",
+     "before": "images-r13/chips-a-phone.png",
+     "before_name": "A",
+     "before_shows": "built"
     }
    ]
   }
