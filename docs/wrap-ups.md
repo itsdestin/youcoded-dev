@@ -1738,3 +1738,11 @@ recurred — the repetition is the data.
 - RECURRED (2026-12-24): the final check failed twice because a fresh install has no Electron and the Office editor start gives up at 30 s while it downloads; I blamed the add-on download first and told Destin so, then corrected it → card: #390. [about 40 min]
 - A workspace started from master and then moved onto an unmerged app branch keeps old packages: `fill-missing-deps.mjs` said "nothing missing" with vite a major version behind; `--fresh` fixed it → dropped: the flag exists and works. [about 10 min]
 - deleted/merged: the depth-limited search of a chat's whole folder.
+
+## 2026-12-25 — our llama.cpp engine in the app, first Vulkan submission posted (youcoded#898, #900; llama.cpp #35907)
+- The lab's start page was 12 days stale: it called a merged submission open and did not mention the engine in the app → applied: `~/local-ai-lab` README, KNOWLEDGE, DECISIONS, STATUS and CLAUDE rewritten to today.
+- I opened a prefilled public page with a placeholder in it and Destin posted it that way; he fixed it live → applied: lab `STATUS.md` says to get his words before opening the page.
+- The first submission text was unreadable to him although he had asked for simple copy → applied: the posted plain version is named as the model in lab `CLAUDE.md` and `DECISIONS.md`.
+- I started a 37 GB download without asking → applied: lab `CLAUDE.md`, ask before any large download.
+- I quoted a speed gain from disturbed samples (17%, really 6%) → applied: six alternating pairs and medians, corrected in chat.
+- deleted/merged: the submission list kept in the #338 handoff; it now points to the lab's one list.
