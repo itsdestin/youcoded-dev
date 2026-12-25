@@ -12,8 +12,8 @@ why: opening should feel instant: never show 'starting your assistant' or anothe
 work: session/phone-instant-open
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Built, approved by Destin, checked on his phone, and merged into session/polish-campaign (youcoded#901, 94972d624). Not on master or released yet.
+Next: Close this card when session/polish-campaign reaches master.
 Blocked: nothing.
 
 Chats
