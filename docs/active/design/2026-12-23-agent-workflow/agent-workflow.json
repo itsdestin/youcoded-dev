@@ -59,7 +59,6 @@
    "surface": "How features get built",
    "path": "The results",
    "headline": "Much better at remembering, only a little better at designing",
-   "_comment_third_number": "THE THIRD NUMBER GOES HERE: add {id, call, why} to calls, between \"again\" and \"honest\"",
    "calls": [
     {
      "id": "mesh",
@@ -70,6 +69,11 @@
      "id": "again",
      "call": "Your old corrections they repeated: 23 of 42 the new way, 31 of 42 the usual way.",
      "why": "Agents built three finished features again from only your first request: the Context popup, “What the assistant was given”, and Office’s front page. Office barely improved."
+    },
+    {
+     "id": "helpers",
+     "call": "Two extra helpers added almost nothing: 6 of 22 repeated with them, 7 of 22 mostly without.",
+     "why": "Tried on two of those features. One finds screens to match, one edits the wording. You approved both, so the first real feature uses them. If they still add nothing, I will remove them."
     },
     {
      "id": "honest",
@@ -226,9 +230,9 @@
     },
     {
      "id": "old",
-     "call": "Existing app text that breaks this is changed only when he has seen it.",
+     "call": "Old app text that breaks a rule is changed only after you have seen it.",
      "when": "When an agent finds old wording that breaks a rule",
-     "then": "You see the new wording before it changes. “He” is you."
+     "then": "It shows you the new wording first."
     },
     {
      "id": "cause",

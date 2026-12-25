@@ -371,7 +371,7 @@ class ApprovedText(Base):
         sc = lambda *n: [{'picture': f'{x}.png', 'label': x.title(), 'shows': 'proposed'} for x in n]   # noqa: E731
         q = question('Q-1', 'Which way?'); q['options'][0]['screens'] = sc('one', 'two')
         done = rows('L-1', 'r', 's'); done['calls'][0]['screens'] = sc('row', 'phone'); done['calls'][1].update(approved='S-9', finished={'Normal': 'f-normal.png', 'Empty': 'f-empty.png'})
-        design = yesno('S-9', 'All states.', screens=[{'picture': 'normal.png', 'label': 'Normal'}, {'picture': 'empty.png', 'state': 'empty'}], cannot={'offline': 'It only reads this computer.'})
+        design = yesno('S-9', 'All states.', screens=[{'picture': 'normal.png', 'label': 'Normal'}, {'picture': 'empty.png', 'state': 'empty'}], cannot={'offline': 'It only reads this computer.'}, unchanged={'loading': 'The list is not touched.'})
         result = rows('L-2', 'x', context=True); result['calls'][0].update(result='pass', picture='x.png')
         spec = self.deck(q, done, design, result)
         def area(pic):
@@ -382,7 +382,7 @@ class ApprovedText(Base):
         self.assertEqual(got, {'option a screen 2': ('grow#Q-1', 'two.png'), 'option a screen 9': ('grow#Q-1', 'none'), 'screen 2': ('grow#S-9', 'empty.png'), 'row x': ('grow#L-2/x', 'x.png'), 'row r screen 2': ('grow#L-1/r', 'phone.png'),
                                'row s approved 2': ('grow#L-1/s', 'empty.png'), 'row s finished 2': ('grow#L-1/s', 'f-empty.png'), 'row s finished 1': ('grow#L-1/s', 'f-normal.png')})
         yes = next(e for e in self.unsorted() if e['source'] == 'grow#S-9' and not e['words'])
-        self.assertEqual(yes['pic'], 'normal.png'); self.assertIn('(also: empty.png)', yes['plain']); self.assertIn('Approved state: Offline never happens here: It only reads this computer.', yes['notes'])
+        self.assertEqual(yes['pic'], 'normal.png'); self.assertIn('(also: empty.png)', yes['plain']); self.assertIn('Approved state: Offline never happens here: It only reads this computer.', yes['notes']); self.assertIn('Approved state: Loading looks as it does in the app today: The list is not touched.', yes['notes'])
         self.assertIn('Which way? First, “Two”', next(e['plain'] for e in self.unsorted() if e['words'] == 'option a screen 2'))
 
     def test_text_that_may_have_changed_since_is_not_called_approved(self):

@@ -409,7 +409,8 @@ def _copied(pairs, plain='', yes=True):
 
 def _card_text(st):
     return [(k, st.get(f)) for k, f in (('proposal', 'proposal'), ('change', 'changed'), ('notice', 'notice'), ('measure', 'measured'), ('risk', 'risk'), ('screen', 'screen'))] + [
-        ('state', f'{SCREEN_STATES.get(k, k)} never happens here: {why}') for k, why in (st.get('cannot') or {}).items()]
+        ('state', f'{SCREEN_STATES.get(k, k)} never happens here: {why}') for k, why in (st.get('cannot') or {}).items()] + [
+        ('state', f'{SCREEN_STATES.get(k, k)} looks as it does in the app today: {why}') for k, why in (st.get('unchanged') or {}).items()]
 
 
 def _option_text(st, ids):
