@@ -115,3 +115,14 @@ Step 1 is built (list, store, service, channels, answering, three-week wait). Ch
 **Three-week wait:** Claude Code 2.1.358 ran a hook past 20 days and ended it at 22 with its clock moved forward, in `claude -p` only. The normal screen and a real long wait are unproven. A dev copy and the installed app share one settings file, so an older app started later cuts the wait to three hours.
 
 **Amber chats** ("May need you") are "elsewhere" items: one line and Open the chat. Failed replies come with step 3.
+
+Step 2 is built (page, cards, pin, dots, amber chats). More for the After build deck:
+- A delete permission is titled by what is deleted ("Delete ~/Pictures/Duplicates?"), not by a written sentence as drawn.
+- Finished cards are titled by the assistant's note or the chat's name, and the button says "Open the chat".
+- Working rows say "Running a command" or "Changing a file".
+- No Skip on a question card, so a saved question can only be answered, snoozed or opened.
+- Enter does not answer a permission in the Inbox (in a chat it means Yes). Arrow keys move through the open question's choices.
+- "N need you" counts finished chats; the dot does not. Unpinned, the dot shows only in the page list.
+- Undrawn wording: already answered, closed, failed, the amber card, saved cards, "Back tomorrow at …".
+
+**Before any dev copy runs this branch:** the automatic pin must not write the pins file a dev copy shares with the installed app.
