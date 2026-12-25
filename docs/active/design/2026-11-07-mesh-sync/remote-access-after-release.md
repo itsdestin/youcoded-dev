@@ -9,7 +9,7 @@ visit. "Visitor" = a browser or phone on Remote access; the Android app's own pa
 device are not visitors.
 
 **Already open to a visitor:** the bar over a chat that did not start on that computer ("Try
-again", "Send back"), through three calls of its own, for a watched tab the visitor has open
+again", "Send back"), through four calls of its own, for a watched tab the visitor has open
 (`ipc/mesh.ts` `stuckForVisit`). Watched tabs are shown to visitors on any computer with Remote
 access on (`mesh-remote-chats.ts`, `PHONE_VIEW`).
 
