@@ -1747,6 +1747,16 @@
      "why": "Memory per context choice, 'Every other model uses 64k', and two list widths. Found by the grader. Fixed."
     },
     {
+     "id": "f19",
+     "call": "The screen checker did not know that Escape now asks before closing",
+     "why": "Found by the full test run. The checker now expects the question, and checks it."
+    },
+    {
+     "id": "f20",
+     "call": "A new test depended on timing and failed on GitHub's machines",
+     "why": "Found by the full test run. The test no longer depends on timing; the app code was right."
+    },
+    {
      "id": "f18",
      "call": "Not fixed: a change made on another device can make a value you put back show as waiting again",
      "why": "Rare, and pressing Discard clears it. Left as is."
@@ -1804,8 +1814,8 @@
     {
      "id": "k-final",
      "call": "The full test run",
-     "why": "Running as this deck is built; the result is in chat.",
-     "result": "unclear"
+     "why": "Passed on the finished code: all 11,786 tests, every screen opened, all 17 saved click-paths, and the full run on GitHub. It took four runs; each failure is a row in Found in review.",
+     "result": "pass"
     },
     {
      "id": "k-gate",
