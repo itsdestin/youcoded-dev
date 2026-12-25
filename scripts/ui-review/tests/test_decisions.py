@@ -1,0 +1,409 @@
+"""The decisions page (deck/decisions.py): his exact words, copied on Submit, filed by a session, never lost."""
+import glob, io, json, os, shutil, sys, tempfile, threading, unittest, urllib.request
+from contextlib import redirect_stderr, redirect_stdout
+from unittest import mock
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
+import importlib.util
+spec_ = importlib.util.spec_from_file_location('review_cards', os.path.join(os.path.dirname(HERE), 'review-cards.py')); rc = importlib.util.module_from_spec(spec_); spec_.loader.exec_module(rc)
+from deck import decisions as D
+from deck.serve import answers_path, make_server, record
+from deck.spec import load_spec
+from test_grows import base_spec, question
+
+REPO = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+REAL = next(iter(glob.glob(os.path.join(REPO, 'docs', '*', 'design', '2026-12-23-agent-workflow'))), None)
+START = '# Grow\nGoal: Grow things.\n## looks | How it looks | current\n## unsorted | Not filed yet | current\n'
+FULL = '''# Mesh
+Goal: your devices act as one.
+## closing | Close a chat, or quit | built
+- D1 | 2026-12-23 | mesh-sync.simplify#L-14/closed | pic: images/a b.png
+  Closing a chat closes it on all.
+  > *intentionally* closing
+  >
+  >   two lines, "quoted" | with a bar
+  Unsettled: 2026-12-11, "he said otherwise once".
+- D2 | 2026-12-10 | chat:DECISIONS.md | pic: none
+  It stays in Resume. (no exact words found)
+- D3 | 2026-12-22 | mesh-sync#L-8/a+b | pic: none | clash: D1 | He said both | twice.
+  What moves → The chat • The files (ticked)
+## wording | Words on any screen | planned
+- D5 | 2026-12-23 | mesh-sync#Q-59 | pic: none
+  Unsent messages say "Not sent". (picked)
+## unsorted | Not filed yet | current
+'''
+PAST = '''# Mesh: replaced decisions
+Not current. Do not build from this page.
+## closing
+- D4 | 2026-11-09 | mesh-sync#Q-6 | pic: none | replaced-by: D1 | He said | closing is enough.
+  Closed only when marked complete.
+  > if i mark it
+'''
+
+
+write = D._write
+
+
+def rows(sid, *calls, **kw):
+    return {'id': sid, 'words': True, 'surface': 'Decks', 'path': 'Rows', 'headline': 'What gets built', 'calls': [
+        {'id': c, 'call': f'Row {c} is so.', 'why': 'Because.', 'more': {'today': 'x', 'problem': 'y', 'change': 'z'}} for c in calls], **kw}
+
+
+class Base(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.mkdtemp(); self.addCleanup(shutil.rmtree, self.tmp, True)
+        self.d = os.path.join(self.tmp, 'deck'); os.makedirs(self.d)
+        env = {'YOUCODED_DECISIONS_STATE': os.path.join(self.tmp, 'state'), 'CLAUDE_CONFIG_DIR': os.path.join(self.tmp, 'claude'),
+               'CLAUDE_CODE_SESSION_ID': '', 'YOUCODED_APPEARANCE_FILE': os.path.join(self.tmp, 'none.json')}
+        p = mock.patch.dict(os.environ, env); p.start(); self.addCleanup(p.stop)
+        self.page = os.path.join(self.d, 'decisions.md')
+
+    def deck(self, *steps, page=START, **over):
+        self.path = os.path.join(self.d, 'grow.json')
+        s = base_spec(**over)
+        s['steps'] = [{'id': 'P-1', 'page': 'Design', 'intro': 'Pick.', 'stage': 'design'}] + list(steps or (question('Q-1', 'Which way?'),))
+        write(self.path, json.dumps(s))
+        if page:
+            write(self.page, page)
+        return load_spec(self.path)
+
+    def submit(self, spec, answers, when='2026-12-25T18:00:00Z', **over):
+        log = []
+        D.copy_submit(spec, {'deck': 'grow', 'submitted': when, 'built': {'at': when}, 'answers': answers, **over}, log.append)
+        return '\n'.join(log)
+
+    def book(self):
+        return D.Book(self.page)
+
+    def unsorted(self):
+        return self.book().part('unsorted')['entries']
+
+    def cli(self, *args):
+        out, err = io.StringIO(), io.StringIO()
+        with redirect_stdout(out), redirect_stderr(err):
+            code = rc.main(list(args))
+        return code, out.getvalue(), err.getvalue()
+
+    def dec(self, action, *args, ok=True):
+        code, out, err = self.cli('decisions', action, self.path, *args)
+        self.assertEqual(code, 0 if ok else 1, out + err)
+        return out if ok else err
+
+    def chat(self, *lines, sid='11111111-aaaa-bbbb-cccc-000000000000', on=True):
+        """A chat record; each line is his text, or a whole record."""
+        folder = os.path.join(self.tmp, 'claude', 'projects', '-x'); os.makedirs(folder, exist_ok=True)
+        path = os.path.join(folder, sid + '.jsonl')
+        with open(path, 'w') as f:
+            for i, t in enumerate(lines):
+                f.write(json.dumps(t if isinstance(t, dict) else said(i, t)) + '\n')
+        if on:
+            os.environ['CLAUDE_CODE_SESSION_ID'] = sid
+        return path
+
+
+def said(i, text, **over):
+    return {'type': 'user', 'uuid': f'{i:08d}-0000-4000-8000-000000000000', 'timestamp': '2026-12-25T18:00:00Z', 'origin': {'kind': 'human'},
+            'promptSource': 'typed', 'message': {'role': 'user', 'content': text}, **over}
+
+
+class PageFile(Base):
+    def test_a_page_and_its_history_come_back_byte_for_byte(self):
+        self.assertEqual(D.page_text(D.parse_page(FULL)), FULL)
+        self.assertEqual(D.history_text(*D.parse_history(PAST)), PAST)
+        e = D.parse_page(FULL)['parts'][0]['entries']
+        self.assertEqual(e[0]['words'], '*intentionally* closing\n\n  two lines, "quoted" | with a bar')
+        self.assertEqual((e[1]['words'], e[2]['clash'], D.tick_rows(e[2])), (None, ['D1', 'He said both | twice.'], {'a': 'The chat', 'b': 'The files'}))
+
+    def test_any_words_of_his_survive_the_file(self):
+        self.deck()
+        for w in ('> quoted\n- D9 | not an entry\n## not a part', ' leading and trailing  ', 'a\r\nb\tc\u2028d', 'half \ud83d emoji', 'x\n\n\ny\n'):
+            b = self.book(); b.page['parts'][0]['entries'] = [{'id': 'D1', 'date': '2026-12-25', 'source': 'grow#Q-1', 'pic': 'none', 'plain': 'P.', 'words': w}]
+            b.save(); self.assertEqual(self.book().entries()['D1']['words'], w)
+
+    def test_a_malformed_page_is_refused_naming_the_line(self):
+        for old, new, line in (('# Mesh', 'Mesh', 'line 1'), ('Goal: ', 'goal: ', 'line 2'), ('| built', '| done', 'line 3'), ('- D2 | 2026-12-10', '- D2 | Dec 10', 'line 10'),
+                               ('  It stays', 'It stays', 'line 11'), ('  > *int', '  *int', 'line 6'), ('- D2 |', '- D1 |', 'line 10'), ('## wording', '## closing', 'line 14'),
+                               ('| clash:', '| replaced-by:', 'line 12')):
+            with self.subTest(new), self.assertRaisesRegex(D.DecisionsError, line + ':'):
+                D.parse_page(FULL.replace(old, new, 1))
+        with self.assertRaisesRegex(D.DecisionsError, 'line 4'):
+            D.parse_history(PAST.replace(' | replaced-by: D1 | He said | closing is enough.', ''))
+        with self.assertRaisesRegex(D.DecisionsError, 'plain line'):
+            D.parse_page(FULL.replace('## unsorted | Not filed yet | current\n', '- D8 | 2026-12-10 | chat:x | pic: none\n'))
+
+    def test_deliver_gives_the_goal_the_list_everywhere_and_the_parts_named(self):
+        self.deck(page=FULL.replace('## wording', '## everywhere'))
+        t = D.deliver(self.page, ['closing'])
+        self.assertTrue(t.startswith('# Mesh\nGoal: your devices act as one.\nParts:\nclosing | Close a chat, or quit | built | 3 entries\n'))
+        self.assertLess(t.index('## everywhere'), t.index('## closing')); self.assertIn('  >   two lines, "quoted" | with a bar', t); self.assertNotIn('## unsorted', t)
+        self.assertNotIn('## closing', D.deliver(self.page)); self.assertIn('## everywhere', D.deliver(self.page))
+        self.assertEqual(self.dec('show', 'closing'), t + '\n')
+        self.assertIn('the parts are: closing', self.dec('show', 'nope', ok=False))
+
+
+class Submit(Base):
+    def test_a_folder_without_a_page_is_untouched(self):
+        spec = self.deck(page=None); before = sorted(os.listdir(self.d)); os.environ['CLAUDE_CODE_SESSION_ID'] = 's1'
+        self.chat('do it blue')
+        self.assertEqual(self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}), '')
+        self.assertEqual(D.check(spec), ([], [])); D.record_session(spec)
+        self.assertEqual(sorted(os.listdir(self.d)), before); self.assertFalse(os.path.exists(os.path.join(self.tmp, 'state')))
+        code, out, err = self.cli('build', self.path); self.assertEqual(code, 0, err); self.assertNotIn('decisions', out + err)
+
+    def test_a_deck_that_does_not_grow_ignores_the_page(self):
+        spec = self.deck(); spec['grows'] = False
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}); self.assertEqual(self.unsorted(), []); self.assertEqual(D.check(spec), ([], []))
+
+    def test_each_kind_of_answer_carries_his_words_and_the_plain_meaning(self):
+        q3 = question('Q-3', 'Which picture?'); q3['options'][0]['picture'] = 'one.png'
+        spec = self.deck(question('Q-1', 'Which way?'), question('Q-2', 'And this?'), q3, question('Q-4', 'Passed over?'), rows('L-1', 'a', 'b', 'c', 'd'),
+                         rows('L-2', 'k', context=True), rows('L-3', 'm', context=True), question('Q-5', 'Left?'))
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'b', 'note': ' but "bigger"\nplease ', 't': 1}, 'Q-2': {'v': 'wrote', 'text': 'my own way'},
+                           'Q-3': {'v': 'pick', 'pick': 'a', 'marks': [{'pic': 'option a', 'x': 10, 'y': 20, 'w': 5, 'h': 5, 'text': 'too dark'}]},
+                           'Q-4': {'v': 'skip', 'seconds': 3}, 'L-1': {'v': 'other', 'ok': {'a': True, 'b': True}, 'changes': {'c': 'no i dont like this. '}},
+                           'L-2': {'v': 'skip'}, 'L-3': {'v': 'other', 'changes': {'m': 'wrong'}}, 'Q-5': {'v': 'skip', 'note': 'ask me later'}},
+                    pageNotes={'P-1': 'yeah nah'}, notes='all of it is fine')
+        got = [(e['source'], e['plain'], e['words'], e['pic']) for e in self.unsorted()]
+        self.assertEqual(got, [
+            ('grow#Q-1', 'Which way? He picked: Second', ' but "bigger"\nplease ', 'none'),
+            ('grow#Q-2', 'And this? He wrote his own answer.', 'my own way', 'none'),
+            ('grow#Q-3', 'Which picture? He picked: First (picked)', None, 'one.png'),
+            ('grow#Q-3', 'An area he marked on the picture (10% from the left, 20% down) for: Which picture? First', 'too dark', 'one.png'),
+            ('grow#L-1/a+b', 'What gets built → Row a is so. • Row b is so. (ticked)', None, 'none'),
+            ('grow#L-1/c', 'He asked for a change to: Row c is so.', 'no i dont like this. ', 'none'),
+            ('grow#L-3/m', 'He asked for a change to: Row m is so.', 'wrong', 'none'),
+            ('grow#Q-5', 'Left? He left a note.', 'ask me later', 'none'),
+            ('grow#P-1', 'About the page “Design”: He left a note.', 'yeah nah', 'none'),
+            ('grow#general', 'About anything else: He left a note.', 'all of it is fine', 'none')])
+        self.assertEqual({e['date'] for e in self.unsorted()}, {'2026-12-25'})
+
+    def test_words_he_retyped_statuses_and_pasted_pictures_are_kept(self):
+        spec = self.deck(rows('L-1', 'a'))
+        self.submit(spec, {'L-1': {'v': 'other', 'edits': {'x y': {'from': 'Old', 'to': 'New'}}, 'results': {'a': 'fail'}, 'asks': ['a'],
+                                   'changes': {'a': 'like this'}, 'attach': {'change:a': [{'kind': 'image', 'name': 'p', 'path': os.path.join(self.d, 'grow.attachments/p.png')}]}}})
+        self.assertEqual([(e['source'], e['words'], e['pic']) for e in self.unsorted()],
+                         [('grow#L-1/a', 'like this', 'grow.attachments/p.png'), ('grow#L-1/x-y', 'New', 'none'), ('grow#L-1/a', None, 'none'), ('grow#L-1/a', None, 'none')])
+
+    def test_submitting_twice_changes_nothing(self):
+        spec = self.deck(question('Q-1', 'Which way?'), rows('L-1', 'a', 'b'))
+        a = {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'x'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}}
+        self.submit(spec, a, notes='hm'); first = D._read(self.page)
+        self.assertIn('nothing new', self.submit(spec, a, notes='hm')); self.assertEqual(D._read(self.page), first)
+        self.assertFalse(os.path.exists(os.path.join(self.d, 'decisions-history.md')))
+
+    def test_an_answer_given_again_moves_the_old_one_to_the_history(self):
+        spec = self.deck()
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'old words'}}); self.dec('file', 'D1', 'looks', 'new')
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'b'}}, '2026-12-26T18:00:00Z')
+        b = self.book(); self.assertEqual(list(b.entries()), ['D2']); self.assertEqual(b.history()[0]['words'], 'old words')
+        self.assertEqual(b.history()[0]['replaced-by'], ['D2', 'He answered this again on 2026-12-26.']); self.assertEqual(b.past[0]['id'], 'looks')
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'old words'}}, '2026-12-27T18:00:00Z')   # back to his first answer
+        self.assertEqual(list(self.book().entries()), ['D3'])
+
+    def test_a_list_answered_again_replaces_only_the_rows_he_looked_at(self):
+        spec = self.deck(rows('L-1', 'a', 'b', 'c', 'd'))
+        self.submit(spec, {'L-1': {'v': 'other', 'ok': {'a': True, 'b': True, 'c': True}, 'changes': {'d': 'smaller'}}})
+        self.dec('file', 'D1,D2', 'looks', 'new')
+        self.submit(spec, {'L-1': {'v': 'other', 'ok': {'a': True, 'd': True}, 'changes': {'b': 'not this'}}}, '2026-12-26T18:00:00Z')
+        b = self.book()
+        self.assertEqual({e['source']: e['id'] for e in b.entries().values()}, {'grow#L-1/a+c': 'D1', 'grow#L-1/d': 'D3', 'grow#L-1/b': 'D4'})
+        self.assertEqual({(e['source'], e['replaced-by'][0]) for e in b.history()}, {('grow#L-1/b', 'D4'), ('grow#L-1/d', 'D3')})
+
+    def test_a_resend_does_not_bring_back_what_chat_replaced(self):
+        spec = self.deck(); a = {'Q-1': {'v': 'pick', 'pick': 'a'}}
+        self.submit(spec, a); self.chat('actually make it green')
+        self.dec('file', 'chat:00000000', 'looks', 'replaces', 'D1', '--why', 'He changed his mind.')
+        self.submit(spec, a, sent_before='2026-12-25T18:00:00Z'); self.assertEqual(self.unsorted(), [])
+        self.submit(spec, a, '2026-12-28T18:00:00Z'); self.assertEqual(len(self.unsorted()), 1)   # asked again, answered again
+
+    def test_a_topic_settled_in_an_earlier_round_is_not_copied_again(self):
+        spec = self.deck()
+        write(os.path.join(self.d, 'grow.answers.1.json'), json.dumps({'deck': 'grow', 'submitted': '2026-12-01T18:00:00Z', 'built': {'at': 'B0'}, 'answers': {'Q-1': {'v': 'pick', 'pick': 'a'}}}))
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}); self.assertEqual(self.unsorted(), [])
+
+    def test_a_malformed_page_never_loses_a_submit(self):
+        spec = self.deck(page=START.replace('Goal', 'Gaol'))
+        self.assertIn('line 2', self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'keep me'}}))
+        errs = D.check(spec)[0]; self.assertEqual(len(errs), 1); self.assertIn('line 2', errs[0]); self.assertIn('safe in decisions-waiting.json', errs[0])
+        write(self.page, START)
+        self.assertIn('1 of his newer answers', self.dec('show'))
+        self.assertIn('D1', D.check(spec)[0][0]); self.assertEqual(self.unsorted()[0]['words'], 'keep me')
+        self.assertFalse(os.path.exists(os.path.join(self.d, 'decisions-waiting.json')))
+
+    def test_a_submit_that_cannot_be_read_waits_and_stops_the_build(self):
+        spec = self.deck()
+        with mock.patch.object(D, '_step_entries', side_effect=KeyError('boom')):
+            self.assertIn('boom', self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}})); self.assertIn('boom', D.check(spec)[0][0])
+        self.assertIn('D1', D.check(spec)[0][0]); self.assertEqual(len(self.unsorted()), 1)
+
+    def test_unsorted_has_no_limit(self):
+        spec = self.deck(); self.submit(spec, {'Q-1': {'v': 'wrote', 'text': 'w' * 20000}}); self.assertEqual(len(self.unsorted()[0]['words']), 20000)
+
+    def test_the_served_deck_and_the_pasted_summary_both_copy(self):
+        spec = self.deck(); write(os.path.join(self.d, 'grow.html'), '<p>')
+        srv, url = make_server(spec, 0, lambda s: None, log=lambda m: None); t = threading.Thread(target=srv.serve_forever, daemon=True); t.start()
+        try:
+            def post(where, a):
+                urllib.request.urlopen(urllib.request.Request(url.rsplit('/', 1)[0] + where, json.dumps({'deck': 'grow', 'answers': a}).encode(), {'content-type': 'application/json'}), timeout=5).read()
+            post('/answers', {'Q-1': {'v': 'pick', 'pick': 'a'}}); self.assertEqual(self.unsorted(), [])
+            post('/submit', {'Q-1': {'v': 'pick', 'pick': 'a', 'note': 'go'}}); self.assertEqual(self.unsorted()[0]['words'], 'go')
+        finally:
+            srv.shutdown(); srv.server_close()
+        os.remove(answers_path(spec)); write(self.page, START)
+        self.assertEqual(record(spec, 'Q-1 pick b — "pasted"', log=lambda m: None), 0); self.assertEqual(self.unsorted()[0]['words'], 'pasted')
+
+
+class Filing(Base):
+    def setUp(self):
+        super().setUp()
+        self.spec = self.deck(question('Q-1', 'Which way?'), rows('L-1', 'a', 'b', 'c'))
+        self.submit(self.spec, {'Q-1': {'v': 'pick', 'pick': 'a'}, 'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True, 'c': True}}})
+
+    def test_parts_are_added_renamed_and_moved_along(self):
+        self.dec('part', 'moving', '--name', 'Move a chat'); self.dec('part', 'moving', '--state', 'built'); self.dec('part', 'moving', '--name', 'Move it')
+        self.assertIn('## moving | Move it | built\n## unsorted', D._read(self.page))
+        self.assertIn('--name', self.dec('part', 'nope', '--state', 'built', ok=False)); self.dec('part', 'unsorted', '--name', 'x', ok=False)
+
+    def test_file_as_new_and_as_a_replacement(self):
+        self.dec('file', 'D1', 'looks', 'new'); self.dec('file', 'D2', 'looks', 'replaces', 'D1', '--why', 'The list says more.')
+        self.assertEqual(self.book().history()[0]['replaced-by'], ['D2', 'The list says more.']); self.assertEqual(self.unsorted(), [])
+        self.assertIn('already replaced by D2', self.dec('file', 'D1', 'looks', 'new', ok=False))
+
+    def test_rows_of_a_ticked_list_can_be_filed_or_replaced_on_their_own(self):
+        self.dec('part', 'moving', '--name', 'Move'); self.dec('file', 'D2/b', 'moving', 'new'); self.dec('file', 'D1', 'looks', 'replaces', 'D2/a', '--why', 'Newer.')
+        b = self.book(); self.assertEqual([e['source'] for e in b.entries().values()], ['grow#Q-1', 'grow#L-1/b', 'grow#L-1/c'])
+        self.assertEqual(b.history()[0]['plain'], 'What gets built → Row a is so. (ticked)')
+        self.assertIn('no row z', self.dec('file', 'D2/z', 'looks', 'new', ok=False))
+
+    def test_refusals_change_nothing(self):
+        before = D._read(self.page)
+        for args in (('D1', 'nope', 'new'), ('D9', 'looks', 'new'), ('D1', 'looks', 'replaces', 'D2'), ('D1', 'looks', 'replaces', '--why', 'x'), ('D1', 'looks', 'new', 'D2'),
+                     ('D1', 'looks', 'replaces', 'D1', '--why', 'x'), ('D1', 'looks', 'new', '--text', 'x'), ('D1', 'unsorted', 'new'), ('D1', 'looks', 'settles', 'D2')):
+            with self.subTest(args):
+                self.dec('file', *args, ok=False); self.assertEqual(D._read(self.page), before)
+
+    def test_a_part_that_would_be_too_long_must_be_split(self):
+        self.chat('w' * 5800, 'v' * 1800, 'u' * 200)
+        self.dec('part', 'everywhere', '--name', 'Everywhere'); self.dec('file', 'chat:00000000', 'looks', 'new'); before = D._read(self.page)
+        for part, m in (('looks', 'chat:00000001'), ('everywhere', 'chat:00000001')):
+            if part == 'everywhere':
+                self.dec('file', m, part, 'new'); m, before = 'chat:00000002', D._read(self.page)
+            err = self.dec('file', m, part, 'new', ok=False); self.assertIn('Split it', err); self.assertIn('2,000' if part == 'everywhere' else '6,000', err)
+            self.assertEqual(D._read(self.page), before)
+
+    def test_ids_are_never_used_again(self):
+        self.dec('file', 'D1', 'looks', 'replaces', 'D2', '--why', 'x'); self.submit(self.spec, {'Q-1': {'v': 'pick', 'pick': 'b'}}, '2026-12-26T18:00:00Z')
+        self.assertEqual(list(self.book().entries()), ['D3'])
+
+    def test_a_crash_between_the_two_files_loses_nothing(self):
+        real, n = D._write, []
+
+        def dies(path, text):
+            if path == self.page:
+                raise OSError('disk gone')
+            real(path, text); n.append(path)
+        with mock.patch.object(D, '_write', dies):
+            self.dec('file', 'D1', 'looks', 'replaces', 'D2', '--why', 'x', ok=False)
+        b = self.book(); self.assertTrue(n); self.assertEqual(list(b.entries()), ['D1', 'D2']); self.assertEqual(b.history(), [])
+
+    def test_start_makes_a_page_and_never_replaces_one(self):
+        self.dec('start', 'Grow', 'A goal.', ok=False); os.remove(self.page); self.assertIn('decisions start', self.dec('show', ok=False))
+        self.dec('start', 'Grow', 'A goal.'); self.assertEqual(self.book().page['goal'], 'A goal.')
+
+
+class Chat(Base):
+    def setUp(self):
+        super().setUp(); self.spec = self.deck()
+
+    def test_only_what_he_typed_counts(self):
+        meta = said(90, 'x', isMeta=True)
+        path = self.chat('make it blue', said(1, 'while you work', origin=None), meta, said(2, 'x', origin={'kind': 'peer'}), said(3, 'x', origin={'kind': 'task-notification'}, promptSource='system'),
+                         said(4, 'x', isCompactSummary=True, origin=None), said(5, 'x', isSidechain=True), said(6, [{'type': 'tool_result', 'content': 'x'}]),
+                         said(7, '<task-notification>x', origin=None), said(8, '<local-command-stdout>x', origin=None), said(9, 'Stop hook feedback: x', origin=None),
+                         said(10, [{'type': 'text', 'text': '[Request interrupted by user]'}], origin=None), said(11, 'This session is being continued from', origin=None),
+                         said(12, 'keep me<system-reminder>x</system-reminder>'), said(13, [{'type': 'text', 'text': 'with a picture'}, {'type': 'image'}]),
+                         said(14, '<command-name>/idea-intake</command-name>\n<command-args>i wanna fly</command-args>', origin=None), said(15, '<command-name>/compact</command-name><command-args></command-args>', origin=None),
+                         {'type': 'attachment', 'uuid': 'aaaaaaaa-1', 'timestamp': '2026-12-25T18:00:00Z', 'attachment': {'type': 'queued_command', 'commandMode': 'prompt', 'origin': {'kind': 'human'}, 'prompt': 'sent mid-turn'}},
+                         {'type': 'attachment', 'uuid': 'aaaaaaaa-2', 'attachment': {'type': 'queued_command', 'commandMode': 'prompt', 'isMeta': True, 'origin': {'kind': 'peer'}, 'prompt': 'x'}},
+                         {'type': 'attachment', 'uuid': 'aaaaaaaa-3', 'attachment': {'type': 'queued_command', 'commandMode': 'task-notification', 'prompt': 'x'}},
+                         {'type': 'attachment', 'uuid': 'aaaaaaaa-4', 'attachment': {'type': 'hook_additional_context', 'content': ['"user" x']}},
+                         {'type': 'assistant', 'uuid': 'aaaaaaaa-5', 'message': {'role': 'assistant', 'content': '"user" x'}})
+        write(path, D._read(path) + '{"type":"user", broken\n')
+        self.assertEqual([m['text'] for m in D.his_messages(path)], ['make it blue', 'while you work', 'keep me', 'with a picture', 'i wanna fly', 'sent mid-turn'])
+
+    def test_list_file_and_mark_the_rest(self):
+        self.chat('make it blue\nand round', 'ok', 'thanks', 'one more')
+        out = self.dec('chat'); self.assertIn('chat:00000000 | 2026-12-25\nmake it blue\nand round', out); self.assertIn('--through 00000003', out)
+        self.dec('file', 'chat:00000000', 'looks', 'new', '--about', 'the button')
+        e = self.book().entries()['D1']; self.assertEqual((e['words'], e['plain'], e['source']), ('make it blue\nand round', 'Said in chat, about: the button', 'chat:00000000-0000-4000-8000-000000000000'))
+        self.assertIn('2 marked as looked at; 1 left', self.dec('rest', '--through', '00000002')); self.assertNotIn('thanks', self.dec('chat'))
+        self.assertIn('already filed as D1', self.dec('file', 'chat:00000000', 'looks', 'new', ok=False))
+        self.dec('rest', '--through', '00000003'); self.assertIn('every chat message', self.dec('chat'))
+
+    def test_a_piece_of_a_message_must_be_exact(self):
+        self.chat('Long story. make it "blue", ok? The end.')
+        self.assertIn('not an exact piece', self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'Make it "blue"', ok=False))
+        self.dec('file', 'chat:00000000', 'looks', 'new', '--text', 'make it "blue"'); self.assertEqual(self.book().entries()['D1']['words'], 'make it "blue"')
+        self.assertIn('no message of his', self.dec('file', 'chat:99999999', 'looks', 'new', ok=False))
+
+    def test_another_chat_can_be_given_by_path(self):
+        path = self.chat('from there', on=False); self.assertIn('--transcript', self.dec('chat', ok=False))
+        self.assertIn('from there', self.dec('chat', '--transcript', path)); self.dec('file', 'chat:00000000', 'looks', 'new', '--transcript', path)
+
+
+class Build(Base):
+    def test_the_build_waits_for_filing_and_for_chat_and_says_the_command(self):
+        spec = self.deck(question('Q-1', 'Which way?'), question('Q-2', 'And then?')); self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}); self.chat('make it blue')
+        code, _, err = self.cli('build', self.path); self.assertEqual(code, 1); self.assertFalse(os.path.exists(os.path.join(self.d, 'grow.html')))
+        self.assertIn('decisions show', err); self.assertIn('decisions file', err); self.assertIn('decisions chat', err); self.assertIn('make it blue', err)
+        self.dec('file', 'D1', 'looks', 'new'); self.dec('rest', '--through', '00000000')
+        code, _, err = self.cli('build', self.path); self.assertEqual(code, 0, err)
+        s = json.loads(D._read(D.state_file(os.environ['CLAUDE_CODE_SESSION_ID'])))
+        self.assertEqual((s['page'], s['deck']), (self.page, self.path)); self.assertIn(self.page, s['looked'])
+
+    def test_no_chat_record_only_warns(self):
+        spec = self.deck()
+        for sid in ('', 'not-there'):
+            os.environ['CLAUDE_CODE_SESSION_ID'] = sid; errs, warns = D.check(spec); self.assertEqual(errs, []); self.assertIn('not checked', warns[0])
+
+    def test_serving_without_a_build_never_refuses_and_remembers_the_chat(self):
+        spec = self.deck(); self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}); self.chat('make it blue'); write(os.path.join(self.d, 'grow.html'), '<p>')
+        code, _, err = self.cli('serve', self.path, '--no-build', '--timeout', '0'); self.assertEqual(code, 2, err)
+        self.assertEqual(D.read_state(os.environ['CLAUDE_CODE_SESSION_ID'])['page'], self.page)
+
+    def test_a_clash_needs_an_open_question_and_then_his_answer_filed(self):
+        self.deck(); self.chat('make it blue', 'make it red')
+        self.dec('file', 'chat:00000000', 'looks', 'new'); self.dec('file', 'chat:00000001', 'looks', 'clash', 'D1', '--why', 'Two colours.')
+        self.assertIn('"settles": ["D2"]', D.check(load_spec(self.path))[0][0])
+        spec = self.deck(question('Q-1', 'Blue or red?', settles=['D2']), page=None); self.assertEqual(D.check(spec)[0], [])
+        a = {'Q-1': {'v': 'pick', 'pick': 'a'}}; self.submit(spec, a)
+        write(answers_path(spec), json.dumps({'deck': 'grow', 'submitted': '2026-12-25T18:00:00Z', 'answers': a}))
+        self.assertTrue(any('he has answered' in e for e in D.check(spec)[0]))
+        page = D._read(self.page); self.dec('file', 'D3', 'looks', 'settles', 'D2'); self.assertEqual((D.check(spec)[0], len(self.book().entries())), ([], 3))
+        write(self.page, page); self.dec('file', 'D3', 'looks', 'replaces', 'D1', '--why', 'He chose.')
+        self.assertEqual(D.check(spec)[0], []); self.assertNotIn('clash', self.book().entries()['D2'])
+
+    def test_a_part_grown_too_long_by_hand_stops_the_build(self):
+        spec = self.deck(page=START.replace('## unsorted', '- D1 | 2026-12-25 | chat:x | pic: none\n  Long.\n  > ' + 'w' * 6000 + '\n## unsorted')); self.assertIn('Split it', D.check(spec)[0][0])
+
+
+@unittest.skipUnless(REAL, 'the agent-workflow deck is not in this checkout')
+class RealExample(Base):
+    def test_his_third_answers_become_a_page(self):
+        for f in glob.glob(os.path.join(REAL, 'agent-workflow*.json')):
+            shutil.copy(f, self.d)
+        self.path = os.path.join(self.d, 'agent-workflow.json'); spec = load_spec(self.path); state = json.loads(D._read(os.path.join(self.d, 'agent-workflow.answers.json')))
+        write(self.page, START); D.copy_submit(spec, state, lambda m: None)
+        words = [e['words'] for e in self.unsorted() if e['words']]
+        self.assertEqual(sorted(words), sorted([*state['answers']['L-decide']['changes'].values(), state['pageNotes']['P-mesh']])); self.assertEqual(len(self.unsorted()), 10)
+
+    def test_the_mesh_pages_come_back_byte_for_byte(self):
+        folder = os.path.join(REAL, 'trial', 'mesh')
+        if not os.path.exists(os.path.join(folder, 'decisions.md')):
+            self.skipTest('no trial page')
+        page, past = (D._read(os.path.join(folder, n)) for n in ('decisions.md', 'decisions-history.md'))
+        self.assertEqual(D.page_text(D.parse_page(page)), page); self.assertEqual(D.history_text(*D.parse_history(past)), past)
+
+
+if __name__ == '__main__':
+    unittest.main()

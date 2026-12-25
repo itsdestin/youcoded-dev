@@ -19,6 +19,9 @@
   python3 scripts/ui-review/review-cards.py record <spec.json> ['<pasted summary>' | < file]
         the page's copy box, pasted back, becomes the submitted answers file — for a deck he answered as a
         plain file (no server to submit to); newlines optional, a chat paste flattens them
+  python3 scripts/ui-review/review-cards.py decisions start|show|part|file|chat|rest <spec.json> ...
+        the feature's page of what he decided, in his exact words (deck/decisions.py; AUTHORING.md "The decisions page"):
+        a submitted deck copies his answers onto it, and the next build waits until each is filed and his chat messages are looked at
   python3 scripts/ui-review/review-cards.py contract-check <feature>.contract.json
         every row's source resolves to an answered step in a submitted deck and every mechanical guard exists on disk or on
         the contract's branch (exit 1 lists what doesn't); then reports, as ok:/todo: lines, whether the contract was signed
@@ -67,6 +70,7 @@ import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from deck.build import build_page, save_as_built                       # noqa: E402
+from deck import decisions                              # noqa: E402
 from deck.contract import AcceptanceError, acceptance_spec, acceptance_status, check_contract, contract_steps, signoff   # noqa: E402
 from deck.gate import after_path, check_gate            # noqa: E402
 from deck.crops import crop_images                      # noqa: E402
@@ -111,7 +115,7 @@ def answered(spec):
 
 def build(spec):
     """Crop + resolve boxes + write the page. Returns 0, or 1 with the reasons on stderr and NO page written."""
-    errors, warnings = validate(spec)
+    errors, warnings = (a + b for a, b in zip(validate(spec), decisions.check(spec)))
     if errors:
         print('\n'.join(errors), file=sys.stderr)
         return 1
@@ -132,6 +136,7 @@ def build(spec):
     kept = save_as_built(spec)
     if kept:
         print('kept the spec as he will see it:', kept)
+    decisions.record_session(spec)
     return 0
 
 
@@ -181,11 +186,14 @@ def main(argv):
     ie = sub.add_parser('import-earlier')
     ie.add_argument('spec', help="the feature's growing deck (<feature>.json)")
     ie.add_argument('old', nargs='+', help='older separate deck specs of the same feature (their answers files sit beside them)')
+    decisions.add_parser(sub)
     pv = sub.choices['preview']
     pv.add_argument('--sizes', help='window sizes to shoot, comma separated (default 1440x900,1280x800,1024x768)')
     pv.add_argument('--themes', help="themes to shoot, comma separated (default: the deck's first two)")
     pv.add_argument('--out', help='where the pictures go (default <spec dir>/preview/<spec name>/)')
     a = ap.parse_args(argv)
+    if a.cmd == 'decisions':
+        return decisions.main(a)
     if a.cmd == 'crop-shot':
         try:
             crop_shot(a.src, a.dst, a.box)

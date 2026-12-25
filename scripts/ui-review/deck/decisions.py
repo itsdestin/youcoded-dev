@@ -1,0 +1,849 @@
+# scripts/ui-review/deck/decisions.py
+"""One page per feature holding what Destin decided, in his exact words: `decisions.md` beside its growing deck,
+and `decisions-history.md` for what was replaced. This module is the only writer of either; a session files
+entries (`review-cards.py decisions ...`) and never types his words. A folder with no decisions.md is untouched.
+
+THE PAGE:
+
+    # Mesh
+    Goal: <one sentence>
+    ## devices | Pair, name and remove devices | built
+    - D12 | 2026-12-23 | mesh-sync#L-17/wifi | pic: switches.png
+      Every switch sits below the lists of devices.
+      > his exact words, one `>` per line
+    - D13 | 2026-12-23 | mesh-sync#Q-3 | pic: none | clash: D4 | <why it is unclear which wins>
+      How do devices join? He picked: All at once (picked)
+    ## unsorted | Not filed yet | current
+
+Under his words an entry may carry remarks that are not his, each with a label: `  Unsettled: <...>`.
+An entry with no words of his ends its plain line with how he said it: (ticked), (picked), (answered), or (no exact words found).
+Source: `<deck>#<step>[/<row>]` (several ticked rows: `/<row>+<row>`), `<deck>#<page>` or `<deck>#general` for a comment, or
+`chat:<message id>`. The page has no size limit; one delivery to an agent has (hook text is cut at 10,000 characters), so a part
+holds at most 6,000 and `everywhere`, the optional part delivered with every other, 2,000. `deliver()` / `decisions show` is that text.
+
+THE HISTORY: `# <title>`, any plain lines, then `## <heading>` (the part it was in) over entries whose first line ends ` | replaced-by: D30 | <why>`.
+Ids are never reused.
+
+`decisions-waiting.json` exists only while the page cannot be read: the answers he submitted meanwhile. The next command or build adds them.
+
+WHICH PAGE A CHAT IS ON, for hooks: `<state>/<session id>.json`, where <state> is $YOUCODED_DECISIONS_STATE, else
+${XDG_STATE_HOME:-~/.local/state}/youcoded/decision-pages. One file per chat, so two chats never overwrite each other:
+    {"page": "/abs/decisions.md", "deck": "/abs/<feature>.json", "at": "2026-12-25T18:00:00Z",
+     "looked": {"/abs/decisions.md": ["<chat message id>", ...]}}
+`page` is the last one this chat built or served; it can be absent. No file: the chat is on no feature."""
+import contextlib
+import datetime
+import glob
+import json
+import os
+import re
+import shlex
+import sys
+import tempfile
+import time
+
+from .grows import answer_view, is_grows, real, settled_ids, step_info
+from .spec import is_page, row_of_pic, row_states, tickable
+
+try:
+    import fcntl
+except ImportError:   # Windows
+    fcntl = None
+
+PAGE, HISTORY, WAITING = 'decisions.md', 'decisions-history.md', 'decisions-waiting.json'
+PART_MAX, EVERYWHERE_MAX, HOOK_MAX = 6000, 2000, 10000   # characters
+STATES = ('planned', 'current', 'built')
+UNSORTED, EVERYWHERE = 'unsorted', 'everywhere'
+HEAD, SEP, TICKED = ' → ', ' • ', ' (ticked)'   # "<list> → <row> • <row> (ticked)"
+ENTRY_RE = re.compile(r'^- (D\d+) \| (\d{4}-\d\d-\d\d) \| (\S+) \| pic: (\S.*?)(?: \| (replaced-by|clash): (D\d+) \| (\S.*))?$')
+NOTE_RE = re.compile(r'^  [A-Z][\w ]*: \S')   # a remark under his words, labelled so it cannot be taken for them
+RESULTS = {'pass': 'Passed', 'fail': 'Failed', 'unclear': 'Unclear', 'todo': 'Not tried', 'run': 'Will run', 'skip': 'Skip'}
+SHOWN_MAX = 1500   # characters of one chat message printed in the list; filing always copies the whole
+
+
+class DecisionsError(Exception):
+    pass
+
+
+# ── reading and writing the page ─────────────────────────────────────────────────────────────────
+
+def _parse_entries(lines, name, history=False):
+    """Entries and part headings, in order. `lines` is [(number, text)]."""
+    items, e, seen = [], None, set()
+
+    def bad(n, text, why):
+        raise DecisionsError(f'{name} line {n}: {why} — "{text[:80]}"')
+
+    def add(n, t, key, item):
+        if key in seen:
+            bad(n, t, f'{key} is used twice')
+        seen.add(key)
+        items.append(item)
+        return item
+    for n, t in lines:
+        if e and not e['plain'] and not (t.startswith('  ') and t.strip()):
+            bad(n, t, f'{e["id"]} needs its plain line here, after two spaces')
+        m = ENTRY_RE.match(t)
+        if m:
+            e = add(n, t, m[1], {'id': m[1], 'date': m[2], 'source': m[3], 'pic': m[4], 'plain': '', 'words': None})
+            if m[5] != 'replaced-by' if history else m[5] == 'replaced-by':
+                bad(n, t, 'a history entry ends with " | replaced-by: Dn | why"' if history else 'a replaced entry belongs in ' + HISTORY)
+            if m[5]:
+                e[m[5]] = [m[6], m[7]]
+        elif t.startswith('- '):
+            bad(n, t, 'an entry reads "- D12 | 2026-12-23 | source | pic: none"')
+        elif t.startswith('## '):
+            e, p = None, [t[3:].strip()] if history else t[3:].split(' | ')
+            if not p[0] or not history and not (len(p) == 3 and re.fullmatch(r'[\w.-]+', p[0]) and p[1].strip() and p[2] in STATES):
+                bad(n, t, f'a part reads "## id | plain name | state", state one of {", ".join(STATES)}')
+            add(n, t, '## ' + p[0], {'part': p[0], 'name': p[1] if p[1:] else '', 'state': p[2] if p[2:] else ''})
+        elif not t.strip():
+            continue
+        elif e is None:
+            bad(n, t, 'text that belongs to no entry')
+        elif not e['plain']:
+            e['plain'] = t[2:]
+        elif NOTE_RE.match(t):
+            e.setdefault('notes', []).append(t[2:])
+        elif (t == '  >' or t.startswith('  > ')) and not e.get('notes'):
+            e['words'] = (e['words'] + '\n' if e['words'] is not None else '') + t[4:]
+        else:
+            bad(n, t, 'expected his words after "  > ", or below them a remark such as "  Unsettled: ..."')
+    if e and not e['plain']:
+        bad(lines[-1][0], e['id'], 'the last entry has no plain line')
+    return items
+
+
+def _entry_text(e):
+    tag = ''.join(f' | {k}: {e[k][0]} | {e[k][1]}' for k in ('clash', 'replaced-by') if e.get(k))
+    out = [f'- {e["id"]} | {e["date"]} | {e["source"]} | pic: {e["pic"]}{tag}', '  ' + e['plain']]
+    return out + (['  > ' + w if w else '  >' for w in e['words'].split('\n')] if e['words'] is not None else []) + ['  ' + n for n in e.get('notes') or []]
+
+
+def _parts(items):
+    parts = []
+    for i in items:
+        if 'part' in i:
+            parts.append({'id': i['part'], 'name': i['name'], 'state': i['state'], 'entries': []})
+        else:
+            parts[-1]['entries'].append(i)
+    return parts
+
+
+def parse_page(text, name=PAGE):
+    """{'title', 'goal', 'parts': [{'id', 'name', 'state', 'entries': [...]}]}, or DecisionsError naming the line."""
+    lines = text.split('\n')
+    if not lines[0].startswith('# ') or not lines[0][2:].strip():
+        raise DecisionsError(f'{name} line 1: the page starts with "# <feature>" — "{lines[0][:80]}"')
+    if len(lines) < 2 or not lines[1].startswith('Goal: ') or not lines[1][6:].strip():
+        raise DecisionsError(f'{name} line 2: expected "Goal: <one sentence>" — "{(lines + [""])[1][:80]}"')
+    items = _parse_entries(list(enumerate(lines, 1))[2:], name)
+    if items and 'part' not in items[0]:
+        raise DecisionsError(f'{name}: {items[0]["id"]} comes before the first "## part" line')
+    return {'title': lines[0][2:], 'goal': lines[1][6:], 'parts': _parts(items)}
+
+
+def part_text(p):
+    return '\n'.join([f'## {p["id"]} | {p["name"]} | {p["state"]}'] + [t for e in p['entries'] for t in _entry_text(e)])
+
+
+def page_text(page):
+    return '\n'.join([f'# {page["title"]}', f'Goal: {page["goal"]}'] + [part_text(p) for p in page['parts']]) + '\n'
+
+
+def parse_history(text, name=HISTORY):
+    """(the lines above the first heading, parts)."""
+    lines = text.split('\n')
+    if not lines[0].startswith('# '):
+        raise DecisionsError(f'{name} line 1: the file starts with "# <feature>" — "{lines[0][:80]}"')
+    at = next((i for i, t in enumerate(lines) if t.startswith(('## ', '- '))), len(lines))
+    items = _parse_entries(list(enumerate(lines, 1))[at:], name, history=True)
+    if items and 'part' not in items[0]:
+        raise DecisionsError(f'{name} line {at + 1}: {items[0]["id"]} comes before the first "## <part id>" heading')
+    return [t for t in lines[:at] if t.strip()], _parts(items)
+
+
+def history_text(top, parts):
+    return '\n'.join(top + [t for p in parts for t in [f'## {p["id"]}'] + [x for e in p['entries'] for x in _entry_text(e)]]) + '\n'
+
+
+def deliver(path, part_ids=()):
+    """What an agent is given: the goal, the list of parts, then `everywhere` and each named part word for word. Reads only."""
+    page = parse_page(_read(path))
+    have = {p['id']: p for p in page['parts']}
+    missing = [i for i in part_ids if i not in have]
+    if missing:
+        raise DecisionsError(f'there is no part "{missing[0]}"; the parts are: {", ".join(have)}')
+    out = [f'# {page["title"]}', f'Goal: {page["goal"]}', 'Parts:'] + [f'{p["id"]} | {p["name"]} | {p["state"]} | {len(p["entries"])} entries' for p in page['parts']]
+    waiting = sum(len(b.get('groups') or b['state'].get('answers') or [1]) for b in read_waiting(os.path.join(os.path.dirname(path), WAITING)))
+    out += [f'{waiting} of his newer answers are not on this page yet.'] if waiting else []
+    return '\n'.join(out + [part_text(have[i]) for i in dict.fromkeys([EVERYWHERE, *part_ids]) if i in have])
+
+
+def _read(path):
+    # WHY newline='' and surrogatepass: his words can hold a carriage return or half an emoji, and must survive both ways.
+    with open(path, encoding='utf-8', errors='surrogatepass', newline='') as f:
+        return f.read()
+
+
+def _write(path, text):
+    fd, tmp = tempfile.mkstemp(prefix=os.path.basename(path) + '.', suffix='.tmp', dir=os.path.dirname(path))
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8', errors='surrogatepass', newline='') as f:
+            f.write(text)
+        os.replace(tmp, path)
+    except BaseException:
+        with contextlib.suppress(OSError):
+            os.remove(tmp)
+        raise
+
+
+def page_path(where):
+    """The decisions.md for a loaded spec, a deck file, a folder or the page itself; None when there is none."""
+    base = where['_base'] if isinstance(where, dict) else where if os.path.isdir(where) else os.path.dirname(os.path.abspath(where))
+    path = os.path.join(os.path.abspath(base), PAGE)
+    return path if os.path.isfile(path) else None
+
+
+@contextlib.contextmanager
+def _locked(path):
+    """The deck server copies a Submit while a session may be filing: one writer at a time. The folder itself is locked, so no file is left."""
+    fd = os.open(os.path.dirname(path), os.O_RDONLY) if fcntl else None
+    try:
+        if fd is not None:
+            fcntl.flock(fd, fcntl.LOCK_EX)
+        yield
+    finally:
+        if fd is not None:
+            os.close(fd)
+
+
+class Book:
+    """The page, its history and the answers waiting to get on it, as one thing."""
+
+    def __init__(self, path):
+        self.path, base = path, os.path.dirname(path)
+        self.hpath, self.wpath = os.path.join(base, HISTORY), os.path.join(base, WAITING)
+        self.page = parse_page(_read(path))
+        self.top, self.past = parse_history(_read(self.hpath)) if os.path.exists(self.hpath) else (
+            [f'# {self.page["title"]}: replaced decisions', 'Not current. Do not build from this page.'], [])
+        self.batches = read_waiting(self.wpath)
+        # WHY the page wins: the history is written first, so a crash between the two leaves an entry on both.
+        for p in self.past:
+            p['entries'] = [e for e in p['entries'] if e['id'] not in self.entries()]
+        self.last = max([int(e['id'][1:]) for e in [*self.entries().values(), *self.history()]] + [0])
+
+    def history(self):
+        return [e for p in self.past for e in p['entries']]
+
+    def entries(self):
+        return {e['id']: e for p in self.page['parts'] for e in p['entries']}
+
+    def part(self, pid):
+        p = next((p for p in self.page['parts'] if p['id'] == pid), None)
+        if not p and pid == UNSORTED:
+            p = {'id': UNSORTED, 'name': 'Not filed yet', 'state': 'current', 'entries': []}
+            self.page['parts'].append(p)
+        return p
+
+    def part_of(self, eid):
+        return next(p for p in self.page['parts'] if any(e['id'] == eid for e in p['entries']))
+
+    def give_id(self, e):
+        self.last += 1
+        e['id'] = f'D{self.last}'
+        return e
+
+    def split(self, eid, rows):
+        """Part of a many-row tick entry as an entry of its own, right after it; the entry itself when `rows` is all of it."""
+        e = self.entries()[eid]
+        mine = tick_rows(e)
+        lost = [r for r in rows if r not in mine]
+        if lost or not rows:
+            raise DecisionsError(f'{eid} has no row {", ".join(lost) or "given"}; its rows are: {", ".join(mine) or "none (it is not a ticked list)"}')
+        if len(rows) == len(mine):
+            return e
+        head = e['plain'].partition(HEAD)[0]
+        new = self.give_id({**e, 'words': None, **_ticks(e['source'].partition('/')[0], head, {r: mine[r] for r in mine if r in rows})})
+        new.pop('clash', None)
+        e.update(_ticks(e['source'].partition('/')[0], head, {r: t for r, t in mine.items() if r not in rows}))
+        at = self.part_of(eid)['entries']
+        at.insert(at.index(e) + 1, new)
+        return new
+
+    def retire(self, eid, by, why):
+        p, e = self.part_of(eid), self.entries()[eid]
+        p['entries'].remove(e)
+        e.pop('clash', None)
+        if not any(h['id'] == p['id'] for h in self.past):
+            self.past.append({'id': p['id'], 'entries': []})
+        next(h for h in self.past if h['id'] == p['id'])['entries'].append({**e, 'replaced-by': [by, one_line(why)]})
+        for o in self.entries().values():   # a clash is over once either side is gone
+            if (o.get('clash') or [None])[0] == eid:
+                o.pop('clash')
+
+    def save(self):
+        if self.past:
+            _write(self.hpath, history_text(self.top, self.past))
+        _write(self.path, page_text(self.page))
+        write_waiting(self.wpath, self.batches)
+
+
+def too_long(p):
+    """Why this part cannot be delivered whole, or None."""
+    n, most = len(part_text(p)), EVERYWHERE_MAX if p['id'] == EVERYWHERE else PART_MAX
+    if p['id'] == UNSORTED or n <= most:
+        return None
+    return (f'the part "{p["id"]}" would be {n:,} characters; an agent can be given at most {most:,}. Split it, never shorten it: '
+            + ('move entries not every helper needs to another part' if p['id'] == EVERYWHERE else 'add a part (`decisions part`) and move some entries there')
+            + ' (`decisions file <deck> D4,D9 <part> new`)')
+
+
+def read_waiting(path):
+    try:
+        w = json.loads(_read(path))
+        if not isinstance(w, list):
+            raise ValueError('not a list')
+        return w
+    except FileNotFoundError:
+        return []
+    except ValueError as e:
+        raise DecisionsError(f'{WAITING} cannot be read ({e}); it holds answers of his, so repair it, never delete it')
+
+
+def write_waiting(path, batches):
+    if batches:
+        _write(path, json.dumps(batches, ensure_ascii=False, indent=1))
+    else:
+        with contextlib.suppress(FileNotFoundError):
+            os.remove(path)
+
+
+# ── what a submitted deck says ───────────────────────────────────────────────────────────────────
+
+def one_line(t):
+    return ' '.join(str(t or '').split())
+
+
+def _join(head, tail):
+    head = one_line(head)
+    return head + (' ' if head[-1:] in '.?!:' else ': ') + tail
+
+
+def _ticks(step, head, rows):
+    return {'source': step + '/' + '+'.join(rows), 'plain': head + HEAD + SEP.join(rows.values()) + TICKED}
+
+
+def tick_rows(e):
+    """{row id: its words} of a ticked-rows entry; {} for any other entry."""
+    ids, (_, sep, rest) = e['source'].partition('/')[2].split('+'), e['plain'].partition(HEAD)
+    texts = rest.removesuffix(TICKED).split(SEP)
+    return dict(zip(ids, texts)) if sep and ids[0] and e['words'] is None and rest.endswith(TICKED) and len(ids) == len(texts) else {}
+
+
+def _day(stamp):
+    """The day it was where he sits; the stamps are UTC."""
+    try:
+        return datetime.datetime.fromisoformat(stamp.replace('Z', '+00:00')).astimezone().strftime('%Y-%m-%d')
+    except (AttributeError, ValueError):
+        return time.strftime('%Y-%m-%d')
+
+
+def _as_he_saw_it(spec, state):
+    """The steps of the build he answered. The file may have been edited since (`serve --no-build`), and its labels with it."""
+    built = state.get('built')
+    if isinstance(built, dict) and built.get('spec_sha256'):
+        from .choices import fold_choices
+        from .gate import as_he_saw_it
+        old = as_he_saw_it(os.path.join(spec['_base'], spec['_stem'] + '.json'), built)[0]
+        if isinstance(old, dict) and isinstance(old.get('steps'), list):
+            return fold_choices(old)['steps']
+    return spec['steps']
+
+
+def _step_entries(st, a, key, base):
+    """His saved answer to one step as entries, or [] when he only passed over it."""
+    out, title = [], st.get('headline') or st.get('id')
+    calls = {c.get('id'): c for c in st.get('calls') or [] if isinstance(c, dict)}
+    rel = lambda p: os.path.relpath(p, base) if os.path.isabs(p) else p   # noqa: E731
+
+    def add(source, plain, words=None, pics=(), box=None, how='answered'):
+        pics = [p for p in pics if p]
+        for p in (a.get('attach') or {}).get(box) or []:
+            pics.append(rel(p.get('path') or ''))
+        more = f' (also: {", ".join(pics[1:])})' if pics[1:] else ''
+        words = words if isinstance(words, str) and words.strip() else None
+        out.append({'source': source, 'pic': one_line(pics[0]) if pics else 'none', 'plain': one_line(plain) + more + ('' if words else f' ({how})'), 'words': words})
+
+    def slug(rid):
+        return re.sub(r'[^A-Za-z0-9_.-]+', '-', str(rid))[:40]
+
+    def row(rid):
+        return f'{key}/{slug(rid)}'
+
+    if tickable(st):
+        ok = {slug(r): one_line(calls[r].get('call') or r).replace('•', '-') for r, v in row_states(st, a).items() if v == 'ok'}
+        if ok:
+            out.append({**_ticks(key, one_line(title).replace(HEAD, ' - '), ok), 'pic': 'none', 'words': None})
+    v, note = a.get('v') or 'skip', a.get('note')
+    texts = [t for t in (a.get('text'), note) if isinstance(t, str) and t.strip()]
+    if v == 'pick' or v == 'picks':
+        ids = [a.get('pick')] if v == 'pick' else a.get('picks') or []
+        pics = [o.get('picture') for o in st.get('options') or [] if isinstance(o, dict) and o.get('id') in ids]
+        said, pics = 'He picked: ' + answer_view(st, {k: a.get(k) for k in ('v', 'pick', 'picks')})[0], pics
+    elif v == 'wrote':
+        said, pics = 'He wrote his own answer.', []
+    elif calls:
+        # A ticked list says itself in its rows, and a background list asks nothing.
+        plain_yes = v == 'yes' and not st.get('context') and not out
+        said, pics = 'Accepted as listed.' if plain_yes else 'No.' if v == 'no' else None, []
+    elif v == 'skip':
+        said, pics = None, []
+    else:
+        said = "Don't know." if a.get('dk') else (st.get(v) if isinstance(st.get(v), str) else answer_view(st, a)[0]) + '.'
+        pics = [st.get('picture')]
+    attached = [k for k in ('text', 'note') if (a.get('attach') or {}).get(k)]
+    # WHY not a bare "other" beside marks or edits: `v` is then only how the page says "something here was changed"; the entries below carry it.
+    if texts or attached or (said and not (v == 'other' and (a.get('marks') or a.get('edits')))):
+        add(key, _join(title, said or 'He left a note.'), '\n\n'.join(texts), pics, attached[0] if attached else None, 'picked' if v in ('pick', 'picks') else 'answered')
+    for k, t in (a.get('changes') or {}).items():
+        c = calls.get(k) or {}
+        add(row(k), 'He asked for a change to: ' + (c.get('call') or k), t, [c.get('picture')], f'change:{k}')
+    for m in a.get('marks') or []:
+        c, pic = row_of_pic(st, m.get('pic')), m.get('pic') or ''
+        o = next((o for o in st.get('options') or [] if isinstance(o, dict) and pic == f'option {o.get("id")}'), None)
+        file = (c.get('before') if pic.endswith(' before') else c.get('picture')) if c else (o or st).get('picture')
+        about = c.get('call') if c else _join(title, (o or {}).get('label') or 'the picture')
+        add(row(c['id']) if c else key, f'An area he marked on the picture ({m.get("x")}% from the left, {m.get("y")}% down) for: {about}', m.get('text'),
+            [file] + [rel(p.get('path') or '') for p in m.get('attach') or []])
+    for k, t in (a.get('edits') or {}).items():
+        was, now = (t.get('from'), t.get('to')) if isinstance(t, dict) else ((calls.get(k) or {}).get('call') or k, t)
+        seen = f' (seen with: {t["state"]})' if isinstance(t, dict) and t.get('state') else ''
+        add(row(k), f'He reworded “{was}”{seen} to:', now)
+    for k, r in (a.get('results') or {}).items():
+        add(row(k), f'He set this to {RESULTS.get(r, r)}: {(calls.get(k) or {}).get("call") or k}')
+    for k in a.get('asks') or []:
+        add(row(k), f'He wants more context on: {(calls.get(k) or {}).get("call") or k}')
+    return out
+
+
+def groups_of(spec, state):
+    """One group per step or comment he answered: {'key', 'rows', 'replaces', 'entries'}. `rows`: the list rows this answer speaks for (None: the
+    whole step), so a row he did not look at this time keeps what he said about it before."""
+    deck, again, out = spec.get('key') or state.get('deck'), bool(state.get('sent_before')), []
+    day, settled = _day(state.get('submitted')), settled_ids(spec, state)
+    steps = _as_he_saw_it(spec, state)
+    pages = {st['id']: st.get('page') for st in steps if is_page(st)}
+
+    def put(key, entries, rows=None, replaces=True):
+        if entries:
+            out.append({'key': key, 'rows': rows, 'replaces': replaces, 'entries': [{'date': day, **e} for e in entries]})
+    for st in steps:
+        a = (state.get('answers') or {}).get(st.get('id'))
+        if is_page(st) or st.get('id') in settled or not isinstance(a, dict):
+            continue
+        key = f'{deck}#{st["id"]}'
+        entries = _step_entries(st, a, key, spec['_base'])
+        rows = sorted({r for e in entries if '/' in e['source'] for r in e['source'].partition('/')[2].split('+')}) if st.get('calls') else None
+        put(key, entries, rows)
+    # WHY a comment replaces only when he re-sends the same build: a comment in a new round is about something else.
+    boxes = [(k, f'About the page “{pages.get(k) or k}”:', (state.get('pageNotes') or {}).get(k), (state.get('pageAttach') or {}).get(k))
+             for k in {**(state.get('pageNotes') or {}), **(state.get('pageAttach') or {})}]
+    for k, plain, words, pics in boxes + [('general', 'About anything else:', state.get('notes'), state.get('notesAttach'))]:
+        if (words or '').strip() or pics:
+            put(f'{deck}#{k}', _step_entries({'headline': plain}, {'note': words, 'attach': {'note': pics}}, f'{deck}#{k}', spec['_base']), replaces=again)
+    return {'again': again, 'groups': out}
+
+
+def _same(a, b):
+    return all(a[k] == b[k] for k in ('source', 'plain', 'words'))
+
+
+def place(book, batch):
+    """Put one submit's answers on the page as unsorted entries and move what they replace to the history. Returns the new ids.
+    Placing the same submit twice changes nothing."""
+    made = []
+    for g in batch['groups']:
+        def on_step(e):
+            return e['source'] == g['key'] or e['source'].startswith(g['key'] + '/')
+        now = [e for e in book.entries().values() if on_step(e)]
+        # WHY only on a re-send: the page hands him his old answers again, and one that chat has since replaced must not come back.
+        # In a new round the same answer means he changed his mind back.
+        old = [e for e in book.history() if on_step(e)] if batch['again'] else []
+        held, kept, new = {}, set(), []   # row -> the entry already saying it; whole entries already saying it
+        for n in g['entries']:
+            ticks = tick_rows(n)
+            if ticks:
+                for r, t in list(ticks.items()):
+                    e = next((e for e in now if tick_rows(e).get(r) == t), None)
+                    if e:
+                        held[r] = e['id']
+                    if e or (any(tick_rows(h).get(r) == t for h in old) and not any(r in e['source'].partition('/')[2].split('+') for e in now)):
+                        ticks.pop(r)
+                if ticks:
+                    new.append({**n, **_ticks(g['key'], n['plain'].partition(HEAD)[0], ticks)})
+                continue
+            e = next((e for e in now if e['id'] not in kept and _same(e, n)), None)
+            if e:
+                kept.add(e['id'])
+            elif not (any(_same(h, n) for h in old) and not any(e['source'] == n['source'] for e in now)):
+                new.append(dict(n))
+        for n in new:
+            book.part(UNSORTED)['entries'].append(book.give_id(n))
+            made.append(n['id'])
+        by = {**held, **{r: n['id'] for n in new for r in n['source'].partition('/')[2].split('+') if r}}
+        anyone = next(iter([n['id'] for n in new] + list(held.values()) + sorted(kept)), None)
+        for e in now if g['replaces'] and anyone else []:
+            rows = [r for r in e['source'].partition('/')[2].split('+') if r]
+            stale = rows if g['rows'] is None or not rows else [r for r in rows if r in g['rows']]
+            stale = [r for r in stale if held.get(r) != e['id']]
+            if e['id'] in kept or (rows and not stale):
+                continue
+            gone = book.split(e['id'], stale) if tick_rows(e) else e
+            book.retire(gone['id'], next((by[r] for r in stale if r in by), anyone), f'He answered this again on {g["entries"][0]["date"]}.')
+    return made
+
+
+def settle(path, spec=None):
+    """Open the page, bring in every answer still waiting, save. Returns (book, new ids). A submit that could not be read at the time waits as
+    his whole saved state, and needs the deck to be tried again."""
+    book = Book(path)
+    ready = [groups_of(spec, b['state']) if 'state' in b and spec else b for b in book.batches]
+    book.batches = [b for b in ready if 'state' in b]
+    made = [i for b in ready if 'state' not in b for i in place(book, b)]
+    if len(book.batches) < len(ready):
+        book.save()
+    return book, made
+
+
+def copy_submit(spec, state, log=print):
+    """Called on every Submit. Never raises: whatever is wrong with the page, his submit is already saved and must go through."""
+    path = page_path(spec) if is_grows(spec) else None
+    if not path:
+        return
+    broke = None
+    try:
+        try:
+            batch = groups_of(spec, state)
+        except Exception as e:   # noqa: BLE001
+            batch, broke = {'state': state}, e
+        with _locked(path):
+            wpath = os.path.join(os.path.dirname(path), WAITING)
+            write_waiting(wpath, read_waiting(wpath) + [batch])
+            _, made = settle(path)
+        if broke:
+            raise broke
+        log(f'[deck] his answers are on {PAGE}, not filed yet: {", ".join(made) or "nothing new"}')
+    except Exception as e:   # noqa: BLE001
+        log(f'[deck] his answers are saved, but not on {PAGE} yet: {e}. The next build says so again.')
+
+
+# ── what he typed in chat ────────────────────────────────────────────────────────────────────────
+
+NOT_HIS = re.compile(r'\s*(?:<(?:local-command|bash-|task-notification|system-reminder|agent-message|cross-session-message|user-prompt-submit-hook|artifact-content)'
+                     r'|Another Claude session|This session is being continued|Stop hook feedback|Caveat:|\[(?:Request interrupted|Image:|Your previous response|Cross-session))')
+COMMAND = re.compile(r'\s*<command-(?:name|message)>')
+
+
+def find_transcript(given=None):
+    """(path, None), or (None, why not)."""
+    if given:
+        return (given, None) if os.path.isfile(given) else (None, f'no chat record at {given}')
+    sid = os.environ.get('CLAUDE_CODE_SESSION_ID')
+    if not sid:
+        return None, 'CLAUDE_CODE_SESSION_ID is not set'
+    home = os.environ.get('CLAUDE_CONFIG_DIR') or os.path.expanduser('~/.claude')
+    found = glob.glob(os.path.join(glob.escape(home), 'projects', '*', glob.escape(sid) + '.jsonl'))
+    return (found[0], None) if found else (None, f'no chat record for {sid} under {home}/projects')
+
+
+def his_messages(path):
+    """[{'id', 'at', 'text'}]: what he typed, oldest first. A message sent while the agent works is an attachment, not a user line."""
+    out = []
+    with open(path, encoding='utf-8', errors='replace') as f:
+        for line in f:
+            if '"user"' not in line and '"queued_command"' not in line:
+                continue
+            try:
+                o = json.loads(line)
+            except ValueError:
+                continue
+            if not isinstance(o, dict) or o.get('isSidechain'):
+                continue
+            q = o.get('attachment') if o.get('type') == 'attachment' else None
+            if isinstance(q, dict) and q.get('type') == 'queued_command' and q.get('commandMode') in (None, 'prompt'):
+                src, content = q, q.get('prompt')
+            elif o.get('type') == 'user' and isinstance(o.get('message'), dict):
+                src, content = o, o['message'].get('content')
+            else:
+                continue
+            origin = (src.get('origin') or {}).get('kind') if isinstance(src.get('origin') or {}, dict) else 'other'
+            if any(src.get(k) for k in ('isMeta', 'isCompactSummary', 'isVisibleInTranscriptOnly')) or src.get('promptSource') == 'system' or origin not in (None, 'human'):
+                continue
+            if isinstance(content, list):
+                blocks = [b for b in content if isinstance(b, dict)]
+                if any(b.get('type') == 'tool_result' for b in blocks):
+                    continue
+                content = '\n'.join(b.get('text') or '' for b in blocks if b.get('type') == 'text' and not NOT_HIS.match(b.get('text') or ''))
+            text = re.sub(r'<system-reminder>.*?</system-reminder>', '', content, flags=re.S) if isinstance(content, str) else ''
+            if COMMAND.match(text):   # a slash command: the words he typed after it are his
+                m = re.search(r'<command-args>(.*?)</command-args>', text, re.S)
+                text = m[1] if m else ''
+            elif origin is None and NOT_HIS.match(text):
+                continue
+            if text.strip() and o.get('uuid'):
+                out.append({'id': o['uuid'], 'at': o.get('timestamp') or '', 'text': text})
+    return out
+
+
+def state_file(session):
+    base = os.environ.get('YOUCODED_DECISIONS_STATE') or os.path.join(
+        os.environ.get('XDG_STATE_HOME') or os.path.expanduser('~/.local/state'), 'youcoded', 'decision-pages')
+    return os.path.join(base, re.sub(r'[^\w.-]', '-', session) + '.json')
+
+
+def read_state(session):
+    try:
+        s = json.loads(_read(state_file(session)))
+        return s if isinstance(s, dict) else {}
+    except (OSError, ValueError):
+        return {}
+
+
+def _write_state(session, s):
+    os.makedirs(os.path.dirname(state_file(session)), exist_ok=True)
+    _write(state_file(session), json.dumps(s, indent=1))
+
+
+def record_session(spec):
+    """Remember that this chat works on this deck's page (see the top of this file for who reads it)."""
+    path, sid = page_path(spec) if is_grows(spec) else None, os.environ.get('CLAUDE_CODE_SESSION_ID')
+    if path and sid:
+        with contextlib.suppress(OSError):   # a convenience for later chats; never a reason a deck fails
+            _write_state(sid, {**read_state(sid), 'page': path, 'deck': os.path.join(spec['_base'], spec['_stem'] + '.json'),
+                               'at': time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())})
+
+
+def _session_of(transcript):
+    return os.path.splitext(os.path.basename(transcript))[0]
+
+
+def unlooked(book, transcript):
+    """His chat messages neither filed on this page nor marked as looked at."""
+    looked = (read_state(_session_of(transcript)).get('looked') or {}).get(book.path) or []
+    filed = [e['source'][5:] for e in [*book.entries().values(), *book.history()] if e['source'].startswith('chat:') and len(e['source']) > 10]
+    return [m for m in his_messages(transcript) if m['id'] not in looked and not any(m['id'].startswith(f) for f in filed)]
+
+
+# ── what stops a build ───────────────────────────────────────────────────────────────────────────
+
+def _cmd(*args):
+    return 'python3 scripts/ui-review/review-cards.py decisions ' + ' '.join(args)
+
+
+def check(spec):
+    """(errors, warnings) for a build of this deck."""
+    path = page_path(spec) if is_grows(spec) else None
+    if not path:
+        return [], []
+    deck = shlex.quote(os.path.join(spec['_base'], spec['_stem'] + '.json'))
+    try:
+        with _locked(path):
+            book, _ = settle(path, spec)
+    except Exception as e:   # noqa: BLE001 — a submit that cannot be read must stop the build, not crash it
+        more = f' Answers he already sent are safe in {WAITING} and go on the page once this is fixed.' if os.path.exists(os.path.join(os.path.dirname(path), WAITING)) else ''
+        return [f'decisions: {e if isinstance(e, DecisionsError) else "his last answers could not be read: " + repr(e)}.{more}'], []
+    errors, warnings = [], []
+    todo = [e['id'] for e in book.part(UNSORTED)['entries']]
+    if todo:
+        errors.append(f'decisions: {len(todo)} of his answers are not filed: {", ".join(todo)}. Read them: {_cmd("show", deck, UNSORTED)}   '
+                      f'then file each: {_cmd("file", deck, todo[0], "<part> new")}   (or "<part> replaces Dn --why ...")')
+    errors += [f'decisions: {why}' for why in map(too_long, book.page['parts']) if why]
+    transcript, why = find_transcript()
+    if transcript:
+        left = unlooked(book, transcript)
+        if left:
+            errors.append(f'decisions: {len(left)} of his chat messages have not been looked at (first: "{one_line(left[0]["text"])[:80]}"). List them: {_cmd("chat", deck)}')
+    else:
+        warnings.append(f'decisions: his chat messages were not checked: {why}')
+    info = step_info(spec)
+    for e in book.entries().values():
+        if not e.get('clash'):
+            continue
+        asked = [st for st in spec['steps'] if e['id'] in (st.get('settles') or []) and not is_page(st)]
+        if not asked:
+            errors.append(f'decisions: {e["id"]} clashes with {e["clash"][0]} ({e["clash"][1]}) and no question asks him which wins. Add one to the deck with "settles": ["{e["id"]}"]')
+        elif all(info[st['id']]['answered'] for st in asked):
+            errors.append(f'decisions: he has answered which of {e["id"]} and {e["clash"][0]} wins ("{asked[0].get("headline", asked[0]["id"])}"). '
+                          f'File his answer: {_cmd("file", deck, "Dn <part> replaces", e["id"], "--why ...")}   (or replaces {e["clash"][0]}; or settles {e["id"]}, if both stand)')
+    return errors, warnings
+
+
+# ── review-cards.py decisions ... ────────────────────────────────────────────────────────────────
+
+def add_parser(sub):
+    d = sub.add_parser('decisions', help="the feature's page of what he decided (deck/decisions.py)").add_subparsers(dest='action', required=True)
+
+    def action(name, text):
+        p = d.add_parser(name, help=text, description=text)
+        p.add_argument('deck', help='the growing deck, its folder, or decisions.md itself')
+        return p
+    p = action('start', 'make an empty page beside the deck')
+    p.add_argument('title'); p.add_argument('goal', help='one sentence')
+    p = action('show', 'what an agent is given: the goal, the list of parts, `everywhere`, and each part named, word for word')
+    p.add_argument('parts', nargs='*', metavar='part')
+    p = action('part', 'add a part, rename it, or set its state')
+    p.add_argument('id'); p.add_argument('--name'); p.add_argument('--state', choices=STATES)
+    p = action('file', 'put an entry, or a chat message, under a part')
+    p.add_argument('entry', help='D12, several as D12,D14, some rows of a ticked list as D12/row+row, or chat:<message id>')
+    p.add_argument('part')
+    p.add_argument('how', choices=('new', 'replaces', 'clash', 'settles'))
+    p.add_argument('others', nargs='*', metavar='Dn', help='what it replaces (rows of a ticked list as Dn/row+row), the one it clashes with, or the clash it settles (both stay)')
+    p.add_argument('--why', help='one line; needed for replaces and clash')
+    p.add_argument('--text', help='an exact piece of the chat message, instead of all of it')
+    p.add_argument('--about', help='for a chat message: what he was talking about, in one line')
+    p = action('chat', 'his chat messages not filed or looked at yet')
+    r = action('rest', 'none of the rest are decisions: mark the messages up to one as looked at')
+    r.add_argument('--through', required=True, help='the last message you read, as `chat` printed it')
+    for x in (p, r, d.choices['file']):
+        x.add_argument('--transcript', help="the chat's .jsonl (default: this chat's)")
+
+
+def _find_message(transcript, mid):
+    hits = [m for m in his_messages(transcript) if m['id'].startswith(mid)] if len(mid) >= 6 else []
+    if len(hits) != 1:
+        raise DecisionsError(f'{"no" if not hits else "more than one"} message of his has the id "{mid}" (give at least 6 characters, as `chat` prints them)')
+    return hits[0]
+
+
+def _transcript(a):
+    path, why = find_transcript(a.transcript)
+    if not path:
+        raise DecisionsError(f'{why}; pass --transcript <the chat .jsonl under ~/.claude/projects>')
+    return path
+
+
+def _file(book, a):
+    part = book.part(a.part) if a.part != UNSORTED else None
+    if not part:
+        raise DecisionsError(f'there is no part "{a.part}" to file under; the parts are: {", ".join(p["id"] for p in book.page["parts"] if p["id"] != UNSORTED) or "none yet"}. '
+                             f'Add one: {_cmd("part", shlex.quote(a.deck), "<id> --name ...")}')
+    if (a.how == 'new') == bool(a.others) or (a.how == 'clash' and len(a.others) != 1):
+        raise DecisionsError('say "new", "replaces Dn" (or several), "clash Dn" or "settles Dn"')
+    if a.how in ('replaces', 'clash') and not one_line(a.why):
+        raise DecisionsError(f'"{a.how}" needs --why, one line')
+
+    def entry(ref):
+        eid, _, rows = ref.partition('/')
+        if eid not in book.entries():
+            old = next((e for e in book.history() if e['id'] == eid), None)
+            raise DecisionsError(f'{eid} was already replaced by {old["replaced-by"][0]}' if old else f'there is no {eid} on the page')
+        return book.split(eid, rows.split('+')) if rows else book.entries()[eid]
+    if a.entry.startswith('chat:'):
+        m = _find_message(_transcript(a), a.entry[5:])
+        words = m['text'] if a.text is None else a.text
+        if not words.strip() or words not in m['text']:
+            raise DecisionsError('--text is not an exact piece of that message; copy it letter for letter, or leave it out to file the whole message')
+        e = {'date': _day(m['at']), 'source': 'chat:' + m['id'], 'pic': 'none', 'words': words,
+             'plain': f'Said in chat, about: {one_line(a.about)}' if one_line(a.about) else 'Said in chat.'}
+        twin = next((x for x in [*book.entries().values(), *book.history()] if x['source'] == e['source'] and x['words'] == words), None)
+        if twin:
+            raise DecisionsError(f'those words are already filed as {twin["id"]}')
+        filed = [book.give_id(e)]
+    else:
+        if a.text is not None or a.about:
+            raise DecisionsError('--text and --about are for chat messages; a deck answer is filed as he gave it')
+        filed = [entry(r) for r in dict.fromkeys(a.entry.split(','))]
+        for e in filed:
+            book.part_of(e['id'])['entries'].remove(e)
+    part['entries'] += filed
+    e = filed[0]
+    if a.how != 'new' and len(filed) > 1:
+        raise DecisionsError(f'file one entry at a time with "{a.how}"')
+    others = [entry(o) for o in dict.fromkeys(a.others)]
+    if e in others:
+        raise DecisionsError(f'{e["id"]} cannot replace or clash with itself')
+    for o in others:
+        if a.how == 'clash':
+            e['clash'] = [o['id'], one_line(a.why)]
+        elif a.how == 'settles':
+            if not o.pop('clash', None):
+                raise DecisionsError(f'{o["id"]} is not marked as a clash')
+        else:
+            book.retire(o['id'], e['id'], a.why)
+    if too_long(part):
+        raise DecisionsError(too_long(part) + '. Nothing was changed')
+    return f'{", ".join(x["id"] for x in filed)} under {a.part}' + (f'; {a.how} {", ".join(o["id"] for o in others)}' if others else '') + (
+        f'. The build now needs a question with "settles": ["{e["id"]}"]' if a.how == 'clash' else '')
+
+
+def run(a, log=print):
+    """One `decisions` command. Returns the exit code; DecisionsError is a refusal that changed nothing."""
+    path = page_path(a.deck)
+    if a.action == 'start':
+        base = a.deck if os.path.isdir(a.deck) else os.path.dirname(os.path.abspath(a.deck))
+        if path:
+            raise DecisionsError(f'{path} already exists')
+        if not one_line(a.title) or not one_line(a.goal):
+            raise DecisionsError('give the feature a name and a one-sentence goal')
+        path = os.path.join(os.path.abspath(base), PAGE)
+        _write(path, page_text({'title': one_line(a.title), 'goal': one_line(a.goal), 'parts': [{'id': UNSORTED, 'name': 'Not filed yet', 'state': 'current', 'entries': []}]}))
+        log('wrote ' + path)
+        return 0
+    if not path:
+        raise DecisionsError(f'no {PAGE} beside {a.deck}. Make one: {_cmd("start", shlex.quote(a.deck), "<feature> <goal>")}')
+    if a.action == 'show':
+        text = deliver(path, a.parts)
+        log(text)
+        if len(text) > HOOK_MAX:
+            print(f'note: {len(text):,} characters; a hook is cut at {HOOK_MAX:,}, so give these parts separately', file=sys.stderr)
+        return 0
+    with _locked(path):
+        book, _ = settle(path)
+        if a.action == 'part':
+            p, name = book.part(a.id) if a.id != UNSORTED else None, one_line(a.name).replace(' | ', ' / ')
+            if a.id == UNSORTED or not re.fullmatch(r'[\w.-]+', a.id):
+                raise DecisionsError('a part id is letters, digits, dots and dashes, and not "unsorted"')
+            if not p and not name:
+                raise DecisionsError(f'there is no part "{a.id}" yet; give it a --name to add it')
+            if not p:
+                p = {'id': a.id, 'name': name, 'state': 'planned', 'entries': []}
+                book.page['parts'].insert(book.page['parts'].index(book.part(UNSORTED)), p)
+            p.update(name=name or p['name'], state=a.state or p['state'])
+            book.save()
+            log(f'{p["id"]} | {p["name"]} | {p["state"]}')
+        elif a.action == 'file':
+            said = _file(book, a)
+            book.save()
+            log(said)
+        else:
+            transcript = _transcript(a)
+            left = unlooked(book, transcript)
+            if a.action == 'chat':
+                for m in left:
+                    more = len(m['text']) - SHOWN_MAX
+                    log(f'chat:{m["id"][:8]} | {_day(m["at"])}\n{m["text"][:SHOWN_MAX]}' + (f'\n… ({more} more characters)' if more > 0 else '') + '\n')
+                if not left:
+                    log('every chat message of his is filed or looked at')
+                else:
+                    given = ['--transcript', shlex.quote(a.transcript)] if a.transcript else []
+                    log(f'A decision: {_cmd("file", shlex.quote(a.deck), "chat:<id> <part> new", *given)}\n'
+                        f'None of the rest: {_cmd("rest", shlex.quote(a.deck), "--through", left[-1]["id"][:8], *given)}')
+            else:
+                last, sid = _find_message(transcript, a.through.removeprefix('chat:')), _session_of(transcript)
+                ids = [m['id'] for m in his_messages(transcript)]
+                done = [m['id'] for m in left if ids.index(m['id']) <= ids.index(last['id'])]
+                s = read_state(sid)
+                looked = s.setdefault('looked', {})
+                looked[path] = (looked.get(path) or []) + done
+                _write_state(sid, s)
+                log(f'{len(done)} marked as looked at; {len(left) - len(done)} left')
+    return 0
+
+
+def main(a):
+    try:
+        return run(a)
+    except (DecisionsError, OSError) as e:
+        print(f'refused: {e}', file=sys.stderr)
+        return 1

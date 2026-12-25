@@ -23,6 +23,7 @@ import sys
 import threading
 import time
 
+from .decisions import copy_submit, record_session
 from .grows import settled_ids
 from .live import has_live
 from .spec import UI_REVIEW, SpecError, is_page, pages as spec_pages, row_of_pic, row_states, tickable, workspace_root
@@ -566,6 +567,7 @@ def make_server(spec, port, on_submit, serve_app=True, log=print):
                     return self._json(code, reply)
                 if self.path == '/answers':
                     return self._json(200, reply)
+                copy_submit(spec, state, log)
                 self._json(200, reply)
                 on_submit(state)
                 return
@@ -909,6 +911,7 @@ def record(spec, text, log=print):
     rotate_submitted(spec, log)
     state['submitted'] = time.strftime('%Y-%m-%dT%H:%M:%SZ', time.gmtime())
     write_atomic(answers_path(spec), state)
+    copy_submit(spec, state, log)
     log(f'[deck] recorded {len(state["answers"])} answers from the paste → {os.path.basename(answers_path(spec))}')
     log(summary(spec, state))
     return 0
@@ -1012,6 +1015,7 @@ def serve(spec, port=0, timeout_min=1440, log=print, live=True):
     if other is not None:
         log(f'REFUSING: {spec["_stem"]} is already served by pid {other["pid"]} at {other["url"]}')
         return 3
+    record_session(spec)
     rotate_submitted(spec, log, resume=True)
     # A page built before this deck served its own live panes still bakes the old fixed-port
     # address — fix it on disk once, so it behaves like a freshly built page from here on.

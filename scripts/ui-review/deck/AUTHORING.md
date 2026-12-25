@@ -226,6 +226,21 @@ One deck per feature (`templates/growing.json`, code `deck/grows.py`). `"grows":
 
 **State and gate.** The saved page state carries its build stamp (`built.at`); a page reads back only state from its own build, and only open (plus reopened) topics are saved or sent. `serve` refuses a save or submit from another build (409, `reason: "old-build"`; the old page says "out of date, reload") and, when the current build first saves over a file an older build left, keeps that file as `<stem>.unsent.<time>.json` when it holds anything of his (answers, notes, reopened topics, pasted pictures; never read as a round; `serve` prints a line when one is made, and it is a record to read, not delete). A file of another build that was SUBMITTED is kept as a dated round file instead, never folded into the new round. `state.reopened = {"<id>": true}` sits beside the answers; "Leave as answered" is remembered in `state.left` (a time), so an older copy cannot reopen it. The summaries and `gate.py` skip topics settled in an earlier round.
 
+## The decisions page
+
+`decisions.md` beside a growing deck holds everything he has decided about that feature, in his exact words; `decisions-history.md` holds what was replaced. No page, no change to any deck. The format is at the top of `deck/decisions.py`. Only the tool writes his words; you file them. All commands: `review-cards.py decisions <action> <spec.json> ...`
+
+| Do this | Action |
+|---|---|
+| Make the page | `start <deck> "<feature>" "<goal, one sentence>"` |
+| Add, rename or move on a part | `part <deck> <id> --name "<plain name>" --state planned\|current\|built` |
+| Read what an agent is given | `show <deck> [part ...]` (`show <deck> unsorted` for what is not filed) |
+| File an answer | `file <deck> D12 <part> new`, or `... <part> replaces D4 --why "<one line>"`; several at once as `D12,D14`; some rows of a ticked list as `D12/row+row` |
+| Go through his chat messages | `chat <deck>`, then `file <deck> chat:<id> <part> new [--about "<topic>"] [--text "<exact piece>"]`, then `rest <deck> --through <last id you read>` for the ones that decide nothing |
+| Two decisions clash and it is unclear which wins | `file <deck> D12 <part> clash D4 --why "..."`, and a question on the deck with `"settles": ["D12"]`; then file his answer as `replaces D4` (or `D12`), or `settles D12` when both stand |
+
+**On Submit** each answer lands under `unsorted`; answering a topic again moves the earlier answer to the history (for a list, only the rows he looked at this time). **The next build is refused** while anything is unsorted, a chat message has not been looked at, or a clash has no question; `serve --no-build` never is. A part holds at most 6,000 characters and `everywhere` (given with every part) 2,000: split a part that outgrows it, never shorten it.
+
 ## Walkthroughs
 
 `templates/walkthrough.json`: the whole of one piece of work as pages of lists, shown before the build and again after with the same pages: 1 What you asked for and what you got (`decided` quotes him) · 2 Every screen that changed (`gallery`) · 3 Behind the scenes (`numbered`) · 4 Choices I made · 5 Checks, ending with what is left for him. Drop a page that would be empty; never add a sixth. A growing deck's after-build stage plays this role.
