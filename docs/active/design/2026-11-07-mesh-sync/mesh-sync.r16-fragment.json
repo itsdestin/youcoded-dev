@@ -1,0 +1,149 @@
+{
+ "steps": [
+  {
+   "id": "P-37",
+   "stage": "design",
+   "page": "A missing folder, and names Windows can’t use",
+   "intro": "Three things to decide. The pictures are drawn in the app; nothing here is built yet."
+  },
+  {
+   "id": "Q-76",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "A synced project’s folder is gone here, and Laptop still has it: one row, saying what?",
+   "today": "Two rows with the same name: “Only on Laptop” and “Folder missing”. The page of the second says “Only on this device” and offers “New conversation”.",
+   "checked": "Workbench pictures of the app as it is now, with made-up projects; read the list and project page code.",
+   "problem": "It looks like two different projects, and the page is wrong about where the files are.",
+   "proposal": "One row. It opens the project’s own page, which says the folder is missing and offers to enable sync. Your chats, Rename and Remove stay.",
+   "variants": [
+    {
+     "id": "a",
+     "label": "“Only on Laptop”",
+     "picture": "images-r16/list-a.png",
+     "shows": "proposed",
+     "summary": "One row with Laptop’s file and chat counts.",
+     "pros": [
+      "Says where the files are and how many."
+     ],
+     "cons": [
+      "The list no longer says the folder is missing. The page does."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "c",
+     "label": "“Folder missing”",
+     "picture": "images-r16/list-c.png",
+     "shows": "proposed",
+     "summary": "One row, the way the missing one looks today.",
+     "pros": [
+      "The list shows something happened to the folder."
+     ],
+     "cons": [
+      "The list doesn’t show that Laptop has the project, and has no counts."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-28",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, the project with the missing folder",
+   "headline": "Its page, the same with either choice",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "page",
+     "call": "The page says the folder is missing, then your download message, with “Enable sync”",
+     "why": "The first sentence is what you see today only by pointing at “Folder missing”. “Enable sync” opens the window you approved.",
+     "more": {
+      "today": "“Only on this device”, “New conversation”, and nothing about the folder.",
+      "problem": "Both are wrong for this project.",
+      "change": "The chip reads “Only on Laptop”, “New conversation” goes, and the file counts go until the files are here. Chats, Rename and Remove stay."
+     },
+     "visual": true,
+     "picture": "images-r16/page-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/page-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-29",
+   "words": true,
+   "surface": "Sync problems",
+   "path": "A project, press “Sync problem”",
+   "headline": "A file name Windows can’t use",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "one",
+     "call": "“Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there.”",
+     "why": "A new sentence. Change it here. Today the file is left out on the Windows computer and nothing says so.",
+     "more": {
+      "today": "The file never arrives on the Windows computer, and no device mentions it.",
+      "problem": "You would think it synced.",
+      "change": "The “Sync problem” mark and its box, on the devices that have the file. Only when a Windows computer is paired. You rename the file yourself."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-1-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-1-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "many",
+     "call": "Twelve files: “Windows can’t save 12 files. Rename them to sync them there.”",
+     "why": "Three names with suggestions, then “Show all 12”.",
+     "more": {
+      "today": "The same silence.",
+      "problem": "One line each would fill the box.",
+      "change": "One sentence, three names, and a button for the rest."
+     },
+     "visual": true,
+     "picture": "images-r16/windows-12-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/windows-12-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ]
+  },
+  {
+   "id": "L-30",
+   "words": true,
+   "surface": "Sync problems",
+   "path": "The missing project, press “Sync problem”",
+   "headline": "The folder is gone and no other device has it",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "missing",
+     "call": "“This project's location is missing on this device. Sync carries on by itself when it is back.”",
+     "why": "A draft you haven’t approved. If you moved the folder somewhere else, sync resumes only after you add it with “Add a project”.",
+     "more": {
+      "today": "This sentence shows, as a draft.",
+      "problem": "“By itself” is only true when the folder returns to the same place.",
+      "change": "Keep it, or change the words here."
+     },
+     "visual": true,
+     "picture": "images-r16/missing-alone-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r16/missing-alone-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    }
+   ]
+  }
+ ]
+}
