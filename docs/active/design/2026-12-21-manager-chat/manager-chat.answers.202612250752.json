@@ -1,0 +1,70 @@
+{
+ "deck": "manager-chat",
+ "started": "2026-12-25T07:41:43.126Z",
+ "submitted": "2026-12-25T07:52:25Z",
+ "cur": 0,
+ "answers": {
+  "F-1": {
+   "ok": {
+    "times": true,
+    "where": true,
+    "gone": true,
+    "dot": true
+   },
+   "t": 1798185144630,
+   "v": "yes",
+   "seconds": 214,
+   "theme": "youcoded"
+  },
+  "F-2": {
+   "ok": {
+    "button": true,
+    "brief": true,
+    "need": true
+   },
+   "t": 1798185144630,
+   "v": "yes",
+   "seconds": 214,
+   "theme": "youcoded"
+  },
+  "F-3": {
+   "note": "i mean i think it depends? which notes are we talking about here exactly. i dont mind keeping some stuff as long as its like clearly labelled as archived and the agents know not to reference it. up to u",
+   "t": 1798185144630,
+   "v": "other",
+   "seconds": 214,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-24T01:20:11Z",
+  "branch": "session/workflow-review",
+  "commit": "679a0dbb09cb9046c3b88ba082c99aeda3a31d64",
+  "spec_sha256": "5075436c9e9864565c557fdfca5d9f2472542e955fabaf607d3b50c5f89d95bf",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "E-1",
+   "E-2",
+   "E-3",
+   "E-4",
+   "M-1",
+   "M-4",
+   "M-5",
+   "M-2",
+   "M-3",
+   "F-1",
+   "F-2",
+   "F-3"
+  ]
+ }
+}
