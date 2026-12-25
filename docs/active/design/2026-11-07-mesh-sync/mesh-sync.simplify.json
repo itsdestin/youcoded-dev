@@ -3814,20 +3814,79 @@
      "before": "images-r14/list-counts-phone.png",
      "before_name": "Phone",
      "before_shows": "built"
+    }
+   ]
+  },
+  {
+   "id": "P-36",
+   "page": "Moves and two titles",
+   "stage": "design",
+   "intro": "One choice about moving a chat, and two titles that break your “only yes-or-no popups ask” rule."
+  },
+  {
+   "id": "Q-75",
+   "words": true,
+   "visual": false,
+   "surface": "Moving a chat",
+   "path": "A chat, Move to, another computer",
+   "headline": "Open the moved chat before Claude has started there?",
+   "today": "You press “Move to Desktop”. “Moving…” stays up until Claude is running on the desktop. Then the chat opens.",
+   "checked": "Read the move code (move-chat.ts, mesh-move-host.ts). The time saved is not measured yet; that run is going now.",
+   "problem": "By then the chat already belongs to the desktop. You wait at a window that protects nothing.",
+   "proposal": "Open the chat as soon as it belongs to the desktop. It shows “Initializing session...” while Claude starts.",
+   "options": [
+    {
+     "id": "now",
+     "label": "A: open it right away",
+     "summary": "The chat opens, showing “Initializing session...”.",
+     "pros": [
+      "You see the chat sooner."
+     ],
+     "cons": [
+      "If Claude can’t start there, you find out after the chat has opened. The usual message and way out show there."
+     ],
+     "recommended": true
     },
     {
-     "id": "enable",
-     "call": "“Turn on sync” now reads “Enable sync” everywhere",
-     "why": "The buttons and the sentences that mention it.",
+     "id": "wait",
+     "label": "B: keep it as it is",
+     "summary": "“Moving…” until Claude is running.",
+     "pros": [
+      "When the chat opens, it is ready to use."
+     ],
+     "cons": [
+      "You wait longer at the “Moving…” window."
+     ]
+    }
+   ],
+   "late": "Timing moves on the two real computers tonight."
+  },
+  {
+   "id": "L-27",
+   "words": true,
+   "surface": "Popup titles",
+   "path": "Backup & sync; Add a project",
+   "headline": "Two titles that aren’t yes-or-no questions",
+   "calls": [
+    {
+     "id": "restore",
+     "call": "“Restore from which backup?” becomes “Choose a backup to restore”",
+     "why": "The popup where you pick a backup. Change the words here if you want others.",
      "more": {
-      "today": "Two different phrasings.",
-      "problem": "You asked for “Enable”.",
-      "change": "Changed in every place."
-     },
-     "visual": true,
-     "picture": "images-r14/page-here-phone.png",
-     "shows": "built",
-     "picture_name": "Phone"
+      "today": "“Restore from which backup?”",
+      "problem": "It asks, but it isn’t yes-or-no.",
+      "change": "A statement."
+     }
+    },
+    {
+     "id": "add",
+     "call": "“How should “Recipes” work?” becomes “Choose how “Recipes” works”",
+     "why": "The second step of Add a project, after you pick a folder. The name is your folder’s.",
+     "more": {
+      "today": "“How should “Recipes” work?”",
+      "problem": "The same.",
+      "change": "A statement."
+     }
     }
    ]
   }
