@@ -2642,7 +2642,8 @@
       "Smaller to tap; easy to overlook."
      ]
     }
-   ]
+   ],
+   "resolved": "The open list now uses the app’s own dropdown, so its corners match the box. Shown on the next page."
   },
   {
    "id": "P-28",
@@ -2687,7 +2688,8 @@
       "The text is too small to read on a real phone."
      ]
     }
-   ]
+   ],
+   "resolved": "You asked how Remote access does it: it re-fits the running terminal to the phone’s width, readable, no sideways scrolling. The Mesh follows that."
   },
   {
    "id": "P-30",
@@ -2779,7 +2781,8 @@
       "A project on two devices appears under only one."
      ]
     }
-   ]
+   ],
+   "resolved": "Redrawn: status chip beside the name, counts under it, a new grey chip."
   },
   {
    "id": "Q-68",
@@ -2820,7 +2823,8 @@
       "On a phone the rows start low."
      ]
     }
-   ]
+   ],
+   "resolved": "Redrawn as the Projects page with the unsynced project selected. The character’s other screens are listed for you."
   },
   {
    "id": "Q-69",
@@ -2835,7 +2839,8 @@
    "picture": "images-other-projects/window-pc.png",
    "shows": "proposed",
    "answer": "words",
-   "prompt": "Your sentence"
+   "prompt": "Your sentence",
+   "resolved": "The window is redrawn with your words, in your order."
   },
   {
    "id": "L-20",
@@ -3000,6 +3005,506 @@
       "change": "The row disappears there."
      }
     }
+   ],
+   "resolved": "The card and both downloading rows are redrawn on the next page."
+  },
+  {
+   "id": "P-31",
+   "page": "Projects and sync, redrawn",
+   "stage": "design",
+   "intro": "Your changes, drawn. Copied from the project list, the project card, the big-file download and the Resume list’s loading bar."
+  },
+  {
+   "id": "Q-71",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, press the project name",
+   "headline": "The list: where should the file and chat counts sit?",
+   "today": "You asked for the status chip beside the name, counts under it, and a grey chip for a project only on another device.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "The folder line and description still need a place.",
+   "proposal": "The chip reads “Only on Laptop”. These words are mine; change them if you like.",
+   "variants": [
+    {
+     "id": "under",
+     "label": "Counts on their own line",
+     "picture": "images-r12/list-a-pc.png",
+     "shows": "proposed",
+     "summary": "Name and chip, then counts, then folder, then description.",
+     "pros": [
+      "Easy to scan."
+     ],
+     "cons": [
+      "Each row is taller."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "joined",
+     "label": "Counts beside the folder",
+     "picture": "images-r12/list-b-pc.png",
+     "shows": "proposed",
+     "summary": "Name and chip, then counts and folder on one line.",
+     "pros": [
+      "Fits more projects on screen."
+     ],
+     "cons": [
+      "Long folder names get cut off."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-72",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, on a device with no projects of its own",
+   "headline": "A device with none of its own: where should the message go?",
+   "today": "The page shows a card about what a project is. Projects on your other devices are not mentioned.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "It reads as if you have no projects.",
+   "proposal": "The Projects page opens on the project from your other device. DRAFT words: “This project is not synced to this device. Enable sync, or create a new project.”",
+   "variants": [
+    {
+     "id": "body",
+     "label": "In the page",
+     "picture": "images-r12/page-a-pc.png",
+     "shows": "proposed",
+     "summary": "The card names the project; the message and buttons sit in the page below.",
+     "pros": [
+      "Looks like the app’s other empty pages."
+     ],
+     "cons": [
+      "Far from the project’s name on a big screen."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "card",
+     "label": "Inside the card",
+     "picture": "images-r12/page-b-pc.png",
+     "shows": "proposed",
+     "summary": "Name, message and buttons together in one card.",
+     "pros": [
+      "Everything in one place."
+     ],
+     "cons": [
+      "The rest of the page is blank."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-73",
+   "words": true,
+   "visual": true,
+   "surface": "Projects",
+   "path": "Projects, after Enable sync and download",
+   "headline": "Downloading: which shape?",
+   "today": "The row you rejected had a label, a bar, a size and buttons over several lines.",
+   "checked": "round12 worktree, workbench pictures",
+   "problem": "It was too busy.",
+   "proposal": "One small piece taken from elsewhere in the app. The same piece is used in the list and on the page.",
+   "variants": [
+    {
+     "id": "ring",
+     "label": "Ring with stop inside",
+     "picture": "images-r12/dl-ring-pc.png",
+     "shows": "proposed",
+     "summary": "The big-file download you approved: a ring, the total size, press to stop.",
+     "pros": [
+      "Smallest.",
+      "Already approved for big files."
+     ],
+     "cons": [
+      "Does not show how much has arrived as a number."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "line",
+     "label": "Loading bar with MB",
+     "picture": "images-r12/dl-line-pc.png",
+     "shows": "proposed",
+     "summary": "The Resume list’s loading bar: spinner, bar, “1.2 / 2.6 GB”, then Stop.",
+     "pros": [
+      "Shows exactly how far it is."
+     ],
+     "cons": [
+      "Takes a second line."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "L-21",
+   "words": true,
+   "surface": "Projects",
+   "path": "The same screens, other sizes and the window",
+   "headline": "Yours to change",
+   "calls": [
+    {
+     "id": "phone-list",
+     "call": "The list on a phone",
+     "why": "Drawn both ways.",
+     "more": {
+      "today": "The phone has this list.",
+      "problem": "It needs the same chips.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/list-a-phone.png",
+     "shows": "proposed",
+     "picture_name": "Counts under",
+     "before": "images-r12/list-b-phone.png",
+     "before_name": "Counts beside",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "phone-page",
+     "call": "The page on a phone",
+     "why": "Drawn both ways. This also redraws the card you marked “needs work”.",
+     "more": {
+      "today": "The phone shows the same card as a computer.",
+      "problem": "The old card filled the screen with text.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-phone.png",
+     "shows": "proposed",
+     "picture_name": "In the page",
+     "before": "images-r12/page-b-phone.png",
+     "before_name": "Inside the card",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "one-several",
+     "call": "One project or several, the page is the same; the arrow beside the name opens the rest",
+     "why": "Nothing extra to learn.",
+     "more": {
+      "today": "The name opens the list of projects.",
+      "problem": "With several, you need to reach the others.",
+      "change": "The first is selected; the arrow lists the rest."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-pc.png",
+     "shows": "proposed",
+     "picture_name": "The page",
+     "before": "images-r12/list-a-pc.png",
+     "before_name": "Arrow pressed",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-phone",
+     "call": "Downloading in the list on a phone",
+     "why": "Both shapes drawn.",
+     "more": {
+      "today": "No phone design yet.",
+      "problem": "Less width.",
+      "change": "Follows your pick above."
+     },
+     "visual": true,
+     "picture": "images-r12/dl-ring-phone.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/dl-line-phone.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-page",
+     "call": "Downloading on the page, computer",
+     "why": "Both shapes, where the buttons were.",
+     "more": {
+      "today": "The page has buttons.",
+      "problem": "They are done with once pressed.",
+      "change": "The piece you picked takes their place."
+     },
+     "visual": true,
+     "picture": "images-r12/page-a-ring-pc.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/page-a-line-pc.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "dl-card",
+     "call": "Downloading inside the card, phone",
+     "why": "If you pick “Inside the card”.",
+     "more": {
+      "today": "The card has buttons.",
+      "problem": "They are done with once pressed.",
+      "change": "The piece you picked takes their place."
+     },
+     "visual": true,
+     "picture": "images-r12/page-b-ring-phone.png",
+     "shows": "proposed",
+     "picture_name": "Ring",
+     "before": "images-r12/page-b-line-phone.png",
+     "before_name": "Bar",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "stop",
+     "call": "Remove only “You can’t undo this here.” from Stop syncing",
+     "why": "You chose that a stopped project can sync again, so the sentence is untrue.",
+     "more": {
+      "today": "The window ends with that sentence.",
+      "problem": "It is no longer true.",
+      "change": "Only that sentence goes."
+     },
+     "visual": true,
+     "picture": "images-r12/stop-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/stop-before.png",
+     "before_name": "Today"
+    }
+   ]
+  },
+  {
+   "id": "P-32",
+   "page": "The window, the files, and Runs on",
+   "stage": "design",
+   "intro": "The window in your words, which files stay behind, and the new list’s corners."
+  },
+  {
+   "id": "L-22",
+   "words": true,
+   "surface": "Projects",
+   "path": "The window after pressing Enable sync",
+   "headline": "Your words, in the window",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "one",
+     "call": "Opened from Projects or a chat, one other device has the files",
+     "why": "“Your laptop” is shown as the device’s own name.",
+     "more": {
+      "today": "The window starts “This chat’s project folder is on Laptop”.",
+      "problem": "From Projects there is no chat.",
+      "change": "Your two paragraphs."
+     },
+     "visual": true,
+     "picture": "images-r12/win-projects-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-projects-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "several",
+     "call": "Several devices have the files: both are named",
+     "why": "Same words, two names.",
+     "more": {
+      "today": "Only one device was named.",
+      "problem": "Several may hold it.",
+      "change": "“Laptop and Desktop”."
+     },
+     "visual": true,
+     "picture": "images-r12/win-several-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-several-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "send",
+     "call": "Sending a chat to a device that lacks the project: name that device, not “this device”",
+     "why": "The files are on the device in your hand.",
+     "more": {
+      "today": "“This device” would be wrong here.",
+      "problem": "You would be told the opposite of the truth.",
+      "change": "“stored only on this device … on Desktop.”"
+     },
+     "visual": true,
+     "picture": "images-r12/win-send-pc.png",
+     "shows": "proposed",
+     "picture_name": "Computer",
+     "before": "images-r12/win-send-phone.png",
+     "before_name": "Phone",
+     "before_shows": "proposed"
+    },
+    {
+     "id": "slips",
+     "call": "These slips of typing are fixed, nothing else",
+     "why": "“after” → “After”; “transfered” → “transferred”; “Enabling sync to access” → “Enable sync to access”; straight quote marks → curly ones."
+    },
+    {
+     "id": "examples",
+     "call": "x is “passwords and keys”; y is “installed packages”",
+     "why": "Your two placeholders, filled with real examples. Change either."
+    },
+    {
+     "id": "which",
+     "call": "Which files aren’t synced",
+     "why": "Passwords, keys and sign-in files. Parts a program can rebuild, like installed packages and built output. Computer clutter files. Anything the project’s own ignore list names. Names some computers can’t hold. Large files and ordinary documents do sync."
+    }
+   ]
+  },
+  {
+   "id": "L-23",
+   "words": true,
+   "surface": "New chat",
+   "path": "New session, Runs on",
+   "headline": "Runs on",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "corners",
+     "call": "The open list’s corners match the box",
+     "why": "It is now the app’s own dropdown, built and working.",
+     "more": {
+      "today": "The drawn list had rounder corners than its box.",
+      "problem": "They did not feel like a pair.",
+      "change": "One shape for both."
+     },
+     "visual": true,
+     "picture": "images-r12/runson-pc.png",
+     "shows": "built",
+     "picture_name": "Computer",
+     "before": "images-r12/runson-phone.png",
+     "before_name": "Phone",
+     "before_shows": "built"
+    },
+    {
+     "id": "draft",
+     "call": "One new sentence, DRAFT: “This chat may already have started on Laptop. Check there before starting another.”",
+     "why": "Said only if the other device restarted in the middle of starting it. Change it if you like."
+    }
+   ]
+  },
+  {
+   "id": "P-33",
+   "page": "The character, screen by screen",
+   "stage": "design",
+   "intro": "Every screen that draws it. Tick a row to remove it there; write “keep” to keep it. The floating buddy stays."
+  },
+  {
+   "id": "L-24",
+   "words": true,
+   "surface": "Whole app",
+   "path": "Screens that draw the character",
+   "headline": "Remove the character?",
+   "gallery": true,
+   "calls": [
+    {
+     "id": "first",
+     "call": "Remove it from the first-ever welcome screen",
+     "why": "Computer only; on a phone this screen has no character today.",
+     "more": {
+      "today": "It stands beside “Start your first session”.",
+      "problem": "You may not want it here.",
+      "change": "The words centre on their own."
+     },
+     "visual": true,
+     "picture": "images-r12/c-first-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-first-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "returning",
+     "call": "Remove it from the welcome screen with no chat open",
+     "why": "Computer picture.",
+     "more": {
+      "today": "It stands above “New session”.",
+      "problem": "You may not want it here.",
+      "change": "The buttons stay."
+     },
+     "visual": true,
+     "picture": "images-r12/c-returning-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-returning-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "init",
+     "call": "Remove it from “Initializing session...”",
+     "why": "Shown while a chat starts.",
+     "more": {
+      "today": "It sits above the words.",
+      "problem": "You may not want it here.",
+      "change": "Words only."
+     },
+     "visual": true,
+     "picture": "images-r12/init-after-pc.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/init-before-pc.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "moved",
+     "call": "Remove it from the “taken over on another device” screen",
+     "why": "Shown on the device a chat left.",
+     "more": {
+      "today": "It sits above the message.",
+      "problem": "You may not want it here.",
+      "change": "Message and buttons only."
+     },
+     "visual": true,
+     "picture": "images-r12/moved-after-pc.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/moved-before-pc.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "empty",
+     "call": "Remove it from the card for no projects",
+     "why": "The card you called terrible.",
+     "more": {
+      "today": "It sits beside the text.",
+      "problem": "You may not want it here.",
+      "change": "Text and button only."
+     },
+     "visual": true,
+     "picture": "images-r12/c-empty-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-empty-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "tour",
+     "call": "Remove it from the tour’s speech bubble",
+     "why": "The bubble then has no speaker or pointer beside it.",
+     "more": {
+      "today": "It stands beside the bubble, as if talking.",
+      "problem": "Without it the bubble is just a note.",
+      "change": "The bubble stays; its pointer goes too."
+     },
+     "visual": true,
+     "picture": "images-r12/c-tour-after.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/c-tour-before.png",
+     "before_name": "Today"
+    },
+    {
+     "id": "phones",
+     "call": "On a phone, the same choices apply",
+     "why": "The card and tour, shown as examples.",
+     "more": {
+      "today": "Phones show the character on the card and tour.",
+      "problem": "One choice should cover both sizes.",
+      "change": "Your ticks above apply to phones too."
+     },
+     "visual": true,
+     "picture": "images-r12/empty-after-phone.png",
+     "shows": "proposed",
+     "picture_name": "Without it",
+     "before": "images-r12/empty-before-phone.png",
+     "before_name": "Today"
+    }
    ]
   }
  ],
@@ -3013,6 +3518,7 @@
  },
  "notes_handled": {
   "P-13": "The pictures and boxes are redrawn on the next page.",
-  "P-21": "The feature is built; I had filed those pages in the wrong section."
+  "P-21": "The feature is built; I had filed those pages in the wrong section.",
+  "P-29": "Answered on the next pages, in “Which files aren’t synced”."
  }
 }
