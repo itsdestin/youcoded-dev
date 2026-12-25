@@ -9,6 +9,7 @@ note: |
   Guard: youcoded/desktop/tests/chat-state.test.ts
 files:
   - "**/renderer/state/chat-reducer.ts"
+  - "**/renderer/state/reducer/*.ts"
   - "**/fixtures/**/chat-reducer.ts"
 rule:
   pattern: $OBJ.clear()

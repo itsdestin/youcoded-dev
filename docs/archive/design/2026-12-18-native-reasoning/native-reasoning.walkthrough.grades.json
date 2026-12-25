@@ -1,0 +1,94 @@
+{
+ "W-asked/summary": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/harness/reasoning/wire.ts:94-131 sends Anthropic display:'summarized', OpenAI reasoningSummary:'auto', Google includeThoughts; vitest tests/reasoning-layer.test.ts passed (9-file run: 415 passed). CAVEAT: no real-model proof the text arrives; the paid effort-claude run (Claude via OpenRouter) returned reasoningChars 0 for both arms, and no screenshot screen exists for the ChatGPT/Claude summary bubble."
+ },
+ "W-asked/effort": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/ModelPickerPopup.tsx:469-492 (Effort row for native chats, Auto + Off only when canTurnOff); after-effort.png, after-effort-no-off.png; tests/native-effort-lifecycle.test.ts passed; paid effort-claude: low 77 vs high 172 reasoning tokens. NOTE: Low/Medium/High/Max are always listed and greyed when the model lacks them (NATIVE_ALWAYS_LISTED, line 38), as Claude Code's row does and as the approved drawing showed for Max; others are hidden."
+ },
+ "W-asked/helpers": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/harness/harness-session.ts:2721 (compaction summary, helper:true) and src/main/create-runtime.ts:650 (titles, helperReasoning); reasoning/effort.ts lowestEffort. DIFFERENCE for Claude: lowest LEVEL not off (session-policy.ts:94-105)."
+ },
+ "W-asked/orlimit": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/providers/output-cap.ts:44-45 (OpenRouter = model max, no 32k ceiling) and affordableTokensFrom402 (lines 72-81); paid afford-402 run PASS: request 1 asked 128000 got 402 'can only afford 84015', request 2 retried at 83951 and returned 200; vitest tests/output-limits.test.ts exists."
+ },
+ "W-asked/local": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/providers/output-cap.ts:46-48 (local up to 32,000, never over half the window) and :59 thinkingBudgetFor = half the cap; reasoning/wire.ts:184-199 sends thinking_budget_tokens + reasoning_budget_message. Not run against a real local model (GPU tests not run)."
+ },
+ "W-asked/cost": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/harness/harness-session.ts:3112-3125 shownCostUsd uses provider-reported cost (preferredCostUsd, pricing.ts:138) else estimate; paid runs show costSource:'provider'; tests/harness-pricing.test.ts + provider-cost-check.test.ts passed (55 passed with spill-output-cap)."
+ },
+ "W-asked/cutoff": {
+  "verdict": "built differently",
+  "what": "Plain-text thinking (DeepSeek, OpenRouter text, local, custom) continues with the earlier thinking as asked. Claude/ChatGPT cannot replay cut-off thinking, so they retry once with thinking turned down and a bigger cap, as the row's 'why' said. On Anthropic the retry uses the lowest effort LEVEL, not off (Opus 5.5 cannot turn thinking off).",
+  "why": "Provider limit; documented in session-policy.ts:94-105 and truncation-recovery.ts header.",
+  "proof": "youcoded/desktop/src/main/harness/truncation-recovery.ts:94-125; vitest tests/harness-cutoff-recovery.test.ts passed; paid southpark run PASS: request 5 finished 'length' then requests 6+ carriesEarlierThinking:true."
+ },
+ "W-asked/keepgoing": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/state/chat-types.ts:130 canKeepGoing covers max_steps, max_tokens, thinking_exhausted, empty_response; ChatView.tsx:1403; screenshots after-cutoff-keep-going.png, after-thinking-keep-going.png (shows 'The task isn't finished.' + Keep going), after-empty-keep-going.png."
+ },
+ "W-asked/loop": {
+  "verdict": "built differently",
+  "what": "At the 3rd identical call (2nd for small local models) the call is NOT run; the model gets a steering note as its result instead. Cycles of 2-4 calls are caught after 3 rounds. The old question to the person still appears as a backstop at the 6th repeat (or 6 cycle rounds).",
+  "why": "Builder's reason: a note that replaces the result is Hermes's behaviour and the backstop stops a model that ignores every note; the row's 'instead of being stopped' is true for the turn but the repeat itself is skipped.",
+  "proof": "youcoded/desktop/src/main/harness/tool-loop-guard.ts:60-78; tests/harness-session-loop.test.ts passed."
+ },
+ "W-asked/retrycost": {
+  "verdict": "built differently",
+  "what": "Two blank replies in a row end the turn (built exactly). Failed attempts' estimated cost is added to the turn total (built). A failed attempt costing >= $0.25 gets at most ONE more retry (flag lastChance) rather than a stop-and-skip; applies only to the service-failure retry ladder.",
+  "why": "Hermes parity; the ladder is the only place retries can spend money (comment at harness-session.ts:3498).",
+  "proof": "youcoded/desktop/harness-session.ts:3497-3541 (empty), :3123 (failed cost in total), :4948 + retry-cost.ts:12 (costly retry)."
+ },
+ "W-asked/memory": {
+  "verdict": "built",
+  "proof": "He asked to build first, then test before/after. Built: youcoded/desktop/src/main/harness/reasoning-history.ts, thinking-memory-settings.ts (Settings toggle, default on, take effect next request), after-remember-setting.png. Tested: paid memory-ab PASS, remember-on vs remember-off 2/2 success each, tokens in 34,484 vs 34,351, out 1,014 vs 1,130, same cost; the run itself says two runs only show 'nothing broke', not a winner. CAVEAT: ChatGPT ignores the setting (harness-session.ts:1367 keepsThinking excludes chatgpt; it keeps its own existing behaviour)."
+ },
+ "W-asked/switch": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/harness-session.ts:3196 dropForeignThinking before every request; reasoning-history.ts routeKey = provider+model; tests/reasoning-history.test.ts passed."
+ },
+ "W-asked/parallel": {
+  "verdict": "built",
+  "proof": "Process row: all pieces landed on the one branch session/review-southpark-truncation; git log shows merged helper work ('Merge: ...'). Cannot be proven further from code."
+ },
+ "W-asked/tests": {
+  "verdict": "built differently",
+  "what": "Paid run spent $0.058 total of the $1 cap (within limit). The afford-402 first attempt was skipped by the tool (key had too much credit) and then passed in a second run. No local-GPU test was run, so nothing needed asking.",
+  "why": "Reason not needed; within what he allowed.",
+  "proof": "/tmp/claude-1000/s/341013668293/scratchpad/live/all.json, afford.json; reasoning-live.ts maxUsd:1 cap."
+ },
+ "W-choices/c-effortchat": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/harness/reasoning/store.ts (per-chat store), tests/effort-store.test.ts and native-effort-lifecycle.test.ts passed; new chats start Auto (picker default 'auto')."
+ },
+ "W-choices/c-off": {
+  "verdict": "built",
+  "proof": "after-effort.png shows Off (local model) and after-effort-no-off.png shows no Off; ModelPickerPopup.tsx:484 gated by canTurnOff."
+ },
+ "W-choices/c-summaryfold": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/renderer/components/AssistantTurnBubble.tsx / ReasoningBlock: 'Collapsed by default' (comment at the disclosure, line 81-84)."
+ },
+ "W-choices/c-phone": {
+  "verdict": "built",
+  "proof": "Same ModelPickerPopup component used (no separate phone layout); not screenshotted on phone size by me."
+ },
+ "W-choices/c-meter": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/src/main/harness/context-meter.ts:11-22 never counts the reserved cap, counts thinking only when replayed."
+ },
+ "W-choices/c-memoff": {
+  "verdict": "built",
+  "proof": "youcoded/desktop/thinking-memory-settings.ts:14-28 default on (only explicit false disables); toggle in Settings, after-remember-setting.png ('Remember the model's thinking')."
+ },
+ "W-choices/c-plain": {
+  "verdict": "built",
+  "proof": "after-thinking-keep-going.png: 'The model used up its whole reply allowance thinking, before it wrote an answer. A lower thinking level may help.' + Keep going (stopReason thinking_exhausted)."
+ }
+}

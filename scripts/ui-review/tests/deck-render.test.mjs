@@ -47,19 +47,14 @@ test('deck renders at three sizes and records an answer', async () => {
         const scores = JSON.parse(await c.evaluate('document.body.dataset.scores'));
         assert.equal(await c.evaluate('document.body.dataset.layout'), expected(scores), size + ' ' + JSON.stringify(scores));
         if (size === '400x760') assert.equal(await c.evaluate('document.body.dataset.layout'), 'compact', size);
-        assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.controls')).display !== 'none' && document.querySelector('.controls').getBoundingClientRect().bottom <= innerHeight"), true, size + ' controls on screen');
-        // ONE decision card: the question, the options and the answer row share a border.
-        // COMPACT is the deliberate exception — the wrapper dissolves there so the sticky
-        // answer bar keeps room to move, and the two blocks carry the card themselves.
+        // Wide windows fit the answer row on screen. A narrow (compact) window scrolls to it: the row is NOT pinned there (Destin, round 19: "remove this
+        // stupid floating shit"), so it must be reachable by scrolling and never pinned or shadowed.
+        if (size !== '400x760') assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.controls')).display !== 'none' && document.querySelector('.controls').getBoundingClientRect().bottom <= innerHeight"), true, size + ' controls on screen');
+        else assert.deepEqual(JSON.parse(await c.evaluate("(()=>{const k=getComputedStyle(document.querySelector('.controls'));return JSON.stringify([k.position==='sticky'||k.position==='fixed', k.boxShadow!=='none']);})()")), [false, false], 'compact answer row is not a floating bar');
+        // ONE decision card at every width: the question, the options and the answer row share a border (round 19 ended the compact exception).
         const merged = await c.evaluate("(()=>{const d=document.querySelector('.decide'),cs=getComputedStyle(d);"
-          + "return cs.display === 'contents' ? 'compact'"
-          + " : cs.borderTopWidth !== '0px' && d.contains(document.querySelector('.info')) && d.contains(document.querySelector('.controls'));})()");
-        assert.equal(merged, size === '400x760' ? 'compact' : true, size + ' one decision card');
-        if (size === '400x760') {
-          // Transparent here means the pinned bar renders straight over the question text.
-          assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.controls')).backgroundColor"), 'rgba(0, 0, 0, 0)', 'compact answer bar is opaque');
-          assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.info')).backgroundColor"), 'rgba(0, 0, 0, 0)', 'compact question block is opaque');
-        }
+          + "return cs.display !== 'contents' && cs.borderTopWidth !== '0px' && d.contains(document.querySelector('.info')) && d.contains(document.querySelector('.controls'));})()");
+        assert.equal(merged, true, size + ' one decision card');
         assert.equal(await c.evaluate("document.querySelectorAll('#inner .frame').length"), 2, size);
         assert.equal(await c.evaluate("document.querySelector('#inner .box').style.left"), '25%', size + ' measured box');
         if (size === '1100x900') {
@@ -336,7 +331,7 @@ test('live step: panes, label theme row that does not reload them, no picking by
     // A tall design is never sliced: the pane gets its full measured height and the STAGE scrolls.
     assert.equal(await c.evaluate("document.querySelector('#inner iframe').style.height"), '220px', 'full measured height');
     assert.equal(await c.evaluate("getComputedStyle(document.querySelector('#stage')).overflow"), 'auto', 'the stage is what scrolls');
-    // WHY a pattern: this Chrome reports the CSS value `flex-start` back as `flow-start` (same meaning, new spelling); either is top-aligned
+    // WHY either word: the browser updated around 2026-12-16 and now reports flex-start as 'flow-start'; both mean the panes sit at the top.
     assert.match(await c.evaluate("getComputedStyle(document.querySelector('#inner')).alignItems"), /^(flex|flow)-start$/, 'panes top-aligned');
 
     // The try-this step is a yes/no over one pane.
@@ -924,7 +919,7 @@ test('the try-it slide opens the dev window from a button, and the server builds
     // Pressing it again does not start a second one on the same profile.
     await c.evaluate("(()=>{const b=document.querySelector('.opendev');b.disabled=false;b.click();})()");
     await sleep(600);
-    assert.match(await c.evaluate("document.querySelector('.card.dev .devnote').textContent"), /still running|separate window/);
+    assert.match(await c.evaluate("document.querySelector('.card.dev .devnote').textContent"), /already started this window/);
     assert.deepEqual(c.errors, []);
   } finally { c.close(); srv.kill(); }
 });
@@ -1169,7 +1164,10 @@ raw['steps'] = [{'id': 'Q-9', 'words': True, 'surface': 'Games', 'path': 'Questi
   {'id': 'K-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'Calls I made for you',
     'calls': [{'id': 'size', 'call': 'The board is five rows tall.', 'why': 'It matches the other games.', 'result': 'unclear'},
               {'id': 'sound', 'call': 'A win plays no sound.', 'why': 'Nothing else plays one.', 'result': 'pass', 'picture': 'pic.png', 'before': 'pic.png'}]},
-  {'id': 'S-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the games menu', 'screen': 'menu.html'}]
+  {'id': 'S-1', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the games menu', 'screen': 'menu.html'},
+  {'id': 'S-2', 'words': True, 'surface': 'Games', 'path': 'Questions', 'headline': 'The words on the notice strip', 'screen': 'strip.html'}]
+# A notice strip: as wide as the window, a short band of its height (2026-11-28: shown whole, it was a thin line under a blurred chat).
+open(os.path.join(os.path.dirname(p), 'strip.html'), 'w').write('<!doctype html><html data-frozen-panel="0,220,400,60" data-frozen="400x300"><head><meta charset="utf-8"></head><body style="margin:0;height:300px"><div class="assistant-bubble" style="position:absolute;top:150px">a chat message</div><div class="input-bar-container" style="position:absolute;top:230px;width:400px"><div role="status"><span>Claude is waiting on something</span></div><div class="quick-chip">Journal</div></div><div style="position:fixed;top:262px;left:0;pointer-events:none"><div role="status"><span>Couldn\\'t switch</span></div></div><div style="position:absolute;top:262px;left:0;z-index:-1;font-size:8px">behind</div></body></html>')
 # A still copy of a screen, as \`shoot --page\` saves one: the size it was laid out at, where its panel sits.
 open(os.path.join(os.path.dirname(p), 'menu.html'), 'w').write('<!doctype html><html data-frozen-panel="10,10,200,120" data-frozen="400x300"><head><meta charset="utf-8"></head><body style="margin:0"><h1 style="margin:0;font-size:20px">Pick a game</h1><button>Start</button><input placeholder="Search games"><div class="input-bar-container"><div role="status"><span>Held back.</span></div><span class="quick-chip">Journal</span></div><div style="position:fixed;left:150px;top:2px;pointer-events:none">Saved.</div></body></html>')
 json.dump(raw, open(p, 'w'))
@@ -1184,20 +1182,25 @@ print(p)`;
     const c = await cdp(await freePort(), 1440, 900);
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
-      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.markable img') && document.querySelector('.markable img').complete").catch(() => false)); i++) await sleep(250);
+      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady && !!document.querySelector('.qpic img') && document.querySelector('.qpic img').complete").catch(() => false)); i++) await sleep(250);
       assert.equal(await c.evaluate("document.querySelectorAll('.how .tip').length"), 1, 'Today carries its how-it-was-checked note');
       assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"K-1\"] .n').textContent"), 'Results', 'a list carries its kind, never a "Question n of m" label');
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .note').length"), 0, 'a calls list has no shared note box');
-      await c.evaluate(`(()=>{const img=document.querySelector('.markable img'),r=img.getBoundingClientRect();
+      // Destin (Dec 21): card thumbnails are pure click-to-open (no crosshair/drag hint on the card); drag-to-comment lives inside the expanded viewer.
+      assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"Q-9\"] .qpic > a.markable, article.q[data-id=\"Q-9\"] .markhint').length"), 0, 'no drag box or hint on the card thumbnail');
+      await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .qpic > a').click()"); await sleep(250);
+      await c.evaluate(`(()=>{const img=document.querySelector('.viewer .markable img'),r=img.getBoundingClientRect();
         img.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,button:0,clientX:r.left+40,clientY:r.top+30}));
         document.dispatchEvent(new PointerEvent('pointermove',{clientX:r.left+200,clientY:r.top+150}));
         document.dispatchEvent(new PointerEvent('pointerup',{}));})()`);
       await sleep(100);
-      await c.evaluate(`(()=>{const t=document.querySelector('.markt');t.value='too cramped';t.dispatchEvent(new Event('input',{bubbles:true}));
-        document.querySelectorAll('.calledit')[1].click();
+      await c.evaluate(`(()=>{const t=document.querySelector('.viewer .markt');t.value='too cramped';t.dispatchEvent(new Event('input',{bubbles:true}));})()`);
+      assert.equal(await c.evaluate("document.querySelectorAll('.viewer .markable .mark').length"), 1, 'the area is drawn inside the expanded viewer');
+      await c.evaluate("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .qpic .piccm').textContent"), '1 comment', 'card thumbnail shows comment count once marked');
+      await c.evaluate(`(()=>{document.querySelectorAll('.calledit')[1].click();
         const b=document.querySelectorAll('.callt')[1];b.value='play the chime';b.dispatchEvent(new Event('input',{bubbles:true}));})()`);
       await sleep(900);
-      assert.equal(await c.evaluate("document.querySelectorAll('.markable .mark').length"), 1, 'the area is drawn on the picture');
       assert.equal(await c.evaluate("document.querySelector('article.q[data-id=\"Q-9\"] .ans[data-v=other]').classList.contains('on')"), true, 'an area with no button pressed reads as Other');
       // Round 3: one pencil per row, no "All fine", no second button.
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .ans').length"), 0, 'a list has no answer button');
@@ -1214,6 +1217,15 @@ print(p)`;
       // even when it lets clicks fall through to what is under it.
       assert.equal(await c.evaluate("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e=>e.matches('input')?e.value:e.textContent).join('|')"), 'Pick a game|Start|Search games|Held back.|Saved.', 'every piece of text, and a box hint, is editable');
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"S-1\"] .ans, article.q[data-id=\"S-1\"] .note').length"), 0, 'a screen has no answer buttons or note box');
+      // WHY (Destin, 2026-11-28: "text editing slides are super broken"): a full-width but short panel opens on its band, not the whole window.
+      for (let i = 0; i < 40 && !(await c.evaluate("+document.querySelector('.screenframe[data-sid=\"S-2\"]').dataset.w > 0").catch(() => false)); i++) await sleep(250);
+      assert.ok(await c.evaluate("(()=>{const f=document.querySelector('.screenframe[data-sid=\"S-2\"]'),wrap=f.parentElement;return wrap.clientHeight < f.getBoundingClientRect().height * 0.7})()"),
+        'the strip is shown as its band, not the whole window');
+      // WHY (Destin, 2026-11-28: "the text in the fields wasn't editable"): a notice inside the typing-box area, and a pop-up that lets clicks
+      // pass through, are both the app's wording; the chat message, the quick chip and what lies behind the pop-up are not.
+      assert.equal(await c.evaluate("[...document.querySelector('.screenframe[data-sid=\"S-2\"]').contentDocument.querySelectorAll('[data-w]')].map(e=>e.textContent).join('|')"),
+        "Claude is waiting on something|Couldn't switch", 'only the two notices are editable');
+      assert.equal(await c.evaluate("(()=>{const d=document.querySelector('.screenframe[data-sid=\"S-2\"]').contentDocument,e=[...d.querySelectorAll('[data-w]')][1],r=e.getBoundingClientRect(),t=d.elementFromPoint(r.left+r.width/2,r.top+r.height/2);return t===e})()"), true, 'a click on the pop-up\'s words lands on them');
       await c.evaluate(`(()=>{const t=document.querySelector('.screenframe').contentDocument.querySelector('h1 [data-w]');t.textContent='Choose a game';t.dispatchEvent(new Event('input',{bubbles:true}));
         const b=document.querySelector('.screenframe').contentDocument.querySelector('button [data-w]');b.textContent='Go';b.dispatchEvent(new Event('input',{bubbles:true}));})()`);
       await sleep(100);
@@ -1227,20 +1239,36 @@ print(p)`;
       assert.equal(await c.evaluate("document.querySelectorAll('article.q[data-id=\"K-1\"] .attcard').length"), 1, 'the row with pictures has one Attachments card');
       assert.equal(await c.evaluate("document.querySelector('.attcard.open')"), null, 'a list that is not a gallery starts with its card closed');
       assert.equal(await c.evaluate("document.querySelector('.attlabel').textContent + ' ' + document.querySelector('.attn').textContent"), 'Attachments 2', 'closed: the word and how many pictures');
+      // Destin (rounds 6-7 & Dec 19): Attachments is always the full-width Deliverables-style bar at the bottom of the row, never a small pill or right-hand button.
+      assert.ok(await c.evaluate("(()=>{const a=document.querySelector('article.q[data-id=\"K-1\"] .attcard').getBoundingClientRect(), r=document.querySelector('article.q[data-id=\"K-1\"] .callrow').getBoundingClientRect(); return a.top >= r.bottom - 1 && Math.abs(a.width - r.width) <= 2})()"), 'Attachments bar spans full inner row width at the bottom');
       await c.evaluate("document.querySelector('.atthead').click()"); await sleep(100);
-      // Round 8 (Destin: "a single card for each image. clicking that should open our popup image screen/comment menu").
-      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilename')].map(f=>f.textContent).join()"), 'Before,After', 'one tile per picture, each named');
-      assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width===224&&t[1].width===224&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles are the app\'s fixed width, side by side');
+      // Round 8 & Dec 21 (Destin: "replace the weird footer thing on images with a pill/chip that floats over the image at the top right with the little open icon").
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.attcard .atttile .tilechip')].map(f=>f.textContent.trim()).join()"), 'Today,Built', 'one tile per picture with a single floating top-right chip');
+      assert.ok(await c.evaluate("(()=>{const t=[...document.querySelectorAll('.attcard .atttile')].map(x=>x.getBoundingClientRect());return t.length===2&&t[0].width>=300&&t[1].width>=300&&Math.abs(t[0].top-t[1].top)<1})()"), 'tiles sit side by side and are big enough to read (was the app\'s fixed 224px: Destin, "too small to read"; they now share the row, 300px at least)');
       assert.equal(await c.evaluate("document.querySelectorAll('.attcard .markable').length"), 0, 'nothing is drawn on inside the card');
       await c.evaluate("document.querySelector('.attcard .atttile').click()"); await sleep(300);
       assert.equal(await c.evaluate("document.querySelectorAll('.viewer .lbbox.markable img').length"), 1, 'a tile opens the picture window');
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'Before', 'the title is the picture\'s short name');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent.trim()"), 'Today', 'the viewer title uses the single non-duplicative label');
       assert.ok((await c.evaluate("document.querySelector('.viewer .vabout').textContent")).length > 5, 'the row it belongs to is described once, in the strip');
-      // Round 9, V-1: the picture is at its true size (never shrunk to the window), and Before/After is a switch in the header.
-      assert.ok(await c.evaluate("(()=>{const i=document.querySelector('.viewer .lbbox img');return i.naturalWidth>0&&Math.abs(i.getBoundingClientRect().width-2-i.naturalWidth)<2})()"), 'true size');
-      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Before*,After');
+      // Destin, 2026-12-13: "remove 'true size' and make the side panel collapsible so the image fits/scales to the whole
+      // window when panel collapsed". The picture fills its area along one side, nothing scrolls, and hiding the strip widens it.
+      const FILLS = "(()=>{const i=document.querySelector('.viewer .lbbox img'),s=document.querySelector('.viewer .vstage'),r=i.getBoundingClientRect(),q=s.getBoundingClientRect();"
+        + "const fitsW=Math.abs(r.width-(q.width-28))<4, fitsH=Math.abs(r.height-(q.height-28))<4, grown2x=Math.abs(r.width-2-2*i.naturalWidth)<3;"
+        + "return i.naturalWidth>0&&(fitsW||fitsH||grown2x)&&r.right<=q.right+1&&r.bottom<=q.bottom+1&&s.scrollWidth<=s.clientWidth+1&&s.scrollHeight<=s.clientHeight+1})()";
+      assert.ok(await c.evaluate(FILLS), 'the picture fills its area, with nothing to scroll');
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer button')].some(b=>/true size|^fit$/i.test(b.textContent.trim()))"), false, 'no True size / Fit switch');
+      const w0 = await c.evaluate("document.querySelector('.viewer .lbbox img').getBoundingClientRect().width");
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vpanel').textContent"), 'Hide comments');
+      await c.evaluate("document.querySelector('.viewer .vpanel').click()"); await sleep(150);
+      assert.equal(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'the comments strip folds away');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vpanel').getAttribute('aria-expanded')"), 'false');
+      assert.ok(await c.evaluate(FILLS), 'still fills the (wider) area');
+      assert.ok(await c.evaluate("document.querySelector('.viewer .lbbox img').getBoundingClientRect().width") >= w0, 'the picture is no smaller with the strip hidden');
+      await c.evaluate("document.querySelector('.viewer .vpanel').click()"); await sleep(150);
+      assert.notEqual(await c.evaluate("getComputedStyle(document.querySelector('.viewer .vside')).display"), 'none', 'and comes back');
+      assert.equal(await c.evaluate("[...document.querySelectorAll('.viewer .vpair .segb')].map(b=>b.textContent+(b.classList.contains('on')?'*':'')).join()"), 'Today*,Built');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[1].click()"); await sleep(150);
-      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent"), 'After', 'the switch shows the other picture in the same popup');
+      assert.equal(await c.evaluate("document.querySelector('.viewer .vtitle').textContent.trim()"), 'Built', 'the switch shows the other picture in the same popup');
       await c.evaluate("document.querySelectorAll('.viewer .vpair .segb')[0].click()"); await sleep(150);
       assert.equal(await c.evaluate("document.querySelector('.viewer .varm').hidden"), true, 'with a mouse there is no extra button: any drag draws');
       // An area dragged on the picture in the window: its comment box sits beside the picture.
@@ -1283,7 +1311,8 @@ print(p)`;
     } finally { await c.close(); }
     const saved = JSON.parse(readFileSync(spec.replace(/\.json$/, '.answers.json'), 'utf8'));
     assert.equal(saved.answers['Q-9'].marks[0].text, 'too cramped');
-    assert.ok(saved.answers['Q-9'].marks[0].w > 30 && saved.answers['Q-9'].marks[0].h > 30, JSON.stringify(saved.answers['Q-9'].marks[0]));
+    // WHY 15 not 30: the picture now fills its card's width (Destin), so the same 160px drag covers a smaller share of it.
+    assert.ok(saved.answers['Q-9'].marks[0].w > 15 && saved.answers['Q-9'].marks[0].h > 15, JSON.stringify(saved.answers['Q-9'].marks[0]));
     assert.deepEqual(saved.answers['K-1'].changes, { sound: 'play the chime' });
     assert.equal(saved.answers['K-1'].marks[0].pic, 'row sound before', 'an area on a row picture is named for its row and which picture');
     assert.equal(saved.answers['K-1'].marks[0].text, 'the old one');
@@ -1740,6 +1769,8 @@ raw['notes_handled'] = {'P-2': 'Rewrote the page line.'}   # code review F3: his
 raw['steps'] = [by['P-1'], by['Q-1'], {'id': 'P-2', 'page': 'Design page', 'intro': 'Pick between the drawings.', 'stage': 'design'}, by['Q-2'], by['Q-5'], by['Q-3'], q4,
                 {'id': 'P-3', 'page': 'Rows page', 'intro': 'Tick what is fine.', 'stage': 'design'}, rows,
                 {'id': 'P-4', 'page': 'Settled page', 'intro': 'Nothing here needs you.', 'stage': 'design'}, q6]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w'))`;
   await sleep(1200);   // the build stamp has one-second precision: round 2 must be a different build from round 1, as it always is in practice
   { const r = spawnSync('python3', ['-c', edit], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -1806,9 +1837,13 @@ json.dump(raw, open(p, 'w'))`;
       assert.equal(await q("document.querySelector('.prevfold .foldbody').hidden"), false, 'it opens in place');
       assert.deepEqual(JSON.parse(await q("JSON.stringify([...document.querySelectorAll('.prevtopic .anstitle')].map(e => e.textContent))")), ['Second topic?', 'Fifth topic?']);
       const card = await q("document.querySelector('.prevtopic[data-id=Q-2]').innerText");
-      assert.match(card, /Second topic\?/); assert.match(card, /Round 4/); assert.match(card, /You answered/); assert.match(card, /Made quiet in the next build\./);
-      // a long comment is shown in full, never cut
-      const said = await q("document.querySelector('.prevtopic[data-id=Q-2] > .decided').textContent");
+      // WHY closed = question, round(s) + note count, his last answer (Destin, round 10 A-2: "one summary line, the rest opens on request"; round 19:
+      // answered cards "3x as tall as they need to be"). His words and what was done open with Show the full card, whole, never cut.
+      assert.match(card, /Second topic\?/); assert.match(card, /Round 4/); assert.match(card, /You answered/); assert.match(card, /1 note/);
+      assert.doesNotMatch(card, /Made quiet in the next build\./, 'what was done waits behind Show the full card');
+      await q("document.querySelectorAll('.prevtopic[data-id=Q-2] .revealbtn')[0].click(), document.querySelectorAll('.prevtopic[data-id=Q-5] .revealbtn')[0].click()"); await sleep(150);
+      assert.match(await q("document.querySelector('.prevtopic[data-id=Q-2] .prevhistory').innerText"), /Made quiet in the next build\./);
+      const said = await q("document.querySelector('.prevtopic[data-id=Q-2] .prevhistory .decided').textContent");
       assert.ok(said.includes(LONG) && !said.includes('…'), 'the long comment is whole: ' + said.length);
       // several rounds: both shown, oldest first
       const multi = await q("document.querySelector('.prevtopic[data-id=Q-5]').innerText");
@@ -1816,9 +1851,7 @@ json.dump(raw, open(p, 'w'))`;
       assert.match(multi, /An older pick/); assert.match(multi, /first thoughts/);
       assert.equal(await q("document.querySelectorAll('.prevtopic .fchip, .prevtopic .qstate, .prevtopic .foldhead, .prevtopic .chev').length"), 0, 'no pills, dots or strip rows on an answered card');
       // the full card: the original question, locked, with the option labels and his pick marked
-      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), true, 'starts folded');
-      await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbtn').click()"); await sleep(150);
-      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), false);
+      assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] .revealbody').hidden"), false, 'opened above');
       assert.equal(await q("document.querySelectorAll('.prevtopic[data-id=Q-2] .card.variant').length >= 2"), true, 'the option cards are drawn');
       assert.equal(await q("JSON.stringify([...document.querySelectorAll('.prevtopic[data-id=Q-2] .card.variant.on')].map(c => c.dataset.pick))"), '["a"]', 'his pick is the marked one');
       assert.equal(await q("document.querySelector('.prevtopic[data-id=Q-2] textarea.note').value"), LONG, 'his note is in the note box');
@@ -1833,7 +1866,7 @@ json.dump(raw, open(p, 'w'))`;
       await q("document.querySelectorAll('#steps span')[2].click()"); await sleep(250);
       assert.equal(await q("document.querySelector('.ptitle').textContent"), 'Rows page');
       assert.equal(await q(HDR), hdr0, 'the header is identical on the second page');
-      // a row stands alone: bold line, plain line, More reveals the background
+      // a row stands alone: bold line, plain line with inline More button, full-width Attachments card at the bottom
       assert.equal(await q("document.querySelector('.call .rowmore').hidden"), true);
       assert.equal(await q("document.querySelector('.call .src .revealbtn').textContent"), 'More');
       await q("document.querySelector('.call .src .revealbtn').click()"); await sleep(100);
@@ -2081,23 +2114,18 @@ print(summary(load_spec(${JSON.stringify(spec)}), json.loads(sys.stdin.read())))
   } finally { srv.kill(); }
 });
 
-test('round 15: a pick between pictures in a growing deck shows its pictures once answered, with his pick and his marks, and the picture opens', async () => {
-  const tmp = mkdtempSync(join(tmpdir(), 'deck-pickpic-'));
+test('a picture on an information list takes comments, which are never lost', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-markinfo-'));
   const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
 from fixture import words_spec
 p = words_spec(${JSON.stringify(tmp)})
-raw = json.load(open(p)); q1 = raw['steps'][0]
+raw = json.load(open(p))
 def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
 row = b'\\x00' + b'\\x40\\x60\\x80' * 400
 png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
-for n in ('a.png', 'b.png'): open(os.path.join(os.path.dirname(p), n), 'wb').write(png)
-opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'caption': 'On hover.'},
-        {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'caption': 'Always shown.'}]
-given = {'v': 'pick', 'pick': 'b', 'marks': [{'pic': 'option a', 'x': 10, 'y': 10, 'w': 30, 'h': 30, 'text': 'too busy'}]}
-old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True, 'options': opts, 'answered': [{'round': 'Round 1', 'given': given}]}
-new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
-raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
-raw['steps'] = [{'id': 'P-1', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'}, old, new]
+open(os.path.join(os.path.dirname(p), 'pic.png'), 'wb').write(png)
+raw['steps'] = [{'id': 'L-2', 'words': True, 'surface': 'Games', 'path': 'Rows', 'headline': 'Other screens', 'gallery': True, 'context': True,
+  'calls': [{'id': 'a', 'call': 'No sound.', 'why': 'None else.', 'picture': 'pic.png'}, {'id': 'b', 'call': 'Five rows.', 'why': 'Matches.'}]}]
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -2110,14 +2138,78 @@ json.dump(raw, open(p, 'w')); print(p)`;
     try {
       await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
       for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
-      // the open question draws a picture in each option
+      assert.match(await ev("document.querySelector('.listhelp').textContent"), /open it and drag/, 'it says how to comment');
+      await ev("document.querySelector('.atttile').click()"); await sleep(400);
+      const r = await ev("(()=>{const i=document.querySelector('.viewer .lbbox img').getBoundingClientRect();return {x:i.left,y:i.top,w:i.width,h:i.height}})()");
+      const x0 = r.x + r.w * 0.3, y0 = r.y + r.h * 0.3, x1 = r.x + r.w * 0.6, y1 = r.y + r.h * 0.6;
+      await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0, y: y0 });
+      await c.send('Input.dispatchMouseEvent', { type: 'mousePressed', x: x0, y: y0, button: 'left', clickCount: 1 });
+      for (let i = 1; i <= 4; i++) await c.send('Input.dispatchMouseEvent', { type: 'mouseMoved', x: x0 + (x1 - x0) * i / 4, y: y0 + (y1 - y0) * i / 4, button: 'left', buttons: 1 });
+      await c.send('Input.dispatchMouseEvent', { type: 'mouseReleased', x: x1, y: y1, button: 'left', clickCount: 1 }); await sleep(200);
+      await ev("(()=>{const t=document.querySelector('.viewer .markt');t.value='too quiet';t.dispatchEvent(new Event('input',{bubbles:true}))})()"); await sleep(200);
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      assert.equal(await ev("document.querySelector('.atttile .tilecm').textContent"), '1 comment');
+      const st = JSON.parse(await ev("localStorage.getItem('deck:' + DECK.key)"));
+      assert.equal(st.answers['L-2'].marks[0].text, 'too quiet');
+      const mine = await ev(`window.__deckSummaryOf(${JSON.stringify(st)})`);
+      assert.match(mine, /area 1 on row a \("No sound\."\)/); assert.match(mine, /0 other/, 'an information list is still not counted as answered');
+      const theirs = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(join(HERE, '..'))});
+from deck.spec import load_spec; from deck.serve import summary
+print(summary(load_spec(${JSON.stringify(spec)}), json.loads(sys.stdin.read())))`], { input: JSON.stringify(st), encoding: 'utf8' }).stdout;
+      for (const line of mine.split('\n').filter(l => /area 1|ticked/.test(l))) assert.ok(theirs.includes(line.trim()), 'the server prints it the same way: ' + line);
+      // the next round must say what became of it
+      const kept = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(join(HERE, '..'))});
+from deck.grows import is_plain_acceptance
+print(is_plain_acceptance({'id': 'L-2', 'context': True, 'calls': [{'id': 'a', 'call': 'No sound.'}]}, json.loads(sys.stdin.read())['answers']['L-2']))`], { input: JSON.stringify(st), encoding: 'utf8' });
+      assert.equal(kept.stdout.trim(), 'False', kept.stderr);
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+test('round 15: a pick between pictures in a growing deck shows its pictures once answered, with his pick and his marks, and the picture opens', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-pickpic-'));
+  const py = `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)})
+raw = json.load(open(p)); q1 = raw['steps'][0]
+def chunk(t, d): return struct.pack('>I', len(d)) + t + d + struct.pack('>I', zlib.crc32(t + d) & 0xffffffff)
+row = b'\\x00' + b'\\x40\\x60\\x80' * 400
+png = b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', 400, 300, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress(row * 300)) + chunk(b'IEND', b'')
+for n in ('a.png', 'b.png'): open(os.path.join(os.path.dirname(p), n), 'wb').write(png)
+opts = [{'id': 'a', 'label': 'Hover', 'pros': ['Clean.'], 'cons': ['No phone.'], 'picture': 'a.png', 'shows': 'proposed', 'caption': 'On hover.'},
+        {'id': 'b', 'label': 'Always', 'pros': ['Visible.'], 'cons': ['Busy.'], 'picture': 'b.png', 'shows': 'proposed', 'caption': 'Always shown.'}]
+given = {'v': 'pick', 'pick': 'b', 'marks': [{'pic': 'option a', 'x': 10, 'y': 10, 'w': 30, 'h': 30, 'text': 'too busy'}]}
+old = {**q1, 'id': 'Q-1', 'headline': 'Which look do you want?', 'visual': True, 'options': opts, 'answered': [{'round': 'Round 1', 'given': given}]}
+new = {**q1, 'id': 'Q-2', 'headline': 'Another look?', 'visual': True, 'options': opts}
+raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['steps'] = [{'id': 'P-1', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'}, old, new]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
+json.dump(raw, open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      // the open question draws a picture in each option; clicking the picture opens the viewer WITHOUT picking the option behind it
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant .qpic img').length"), 2, 'an open pick between pictures shows both pictures');
+      await ev("document.querySelector('article.q[data-id=\"Q-2\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(200);
+      assert.equal(await ev("document.querySelectorAll('.viewer .vstage img').length"), 1, 'clicking an option picture opens the viewer');
+      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-2\"] .card.variant.on').length"), 0, 'inspecting an option picture does not silently select it');
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(100);
       // answered: fold open, full card open
       await ev("[...document.querySelectorAll('button')].find(b => /Previously answered/.test(b.textContent)).click()"); await sleep(200);
       await ev("[...document.querySelectorAll('button')].find(b => /Show the full card/.test(b.textContent)).click()"); await sleep(300);
       assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-1\"] .card.variant .qpic img').length"), 2, 'the answered card still shows both pictures');
       assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-1\"] .card.variant.on')].map(x => x.dataset.pick).join()"), 'b', 'his pick is marked');
-      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-1\"] .markable .mark').length"), 1, 'the area he drew is on its picture');
+      assert.equal(await ev("document.querySelector('article.q[data-id=\"Q-1\"] .card.variant[data-pick=a] .qpic .piccm').textContent"), '1 comment', 'the answered card shows the comment count on its picture');
       // the picture opens (it threw before: a locked card has no headline element to read) with the question named and his area read-only
       await ev("document.querySelector('article.q[data-id=\"Q-1\"] .card.variant[data-pick=a] .qpic > a').click()"); await sleep(400);
       assert.equal(await ev("document.querySelector('.viewer .vabout').textContent"), 'Which look do you want?');
@@ -2140,12 +2232,14 @@ def png(name, w, h):
     open(os.path.join(os.path.dirname(p), name), 'wb').write(data)
 png('strip.png', 1400, 300); png('normal.png', 400, 300)
 raw['grows'] = True; raw['tag'] = 'feature'; raw['rounds_before'] = 3; raw['stage'] = 'design'
-rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png'}]}
+rows = {'id': 'L-1', 'words': True, 'surface': 'D', 'path': 'R', 'headline': 'Rows', 'gallery': True, 'calls': [{'id': 'a', 'call': 'A row.', 'why': 'Because.', 'picture': 'strip.png', 'shows': 'today'}, {'id': 'b', 'call': 'Another.', 'why': 'Because.', 'picture': 'normal.png', 'shows': 'today'}]}
 steps = []
 for i in range(1, 13):
     steps.append({'id': 'P-%d' % i, 'page': 'Page %d' % i, 'intro': 'Intro.', 'stage': 'design'})
     steps.append(rows if i == 1 else {**q1, 'id': 'Q-%d' % i, 'headline': 'Topic %d?' % i})
 raw['steps'] = steps
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
@@ -2224,6 +2318,8 @@ open(os.path.join(os.path.dirname(p), 'mock', 'menu.html'), 'w').write('<!doctyp
 mock = {'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'Mockup', 'headline': 'The words on the menu mockup', 'screen': 'mock/menu.html'}
 raw['steps'] = [{'id': 'P-1', 'page': 'Old page', 'intro': 'Carried on.', 'stage': 'design'}, q('Q-1', 'Answered earlier?'), q('Q-2', 'Still open?'), q('Q-3', 'Added since?'),
                 {'id': 'P-2', 'page': 'Brand new page', 'intro': 'All of it is new.', 'stage': 'design'}, q('Q-4', 'Fresh one?'), mock]
+for _s in raw['steps']:
+    if (_s.get('options') or _s.get('variants')) and not _s.get('calls') and not _s.get('answered'): _s.setdefault('late', 'A test fixture.')  # WHY: open words questions on a Design page need 'late' since round 18
 json.dump(raw, open(p, 'w')); print(p)`;
   const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
   // the last round: submitted, answered only Q-1, and its build recorded the topics it showed
@@ -2274,7 +2370,7 @@ tmp = ${JSON.stringify(tmp)}
 def row(i, call, why='Because.'): return {'id': i, 'call': call, 'why': why}
 def lst(rows, **kw): return {'id': 'L-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'The list', 'calls': rows, **kw}
 def opt(i, label): return {'id': i, 'label': label, 'summary': 'About ' + label, 'pros': ['Good.'], 'cons': ['Bad.']}
-def qn(opts, **kw): return {'id': 'Q-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'Which one?', 'today': 't', 'problem': 'p', 'proposal': 'x', 'options': opts, **kw}
+def qn(opts, **kw): return {'id': 'Q-1', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'Which one?', 'today': 't', 'problem': 'p', 'proposal': 'x', 'options': opts, 'late': 'A test fixture.', **kw}
 def deck(steps): return {'title': 'RD', 'key': 'rd', 'out': 'rd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'f', 'stage': 'design', 'steps': [{'id': 'P-1', 'page': 'Design', 'intro': 'Pick.', 'stage': 'design'}] + steps}
 old = deck([lst([row('keep', 'Kept row.'), row('edit', 'Old wording row.'), row('gone', 'Dropped row.')]), qn([opt('a', 'Alpha'), opt('b', 'Beta')])])
 raw = json.dumps(old).encode(); sha = hashlib.sha256(raw).hexdigest()
@@ -2376,4 +2472,264 @@ json.dump(raw, open(p, 'w')); print(p)`;
       } finally { c.close(); }
     }
   } finally { srv.kill(); }
+});
+
+// ── review-deck rethink: a pick between pictures in a growing deck, one "Answered earlier" page, picture labels, the finish dialog ──
+// WHY one deck for many assertions: each build + Chrome start costs seconds. The spec: P-0 is a finished (earlier stage) page, P-1 and P-2 hold only answered
+// topics (they must fold into ONE page), P-3 holds a pick between pictures (words + variants) and a one-picture question, K-1 holds a before/after row and a row with `shows`.
+const growSpecPy = tmp => `import sys, json, zlib, struct, os; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)})
+raw = json.load(open(p)); d = os.path.dirname(p)
+def chunk(t, x): return struct.pack('>I', len(x)) + t + x + struct.pack('>I', zlib.crc32(t + x) & 0xffffffff)
+def png(w, h, rgb): return b'\\x89PNG\\r\\n\\x1a\\n' + chunk(b'IHDR', struct.pack('>IIBBBBB', w, h, 8, 2, 0, 0, 0)) + chunk(b'tEXt', b'youcoded-shot\\x00{"by": "shoot"}') + chunk(b'IDAT', zlib.compress((b'\\x00' + bytes(rgb) * w) * h)) + chunk(b'IEND', b'')
+for n, rgb in (('a.png', (200, 210, 230)), ('b.png', (210, 230, 205))): open(os.path.join(d, n), 'wb').write(png(1000, 560, rgb))
+for n in ('before.png', 'after.png'): open(os.path.join(d, n), 'wb').write(png(600, 380, (220, 220, 220)))
+def q(i, h, **kw): return {'id': i, 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': h, 'today': 'Plain today.', 'problem': 'Hard to find.', 'proposal': 'Make it clearer.', 'checked': 'read it', **kw}
+def done(i, h): return q(i, h, answered=[{'round': 'Round 1', 'given': {'v': 'yes'}}])
+raw['grows'] = True; raw['tag'] = 'feature'; raw['stage'] = 'design'
+raw['steps'] = [
+  {'id': 'P-0', 'page': 'Understood', 'intro': 'Facts.', 'stage': 'understanding'},
+  {'id': 'F-0', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'What exists', 'list': 'x', 'context': True, 'calls': [{'id': 'f1', 'call': 'A fact.', 'why': 'Seen.'}]},
+  {'id': 'P-1', 'page': 'First', 'intro': 'Settled.', 'stage': 'design'}, done('Q-1', 'Is the first thing right?'),
+  {'id': 'P-2', 'page': 'Menu', 'intro': 'Settled too.', 'stage': 'design'}, done('Q-2', 'Is the menu name right?'), done('Q-3', 'Should the menu close itself?'),
+  {'id': 'P-3', 'page': 'Looks', 'intro': 'Pick one.', 'stage': 'design'},
+  q('Q-4', 'Which look do you want?', picture='a.png', shows='today', variants=[
+    {'id': 'a', 'label': 'Hover', 'summary': 'On hover.', 'picture': 'a.png', 'shows': 'proposed'},
+    {'id': 'b', 'label': 'Always', 'summary': 'Always.', 'picture': 'b.png', 'shows': 'proposed'}]),
+  q('Q-5', 'Is this right?', picture='after.png', shows='built'),
+  {'id': 'K-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Changes', 'list': 'x', 'calls': [
+    {'id': 'r1', 'call': 'Moved', 'why': 'Beside.', 'picture': 'after.png', 'before': 'before.png'},
+    {'id': 'r2', 'call': 'New tip', 'why': 'Once.', 'picture': 'b.png', 'shows': 'proposed'}]}]
+json.dump(raw, open(p, 'w')); print(p)`;
+
+test('rethink: finished pages fold into one page, a pick between pictures answers with None of these, every picture is labelled, the finish dialog names each page once', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink-'));
+  const spec = spawnSync('python3', ['-c', growSpecPy(tmp)], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      await ev("document.querySelectorAll('#steps span')[0].click()"); await sleep(300);   // the deck opens on the first page that needs him; go back to the folded one
+      // ITEM 4: two settled pages and one open page are TWO pages (one bar each); the first is "Answered earlier" with a section per folded page.
+      assert.equal(await ev("document.querySelectorAll('#steps span').length"), 2, 'the two settled pages share one bar');
+      assert.equal(await ev("document.querySelector('.ptitle').textContent"), 'Answered earlier');
+      assert.equal(await ev("[...document.querySelectorAll('.foldsec .foldsectitle')].map(x => x.textContent).join()"), 'First,Menu');
+      assert.equal(await ev("document.querySelectorAll('.foldsec .prevtopic').length"), 3);
+      assert.equal(await ev("[...document.querySelectorAll('.kindline')].map(x => x.parentElement.parentElement.parentElement.className + ':' + x.textContent).join()"), '', 'no near-empty "nothing needed" page');
+      // Reopen still works from inside the folded page
+      await ev("document.querySelector('.foldsec .reopenbtn').click()"); await sleep(300);
+      assert.equal(await ev("document.querySelectorAll('.foldsec article.q:not(.prev)').length"), 1, 'a reopened topic is drawn open in its own section');
+      // ITEM 1 + 8: the pick between pictures
+      await ev("document.querySelectorAll('#steps span')[1].click()"); await sleep(400);
+      assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"Q-4\"] .ans')].map(b => b.textContent).join('|')"), 'None of these|Other');
+      assert.equal(await ev("document.querySelectorAll('article.q[data-id=\"Q-4\"] .card.variant .qpic img').length"), 2);
+      assert.equal(await ev("[...document.querySelectorAll('article.q .qpic .picshows')].map(x => x.textContent).join()"), 'Today,Proposed,Proposed,Built', 'every picture carries its label');
+      // ITEM 3: the picture fills its card (the old fixed width left dead space beside it)
+      assert.ok(await ev("(()=>{const f=document.querySelector('article.q[data-id=\"Q-4\"] .card.variant .qpic'),i=f.querySelector('img');return i.getBoundingClientRect().width > f.getBoundingClientRect().width * 0.9})()"), 'an option picture is as wide as its card');
+      // ITEM 7: the reopened topic (page 1) and the two open ones on page 2 are unanswered: the dialog names each page ONCE, with its count
+      await ev("document.querySelector('#done').click()"); await sleep(300);
+      assert.equal(await ev("document.querySelector('#skipn').textContent"), '3 steps have no answer (Page 1, Answered earlier; Page 2, Looks (2)).');
+      await ev("document.querySelector('#cancel').click()"); await sleep(150);
+      await ev("document.querySelector('article.q[data-id=\"Q-4\"] .ans[data-v=no]').click()"); await sleep(200);
+      assert.equal(await ev("document.querySelector('article.q[data-id=\"Q-4\"] .ans[data-v=no]').classList.contains('on')"), true, '"None of these" can be chosen');
+      // the viewer carries the label too
+      await ev("document.querySelector('article.q[data-id=\"Q-5\"] .qpic > a').click()"); await sleep(400);
+      assert.equal(await ev("document.querySelector('.viewer .vtitle .picshows').textContent"), 'Built');
+      await ev("document.querySelector('.viewer .vclose').click()"); await sleep(150);
+      // row tiles: a before/after pair defaults to Today / Built; tiles are readable and fill the row (ITEM 3)
+      await ev("document.querySelector('article.q[data-id=\"K-1\"] .atthead').click()"); await sleep(150);
+      assert.equal(await ev("[...document.querySelectorAll('article.q[data-id=\"K-1\"] li.call:first-child .atttile .picshows')].map(x => x.textContent).join()"), 'Today,Built');
+      assert.ok(await ev("(()=>{const t=[...document.querySelectorAll('article.q[data-id=\"K-1\"] li.call:first-child .atttile')].map(x=>x.getBoundingClientRect()),s=document.querySelector('article.q[data-id=\"K-1\"] li.call:first-child .attstrip').getBoundingClientRect();return t.length===2&&t[0].width>=300&&t[0].width+t[1].width>s.width*0.9})()"), 'tiles are at least 300px and fill the row');
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+test('rethink: a finished stage never promises a comment box, and the wording hint is said once per page', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink2-'));
+  const spec = spawnSync('python3', ['-c', growSpecPy(tmp) + `
+raw = json.load(open(p))
+for n in ('s1.html', 's2.html'): open(os.path.join(d, n), 'w').write('<!doctype html><html data-frozen="400x300"><head><meta charset="utf-8"></head><body><h1>Words</h1></body></html>')
+raw['steps'] = raw['steps'][:2] + [{'id': 'P-9', 'page': 'Wording', 'intro': 'Words.', 'stage': 'design'},
+  {'id': 'S-1', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'First screen', 'screen': 's1.html'},
+  {'id': 'S-2', 'words': True, 'surface': 'Chat', 'path': 'Chat', 'headline': 'Second screen', 'screen': 's2.html'}]
+json.dump(raw, open(p, 'w'))`], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('questions.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 1000);
+    const ev = e => c.evaluate(e);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      // the current page's own background list still says where to comment (that page has the box)...
+      // ...the wording page says the editing hint on its FIRST screen only
+      assert.equal(await ev("[...document.querySelectorAll('.screenbar .hint')].map(h => getComputedStyle(h).display === 'none' ? 'hidden' : 'shown').join()"), 'shown,hidden');
+      // a finished stage: open Understanding from the stage line
+      await ev("document.querySelector('#stages .stagebtn[data-stage=understanding]').click()"); await sleep(400);
+      assert.equal(await ev("document.body.classList.contains('finview')"), true);
+      assert.equal(await ev("(() => { const m = document.querySelector('#cards').textContent.match(/.{40}comment box.{20}/); return m ? m[0] : ''; })()"), '', 'a finished page has no comment box, so it never mentions one');
+      assert.equal(await ev("document.querySelectorAll('#pnote').length"), 0);
+      assert.deepEqual(c.errors, []);
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+test('rethink: the pick-one-picture footer is one tidy row at any width, never an empty cell', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-rethink3-'));
+  const py = `import sys, json; sys.path.insert(0, ${JSON.stringify(HERE)});
+from fixture import make_fixture
+p = make_fixture(${JSON.stringify(tmp)}); s = json.load(open(p))
+s['steps'] = [{'id': 'C-1', 'surface': 'Home', 'path': 'Chat', 'headline': 'Which block?', 'notice': 'You see one.', 'variants': [
+  {'id': 'A', 'label': 'Plain', 'crop': 'c', 'summary': 'No box.'}, {'id': 'B', 'label': 'Boxed', 'crop': 'c', 'summary': 'A box.'}]}]
+json.dump(s, open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('deck.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    for (const [w, h] of [[1100, 800], [700, 800], [480, 800]]) {
+      const c = await cdp(await freePort(), w, h);
+      const ev = e => c.evaluate(e);
+      try {
+        await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/fixture.html` });
+        for (let i = 0; i < 40 && !(await ev("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+        // the footer of the narrow, one-column layout (what a zoomed browser falls into)
+        await ev("(document.querySelector('#content').className = 'content compact', document.querySelector('#step').classList.add('compact-step'), 1)"); await sleep(200);
+        assert.equal(await ev("getComputedStyle(document.querySelector('#controls')).display"), 'flex', w + ': no three-column grid');
+        // every control sits inside the bar, none on top of another, and Save & Next ends at the bar's right edge
+        const m = JSON.parse(await ev("JSON.stringify([...document.querySelectorAll('#controls .ans, #controls .note, #controls #save')].map(e => { const r = e.getBoundingClientRect(); return [Math.round(r.left), Math.round(r.top), Math.round(r.right), Math.round(r.bottom)]; }))"));
+        const bar = JSON.parse(await ev("(() => { const r = document.querySelector('#controls').getBoundingClientRect(); return JSON.stringify([r.left, r.right]); })()"));
+        assert.ok(m.length >= 4, 'None of these, Other, the note and Save & Next are all there');
+        for (let i = 0; i < m.length; i++) {
+          assert.ok(m[i][0] >= bar[0] - 1 && m[i][2] <= bar[1] + 1, w + ': inside the bar');
+          for (let j = i + 1; j < m.length; j++) assert.ok(m[i][2] <= m[j][0] + 1 || m[j][2] <= m[i][0] + 1 || m[i][3] <= m[j][1] + 1 || m[j][3] <= m[i][1] + 1, w + ': no two controls overlap');
+        }
+        assert.ok(bar[1] - m[m.length - 1][2] <= 20, w + ': Save & Next sits at the right edge');
+        if (w === 1100) assert.equal(new Set(m.map(x => x[1])).size, 1, 'one row when there is room');
+        assert.deepEqual(c.errors, [], w);
+      } finally { c.close(); }
+    }
+  } finally { srv.kill(); }
+});
+
+// Destin, 2026-12-13, on the wording screen: "still having issue with some other scrollable type menus and some
+// forms of message/copy/buttons/warnings/etc. often the wrong text is editable and the right text in question is
+// inaccessible/unclickable." What is editable must be exactly what a person SEES in the panel: words a scrolled
+// list has pushed out of its box, a collapsed label faded to nothing, text hidden for screen readers must not
+// count as visible, while a button under a see-through layer, and the readable start of a cut-off line, must stay
+// editable. A list saved mid-scroll must open where it was (data-frozen-scroll).
+test('wording screen: editable is exactly the text a person sees (scrolled lists, hidden labels, see-through layers)', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-seen-'));
+  const py = `import sys, json, os; sys.path.insert(0, ${JSON.stringify(HERE)})
+from fixture import words_spec
+p = words_spec(${JSON.stringify(tmp)}); raw = json.load(open(p))
+raw['steps'] = [{'id': 'S-1', 'words': True, 'surface': 'Menu', 'path': 'A menu', 'headline': 'The words on the menu', 'screen': 'seen.html'}]
+html = '<!doctype html><html data-frozen-panel="10,10,380,330" data-frozen="400x350"><head><meta charset="utf-8"></head><body style="margin:0;font:14px sans-serif">' \\
+ '<div style="position:absolute;left:10px;top:10px;width:380px;height:330px;background:#fff">' \\
+ '<h1 style="margin:0;font-size:16px">Menu title</h1>' \\
+ '<div style="height:40px;overflow:auto"><div style="height:20px">Alpha</div><div style="height:20px">Beta</div><div style="height:20px">Gamma below the fold</div></div>' \\
+ '<div data-frozen-scroll="0,40" style="height:40px;overflow:auto"><div style="height:20px">Row1</div><div style="height:20px">Row2</div><div style="height:20px">Row3</div><div style="height:20px">Row4</div><div style="height:20px">Row5</div></div>' \\
+ '<span style="display:inline-block;max-width:0;opacity:0;overflow:hidden;white-space:nowrap">Faded label</span>' \\
+ '<span style="display:block;width:70px;overflow:hidden;white-space:nowrap">A long sentence the box cuts off</span>' \\
+ '<span style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0)">Screen reader only</span>' \\
+ '<div style="position:relative;margin-top:8px"><button>Save</button><div style="position:absolute;left:0;top:0;right:0;bottom:0"></div></div>' \\
+ '</div></body></html>'
+open(os.path.join(os.path.dirname(p), 'seen.html'), 'w').write(html)
+json.dump(raw, open(p, 'w')); print(p)`;
+  const fx = spawnSync('python3', ['-c', py], { encoding: 'utf8' });
+  const spec = fx.stdout.trim(); assert.ok(spec.endsWith('questions.json'), fx.stderr);
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  try {
+    await sleep(800);
+    const c = await cdp(await freePort(), 1440, 900);
+    try {
+      await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/questions.html` });
+      for (let i = 0; i < 40 && !(await c.evaluate("!!window.__deckReady").catch(() => false)); i++) await sleep(250);
+      await c.evaluate("document.querySelector('.screenframe').scrollIntoView({block: 'center'})");
+      for (let i = 0; i < 40 && !(await c.evaluate("document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]').length > 0").catch(() => false)); i++) await sleep(250);
+      assert.equal(await c.evaluate("[...document.querySelector('.screenframe').contentDocument.querySelectorAll('[data-w]')].map(e=>e.textContent).join('|')"),
+        'Menu title|Alpha|Beta|Row3|Row4|A long sentence the box cuts off|Save',
+        'only what shows: not the row scrolled out of the menu, not the list saved mid-scroll above its position, not the faded or screen-reader-only words; the see-through layer does not lock the button');
+    } finally { c.close(); }
+  } finally { srv.kill(); }
+});
+
+// Destin, 2026-12-13: "cant click save and next on deck sometimes if i dont want to change a reivew row away from skip and have no other
+// changes". A list whose every row already carries a status is answered by leaving it: Save & Next is live, and pressing it records "yes".
+test('a list of checks left as suggested can be saved and moved past', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-status-'));
+  const fx = spawnSync('python3', ['-c', `import sys, json; sys.path.insert(0, ${JSON.stringify(HERE)}); from fixture import mixed_spec; p = mixed_spec(${JSON.stringify(tmp)}); s = json.load(open(p))
+s['steps'].append({'id': 'C-1', 'words': True, 'surface': 'Checks', 'path': 'Before the build', 'headline': 'Which checks run', 'calls': [
+  {'id': 'review', 'call': 'Code review', 'why': 'Reads the change.', 'result': 'skip', 'more': {'does': 'Reads it.', 'why': 'Small change.'}}]})
+json.dump(s, open(p, 'w')); print(p)`], { encoding: 'utf8' });
+  const spec = fx.stdout.trim(); assert.ok(spec.endsWith('mixed.json'), fx.stderr);
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const c = await cdp(await freePort(), 1440, 900);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/mixed.html?step=4` });
+    for (let i = 0; i < 40 && !(await c.evaluate('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    await sleep(300);
+    assert.equal(await c.evaluate("document.querySelector('#save').disabled"), false, 'Save & Next is live with the suggested statuses untouched');
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(300);
+    const saved = JSON.parse(readFileSync(spec.replace(/\.json$/, '.answers.json'), 'utf8'));
+    assert.equal(saved.answers['C-1'].v, 'yes', 'leaving the statuses is saved as accepted');
+    assert.equal(saved.answers['C-1'].results, undefined, 'no status was changed');
+  } finally { c.close(); srv.kill(); }
+});
+
+// Destin, 2026-12-13, on an after-build deck: "i shouldnt be wasting time re-confirming things i already confirmed". Rows he ticked before the build,
+// unchanged since, sit in one closed "Built as you approved it" fold, carry his tick, and are never reported as "not looked at".
+test('after the build, rows he already approved fold shut and keep his tick', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-after-'));
+  const py = `import sys, json, os, hashlib; sys.path.insert(0, ${JSON.stringify(HERE)})
+d = ${JSON.stringify(tmp)}
+def lst(i, rows): return {'id': i, 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'What you asked for', 'calls': rows}
+def row(i, w, **kw): return {'id': i, 'call': w, 'why': 'Because.', **kw}
+def deck(steps, stage): return {'title': 'D', 'key': 'd', 'out': 'd.html', 'themes': ['midnight'], 'grows': True, 'tag': 'f', 'stage': stage, 'steps': steps}
+before = [{'id': 'PB', 'page': 'Before', 'intro': 'x', 'stage': 'before'}, lst('WB', [row('a', 'Pictures in any chat.'), row('b', 'A spending limit.')])]
+raw = json.dumps(deck(before, 'before')).encode(); sha = hashlib.sha256(raw).hexdigest()
+open(os.path.join(d, 'd.as-built.' + sha[:12] + '.json'), 'wb').write(raw)
+json.dump({'deck': 'd', 'submitted': '2026-12-01T10:00:00Z', 'built': {'at': 'x', 'spec_sha256': sha}, 'answers': {'WB': {'v': 'yes', 'ok': {'a': True, 'b': True}}}}, open(os.path.join(d, 'd.answers.20261201.json'), 'w'))
+after = before + [{'id': 'PA', 'page': 'After', 'intro': 'x', 'stage': 'after'}, lst('WA', [row('a', 'Pictures in any chat.', **{'from': 'WB/a'}), row('b', 'A spending limit, per chat.', **{'from': 'WB/b'})]), {'id': 'WC', 'words': True, 'surface': 'S', 'path': 'P', 'headline': 'What changed while building', 'list': 'changed-while-building', 'calls': [row('x', 'The limit is per chat.', built='adjusted', why='One limit per chat was clearer to read.')]}]
+p = os.path.join(d, 'd.json'); json.dump(deck(after, 'after'), open(p, 'w')); print(p)`;
+  const spec = spawnSync('python3', ['-c', py], { encoding: 'utf8' }).stdout.trim(); assert.ok(spec.endsWith('d.json'));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: ['ignore', 'pipe', 'pipe'] });
+  const c = await cdp(await freePort(), 1440, 900);
+  try {
+    await sleep(800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/d.html` });
+    for (let i = 0; i < 40 && !(await c.evaluate('window.__deckReady === true').catch(() => false)); i++) await sleep(150);
+    await sleep(300);
+    const seen = JSON.parse(await c.evaluate(`JSON.stringify((() => { const art = document.querySelector('article[data-id="WA"]');
+      const fold = art.querySelector('.settledfold'); const body = fold && fold.querySelector('.foldbody');
+      return { title: fold && fold.querySelector('.foldtitle').textContent, n: fold && fold.querySelector('.fchip').textContent, shut: !!body && body.hidden,
+        inFold: body ? [...body.querySelectorAll('li.call')].map(l => l.dataset.call) : [], open: [...art.querySelectorAll(':scope .grp:first-child li.call')].map(l => l.dataset.call) }; })())`));
+    assert.equal(seen.title, 'Built as you approved it');
+    assert.equal(seen.n, '1');
+    assert.ok(seen.shut, 'the fold is shut by default');
+    assert.deepEqual(seen.inFold, ['a']);
+    assert.deepEqual(seen.open, ['b'], 'only the row that changed mid-build is open');
+    await sleep(400);
+    const saved = JSON.parse(readFileSync(join(tmp, 'd.answers.json'), 'utf8'));
+    assert.equal(saved.answers.WA.ok.a, true, 'his earlier tick comes with the row');
+    assert.ok(!(saved.answers.WA.ok || {}).b, 'the changed row is still his to look at');
+  } finally { c.close(); srv.kill(); }
 });

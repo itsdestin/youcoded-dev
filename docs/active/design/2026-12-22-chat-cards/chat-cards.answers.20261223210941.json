@@ -1,0 +1,176 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T21:03:28.570Z",
+ "submitted": "2026-12-23T21:09:41Z",
+ "cur": 2,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "rows": true,
+    "reason": true,
+    "spinner": true,
+    "denied": true,
+    "read": true,
+    "closed": true,
+    "command": true,
+    "single": true
+   },
+   "t": 1798060180811,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798059808628
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798059808628
+  },
+  "A-line": {
+   "v": "pick",
+   "pick": "did",
+   "t": 1798060145363,
+   "marks": [
+    {
+     "pic": "option did",
+     "x": 5.8,
+     "y": 12.4,
+     "w": 87.4,
+     "h": 50.9,
+     "text": "all 3 of these should be grouped as a single card under the last assistant message. is that not how this already works today? am i missing something?"
+    }
+   ],
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "A-titles": {
+   "v": "pick",
+   "pick": "steps",
+   "t": 1798060145363,
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "A-check": {
+   "v": "pick",
+   "pick": "red",
+   "t": 1798060145363,
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "A-stop": {
+   "v": "no",
+   "t": 1798060145363,
+   "seconds": 84,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-23T19:33:34Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "5950af96b3648c0be8eda5837854c8d0c514b534",
+  "spec_sha256": "17205d0cbe5e565342e7e1bce14e2f0db9051b0378b261b38cb3f2d0782eef2d",
+  "spec_dirty": false,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-line",
+   "A-titles",
+   "A-check",
+   "A-stop",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "rows",
+   "reason",
+   "spinner",
+   "denied",
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

@@ -11,12 +11,11 @@ note: |
   hosts" describe block). ThemeScreen.tsx, the lifted case, is the twin rule
   explainer-hosts-pass-onback-showinfo-lifted.
   SCOPING: the retired HOSTS list minus ThemeScreen — ContextPopup.tsx,
-  SettingsPanel.tsx, SyncPanel.tsx.
+  PermissionsSection.tsx, RemoteAccessSettings.tsx, SyncPanel.tsx.
   SHAPE: whole-file, like the retired check. It applied only when the file
   still contained `<SettingsExplainer` (a tag whose name starts with it), then
   required that at least ONE `onBack={…}` expression (braces balanced,
-  comments stripped) mention showInfo — SettingsPanel legitimately has a
-  second onBack for Account's connections sub-page. Here: a `kind: program`
+  comments stripped) mention showInfo. Here: a `kind: program`
   that has such a tag and has NO `onBack` JSX attribute whose `{…}` value
   holds a non-comment `showInfo` (an identifier, property, shorthand or
   string piece). Formatting-independent, like the old brace balancing.
@@ -24,7 +23,8 @@ note: |
   (2026-09-16), as the retired test threw on a missing file.
 files:
   - "**/src/renderer/components/ContextPopup.tsx"
-  - "**/src/renderer/components/SettingsPanel.tsx"
+  - "**/src/renderer/components/PermissionsSection.tsx"
+  - "**/src/renderer/components/RemoteAccessSettings.tsx"
   - "**/src/renderer/components/SyncPanel.tsx"
   - "**/fixtures/explainer-hosts-pass-onback-showinfo.tsx"
 rule:

@@ -10,7 +10,11 @@
 // may stop it at any moment — and this run gets its own server on a free port (see
 // ensureOfficeEditor for why even this checkout's own is not reused).
 import { spawn, execFileSync } from 'node:child_process';
-import { cpSync, existsSync, readFileSync, statSync } from 'node:fs';
+import {
+  cpSync, existsSync, mkdirSync, mkdtempSync, readdirSync, readFileSync, renameSync, rmSync, statSync,
+  utimesSync, writeFileSync,
+} from 'node:fs';
+import { tmpdir } from 'node:os';
 import { dirname, join } from 'node:path';
 
 // WHY a port of its own when 4717 is taken (marketplace-detail friction, proposal 4): the editor
@@ -52,15 +56,66 @@ function ensureMainBuild(desktop, log) {
   });
   if (!stale) return;
   log('office editor: compiling the main process (its office modules changed)');
-  // WHY a compiler complaint is tolerated when the files came out (nightly screens run, 2026-12-13): the release's photo copy is old
-  // code built against TODAY's packages, so `tsc` reports type errors there and exits non-zero while still writing every file
-  // (it only refuses to write with noEmitOnError). That stopped every slice holding an Office screen before one picture was taken.
-  // A missing output is still a stop, now with the compiler's own words instead of just "Command failed".
-  try { execFileSync('npx', ['tsc', '-p', 'tsconfig.json'], { cwd: desktop, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }); }
-  catch (e) {
-    const missing = names.filter((n) => !existsSync(join(desktop, 'dist/main/office', `${n}.js`)));
-    if (missing.length) throw new Error(`${e.message}\n${String(e.stdout ?? '').split('\n').slice(0, 8).join('\n')} (no output for ${missing.join(', ')})`);
-    log('office editor: the compiler reported type problems but wrote its files; going on');
+  // WHY a private output folder, then publishBuild (2026-12-19): this used to compile straight into
+  // desktop/dist. verify.sh runs this (inside `shoot --check`) AT THE SAME TIME as vitest, and the
+  // harness-eval tests spawn a CLI that loads dist/main/harness/** while it runs. tsc rewrites
+  // every file in place — open (emptied), then write — so a CLI that loaded a file in that gap got
+  // an empty module: tools/read.js empty → CORE_TOOLS[0] undefined → "Cannot read properties of
+  // undefined (reading 'name')", only on a busy machine where the gap is long. Compiling elsewhere
+  // and moving changed files in whole means a reader sees the old file or the new one, never half.
+  const out = mkdtempSync(join(tmpdir(), 'shoot-main-build-'));
+  try {
+    // WHY a compiler complaint is tolerated when the files came out (nightly screens run): the release's photo copy is old
+    // code built against TODAY's packages, so `tsc` reports type errors and exits non-zero while still writing every file.
+    // A missing output is still a stop, with the compiler's own words.
+    try { execFileSync('npx', ['tsc', '-p', 'tsconfig.json', '--outDir', out], { cwd: desktop, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }); }
+    catch (e) {
+      const missing = names.filter((n) => !existsSync(join(out, 'main/office', `${n}.js`)));
+      if (missing.length) throw new Error(`${e.message}\n${String(e.stdout ?? '').split('\n').slice(0, 8).join('\n')} (no output for ${missing.join(', ')})`);
+      log('office editor: the compiler reported type problems but wrote its files; going on');
+    }
+    rmSync(join(out, 'main/preload.js'), { force: true }); // tsc's copy cannot load in a window; keep the bundled one
+    publishBuild(out, join(desktop, 'dist'));
+  } finally {
+    rmSync(out, { recursive: true, force: true });
+  }
+  // WHY touch: publishBuild leaves byte-identical files alone (that is what keeps unrelated readers
+  // safe), so an office source that was only touched would look stale on every run and recompile
+  // forever. Bumping the four outputs' times changes no bytes, so no reader can see it.
+  const now = new Date();
+  for (const n of names) {
+    const f = join(desktop, 'dist/main/office', `${n}.js`);
+    if (existsSync(f)) utimesSync(f, now, now);
+  }
+}
+
+/** Copy a compiled tree into `to`, replacing only files whose bytes differ, each one in a single
+ *  rename — never written in place — so a process loading `to` at that moment reads a whole file.
+ *  Exported for its test. */
+export function publishBuild(from, to) {
+  for (const entry of readdirSync(from, { withFileTypes: true })) {
+    const src = join(from, entry.name);
+    const dest = join(to, entry.name);
+    if (entry.isDirectory()) {
+      mkdirSync(dest, { recursive: true });
+      publishBuild(src, dest);
+      continue;
+    }
+    const bytes = readFileSync(src);
+    if (existsSync(dest) && readFileSync(dest).equals(bytes)) continue;
+    // The temp copy sits beside its target so the rename stays on one disk (a rename across
+    // disks is not a single step).
+    const tmp = `${dest}.shoot-${process.pid}.tmp`;
+    writeFileSync(tmp, bytes);
+    try {
+      renameSync(tmp, dest);
+    } catch (err) {
+      // WHY a fallback: Windows refuses to rename over a file another process has open (EPERM).
+      // A plain copy there is the old behaviour, no worse than before this fix.
+      rmSync(tmp, { force: true });
+      if (err.code !== 'EPERM' && err.code !== 'EACCES') throw err;
+      cpSync(src, dest);
+    }
   }
 }
 

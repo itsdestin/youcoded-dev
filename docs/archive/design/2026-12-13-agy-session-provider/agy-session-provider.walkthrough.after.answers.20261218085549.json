@@ -1,0 +1,353 @@
+{
+ "deck": "agy-session-provider-walkthrough-after",
+ "started": "2026-12-18T08:32:55.727Z",
+ "submitted": "2026-12-18T08:55:49Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "goal": true,
+    "name": true,
+    "modes": true,
+    "notice": true,
+    "skills": true,
+    "apikey": true,
+    "midreply": true,
+    "sync": true,
+    "android": true,
+    "testing": true,
+    "always": true,
+    "plugin": true,
+    "reuse": true
+   },
+   "t": 1797582941793,
+   "marks": [
+    {
+     "pic": "row signin",
+     "x": 35.3,
+     "y": 60.9,
+     "w": 42.6,
+     "h": 11,
+     "text": "this is atrocious ui. make this another button like every other on this page"
+    }
+   ],
+   "v": "other",
+   "seconds": 166,
+   "theme": "youcoded"
+  },
+  "W-2a": {
+   "ok": {
+    "g-plan": true,
+    "g-signing": true,
+    "g-notice": true,
+    "g-cloud": true,
+    "g-about": true,
+    "g-waiting": true,
+    "g-failed": true,
+    "g-signout": true,
+    "g-plugin": true
+   },
+   "t": 1797583276639,
+   "changes": {
+    "g-missing": "when would a user actually encounter this? we should try to ensure this almost never reaches the user, as best we can.",
+    "g-notice-np": "same as above, should try to ensure this never reaches the user. never happens in the first place, or auto-resolves itself if it does.",
+    "g-missing-s": "i feel like we should be better handling this install. no way to handle it like claude code instead of offering \"open install page\"?"
+   },
+   "v": "other",
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "W-2b": {
+   "ok": {
+    "c-auto": true,
+    "c-autowarn": true,
+    "c-plan": true,
+    "c-approve": true,
+    "c-choices": true,
+    "c-edit": true,
+    "c-multi": true,
+    "c-new": true,
+    "c-question": true,
+    "c-tasks": true,
+    "c-sub-work": true,
+    "c-sub-ask": true,
+    "c-sub-done": true,
+    "c-sub-no": true,
+    "c-sub-noplug": true,
+    "c-search": true,
+    "c-usage": true,
+    "c-context": true,
+    "c-compact": true,
+    "c-clear": true,
+    "c-stop": true,
+    "c-crash": true,
+    "c-page": true,
+    "c-page-form": true,
+    "c-theme": true
+   },
+   "t": 1797583276639,
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row c-ask",
+     "x": 18.4,
+     "y": 18.4,
+     "w": 19.5,
+     "h": 5.3,
+     "text": "is this how this tool reads in other sessions? or do we parse this more naturally?"
+    }
+   ],
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "W-2c": {
+   "ok": {
+    "d-resume": true,
+    "d-several": true,
+    "d-perm": true,
+    "d-neverask": true,
+    "d-perm-list": true,
+    "d-general": true
+   },
+   "t": 1797583276639,
+   "v": "yes",
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "W-2d": {
+   "ok": {
+    "e-download": true,
+    "e-notes": true,
+    "e-links": true,
+    "e-exit": true,
+    "e-empty": true,
+    "e-diff": true,
+    "e-helper": true,
+    "e-notice": true,
+    "e-pictures": true,
+    "e-refused": true,
+    "e-offline": true
+   },
+   "t": 1797583276639,
+   "v": "yes",
+   "seconds": 84,
+   "theme": "youcoded"
+  },
+  "W-3a": {
+   "ok": {
+    "s-launch": true,
+    "s-settings-check": true,
+    "s-setup": true,
+    "s-stats": true,
+    "s-plugin": true,
+    "s-process": true,
+    "s-tools": true,
+    "s-env": true,
+    "s-answer": true,
+    "s-usage": true,
+    "s-restart": true,
+    "s-no-repeat": true,
+    "s-folder": true,
+    "s-logs": true
+   },
+   "t": 1797583420517,
+   "v": "other",
+   "changes": {
+    "s-store": "i dont like"
+   },
+   "seconds": 48,
+   "theme": "youcoded"
+  },
+  "W-3b": {
+   "ok": {
+    "x-freeze": true,
+    "x-auto": true,
+    "x-download": true,
+    "x-saved": true,
+    "x-claude": true,
+    "x-tab": true,
+    "x-win": true,
+    "x-missed": true
+   },
+   "t": 1797583420517,
+   "v": "yes",
+   "seconds": 48,
+   "theme": "youcoded"
+  },
+  "W-3c": {
+   "ok": {
+    "a-update": true,
+    "a-outside": true,
+    "a-artifact": true,
+    "a-tmp": true
+   },
+   "t": 1797583420517,
+   "v": "yes",
+   "seconds": 48,
+   "theme": "youcoded"
+  },
+  "Q-notice-line": {
+   "v": "pick",
+   "pick": "add",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-notice-where": {
+   "v": "other",
+   "t": 1797583709711,
+   "note": "in the about tab somewhere",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-phone-status": {
+   "v": "pick",
+   "pick": "both",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-command-open": {
+   "v": "other",
+   "t": 1797583709711,
+   "note": "confused",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-midreply": {
+   "v": "pick",
+   "pick": "after",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-large": {
+   "v": "pick",
+   "pick": "note",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-local": {
+   "v": "pick",
+   "pick": "ship",
+   "t": 1797583709711,
+   "note": "we will have mesh fix this later",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-shared-words": {
+   "v": "pick",
+   "pick": "all",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "Q-public": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1797583709711,
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-4a": {
+   "ok": {
+    "k-phone-accept": true,
+    "k-model-list": true,
+    "k-notice-look": true,
+    "k-default": true,
+    "k-signout": true
+   },
+   "t": 1797583709711,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-4b": {
+   "ok": {
+    "k-auto-pause": true,
+    "k-mode-keep": true,
+    "k-accept": true,
+    "k-always-scope": true,
+    "k-dismiss": true,
+    "k-wait-send": true,
+    "k-unsent": true,
+    "k-theme-toast": true,
+    "k-compact-marker": true,
+    "k-compact-wait": true,
+    "k-steps-late": true
+   },
+   "t": 1797583709711,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-4c": {
+   "ok": {
+    "k-held": true,
+    "k-resume-screen": true
+   },
+   "t": 1797583709711,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-7": {
+   "ok": {
+    "b-plugin": true,
+    "b-sync": true,
+    "b-stop": true,
+    "b-plan": true,
+    "b-notice": true,
+    "b-version": true,
+    "b-windows": true,
+    "b-modes": true
+   },
+   "t": 1797584149023,
+   "v": "yes",
+   "seconds": 110,
+   "theme": "youcoded"
+  },
+  "W-8": {
+   "ok": {
+    "f-sync": true,
+    "f-stop": true,
+    "f-folder": true,
+    "f-logs": true,
+    "f-moved": true,
+    "f-parts": true,
+    "f-earlier": true,
+    "f-left-name": true,
+    "f-left-code": true,
+    "f-left-stop": true
+   },
+   "t": 1797584149023,
+   "v": "yes",
+   "seconds": 110,
+   "theme": "youcoded"
+  },
+  "W-6": {
+   "changes": {
+    "t-signin": "need to try"
+   },
+   "v": "other",
+   "t": 1797584149023,
+   "seconds": 110,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 110,
+   "theme": "youcoded",
+   "t": 1797584149023
+  }
+ },
+ "built": {
+  "at": "2026-12-18T00:33:12Z",
+  "branch": "session/agy-provider-mapping",
+  "commit": "cc16198edc584061c7ea53c1188936cfd5df963d",
+  "spec_sha256": "ad543706512c8c2a6f534ee9454e7abe05e82ab608daa73ae988378fcd536f13",
+  "spec_dirty": true
+ }
+}

@@ -219,6 +219,14 @@ def load_spec(path):
         spec = json.load(f)
     # Before every rule below: a `_comment` is documentation for the author, not spec content.
     spec = strip_comments(spec)
+    # WHY (Destin: a "pick one picture" slide was refused inside a growing deck, forcing a separate deck): turn such a slide into the question the deck already draws.
+    from .choices import fold_choices
+    if isinstance(spec.get('steps'), list):
+        fold_choices(spec)
+        # WHY (Destin, 2026-12-13): after-build rows he already approved before the build are marked so the page folds them (grows.mark_approved_before).
+        if spec.get('grows') and spec.get('stage') == 'after':
+            from .grows import mark_approved_before
+            mark_approved_before(spec, os.path.dirname(os.path.abspath(path)), os.path.splitext(os.path.basename(path))[0])
     for k in ('title', 'key', 'out', 'steps'):
         if k not in spec or spec[k] is None:
             raise SpecError(f'spec is missing "{k}"')
@@ -444,10 +452,14 @@ STATES = ('new', 'changed', 'settled')
 TRAIL_PARTS = ('round', 'asked', 'built', 'said')
 TRAIL_WORDS_MAX = 60     # each part of one trail step
 MORE_WORDS_MAX = 120     # each part of a row's More
-MORE_PARTS = ('does', 'returns', 'why', 'today', 'problem', 'change', 'pros', 'cons')
-# WHY (Destin, round 12: a row's More should be "more similar to our existing context/pros/cons structure"): a row's More can carry the same labelled
-# parts a question has. today / problem / change are text; pros and cons are short lists. does / returns / why stay for the older check rows.
+MORE_PARTS = ('does', 'returns', 'why', 'today', 'problem', 'change', 'affects', 'alternatives', 'pros', 'cons')
+# WHY (Destin, round 12 & Dec 19: a row's More should be "more similar to our existing context/pros/cons structure"
+# and genuinely helpful to the decision): today / problem / change / affects / alternatives are text; pros and cons
+# are short lists. does / returns / why stay for check rows.
 MORE_LISTS = ('pros', 'cons')
+# WHY (Destin, Dec 19: "we should be more thoughtful about what is actually shown on each card"): catches hollow
+# proposals like "Pick one of these layouts" that waste a third of a question card saying nothing.
+HOLLOW_PROPOSAL_RE = re.compile(r'^\s*(?:pick|choose|select)\s+(?:one|between|from|whichever)\b', re.I)
 REUSE_ITEMS_MAX = 12
 
 
@@ -583,6 +595,14 @@ def _validate_calls(st, sid, errors, warnings=None):
             errors.append(f'{sid}/{c["id"]}: result is pass, fail, unclear, todo (left for him to try), or before a build run / skip (a check he may switch on or off)')
         _validate_state_trail(c, f'{sid}/{c["id"]}', errors)
         _validate_more(c, f'{sid}/{c["id"]}', errors)
+        # WHY (Destin, Dec 19: "i dont like whats behind the button and we should be more thoughtful"): warn when
+        # a row's More holds only a single short field (e.g. a 10-word paraphrase of the row subtitle) so future
+        # decks either give real decision context or leave More off when the row already stands on its own.
+        m = c.get('more')
+        if warnings is not None and not st.get('context') and not c.get('result') and isinstance(m, dict):
+            filled = [k for k in ('today', 'problem', 'change', 'affects', 'alternatives', 'pros', 'cons') if m.get(k)]
+            if len(filled) == 1 and filled[0] not in MORE_LISTS and isinstance(m[filled[0]], str) and word_count(m[filled[0]]) < 25:
+                warnings.append(f'{sid}/{c["id"]}: more has only one short "{filled[0]}" line — add real decision context (today/problem + change, pros/cons, or affects/alternatives) or omit more so the button earns its click')
         _validate_reuse(c, f'{sid}/{c["id"]}', errors)
         # `before` (round 3): the same screen before the change, so a row is a before/after pair.
         for pk in ('picture', 'before'):
@@ -638,7 +658,8 @@ def is_question(step):
 
 
 # `stage` (growing decks): which of Understanding / Design / Before build / After build this page belongs to.
-PAGE_FIELDS = ('id', 'page', 'intro', 'stage')
+# WHY `imported_from` (round 18): a page `import-earlier` made names the older deck it came from, so running it again skips that deck.
+PAGE_FIELDS = ('id', 'page', 'intro', 'stage', 'imported_from')
 
 
 def is_page(step):
@@ -660,10 +681,13 @@ def tickable(step):
 def row_of_pic(step, pic):
     """The row of a "Yours to change" list that a mark's picture belongs to (`row <id>` or `row <id> before`), or None.
     WHY (Destin, round 13): a comment left on a row's picture is that row's comment, exactly like a pencil comment."""
-    if not step or not tickable(step):
-        return None
+    return listed_row_of_pic(step, pic) if step and tickable(step) else None
+
+
+def listed_row_of_pic(step, pic):
+    """The row a picture belongs to on ANY list, for naming it to a session; it does not make the mark that row's answer."""
     m = re.match(r'^row (.+?)( before)?$', pic or '')
-    return next((c for c in step['calls'] if m and c.get('id') == m.group(1)), None)
+    return next((c for c in (step or {}).get('calls') or [] if m and c.get('id') == m.group(1)), None)
 
 
 def row_states(step, a):
@@ -1061,9 +1085,12 @@ def validate(spec):
     grows.validate_fields(spec, errors)
     if grows.is_grows(spec):
         if not words_only(spec) or has_contract(spec):
-            errors.append('grows: a deck that grows is a question deck (pages of questions and lists; a question or a row may carry a picture; no contract)')
+            errors.append('grows: a deck that grows is a question deck (pages of questions and lists; a question or a row may carry a picture; no contract). A pick between pictures is a step with "words": true and "variants" (id, label, summary, picture, shows), not a crop-based Choice slide')
         else:
             errors.extend(grows.problems(spec))
+            # WHY (Destin picked "Label every picture"): an open topic's picture says whether it shows today, a proposal or the built screen.
+            from .choices import label_errors
+            errors.extend(label_errors(spec))
     return errors, warnings
 
 
@@ -1374,6 +1401,8 @@ def _validate_question(st, sid, errors, warnings):
                 errors.append(f'{sid}: checked uses banned word "{w}"')
     if not st.get('options'):
         return
+    if warnings is not None and HOLLOW_PROPOSAL_RE.search(st.get('proposal') or '') and word_count(st.get('proposal')) < 18:
+        warnings.append(f'{sid}: proposal just tells him to pick an option — state your recommended direction and why, or the real trade-off he is deciding')
     _validate_options(st, sid, errors, warnings, minimum=1)
     # Fix: the label refusal and the summary inline-label scan moved into _validate_options
     # (2026-09-05), which a picture decide step now shares — so only the "at most one
@@ -1665,3 +1694,18 @@ def _validate_clip(spec, st, sid, errors):
                 errors.append(f'{sid}: clip has no file for run "{r}"')
     elif not isinstance(c, str) or not re.fullmatch(r'[\w.-]+', c):
         errors.append(f'{sid}: clip must be a scene name or {{run: path}}')
+
+
+def separate_deck_problem(spec):
+    """WHY (Destin, 2026-12-17, after a feature session made an 18-card separate deck on Dec 16: "just wanted to make sure we had fixed those issues"):
+    "every feature uses its ONE growing deck" lived only in the instructions, so the builder still made old-style separate decks. Building a NEW deck that
+    does not grow now needs a reason it belongs to no feature. Decks already answered (earlier rounds on disk) and signed contracts finish as they are.
+    Checked by the commands that build a page for him (review-cards.py build/preview/serve), not by validate(), which also reads old decks."""
+    if spec.get('grows') or has_contract(spec) or (isinstance(spec.get('one_off'), str) and spec['one_off'].strip()):
+        return None
+    from .grows import earlier_rounds
+    if earlier_rounds(spec):
+        return None
+    return ('a feature\'s questions, drawings and walkthroughs go on its ONE growing deck: copy templates/growing.json ("grows": true, a "stage"), '
+            'and bring older decks in with `review-cards.py import-earlier`. Only questions that belong to no feature get a separate deck: '
+            'then add "one_off": "<why it belongs to no feature>".')

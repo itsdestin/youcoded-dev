@@ -8,11 +8,7 @@
 //
 // The main process is single-threaded too, and it serves IPC for every session.
 // When it blocks, nothing in the app can proceed: no session gets a reply, no
-// window updates. A concrete instance is already in the source —
-// TranscriptWatcher.getHistory (transcript-watcher.ts:451-488) does a
-// synchronous fs.readFileSync of an ENTIRE transcript and then parses every line,
-// from inside an IPC handler (main/ipc/session.ts, the session:history entry). On a large transcript that is
-// seconds during which the whole app is frozen.
+// window updates.
 //
 // HOW: ping `window.claude.getPlatform()` on a fixed interval and record the
 // round-trip. Its handler is `() => process.platform` (main/ipc/ui.ts, the platform:get entry)

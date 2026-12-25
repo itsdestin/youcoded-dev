@@ -825,7 +825,6 @@ export function renderMarkdown(report, stem) {
     const hm = h?.median ?? {};
     lines.push(
       `| history.${size} (median of ${h?.runs?.length ?? 0}, ${h?.stabilizedRuns ?? 0} stabilized) | ` +
-      `last10 ${n(hm.ipcLast10Ms, 'ms')} · all ${n(hm.ipcAllMs, 'ms')} · ` +
       `resume first ${n(hm.resumeFirstMessageMs, 'ms')} · stable ${n(hm.resumeStableMs, 'ms')} |`,
     );
   }
@@ -1902,7 +1901,7 @@ async function mainRun(argv, ctx, cleanup) {
           });
           report.measures.history = HISTORY_MEASURES;
           for (const [size, h] of Object.entries(report.history)) {
-            log(`history.${size}: last10 ${h.median.ipcLast10Ms}ms, all ${h.median.ipcAllMs}ms, stable ${h.median.resumeStableMs}ms (${h.stabilizedRuns}/${h.runs.length} stabilized)`);
+            log(`history.${size}: stable ${h.median.resumeStableMs}ms (${h.stabilizedRuns}/${h.runs.length} stabilized)`);
           }
         }
 

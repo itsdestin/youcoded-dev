@@ -20,25 +20,16 @@ verify:
 
 `python3 scripts/ui-review/review-cards.py <command> <spec.json>`; copy `scripts/ui-review/templates/<kind>.json`. Every field and refusal: `deck/AUTHORING.md`.
 
-## Pick the kind
-
-| You want Destin to… | Kind |
-|---|---|
-| approve a change he can see | **Approve** |
-| approve something unbuilt (`"new": true` once built) | **Brief** |
-| pick between pictures of ONE thing | **Choice** |
-| pick between written options over a picture | **Decide** |
-| judge motion | **Clip** |
-| operate a design or real screen / say it WORKS in a dev window | **Live** / **Try-it** |
-| answer in words | **Question** |
-| see a whole piece of work, before and after | **Walkthrough** |
-| retype on-screen wording AFTER the build | a **screen** step |
-
-Contract and Acceptance decks are retired. Several designs of one thing are ONE Choice slide.
+## Every feature: ONE growing deck
+Never a separate deck per question, round or step; `templates/<kind>.json` only for one-off questions outside any feature; older decks come in with `import-earlier`; a new separate deck without `one_off` is refused. Contracts are retired.
 
 ## One growing deck per feature
-**Invariant:** `"grows": true`: one spec re-built each round, AT one `"stage"`; a change he asked for needs `reopened` or `resolved`; his question or confusion is never answered in chat: reopen it `reframed` (fuller today/problem, answer in the options; chat only says the round is ready); answered topics fold into "Previously answered"; reopening never resets settled rows and shows what changed; every current-stage page has a bar. A page is a heading + one line; a title, row or page line citing a round or step id is refused (use `more`). An open row's `more` is today/problem/change; `"visual": true` needs a `picture`. A page comment, general note or note on an unanswered step is never dropped: the next build is refused until `notes_handled` says what was done. After the build: lists "What changed while building", and "Found in review" once reviewed. A hands-off deck (`"hands_off": "<his words>"`, stage `after` only) adds "What you asked for" and "Choices I made for you".
+**Invariant:** `"grows": true`: one spec rebuilt each round, AT one `"stage"`; requested changes need `reopened` or `resolved`; his question or confusion is never answered in chat—reopen `reframed` (answer in options; chat only says the round is ready); answered topics fold into "Previously answered"; reopening preserves settled rows and shows diffs. A page is heading + one line; titles, rows, or page lines citing rounds or step ids are refused (use `more`). Open row `more` holds real decision context (today/problem/change, optional affects/alternatives/pros/cons—omit if nothing deeper helps); `"visual": true` needs `picture`. Unanswered/page/general notes require `notes_handled`. After build: "What changed while building" and "Found in review". Hands-off (`"hands_off"`, stage `after`) adds "What you asked for" and "Choices I made for you".
 **Why:** "sticky note" (round 8). **Guard:** `test_grows.py`, `test_rethink.py`, `test_hands_off.py`, `deck-render.test.mjs`.
+
+## Few questions, never the same one twice
+**Invariant:** one card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; the stage moves only when finished (AUTHORING "Few, never twice").
+**Why:** "far too many and often duplicative questions" (2026-12-13). **Guard:** `test_round18_checks.py`, `test_import_earlier.py`.
 
 ## Lists: one kind of row per card
 **Invariant:** a words step with `calls` is ONE kind: facts (`context: true`), his to change (a tick and a pencil per row; a row neither ticked nor changed is "not looked at", never approved), or results (every row a `result`; run/skip checks carry `more`). Mixed lists are refused. `trail`, `more`, `reuse`, `picture`/`before` follow AUTHORING.md; no "Details" fold. Each page ends with a comment box.
@@ -60,4 +51,4 @@ Contract and Acceptance decks are retired. Several designs of one thing are ONE 
 **Guard:** `test_cli.py`.
 
 ## Themes and pictures
-**Invariant:** never hand-order `themes` (the deck opens on his app's theme; `--theme` overrides, `"theme": "fixed"` pins). A picture step shows ONE full-window shot. A question's or option's picture is a real app screenshot from `shoot`/`explore` (labelled; `crop-shot` keeps the label), never a drawn or frozen mockup; other subjects set `not_the_app`. **Guard:** `test_spec.py`, `test_shotmark.py`.
+**Invariant:** never hand-order `themes` (`--theme` overrides, `"theme": "fixed"` pins). A picture step shows ONE full-window shot. A question's or option's picture is a real `shoot`/`explore` screenshot, never a drawn mockup, unless `not_the_app`. Every picture carries `"shows": "today" | "proposed" | "built"` (refused when missing on an open topic of a growing deck). A growing deck's pick between pictures is a words step with `variants[]` (adds None of these). **Guard:** `test_spec.py`, `test_shotmark.py`, `test_choices.py`.

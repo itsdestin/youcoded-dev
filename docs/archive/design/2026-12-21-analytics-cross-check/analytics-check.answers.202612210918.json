@@ -1,0 +1,26 @@
+{
+ "deck": "analytics-cross-check",
+ "started": "2026-12-21T09:17:53.074Z",
+ "submitted": "2026-12-21T09:18:31Z",
+ "cur": 0,
+ "answers": {
+  "C-1": {
+   "v": "pick",
+   "t": 1797844709999,
+   "note": "",
+   "pick": "table",
+   "seconds": 37,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-21T09:13:49Z",
+  "branch": "session/366-analytics-cross-check",
+  "commit": "09d46b13d4f19694f82f3511d182541f9b458ff0",
+  "spec_sha256": "31044326be81efd46aecc017b071fc6c60cd3d6b288bdadc009d444678a7b1ef",
+  "spec_dirty": false,
+  "ids": [
+   "C-1"
+  ]
+ }
+}

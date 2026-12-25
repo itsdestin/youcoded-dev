@@ -1,0 +1,44 @@
+{
+  "title": "Idle pill: your pick, with a clearer divider dot",
+  "key": "idle-pill-review",
+  "out": "idle-pill.review.html",
+  "images": "images/idle-pill.review",
+  "runs": {
+    "before": "runs/round1",
+    "after": "runs/round2"
+  },
+  "labels": {
+    "before": "Your pick",
+    "after": "With the dot"
+  },
+  "themes": [
+    "meadow-mist"
+  ],
+  "crops": {
+    "idle-pill": [
+      "idle",
+      "pill",
+      "805x330+380+240"
+    ]
+  },
+  "steps": [
+    {
+      "id": "S-1",
+      "surface": "Sessions menu",
+      "path": "The session list on the computer (left) and on the phone (right)",
+      "crop": "idle-pill",
+      "headline": "Idle pills now read Idle • 10m, with a small round dot between the word and the dimmer time.",
+      "changed": "A drawn round dot now separates Idle from the time, instead of only a gap. The time stays in the fainter shade you picked.",
+      "notice": "Every grey pill shows how long since the last message: m for minutes, h for hours, d for days. Other colours are unchanged.",
+      "risk": "The times in these pictures are made up for the preview; the app records them once part 1 is built.",
+      "highlight": {
+        "box": [
+          1,
+          1,
+          98,
+          98
+        ]
+      }
+    }
+  ]
+}

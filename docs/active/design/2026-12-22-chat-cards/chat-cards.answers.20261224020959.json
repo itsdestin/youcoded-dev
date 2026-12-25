@@ -1,0 +1,157 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-24T02:02:00.220Z",
+ "submitted": "2026-12-24T02:09:59Z",
+ "cur": 0,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "read": true
+   },
+   "t": 1798077720255
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798077720255
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798077720255
+  },
+  "A-late": {
+   "ok": {
+    "popup": true,
+    "plan": true,
+    "path": true,
+    "hire": true
+   },
+   "t": 1798078198100,
+   "changes": {
+    "expired": "when would a user actually encounter this one? this seems like more of an error that probably should just not be encountered? and eitehr way that \"i answered in terminal\" button is weird and unstyled.",
+    "password": "this seems weird? why are there two separate lines of command above the red box and inside? and the top one is not styled as we have styled all of the other command lines?",
+    "small": "uhh wtf is this? this seems like a completely new card? and doesnt at all align with the new styling we've just built for everything else?"
+   },
+   "v": "other",
+   "seconds": 239,
+   "theme": "youcoded"
+  },
+  "A-late-wren": {
+   "v": "pick",
+   "pick": "sentence",
+   "t": 1798078198100,
+   "seconds": 239,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-24T01:16:47Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "72f1033dce8006ec4e41ef2b3edc5b4a5ca66a6f",
+  "spec_sha256": "beb76636fb0cfd78d2aa7cd59db652e7fa97ec47eb0f150ffdbe524073dad568",
+  "spec_dirty": false,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-late",
+   "A-late-wren",
+   "A-line",
+   "A-titles",
+   "A-check",
+   "A-stop",
+   "A-long",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left",
+   "A-w-long",
+   "A-w-check",
+   "A-w-blocked",
+   "A-w-trust",
+   "A-w-colors"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "read"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

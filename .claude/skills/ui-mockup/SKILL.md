@@ -10,29 +10,21 @@ approved changes — see `docs/archive/specs/2026-07-16-ui-consistency-design-sp
 output format it produced). That process still holds. What changed on 2026-07-29 is **where the
 rendering happens**.
 
-## Small work: ask about the short route first
+## One growing deck per feature
 
-For a small change, small feature or bug fix with clear direction, ask Destin (one line in
-chat) whether to skip the questions deck, the UX tester and the contract/acceptance rounds. On
-yes, build it in the workbench and make a UI review deck the first thing he sees (a Live step
-for motion). Everything below is the full route. Rule: `.claude/rules/feature-flow.md` →
-Short route for small work.
+WHY rewritten (Destin, 2026-12-13): this section used to send sessions to a separate questions deck and a contract, which
+produced scattered decks and a feature that "started empty" of everything he had already said. Every question, drawing and
+walkthrough of a feature now lives on ONE growing deck (`scripts/ui-review/templates/growing.json`), rebuilt each round, at
+one stage: Understanding (what exists, scope, hard rules) → Design (two to four drawings per screen) → Before build → After
+build. Rules: `.claude/rules/feature-flow.md` and `.claude/rules/review-deck.md`; every field: `scripts/ui-review/deck/AUTHORING.md`.
 
-## Before drawing anything: the questions deck
-
-Step 2 of the feature flow (`docs/archive/specs/2026-09-01-feature-flow-design.md` §5) is a
-deck, not a chat. Copy `scripts/ui-review/templates/questions.json` to
-`docs/active/design/<date>-<feature>/<feature>.questions.json` — one `"words": true` step per
-question, each saying what exists today, what goes wrong (`problem`) and what would change
-(`proposal`), with one to three `options` carrying their own `pros` and `cons` and at most one
-`"recommended": true` (never that word typed into a label). The whole deck is ONE scrolling
-page unless a page marker (`{"id": "P-2", "page": "…", "intro": "…"}`) starts a new set, so err
-on more questions per page. `preview` it and read the contact sheet, then `serve` it in the
-background (it never opens a browser — put the printed link in chat as the last line of your
-turn). Do not ask what the design guide or the code already answers; do not ask what has an
-obvious answer (state it, the review deck will show it). Draw only after it is submitted: its
-answers are the first source of the contract. Every field and every refusal:
-`.claude/rules/review-deck.md`.
+- **Route.** Name it in your first message and go ahead: all four stages; straight to Before build for small, clear work; or
+  hands-off (one After build deck) when he says to do it without him.
+- **Ask few, never twice.** One card per decision; no two cards or check rows asking the same thing; nothing he already
+  answered. A feature with older separate decks: `review-cards.py import-earlier <growing.json> <old.json>…` first. An answer
+  he gives in chat goes on its card as `answered`.
+- Do not ask what the design guide or the code already answers, or what has an obvious answer (state it as a row).
+- `preview` the deck and read the contact sheet, then `serve` it in the background and put the printed link last in chat.
 
 **Hand Destin the `[deck] http://127.0.0.1:…` line from `serve`, never the `.html` path**, while
 the server runs. The app opens a pasted path as a plain file, where Submit has no server and the
@@ -147,10 +139,7 @@ it in 30 seconds. Tell him what to click.
 
 Decisions must not live only in chat — and the deck answers ARE the record (they are committed):
 
-1. **Write the contract.** Dispatch a fresh agent with `scripts/ui-review/contract-agent.md`,
-   the questions deck, every round's spec and answers, and the branch name. Serve
-   `<feature>.contract.json`; it is the last thing Destin answers before the build. Run
-   `review-cards.py contract-check` on it and paste the output into the handoff.
+1. **The Before build pages** of the growing deck are what the build is held to (no contract is written for new work).
 2. Turn the `MOCK_ONLY` entries the approved UI depends on into real handlers (main +
    `preload.ts` + `remote-shim.ts`, guarded by `bridge-surface.test.ts`),
    then drop them from the registry.
@@ -163,15 +152,13 @@ Decisions must not live only in chat — and the deck answers ARE the record (th
 4. **Two reviews, then triage** (design §8e): dispatch the code reviewer
    (`scripts/ui-review/code-reviewer.md`) and the UX tester's second run (`ux-tester.md`,
    against the built branch) in parallel, each with a budget; mark every finding line in
-   their review files; fix the accepted ones; hand the review files to the contract agent so
-   accepted findings become `review:` rows.
-5. File a card for anything the contract agent listed under `## Not covered` that is
+   their review files; fix the accepted ones; each accepted finding becomes a row of the After build
+   page's "Found in review" list.
+5. File a card for anything left over that is
    real work rather than a question for the next round (idea-intake skill,
    `node scripts/cards.mjs new`), and follow the workspace knowledge rules (pinning test >
-   ast-grep rule > WHY comment > path-scoped rule) for anything durable.
-6. At the end: dispatch the grader (`scripts/ui-review/grader.md`, a fresh agent) to write
-   `<feature>.contract.verdicts.json`, run `review-cards.py acceptance`, serve the acceptance
-   deck; `bash scripts/close-out.sh <branch>` reports whether the contract holds, was signed,
-   and was accepted. Merge only on Destin's word.
+   clearer name or type > short comment > path-scoped rule) for anything durable.
+6. At the end: the After build pages; `review-cards.py walkthrough-check` and `bash scripts/close-out.sh <branch>`
+   report whether it is finished. Merge only on Destin's word.
 
 Merging cannot shift appearance, because nothing was ever copied.

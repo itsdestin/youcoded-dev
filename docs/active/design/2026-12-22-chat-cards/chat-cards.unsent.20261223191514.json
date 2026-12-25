@@ -1,0 +1,187 @@
+{
+ "deck": "chat-cards",
+ "started": "2026-12-23T19:08:23.891Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "A-steps": {
+   "ok": {
+    "rows": true,
+    "reason": true,
+    "spinner": true,
+    "denied": true,
+    "read": true
+   },
+   "t": 1798052903931
+  },
+  "A-changed": {
+   "ok": {
+    "nobox": true,
+    "names": true,
+    "ring": true,
+    "covers": true,
+    "date": true,
+    "noline": true,
+    "time": true,
+    "follow": true,
+    "rest": true
+   },
+   "t": 1798052903931
+  },
+  "A-review": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f3": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true,
+    "f14": true
+   },
+   "t": 1798052903931
+  },
+  "A-behind": {
+   "ok": {
+    "safe": true,
+    "name": true,
+    "whole": true,
+    "mark": true,
+    "answer": true
+   },
+   "v": "yes",
+   "t": 1798052903931
+  },
+  "A-choices": {
+   "ok": {
+    "base": true,
+    "no": true,
+    "names": true,
+    "others": true,
+    "notices": true,
+    "height": true,
+    "phone": true,
+    "raw": true,
+    "old": true
+   },
+   "t": 1798052903931
+  }
+ },
+ "built": {
+  "at": "2026-12-23T19:08:23Z",
+  "branch": "session/chat-cards-redesign",
+  "commit": "1b6fafbc174fbfba5400acac516b70ef1aa6a3ce",
+  "spec_sha256": "6fc6e95319e6dfd56c1721ba6d685a6c45ee95dd26129a62e8ff6585a72be666",
+  "spec_dirty": true,
+  "ids": [
+   "S-steps",
+   "S-ask",
+   "S-always",
+   "S-raw",
+   "S-keep",
+   "Q-scope",
+   "Q-picture",
+   "L-asks",
+   "L-steps",
+   "D-see",
+   "D-buttons",
+   "D-colors",
+   "D-waiting",
+   "L-ask-more",
+   "D-rows",
+   "D-output",
+   "L-output",
+   "D-hidden",
+   "D-back",
+   "D-command",
+   "D-reasoning",
+   "D-steps",
+   "D-long-task",
+   "D-words",
+   "D-place",
+   "D-question",
+   "D-long-question",
+   "D-startup",
+   "D-small-cards",
+   "L-risk-now",
+   "D-risk",
+   "D-icon",
+   "L-last",
+   "D-money",
+   "D-hand",
+   "D-plan",
+   "L-rest",
+   "W-ask",
+   "W-steps",
+   "W-quest",
+   "W-behind",
+   "W-choices",
+   "W-checks",
+   "A-line",
+   "A-check",
+   "A-ask",
+   "A-steps",
+   "A-quest",
+   "A-changed",
+   "A-review",
+   "A-behind",
+   "A-choices",
+   "A-checks",
+   "A-left"
+  ]
+ },
+ "carried": {
+  "A-steps": [
+   "rows",
+   "reason",
+   "spinner",
+   "denied",
+   "read"
+  ],
+  "A-changed": [
+   "nobox",
+   "names",
+   "ring",
+   "covers",
+   "date",
+   "noline",
+   "time",
+   "follow",
+   "rest"
+  ],
+  "A-review": [
+   "f1",
+   "f2",
+   "f3",
+   "f7",
+   "f8",
+   "f9",
+   "f10",
+   "f11",
+   "f12",
+   "f13",
+   "f14"
+  ],
+  "A-behind": [
+   "safe",
+   "name",
+   "whole",
+   "mark",
+   "answer"
+  ],
+  "A-choices": [
+   "base",
+   "no",
+   "names",
+   "others",
+   "notices",
+   "height",
+   "phone",
+   "raw",
+   "old"
+  ]
+ }
+}

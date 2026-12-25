@@ -1,0 +1,593 @@
+{
+ "title": "Thinking, limits and recovery in YouCoded's own engine",
+ "key": "native-reasoning",
+ "out": "native-reasoning.html",
+ "grows": true,
+ "tag": "thinking",
+ "stage": "understanding",
+ "rounds_before": 0,
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "retired": {},
+ "steps": [
+  {
+   "id": "P-understood",
+   "page": "What I understood",
+   "intro": "Mark what holds and what does not. Everything after this page builds on it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "S-deadend",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Your South Park chat ended empty because thinking used the whole reply allowance, and nothing recovered.",
+   "changed": "Stated, not asked: DeepSeek thought for about 32,000 tokens, the limit, and the app gave up with no answer and no button.",
+   "notice": "Rare (4 of 7,286 saved replies), but a dead end every time it happens.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-memory",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Multi-step work",
+   "headline": "Every model except ChatGPT loses its own thinking between steps, which is the 'no memory of its reasoning' you saw.",
+   "changed": "Stated, not asked: the app sends back only the visible words, so the model re-plans each step from scratch.",
+   "notice": "This affects every multi-step task, not only cut-offs, so it matters most for how capable the assistant is.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-invisible",
+   "words": true,
+   "surface": "Chat",
+   "path": "Chats on ChatGPT sign-in and Claude keys",
+   "headline": "ChatGPT and Claude think on every reply, but the app never shows it.",
+   "changed": "Stated, not asked: the app never asks those services for a readable summary of the thinking.",
+   "notice": "That is the long silent pause before their replies.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "S-port",
+   "words": true,
+   "surface": "How it is built",
+   "path": "Behind the scenes",
+   "headline": "We copy opencode, pi and Hermes's rules into our engine rather than installing any of them whole.",
+   "changed": "Stated, not asked: none fits as a drop-in, but their rules are short and MIT-licensed. OpenRouter's official plug-in is the one thing installed.",
+   "notice": "Almost nothing is invented; each behaviour comes from a harness already using it.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-order",
+   "page": "Order and testing",
+   "intro": "What gets built first, and what I may spend to prove it works.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-order",
+   "words": true,
+   "surface": "YouCoded's own engine",
+   "path": "Every chat not run by Claude Code",
+   "headline": "Which part should be built first?",
+   "today": "Nothing from the plan is built. The plan has seven pieces: honest numbers, recovery from bad endings, real reply limits, showing thinking, remembering thinking, a thinking choice per chat, and invisible cleanups.",
+   "checked": "Plan written 2026-12-18 from current app code and the opencode, pi and Hermes source.",
+   "problem": "The dead end you hit (thinking until cut off, then nothing) needs recovery and limits. The largest gain in agent quality, remembering thinking, is bigger and still unproven.",
+   "proposal": "Pick where to start. Each piece still comes back to you before it ships.",
+   "options": [
+    {
+     "id": "fix-first",
+     "label": "Fix dead ends first",
+     "recommended": true,
+     "pros": [
+      "Smallest pieces, done soonest.",
+      "Directly fixes what happened in your South Park chat."
+     ],
+     "cons": [
+      "The bigger agent-quality gain from remembered thinking waits until after."
+     ]
+    },
+    {
+     "id": "memory-first",
+     "label": "Remembered thinking first",
+     "pros": [
+      "Goes straight to the biggest possible gain in multi-step work."
+     ],
+     "cons": [
+      "Larger and unproven; dead ends stay until later."
+     ]
+    },
+    {
+     "id": "all-together",
+     "label": "Everything together",
+     "pros": [
+      "One finished piece of work to review."
+     ],
+     "cons": [
+      "Much longer before you see anything.",
+      "Harder to tell which change caused a problem."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-spend",
+   "words": true,
+   "surface": "Testing",
+   "path": "OpenRouter, on my test setup, never your app",
+   "headline": "How much may I spend on OpenRouter to test this?",
+   "today": "I have only read code and documentation. Nothing has been tried against a real model service.",
+   "checked": "No paid calls were made in this investigation, 2026-12-15 to 2026-12-18.",
+   "problem": "Without tests, three things stay guesses: whether remembered thinking really helps, whether the new recovery rescues your South Park request, and what OpenRouter's low-credit error says.",
+   "proposal": "Each test costs pennies on DeepSeek Flash. I report every cent spent.",
+   "options": [
+    {
+     "id": "one",
+     "label": "Up to $1",
+     "recommended": true,
+     "pros": [
+      "Enough for every test listed, a few times each."
+     ],
+     "cons": [
+      "Little room for testing Claude, which costs far more."
+     ]
+    },
+    {
+     "id": "five",
+     "label": "Up to $5",
+     "pros": [
+      "Also covers the same tests on Claude."
+     ],
+     "cons": [
+      "More money for a smaller extra answer."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "No spending",
+     "pros": [
+      "No cost."
+     ],
+     "cons": [
+      "Recovery and memory ship on others' designs, without our own proof."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-gpu",
+   "words": true,
+   "surface": "Testing",
+   "path": "Models on this computer",
+   "headline": "When may I use your graphics card for the free local test?",
+   "today": "The free test runs one multi-step task on a model on your computer, with and without remembered thinking.",
+   "checked": "Engine version and its thinking-limit setting read from the app's pinned llama.cpp, 2026-12-16.",
+   "problem": "If your YouCoded app has a local model loaded at the same time, the test could run out of graphics memory and crash it.",
+   "proposal": "Pick when it is safe.",
+   "options": [
+    {
+     "id": "ask",
+     "label": "Ask me each time",
+     "recommended": true,
+     "pros": [
+      "Never collides with your work."
+     ],
+     "cons": [
+      "Waits for you to reply."
+     ]
+    },
+    {
+     "id": "idle",
+     "label": "Whenever none is loaded",
+     "pros": [
+      "No waiting; I check first that your app has no local model loaded."
+     ],
+     "cons": [
+      "If you load one mid-test, both compete for memory."
+     ]
+    },
+    {
+     "id": "skip",
+     "label": "Skip the local test",
+     "pros": [
+      "No risk at all."
+     ],
+     "cons": [
+      "Remembered thinking is then tested only on paid models."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-see",
+   "page": "Thinking you can see and choose",
+   "intro": "How thinking shows up in chats, and who decides how hard a model thinks.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-show",
+   "words": true,
+   "surface": "Chat",
+   "path": "Chats on ChatGPT sign-in and Claude keys",
+   "headline": "Should ChatGPT and Claude chats show a summary of the thinking?",
+   "today": "DeepSeek, Qwen and other models show a thinking bubble. ChatGPT and Claude think on every reply but show nothing; you just wait.",
+   "checked": "Measured in 7,286 saved replies, 2026-12-16: 0% of ChatGPT and Claude replies showed any thinking.",
+   "problem": "A long silent pause looks like the app froze, and you cannot see what the assistant is weighing.",
+   "proposal": "All three harnesses ask these services for a readable summary. It would appear in the same thinking bubble other models already use.",
+   "options": [
+    {
+     "id": "summary",
+     "label": "Show the summary",
+     "recommended": true,
+     "pros": [
+      "Same look as other models.",
+      "No extra cost: the thinking already happens and is billed either way."
+     ],
+     "cons": [
+      "More on screen in chats that are quiet today."
+     ]
+    },
+    {
+     "id": "indicator",
+     "label": "Only a 'thinking' sign",
+     "pros": [
+      "Shows it is working without extra text."
+     ],
+     "cons": [
+      "You still cannot see what it is thinking."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Keep as today",
+     "pros": [
+      "Nothing changes."
+     ],
+     "cons": [
+      "Silent pauses stay."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-default",
+   "words": true,
+   "surface": "Chat",
+   "path": "Every chat on YouCoded's own engine",
+   "headline": "How hard should models think when you have not chosen?",
+   "today": "The app sends no choice, so each service decides. DeepSeek thinks at high, Claude Opus at medium; it varies by model.",
+   "checked": "Read in the app's request code and the providers' published defaults, 2026-12-16 to 2026-12-18.",
+   "problem": "Defaults differ between models, and some think very long on simple requests, costing time and money.",
+   "proposal": "Pick the default; a per-chat choice could still override it.",
+   "options": [
+    {
+     "id": "auto",
+     "label": "Each model's own default",
+     "recommended": true,
+     "pros": [
+      "Exactly today's behaviour and cost.",
+      "Uses what each maker tuned the model for."
+     ],
+     "cons": [
+      "Some models keep thinking at length on simple asks."
+     ]
+    },
+    {
+     "id": "medium",
+     "label": "Medium everywhere",
+     "pros": [
+      "More even speed across models."
+     ],
+     "cons": [
+      "Can make some models weaker or slower than their makers intended."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-control",
+   "words": true,
+   "surface": "Chat",
+   "path": "Near the model picker or status bar",
+   "headline": "Where should you be able to change how hard a model thinks?",
+   "today": "There is no way to change it in chats on YouCoded's own engine. Claude Code chats have an effort setting.",
+   "checked": "Read in the app's model picker and status bar code, 2026-12-18.",
+   "problem": "On a slow or costly model you cannot say 'think less', and on a hard problem you cannot say 'think harder'.",
+   "proposal": "The control would list only the levels a model supports. I would show you drawn designs before building it.",
+   "options": [
+    {
+     "id": "per-chat",
+     "label": "In each chat",
+     "recommended": true,
+     "pros": [
+      "Change it for one hard task without affecting other chats.",
+      "Matches how each chat already keeps its own context size."
+     ],
+     "cons": [
+      "One more control near the chat."
+     ]
+    },
+    {
+     "id": "settings",
+     "label": "Only in settings",
+     "pros": [
+      "Nothing new in the chat."
+     ],
+     "cons": [
+      "Changing it for one task means a trip to settings and back."
+     ]
+    },
+    {
+     "id": "later",
+     "label": "Not now",
+     "pros": [
+      "Smaller build."
+     ],
+     "cons": [
+      "No way to rein in a model that over-thinks."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-helpers",
+   "words": true,
+   "surface": "Background work",
+   "path": "Chat titles and summaries of long chats",
+   "headline": "Should background jobs like chat titles and summaries think as little as possible?",
+   "today": "Titles and summaries of long chats use the chat's model at its default thinking level.",
+   "checked": "Read in the app's naming and summary code, 2026-12-16.",
+   "problem": "A heavy thinker can spend a summary's whole allowance thinking and return nothing, so summarizing fails.",
+   "proposal": "Run these jobs at the lowest thinking level the model allows. Helpers doing real work keep the chat's level."
+  },
+  {
+   "id": "P-limits",
+   "page": "Limits and money",
+   "intro": "How long one reply may run, and which cost you see.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-orlimit",
+   "words": true,
+   "surface": "OpenRouter chats",
+   "path": "Every reply on an OpenRouter model",
+   "headline": "How long may one OpenRouter reply step run?",
+   "today": "Each step may use 32,000 tokens, thinking included. Your South Park chat spent all of it thinking and stopped with nothing.",
+   "checked": "Read in the app's limit code and confirmed in that chat's saved record, 2026-12-15.",
+   "problem": "OpenRouter briefly sets aside credit for the longest possible reply, so a high limit can refuse a low balance. The fixed limit avoids that, but cuts long thinkers short.",
+   "proposal": "Hermes uses each model's real maximum. When OpenRouter answers 'you can only afford N', it retries once at N.",
+   "options": [
+    {
+     "id": "max-retry",
+     "label": "Model maximum, retry",
+     "recommended": true,
+     "pros": [
+      "Long thinkers finish their work.",
+      "Low balances still work through the automatic retry."
+     ],
+     "cons": [
+      "Expensive models briefly hold more credit per reply."
+     ]
+    },
+    {
+     "id": "cheap-only",
+     "label": "Raise for cheap models",
+     "pros": [
+      "Cheap models like DeepSeek get room; costly ones stay at 32,000."
+     ],
+     "cons": [
+      "Expensive thinkers can still be cut off."
+     ]
+    },
+    {
+     "id": "keep",
+     "label": "Keep 32,000",
+     "pros": [
+      "No change in credit holds."
+     ],
+     "cons": [
+      "The South Park dead end can recur."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-locallimit",
+   "words": true,
+   "surface": "Models on this computer",
+   "path": "Every reply from a local model",
+   "headline": "Should local models be told to stop thinking in time to answer?",
+   "today": "A local reply step may use 16,000 tokens. A Qwen model thought for 18 minutes about a 3D cat, then stopped with nothing.",
+   "checked": "Read in the limit code and that chat's saved record, 2026-12-16.",
+   "problem": "Nothing makes a local model stop thinking and start answering, so slow long thinkers can waste minutes and end empty.",
+   "proposal": "The local engine can stop thinking at a set point and make the model answer. Allow up to 32,000 when there is room, with thinking stopped at half."
+  },
+  {
+   "id": "Q-cost",
+   "words": true,
+   "surface": "Status bar",
+   "path": "The cost figure in the status bar",
+   "headline": "Which cost should the status bar show for OpenRouter chats?",
+   "today": "It shows the app's own estimate from list prices. OpenRouter also reports the exact amount it charged; the app records it but never shows it.",
+   "checked": "Read in the app's pricing and status bar code, 2026-12-18.",
+   "problem": "The estimate can differ from what you are actually charged, for example with cached or discounted pricing.",
+   "proposal": "Show OpenRouter's own figure whenever it reports one, and the estimate otherwise, as opencode does."
+  },
+  {
+   "id": "P-wrong",
+   "page": "When a reply goes wrong",
+   "intro": "What happens after a cut-off, a blank reply or a loop.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-cutoff",
+   "words": true,
+   "surface": "Chat",
+   "path": "A reply that spent its whole allowance thinking",
+   "headline": "When a model thinks until it is cut off, what should happen?",
+   "today": "The reply ends 'Response truncated' with no answer, no button, and typing 'continue' usually repeats the same thinking.",
+   "checked": "Read in the recovery code; seen 4 times in 7,286 saved replies, 2026-12-16.",
+   "problem": "You pay for the thinking and get nothing, with no way forward.",
+   "proposal": "Hermes retries once by itself with thinking off and a bigger allowance. If that also fails, it explains plainly and offers Keep going.",
+   "options": [
+    {
+     "id": "auto-retry",
+     "label": "Retry automatically once",
+     "recommended": true,
+     "pros": [
+      "Usually ends with a real answer, no action from you.",
+      "Hermes uses this in daily use."
+     ],
+     "cons": [
+      "The retry answers without its earlier deep thinking.",
+      "A second request costs a little more."
+     ]
+    },
+    {
+     "id": "button",
+     "label": "Offer a button",
+     "pros": [
+      "You decide whether to spend more."
+     ],
+     "cons": [
+      "You have to notice and press it."
+     ]
+    },
+    {
+     "id": "explain",
+     "label": "Only explain",
+     "pros": [
+      "No extra cost."
+     ],
+     "cons": [
+      "Still a dead end; you rephrase by hand."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "S-keepgoing",
+   "words": true,
+   "surface": "Chat",
+   "path": "Under a cut-off or blank reply",
+   "headline": "A Keep going button appears after any cut-off or blank reply, not only after the step limit.",
+   "changed": "Stated, not asked: today that button appears only when the assistant hits its step limit.",
+   "notice": "After 'Response truncated' or 'empty response' you press Keep going instead of typing.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "Q-loop",
+   "words": true,
+   "surface": "Chat",
+   "path": "A reply where the assistant repeats the same action",
+   "headline": "When the assistant repeats the same action, should it be nudged instead of stopped?",
+   "today": "Three identical actions in a row stop the reply. Two actions repeating back and forth are not noticed at all.",
+   "checked": "Read in the app's repeat-check code, 2026-12-18.",
+   "problem": "Stopping ends work that might have recovered, and back-and-forth loops can run until a limit.",
+   "proposal": "Like Hermes: on the third repeat, a note tells the assistant it is repeating itself. Back-and-forth patterns of up to four actions are caught too."
+  },
+  {
+   "id": "Q-retrycost",
+   "words": true,
+   "surface": "Chat",
+   "path": "Automatic retries after a blank or failed reply",
+   "headline": "Should automatic retries stop early once they are costing real money?",
+   "today": "A blank reply is retried once. Failures from the service retry for about a minute; each failed attempt is billed but not counted in your total.",
+   "checked": "Read in the app's retry code, 2026-12-16.",
+   "problem": "On an expensive model, silent retries can cost more than you expect and never show in the cost figure.",
+   "proposal": "Like Hermes: two empty replies in a row stop retrying, an attempt over $0.25 gets at most one retry, and failed attempts are counted."
+  },
+  {
+   "id": "P-memory",
+   "page": "Remembering thinking",
+   "intro": "Whether the model keeps its own notes between steps of a task.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-memory",
+   "words": true,
+   "surface": "Chat",
+   "path": "Multi-step work on every model except ChatGPT",
+   "headline": "Should models keep their own thinking notes while working through a task?",
+   "today": "Only ChatGPT keeps its notes. Every other model starts each step without them and re-plans; Claude, Google, DeepSeek and Qwen are built to receive them.",
+   "checked": "Read in the app's history code and tested offline with the AI library, 2026-12-16; providers' docs read the same week.",
+   "problem": "Re-planning costs time and money, and a model can lose track mid-task. This is the 'no memory of its reasoning' you saw.",
+   "proposal": "Keep the notes while you stay on the same model, as pi, opencode and Hermes all do.",
+   "options": [
+    {
+     "id": "test-then-build",
+     "label": "Test, then build",
+     "recommended": true,
+     "pros": [
+      "We see real gains before committing.",
+      "Uses the test spending you allow above."
+     ],
+     "cons": [
+      "Takes longer to arrive."
+     ]
+    },
+    {
+     "id": "build",
+     "label": "Build it now",
+     "pros": [
+      "Arrives sooner; all three harnesses already do it."
+     ],
+     "cons": [
+      "Chats fill up sooner, and the gain is unmeasured for us."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Not now",
+     "pros": [
+      "No change."
+     ],
+     "cons": [
+      "Models keep re-planning between steps."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-switch",
+   "words": true,
+   "surface": "Model picker",
+   "path": "Switching model in the middle of a chat",
+   "headline": "When you switch model mid-chat, what happens to the old model's notes?",
+   "today": "Only ChatGPT keeps notes, and they are removed when you switch away.",
+   "checked": "Read in the app's model-switch code, 2026-12-18.",
+   "problem": "A new model reading another model's private notes may treat them as its own reasoning; dropping them loses that context.",
+   "proposal": "pi and Hermes drop them; opencode keeps the plain text.",
+   "options": [
+    {
+     "id": "drop",
+     "label": "Drop them",
+     "recommended": true,
+     "pros": [
+      "The new model reasons for itself from the visible conversation.",
+      "Matches what the app already does for ChatGPT."
+     ],
+     "cons": [
+      "The new model does not see the old model's working notes."
+     ]
+    },
+    {
+     "id": "keep-text",
+     "label": "Keep as plain text",
+     "pros": [
+      "The new model sees how the old one was thinking."
+     ],
+     "cons": [
+      "Fills the chat faster.",
+      "It may follow another model's reasoning uncritically."
+     ]
+    }
+   ]
+  }
+ ]
+}

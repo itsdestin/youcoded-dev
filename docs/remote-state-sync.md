@@ -29,3 +29,7 @@ Stop, a permission answer (Yes / No / Always allow), Close, a native Send into a
 ## One transcript listener for the main window and the buddy
 
 Main window and buddy attach through ONE listener (`attachTranscriptFeed`, `state/screen-feed.ts`); the buddy skips no event type, and a live native `context-clear` only resets the turn ("Conversation cleared" comes once from the record's `session:live` `clear`). Rule: `.claude/rules/chat-reducer.md`.
+
+## Draft recovery is not a backup
+
+`renderer/state/draft-recovery.ts` keeps unsent drafts in this window's `sessionStorage`: they survive a reload or a replaced renderer, not a full app restart.

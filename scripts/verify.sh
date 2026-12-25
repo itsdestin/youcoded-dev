@@ -39,6 +39,13 @@ set -uo pipefail
 
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 
+# Checks step aside for the person using the computer (low CPU and disk priority, inherited by every test, build and
+# browser this starts). WHY: scripts/lib/background-priority.mjs. YC_FULL_PRIORITY=1 opts out.
+if [ "${YC_FULL_PRIORITY:-}" != "1" ] && [ "$(ps -o nice= -p $$ 2>/dev/null | tr -d ' ')" -lt 10 ] 2>/dev/null; then
+  renice -n 10 -p $$ >/dev/null 2>&1 || true
+  command -v ionice >/dev/null 2>&1 && ionice -c2 -n7 -p $$ >/dev/null 2>&1 || true
+fi
+
 TARGET=""
 FULL=0
 FINAL=0
@@ -457,7 +464,8 @@ if [[ $RUN_FULL -eq 1 ]]; then
 elif [[ ${#RETRY_TESTS[@]} -gt 0 ]]; then
   start tests "tests (only what failed last time)" npx vitest run --maxWorkers="$WORKERS" "${REL[@]}"
 elif [[ ${#REL[@]} -gt 0 ]]; then
-  start tests "tests (related)" npx vitest related --run --maxWorkers="$WORKERS" "${REL[@]}"
+  # Not npx: it joins the file list into ONE argument, and Linux refuses one over 128 KB, so a very large branch ran no tests.
+  start tests "tests (related)" node node_modules/vitest/vitest.mjs related --run --maxWorkers="$WORKERS" "${REL[@]}"
 fi
 
 # ast-grep runs against the checkout being verified, NOT the main one — a

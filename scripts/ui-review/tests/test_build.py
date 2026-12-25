@@ -150,7 +150,7 @@ class TemplateTests(unittest.TestCase):
     screenshots, and pictures are build's business, not the spec's."""
 
     DIR = os.path.join(os.path.dirname(HERE), 'templates')
-    NAMES = ['approve.json', 'brief.json', 'choice.json', 'clip.json', 'contract.json',
+    NAMES = ['approve.json', 'brief.json', 'choice.json', 'clip.json',
              'decide.json', 'growing.json', 'hands-off.json',  # hands-off: the 2026-11-18 route, one after-build deck
              'live.json', 'questions.json', 'tryit.json',
              # Round 3 of the 2026-11-09 rethink: the end-to-end walkthrough.
@@ -202,7 +202,7 @@ class TemplateTests(unittest.TestCase):
         self.assertTrue(any(is_decide(s) for s in steps('decide.json')))
         self.assertTrue(any(is_clip(s) for s in steps('clip.json')))
         self.assertTrue(any(is_live(s) for s in steps('live.json')))
-        self.assertTrue(any(is_contract(s) for s in steps('contract.json')))
+        # contract.json was removed on 2026-12-13 (Destin approved: no new contracts); old contracts finish under test_contract.py.
         self.assertTrue(any(is_question(s) for s in steps('questions.json')))
         self.assertTrue(any(is_page(s) for s in steps('questions.json')))
         # Approve and brief are the same shape; the run count is what tells them apart.

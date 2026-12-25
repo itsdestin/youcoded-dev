@@ -26,7 +26,7 @@ note: |
   (tooltip anchored via computed coordinates), Select.tsx (dropdown under its
   trigger), Toast.tsx (edge-docked notification), ZoomPill.tsx (corner-
   anchored in-pane control), ViewToggleHint.tsx (coach mark anchored to the
-  view toggle), VoiceButton.tsx (card anchored above the mic), Tooltip.tsx
+  view toggle), VoiceButton.tsx (card anchored above the mic), ReadAloudHost.tsx (card anchored under the message being read, card 267 task 9), Tooltip.tsx
   (hover hint anchored to its control), ModelPickerPopup.tsx (2026-09-29,
   ui-model-picker#MP-1: the model menu is position:fixed with left/bottom
   computed from the status-bar model chip's getBoundingClientRect, no scrim —
@@ -54,6 +54,7 @@ ignores:
   - "**/ZoomPill.tsx"
   - "**/ViewToggleHint.tsx"
   - "**/VoiceButton.tsx"
+  - "**/ReadAloudHost.tsx"
   - "**/Tooltip.tsx"
   - "**/ModelPickerPopup.tsx"
   - "**/components/artifact-views/**"

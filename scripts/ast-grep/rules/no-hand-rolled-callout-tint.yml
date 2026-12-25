@@ -27,7 +27,7 @@ note: |
   Button.tsx (danger-outline's hover fill — a control's own state),
   ThemeShareSheet.tsx (an <a> styled
   as a button), AssistantTurnBubble.tsx (the Plan card — not a menu surface),
-  SessionContextBanner.tsx / SettingsPanel.tsx / SpecialistsChip.tsx (K5
+  SessionContextBanner.tsx / ConnectToDesktop.tsx / SpecialistsChip.tsx (K5
   status strips or state pills, per NOT_CALLOUTS). SyncPanel.tsx left the list
   2026-09-28: its backend rows are plain nested boxes now (nothing-bare-3#N3-2).
   LIMITATION: a whole-file `ignores:` cannot express "at most N here", so a
@@ -96,7 +96,7 @@ ignores:
   - "**/ThemeShareSheet.tsx"
   - "**/AssistantTurnBubble.tsx"
   - "**/SessionContextBanner.tsx"
-  - "**/SettingsPanel.tsx"
+  - "**/ConnectToDesktop.tsx"
 utils:
   tint-and-border:
     all:

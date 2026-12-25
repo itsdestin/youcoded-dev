@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state. When the session-start report's "Where things are" block is present, it already covers the subsystem index, Hot paths and On-disk state; open MAP.md only for a row's depth docs/rules/tests, or a missing block — never assume it ran in a native session.
+Shared workspace guidance for assistants working on YouCoded, whether running in Claude Code or YouCoded's native runtime. **Start non-trivial project work at `docs/MAP.md`**: subsystem entry points, rules, depth docs, tests, screen names and on-disk state.
 
 **Before any development edit, including docs:** `node scripts/workspace-start.mjs --session <stable-key> [repo…]`. Use its returned absolute paths and read that workspace's instructions. Never edit shared checkouts first.
 
@@ -71,13 +71,15 @@ Commands, cleanup recipes and recovery: `docs/workspace-workflows.md` → Git, w
 
 ### Code and copy standards
 
-Annotate non-trivial code edits with a **WHY** comment. Check cross-cutting consequences and desktop/Android parity after IPC changes.
+**Comment only what the code cannot show:** why something odd is deliberate, what breaks if it is simplified, an outside system's quirk, a hidden limit. Present tense, three lines at most (more only for security or a protocol). No dates, names, card numbers or history: what changed goes in the commit message and your report to Destin. Prefer a test or a clearer name. Update the existing comment; never stack a second.
+
+Check cross-cutting consequences and desktop/Android parity after IPC changes.
 
 Never invent an error cause. Use `<ErrorState>` (`components/ui/states.tsx`), which draws the design guide's red-tinted notice box with its buttons inside at the right: specific accurate detail + Try again for recoverable failures; general non-committal errors with Report bug and Diagnose for unknown causes. See `docs/error-message-standards.md`.
 
 ## Workspace Setup
 
-`node scripts/workspace-start.mjs --session <stable-key> [repo…]` creates/resumes the workspace and requested component worktrees. Reuse the session key. Read `docs/workspace-start.md` for recovery and options.
+Startup is the `workspace-start` command above; reuse the session key. Recovery and options: `docs/workspace-start.md`.
 
 `bash setup.sh` is installation/explicit maintenance, not session startup. Shared-checkout commits are guarded; work from isolated branches. Leave shared leftover copies alone—workspace sync owns reconciliation. Details: `docs/workspace-workflows.md` → Workspace Setup.
 
@@ -87,15 +89,15 @@ Choose the route by request (read-only review, edit, UI feature, fix-executing a
 
 ### New Features & UI/UX Changes
 
-UI design precedes backend implementation. Read `.claude/rules/feature-flow.md` and `docs/active/design/2026-10-13-ui-design-guide.md` before proposing a new interface, **and open two or three existing app surfaces that do the same job as references; name them when showing the work**. **Explore what exists first; open with "here is how I understand this" for him to mark Holds / Fails. Scope and hard rules are asked in words; layout, the path between screens and how parts interact are his to decide on drawn designs (two to four per screen), never as words-only questions; everything else he could notice is listed for him to change, defaults and phone layout first; wording is edited last, on the real screens** (feature-flow → The order; What is asked, shown, listed). The whole piece of work is then shown as a **walkthrough deck, before building and again after** (`scripts/ui-review/templates/walkthrough.json`); the work is finished when every request he made is a row in the before-walkthrough and he has gone through the after-walkthrough and changed nothing. Decks, not galleries or prose substitutes: `preview` the built deck and read the contact sheet before he sees it, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself); re-serve an already-answered deck with `serve --no-build`. Kinds, fields and refusals: `.claude/rules/review-deck.md`, depth in `scripts/ui-review/deck/AUTHORING.md`, starting points in `scripts/ui-review/templates/`. Motion/drag/hover use operable live steps. Approved UI is what the backend is built to; reopening it requires a deck.
+UI design precedes backend implementation. Read `.claude/rules/feature-flow.md` and `docs/active/design/2026-10-13-ui-design-guide.md` before proposing a new interface, **and open two or three existing app surfaces that do the same job as references; name them when showing the work**. **Explore what exists first; open with "here is how I understand this" for him to mark Holds / Fails. Scope and hard rules are asked in words; layout, the path between screens and how parts interact are his to decide on drawn designs (two to four per screen), never as words-only questions; everything else he could notice is listed for him to change, defaults and phone layout first; wording is edited last, on the real screens** (feature-flow → The order; What is asked, shown, listed). All of it is **ONE growing deck per feature** (`templates/growing.json`; stages Understanding, Design, Before build, After build); finished when every request is a Before build row and he goes through After build changing nothing. Decks, not galleries or prose substitutes: `preview` the built deck and read the contact sheet before he sees it, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself); re-serve an already-answered deck with `serve --no-build`. Kinds, fields and refusals: `.claude/rules/review-deck.md`, depth in `scripts/ui-review/deck/AUTHORING.md`, starting points in `scripts/ui-review/templates/`. Motion/drag/hover use operable live steps. Approved UI is what the backend is built to; reopening it requires a deck.
 
 The checks menu on the before-walkthrough (Will run / Skip each, with why) is Destin's to steer: the code review, row-to-answer tracing, the fresh grader and the done gate (`review-cards.py walkthrough-check`) are ON unless he switches them off; the context-free UX tester is offered on design decks, off unless asked. A comment he leaves on a check row is passed to that checker as "also check this". Run the ones left on, show each result (each review finding its own row) with proof. Briefs: `scripts/ui-review/{ux-tester,code-reviewer}.md`; full route: `.claude/rules/feature-flow.md`. This overrides generic brainstorming chat-question habits for YouCoded features.
 
-**Small changes, features or bug fixes with clear direction** may skip the questions deck and the before-walkthrough; the after-walkthrough or a UI review deck is then the first thing Destin sees. Ask him before skipping to confirm that is what he wants.
+**Small changes with clear direction** may start the growing deck at Before build; name the route in your first message and go ahead.
 
 ### Asking Destin many questions at once
 
-Four or more questions go on a questions deck — a words-only review deck: copy `scripts/ui-review/templates/questions.json`, `preview` it and read the contact sheet, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself). Every question carries context-free Today / Problem / Proposal / Options with user-facing pros and cons, as fields the builder enforces; questions share one scrolling page unless a page marker starts a new one. Fewer than four or wording-only questions may stay in chat, except where feature-flow requires a deck. Fields, kinds and commands: `.claude/rules/review-deck.md` and `scripts/ui-review/deck/AUTHORING.md`.
+Four or more questions go on a deck: **a feature's go on its growing deck**; `templates/questions.json` only for a one-off set outside any feature. Ask few, never twice (review-deck.md). `preview` the deck and read the contact sheet, then `serve` it in the background and put the printed link in chat as the last line of your turn (it opens nothing itself). Every question carries context-free Today / Problem / Proposal / Options with user-facing pros and cons, as fields the builder enforces; questions share one scrolling page unless a page marker starts a new one. Fewer than four or wording-only questions may stay in chat, except where feature-flow requires a deck. Fields, kinds and commands: `.claude/rules/review-deck.md` and `scripts/ui-review/deck/AUTHORING.md`.
 
 ### UI Workbench
 
@@ -145,7 +147,7 @@ The latest `docs/audits/` report records unresolved residue; CI also runs mechan
 
 ## Where Knowledge Lives
 
-Prefer **a pinning test > an ast-grep rule > a WHY comment > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
+Prefer **a pinning test > a clearer name or type > a short comment the code needs > a path-scoped rule > an on-demand depth doc**. Do not grow the always-loaded core with incident narratives or task-specific recipes.
 
 | Knowledge | Home |
 |---|---|
@@ -161,14 +163,10 @@ When work merges, archive its lifecycle docs and close its card with `node scrip
 
 ## Subsystem References (read on demand — NOT auto-loaded)
 
-Native path-scoped rule injection exists and is separate from command hooks. In the inspected implementation it delivers rules after a tool step; **read relevant rules before the first edit**, rather than relying on that timing. A named skill, rule or hook is not proof it was loaded or executed in this session.
+Path rules arrive only after a tool step, so **read relevant rules before the first edit**. A named skill, rule or hook is not proof it was loaded or executed in this session.
 
 | Reference | Read when… |
 |---|---|
-| `docs/MAP.md` | locating subsystem code, rules, tests, screens or state |
 | `docs/workspace-workflows.md` | needing detailed development, shipping, verification or close-out recipes |
-| `docs/PITFALLS.md` | making non-trivial changes |
 | `docs/code-intelligence.md` | choosing search/verdict tools or adding ast-grep rules |
 | `docs/build-and-release.md` | building or releasing |
-| `docs/error-message-standards.md` | writing user-facing errors |
-| `docs/local-dev.md` | running a dev instance |

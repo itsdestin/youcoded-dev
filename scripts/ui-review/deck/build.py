@@ -115,6 +115,8 @@ def _option(o):
             # WHY: a written option may show a picture of itself (spec.py _validate_pictures).
             **({'picture': o['picture']} if o.get('picture') else {}),
             **({'caption': o['caption']} if o.get('caption') else {}),
+            # WHY: the small corner label of a picture (today / proposed / built).
+            **({'shows': o['shows']} if o.get('shows') else {}),
             # WHY (round 7): what the design reuses from the app, behind a small (i) on the option.
             **({'reuse': o['reuse']} if o.get('reuse') else {})}
 
@@ -179,7 +181,7 @@ def _words_step(spec, st):
         # Small choices the assistant made itself: one line and its reason each; page.js gives
         # every line its own pencil and comment box.
         d['kind'] = 'calls'
-        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'picture', 'before', 'before_name', 'picture_name', 'decided', 'result', 'trail', 'state', 'more', 'reuse') if c.get(k)} for c in st['calls']]
+        d['calls'] = [{k: c[k] for k in ('id', 'call', 'why', 'picture', 'before', 'before_name', 'picture_name', 'shows', 'before_shows', 'decided', 'result', 'trail', 'state', 'more', 'reuse', 'approved_before') if c.get(k)} for c in st['calls']]
         if st.get('numbered'):
             d['numbered'] = True   # a behind-the-scenes story: the rows are steps, in order
         if st.get('context'):
@@ -200,13 +202,15 @@ def _words_step(spec, st):
     elif st.get('options'):
         d['kind'] = 'decide'
         d['options'] = [_option(o) for o in st['options']]
+        if st.get('none'):
+            d['none'] = True   # a pick between pictures on a growing deck also offers "None of these" (deck/choices.py)
     elif is_question(st):
         # A question with nothing to pick between is answered Yes / No / Other, which is a
         # different answer row from both the decide and the statement — so it gets its own kind.
         d['kind'] = 'question'
     # The three parts of a question ride as their own keys; page.js draws one card each.
     # `picture`/`caption` ride with them: a file beside the spec, shown above the three cards.
-    for k in QUESTION_FIELDS + ('picture', 'caption', 'checked', 'trail', 'state', 'reuse'):
+    for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'checked', 'trail', 'state', 'reuse'):
         if st.get(k):
             d[k] = st[k]
     return d

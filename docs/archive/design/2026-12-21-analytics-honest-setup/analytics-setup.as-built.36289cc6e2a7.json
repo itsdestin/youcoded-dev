@@ -1,0 +1,585 @@
+{
+ "title": "Analytics page: honest setup numbers",
+ "key": "analytics-honest-setup",
+ "out": "analytics-setup.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "after",
+ "rounds_before": 0,
+ "not_the_app": "drawings of two cards on the owner-only Analytics page, with sample numbers",
+ "retired": {},
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "How the two cards look",
+   "intro": "Sample numbers. Pick one drawing per card.",
+   "stage": "design"
+  },
+  {
+   "id": "C-1",
+   "words": true,
+   "visual": true,
+   "surface": "Analytics page",
+   "path": "App tab → the Setup card",
+   "headline": "Which Setup card best shows where new people stop, system by system?",
+   "today": "Three bars (Opened, Finished setup, Sent a message) with percentages, all systems and all versions together.",
+   "checked": "Read the page's Setup card code on 2026-12-21.",
+   "problem": "Old versions under-recorded, systems are mixed together, and \"0%\" of 5 people looks like a crisis.",
+   "proposal": "Count from 1.3.6 on, split by system, show people instead of percentages, and warn when too few to judge.",
+   "options": [
+    {
+     "id": "table",
+     "label": "One table",
+     "recommended": true,
+     "picture": "pictures/setup-table.png",
+     "summary": "One row per system and one column per step, with a total row.",
+     "pros": [
+      "Every number visible at once.",
+      "Easy to follow one system across the steps."
+     ],
+     "cons": [
+      "Lots of zeros while numbers are small."
+     ]
+    },
+    {
+     "id": "bars",
+     "label": "Bars with systems",
+     "picture": "pictures/setup-bars.png",
+     "summary": "Today's three bars, reading \"2 of 5\", with the systems under each bar.",
+     "pros": [
+      "Closest to today.",
+      "The drop-off is visible at a glance."
+     ],
+     "cons": [
+      "Harder to follow one system across the three steps."
+     ]
+    },
+    {
+     "id": "minis",
+     "label": "A box per system",
+     "picture": "pictures/setup-minis.png",
+     "summary": "One small box per system, with a line for all systems together.",
+     "pros": [
+      "Each system stands alone."
+     ],
+     "cons": [
+      "The total is a sentence, so it is easy to miss.",
+      "Cramped on a narrow window."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "C-2",
+   "words": true,
+   "visual": true,
+   "surface": "Analytics page",
+   "path": "App tab → Long-term → the card with Day 1 / Day 7 / Day 14 / Day 30",
+   "headline": "Which card should show who came back after their first day?",
+   "today": "A week-by-week table of percentages for Day 1, 7, 14 and 30, counting every version.",
+   "checked": "Read the page's retention card code on 2026-12-21.",
+   "problem": "With 2 to 5 new people a week, one person moves a cell by 20 to 50 points, and updaters are mixed in.",
+   "proposal": "Count only people who started on 1.3.6 or later, as \"2 of 5\", with \"too soon\" where a week hasn't passed.",
+   "options": [
+    {
+     "id": "table",
+     "label": "Week by week",
+     "picture": "pictures/back-table.png",
+     "summary": "Today's table in people, with Next day and After a week only.",
+     "pros": [
+      "Shows whether a week did better or worse."
+     ],
+     "cons": [
+      "Each row is tiny, so rows are hard to compare."
+     ]
+    },
+    {
+     "id": "rows",
+     "label": "One summary",
+     "recommended": true,
+     "picture": "pictures/back-rows.png",
+     "summary": "All new people together: came back next day, after a week, and how many are too new to tell.",
+     "pros": [
+      "Pools the small weeks, so the numbers mean more.",
+      "Matches the Setup card's look."
+     ],
+     "cons": [
+      "Hides week-to-week changes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-2",
+   "page": "What you asked for",
+   "intro": "One row per thing you asked for, in your own words.",
+   "stage": "before"
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What you asked for, and what you'll get",
+   "calls": [
+    {
+     "id": "only136",
+     "call": "Setup and came-back numbers count only apps from 1.3.6 on.",
+     "why": "Older versions under-recorded setup, so they drop out of both cards.",
+     "decided": "idc about 1.34 or 1.3.5 issues. only 1.3.6+"
+    },
+    {
+     "id": "bysystem",
+     "call": "Setup is split into Windows, Mac, Linux and Android.",
+     "why": "As the table you picked, with a total row.",
+     "decided": "okay with 1/2/4/5/6/7/8/9/10"
+    },
+    {
+     "id": "people",
+     "call": "People instead of percentages while numbers are small, with a too-few warning.",
+     "why": "On both cards and on the New devices tile's change line.",
+     "decided": "okay with 1/2/4/5/6/7/8/9/10"
+    },
+    {
+     "id": "cameback",
+     "call": "Who came back the next day and after a week.",
+     "why": "As the one summary you picked, counting only people who started on 1.3.6 or later.",
+     "decided": "okay with 1/2/4/5/6/7/8/9/10"
+    }
+   ]
+  },
+  {
+   "id": "P-3",
+   "page": "Screens that change",
+   "intro": "The two cards as you picked them, sample numbers.",
+   "stage": "before"
+  },
+  {
+   "id": "W-2",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Screens that change",
+   "calls": [
+    {
+     "id": "setup",
+     "call": "The Setup card",
+     "why": "Becomes the table by system.",
+     "visual": true,
+     "picture": "pictures/setup-table.png"
+    },
+    {
+     "id": "back",
+     "call": "The Day 1 / 7 / 14 / 30 card",
+     "why": "Becomes the one summary of who came back.",
+     "visual": true,
+     "picture": "pictures/back-rows.png"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "P-4",
+   "page": "Behind the scenes",
+   "intro": "What happens that has no screen, in order.",
+   "stage": "before"
+  },
+  {
+   "id": "W-3",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What happens, in order",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "The server update goes live first.",
+     "why": "It's built and tested. The page needs it for the new numbers, so it lands before the page changes."
+    },
+    {
+     "id": "s2",
+     "call": "I back up the Analytics page, then edit it.",
+     "why": "The page has no change history of its own, so the backup is the only way back."
+    },
+    {
+     "id": "s3",
+     "call": "If the server answers the old way, the cards say the update isn't live yet.",
+     "why": "Instead of showing wrong numbers."
+    },
+    {
+     "id": "s4",
+     "call": "Nothing changes in the app or for anyone using it.",
+     "why": "This is your owner-only page and the server's counting reports. Nothing new is collected."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-5",
+   "page": "Choices I made",
+   "intro": "Things you could notice that I decided. Tick to keep, pencil to change.",
+   "stage": "before"
+  },
+  {
+   "id": "W-4",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Choices I made",
+   "calls": [
+    {
+     "id": "fixed",
+     "call": "1.3.6 is built in, not a setting.",
+     "why": "One less control. When a later release fixes counting again, I move the floor."
+    },
+    {
+     "id": "overview",
+     "call": "The Overview tab's setup numbers also count from 1.3.6 on.",
+     "why": "So the two tabs never disagree."
+    },
+    {
+     "id": "range",
+     "call": "Setup follows the page's 7 / 30 / 90-day range; came-back always covers the last 6 weeks.",
+     "why": "Same as today: came-back sits under Long-term, which ignores the range."
+    },
+    {
+     "id": "threshold",
+     "call": "The too-few warning shows under 20 people.",
+     "why": "Below that, one person moves a share by 5 points or more."
+    },
+    {
+     "id": "zeros",
+     "call": "All four systems always show, even at zero.",
+     "why": "A system with no one is itself worth seeing."
+    },
+    {
+     "id": "filter",
+     "call": "The System filter still narrows the Setup card; the Version filter does not.",
+     "why": "The card already picks its versions, so a second version choice would conflict."
+    },
+    {
+     "id": "fails",
+     "call": "The failed-at line stays under the table, with plain names for every failure.",
+     "why": "Today only four of the eleven failure words have plain names."
+    },
+    {
+     "id": "tile",
+     "call": "The New devices tile shows \"+4 vs the range before\" instead of \"↑ 133%\" under 20 people.",
+     "why": "Same rule as the cards."
+    },
+    {
+     "id": "narrow",
+     "call": "In a narrow window the table scrolls sideways.",
+     "why": "Like the current Day 1 / 7 / 14 / 30 table."
+    },
+    {
+     "id": "lapsed",
+     "call": "The churned list under the old table stays, counting every version.",
+     "why": "It answers a different question: who stopped."
+    }
+   ]
+  },
+  {
+   "id": "P-6",
+   "page": "Checks",
+   "intro": "Checks I suggest. Switch any off.",
+   "stage": "before"
+  },
+  {
+   "id": "W-5",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Checks I'll run",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer reads the change.",
+     "result": "run",
+     "check": "code-review",
+     "more": {
+      "does": "A reviewer who hasn't seen this chat reads the server and page changes.",
+      "returns": "Pass, fail or unclear, and a plain list of findings.",
+      "why": "The page talks to live counting; a mistake would mislead you quietly."
+     },
+     "why": "The page talks to live counting"
+    },
+    {
+     "id": "trace",
+     "call": "Every row here traced to what was built.",
+     "result": "run",
+     "more": {
+      "does": "Checks each of your requests against the finished work.",
+      "returns": "A row per request, built or not.",
+      "why": "So nothing you asked for is dropped."
+     },
+     "why": "So nothing you asked for is dropped."
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compares the result to your picks.",
+     "result": "run",
+     "more": {
+      "does": "Looks at the finished cards beside the drawings you picked.",
+      "returns": "Pass or a list of differences.",
+      "why": "The drawings used made-up numbers; the real ones may lay out differently."
+     },
+     "why": "The drawings used made-up numbers"
+    },
+    {
+     "id": "live",
+     "call": "The real page, with real numbers, photographed after the server is live.",
+     "result": "run",
+     "more": {
+      "does": "Loads the edited page against the live server with your sign-in, read only.",
+      "returns": "Pictures of both cards for the after-build walkthrough.",
+      "why": "Only real numbers show whether the layout holds."
+     },
+     "why": "Only real numbers show whether the layout holds."
+    },
+    {
+     "id": "gate",
+     "call": "The done gate.",
+     "result": "run",
+     "more": {
+      "does": "Confirms every request has an after-build row and every check a result.",
+      "returns": "Pass or what is missing.",
+      "why": "The standard finish line."
+     },
+     "why": "The standard finish line."
+    },
+    {
+     "id": "ux",
+     "call": "A context-free user tries the page.",
+     "result": "skip",
+     "more": {
+      "does": "Someone with no background uses the page and reports confusion.",
+      "returns": "A list of stumbles.",
+      "why": "Skipped: you're the only person who uses this page."
+     },
+     "why": "You're the only person who uses this page."
+    }
+   ]
+  },
+  {
+   "id": "P-7",
+   "page": "What you got",
+   "intro": "Each thing you asked for, as built, with real numbers from today.",
+   "stage": "after"
+  },
+  {
+   "id": "A-1",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What you asked for, and what you got",
+   "calls": [
+    {
+     "id": "only136",
+     "from": "W-1/only136",
+     "call": "Setup and came-back count only apps from 1.3.6 on.",
+     "why": "Both cards say so in a line under the title."
+    },
+    {
+     "id": "bysystem",
+     "from": "W-1/bysystem",
+     "call": "Setup is split into Windows, Mac, Linux and Android.",
+     "why": "Today: Windows 2 of 2 finished, Android 1 of 3, Linux 0 of 1. No one has sent a message yet.",
+     "visual": true,
+     "picture": "pictures/after-setup.png"
+    },
+    {
+     "id": "people",
+     "from": "W-1/people",
+     "call": "People instead of percentages, with a too-few warning.",
+     "why": "Both cards, plus the New devices tiles: \"+2 vs the 30 days before\"."
+    },
+    {
+     "id": "cameback",
+     "from": "W-1/cameback",
+     "call": "Who came back the next day and after a week.",
+     "why": "Today: 1 of 5 came back the next day; after a week is still too soon.",
+     "visual": true,
+     "picture": "pictures/after-back.png"
+    }
+   ]
+  },
+  {
+   "id": "P-8",
+   "page": "Behind the scenes",
+   "intro": "What happened that has no screen.",
+   "stage": "after"
+  },
+  {
+   "id": "A-3",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What happened, in order",
+   "calls": [
+    {
+     "id": "s1",
+     "from": "W-3/s1",
+     "call": "The server update is live.",
+     "why": "Merged and deployed; every new question it answers was tried against real data."
+    },
+    {
+     "id": "s2",
+     "from": "W-3/s2",
+     "call": "The page was backed up, then edited.",
+     "why": "Before and after copies sit in the Pages backups folder."
+    },
+    {
+     "id": "s3",
+     "from": "W-3/s3",
+     "call": "An older server makes the cards say the update isn't live.",
+     "why": "Tried with an old-style answer."
+    },
+    {
+     "id": "s4",
+     "from": "W-3/s4",
+     "call": "Nothing changed in the app or what it collects.",
+     "why": "Only your page and the server's reports changed."
+    }
+   ],
+   "numbered": true
+  },
+  {
+   "id": "P-9",
+   "page": "Building and checks",
+   "intro": "What I adjusted, what review found, and what each check showed.",
+   "stage": "after"
+  },
+  {
+   "id": "A-7",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "Both cards built as you picked them.",
+     "why": "Table by system; one summary of who came back.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "\"Came back after a week\" reads \"too soon\" when nobody is old enough yet.",
+     "why": "\"0 of 0\" read like a result. It is the case today.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "The tile line says \"vs the 30 days before\", not \"vs the range before\".",
+     "why": "Naming the actual days is clearer.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b4",
+     "call": "Who came back keeps its old top line, the share seen in the last 14 days.",
+     "why": "It sits with the churn list you kept and counts every version; the version line sets the new rows apart.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b5",
+     "call": "The one-day panel's setup list still counts every version.",
+     "why": "That panel answers for one past day across all versions; changing it was outside this plan.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b6",
+     "call": "Long row names wrap in a narrow window.",
+     "why": "\"Came back after a week\" was cut off at phone width.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "A-8",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "An empty version list could have matched old rows with no version.",
+     "why": "Fixed on the server before it went live."
+    },
+    {
+     "id": "f2",
+     "call": "A failed Setup request could make Who came back wrongly say the server wasn't updated.",
+     "why": "Fixed: only a real old-style answer shows that message."
+    },
+    {
+     "id": "f3",
+     "call": "Both cards had lost the \"From app version 1.3.6 on\" line from your drawings.",
+     "why": "Fixed; found by the grader."
+    },
+    {
+     "id": "f4",
+     "call": "Unused leftover styling from the old table.",
+     "why": "Removed."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "A-5",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Checks, and what they showed",
+   "calls": [
+    {
+     "id": "review",
+     "call": "A fresh reviewer read the server and page changes.",
+     "why": "No bugs; the real points are fixed above.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "trace",
+     "call": "Every request traced to what was built.",
+     "why": "All four requests and every choice have a row here.",
+     "result": "pass"
+    },
+    {
+     "id": "grader",
+     "call": "A fresh grader compared the cards to your picks.",
+     "why": "The missing version line was its real finding, now fixed; the rest are the adjustments listed.",
+     "result": "pass"
+    },
+    {
+     "id": "live",
+     "call": "The page photographed with today's real numbers.",
+     "why": "The two pictures on the first page, wide and at phone width.",
+     "result": "pass"
+    },
+    {
+     "id": "gate",
+     "call": "The done gate.",
+     "why": "Runs when you submit this round.",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "A-6",
+   "words": true,
+   "surface": "Analytics page",
+   "path": "App tab",
+   "headline": "Left for you to try",
+   "calls": [
+    {
+     "id": "v1",
+     "call": "Open the Analytics page in your app and look at the App tab.",
+     "why": "I can't open your running app; it reloaded the page by itself.",
+     "result": "todo"
+    }
+   ]
+  }
+ ]
+}

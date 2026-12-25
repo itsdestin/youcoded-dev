@@ -13,6 +13,10 @@ import { dirname, extname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CHROME_FLAGS } from '../ui-review/cdp-helpers.mjs';
 import { tryAcquireLock } from '../lib/lock.mjs';
+import { yieldToUser } from '../lib/background-priority.mjs';
+
+// Screenshot runs, click paths and explore sessions are background work: they step aside for the owner's apps (WHY in the module).
+yieldToUser();
 
 // SHOOT_SCALE=1.5 photographs at a screen's pixel density instead of 1×. WHY: Destin's
 // laptop runs at 1.5×, where half-pixel offsets show that a 1× picture rounds away — a tag

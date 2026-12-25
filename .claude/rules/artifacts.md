@@ -35,7 +35,7 @@ verify:
   - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/missing-artifacts-cache.test.tsx
   - path: youcoded/desktop/src/renderer/hooks/useMissingArtifacts.ts
-    contains: "NEVER cleared before"
+    contains: "never cleared before"
   - test: youcoded/desktop/tests/deliverable-auto-open.test.ts
   - test: youcoded/desktop/tests/deliverables-card.test.tsx
   - path: youcoded/desktop/src/renderer/state/deliverable-auto-open.ts

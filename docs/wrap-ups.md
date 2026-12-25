@@ -1704,3 +1704,37 @@ recurred — the repetition is the data.
 - The marketplace Worker's local tests could not start their pool at load ~270 (ECONNRESET) → dropped: environment; GitHub runs them on the PR.
 - Destin: "only fix things users would actually experience as broken atp; apple review and polish later" → recorded: card #89 progress.
 - deleted/merged: the session's three scratch fixer branches (never pushed); 35 old run logs holding the test phone's ID, and the plain variable that leaked it.
+
+## 2026-12-21 — iPhone after-merge follow-ups (#372: youcoded#866, #867, youcoded-dev#439, #440)
+- I merged youcoded-dev#439 with "Anchors and invariants" red: my `gh pr checks --watch` wrapper printed the results only after I had already decided to merge from a partial read → applied: none mechanical yet; same lesson as 12-19 (read the proof before acting). Fixed in #440 (an always-loaded rule was 27 words over its frozen size). [~10 min]
+- Destin's approved website popup sat unmerged on its own branch for a week; it was found only by searching the TestFlight link → applied: merged as #867; the card now names every leftover, so nothing approved hides on a branch.
+- Leftover card-#89 docs in docs/active pointed at a closed card → applied: shipped ones archived, the rest repointed to #372 and #64.
+- CodeQL flagged a token sent by substring host match in the new source-bundle script → applied: exact-host check.
+- Analytics test flake (a heartbeat overwrote the held milestone's release) → applied: test fix in #866.
+- deleted/merged: the dead `session/89-iphone-app` signing policy; three session branches and five worktrees.
+
+## 2026-12-22 — whole-codebase cleanup, merged (session/codebase-slimdown: youcoded#886, wecoded-marketplace#146, youcoded-dev#451)
+- Destin found a regression by hand after the final checks passed: a chat window dragged back into another froze and could not be closed → applied: fixed in #886; an independent whole-branch review for user-flow and speed regressions then found more. That review belongs BEFORE he is given the test copy.
+- The Mac and Windows test runs found faults Linux never shows (test folder path too long, a wait too short), and only at the end → applied: fixed in #886. Run the all-systems dispatch early on a big branch.
+- Three attempts to undo a cut-off sync each risked losing typed text → card: #384, with the facts in its spec.
+- `cards.mjs pause <id>` with no `--reason` silently un-pauses; it un-paused #60 → dropped: documented in its usage text; restored the reason.
+- I called the work closed out with this entry unwritten and one outdated doc bullet left; Destin's "anything we still need to clean up?" found both → applied: both done here. Write this entry before saying "closed out".
+- Apple signing keys sat untracked in the brain folder with nothing blocking a commit → applied: moved out, key files ignored there.
+- deleted/merged: code-shape rules 190 to 163, the knip baseline and its script, the usePtyRawBytes bullet in chat-reducer.md, the test copy's 2.2 GB.
+
+## 2026-12-24 — our own llama.cpp engine: speed work, app trial, freeze (#338, #389; youcoded#897 merged, #898 draft)
+- RECURRED (2026-08-16): two local models together used up memory and closed the app; August's fix was better numbers and a dismissible warning, and only the new-chat form runs that check → card: #389, which now asks for a gate and a watcher in code; facts in `docs/active/investigations/2026-12-24-local-model-memory-freeze.md`.
+- The low-memory warning says an older model will be unloaded; nothing does that when two are loaded → in #389.
+- I told Destin my background test was using the graphics chip during the freeze; the kernel's process list showed it was still waiting for the lock → corrected in chat. Same lesson as 12-19: read the proof before telling him.
+- First speed runs of the two engines, taken one after another at whatever speed the laptop chose, disagreed by 2.5 times → applied: alternating runs at a fixed clock (`fair.sh` in the engine lab).
+- A fresh workspace's first test copy re-downloads the Office add-on and Electron although other workspaces hold the same versions; two failed launches → card: #390. [about 5 min]
+- `cards.mjs stage` refuses #338 because it overlaps #388 and #389 → dropped: the tool is right that the three touch; its progress note carries the state.
+- deleted/merged: 13 lab copies of llama.cpp, our row-list change (an upstream one is faster).
+
+## 2026-12-25 — a 38-second resume that froze the app (session/resume-freeze: youcoded#899, merged into session/polish-campaign)
+- Destin's "some of this may already be underway" was right: the freeze fix I was about to ask him to approve had been built four days earlier under #377, on the Mesh branch → dropped: `cards.mjs index` was searched for "freez|slow|stall" and #377's title says "pauses". Search the symptom's cause (git, spawn) too, before a deck asks him to decide.
+- My first Stop fix had a test that passed without the fix (the write was refused for another reason), found only by removing the fix and rerunning → applied: every new Stop test in #899 was shown red first.
+- Two review rounds each found a Stop fault: one mine, one already there (a queued edit ran after Stop) → applied: fixed in #899; the last narrow gap → card: #393.
+- RECURRED (2026-12-24): the final check failed twice because a fresh install has no Electron and the Office editor start gives up at 30 s while it downloads; I blamed the add-on download first and told Destin so, then corrected it → card: #390. [about 40 min]
+- A workspace started from master and then moved onto an unmerged app branch keeps old packages: `fill-missing-deps.mjs` said "nothing missing" with vite a major version behind; `--fresh` fixed it → dropped: the flag exists and works. [about 10 min]
+- deleted/merged: the depth-limited search of a chat's whole folder.

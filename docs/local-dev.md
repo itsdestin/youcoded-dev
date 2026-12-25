@@ -121,6 +121,10 @@ themes), `~/.youcoded` (native chats, providers), `~/YouCoded` (the synced folde
 - **GitHub is OFF unless `--with github`**: with it the test copy can publish themes and open pull requests as Destin
   (it did, unasked, on 2026-10-01). Off, the app's GitHub calls fail with a 401 (a decoy token).
 - **Never lent**: bank connections, page connections, the marketplace sign-in, Google.
+- **Antigravity cannot be kept out.** Its one sign-in per computer lives in the system keychain, which the private home does
+  not hide: an Antigravity chat in a test copy runs on the owner's real account and limit. The test copy refuses to sign it in
+  or out unless launched with `--with antigravity`, which changes the real sign-in. Real `agy` runs must never create the real
+  `~/.gemini` (`youcoded/docs/antigravity.md`).
 - Switching a sign-in off on a reused home removes what an earlier launch lent; a key or sign-in the tester added
   inside the test copy stays.
 - **A caller that sets its own throwaway `HOME`** (a smoke, the perf lab) is left as before: nothing is lent and GitHub

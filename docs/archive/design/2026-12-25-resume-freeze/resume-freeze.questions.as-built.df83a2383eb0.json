@@ -1,0 +1,81 @@
+{
+ "title": "The 38-second chat: what happened, and how to fix it",
+ "key": "resume-freeze-questions",
+ "one_off": "A bug fix for a slow chat and a frozen window; it belongs to no feature.",
+ "out": "resume-freeze.questions.html",
+ "themes": ["midnight", "light"],
+ "steps": [
+  {"id": "P-1", "page": "What happened", "intro": "Background only, nothing to answer here. Two separate problems landed back to back."},
+  {"id": "B-1", "words": true, "context": true, "surface": "Resuming a chat", "path": "Resume, then \"Sandisk portable SSD not connecting\"",
+   "headline": "Your 38 seconds, step by step",
+   "calls": [
+    {"id": "t1", "call": "1:25:03: you resume the chat. Its tab opens within a second.", "why": "The chat itself is small. Reading it was never the slow part."},
+    {"id": "t2", "call": "About 1:25:04 to 1:25:31: the chat sits there, not loaded.", "why": "The app was looking through your home folder for instruction files. It was mostly waiting, probably on Google Drive. The rest of the app still worked."},
+    {"id": "t3", "call": "About 1:25:31 to 1:25:40: the whole app freezes.", "why": "Background sync started a small helper program, and the app could do nothing else until it had started. That took 8.9 seconds. This is recorded, not a guess."},
+    {"id": "t4", "call": "1:25:41: the chat loads.", "why": "The first problem slows one chat. The second can freeze everything, at any time, whether or not you are resuming."}
+   ]},
+  {"id": "B-2", "words": true, "context": true, "surface": "Background", "path": "How these parts work",
+   "headline": "The pieces involved, in plain words",
+   "calls": [
+    {"id": "g1", "call": "Instruction files: notes that tell the assistant how to behave in a folder.", "why": "They are named CLAUDE.md or AGENTS.md. A big project can have several, such as one for the website folder and another for the phone app folder."},
+    {"id": "g2", "call": "A chat's folder: where the assistant starts from.", "why": "This chat started in your home folder, which holds every project you have, plus two Google Drives that look like folders but live on the internet."},
+    {"id": "g3", "call": "Sync: what keeps your chats and projects matched across your computers.", "why": "It relies on a separate free program called git, and starts it briefly many times. Sync checks at least every two minutes, and also after files change."},
+    {"id": "g4", "call": "The app's main process: the one worker behind every window.", "why": "It does one thing at a time. If it gets stuck for nine seconds, every chat, button and window is stuck for nine seconds."}
+   ]},
+
+  {"id": "P-2", "page": "Decision 1: finding instruction files", "intro": "This is the part you called dumb. For a chat in your home folder, it is."},
+  {"id": "Q-1", "words": true, "surface": "Opening a chat", "path": "Any new or resumed chat that runs on YouCoded's own assistant",
+   "headline": "When should the assistant look for a folder's instruction files?",
+   "today": "Before a chat opens, the app searches every folder inside the chat's folder, four levels deep, and remembers each instruction file. The assistant is shown one only when it works in that folder. The search repeats for every new chat, resumed chat and helper the assistant starts.",
+   "checked": "Read in the newest code on December 25, 2026. The search was timed on this computer the same day.",
+   "problem": "It was built for a single project, where it takes a moment. A home folder is hundreds of folders, and Drive folders must be listed over the internet. Listing yours fresh took about 17 seconds; once remembered, your whole home folder took 0.8. Most of what it finds is never used.",
+   "proposal": "Change when the app looks. Claude Code, which this copies, already waits until it works in a folder before loading that folder's instructions. Its public guide says so.",
+   "options": [
+    {"id": "on-touch", "label": "Look when needed", "recommended": true,
+     "summary": "No search at the start. When the assistant opens a file, the app checks just that file's folder and the ones above it.",
+     "pros": ["Removes the wait instead of hiding it, however big the folder.", "Finds more: files deeper than four levels, and ones added while the chat is open.", "Drive instructions still work, and cost time only if you use Drive."],
+     "cons": ["Changes how instructions reach the assistant. A mistake could mean one is silently missed, so it needs careful tests.", "The first file opened in a slow Drive folder takes slightly longer."]},
+    {"id": "limits", "label": "Search, with limits",
+     "summary": "Keep the search, but skip internet drives and give up after about two seconds.",
+     "pros": ["The smallest change.", "Normal projects behave exactly as they do now."],
+     "cons": ["Instructions kept in Drive are ignored.", "When time runs out, some instructions are missed, and which ones could vary from chat to chat."]},
+    {"id": "behind", "label": "Search in the background",
+     "summary": "Open the chat straight away and let the same search finish behind it.",
+     "pros": ["The chat opens quickly.", "Everything found today is still found, eventually."],
+     "cons": ["If you send a message early, the assistant may start work before it has seen the instructions.", "Still does all the wasted searching."]}
+   ]},
+
+  {"id": "P-3", "page": "Decision 2: the freeze", "intro": "The more serious one, because it stops the whole app and can happen at any time."},
+  {"id": "Q-2", "words": true, "surface": "The whole app", "path": "Any time sync runs in the background",
+   "headline": "How should we stop a slow helper program from freezing the app?",
+   "today": "The app's main process starts sync's helper program itself. It does not wait for the helper to finish, but it must wait for it to start. That is normally too quick to notice.",
+   "checked": "Read in version 1.3.6 (yours) and the newest code, and seen in the app's own freeze recording, on December 25, 2026.",
+   "problem": "This start took 8.9 seconds. I don't know why. Your computer was busy running tests, and your SanDisk had just reconnected. The app has recorded five freezes over five seconds since December 22. This is the only one I can pin on starting a program; the others need their own look.",
+   "proposal": "Have something other than the main process do the starting. A slow start would then delay sync, not you.",
+   "options": [
+    {"id": "sync-first", "label": "Move sync's first", "recommended": true,
+     "summary": "A background worker starts sync's helper programs. Everything else stays as it is for now.",
+     "pros": ["Fixes the proven case, whatever made the start slow.", "Small enough to test properly, and the same worker can take on more later."],
+     "cons": ["Sync handles your real files, so it needs thorough testing first.", "Other parts of the app that start programs could still cause a freeze."]},
+    {"id": "all", "label": "Move everything",
+     "summary": "Every program the app starts goes through the background worker.",
+     "pros": ["Closes off this whole type of freeze at once."],
+     "cons": ["Touches many parts of the app, including terminals and the assistant's commands, so far more could break.", "Takes longer to reach you."]},
+    {"id": "cause-first", "label": "Find the cause first",
+     "summary": "Change nothing yet. Record more detail and wait for it to happen again.",
+     "pros": ["No risk to sync.", "Might reveal a problem with this computer rather than the app."],
+     "cons": ["You keep getting the freezes in the meantime.", "Even with the cause known, the app should not freeze because one program starts slowly."]}
+   ]},
+
+  {"id": "P-4", "page": "What you would notice", "intro": "If you pick the two recommended answers. Tick what is fine, or use the pencil to change it."},
+  {"id": "L-1", "words": true, "surface": "After the fix", "path": "Opening chats, and sync",
+   "headline": "What changes for you, and what does not",
+   "calls": [
+    {"id": "n1", "call": "Chats in your home folder should open about as fast as chats in a small project.", "why": "I would time both before and after, with Drive's listings not yet remembered, and show you the numbers."},
+    {"id": "n2", "call": "An instruction file you add during a chat starts working in that chat.", "why": "Today it is ignored until you reopen the chat. This is a side effect of looking when needed."},
+    {"id": "n3", "call": "Sync looks and works the same. On a bad moment it finishes later.", "why": "The delay moves out of your way; it does not disappear. Sync's files and settings are not changed."},
+    {"id": "n4", "call": "Nothing on screen changes: no new buttons, settings or messages.", "why": "Both fixes are behind the scenes."},
+    {"id": "n5", "call": "The two fixes are built and tested separately, the chat one first.", "why": "It is smaller and safer, and it does not have to wait for the sync one."}
+   ]}
+ ]
+}

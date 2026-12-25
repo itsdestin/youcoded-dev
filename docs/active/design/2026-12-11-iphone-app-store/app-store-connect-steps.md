@@ -1,7 +1,7 @@
 ---
 status: draft
 date: 2026-12-13
-card: 89
+card: 372
 ---
 
 # Sending the iPhone app to Apple: your steps in App Store Connect

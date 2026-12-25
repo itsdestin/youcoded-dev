@@ -86,7 +86,7 @@ APP_SCENARIOS = ('default', 'empty', 'no-providers', 'refused', 'stress', 'site'
                  # strip, four conversations to offer back. The screen exists in
                  # no other scenario.
                  'welcome-back')
-APP_VIEWS = ('tools', 'compare', 'assistant-final', 'attachments', 'session-pills')
+APP_VIEWS = ('tools', 'compare')
 # A whole screen of the app at the registry's 360px would render its narrow phone layout, which
 # is not what "show me the real screen" means. Panes wrap, so a wide one costs nothing.
 APP_PANE_WIDTH = 900

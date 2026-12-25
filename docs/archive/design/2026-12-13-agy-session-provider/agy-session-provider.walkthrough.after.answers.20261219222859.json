@@ -1,0 +1,361 @@
+{
+ "deck": "agy-session-provider-walkthrough-after",
+ "started": "2026-12-19T22:21:22.515Z",
+ "submitted": "2026-12-19T22:28:59Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "name": true,
+    "modes": true,
+    "skills": true,
+    "apikey": true,
+    "midreply": true,
+    "android": true,
+    "testing": true,
+    "always": true,
+    "plugin": true,
+    "reuse": true,
+    "goal": true,
+    "signin": true,
+    "notice": true,
+    "sync": true
+   },
+   "t": 1797718964578,
+   "v": "yes",
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "W-2a": {
+   "ok": {
+    "g-plan": true,
+    "g-signing": true,
+    "g-about": true,
+    "g-waiting": true,
+    "g-failed": true,
+    "g-signout": true,
+    "g-notice": true,
+    "g-notice-np": true,
+    "g-cloud": true,
+    "g-missing-s": true,
+    "g-chat-install": true,
+    "g-plugin": true,
+    "g-old": true
+   },
+   "t": 1797719104231,
+   "marks": [
+    {
+     "pic": "row g-missing",
+     "x": 32.4,
+     "y": 73.2,
+     "w": 37.8,
+     "h": 23.5,
+     "text": "still no. it should just show \"log in with google antigravity\". claude does the same thing and we install after a user clicks \"log in with\" on some platforms."
+    }
+   ],
+   "v": "other",
+   "seconds": 35,
+   "theme": "youcoded"
+  },
+  "W-2b": {
+   "ok": {
+    "c-auto": true,
+    "c-autowarn": true,
+    "c-plan": true,
+    "c-approve": true,
+    "c-choices": true,
+    "c-edit": true,
+    "c-multi": true,
+    "c-new": true,
+    "c-question": true,
+    "c-tasks": true,
+    "c-sub-work": true,
+    "c-sub-ask": true,
+    "c-sub-done": true,
+    "c-sub-no": true,
+    "c-sub-noplug": true,
+    "c-search": true,
+    "c-usage": true,
+    "c-context": true,
+    "c-compact": true,
+    "c-clear": true,
+    "c-stop": true,
+    "c-crash": true,
+    "c-page": true,
+    "c-page-form": true,
+    "c-theme": true,
+    "c-auto-next": true,
+    "c-read": true,
+    "c-shared": true,
+    "c-ask": true
+   },
+   "t": 1797719104231,
+   "v": "yes",
+   "seconds": 35,
+   "theme": "youcoded"
+  },
+  "W-3a": {
+   "ok": {
+    "s-launch": true,
+    "s-settings-check": true,
+    "s-setup": true,
+    "s-stats": true,
+    "s-plugin": true,
+    "s-process": true,
+    "s-tools": true,
+    "s-env": true,
+    "s-answer": true,
+    "s-usage": true,
+    "s-restart": true,
+    "s-no-repeat": true,
+    "s-folder": true,
+    "s-logs": true,
+    "s-install": true,
+    "s-old": true,
+    "s-store": true
+   },
+   "t": 1797719149947,
+   "changes": {
+    "s-phone": "tf you talking about bro? where is my context?"
+   },
+   "v": "other",
+   "seconds": 15,
+   "theme": "youcoded"
+  },
+  "W-7": {
+   "ok": {
+    "b-plugin": true,
+    "b-sync": true,
+    "b-stop": true,
+    "b-plan": true,
+    "b-notice": true,
+    "b-version": true,
+    "b-windows": true,
+    "b-modes": true,
+    "b-oldhelp": true,
+    "b-oldinfo": true,
+    "b-noticefirst": true,
+    "b-asked": true
+   },
+   "t": 1797719338623,
+   "changes": {
+    "b-linux": "no bruh. fix this and test it. it cant possibly be this complicated, we have github runners and vms for exactly this purpose. this should be as seamless/native as claude code installation on all platforms"
+   },
+   "v": "other",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-8": {
+   "ok": {
+    "f-sync": true,
+    "f-stop": true,
+    "f-folder": true,
+    "f-logs": true,
+    "f-moved": true,
+    "f-parts": true,
+    "f-earlier": true,
+    "f-left-name": true,
+    "f-left-code": true,
+    "f-left-stop": true,
+    "f-timeout": true,
+    "f-stuck": true,
+    "f-winwords": true
+   },
+   "t": 1797719338623,
+   "v": "yes",
+   "seconds": 24,
+   "theme": "youcoded"
+  },
+  "W-9": {
+   "ok": {
+    "r-plugin": true,
+    "r-remove": true,
+    "r-confidential": true,
+    "r-about": true,
+    "r-large": true,
+    "r-words": true,
+    "r-order": true,
+    "r-phone": true,
+    "r-sync": true
+   },
+   "t": 1797718964578,
+   "v": "yes",
+   "seconds": 41,
+   "theme": "youcoded"
+  },
+  "Q-command-open": {
+   "v": "pick",
+   "pick": "agy",
+   "t": 1797719243955,
+   "seconds": 7,
+   "theme": "youcoded"
+  },
+  "Q-auto-note": {
+   "v": "pick",
+   "pick": "show",
+   "t": 1797719243955,
+   "seconds": 7,
+   "theme": "youcoded"
+  },
+  "W-10": {
+   "ok": {
+    "pub-privacy": true,
+    "pub-terms": true,
+    "pub-security": true,
+    "pub-readme": true
+   },
+   "t": 1797719243955,
+   "v": "other",
+   "marks": [
+    {
+     "pic": "row pub-home",
+     "x": 67.2,
+     "y": 31.9,
+     "w": 29.9,
+     "h": 19.7,
+     "text": "remove this"
+    }
+   ],
+   "seconds": 7,
+   "theme": "youcoded"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 24,
+   "theme": "youcoded",
+   "t": 1797719338623
+  },
+  "W-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 24,
+   "theme": "youcoded",
+   "t": 1797719338623
+  }
+ },
+ "built": {
+  "at": "2026-12-18T21:34:59Z",
+  "branch": "session/agy-provider-mapping",
+  "commit": "afe1f6559f4136a829890e7eaf389142be5983c7",
+  "spec_sha256": "dfa69b26c159a63fefbbb2d140f2cb2b1b12e7ffa2480a93cdef5c64b246fadb",
+  "spec_dirty": true,
+  "ids": [
+   "W-9",
+   "W-1",
+   "W-2a",
+   "W-2b",
+   "W-2c",
+   "W-2d",
+   "W-3a",
+   "W-3b",
+   "W-3c",
+   "Q-notice-line",
+   "Q-notice-where",
+   "Q-phone-status",
+   "Q-command-open",
+   "Q-auto-note",
+   "Q-midreply",
+   "Q-large",
+   "Q-local",
+   "Q-shared-words",
+   "Q-public",
+   "W-10",
+   "W-4a",
+   "W-4b",
+   "W-4c",
+   "W-5",
+   "W-7",
+   "W-8",
+   "W-6"
+  ]
+ },
+ "carried": {
+  "W-1": [
+   "goal",
+   "name",
+   "modes",
+   "skills",
+   "apikey",
+   "midreply",
+   "android",
+   "testing",
+   "always",
+   "plugin",
+   "reuse"
+  ],
+  "W-2a": [
+   "g-plan",
+   "g-signing",
+   "g-about",
+   "g-waiting",
+   "g-failed",
+   "g-signout"
+  ],
+  "W-2b": [
+   "c-auto",
+   "c-autowarn",
+   "c-plan",
+   "c-approve",
+   "c-choices",
+   "c-edit",
+   "c-multi",
+   "c-new",
+   "c-question",
+   "c-tasks",
+   "c-sub-work",
+   "c-sub-ask",
+   "c-sub-done",
+   "c-sub-no",
+   "c-sub-noplug",
+   "c-search",
+   "c-usage",
+   "c-context",
+   "c-compact",
+   "c-clear",
+   "c-stop",
+   "c-crash",
+   "c-page",
+   "c-page-form",
+   "c-theme"
+  ],
+  "W-3a": [
+   "s-launch",
+   "s-settings-check",
+   "s-setup",
+   "s-stats",
+   "s-plugin",
+   "s-process",
+   "s-tools",
+   "s-env",
+   "s-answer",
+   "s-usage",
+   "s-restart",
+   "s-no-repeat",
+   "s-folder",
+   "s-logs"
+  ],
+  "W-7": [
+   "b-plugin",
+   "b-sync",
+   "b-stop",
+   "b-plan",
+   "b-notice",
+   "b-version",
+   "b-windows",
+   "b-modes"
+  ],
+  "W-8": [
+   "f-sync",
+   "f-stop",
+   "f-folder",
+   "f-logs",
+   "f-moved",
+   "f-parts",
+   "f-earlier",
+   "f-left-name",
+   "f-left-code",
+   "f-left-stop"
+  ]
+ }
+}

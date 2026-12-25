@@ -1,7 +1,7 @@
 ---
 id: 365
 title: Our own download link that counts real downloads, separate from updates and bots
-stage: explore
+stage: merged
 tags: analytics, website, backend
 related: 363
 branch: 365-our-own-download-link-that

@@ -11,11 +11,12 @@ note: |
          → "chatReducer tool card duplication"
 
   SCOPING MATTERS: `seenUuids` is legitimate and load-bearing on the
-  TRANSCRIPT_USER_MESSAGE path (replay/live dedup, chat-reducer.ts ~L567).
+  TRANSCRIPT_USER_MESSAGE path (replay/live dedup).
   This rule fires only inside the TRANSCRIPT_TOOL_USE case, so it does not
   false-positive on that correct usage.
 files:
   - "**/renderer/state/chat-reducer.ts"
+  - "**/renderer/state/reducer/*.ts"
   - "**/fixtures/**/chat-reducer.ts"
 rule:
   regex: "seenUuids"

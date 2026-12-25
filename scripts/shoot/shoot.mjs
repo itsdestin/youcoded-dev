@@ -36,7 +36,7 @@ import { mergeManifest, readManifest } from './manifest.mjs';
 import { parseBeforeFile, prepareBeforeCopy } from './before-file.mjs';
 import { MEASURE_ELEMENTS } from './elements.mjs';
 import { allThemes, builtinThemeSlugs, COMMUNITY_THEMES, themeAppliedExpr } from './themes.mjs';
-import { FREEZE } from './freeze.mjs';
+import { FREEZE, packRemoteSheets } from './freeze.mjs';
 import { markShot } from './shotmark.mjs';
 import { HEAVY_PICTURES, NO_RESULT, NO_RESULT_SAY, openGate, overloadGuard, thumbsAlike } from './check-gate.mjs';
 
@@ -146,11 +146,10 @@ async function side(checkout, outDir, pick, which = null) {
     } finally { probe.close(); }
     if (!screens) return { missingList: true, results: [], server };
     const picked = pick(screens);
-    // A state marked `newIn: 'after'` is skipped on the before side (driver.mjs splitForSide).
     // WHY --try-new (what-changed against v1.3.4, 2026-11-27): the "new" marks are written by hand and nobody clears them at
     // a release, so 30 of 70 screens marked new had in fact shipped in v1.3.4. A release comparison now lets the release
     // TRY every marked screen: the ones it can show are compared like any other, and only the ones it cannot open stay new.
-    const { take: chosen, skip } = splitForSide(picked, opt.tryNew ? null : which);
+    const { take: chosen, skip } = splitForSide(picked, opt.tryNew ? null : which, opt.beforeFiles.length > 0);
     for (const s of skip) log(`skipped on the ${which} side: ${s.name} (new in the after side)`);
     if (opt.list) return { screens, results: [], server };
     if (!chosen.length) return { screens, results: [], server, empty: !skip.length };
@@ -213,7 +212,13 @@ async function waitForFrame(tab, selector, ms) {
       const r = await tab.browser.send('Runtime.evaluate', { expression: `!!document.querySelector(${JSON.stringify(selector)})`, returnByValue: true }, session).catch(() => null);
       if (r?.result?.value === true) return true;
     }
-    return false;
+    // WHY say what the frame held (2026-12-17): `#menu-open` failed here now and then in a full --check only, and "never drew" did not
+    // tell a list that never opened from a keyboard that never arrived.
+    if (session) {
+      const r = await tab.browser.send('Runtime.evaluate', { expression: `JSON.stringify({ menu: !!document.querySelector('.yc-menu'), keyboard: document.activeElement?.id || document.activeElement?.tagName, focused: document.hasFocus() })`, returnByValue: true }, session).catch(() => null);
+      return r?.result?.value ?? 'no answer from the frame';
+    }
+    return 'no frame';
   } finally { off(); await tab.send('Target.setAutoAttach', { autoAttach: false, waitForDebuggerOnStart: false, flatten: true }).catch(() => {}); }
 }
 
@@ -373,7 +378,10 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
     }
     // WHY (frameReady): the mark above is the app's; a Page's own content is drawn by its iframe a moment later (under load, a
     // long moment). Wait on the thing itself — the selector appearing inside the frame — never a fixed sleep. Refuse, not skip.
-    if (screen.frameReady && !(await waitForFrame(tab, screen.frameReady, 30_000))) throw new Error(`the page frame never drew ${screen.frameReady} within 30 s, so the picture would show an unfinished page`);
+    if (screen.frameReady) {
+      const drawn = await waitForFrame(tab, screen.frameReady, 30_000);
+      if (drawn !== true) throw new Error(`the page frame never drew ${screen.frameReady} within 30 s, so the picture would show an unfinished page (frame: ${drawn})`);
+    }
     r.panel = why.panel;
     // WHY wait for the theme itself, and refuse the picture if it never arrives (2026-11-03): see
     // themes.mjs. A screen whose theme list loads slowly shows Light first; shooting it labelled
@@ -449,7 +457,10 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
         // deck can open zoomed on it instead of showing a small popup in a large window.
         const box = r.panel ? ` data-frozen-panel="${[r.panel.x, r.panel.y, r.panel.w, r.panel.h].map(Math.round).join(',')}"` : '';
         r.page = join(dir, `${theme}.html`);
-        writeFileSync(r.page, (await tab.evaluate(FREEZE, 60_000)).replace(' data-frozen="', `${box} data-frozen="`));
+        // WHY packRemoteSheets: the page may not download a theme's Google font itself (freeze.mjs says why); it is fetched here.
+        const packed = await packRemoteSheets(await tab.evaluate(FREEZE, 60_000));
+        if (packed.missed.length) r.pageNote = 'left out (could not fetch): ' + packed.missed.join(', ');
+        writeFileSync(r.page, packed.html.replace(' data-frozen="', `${box} data-frozen="`));
       }
       catch (e) { r.page = null; r.pageError = String(e.message || e); }
     }
@@ -477,20 +488,26 @@ async function shootOne(tab, base, { screen, theme }, outDir) {
       const label = (ls) => ls.map((l) => `${l.kind} "${l.name}"`);
       // WHY wait (2026-10-21): a Page's demo menu (`pagesMenu`) opens on the frame's own `load`, after the screen's
       // mark shows; on a busy machine Escape landed first and closed the panel instead of the menu.
-      // WHY the page's own word and not "the iframe has focus" (2026-12-19): this tool focuses the iframe itself (above), so
-      // that test was always true and waited for nothing. The page says it while its list is open and can hear Escape
-      // (fixtures/kit-pieces-page.ts). WHY blur then focus, repeated: a focus given before Chrome has attached the frame's own
-      // process is lost (traced: 3 of 19 runs under load), and a plain second focus() does nothing, since the app already counts
-      // the iframe as focused. It stops at the page's first word. A menu that never opens is reported as that, never as a wrong Escape.
+      // WHY a harmless key and not the page's word that its list is open (2026-12-21, reproduced 3/3): a focus handed over just as that word
+      // was on its way left the page believing it held the keyboard while keys went to the app, and Escape closed the whole page. So F13 is
+      // pressed until the page answers two in a row with its list open (fixtures/kit-pieces-page.ts); Escape then takes the same road. WHY
+      // blur then focus when it stays silent: a focus given before Chrome attached the frame's own process is lost, and a plain second
+      // focus() does nothing. A menu that never opens is reported as that, never as a wrong Escape.
       if (screen.params?.pagesMenu) {
-        const open = await tab.evaluate(`new Promise((done) => {
-          const heard = (e) => { if (e.data?.demoMenuOpen) end(true); };
-          const end = (v) => { removeEventListener('message', heard); clearTimeout(t); clearInterval(again); done(v); };
-          const t = setTimeout(() => end(false), 30000);
-          addEventListener('message', heard);
-          const again = setInterval(() => { const f = document.querySelector('iframe'); f?.blur(); f?.focus(); }, 1000);
-        })`, 35_000);
-        if (!open) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened within 30 s, so the Escape check could not run`);
+        const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+        await tab.evaluate(`void addEventListener('message', (e) => { if (e.data?.demoMenuHeard) window.__demoMenuHeard = (window.__demoMenuHeard ?? 0) + 1; if (e.data?.demoMenuOpen && !e.data.answersKeys) window.__demoMenuOld = true; })`);
+        let inARow = 0, silent = 0;
+        for (const until = Date.now() + 30_000; inARow < 2 && Date.now() < until;) {
+          await tab.evaluate('void (window.__demoMenuHeard = 0)');
+          for (const type of ['rawKeyDown', 'keyUp']) await tab.send('Input.dispatchKeyEvent', { type, key: 'F13', code: 'F13', windowsVirtualKeyCode: 124 });
+          await wait(150);
+          if (await tab.evaluate('window.__demoMenuHeard > 0')) { inARow++; silent = 0; continue; }
+          // An app checkout from before this answers no key; its word that the list is open has to do, as it did then.
+          if (await tab.evaluate('!!window.__demoMenuOld')) { inARow = 2; break; }
+          inARow = 0;
+          if (++silent % 6 === 0) { await tab.evaluate(`(() => { const f = document.querySelector('iframe'); f?.blur(); f?.focus(); })()`); await wait(300); }
+        }
+        if (inARow < 2) throw new Error(`the page's demo menu (pagesMenu=${screen.params.pagesMenu}) never opened with the keyboard in it within 30 s, so the Escape check could not run`);
       }
       const beforeLs = await layersNow();
       const before = label(beforeLs);

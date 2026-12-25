@@ -14,8 +14,8 @@ platform: Desktop only
 paused: On hold since 2026-09-18 until other cleanup lands
 ---
 Progress
-Done: The first pieces are in. Specialist helper definitions were split into their own files (harness/specialists/, commits 0a34d46f2 and c5402be19), and two small cleanups shipped early in youcoded#573 (2026-09-26). The big split of the conversation engine and the app screen has not started.
-Next: Waiting on Destin. Paused since 2026-09-18. Restart only after the native-session-host test split is confirmed merged, which needs checking.
+Done: youcoded#886 (2026-12-22): chat host 5,943 to 2,222 lines, conversation engine 4,794 to 2,872, App.tsx 5,241 to 2,831, Settings and the session strip split
+Next: Still large: engine-manager, chatgpt-auth, remote-server, ModelPicker; App.tsx could go further
 Blocked: Not blocked by a bug. Paused by Destin's choice.
 
 Chats

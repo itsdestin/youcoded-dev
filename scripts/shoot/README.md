@@ -78,7 +78,8 @@ To start a folder over, delete it first.
 - **A state that ends on another dialog's mark** (the ticket handing over to Contribute) names it:
   `mark: 'settings/help/contribute'`; shoot checks that mark instead of the state's plain name.
 - **A state only the new code has** (`newIn: 'after'`) is skipped on the before side of a
-  `--before/--after` (or `--before-file`) run, said in the log, instead of failing there.
+  `--before-file` run, said in the log. `--before <checkout>` needs no mark: it lists its own screens.
+  Remove the mark when the change merges.
 - **`waitMs`**: the screen is checked and its panel measured AFTER the wait, so the manifest's box is
   the state photographed, not the spinner before it.
 - **Hover pictures need no `SHOOT_SCALE=1`** since 2026-10-06 (below): a hover at 1.5× lands on the

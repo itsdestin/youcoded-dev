@@ -74,8 +74,9 @@ than a missing one — rules auto-inject and are believed.
 
 ## Step 3 — place each finding on the knowledge ladder
 
-**a pinning test > an ast-grep rule > a WHY comment at the edit site > a path-scoped rule in
-`.claude/rules/` > the lazy doc the rule points to.** The top two execute; the rest ask.
+**a pinning test > a clearer name or type > a short comment the code needs > a path-scoped rule in
+`.claude/rules/` > the lazy doc the rule points to.** The first executes; the rest ask.
+An ast-grep rule only when no test or type can hold the line and the mistake has really recurred.
 
 - A code shape? → an ast-grep rule in `scripts/ast-grep/`, not a sentence.
 - Mechanically checkable about the workspace itself? → a check in
@@ -104,7 +105,7 @@ poisons the ones that matter. A short session can end here.
 
 When edits are authorized, retrospective changes stay on the same session branches as the work and follow the standing checkpoint-backup authorization below. Wrap-up does not expand a read-only task:
 
-- Sub-repo edits (a pinning test, an ast-grep rule, a WHY comment) → the session's feature
+- Sub-repo edits (a pinning test, a clearer name, a corrected comment) → the session's feature
   branch in that repo.
 - Workspace edits (rules, scripts, `docs/`, `cards/`, this skill) → the session's workspace
   branch, or one worktree off `origin/master` if it has none. **Never commit in the shared

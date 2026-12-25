@@ -24,7 +24,7 @@ import re
 import subprocess
 from subprocess import SubprocessError as SubprocessError_
 
-from .spec import is_page, row_of_pic, row_states, tickable, unlooked_rows, word_count
+from .spec import is_page, listed_row_of_pic, row_states, tickable, unlooked_rows, word_count
 
 STAGES = ('understanding', 'design', 'before', 'after')
 STAGE_NAMES = {'understanding': 'Understanding', 'design': 'Design', 'before': 'Before build', 'after': 'After build'}
@@ -71,6 +71,8 @@ def answer_view(st, a):
         answer = ', '.join(opts.get(p) or str(p) for p in a.get('picks') or [])
     elif v == 'wrote':
         answer = ''
+    elif v == 'no' and st.get('none'):
+        answer = 'None of these'   # a pick between pictures (deck/choices.py)
     elif st.get('calls') and v == 'yes':
         answer = 'Accepted as listed'
     elif st.get('calls') and v == 'other':
@@ -82,7 +84,7 @@ def answer_view(st, a):
     # WHY a mark on a row's picture reads as that row's comment (Destin, round 13), the same as a pencil comment.
     for m in a.get('marks') or []:
         if (m.get('text') or '').strip():
-            row = row_of_pic(st, m.get('pic'))
+            row = listed_row_of_pic(st, m.get('pic'))
             notes.append(f'{(row or {}).get("call") or ""} — {(m.get("text") or "").strip()}' if row else f'On a picture — {(m.get("text") or "").strip()}')
     # `state` (round 7b): what was open on the screen when the words were changed.
     notes += [f'Reword “{t.get("from", "")}” to “{t.get("to", "")}”' + (f' (seen with: {t["state"]})' if t.get('state') else '')
@@ -113,6 +115,10 @@ def is_plain_acceptance(st, a):
     if (a.get('note') or '').strip() or a.get('marks') or a.get('changes') or a.get('edits') or a.get('asks'):
         return False
     if v != 'wrote' and (a.get('text') or '').strip():
+        return False
+    # WHY a typed answer is never "nothing asked" (Destin approved 2026-12-13: "Written answers are tracked like notes"; the Dec 3 audit found
+    # a session silently dropped his typed vision, "filterable and sortable"): what he typed must get a "resolved" or "reopened" line next round.
+    if v == 'wrote' and (a.get('text') or '').strip():
         return False
     if tickable(st) and unlooked_rows(st, a):
         return False
@@ -276,6 +282,26 @@ def step_info(spec, **kw):
     WHY `answered` may be a LIST (round 12: "what about my history over rounds?"): a topic answered in
     several rounds keeps each round's answer, oldest first; entries carry `given`, his saved answer verbatim."""
     rounds = earlier_rounds(spec, **kw)
+    # WHY resolve each earlier round's own spec snapshot (Destin, Dec 19): when a reopened list rewrites a row's
+    # title, looking up row ids in the NEW spec falsely labelled his Round 1 comment with the Round 2 title.
+    old_by_round = {}
+    spec_path = os.path.join(spec.get('_base', ''), f'{spec.get("_stem", "")}.json') if spec.get('_base') and spec.get('_stem') else ''
+    if spec_path and os.path.exists(spec_path):
+        from .choices import fold_choices
+        from .gate import as_he_saw_it
+        for r in rounds:
+            built = r.get('built') if isinstance(r.get('built'), dict) else {}
+            sha = built.get('spec_sha256') or ''
+            if sha and sha not in old_by_round:
+                old = as_he_saw_it(spec_path, built)[0]
+                if isinstance(old, dict):
+                    # WHY fold_choices (code review #4): raw snapshots still hold `variants[]` instead of
+                    # `options[]` + `none: True`, so without folding, answer_view prints raw ids and "No".
+                    if isinstance(old.get('steps'), list):
+                        fold_choices(old)
+                    old_by_round[sha] = {s.get('id'): s for s in _steps(old)}
+                else:
+                    old_by_round[sha] = {}
     out = {}
     for st in _steps(spec):
         sid = st.get('id')
@@ -283,7 +309,9 @@ def step_info(spec, **kw):
         for r in rounds:
             a = r['answers'].get(sid)
             if real(a):
-                ans, notes = answer_view(st, a)
+                sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
+                old_st = (old_by_round.get(sha) or {}).get(sid) if sha else None
+                ans, notes = answer_view(old_st or st, a)
                 story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a})
         hand = st.get('answered')
         latest = story[-1] if story else None
@@ -328,6 +356,9 @@ def step_info(spec, **kw):
             said = said or _quote(last)
             info['asked'] = said if len(said) <= 240 else said[:237] + '...'
             info['reframed'] = st['reframed']
+        # WHY (Destin picked "Ask here, mark it", round 17/18): a topic asked after its own stage carries a small "Came up late" tag and its one-line reason.
+        if isinstance(st.get('late'), str) and st['late'].strip() and not info['answered']:
+            info['late'] = st['late'].strip()
         info['_latest'] = latest
         info['_last'] = last
         out[sid] = info
@@ -507,6 +538,79 @@ def problems(spec):
     for sid, label in gone.items():
         errs.append(f'{sid}: he answered this in {label.lower()} but it is no longer in the deck; keep it, or list it under '
                     f'"retired": {{"{sid}": "why it went"}}')
+    errs.extend(placement_problems(spec, info))
+    errs.extend(stage_move_problems(spec, rounds, info))
+    from . import reopen_diff   # here, not at the top: reopen_diff imports this module
+    errs.extend(reopen_diff.unchanged_problems(spec))
+    return errs
+
+
+def _has_picture(st):
+    return bool(st.get('picture') or any(isinstance(o, dict) and o.get('picture') for o in (st.get('options') or []) + (st.get('variants') or [])))
+
+
+def _asks_pick(st):
+    """A topic that asks him to choose between written options or pictures (not a list, not a Holds/Fails statement)."""
+    return bool(st.get('variants') or st.get('options')) and not st.get('calls')
+
+
+def placement_problems(spec, info):
+    """WHY (Destin picked "Refuse misplaced items" on 2026-12-13, round 18): nothing stopped a drawing from landing on an Understanding page or a new
+    pick-between-options question on a Before or After build page, and "the line between Understanding and Design blurs". Each stage holds its own
+    kind of open topic; one that genuinely came up later carries `"late": "<what brought it up>"` and is let through."""
+    errs, stage = [], None
+    for st in spec.get('steps') or []:
+        if not isinstance(st, dict):
+            continue
+        if is_page(st):
+            stage = st.get('stage')
+            continue
+        sid = st.get('id')
+        if stage not in STAGES or info.get(sid, {}).get('answered') or st.get('context'):
+            continue
+        late = isinstance(st.get('late'), str) and st['late'].strip()
+        name = st.get('headline', sid)
+        if stage == 'understanding' and (st.get('variants') or any(isinstance(o, dict) and o.get('picture') for o in st.get('options') or [])):
+            errs.append(f'{sid}: "{name}" asks him to pick between drawings on an Understanding page; drawings of what to build belong on a Design page '
+                        f'(Understanding shows today\'s app and asks about scope and hard rules)')
+        elif stage == 'design' and _asks_pick(st) and not _has_picture(st) and not late:
+            errs.append(f'{sid}: "{name}" is a Design question with no picture; a Design choice is made on drawings. Add pictures (on the question or each option), '
+                        f'move a scope or rule question to Understanding, or, if it only came up now, add "late": "<what brought it up>"')
+        elif stage in ('before', 'after') and _asks_pick(st) and not late:
+            errs.append(f'{sid}: "{name}" is a new pick-between-options question on a {STAGE_NAMES[stage]} page; questions are settled before this stage. '
+                        f'If it really came up now, add "late": "<what brought it up>"')
+        if 'late' in st and not late:
+            errs.append(f'{sid}: late is one plain line saying what brought the question up')
+    return errs
+
+
+def stage_move_problems(spec, rounds, info):
+    """WHY (Destin picked "Refuse until finished" on 2026-12-13, round 18: "A stage is never left half answered"): when the deck moves to a later
+    stage than the build he last answered, everything that was open on that build's current-stage pages must have been answered (or retired), not
+    carried forward to the new stage's pages."""
+    cur = spec.get('stage')
+    if cur not in STAGES or not rounds:
+        return []
+    from .gate import as_he_saw_it
+    path = os.path.join(spec.get('_base') or '.', (spec.get('_stem') or '') + '.json')
+    old, _note, _bad = as_he_saw_it(path, rounds[-1].get('built'))
+    if not isinstance(old, dict) or old.get('stage') not in STAGES or STAGES.index(old['stage']) >= STAGES.index(cur):
+        return []
+    retired = spec.get('retired') if isinstance(spec.get('retired'), dict) else {}
+    errs, stage = [], None
+    for st in old.get('steps') or []:
+        if not isinstance(st, dict):
+            continue
+        if is_page(st):
+            stage = st.get('stage')
+            continue
+        sid = st.get('id')
+        if stage != old['stage'] or st.get('context') or sid in retired or sid not in info:
+            continue
+        if not info[sid]['answered']:
+            errs.append(f'{sid}: the deck moved from {STAGE_NAMES[old["stage"]]} to {STAGE_NAMES[cur]}, but "{st.get("headline", sid)}" was still open in '
+                        f'{STAGE_NAMES[old["stage"]]}; a stage is finished before the deck moves on. Keep the deck at {STAGE_NAMES[old["stage"]]} until he answers it, '
+                        f'or retire it with why')
     return errs
 
 
@@ -722,3 +826,67 @@ def step_data(spec):
     fresh = new_ids(spec, info)
     # WHY `new` only when true: an unchanged topic's data stays exactly as it was.
     return {sid: {**{k: v for k, v in i.items() if not k.startswith('_')}, **({'new': True} if sid in fresh else {})} for sid, i in info.items()}
+
+
+def mark_approved_before(spec, base, stem):
+    """WHY (Destin, 2026-12-13, on the media-creation after-build deck: "most of these questions are identical to questions i answered pre-build. i
+    shouldnt be wasting time re-confirming things i already confirmed. the after-build should focus primarily on things i havent yet seen/approved/
+    tested in the earlier deck rounds or things that changed mid-build"): 24 of its 27 "What you asked for" rows repeated rows he had ticked word for word.
+
+    A row on an after-stage list is `approved_before` when it is the same row he ticked before the build: its source (`"from": "<step>/<row>"`, or else
+    a row on a before-stage list with the same words) was ticked as fine in the last round that answered it, the words are unchanged, and it shows no
+    new picture (a screenshot of the built screen is something he has not seen, so it stays open). page.js folds these rows shut and carries his tick."""
+    steps = [s for s in spec.get('steps') or [] if isinstance(s, dict)]
+    stage_of, cur = {}, None
+    for s in steps:
+        if s.get('page') is not None and 'id' in s and not s.get('words'):
+            cur = s.get('stage')
+            continue
+        stage_of[s.get('id')] = cur
+    lists = lambda k: [s for s in steps if stage_of.get(s.get('id')) == k and isinstance(s.get('calls'), list) and not s.get('context')]
+    before = lists('before')
+    if not before:
+        return
+    try:
+        rounds = earlier_rounds({**spec, '_base': base, '_stem': stem})
+    except Exception:
+        return
+    from .spec import row_states
+
+    def ticked(step, rid):
+        for r in reversed(rounds):
+            a = (r.get('answers') or {}).get(step['id'])
+            if isinstance(a, dict):
+                return row_states(step, a).get(rid) == 'ok'
+        return False
+
+    by_words = {}
+    for s in before:
+        for c in s['calls']:
+            if isinstance(c, dict) and isinstance(c.get('call'), str):
+                by_words.setdefault(c['call'].strip(), (s, c))
+    by_id = {s['id']: s for s in before}
+    for s in lists('after'):
+        if any(isinstance(c, dict) and c.get('result') for c in s['calls']):
+            continue   # a list of check results is not his to tick
+        for c in s['calls']:
+            if not isinstance(c, dict) or not isinstance(c.get('call'), str):
+                continue
+            src = None
+            if isinstance(c.get('from'), str) and '/' in c['from']:
+                sid, rid = c['from'].split('/', 1)
+                src_step = by_id.get(sid)
+                row = next((r for r in (src_step or {}).get('calls') or [] if isinstance(r, dict) and r.get('id') == rid), None)
+                src = (src_step, row) if row else None
+            src = src or by_words.get(c['call'].strip())
+            if not src:
+                continue
+            ss, sc = src
+            if (sc.get('call') or '').strip() != c['call'].strip():
+                continue
+            if c.get('picture') and c.get('picture') != sc.get('picture'):
+                continue
+            if c.get('state') in ('new', 'changed') or c.get('dropped'):
+                continue
+            if ticked(ss, sc.get('id')):
+                c['approved_before'] = True

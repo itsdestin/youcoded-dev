@@ -12,15 +12,19 @@ area: Devices & sync
 side: both
 platform: Phone and web
 vision: sync.follow.remote, everywhere.platforms.web
+work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Phones now share the computer's engine via the Android rebuild (#604, #625). Phone remote access was made faster and steadier (#688, 2026-10-23). Phone attach-file button works (uploads land on the computer). Game lobby channels are bridged to phones (needs a real-phone check).
-Next: Destin decides whether a phone may change provider keys. Destin decides whether slow buttons for a busy chat, question answers and Esc stop are acceptable. Decide if editing files from a phone is wanted. Real-phone pass to confirm the lobby and speed.
-Blocked: nothing recorded. Real-phone pass still owed (from one-core handoff).
+Done: Office on a phone: real version on session/112-office-on-phone (draft PR 893, on top of session/polish-campaign). Independent review clean. Word typed, held and saved in real Android Chrome on a simulated phone.
+Next: Read the iPhone bench (now on the phone file screen); final checks; try on a real iPhone and the installed Android app (it cannot start in the simulator). Destin's call: recovering typing in a Word file with a picture can make the next typing fail to save on the computer too, needs an Office add-on release.
+Blocked: Nothing. Real-phone pass still owed: Android app, signed-in friends, installing an integration, sending a bug report.
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
 
 Chats
+- 2026-12-23 session/112-office-on-phone: chat started
+- 2026-12-23 session/112-settings-folder-check: chat started
+- 2026-12-22 session/112-remote-parity: chat started
 
 From the old roadmap (remote-access › one-core, status confirmed, seen on remote, last checked 2026-09-11)
 Phone and computer parity: what is still missing after one-core (youcoded#604), four things. (a) Remote protocol: versioned API and event record delivered; Android joining the same protocol (A2–A4), and documenting the API, remain (blocked; sequence with the Android runtime work). (b) Native sessions work from a phone now. Destin (2026-09-11: "native sessions should work fine in remote access, no? remote access should be identical to the desktop?") still has to decide whether a phone may add or change provider keys. (c) Buttons wait for the computer before changing (Destin: "i [want] all buttons to feel as close to instantaneous as possible"): Stop, permission answer, Close, idle native send and mode chip are now instant; a native send into a busy chat, AskUserQuestion answers and keyboard Esc stop still wait. (d) Still missing over remote: the game lobby stays empty, files cannot be uploaded or edited from a phone, other unopened namespaces — each a one-line switch, Destin's call (report: docs/archive/investigations/2026-09-01-remote-unbridged-channels.md).

@@ -46,8 +46,8 @@ not a count of resolved references; distinguish comments, definitions, and real 
 Run `bash scripts/verify.sh <app-worktree>` from the workspace worktree for desktop
 verification: TypeScript (tsgo), related tests plus source-scanning guards, knip, oxlint,
 and ast-grep. For a specific question, run the corresponding verdict tool directly from
-`youcoded/desktop/`. Read its findings as well as the exit code; knip's configured
-warning categories are not all release gates.
+`youcoded/desktop/`. Every knip category fails the
+check, so any finding is yours to fix.
 
 Desktop verification does not replace Android or worker tests. Follow
 `docs/build-and-release.md` and the subsystem's MAP guard when those surfaces change.

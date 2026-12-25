@@ -7,6 +7,8 @@
   "title": "The session strip — how it moves, before and after",
   "_comment_title": "title: what this deck is about, in his words.",
   "key": "session-strip-motion",
+  "_comment_one_off": "A separate deck is only for questions that belong to no feature; a feature uses templates/growing.json. Say why this one belongs to no feature.",
+  "one_off": "Why this set of questions belongs to no feature.",
   "_comment_key": "key: a short name for this deck. His answers are saved under it.",
   "out": "session-strip.clip.html",
   "_comment_out": "out: the page build writes, beside this spec.",
@@ -17,7 +19,9 @@
     "before": "runs/before",
     "after": "runs/after"
   },
-  "themes": ["midnight"],
+  "themes": [
+    "midnight"
+  ],
   "_comment_themes": "themes: a recording is filmed in ONE palette, so list the one it was filmed in.",
   "steps": [
     {
