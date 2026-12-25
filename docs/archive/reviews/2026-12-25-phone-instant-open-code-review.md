@@ -1,5 +1,5 @@
 ---
-status: active
+status: shipped
 ---
 # Phone instant open — code review
 
