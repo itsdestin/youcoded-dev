@@ -269,7 +269,7 @@ class ApprovedText(Base):
         n = self.notes()
         self.assertEqual(n['grow#S-1'], ['Approved change: Shown once, and after that the label carries it.', 'Approved notice: No means you want it every time.'])
         self.assertEqual(n['grow#S-2'], ['Not approved change: Shown once, and after that the label carries it.', 'Not approved notice: No means you want it every time.'])
-        self.assertEqual((n['grow#S-3'], n['grow#S-4']), ([], []))
+        self.assertEqual((n['grow#S-3'], n['grow#S-4']), (n['grow#S-1'], []))   # a comment beside a yes takes nothing away
         self.assertEqual(n['grow#S-5'], ['Approved notice: No means you want it every time.', 'Approved risk: It may stack. Rarely.'])   # nothing the plain line already says
         self.assertEqual([e['words'] for e in self.unsorted()], [None, None, 'my words', None, None])
         self.assertEqual(D.page_text(D.parse_page(D._read(self.page))), D._read(self.page))
@@ -335,7 +335,8 @@ class ApprovedText(Base):
             return said(i, [{'type': 'tool_result', 'content': 'x'}], origin=None, promptSource=None, toolUseResult={'questions': [q], 'answers': {'Which colour?': 'Blue'}, 'annotations': notes})
         self.deck(); self.chat(pop(1, {}), pop(2, {'Which colour?': {'notes': 'darker'}}))
         self.dec('file', 'chat:00000001', 'looks', 'new'); self.dec('file', 'chat:00000002', 'looks', 'new'); e = self.book().entries()
-        self.assertEqual((e['D1']['notes'], e['D2'].get('notes') or []), (['Approved option text: Calm, but dull at night.'], []))
+        self.assertEqual((e['D1']['notes'], e['D2'].get('notes') or []), (['Approved option text: Calm, but dull at night.'],) * 2)
+        self.assertEqual(e['D2']['words'], 'darker')
 
 
 class Filing(Base):
@@ -368,12 +369,12 @@ class Filing(Base):
                 self.dec('file', *args, ok=False); self.assertEqual(D._read(self.page), before)
 
     def test_a_part_that_would_be_too_long_must_be_split(self):
-        self.chat('w' * 5800, 'v' * 1800, 'u' * 200)
+        self.chat('w' * 5800, 'v' * 3800, 'u' * 200)
         self.dec('part', 'everywhere', '--name', 'Everywhere'); self.dec('file', 'chat:00000000', 'looks', 'new'); before = D._read(self.page)
         for part, m in (('looks', 'chat:00000001'), ('everywhere', 'chat:00000001')):
             if part == 'everywhere':
                 self.dec('file', m, part, 'new'); m, before = 'chat:00000002', D._read(self.page)
-            err = self.dec('file', m, part, 'new', ok=False); self.assertIn('Split it', err); self.assertIn('2,000' if part == 'everywhere' else '6,000', err)
+            err = self.dec('file', m, part, 'new', ok=False); self.assertIn('Split it', err); self.assertIn('4,000' if part == 'everywhere' else '6,000', err)
             self.assertEqual(D._read(self.page), before)
 
     def test_ids_are_never_used_again(self):

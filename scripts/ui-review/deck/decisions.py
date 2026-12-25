@@ -17,12 +17,13 @@ THE PAGE:
 
 Under his words an entry may carry remarks that are not his, each with a label: `  Unsettled: <...>`.
 An entry with no words of his ends its plain line with how he said it: (ticked), (accepted as listed), (picked), (answered), or (no exact words found).
-It then carries the deck's own text he answered, whole: `  Approved change: <...>`, `  Approved option con: <...>`, `  Approved row wifi: <...>`;
+Picked, ticked or approved, with or without words of his, it carries the deck's own text, whole: `  Approved change: <...>`, `  Approved option con: <...>`, `  Approved row wifi: <...>`;
 `  Not approved change: <...>` under a No, or a row he did not pass; `  Proposed before his pick: <...>` when he took another option than the
 recommended one, since the proposal may be what he turned down. Text of a row follows that row when a ticked list is split.
+Where his words beside such text differ from it, his words win.
 Source: `<deck>#<step>[/<row>]` (several ticked rows: `/<row>+<row>`), `<deck>#<page>` or `<deck>#general` for a comment, or
-`chat:<message id>`. The page has no size limit; one delivery to an agent has (hook text is cut at 10,000 characters), so a part
-holds at most 6,000 and `everywhere`, the optional part delivered with every other, 2,000. `deliver()` / `decisions show` is that text.
+`chat:<message id>`. The page has no size limit. The text a chat is given at its start has (cut at 10,000 characters; a helper's
+prompt is not cut), so a part holds at most 6,000 and `everywhere`, the optional part delivered with every other, 4,000. `deliver()` / `decisions show` is that text.
 
 THE HISTORY: `# <title>`, any plain lines, then `## <heading>` (the part it was in) over entries whose first line ends ` | replaced-by: D30 | <why>`.
 Ids are never reused.
@@ -55,7 +56,7 @@ except ImportError:   # Windows
     fcntl = None
 
 PAGE, HISTORY, WAITING = 'decisions.md', 'decisions-history.md', 'decisions-waiting.json'
-PART_MAX, EVERYWHERE_MAX, HOOK_MAX = 6000, 2000, 10000   # characters
+PART_MAX, EVERYWHERE_MAX, HOOK_MAX = 6000, 4000, 10000   # characters
 STATES = ('planned', 'current', 'built')
 UNSORTED, EVERYWHERE = 'unsorted', 'everywhere'
 HEAD, SEP, TICKED, ACCEPTED = ' → ', ' • ', ' (ticked)', ' (accepted as listed)'   # "<list> → <row> • <row> (ticked)"
@@ -437,7 +438,7 @@ def _step_entries(st, a, key, base):
         more = f' (also: {", ".join(pics[1:])})' if pics[1:] else ''
         words = words if isinstance(words, str) and words.strip() else None
         out.append({'source': source, 'pic': one_line(pics[0]) if pics else 'none', 'plain': one_line(plain) + more + ('' if words else f' ({how})'), 'words': words,
-                    'notes': [] if words else _copied(text, one_line(plain), yes)})
+                    'notes': _copied(text, one_line(plain), yes)})
 
     def row(rid):
         return f'{key}/{_slug(rid)}'
@@ -660,7 +661,7 @@ def _in_a_result(o, blocks):
             said = 'He wrote his own answer.' if typed else 'He picked: ' + one_line(a) if a else 'He left a note.'
             words = '\n\n'.join(t for t in (typed, note) if t) or None
             options = [{**x, 'id': str(x.get('label'))} for x in q.get('options') or [] if isinstance(x, dict)]
-            asked.append({'words': words, 'plain': _join(q['question'], said) + ('' if words else ' (picked)'), 'notes': [] if words else _copied(_option_text({'options': options}, picked))})
+            asked.append({'words': words, 'plain': _join(q['question'], said) + ('' if words else ' (picked)'), 'notes': [] if typed else _copied(_option_text({'options': options}, picked))})
         if isinstance(r.get('response'), str) and r['response'].strip():
             asked.append({'words': r['response'], 'plain': _join('Below the questions in a pop-up', 'He wrote this.')})
         return [{'id': o['uuid'] + (f'/{n}' if len(asked) > 1 else ''), 'text': m['plain'] + ('\n' + m['words'] if m['words'] else ''), **m} for n, m in enumerate(asked, 1)]

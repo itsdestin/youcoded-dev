@@ -24,7 +24,8 @@ const BEGIN = '[Decisions page: start | ', END = '[Decisions page: end]';
 const BLOCK = /\n*^\[Decisions page: start \| [^\n]*\n[\s\S]*?^\[Decisions page: end\]$/gm;
 const NONE = /^none(?=$|[\s.,;:(])/i;
 
-const READ = 'His own words follow ">". An entry without them is still his decision: he picked, ticked or approved what it says.';
+const READ = 'His own words follow ">". An entry without them is still his decision: he picked, ticked or approved what it says. '
+  + 'Lines such as "Approved change:" are text he was shown and approved, not his words; where his own words beside them differ, his words win.';
 const now = () => new Date().toLocaleString('sv').slice(0, 16);
 const quote = (s) => (/^[\w@%+=:,./-]+$/.test(s) ? s : `'${s.replaceAll("'", "'\\''")}'`);
 const show = (page, ...parts) => ['python3', SCRIPT, 'decisions', 'show', page, ...parts].map(quote).join(' ');

@@ -17,7 +17,7 @@ Approved by Destin on the deck `docs/active/design/2026-12-23-agent-workflow/` (
 Earlier answers that bind this: one page per feature holding only what is current; replaced decisions move to a separate history; every entry dated; an unclear clash goes to him.
 
 ## Files
-`decisions.md` and `decisions-history.md` beside the deck. The page has no size limit: everything current stays on it. The limit is on one delivery (hook text is cut at 10,000 characters), so each part is at most 6,000 characters, and `everywhere` at most 2,000. A part that outgrows this is split, never trimmed.
+`decisions.md` and `decisions-history.md` beside the deck. The page has no size limit: everything current stays on it. The limit is on what a chat is given at its start (cut at 10,000 characters; a helper's prompt is not), so each part is at most 6,000 characters, and `everywhere` at most 4,000. A part that outgrows this is split, never trimmed.
 
 The optional part `everywhere` holds decisions every helper needs (wording, for example); it is delivered along with any other part.
 
