@@ -1,70 +1,45 @@
 {
  "deck": "manager-chat",
- "started": "2026-12-24T01:13:05.063Z",
- "submitted": "2026-12-24T01:17:48Z",
- "cur": 2,
+ "started": "2026-12-25T07:41:43.126Z",
+ "submitted": "2026-12-25T07:52:25Z",
+ "cur": 0,
  "answers": {
-  "E-3": {
-   "v": "pick",
-   "pick": "jobs",
-   "t": 1798074916753,
-   "seconds": 66,
-   "theme": "youcoded"
-  },
-  "E-4": {
+  "F-1": {
    "ok": {
-    "parts": true,
-    "reader": true,
-    "effort": true,
-    "stakes": true,
-    "away": true,
-    "ask": true,
-    "phone": true
+    "times": true,
+    "where": true,
+    "gone": true,
+    "dot": true
    },
-   "t": 1798074916753,
-   "v": "other",
-   "changes": {
-    "later": "i think a \"snoooze\" button with different options would be better (like 30m/1h/3h/6h/12h/1d). then still needs to auto-dismiss if i deal with it in chat or otherwise want to come back to it sooner"
-   },
-   "seconds": 66,
+   "t": 1798185144630,
+   "v": "yes",
+   "seconds": 214,
    "theme": "youcoded"
   },
-  "M-1": {
-   "v": "pick",
-   "pick": "both",
-   "t": 1798075067982,
-   "seconds": 30,
-   "theme": "youcoded"
-  },
-  "M-4": {
-   "v": "pick",
-   "pick": "auto",
-   "t": 1798075067982,
-   "note": "and also a \"reset\" button. with extra smart context management ideally that kinda rebuilds relevant briefings for hte manager and such as needed would be cool",
-   "seconds": 30,
-   "theme": "youcoded"
-  },
-  "M-5": {
+  "F-2": {
    "ok": {
-    "live": true,
-    "write": true,
-    "clash": true,
-    "page": true
+    "button": true,
+    "brief": true,
+    "need": true
    },
-   "t": 1798075067982,
+   "t": 1798185144630,
+   "v": "yes",
+   "seconds": 214,
+   "theme": "youcoded"
+  },
+  "F-3": {
+   "note": "i mean i think it depends? which notes are we talking about here exactly. i dont mind keeping some stuff as long as its like clearly labelled as archived and the agents know not to reference it. up to u",
+   "t": 1798185144630,
    "v": "other",
-   "changes": {
-    "tidy": "ehhh maybe? want to think through this more. seems like storing some of the old/finished stuff could maybe lead to rot, but i could be mistaken"
-   },
-   "seconds": 30,
+   "seconds": 214,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-22T08:04:33Z",
+  "at": "2026-12-24T01:20:11Z",
   "branch": "session/workflow-review",
-  "commit": "4054df4f225c76a5fb17428a22da065b38c9963f",
-  "spec_sha256": "a0daf9fde1272708af6404a8a5c3df2cc43bba475f7156e2e5053ffb84a29e94",
+  "commit": "679a0dbb09cb9046c3b88ba082c99aeda3a31d64",
+  "spec_sha256": "5075436c9e9864565c557fdfca5d9f2472542e955fabaf607d3b50c5f89d95bf",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -86,7 +61,10 @@
    "M-4",
    "M-5",
    "M-2",
-   "M-3"
+   "M-3",
+   "F-1",
+   "F-2",
+   "F-3"
   ]
  }
 }
