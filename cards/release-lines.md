@@ -237,3 +237,4 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#899 fixes | Opening a chat in a big folder, like your home folder, no longer waits while every folder inside it is searched.
 - youcoded#899 fixes | After you press Stop, steps that were waiting their turn no longer ask for approval or run.
 - youcoded#898 new | Local models write about 10 to 15% faster on Linux computers with an AMD Ryzen AI Max (Strix Halo) chip, using our own engine.
+- youcoded#900 fixes | Chats with a local model no longer warn that skills were left out when you have no skills installed.
