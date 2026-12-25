@@ -47,8 +47,9 @@ import sys
 import tempfile
 import time
 
+from .designs import STATES as SCREEN_STATES, _approved_pictures, label_of
 from .grows import answer_view, is_grows, real, settled_ids, step_info
-from .spec import is_page, row_of_pic, row_states, tickable
+from .spec import is_page, row_states, tickable
 
 try:
     import fcntl
@@ -63,7 +64,7 @@ HEAD, SEP, TICKED, ACCEPTED = ' → ', ' • ', ' (ticked)', ' (accepted as list
 ENTRY_RE = re.compile(r'^- (D\d+) \| (\d{4}-\d\d-\d\d) \| (\S+) \| pic: (\S.*?)(?: \| (replaced-by|clash): (D\d+) \| (\S.*))?$')
 NOTE_RE = re.compile(r'^  [A-Z][\w .-]*: \S')   # a remark under his words, labelled so it cannot be taken for them
 PROPOSED = 'Proposed before his pick: '
-COPIED_RE = re.compile(PROPOSED + r'|(?:Approved|Not approved) (?:row ([\w.-]+)|proposal|change|notice|measure|risk|screen|option(?: \w+)?): ')   # the deck's text, not a session's remark
+COPIED_RE = re.compile(PROPOSED + r'|(?:Approved|Not approved) (?:row ([\w.-]+)|proposal|change|notice|measure|risk|screen|state|option(?: \w+)?): ')   # the deck's text, not a session's remark
 UNSURE = 'Unsettled: the deck was changed after he answered, so the text he approved could not be copied. Look it up before relying on this.'
 RESULTS = {'pass': 'Passed', 'fail': 'Failed', 'unclear': 'Unclear', 'todo': 'Not tried', 'run': 'Will run', 'skip': 'Skip'}
 SHOWN_MAX = 1500   # characters of one chat message printed in the list; filing always copies the whole
@@ -385,7 +386,8 @@ def _copied(pairs, plain='', yes=True):
 
 
 def _card_text(st):
-    return [(k, st.get(f)) for k, f in (('proposal', 'proposal'), ('change', 'changed'), ('notice', 'notice'), ('measure', 'measured'), ('risk', 'risk'), ('screen', 'screen'))]
+    return [(k, st.get(f)) for k, f in (('proposal', 'proposal'), ('change', 'changed'), ('notice', 'notice'), ('measure', 'measured'), ('risk', 'risk'), ('screen', 'screen'))] + [
+        ('state', f'{SCREEN_STATES.get(k, k)} never happens here: {why}') for k, why in (st.get('cannot') or {}).items()]
 
 
 def _option_text(st, ids):
@@ -401,7 +403,35 @@ def _option_text(st, ids):
 
 def _row_text(c):
     more = c.get('more') if isinstance(c.get('more'), dict) else {'does': c.get('more')}
-    return [(f'row {_slug(c.get("id"))}', t) for t in (c.get('why'), more.get('does'), more.get('change'))]
+    why = f'{c["when"]}: {c.get("then") or ""}' if c.get('when') else c.get('why')
+    return [(f'row {_slug(c.get("id"))}', t) for t in (why, c.get('differs'), c.get('not_compared'), more.get('does'), more.get('change'))]
+
+
+PIC_RE = re.compile(r'(?:(row|option) (.+?))??(?: ?(before)| ?(screen|approved|finished) (\d+))?')   # the names page.js saves an area under
+
+
+def _pictures(x):
+    return [x.get('picture')] + [s.get('picture') for s in x.get('screens') or [] if isinstance(s, dict)]
+
+
+def _marked(spec, st, pic):
+    """(the row or None, the picture's file or None, what it shows) for an area he drew."""
+    kind, xid, before, group, n = PIC_RE.fullmatch(pic).groups() if PIC_RE.fullmatch(pic) else (None,) * 5
+    x = next((o for o in st.get('calls' if kind == 'row' else 'options') or [] if isinstance(o, dict) and o.get('id') == xid), None) if kind else None
+    row, about = (x if kind == 'row' else None), one_line((x or {}).get('label') or (x or {}).get('call')) or 'the picture'
+    if not group:
+        return row, (x or st).get('before' if before else 'picture'), about
+    if group == 'screen':
+        shots = [(label_of(s), s.get('picture')) for s in (x or st).get('screens') or [] if isinstance(s, dict)]
+    else:
+        card = next((s for s in spec['steps'] if x and s.get('id') == x.get('approved')), None)
+        shots = _approved_pictures(card, step_info(spec)) if card else []
+        if group == 'finished':
+            done = x.get('finished') if x else None
+            shots = [(label, done.get(label) if isinstance(done, dict) else done) for label, _ in shots]
+    label, file = shots[int(n) - 1] if 0 < int(n) <= len(shots) else ('', None)
+    said = {'screen': '', 'approved': 'approved picture', 'finished': 'finished screen'}[group]
+    return row, file, ', '.join(t for t in ((about if x else ''), ' '.join(t for t in (said, f'“{label}”' if label else '') if t)) if t) or about
 
 
 def _day(stamp):
@@ -425,9 +455,9 @@ def _as_he_saw_it(spec, state):
     return spec['steps'], True
 
 
-def _step_entries(st, a, key, base):
+def _step_entries(st, a, key, spec):
     """His saved answer to one step as entries, or [] when he only passed over it."""
-    out, title = [], st.get('headline') or st.get('id')
+    out, title, base = [], st.get('headline') or st.get('id'), spec['_base']
     calls = {c.get('id'): c for c in st.get('calls') or [] if isinstance(c, dict)}
     rel = lambda p: os.path.relpath(p, base) if os.path.isabs(p) else p   # noqa: E731
 
@@ -459,7 +489,7 @@ def _step_entries(st, a, key, base):
     text = _card_text(st) if v in ('yes', 'no') and not a.get('dk') and not calls and not st.get('none') else []
     if v == 'pick' or v == 'picks':
         ids = [a.get('pick')] if v == 'pick' else a.get('picks') or []
-        pics = [o.get('picture') for o in st.get('options') or [] if isinstance(o, dict) and o.get('id') in ids]
+        pics = [p for o in st.get('options') or [] if isinstance(o, dict) and o.get('id') in ids for p in _pictures(o)]
         said, text = 'He picked: ' + answer_view(st, {k: a.get(k) for k in ('v', 'pick', 'picks')})[0], _option_text(st, ids)
     elif v == 'wrote':
         said, pics = 'He wrote his own answer.', []
@@ -470,7 +500,7 @@ def _step_entries(st, a, key, base):
         said, pics = None, []
     else:
         said = "Don't know." if a.get('dk') else (st.get(v) if isinstance(st.get(v), str) else answer_view(st, a)[0]) + '.'
-        pics = [st.get('picture')]
+        pics = _pictures(st)
     attached = [k for k in ('text', 'note') if (a.get('attach') or {}).get(k)]
     # WHY not a bare "other" beside marks or edits: `v` is then only how the page says "something here was changed"; the entries below carry it.
     if texts or attached or (said and not (v == 'other' and (a.get('marks') or a.get('edits')))):
@@ -479,10 +509,8 @@ def _step_entries(st, a, key, base):
         c = calls.get(k) or {}
         add(row(k), 'He asked for a change to: ' + (c.get('call') or k), t, [c.get('picture')], f'change:{k}')
     for m in a.get('marks') or []:
-        c, pic = row_of_pic(st, m.get('pic')), m.get('pic') or ''
-        o = next((o for o in st.get('options') or [] if isinstance(o, dict) and pic == f'option {o.get("id")}'), None)
-        file = (c.get('before') if pic.endswith(' before') else c.get('picture')) if c else (o or st).get('picture')
-        about = c.get('call') if c else _join(title, (o or {}).get('label') or 'the picture')
+        c, file, about = _marked(spec, st, m.get('pic') or '')
+        about = about if c else _join(title, about)
         add(row(c['id']) if c else key, f'An area he marked on the picture ({m.get("x")}% from the left, {m.get("y")}% down) for: {about}', m.get('text'),
             [file] + [rel(p.get('path') or '') for p in m.get('attach') or []])
     for k, t in (a.get('edits') or {}).items():
@@ -502,6 +530,7 @@ def groups_of(spec, state):
     deck, again, out = spec.get('key') or state.get('deck'), bool(state.get('sent_before')), []
     day, settled = _day(state.get('submitted')), settled_ids(spec, state)
     steps, sure = _as_he_saw_it(spec, state)
+    seen = {**spec, 'steps': steps}
     pages = {st['id']: st.get('page') for st in steps if is_page(st)}
 
     def put(key, entries, rows=None, replaces=True):
@@ -512,7 +541,7 @@ def groups_of(spec, state):
         if is_page(st) or st.get('id') in settled or not isinstance(a, dict):
             continue
         key = f'{deck}#{st["id"]}'
-        entries = _step_entries(st, a, key, spec['_base'])
+        entries = _step_entries(st, a, key, seen)
         if not sure:
             entries = [{**e, 'notes': [UNSURE] if e['notes'] else []} for e in entries]
         rows = sorted({r for e in entries if '/' in e['source'] for r in e['source'].partition('/')[2].split('+')}) if st.get('calls') else None
@@ -522,7 +551,7 @@ def groups_of(spec, state):
              for k in {**(state.get('pageNotes') or {}), **(state.get('pageAttach') or {})}]
     for k, plain, words, pics in boxes + [('general', 'About anything else:', state.get('notes'), state.get('notesAttach'))]:
         if (words or '').strip() or pics:
-            put(f'{deck}#{k}', _step_entries({'headline': plain}, {'note': words, 'attach': {'note': pics}}, f'{deck}#{k}', spec['_base']), replaces=again)
+            put(f'{deck}#{k}', _step_entries({'headline': plain}, {'note': words, 'attach': {'note': pics}}, f'{deck}#{k}', seen), replaces=again)
     return {'again': again, 'groups': out}
 
 

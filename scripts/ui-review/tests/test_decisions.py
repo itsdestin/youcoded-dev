@@ -148,7 +148,17 @@ class Submit(Base):
         self.assertEqual(self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a'}}), '')
         self.assertEqual(D.check(spec), ([], [])); D.record_session(spec)
         self.assertEqual(sorted(os.listdir(self.d)), before); self.assertFalse(os.path.exists(os.path.join(self.tmp, 'state')))
+        # An older deck: its page was built before a deck had to name its goal and parts, so it still needs neither.
+        write(os.path.join(self.d, 'grow.html'), '<script>{"built": {"at": "2026-12-01T18:00:00Z"}}</script>')
         code, out, err = self.cli('build', self.path); self.assertEqual(code, 0, err); self.assertNotIn('decisions', out + err)
+        self.assertFalse([f for f in os.listdir(self.d) if f.startswith('decisions')])
+
+    def test_a_new_deck_without_a_page_names_its_own_goal_and_none_is_made(self):
+        self.deck(page=None); code, _, err = self.cli('build', self.path); self.assertEqual(code, 1); self.assertIn('goal', err)
+        q = question('Q-1', 'Which way?'); q['options'] = [dict(o) for o in q['options']]
+        self.deck(q, page=None, goal='Grow things.', parts=[{'name': 'Looks', 'state': 'current'}])
+        code, out, err = self.cli('build', self.path); self.assertEqual(code, 0, err); self.assertNotIn('decisions', out + err)
+        self.assertFalse([f for f in os.listdir(self.d) if f.startswith('decisions')])
 
     def test_a_deck_that_does_not_grow_ignores_the_page(self):
         spec = self.deck(); spec['grows'] = False
@@ -315,6 +325,29 @@ class ApprovedText(Base):
         self.submit(spec, a, '2026-12-26T18:00:00Z'); b = self.book()
         self.assertEqual({e['source'] for e in b.entries().values()}, {'grow#S-1', 'grow#L-1/a', 'grow#L-1/b'}); self.assertEqual(len(b.history()), 2)
         self.assertIn('Approved change: Shown every time.', b.entries()['D3']['notes'])
+
+    def test_a_row_that_says_when_and_then_keeps_both(self):
+        spec = self.deck(rows('L-1', 'a', 'b')); a, b = spec['steps'][1]['calls']; a.pop('why'); a.update(when='When you open a chat', then='Long names fit.', differs='The gap is wider.'); a.pop('more'); b.pop('more')
+        self.submit(spec, {'L-1': {'v': 'yes', 'ok': {'a': True, 'b': True}}})
+        self.assertEqual(self.notes()['grow#L-1/a+b'], ['Approved row a: When you open a chat: Long names fit.', 'Approved row a: The gap is wider.', 'Approved row b: Because.'])
+
+    def test_every_picture_shown_together_keeps_its_file(self):
+        sc = lambda *n: [{'picture': f'{x}.png', 'label': x.title(), 'shows': 'proposed'} for x in n]   # noqa: E731
+        q = question('Q-1', 'Which way?'); q['options'][0]['screens'] = sc('one', 'two')
+        done = rows('L-1', 'r', 's'); done['calls'][0]['screens'] = sc('row', 'phone'); done['calls'][1].update(approved='S-9', finished={'Normal': 'f-normal.png', 'Empty': 'f-empty.png'})
+        design = yesno('S-9', 'All states.', screens=[{'picture': 'normal.png', 'label': 'Normal'}, {'picture': 'empty.png', 'state': 'empty'}], cannot={'offline': 'It only reads this computer.'})
+        result = rows('L-2', 'x', context=True); result['calls'][0].update(result='pass', picture='x.png')
+        spec = self.deck(q, done, design, result)
+        def area(pic):
+            return {'pic': pic, 'x': 1, 'y': 2, 'w': 3, 'h': 4, 'text': pic}
+        self.submit(spec, {'Q-1': {'v': 'pick', 'pick': 'a', 'marks': [area('option a screen 2'), area('option a screen 9')]}, 'S-9': {'v': 'yes', 'marks': [area('screen 2')]}, 'L-2': {'v': 'other', 'marks': [area('row x')]},
+                           'L-1': {'v': 'other', 'ok': {}, 'marks': [area(p) for p in ('row r screen 2', 'row s approved 2', 'row s finished 2', 'row s finished 1')]}})
+        got = {e['words']: (e['source'], e['pic']) for e in self.unsorted() if e['words']}
+        self.assertEqual(got, {'option a screen 2': ('grow#Q-1', 'two.png'), 'option a screen 9': ('grow#Q-1', 'none'), 'screen 2': ('grow#S-9', 'empty.png'), 'row x': ('grow#L-2/x', 'x.png'), 'row r screen 2': ('grow#L-1/r', 'phone.png'),
+                               'row s approved 2': ('grow#L-1/s', 'empty.png'), 'row s finished 2': ('grow#L-1/s', 'f-empty.png'), 'row s finished 1': ('grow#L-1/s', 'f-normal.png')})
+        yes = next(e for e in self.unsorted() if e['source'] == 'grow#S-9' and not e['words'])
+        self.assertEqual(yes['pic'], 'normal.png'); self.assertIn('(also: empty.png)', yes['plain']); self.assertIn('Approved state: Offline never happens here: It only reads this computer.', yes['notes'])
+        self.assertIn('Which way? First, “Two”', next(e['plain'] for e in self.unsorted() if e['words'] == 'option a screen 2'))
 
     def test_text_that_may_have_changed_since_is_not_called_approved(self):
         spec = self.deck(yesno('S-1', 'It depends.'))
