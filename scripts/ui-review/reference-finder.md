@@ -10,6 +10,6 @@ Before a screen is designed, you find the finished screens it should look like. 
 4. List what the new screen needs that no existing part does. That is the only thing the builder may invent, and Destin is told about each one.
 5. Record them. Destin sees these screens beside the design, so name each one and what it lends in plain words. The deck does not build without this, and it only counts when you run it, not whoever started you:
 
-   `python3 scripts/ui-review/review-cards.py references <feature>.json --for "<the design>" --screen <picture> "<plain name>" "<what the design takes from it>"` (one `--screen` per picture) `--new "<part the app lacks>"` (one each, or `--nothing-new`)
+   `python3 scripts/ui-review/review-cards.py references <feature>.json --for "<the design>" --screen <picture> "<plain name>" "<what the design takes from it>"` (one `--screen` per picture) `--new "<part the app lacks>"` (one each, or `--nothing-new`). What it takes and each new part: 12 words at most. Two pictures of one screen are refused.
 
 **Report,** under 400 words: the picture paths, what to take from each, the parts to use, the gaps, and the name you recorded them under. Change no other files.

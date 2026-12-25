@@ -260,6 +260,27 @@ def new_ids(spec, info):
     return {sid for sid, i in info.items() if sid not in before and not i['answered'] and not _by_id(spec, sid).get('reopened')}
 
 
+def unseen_pages(spec, info):
+    """Ids of pages that ask nothing but hold facts he has not been shown: they stay in their place and are not counted as done."""
+    before = previous_ids(spec)
+    if before is None:
+        if earlier_rounds(spec):
+            return set()   # what he saw is not known
+        before = set()
+    out, on = set(), {}
+    for st in spec.get('steps') or []:
+        if is_page(st):
+            on = {'id': st.get('id'), 'steps': [], 'old': bool(st.get('imported_from'))}
+            continue
+        if not on:
+            continue
+        on['steps'].append(st)
+        asks = any(not s.get('context') and not info[s.get('id')]['answered'] for s in on['steps'])
+        fresh = any(s.get('context') and s.get('id') not in before for s in on['steps'])
+        (out.add if fresh and not asks and not on['old'] else out.discard)(on['id'])
+    return out
+
+
 def _by_id(spec, sid):
     return next((st for st in _steps(spec) if st.get('id') == sid), {})
 
@@ -318,6 +339,11 @@ def step_info(spec, **kw):
                 old_st = (old_by_round.get(sha) or {}).get(sid) if sha else None
                 ans, notes = answer_view(old_st or st, a)
                 story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a, '_n': r['n'], '_built': r.get('built')})
+            elif a or not story:
+                # Skippable as he saw it, never as the file says now: a box marked afterwards was a question he left open.
+                sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
+                if ((old_by_round.get(sha) or {}).get(sid) or {}).get('optional'):
+                    story.append({'round': r['label'], 'answer': 'Skipped', 'notes': [], '_a': {**(a or {}), 'v': 'skip'}, '_n': r['n'], '_built': r.get('built')})
         hand = st.get('answered')
         latest = story[-1] if story else None
         hand_story = []
@@ -427,6 +453,14 @@ def handled_view(spec):
     return out
 
 
+SKIPPED = '{}: He skipped this. Remove the card and add it to `retired` with why.'
+
+
+def _skipped_box(st, rounds):
+    a = rounds[-1]['answers'].get(st.get('id')) if rounds else None
+    return st.get('answer') == 'words' and isinstance(a, dict) and not real(a)
+
+
 def problems(spec):
     """The refusals that keep a rebuild from silently losing something he said (plain sentences)."""
     errs = []
@@ -436,7 +470,7 @@ def problems(spec):
     rounds = earlier_rounds(spec)
     for st in _steps(spec):
         latest = info[st.get('id')]['_latest']
-        if not latest or isinstance(st.get('answered'), dict):
+        if not latest or not real(latest['_a']) or isinstance(st.get('answered'), dict):
             continue
         # WHY (Destin, 2026-11-18: "My follow-ups typically indicate a deck question was poorly formed or lacked context... The decks should be
         # largely self-contained"): an answer in the NEWEST round that asks something back or says he is confused is never answered in chat.
@@ -467,6 +501,9 @@ def problems(spec):
                 continue
             if page is not None and page.get('stage') in STAGES and STAGES.index(page['stage']) < STAGES.index(cur) \
                     and not st.get('context') and not info[st.get('id')]['answered']:
+                if _skipped_box(st, rounds):
+                    errs.append(SKIPPED.format(st.get('id')))
+                    continue
                 errs.append(f'{st.get("id")}: "{st.get("headline", st.get("id"))}" is still open but sits on the {STAGE_NAMES[page["stage"]]} page, '
                             f'an earlier stage than the deck is at ({STAGE_NAMES[cur]}); answer it first, or move it to a {STAGE_NAMES[cur]} page')
     # WHY (Destin, round 11: rows "frequently make references to earlier rounds, external content, etc, that i wouldn't know off the
@@ -549,7 +586,7 @@ def problems(spec):
     errs.extend(stage_move_problems(spec, rounds, info))
     from . import reopen_diff   # here, not at the top: reopen_diff imports this module
     errs.extend(reopen_diff.unchanged_problems(spec))
-    return errs
+    return list(dict.fromkeys(errs))
 
 
 def _has_picture(st):
@@ -615,6 +652,9 @@ def stage_move_problems(spec, rounds, info):
         if stage != old['stage'] or st.get('context') or sid in retired or sid not in info:
             continue
         if not info[sid]['answered']:
+            if _skipped_box(st, rounds):
+                errs.append(SKIPPED.format(sid))
+                continue
             errs.append(f'{sid}: the deck moved from {STAGE_NAMES[old["stage"]]} to {STAGE_NAMES[cur]}, but "{st.get("headline", sid)}" was still open in '
                         f'{STAGE_NAMES[old["stage"]]}; a stage is finished before the deck moves on. Keep the deck at {STAGE_NAMES[old["stage"]]} until he answers it, '
                         f'or retire it with why')

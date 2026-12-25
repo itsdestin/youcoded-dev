@@ -663,7 +663,8 @@ def is_question(step):
 
 # `stage` (growing decks): which of Understanding / Design / Before build / After build this page belongs to.
 # WHY `imported_from` (round 18): a page `import-earlier` made names the older deck it came from, so running it again skips that deck.
-PAGE_FIELDS = ('id', 'page', 'intro', 'stage', 'imported_from')
+# `part`: where on the decisions page what he only accepts here is filed; decisions.check refuses a part that is not there.
+PAGE_FIELDS = ('id', 'page', 'intro', 'stage', 'imported_from', 'part')
 
 
 def is_page(step):
@@ -1010,6 +1011,8 @@ def validate(spec):
         if st.get('answer') == 'words' and (st.get('options') or st.get('variants')):
             errors.append(f'{sid}: a written answer and a list to pick from are two different '
                           f'questions — drop one')
+        if st.get('optional') is not None and (st['optional'] is not True or st.get('answer') != 'words'):
+            errors.append(f'{sid}: optional is true, on a written answer ("answer": "words") he may skip; skipping it then counts as his answer')
         if st.get('prompt') and st.get('answer') != 'words':
             errors.append(f'{sid}: prompt is the placeholder in a written answer — add "answer": "words"')
         # A slide's own `runs` must be captures the deck actually holds, or its pictures would
@@ -1096,6 +1099,12 @@ def validate(spec):
             errors.append('grows: a deck that grows is a question deck (pages of questions and lists; a question or a row may carry a picture; no contract). A pick between pictures is a step with "words": true and "variants" (id, label, summary, picture, shows), not a crop-based Choice slide')
         else:
             errors.extend(grows.problems(spec))
+            from .reopen_diff import accepted   # here: it imports this module
+            from .designs import started_new
+            for sid in accepted(spec):   # everything else said about the card follows from this one leftover
+                if not started_new(spec) and not any(e.startswith(f'{sid}: ') for e in errors):
+                    continue   # an older deck that built before keeps building
+                errors[:] = [e for e in errors if not e.startswith(f'{sid}: ')] + [f'{sid}: He has accepted this. Remove `reopened`.']
             # WHY (Destin picked "Label every picture"): an open topic's picture says whether it shows today, a proposal or the built screen.
             from .choices import label_errors
             errors.extend(label_errors(spec))

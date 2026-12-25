@@ -298,6 +298,8 @@ def check_gate(before_path, after=None):
     if not b_ans or not b_ans.get('submitted'):
         problems.append('the before-build walkthrough has not been submitted — he has not answered it yet')
         b_ans = b_ans or {}
+    if not os.path.exists(after) and before.get('grows') is True:
+        return problems + ['Move this deck to stage `after` and add its After build pages.'], notes
     if not os.path.exists(after):
         problems.append(f'no after-build walkthrough yet ({os.path.basename(after)}) — build it from the same pages and show it to him')
         return problems, notes

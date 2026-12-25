@@ -19,6 +19,7 @@ from .spec import SpecError, _not_the_app, banned_in, is_page, load_spec, pictur
 
 WAY = 2                  # the build stamp of a deck held to these rules
 STATES = {'loading': 'Loading', 'empty': 'Empty', 'error': 'Something went wrong', 'offline': 'Offline', 'phone': 'On a phone'}
+AS_TODAY = ('loading', 'empty', 'error', 'offline')   # a phone version is always shown
 PART_STATES = ('planned', 'current', 'built')
 # Lists that record his request or what was done. Every other list he ticks holds things a person will meet in the app.
 RECORD_LISTS = ('asked-for', 'changed-while-building', 'found-in-review')
@@ -242,8 +243,21 @@ def _replaced(spec, info):
 
 
 def _missing_states(st):
-    shown = {s.get('state') for s in _screens(st)} | set(st.get('cannot') or {})
+    shown = {s.get('state') for s in _screens(st)} | set(st.get('cannot') or {}) | set(st.get('unchanged') or {})
     return [k for k in STATES if k not in shown]
+
+
+def _not_there_before(spec, st):
+    """A state can only look as it does today on a screen the app already had. Told by the screens this card pictures; a picture that names
+    no screen, or a screen whose name is not written out in the app's code, settles nothing."""
+    names = {str((read_mark(os.path.join(spec['_base'], p)) or {}).get('screen') or '').split('#')[0] for p, _ in _pics(st)} - {''}
+    app = app_folder(spec) if names else None
+    try:
+        base = mistakes.left_master(app) if app else None
+        return [f'{st["id"]}: unchanged: the screen "{n}" was not in the app before this work, so none of its states can look as they do today. Show them'
+                for n in sorted(names) if base and _files_with(app, n) and not _files_with(app, n, base)]
+    except SpecError:
+        return []
 
 
 def _states_shape(spec):
@@ -257,6 +271,14 @@ def _states_shape(spec):
                 errs.append(f'{sid}: cannot is {{"<{" | ".join(STATES)}>": "<why this screen can never be in that state>"}}, a plain reason each')
             else:
                 errs += [f'{sid}: "{k}" is both shown and said to be impossible' for k in cannot if any(s.get('state') == k for s in _screens(st))]
+        same = st.get('unchanged')
+        if same is not None:
+            if not isinstance(same, dict) or not all(k in AS_TODAY and isinstance(v, str) and 3 <= word_count(v) <= WHY_WORDS_MAX and not banned_in(v) for k, v in same.items()):
+                errs.append(f'{sid}: unchanged is {{"<{" | ".join(AS_TODAY)}>": "<why it looks exactly as in the app today>"}}, a plain reason each')
+            else:
+                errs += [f'{sid}: "{k}" is said to look as it does today and is also shown or said to be impossible; it cannot be both' for k in same
+                         if k in (cannot or {}) or any(s.get('state') == k for s in _screens(st))]
+                errs += _not_there_before(spec, st)
         if 'states_of' not in st:
             continue
         for other in _covers(st):
@@ -264,7 +286,7 @@ def _states_shape(spec):
                 errs.append(f'{sid}: states_of names the design these screens belong to; "{other}" is not another card in this deck')
         if _missing_states(st):
             errs.append(f'{sid}: he approves a design after seeing every version of it. Missing: {", ".join(_missing_states(st))}. Add each to "screens" with its "state", '
-                        f'or say in "cannot" why it can never happen')
+                        f'say in "unchanged" why it looks exactly as it does today, or in "cannot" why it can never happen')
         if not any(s.get('state') is None for s in _screens(st)) and not st.get('picture'):
             errs.append(f'{sid}: also show the screen as it normally looks: one of its "screens" with a "label" and no "state"')
     return errs

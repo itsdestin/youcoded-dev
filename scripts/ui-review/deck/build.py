@@ -14,7 +14,7 @@ import subprocess
 from .crops import image_name, is_focus_crop
 from .live import APP_PANE_HEIGHT, APP_PANE_WIDTH, is_app_pane, has_live, is_live, live_base, pane_url, pane_width
 from . import designs, helpers, reopen_diff
-from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data
+from .grows import STAGES, STAGE_NAMES, answer_view, handled_view, is_grows, round_number, spec_bytes_at_commit, step_data, step_info, unseen_pages
 from .spec import (QUESTION_FIELDS, ROW_PIC, SpecError, all_themes, clip_files, is_calls, is_choice, is_clip, is_contract,
                     is_decide, is_dev, is_page, is_question, is_words, pages, run_names, step_runs, step_themes, validate,
                     workspace_root)
@@ -211,7 +211,7 @@ def _words_step(spec, st):
         d['kind'] = 'question'
     # The three parts of a question ride as their own keys; page.js draws one card each.
     # `picture`/`caption` ride with them: a file beside the spec, shown above the three cards.
-    for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'screens', 'in_order', 'cannot', 'checked', 'trail', 'state', 'reuse'):
+    for k in QUESTION_FIELDS + ('picture', 'caption', 'shows', 'screens', 'in_order', 'cannot', 'unchanged', 'checked', 'trail', 'state', 'reuse'):
         if st.get(k):
             d[k] = st[k]
     matched = helpers.drawn(spec, st)
@@ -343,6 +343,8 @@ def _answer_shape(st):
         d['pick'] = 'several'
     if st.get('answer') == 'words':
         d['answer'] = 'words'
+        if st.get('optional'):
+            d['optional'] = True
         if st.get('prompt'):
             d['prompt'] = st['prompt']
     return d
@@ -532,8 +534,12 @@ def deck_data(spec, boxes):
                      for k, lst in hv.items() for h in lst if k == pgd['id'] or k in pgd['steps'] or (k == 'general' and pgd is paged['pages'][0])]
             if mine_:
                 pgd['handled'] = mine_
+        unseen = unseen_pages(spec, step_info(spec))
         for pgd in paged.get('pages', []):
-            on = [steps_by_id[i] for i in pgd['steps'] if i in steps_by_id and not steps_by_id[i].get('context')]
+            on = [steps_by_id[i] for i in pgd['steps'] if i in steps_by_id]
+            on = [s_ for s_ in on if not s_.get('context')] or on
+            if pgd['id'] in unseen:
+                pgd['unseen'] = True
             if on and not pgd.get('record') and all((s_.get('grow') or {}).get('new') for s_ in on):
                 pgd['new'] = True
     not_app = designs.not_app_pictures(spec)

@@ -390,7 +390,8 @@ def preferred_ports(spec):
     return ports
 
 
-def make_server(spec, port, on_submit, serve_app=True, log=print):
+def make_server(spec, port, on_submit, serve_app=True, log=print, read_only=False):
+    """`read_only`: every press is taken and nothing is kept. The page saves by itself, and a preview must never leave answers he did not give."""
     apath = answers_path(spec)
     # One dev window per try-it slide, so pressing the button twice does not leave two apps
     # fighting over the same profile. Keyed by step id; a dead entry is forgotten.
@@ -526,6 +527,10 @@ def make_server(spec, port, on_submit, serve_app=True, log=print):
             if n < 0:
                 self.close_connection = True
                 return self._json(400, {'error': 'bad content-length'})
+            if read_only:
+                self.close_connection = True
+                self.rfile.read(min(n, JSON_MAX))
+                return self._json(200, {'ok': True})
             if self.path.split('?')[0] == '/attach':
                 # A pasted picture arrives as the raw bytes (never JSON). The same Host/Origin check
                 # as every other POST ran above. Too large is refused before the body is read.

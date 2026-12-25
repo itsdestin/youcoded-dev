@@ -28,9 +28,8 @@
   // their own order, then the pages with an open topic. The deck lands on the first page that needs him; Back goes into the finished ones.
   const CURPAGES = DECK.grows && ALLPAGES ? ALLPAGES.filter(p => !p.record) : ALLPAGES;
   const openTopic = id => { const x = DECK.steps.find(s => s.id === id); return !!x && !x.context && !(x.grow && x.grow.answered); };
-  // WHY a page marked new counts too (review 2026-12-19): a brand-new page holding only facts has no open topic, so it was filed under "Answered earlier"
-  // with a green bar: new content shown as something he had already answered, and its big New tag lost.
-  const needsHim = p => !!p.new || p.steps.some(openTopic);
+  // A page of facts he has not been shown (`unseen`) asks nothing, but filed under "Answered earlier" with a green bar he would never see it.
+  const needsHim = p => !!p.new || !!p.unseen || p.steps.some(openTopic);
   // WHY the finished pages fold into ONE page (Destin: pages with nothing left "lengthen the deck and make the progress bar look mostly done"): every page of
   // the stage with no open topic becomes a section of a single "Answered earlier" page, first in the deck, with one bar. Each section keeps its own title and
   // its answered cards (still openable, Reopen still works). The folded page takes the id of the first page it holds, so a comment saved against that page
@@ -265,7 +264,10 @@
   // Pictures side by side: the steps of a path (numbered), or one screen in its different states. `pk` starts the name an area on one is saved under.
   const screensRow = (x, pk) => !(x.screens || []).length ? '' : `<div class="screens">${x.screens.map((s, i) => pictureFig({ picture: s.picture, shows: s.shows, caption: (x.in_order ? i + 1 + '. ' : '') + (s.label || STATE_NAME[s.state]) }, '', `${pk} ${i + 1}`)).join('')}</div>`;
   const STATE_NAME = { loading: 'Loading', empty: 'Empty', error: 'Something went wrong', offline: 'Offline', phone: 'On a phone' };
-  const cannotLine = st => { const c = Object.entries(st.cannot || {}); return c.length ? `<p class="cannot">${c.map(([k, why]) => `<b>${STATE_NAME[k]}</b> never happens here: ${esc(why)}`).join('<br>')}</p>` : ''; };
+  const cannotLine = st => {
+    const c = [['unchanged', 'looks as it does today'], ['cannot', 'never happens here']].flatMap(([f, says]) => Object.entries(st[f] || {}).map(([k, why]) => `<b>${STATE_NAME[k]}</b> ${says}: ${esc(why)}`));
+    return c.length ? `<p class="cannot">${c.join('<br>')}</p>` : '';
+  };
   // The finished screens a design was matched to, folded; what the app does not have yet is always in view.
   const matchedBlock = st => !st.matched ? '' : `<div class="matched"><p><b>New in this design:</b> ${st.matched.new.length ? st.matched.new.map(esc).join(', ') : 'nothing; every part is already in the app'}</p>`
     + `<details class="cmpsame"><summary>Matched to ${st.matched.screens.length} finished screens</summary>${screensRow(st.matched, 'matched')}</details></div>`;
@@ -555,7 +557,7 @@
   };
   const unlooked = st => tickable(st) ? st.calls.filter(c => rowState(state.answers[st.id], c.id) === 'unlooked') : [];
   // Answered, for the counts: a "Yours to change" list only when EVERY row is ticked or changed.
-  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && y.v !== 'skip'); };
+  const isAnswered = st => { const y = state.answers[st.id]; return tickable(st) ? !!y && !unlooked(st).length : !!(y && y.v && (y.v !== 'skip' || st.optional)); };
   // WHY (Destin, round 11, on the rows: "these descriptions frequently make references to earlier rounds, external content, etc… maybe each
   // description/subheader should also have a 'more' button to offer an expanded description"): on a deck that grows a row is its bold line and one
   // plain line, and `more` (where it came from, the detail) sits behind a small More / Less link at the end of that plain line.
@@ -1990,14 +1992,14 @@
         const quiet = tk10 ? !seen10 : listy(st) && (!!st.context || (!n && !(a.accepted && a.v === 'yes')));
         tk.hidden = quiet; art.classList.toggle('nostate', quiet);
         tk.className = 'qstate ' + (tk10 ? (seen10 === st.calls.length ? 'ok' : 'none') : !on && !n ? 'none' : listy(st) && n ? 'chg' : 'ok');
-        tk.textContent = quiet ? '' : tk10 ? (seen10 === st.calls.length ? 'All looked at' : seen10 + ' of ' + st.calls.length + ' looked at') : !on && !n ? 'Not answered' : listy(st) ? (n ? n + (n === 1 ? ' change' : ' changes') : 'Accepted') : 'Answered' + (a.t ? ' ' + clock(a.t) : '');
+        tk.textContent = quiet ? '' : tk10 ? (seen10 === st.calls.length ? 'All looked at' : seen10 + ' of ' + st.calls.length + ' looked at') : !on && !n ? (st.optional ? 'You can skip this' : 'Not answered') : listy(st) ? (n ? n + (n === 1 ? ' change' : ' changes') : 'Accepted') : 'Answered' + (a.t ? ' ' + clock(a.t) : '');
       }
     });
     // A segment is a PAGE: solid once every question on it is answered, half-lit while some are.
     $$('#steps span').forEach((seg, i) => {
       const on = pageSteps(i).filter(st => !st.context && !settled(st)), n = on.filter(isAnswered).length;
       // A page whose topics are all answered already (nothing asked) shows as complete.
-      seg.className = ((on.length && n === on.length) || (!on.length && pageSteps(i).length) ? 'done' : n ? 'part' : '') + (i === cur ? ' on' : '');
+      seg.className = ((on.length && n === on.length) || (!on.length && pageSteps(i).length && (!PAGES || !PAGES[i].unseen || (state.passed || []).includes(PAGES[i].id))) ? 'done' : n ? 'part' : '') + (i === cur ? ' on' : '');
     });
     paintCompact();
     const done = askedNow().filter(isAnswered).length;
@@ -2151,6 +2153,7 @@
     if (PAGES) {
       // Every question on the page was on screen for the same stretch of time, and there is no
       // moment that belongs to one of them — so the elapsed seconds are split evenly across them.
+      if (PAGES[cur].unseen && !(state.passed || []).includes(PAGES[cur].id)) state.passed = [...(state.passed || []), PAGES[cur].id];
       const on = pageSteps(cur), each = on.length ? Math.round(secs / on.length) : 0;
       on.forEach(st => {
         if (settled(st)) return;   // no answer is written for a topic that is already answered
@@ -2288,7 +2291,7 @@
     stepStart = Date.now(); paintState();
     // Context lists are never "missing"; each missing one is named the way the page names it.
     // A "Yours to change" list is not a missing STEP; its unticked rows are named in their own warning below (round 10, R-2).
-    const missing = askedNow().filter(st => { if (tickable(st)) return false; const v = (state.answers[st.id] || {}).v; return !v || v === 'skip'; });
+    const missing = askedNow().filter(st => { if (tickable(st) || st.optional) return false; const v = (state.answers[st.id] || {}).v; return !v || v === 'skip'; });
     const lists = askedNow().filter(st => unlooked(st).length), nU = lists.reduce((n, st) => n + unlooked(st).length, 0);
     { const box = $('#unlooked'); box.style.display = nU ? 'flex' : 'none';
       // WHY plain names and the row's own words (round 10, R-2: "warn, list them, let me send anyway"): grouped by the page and list the screen shows; he can still send.

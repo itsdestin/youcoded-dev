@@ -2824,3 +2824,31 @@ print(c.path)`;
     assert.equal(await ev("document.querySelectorAll('.diffbox').length - document.querySelectorAll('#cards .diffbox').length"), 0, 'the approved picture has nothing outlined');
   } finally { c.close(); srv.kill(); }
 });
+
+test('a fact page he has not seen keeps its place, opens the deck and turns green once passed; a skippable box holds nothing up; a preview saves nothing', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-facts-')), spec = join(tmp, 'fa.json');
+  const page = (id, title) => ({ id, page: title, intro: 'Read.', stage: 'understanding' }), base = { words: true, surface: 'S', path: 'P' };
+  writeFileSync(spec, JSON.stringify({ title: 'FA', key: 'fa', out: 'fa.html', themes: ['midnight'], grows: true, goal: 'A quicker way in.', parts: [{ name: 'The first piece', state: 'current' }], tag: 'f', stage: 'understanding', steps: [
+    page('P-1', 'How it did'), { ...base, id: 'F-1', context: true, headline: 'What was found', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] },
+    page('P-2', 'Your picture of it'), { ...base, id: 'B-1', headline: 'How do you picture it?', today: 't', problem: 'p', proposal: 'x', answer: 'words', optional: true },
+    page('P-3', 'More facts'), { ...base, id: 'F-2', context: true, headline: 'What else', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] }] }));
+  { const r = spawnSync('python3', [RC, 'preview', spec, '--sizes', '900x700'], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  assert.ok(!existsSync(join(tmp, 'fa.answers.json')), 'the preview answered nothing for him');
+  const port = await freePort(), srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  let c;
+  try {
+    for (let i = 0; i < 60 && !(await fetch(`http://127.0.0.1:${port}/fa.html`).then(r => r.ok, () => false)); i++) await sleep(100);
+    c = await cdp(await freePort(), 1280, 800);
+    await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/fa.html` });
+    for (let i = 0; i < 60 && !(await c.evaluate('!!window.__deckReady').catch(() => false)); i++) await sleep(100);
+    const title = () => c.evaluate("document.querySelector('.ptitle').textContent"), green = () => c.evaluate("[...document.querySelectorAll('#steps span')].map(s => s.classList.contains('done'))");
+    assert.equal(await title(), 'How it did');
+    assert.deepEqual(await green(), [false, false, false]);
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(200);
+    assert.equal(await title(), 'Your picture of it');
+    assert.equal(await c.evaluate("document.querySelector('.qstate').textContent"), 'You can skip this');
+    await c.evaluate("document.querySelector('#save').click()"); await sleep(200);
+    assert.deepEqual(await green(), [true, true, false]);
+    assert.deepEqual(c.errors, []);
+  } finally { if (c) c.close(); srv.kill(); }
+});

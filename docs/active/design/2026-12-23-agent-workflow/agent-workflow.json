@@ -22,34 +22,30 @@
     {
      "id": "page",
      "call": "Everything you approve is kept on one page, in full.",
-     "why": "A helper working on Mesh’s devices page, for example, starts with every decision you made about it.",
-     "result": "pass"
+     "why": "A helper working on Mesh’s devices page, for example, starts with every decision you made about it."
     },
     {
      "id": "check",
      "call": "Finished work is checked against your decisions before you see it.",
-     "why": "A new helper goes through them one by one.",
-     "result": "pass"
+     "why": "A new helper goes through them one by one."
     },
     {
      "id": "decks",
      "call": "Decks open with the goal and its parts.",
-     "why": "Each choice also says when you would run into it.",
-     "result": "pass"
+     "why": "Each choice also says when you would run into it."
     },
     {
      "id": "screens",
      "call": "A finished screen appears beside the one you approved.",
-     "why": "Versions you did not pick are removed from the app first.",
-     "result": "pass"
+     "why": "Versions you did not pick are removed from the app first."
     },
     {
      "id": "simple",
      "call": "Simple screen mistakes are caught before you see them.",
-     "why": "Lines across boxes, sharp cut-offs, button order, uneven heights, and labels written as questions.",
-     "result": "pass"
+     "why": "Lines across boxes, sharp cut-offs, button order, uneven heights, and labels written as questions."
     }
-   ]
+   ],
+   "context": true
   },
   {
    "id": "P-how",
@@ -63,27 +59,31 @@
    "surface": "How features get built",
    "path": "The results",
    "headline": "Much better at remembering, only a little better at designing",
-   "_comment_third_number": "THE THIRD NUMBER GOES HERE: add {id, call, why, result: pass|unclear|fail} to calls, between \"again\" and \"honest\"",
+   "_comment_third_number": "THE THIRD NUMBER GOES HERE: add {id, call, why} to calls, between \"again\" and \"honest\"",
    "calls": [
     {
      "id": "mesh",
      "call": "Mesh decisions they got wrong: 2 of 230 the new way, about 24 of 115 the usual way.",
-     "why": "Agents wrote plans for four Mesh jobs, once the usual way and twice the new way. Pairing and closing chats were two of them.",
-     "result": "pass"
+     "why": "Agents wrote plans for four Mesh jobs, once the usual way and twice the new way. Pairing and closing chats were two of them."
     },
     {
      "id": "again",
      "call": "Your old corrections they repeated: 23 of 42 the new way, 31 of 42 the usual way.",
-     "why": "Agents built three finished features again from only your first request: the Context popup, “What the assistant was given”, and Office’s front page. Office barely improved.",
-     "result": "unclear"
+     "why": "Agents built three finished features again from only your first request: the Context popup, “What the assistant was given”, and Office’s front page. Office barely improved."
     },
     {
      "id": "honest",
      "call": "Screens still need you.",
-     "why": "Many of your corrections were choices you made after seeing a design. Agents did not guess those either way.",
-     "result": "fail"
+     "why": "Many of your corrections were choices you made after seeing a design. Agents did not guess those either way."
     }
-   ]
+   ],
+   "context": true
+  },
+  {
+   "id": "P-look",
+   "page": "How it looks",
+   "intro": "One screen built both ways, beside your finished one.",
+   "stage": "understanding"
   },
   {
    "id": "Q-look",
