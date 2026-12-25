@@ -25,7 +25,7 @@ last_verified: 2026-12-25
 | Say | Not |
 |---|---|
 | Enable sync | Turn on sync |
-| Helper | Specialist, sub-agent |
+| Specialist | Helper, sub-agent |
 | Try again | Retry |
 | Sign in | Sign in again |
 | Sign-in expires, has expired | ends, has ended |
