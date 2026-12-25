@@ -553,7 +553,6 @@ function picker(screens) {
   return mine(keep(pickNamed(screens)));
 }
 function pickNamed(screens) {
-  if (opt.all || (opt.check && !opt.names.length)) return screens;
   if (opt.all || (opt.check && !opt.names.length)) return screens; // names narrow --check: it used to ignore them and open all 775
   const unknown = [];
   const byName = opt.names.flatMap((n) => {
