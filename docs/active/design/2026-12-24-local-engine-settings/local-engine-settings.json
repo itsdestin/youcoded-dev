@@ -1782,25 +1782,29 @@
      "call": "A fresh reviewer read the finished change",
      "why": "19 findings, five of them serious. All but one are fixed; each is a row on the previous page.",
      "result": "pass",
-     "check": "code-review"
+     "check": "code-review",
+     "from": "W-5/k-review"
     },
     {
      "id": "k-trace",
      "call": "Every row you approved is traced to what was built",
      "why": "All 13 request rows have a row on the first After build page; none was dropped.",
-     "result": "pass"
+     "result": "pass",
+     "from": "W-5/k-trace"
     },
     {
      "id": "k-grader",
      "call": "A fresh grader compared the built screens with the pictures you picked",
      "why": "Layout, order and grouping match. Three differences were fixed afterwards and are in Found in review.",
-     "result": "pass"
+     "result": "pass",
+     "from": "W-5/k-grader"
     },
     {
      "id": "k-engine",
      "call": "Every setting saved and loaded on a real engine, in a separate test copy",
      "why": "Every setting reached the engine and it answered afterwards. Not testable there: guess-ahead distance and expert layers, which need models the test copy did not have.",
-     "result": "pass"
+     "result": "pass",
+     "from": "W-5/k-engine"
     },
     {
      "id": "k-themes",
@@ -1809,7 +1813,8 @@
      "result": "pass",
      "visual": true,
      "picture": "pictures/proof-themes-phone.jpg",
-     "shows": "built"
+     "shows": "built",
+     "from": "W-5/k-themes"
     },
     {
      "id": "k-final",
@@ -1821,7 +1826,8 @@
      "id": "k-gate",
      "call": "The done gate",
      "why": "It needs your submitted answers, so it runs right after you submit.",
-     "result": "unclear"
+     "result": "unclear",
+     "from": "W-5/k-gate"
     }
    ]
   },

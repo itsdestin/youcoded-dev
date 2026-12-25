@@ -1,98 +1,153 @@
 {
  "deck": "local-engine-settings",
- "started": "2026-12-25T10:36:43.642Z",
- "submitted": "2026-12-25T10:38:02Z",
- "cur": 4,
+ "started": "2026-12-25T22:16:44.324Z",
+ "submitted": "2026-12-25T22:19:11Z",
+ "cur": 5,
  "answers": {
-  "W-1": {
+  "Z-1": {
    "ok": {
-    "a-controls": true,
-    "a-simple": true,
-    "a-notice": true,
-    "a-wins": true,
-    "a-mark": true,
-    "a-apply": true,
-    "a-checked": true,
-    "a-undo": true,
-    "a-speed": true,
-    "a-lab": true,
-    "a-presets": true,
-    "a-sent": true,
-    "a-phone": true
+    "z-notice": true,
+    "z-checked": true,
+    "z-controls": true,
+    "z-simple": true,
+    "z-wins": true,
+    "z-mark": true,
+    "z-apply": true,
+    "z-undo": true,
+    "z-speed": true,
+    "z-lab": true,
+    "z-presets": true,
+    "z-sent": true,
+    "z-phone": true
    },
-   "t": 1798195050008,
+   "t": 1798237033881,
    "v": "yes",
-   "seconds": 46,
+   "seconds": 30,
    "theme": "youcoded"
   },
-  "W-2": {
+  "Z-5": {
    "ok": {
-    "g-engine": true,
-    "g-model": true,
-    "g-idle": true,
-    "g-failed": true,
-    "g-speed": true,
-    "g-phone": true
+    "v-close": true,
+    "v-replies": true,
+    "v-defaults": true,
+    "v-ranges": true,
+    "v-rows": true,
+    "v-one": true,
+    "v-busy": true
    },
-   "t": 1798195063907,
+   "t": 1798237131988,
    "v": "yes",
-   "seconds": 14,
+   "seconds": 7,
    "theme": "youcoded"
   },
-  "W-3": {
+  "Z-2": {
    "ok": {
-    "b1": true,
-    "b2": true,
-    "b3": true,
-    "b4": true,
-    "b5": true,
-    "b6": true,
-    "b7": true,
-    "b8": true
+    "y-card": true,
+    "y-engine": true,
+    "y-engine-idle": true,
+    "y-model": true,
+    "y-idle": true,
+    "y-failed": true,
+    "y-speed": true,
+    "y-refused": true,
+    "y-phone": true
    },
-   "t": 1798195068047,
+   "t": 1798237073428,
    "v": "yes",
+   "seconds": 40,
+   "theme": "youcoded"
+  },
+  "Z-3": {
+   "ok": {
+    "x-phone-list": true,
+    "x-compress": true,
+    "x-check": true,
+    "x-noanswer": true,
+    "x-numbers": true,
+    "x-undo": true,
+    "x-memory": true,
+    "x-warm": true,
+    "x-tokens": true,
+    "x-ctx-memory": true,
+    "x-ctx-cap": true,
+    "x-guessoff": true,
+    "x-flags": true,
+    "x-idle": true,
+    "x-builds": true,
+    "x-rest": true
+   },
+   "t": 1798237117778,
+   "v": "yes",
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "Z-4": {
+   "ok": {
+    "q1": true,
+    "q2": true,
+    "q3": true,
+    "q4": true,
+    "q5": true,
+    "q6": true,
+    "q7": true
+   },
+   "t": 1798237131988,
+   "v": "yes",
+   "seconds": 7,
+   "theme": "youcoded"
+  },
+  "Z-6": {
+   "ok": {
+    "f1": true,
+    "f2": true,
+    "f4": true,
+    "f6": true,
+    "f3": true,
+    "f5": true,
+    "f7": true,
+    "f8": true,
+    "f9": true,
+    "f10": true,
+    "f11": true,
+    "f12": true,
+    "f13": true,
+    "f14": true,
+    "f15": true,
+    "f16": true,
+    "f17": true,
+    "f19": true,
+    "f20": true,
+    "f18": true
+   },
+   "t": 1798237144286,
+   "v": "yes",
+   "seconds": 12,
+   "theme": "youcoded"
+  },
+  "Z-8": {
+   "results": {
+    "t-feel": "pass",
+    "t-speed": "pass",
+    "t-phone": "pass"
+   },
+   "v": "other",
+   "t": 1798237150939,
    "seconds": 4,
    "theme": "youcoded"
   },
-  "W-4": {
-   "ok": {
-    "c-replies": true,
-    "c-ctx": true,
-    "c-threads": true,
-    "c-rows": true,
-    "c-compress": true,
-    "c-ranges": true,
-    "c-close": true,
-    "c-busy": true,
-    "c-test": true,
-    "c-one": true
-   },
-   "t": 1798195078670,
-   "v": "yes",
-   "seconds": 11,
-   "theme": "youcoded"
-  },
-  "W-5": {
+  "Z-7": {
    "v": "yes",
    "accepted": true,
-   "seconds": 2,
+   "seconds": 4,
    "theme": "youcoded",
-   "t": 1798195082092
-  },
-  "W-6": {
-   "v": "yes",
-   "accepted": true,
-   "seconds": 2,
-   "theme": "youcoded",
-   "t": 1798195082092
+   "t": 1798237150939
   }
  },
  "built": {
-  "at": "2026-12-25T10:34:24Z",
+  "at": "2026-12-25T12:52:06Z",
   "branch": "session/388-local-engine-settings",
-  "commit": "2e5b3af1f7baa8180446791a3d1c7c59bf1d6933",
-  "spec_sha256": "cb9cf810878eea9b66b502344c4f30cae36596f004cd85d424d27d60294bf231",
+  "commit": "bd2700aadfb31ee102e771f39da99d059ba3aba1",
+  "spec_sha256": "5cd2d768876ddf0b05c8eacd7c0d8b363a267741a6a76493bf1f13a285320bf3",
   "spec_dirty": false,
   "ids": [
    "T-1",
@@ -119,7 +174,24 @@
    "W-3",
    "W-4",
    "W-5",
-   "W-6"
+   "W-6",
+   "Z-1",
+   "Z-2",
+   "Z-3",
+   "Z-4",
+   "Z-5",
+   "Z-6",
+   "Z-7",
+   "Z-8"
+  ]
+ },
+ "carried": {
+  "Z-1": [
+   "z-notice",
+   "z-checked"
+  ],
+  "Z-5": [
+   "v-close"
   ]
  }
 }
