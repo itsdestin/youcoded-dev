@@ -1,107 +1,94 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-25T07:57:10.145Z",
- "submitted": "2026-12-25T08:12:26Z",
- "cur": 4,
+ "started": "2026-12-25T08:56:25.137Z",
+ "submitted": "2026-12-25T09:02:40Z",
+ "cur": 3,
  "answers": {
-  "Q-65": {
+  "Q-71": {
+   "note": "the chips should be on the righhand ride. counds in line with filepath. also theres way too many gray chips and the difference between them is unclear. and the \"only on device\" chips should use the status dot, not the device icon",
+   "t": 1798189140139,
    "v": "pick",
-   "pick": "box",
-   "t": 1798185480230,
-   "note": "dont like the corder rounding. inside container doesn't feel like it matches outside container.",
-   "seconds": 50,
+   "pick": "under",
+   "seconds": 39,
    "theme": "youcoded"
   },
-  "Q-66": {
-   "v": "other",
-   "t": 1798185527847,
-   "note": "how does this currently work on remote access? i feel like the existing remote access approach is pretty decent?",
-   "seconds": 48,
-   "theme": "youcoded"
-  },
-  "Q-70": {
+  "Q-72": {
    "v": "pick",
-   "pick": "again",
-   "t": 1798185539450,
-   "seconds": 12,
+   "pick": "body",
+   "t": 1798189140139,
+   "seconds": 39,
    "theme": "youcoded"
   },
-  "Q-67": {
+  "Q-73": {
    "v": "pick",
-   "pick": "mixed",
-   "t": 1798186345670,
-   "note": "we should move the status chip to the top line in-line with names, then the file/chat counts under. then add a new grey chip for the laptop-only item.",
-   "seconds": 202,
+   "pick": "ring",
+   "t": 1798189140139,
+   "seconds": 39,
    "theme": "youcoded"
   },
-  "Q-68": {
-   "note": "these are terrible. separately i think i want to check for any other screens that have this same buddy image thing and possible remove it across the board lmao. we should probably show the projects page with the unsynced project selected, and then new copy that basically says (this project is not synced, enable? or create a new project?) kinda thing",
-   "t": 1798186345670,
-   "v": "other",
-   "seconds": 202,
-   "theme": "youcoded"
-  },
-  "Q-69": {
-   "t": 1798186345670,
-   "marks": [
-    {
-     "pic": "the picture",
-     "x": 2.8,
-     "y": 43.7,
-     "w": 85.3,
-     "h": 16.1,
-     "text": "after downloading, changes to the project's files will automatically sync across your devices."
-    },
-    {
-     "pic": "the picture",
-     "x": 4.1,
-     "y": 18.3,
-     "w": 82.9,
-     "h": 15.1,
-     "text": "Files for \"[project name]\" are stored only on your laptop. Enabling sync to access project files on this device."
-    },
-    {
-     "pic": "the picture",
-     "x": 4,
-     "y": 34,
-     "w": 78.8,
-     "h": 8,
-     "text": "*move this to bottom paragraph* Sensitive files like x, and rebuildable files like y, are not transfered between devices"
-    }
-   ],
-   "v": "other",
-   "seconds": 202,
-   "theme": "youcoded"
-  },
-  "L-20": {
+  "L-21": {
    "ok": {
     "phone-list": true,
-    "press": true,
-    "off": true,
-    "nosize": true,
-    "stop": true,
-    "done": true,
-    "silent": true,
-    "two": true,
-    "stopped": true
+    "phone-page": true,
+    "one-several": true,
+    "dl-phone": true,
+    "dl-page": true,
+    "dl-card": true,
+    "stop": true
    },
-   "t": 1798186345670,
+   "t": 1798189140139,
+   "v": "yes",
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "L-22": {
+   "ok": {
+    "one": true,
+    "several": true,
+    "send": true,
+    "slips": true,
+    "examples": true,
+    "which": true
+   },
+   "t": 1798189210058,
+   "v": "yes",
+   "seconds": 35,
+   "theme": "youcoded"
+  },
+  "L-23": {
+   "ok": {
+    "corners": true,
+    "draft": true
+   },
+   "t": 1798189210058,
+   "v": "yes",
+   "seconds": 35,
+   "theme": "youcoded"
+  },
+  "L-24": {
+   "ok": {
+    "first": true,
+    "returning": true,
+    "moved": true,
+    "empty": true,
+    "tour": true
+   },
+   "t": 1798189359013,
    "changes": {
-    "phone-empty": "needs work",
-    "downloading": "we can clean this up significantly. look for exisitng similar ui elsewhere",
-    "card-downloading": "no. clean this up"
+    "init": "add a braille spinner to left of initizalizing",
+    "phones": "i think these should be more centeered in the window. with text left-justified. remove the separate \"projects\" line above the \"keep your work together\" line"
    },
    "v": "other",
-   "seconds": 202,
+   "seconds": 149,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-24T13:06:48Z",
+  "at": "2026-12-25T08:54:11Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "71b69138218a3b0a042b867740e3025ad170e2e6",
-  "spec_sha256": "760ee3198e6d051f5a89687e06f7eb08bf2563228f694ae3d1cfaaf5904712e8",
-  "spec_dirty": true,
+  "commit": "61564c8d0c444c0bb5ef9c777166d918e10a0348",
+  "spec_sha256": "712b355bb126ef52ca86a9b81061a2d157f8b7526761a2ccf963eb32dad1cbc0",
+  "spec_dirty": false,
   "ids": [
    "F-1",
    "F-2",
@@ -187,10 +174,14 @@
    "Q-67",
    "Q-68",
    "Q-69",
-   "L-20"
+   "L-20",
+   "Q-71",
+   "Q-72",
+   "Q-73",
+   "L-21",
+   "L-22",
+   "L-23",
+   "L-24"
   ]
- },
- "pageNotes": {
-  "P-29": "can u further explain which files aren't synced?"
  }
 }

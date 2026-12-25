@@ -368,3 +368,13 @@ His main point: his quoted words were reworded. They are used exactly from now o
 - **Rows approved** [L-20]: the list on a phone; pressing one opens the window at once; device off greys the button; no size box until the size is known; Stop puts the row back; and the done, silent, two and stopped rows.
 - **Rows to redraw** [L-20]: the card on a phone "needs work"; the downloading row "we can clean this up significantly. look for exisitng similar ui elsewhere"; the same row in the card "no. clean this up".
 - **Page note, a question answered in chat:** "can u further explain which files aren't synced?"
+
+### Round 13 (deck submitted Dec 25, 2:02 am)
+
+- **Projects list** [Q-71, picked "under", but his note decides]: "the chips should be on the righhand ride. counds in line with filepath. also theres way too many gray chips and the difference between them is unclear. and the "only on device" chips should use the status dot, not the device icon". So: chips at the right edge, counts on the folder's line, a status dot in every chip. Which grey chips remain is drawn again.
+- **A device with no projects of its own: message in the page** [Q-72 "body"], with the draft words unchanged: "This project is not synced to this device. Enable sync, or create a new project."
+- **Downloading: the ring** [Q-73], in the list and on the page.
+- **All rows approved** [L-21, L-22, L-23]: phone layouts; "You can't undo this here." removed; the enable-sync window in every state, with the device's own name, "passwords and keys" and "installed packages", and the fixed slips; the "Runs on" corners; "This chat may already have started on Laptop. Check there before starting another."
+- **The character goes from every screen** [L-24, six places; the floating buddy stays]: the first-ever welcome screen, the welcome screen with no chat, "Initializing session...", "taken over on another device", the no-projects card, and the tour (its pointer goes too).
+  - "Initializing session...": "add a braille spinner to left of initizalizing".
+  - The no-projects card: "i think these should be more centeered in the window. with text left-justified. remove the separate "projects" line above the "keep your work together" line".
