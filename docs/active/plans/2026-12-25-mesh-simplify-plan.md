@@ -47,6 +47,7 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - A message that keeps failing shows in the existing "Something went wrong" box on Devices.
 - A chat that reached 16 rewrites says so (existing words if any fit).
 - A full disk shows nothing on either device; syncing resumes when space is freed.
+- "Devices couldn't start" offers only Report bug and Diagnose; restarting the app is the only way back. Add Try again?
 - New words needed: a chat that stopped syncing after 16 rewrites; an old chat file that cannot be read; a chat copy stopped by a full disk ("Not enough room" exists, but only for moving).
 
 ## Bugs that must be gone (code paths confirmed by a second reader)
