@@ -54,7 +54,10 @@ visit list); only Full Auto skips it.
 neutralises look-alike tags; the same function frames WebFetch. **Guard:**
 `assistant-web-browser.test.ts` ("page text is framed as untrusted"), the live `/inject` case.
 
-## Desktop only
-**Invariant:** every `browser:*` channel is `desktopOnly`; screens gate on
-`capabilities.assistantBrowser` (false on phones and Android). **Guard:** `bridge-surface.test.ts`
-("browser:* channel parity").
+## The browser runs on the computer; a phone may use it, not manage it
+**Invariant:** a paired phone or remote browser watches, taps, types and answers cards
+(`capabilities.assistantBrowser`). The window, sign-ins, site permissions, settings, stop and My Chrome
+setup stay `desktopOnly`. Each screen paces its own pictures; the page takes the shape of the screen in
+use. Android on its own backend has no Browser. A new push type goes in `PLAIN_PUSHES`
+(`remote-shim.ts`), or it never arrives. **Guard:** `browser-on-phone.test.ts`,
+`phone-open-set.test.ts`, `bridge-surface.test.ts`.
