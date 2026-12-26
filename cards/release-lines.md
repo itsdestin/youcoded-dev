@@ -238,3 +238,5 @@ One to three lines per merged change, written when it lands by `node scripts/car
 - youcoded#899 fixes | After you press Stop, steps that were waiting their turn no longer ask for approval or run.
 - youcoded#898 new | Local models write about 10 to 15% faster on Linux computers with an AMD Ryzen AI Max (Strix Halo) chip, using our own engine.
 - youcoded#900 fixes | Chats with a local model no longer warn that skills were left out when you have no skills installed.
+- youcoded#902 new | Local models have a settings page each: speed, memory and reply style, with a dot and reset on anything you changed and a quick speed test.
+- youcoded#902 new | The local engine has its own settings window; a change that stops a model loading says so and offers Undo.
