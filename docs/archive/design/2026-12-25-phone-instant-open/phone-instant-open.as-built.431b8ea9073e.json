@@ -1,0 +1,46 @@
+{
+ "title": "Phone app: instant opening and setup layout",
+ "key": "phone-instant-open",
+ "out": "phone-instant-open.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "themes": ["light"],
+ "steps": [
+  {"id": "P-1", "page": "Setup layout on the phone", "intro": "Pick where the choices sit. Every drawing is the real screen at phone size.", "stage": "design"},
+  {"id": "Q-1", "words": true, "surface": "Phone setup", "path": "The first screen after installing the phone app",
+   "headline": "How far down should the setup choices sit?",
+   "today": "The logo and all three choices are bunched in the top half. The bottom half of the phone is empty.",
+   "checked": "Photographed today from the polish campaign's version of the app.",
+   "problem": "The choices are a stretch for your thumb, and the screen looks unfinished.",
+   "proposal": "Move the choices down a lot and the logo down less. The logo stays still when you open a choice.",
+   "variants": [
+    {"id": "centre", "label": "Centre", "picture": "pictures/draft-centre.png", "shows": "proposed", "summary": "Choices in the middle of the screen, logo slightly lower.", "pros": ["Looks balanced, and everything fits on small phones."], "cons": ["The top choice is still a small stretch with one hand."]},
+    {"id": "low", "label": "Low of centre", "recommended": true, "picture": "pictures/draft-low.png", "shows": "proposed", "summary": "Choices just below the middle, logo a bit lower again.", "pros": ["Easy to reach with one thumb.", "Still fits a small phone without scrolling."], "cons": ["A clear gap opens between the logo and the choices."]},
+    {"id": "thumb", "label": "Near the bottom", "picture": "pictures/draft-thumb.png", "shows": "proposed", "summary": "Choices in the bottom half, right by your thumb.", "pros": ["The easiest to reach."], "cons": ["On a small phone the opened choice runs off the bottom and needs a scroll."]}
+   ]},
+  {"id": "P-2", "page": "If they tap before it is ready", "intro": "Setup shows at once while the assistant is still unpacking behind it. Reading and opening a choice works immediately.", "stage": "design"},
+  {"id": "Q-2", "words": true, "surface": "Phone setup", "path": "Setup, open a choice, press a Log in button in the first few seconds",
+   "headline": "What should someone see if they press Log in too early?",
+   "today": "Nobody can press early: a waiting screen covers everything until the assistant is unpacked.",
+   "checked": "Read in the app's code. Unpacking took about 11 seconds on your Flip7 in an older test.",
+   "problem": "With setup showing at once, a fast person can press Log in before the app can open the sign-in page.",
+   "proposal": "Remember the press and open the sign-in page by itself the moment it can. Only this short wait is ever shown.",
+   "variants": [
+    {"id": "button", "label": "On the button", "recommended": true, "picture": "pictures/draft-wait-button.png", "shows": "proposed", "summary": "The pressed button says it is getting ready. Nothing else moves.", "pros": ["Feels like the press worked, not like a waiting screen.", "All options still takes you back, which cancels it."], "cons": ["No bar, so you cannot see how far along it is."]},
+    {"id": "card", "label": "A progress card", "picture": "pictures/draft-wait-card.png", "shows": "proposed", "summary": "The choices give way to a bar and a Cancel button, like the iPhone app.", "pros": ["Shows how far along it is."], "cons": ["This is a waiting screen, which you asked not to see."]}
+   ]},
+  {"id": "P-3", "page": "Other things you would notice", "intro": "Tick what is fine; use the pencil to change one.", "stage": "design"},
+  {"id": "L-1", "words": true, "surface": "Phone setup", "path": "First launch", "headline": "What else changes on first launch",
+   "calls": [
+    {"id": "full", "call": "A full phone is said on the setup screen itself", "why": "It replaces the choices as soon as it happens, with Try again.", "visual": true, "picture": "pictures/draft-full.png", "shows": "proposed",
+     "more": {"today": "A plain separate screen says the phone is out of space.", "problem": "With setup already on screen, a failure behind it could go unseen until someone presses a button.", "change": "The failure appears by itself where the choices were. Other start-up failures use the same card and keep Report bug and the details.", "cons": ["Someone reading the choices is interrupted. The alternative is letting them pick and then fail."]}},
+    {"id": "notify", "call": "Android's \"Allow notifications?\" box waits until setup is finished", "why": "Today it pops up the instant the app opens, and would now cover the setup screen.",
+     "more": {"today": "Android asks before the app has shown anything or said why.", "problem": "An instant setup screen would be covered by that box straight away.", "change": "It is asked once, after sign-in is done. Until then the app shows no alerts, and none are needed.", "pros": ["The first thing people see is YouCoded."], "cons": ["Someone who leaves setup unfinished is never asked."]}},
+    {"id": "iphone", "call": "The iPhone app gets the same lower layout", "why": "Both phone apps share this screen. Computers and web browsers stay as they are.",
+     "more": {"today": "The iPhone and Android apps draw the same setup screen.", "problem": "Moving only Android would make the two phone apps look different.", "change": "Both phones move. Only Android's start-up changes; the iPhone's start-up is not touched here.", "affects": "Computers, narrow computer windows and the web sign-in page keep today's spacing."}},
+    {"id": "opened", "call": "An opened choice sits in the same low area", "why": "Its heading moves up slightly, because the opened card is taller.", "visual": true, "picture": "pictures/draft-low-plan.png", "shows": "proposed",
+     "more": {"today": "Opening a choice grows the card downwards from a fixed top.", "problem": "From a lower start, a tall card could run off the bottom.", "change": "The card is placed with room left below it, so both Log in buttons stay on screen. Drawn here with Low of centre."}}
+   ]}
+ ]
+}

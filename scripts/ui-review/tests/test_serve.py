@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.dirname(HERE)); sys.path.insert(0, HERE)
 from fixture import make_fixture, live_spec
 from deck.spec import load_spec, workspace_root
-from deck.serve import answers_path, build_app, make_server, preferred_ports, rewrite_stale_live, rotate_submitted, serve, summary, wait_for_submit, write_atomic
+from deck.serve import dropped_answers, answers_path, build_app, make_server, preferred_ports, rewrite_stale_live, rotate_submitted, serve, summary, wait_for_submit, write_atomic
 
 def post(url, obj):
     req = urllib.request.Request(url, data=json.dumps(obj).encode(), headers={'content-type': 'application/json'}, method='POST')
@@ -153,6 +153,18 @@ class ServeTests(unittest.TestCase):
             self.assertEqual(json.load(open(answers_path(self.spec)))['answers']['S-1']['v'], 'other')
         finally:
             srv.shutdown(); srv.server_close()
+    def test_only_blank_or_left_entries_may_go_missing_from_a_save(self):
+        ap = os.path.join(self.tmp, 'd.answers.json')
+        blank = {'v': 'skip', 'seconds': 54, 'theme': 'midnight', 't': 1}
+        def dropped(saved, incoming=None):
+            write_atomic(ap, {'deck': 'd', **saved}); return dropped_answers(ap, {'deck': 'd', 'answers': {}, **(incoming or {})})
+        self.assertEqual(dropped({'answers': {'C-1': blank}}), [])
+        for words in ({'note': 'hi'}, {'marks': [{'text': 'here'}]}, {'changes': {'r': 'no'}}, {'ok': {'r': True}}, {'v': 'yes'}):
+            self.assertEqual(dropped({'answers': {'C-1': {**blank, **words}}}), ['C-1'], words)
+        said = {'answers': {'Q-1': {'v': 'yes', 't': 5}}, 'reopened': {'Q-1': True}, 'reopenedAt': {'Q-1': 5}}
+        self.assertEqual(dropped(said, {'left': {'Q-1': 9}}), [])          # he left it as answered afterwards
+        self.assertEqual(dropped(said, {'left': {'Q-1': 3}}), ['Q-1'])     # an older tab, from before he reopened it
+        self.assertEqual(dropped(said), ['Q-1'])
     def test_a_page_of_an_older_build_can_neither_save_nor_submit_and_its_file_is_set_aside(self):
         # Round 13: a tab of the previous round's page kept autosaving into the answers file after the deck was rebuilt, and the new page loaded it.
         # The server now knows the build it serves: a page stamped with any other build is refused (reason old-build), and a file an older build left is

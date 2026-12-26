@@ -1,0 +1,48 @@
+{
+ "deck": "phone-instant-open",
+ "started": "2026-12-25T09:40:11.103Z",
+ "submitted": "2026-12-25T09:43:12Z",
+ "cur": 2,
+ "answers": {
+  "Q-1": {
+   "v": "pick",
+   "pick": "low",
+   "t": 1798191683486,
+   "note": "move it back up slightly, so its kinda betweena/b. move title down just a smidge",
+   "seconds": 72,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "v": "pick",
+   "t": 1798191770933,
+   "note": "we should wait till after the user presses sign in (so the assistant has as much background time as possible to get ready) then show a \"still getting ready\" progress card like this after the user clikcs sign in.",
+   "pick": "card",
+   "seconds": 87,
+   "theme": "youcoded"
+  },
+  "L-1": {
+   "ok": {
+    "full": true,
+    "notify": true,
+    "iphone": true,
+    "opened": true
+   },
+   "t": 1798191791313,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T08:35:51Z",
+  "branch": "session/phone-instant-open",
+  "commit": "d64352453179858173633f030dc8ffd01e571c7c",
+  "spec_sha256": "431b8ea9073e83a6c3fad3c243d154d3b6593b603e3af466dc7aa1f1f7eaf585",
+  "spec_dirty": true,
+  "ids": [
+   "Q-1",
+   "Q-2",
+   "L-1"
+  ]
+ }
+}
