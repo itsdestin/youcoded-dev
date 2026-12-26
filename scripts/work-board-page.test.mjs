@@ -80,3 +80,11 @@ test('Big picture has no hand-dated "Became real" card, and Shipped lists merged
   assert.match(v, /shipped:\{t:'Shipped in the last 30 days'[\s\S]*?SHIPPED\.filter\(x=>x\.date>=cut\)/);
   assert.match(v, /row:x=>`<button class="row rowbtn" data-card-open=/);
 });
+
+test('a photograph of the Screens tab can wait for its lazy pictures (no early, blank tiles)', () => {
+  // WHY (Destin, 2026-12-13: "several tiles with blank pictures"): the pictures were fine; the still photo was taken before the lazy
+  // ones in view had loaded. scrollBoardTo scrolls and resolves only when every picture in view is there, or says how many are not.
+  const page = buildPage(root, { pageMode: true, tidy: { deps: [], idle: [] }, release });
+  assert.match(page, /window\.scrollBoardTo=function/);
+  assert.match(page, /pictures in view did not load/);
+});

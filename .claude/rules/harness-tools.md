@@ -22,11 +22,11 @@ verify:
     contains: "rebaseReportedCwd"
   - path: youcoded/desktop/src/main/harness/shell-registry.ts
     contains: "SIGTERM"
-  - test: youcoded/desktop/tests/shell-registry.test.ts
+  - test: youcoded/desktop/tests/background-commands.test.ts
   - test: youcoded/desktop/tests/bash-background.test.ts
   - path: youcoded/desktop/src/main/harness/tools/grep.ts
     contains: "path-separator"
-  - test: youcoded/desktop/tests/harness-tools-core.test.ts
+  - test: youcoded/desktop/tests/assistant-file-tools.test.ts
   - path: youcoded/desktop/src/main/harness/skills/skill-catalog.ts
   - path: youcoded/desktop/src/main/harness/tools/skill.ts
   - path: youcoded/desktop/src/main/harness/injection/path-triggers.ts
@@ -34,10 +34,10 @@ verify:
   - path: youcoded/desktop/src/main/harness/injection/injection-budget.ts
     contains: "truncated"
   - test: youcoded/desktop/tests/skill-catalog.test.ts
-  - test: youcoded/desktop/tests/skill-tool-gating.test.ts
+  - test: youcoded/desktop/tests/harness-session-tools.test.ts
   - test: youcoded/desktop/tests/injection-budget.test.ts
   - test: youcoded/desktop/tests/path-triggers.test.ts
-  - test: youcoded/desktop/tests/rule-injection.test.ts
+  - test: youcoded/desktop/tests/project-rules-for-the-assistant.test.ts
   - test: youcoded/desktop/tests/send-user-file-tool.test.ts
   - path: youcoded/desktop/src/main/harness/tools/arg-errors.ts
     contains: "unknown parameter"
@@ -48,7 +48,7 @@ verify:
   - test: youcoded/desktop/tests/tool-arg-errors.test.ts
   - test: youcoded/desktop/tests/native-tools-polish.test.ts
   - test: youcoded/desktop/tests/read-pdf.test.ts
-  - test: youcoded/desktop/tests/ask-user-question-card-other.test.tsx
+  - test: youcoded/desktop/tests/tool-cards-in-the-chat.test.tsx
   - path: youcoded/desktop/src/main/harness/tools/send-user-file.ts
     contains: "permissionSubject: [(][)] => undefined"
   - path: youcoded/desktop/src/main/harness/mcp/mcp-registry.ts
@@ -62,9 +62,8 @@ verify:
     contains: "_youcodedOwnedMcpServers"
   - test: youcoded/desktop/tests/mcp-registry.test.ts
   - test: youcoded/desktop/tests/mcp-client.test.ts
-  - test: youcoded/desktop/tests/mcp-manager.test.ts
+  - test: youcoded/desktop/tests/outside-tool-servers.test.ts
   - test: youcoded/desktop/tests/mcp-tools.test.ts
-  - test: youcoded/desktop/tests/mcp-gating.test.ts
   - test: youcoded/desktop/tests/mcp-reconciler.test.ts
   - test: youcoded/desktop/tests/mcp-startup-wiring.test.ts
 ---
@@ -81,7 +80,7 @@ Depth for every bullet: `youcoded/docs/native-runtime.md`. Sessions: `native-run
 - Tools declare what they omitted (`bounds`); `composeNotice` renders it, never hand-written truncation prose.
 - Background Bash is host-owned per session: tree kill (SIGTERM then SIGKILL), a time limit hands off rather than kills (except a leading `sleep`), stdin closed.
 
-## Web (guards: `net-guard`, `web-fetch-tool`, `search-*`)
+## Web (guards: `net-guard`, `assistant-fetches-a-web-page`, `search-*`)
 - Follow redirects manually and re-validate every hop (SSRF); never `redirect:'follow'`.
 - Keep WebFetch's `MAX_TAGS`/`MAX_DEPTH` guard (Readability is quadratic).
 - A DDG `202` is rate limiting: never retry.

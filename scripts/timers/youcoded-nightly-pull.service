@@ -1,0 +1,17 @@
+# WHY (Destin, 2026-12-19: "turn it on, with the timer"): brings the nightly last-release-vs-master comparison to this computer
+# so the work board's Screens tab already shows it when he opens the board. GitHub photographs everything at 08:07 UTC
+# (01:07 Arizona); this runs after that (see the .timer). It only downloads into scratch/what-changed/latest; it never touches the app.
+[Unit]
+Description=Download the newest nightly screens comparison for the work board
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+# WHY the script lives in the SHARED workspace checkout and the check is in the command: before the work is merged the script is not
+# there yet, and a missing file must be a quiet, clearly logged no-op, not a failed unit. %h is his home folder.
+# `gh` needs his signed-in config (~/.config/gh), which a user service can read; PATH is spelled out because user services start with a short one.
+Environment=PATH=/usr/local/bin:/usr/bin:/bin
+WorkingDirectory=%h/youcoded-dev
+ExecStart=/bin/sh -c 'f="$HOME/youcoded-dev/scripts/shoot/what-changed/latest.mjs"; if [ -f "$f" ]; then exec node "$f"; else echo "youcoded-nightly-pull: $f is not there yet (the screens tools are not merged into the shared workspace); nothing to do"; fi'
+Nice=10

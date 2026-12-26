@@ -76,3 +76,22 @@ test('the last page drawn is answered at once, gzipped when asked; nothing befor
     assert.ok(packed.gz.length < html.length / 10);
   } finally { delete process.env.WORK_BOARD_CACHE; }
 });
+
+test('the nightly comparison\'s pictures reach the page by default, and only from the run\'s board folder', () => {
+  // WHY (Destin, 2026-12-13): the installed board has no route to the nightly pictures; they go through this program. On by default (2026-12-19); the off switch is a marker file or WORK_BOARD_NIGHTLY=0.
+  const { ws } = rig();
+  const board = path.join(ws, 'scratch', 'what-changed', 'latest', 'board');
+  fs.mkdirSync(path.join(board, 'shots'), { recursive: true });
+  fs.writeFileSync(path.join(board, 'changes.json'), '{}'); fs.writeFileSync(path.join(ws, 'scratch', 'what-changed', 'latest', 'changes.json'), '{}');
+  fs.writeFileSync(path.join(board, 'shots', 'chat#a.jpg'), 'x');
+  fs.writeFileSync(path.join(ws, 'scratch', 'what-changed', 'secret.jpg'), 'no');
+  const ask = (names) => handle(ws, { op: 'pictures', names }).pictures;
+  const ok = 'changes/shots/chat#a.jpg';
+  assert.match(ask([ok])[ok], /^data:image\/jpeg;base64,/, 'on by default');
+  fs.writeFileSync(path.join(ws, 'scratch', 'what-changed', 'hide-in-page'), '');
+  assert.deepEqual(ask([ok]), {}, 'the off marker hides them');
+  fs.rmSync(path.join(ws, 'scratch', 'what-changed', 'hide-in-page'));
+  process.env.WORK_BOARD_NIGHTLY = '0';
+  try { assert.deepEqual(ask([ok]), {}, 'the env off switch hides them'); } finally { delete process.env.WORK_BOARD_NIGHTLY; }
+  assert.deepEqual(ask(['changes/shots/../../secret.jpg', 'changes/other/x.jpg', 'changes/shots/missing.jpg']), {}, 'nothing outside the board folder');
+});

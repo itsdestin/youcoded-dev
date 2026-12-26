@@ -33,7 +33,7 @@ verify:
     contains: "extractStderr"
   - path: youcoded/desktop/src/main/sync-service.ts
     contains: "HEALTH_POLL_INTERVAL_MS"
-  - test: youcoded/desktop/tests/sync-service.test.ts
+  - test: youcoded/desktop/tests/backup-health-check.test.ts
   - path: youcoded/desktop/src/main/snapshot-retention.ts
   - path: youcoded/desktop/src/main/sync-spaces/gc-policy.ts
   - path: youcoded/desktop/src/main/device-identity.ts
@@ -42,26 +42,26 @@ verify:
     contains: "removeDevice"
   - test: youcoded/desktop/tests/device-identity.test.ts
   - test: youcoded/desktop/tests/sync-transport-contract.ts
-  - test: youcoded/desktop/tests/sync-spaces-git-transport.test.ts
-  - test: youcoded/desktop/tests/sync-spaces-engine.test.ts
+  - test: youcoded/desktop/tests/sync-transport.test.ts
+  - test: youcoded/desktop/tests/sync-engine.test.ts
   - path: youcoded/desktop/src/main/sync-spaces/git-transport.ts
     contains: "dropOversizeFromOutgoing"
   - path: youcoded/desktop/src/main/sync-spaces/git-transport.ts
     contains: "holdUnmanaged"
   - path: youcoded/desktop/src/main/sync-spaces/guards.ts
     contains: "isNeverSyncPath"
-  - test: youcoded/desktop/tests/sync-spaces-daily-backup.test.ts
+  - test: youcoded/desktop/tests/sync-backup-and-state.test.ts
   - path: youcoded/desktop/src/main/sync-spaces/repair.ts
     contains: "deleteZeroByteObjects"
   - path: youcoded/desktop/src/main/sync-spaces/self-sync-status.ts
     contains: "deriveSelfLastSyncEpochSec"
-  - test: youcoded/desktop/tests/sync-spaces-repair.test.ts
+  - test: youcoded/desktop/tests/sync-discovery-and-repair.test.ts
   - test: youcoded/desktop/tests/self-sync-status.test.ts
-  - test: youcoded/desktop/tests/sync-hub-socket.test.ts
+  - test: youcoded/desktop/tests/sync-hub-connection.test.ts
   - test: youcoded/desktop/tests/device-activity-label.test.ts
   - test: youcoded/desktop/tests/sync-warnings-lifecycle.test.ts
-  - test: youcoded/desktop/tests/github-connect.test.ts
-  - test: youcoded/desktop/tests/sync-spaces-project-registry.test.ts
+  - test: youcoded/desktop/tests/connecting-github.test.ts
+  - test: youcoded/desktop/tests/sync-projects-and-devices.test.ts
 ---
 # Sync Spaces, SyncHub, backup & GitHub-connect
 

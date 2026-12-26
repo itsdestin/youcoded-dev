@@ -110,11 +110,27 @@ def live_tidy(t):
     return len(rows) - 1, '<div class="cstack">' + ''.join(rows) + '</div>'
 
 
-def render(cards, leftovers, dev_only, T, sechead, fold, pic, tidy=None):
+def check_alerts(checks):
+    """One red line for each scheduled GitHub check whose newest run failed: "Nightly check failed on Dec 12" and an Open button.
+    WHY at the very top of Today (Destin, 2026-12-13): a failing nightly or daily check means the app or a service it
+    needs may be broken, so it must be seen before any item; nothing is drawn when both passed or could not be read."""
+    import datetime
+    out = []
+    for c in (checks or {}).get('failed', []):
+        try: when = datetime.datetime.fromisoformat(c['createdAt'].replace('Z', '+00:00')).astimezone()
+        except (ValueError, KeyError, AttributeError): when = None
+        day = f'{when.strftime("%b")} {when.day}' if when else 'an earlier day'
+        verb = 'did not finish' if c.get('conclusion') in ('cancelled', 'timed_out') else 'failed'
+        out.append(f'<div class="lcheck" role="alert"><span class="t-sm">{E(c["name"])} {verb} on {E(day)}</span>'
+                   f'<a class="btn sm" href="{E(c["url"])}" target="_blank" rel="noopener" data-tip="Opens the failed run on GitHub, where its log says which step broke. It checks that {E(c.get("what", "the app works"))}.">Open</a></div>')
+    return out
+
+
+def render(cards, leftovers, dev_only, T, sechead, fold, pic, tidy=None, checks=None):
     import datetime
     today = datetime.date.today()
     rows = [as_row(c, today) for c in cards]
-    out = []
+    out = check_alerts(checks)
     # ---- the controls in the fixed head: search and tag (143 items need finding)
     # WHY areas, not the old roadmap tags (2026-10-16): the filter offers the same plain areas the cards show
     tags = sorted({c.get('area') for c in cards if c.get('area')})
@@ -213,6 +229,8 @@ select.field{width:auto;cursor:pointer} .field:focus-visible{outline:2px solid v
 .btn.danger{background:var(--status-error);color:#fff;border-color:transparent}
 .lerr{border:1px solid color-mix(in srgb,var(--status-error) 30%,transparent);background:color-mix(in srgb,var(--status-error) 10%,transparent);border-radius:var(--radius-lg);padding:10px 12px;font-size:12px;white-space:pre-wrap}
 .lerr[hidden]{display:none}
+.lcheck .btn{text-decoration:none}
+.lcheck{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;border:1px solid color-mix(in srgb,var(--status-error) 30%,transparent);background:color-mix(in srgb,var(--status-error) 10%,transparent);border-radius:var(--radius-lg);padding:8px 12px}
 .lpick{display:flex;align-items:flex-start;gap:10px;padding:8px 12px;cursor:pointer;margin:0}
 .lpick input{margin-top:3px;accent-color:var(--accent)}
 .dtext{white-space:pre-wrap;font-size:12px;line-height:1.5;color:var(--fg-2);margin:0}

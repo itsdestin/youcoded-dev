@@ -1,0 +1,236 @@
+{
+  "title": "Three things the real-user walk-through found: pick a design for each",
+  "key": "test-rethink-designs",
+  "out": "test-rethink.designs.html",
+  "images": "images/test-rethink.designs",
+  "runs": {
+    "today": "runs/designs"
+  },
+  "themes": [
+    "youcoded"
+  ],
+  "crops": {
+    "m-today-head": [
+      "design",
+      "market-today",
+      "220x47+0+0"
+    ],
+    "m-today-form": [
+      "design",
+      "market-today",
+      "440x460+500+230"
+    ],
+    "m-a-head": [
+      "design",
+      "market-a",
+      "220x47+0+0"
+    ],
+    "m-a-form": [
+      "design",
+      "market-a",
+      "440x460+500+230"
+    ],
+    "m-b-head": [
+      "design",
+      "market-b",
+      "220x47+0+0"
+    ],
+    "m-b-form": [
+      "design",
+      "market-b",
+      "440x460+500+230"
+    ],
+    "m-c-head": [
+      "design",
+      "market-c",
+      "220x47+0+0"
+    ],
+    "m-c-form": [
+      "design",
+      "market-c",
+      "440x460+500+230"
+    ],
+    "edit-today": [
+      "design",
+      "edit-today-open",
+      "490x380+947+410"
+    ],
+    "edit-a": [
+      "design",
+      "edit-a",
+      "490x380+947+410"
+    ],
+    "edit-b": [
+      "design",
+      "edit-b",
+      "490x380+947+410"
+    ],
+    "cc-today": [
+      "design",
+      "cc-today",
+      "414x334+513+403"
+    ],
+    "cc-a": [
+      "design",
+      "cc-a",
+      "414x334+513+403"
+    ],
+    "cc-b": [
+      "design",
+      "cc-b-open",
+      "414x334+513+403"
+    ],
+    "cc-c": [
+      "design",
+      "cc-c-installing",
+      "414x334+513+403"
+    ]
+  },
+  "steps": [
+    {
+      "id": "D-1",
+      "surface": "Welcome screen",
+      "path": "Open the app with no chat open",
+      "headline": "With no chat open, how should someone get to the marketplace of skills and themes?",
+      "notice": "Today the only way in without a chat is Settings, then Appearance, then Theme, then Browse marketplace. A new user in the walk-through never found it. Every design here opens the same marketplace screen that exists today.",
+      "risk": "Only the default theme was photographed. The phone version of each was photographed too and fits.",
+      "variants": [
+        {
+          "id": "today",
+          "label": "Leave it",
+          "crop": [
+            {
+              "crop": "m-today-head",
+              "label": "Top bar"
+            },
+            {
+              "crop": "m-today-form",
+              "label": "Welcome screen"
+            }
+          ],
+          "summary": "No change. The marketplace stays reachable from inside a chat, the Library, and Settings.",
+          "risk": "New users keep not finding skills and themes until they have a chat open."
+        },
+        {
+          "id": "icon",
+          "label": "Shop icon",
+          "crop": [
+            {
+              "crop": "m-a-head",
+              "label": "Top bar"
+            },
+            {
+              "crop": "m-a-form",
+              "label": "Welcome screen"
+            }
+          ],
+          "summary": "A shop icon in the top bar, after the folder icon. It is the same icon the skills drawer already uses.",
+          "risk": "An icon with no words: a new user has to guess what it is. It would also need adding to the top bar inside a chat, or it disappears once a chat opens."
+        },
+        {
+          "id": "button",
+          "label": "Welcome button",
+          "crop": [
+            {
+              "crop": "m-b-head",
+              "label": "Top bar"
+            },
+            {
+              "crop": "m-b-form",
+              "label": "Welcome screen"
+            }
+          ],
+          "summary": "A button under the start form that says what it does. Returning users see it under Resume session.",
+          "risk": "One more thing on the first screen a new user sees, before they have started anything."
+        },
+        {
+          "id": "both",
+          "label": "Icon and button",
+          "crop": [
+            {
+              "crop": "m-c-head",
+              "label": "Top bar"
+            },
+            {
+              "crop": "m-c-form",
+              "label": "Welcome screen"
+            }
+          ],
+          "summary": "Both. The button teaches where it is; the icon is there for later. This is the one I would pick.",
+          "risk": "The same place is offered twice on one screen."
+        }
+      ]
+    },
+    {
+      "id": "D-2",
+      "surface": "Files panel",
+      "path": "Open a document from the files panel and leave the file list showing",
+      "headline": "While the file list is showing, should the Edit and Comments buttons stay on the document?",
+      "notice": "Today both buttons vanish while the list is open and return when it closes. That was your design from July, so the button only appears when the document has the full width. A new user with the list open could not find how to edit.",
+      "risk": "Shown at a normal window width. The narrow-window result is written under each design.",
+      "variants": [
+        {
+          "id": "today",
+          "label": "Leave it",
+          "crop": "edit-today",
+          "summary": "No buttons while the list is open. Nothing covers the document.",
+          "risk": "People who keep the list open never see Edit or Comments."
+        },
+        {
+          "id": "both",
+          "label": "Show both",
+          "crop": "edit-a",
+          "summary": "Comments and Edit always show. They float over the last line of the page, as they already do with the list closed.",
+          "measured": "In a 700 px wide window the Comments button is cut off at its left edge",
+          "risk": "Covers a line of the document that was readable before, and does not fit a narrow window."
+        },
+        {
+          "id": "edit-only",
+          "label": "Show only Edit",
+          "crop": "edit-b",
+          "summary": "Edit always shows; Comments still waits for the list to close. This is the one I would pick.",
+          "measured": "Fits cleanly down to a 700 px wide window",
+          "risk": "Comments is still hidden while the list is open, and appears and disappears as the list opens and closes."
+        }
+      ]
+    },
+    {
+      "id": "D-3",
+      "surface": "Start a session",
+      "path": "The start form, with Claude Code chosen on a computer that does not have Claude Code",
+      "headline": "When the chosen model needs Claude Code and it is not installed, what should the start form do?",
+      "notice": "This is now rare: after this session's fix a brand-new user starts on the built-in assistant, and the model list already greys out Claude Code models with an Install link. What is left is a form that already has a Claude Code model chosen, where Start looks ready and then fails.",
+      "risk": "In every design, installing needs internet, takes a few minutes, can fail, and is followed by signing in to Claude. The failed-install message is not drawn yet. Phones cannot install Claude Code themselves, so phones would need their own wording.",
+      "variants": [
+        {
+          "id": "today",
+          "label": "Leave it",
+          "crop": "cc-today",
+          "summary": "The form looks ready. Pressing Start fails.",
+          "risk": "The person sees a start that does not work, with no hint that something needs installing."
+        },
+        {
+          "id": "notice",
+          "label": "Notice with Install",
+          "crop": "cc-a",
+          "summary": "A line under the model says what is missing, with an Install button. Start stays grey until it is installed. This is the one I would pick.",
+          "risk": "The form grows by one row."
+        },
+        {
+          "id": "empty",
+          "label": "Nothing chosen",
+          "crop": "cc-b",
+          "summary": "The form opens with no model chosen and Start grey. Claude Code models sit greyed in the list with the Install link they already have (shown open).",
+          "risk": "The most steps for someone who wants Claude Code: find the greyed row, follow its link to Settings, install there, come back."
+        },
+        {
+          "id": "silent",
+          "label": "Install on Start",
+          "crop": "cc-c",
+          "summary": "The form looks like today. Pressing Start installs Claude Code first, and this progress line replaces the button.",
+          "risk": "A button that says Start session begins a download of several minutes without asking."
+        }
+      ]
+    }
+  ]
+}

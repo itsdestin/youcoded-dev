@@ -1,0 +1,1363 @@
+{
+  "title": "Screens check for the 1.3.4 release",
+  "key": "release-screens-v1-3-4-trackg",
+  "out": "release-review.html",
+  "images": "images/release-review",
+  "runs": {
+    "before": "../../../../../scratch/what-changed/v1.3.4-trackG/before",
+    "after": "../../../../../scratch/what-changed/v1.3.4-trackG/after"
+  },
+  "themes": [
+    "halftone-dimension",
+    "meadow-mist"
+  ],
+  "steps": [
+    {
+      "id": "C-1",
+      "surface": "Chat",
+      "path": "Terminal · Phone browser",
+      "crop": "chat/terminal#phone-browser",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “Sonnet | Auto effort” is now “Sonnet”; New button “Theme: Halftone Dimension. Click to cycle theme”; Gone: button “10 more sessions”: It was there in 1.3.4.",
+      "notice": "The same change shows on 19 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Admin choices phone",
+        "Chat · Attachments phone",
+        "Chat · Background built-in assistant phone",
+        "Chat · Install claude code tab",
+        "Chat · Installing claude code tab",
+        "Chat · Built-in assistant startup ready",
+        "Chat · Permission phone",
+        "Chat · Phone",
+        "Chat · Phone catching up",
+        "Chat · Phone out of date",
+        "and 8 more"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-2",
+      "surface": "Chat",
+      "path": "Chat · Installing claude code tab",
+      "crop": "chat#installing-claude-code-tab",
+      "headline": "Gone: 3 buttons",
+      "changed": "Gone: 3 buttons: “Preview”, “Preview”, “Preview”; Gone: text “Draft the newsletter”: It was there in 1.3.4.; Gone: text “writing”: It was there in 1.3.4.",
+      "notice": "The same change shows on 7 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Install claude code tab",
+        "Chat · Install claude code tab",
+        "Chat · Installing claude code tab",
+        "Chat · Phone",
+        "Terminal · Phone",
+        "Terminal · Phone floating"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-3",
+      "surface": "Chat",
+      "path": "Chat · Admin choices phone",
+      "crop": "chat#admin-choices-phone",
+      "headline": "New button “Browser”",
+      "changed": "New button “Browser”",
+      "notice": "The same change shows on 6 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Attachments phone",
+        "Chat · Background built-in assistant phone",
+        "Chat · Built-in assistant startup ready",
+        "Chat · Queue stack phone",
+        "Chat · Queue uncertain phone"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-4",
+      "surface": "Getting started",
+      "path": "First run · Local model setup",
+      "crop": "first-run#local-model-setup",
+      "headline": "New button “Why: Runs fast — fits on your GPU”",
+      "changed": "New button “Why: Runs fast — fits on your GPU”",
+      "notice": "The same change shows on 6 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "First run · Local model setup",
+        "Local · Bottom",
+        "Local · Download failed",
+        "Local · List failed",
+        "Local · Middle"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-5",
+      "surface": "Projects",
+      "path": "Projects · Phone",
+      "crop": "projects#phone",
+      "headline": "New button “Show games and pinned pages”",
+      "changed": "New button “Show games and pinned pages”; New button “Sessions”; New button “Projects”",
+      "notice": "The same change shows on 6 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Library · Phone",
+        "Library · Plugin turned off phone",
+        "Marketplace › Skills · Phone",
+        "Projects · Phone place",
+        "Settings · Phone"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-6",
+      "surface": "Settings",
+      "path": "Local · List failed",
+      "crop": "settings/assistant/local#list-failed",
+      "headline": "New text “This computer”",
+      "changed": "New text “This computer”; New text “Downloads go here”; New text “~/.youcoded/models · 2 models”",
+      "notice": "The same change shows on 5 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Local",
+        "Local · Phone",
+        "Engine advanced",
+        "Engine advanced · Check failed"
+      ]
+    },
+    {
+      "id": "C-7",
+      "surface": "Chat",
+      "path": "Terminal · Phone browser",
+      "crop": "chat/terminal#phone-browser",
+      "headline": "New button “Session files”",
+      "changed": "New button “Session files”; Gone: text “REMOTE”: It was there in 1.3.4.; Gone: button “All sessions”: It was there in 1.3.4.",
+      "notice": "The same change shows on 4 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Phone catching up",
+        "Chat · Phone out of date",
+        "Chat · Phone reconnecting"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-8",
+      "surface": "Chat",
+      "path": "Chat › Sessions",
+      "crop": "chat/sessions",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “fix chat scroll stick Working youcoded Claude Code · Sonnet work” is now “fix chat scroll stick Working youcoded Sonnet work”; Words changed on a button: “… YouCoded Coder · …” is now “… …”; Words changed on a button: “… YouCoded Coder · …” is now “… …”",
+      "notice": "The same change shows on 3 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat › Sessions · Close hover",
+        "Chat › Switcher"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-9",
+      "surface": "Getting started",
+      "path": "First run · Local model setup tight",
+      "crop": "first-run#local-model-setup-tight",
+      "headline": "New button “Why: Will be tight — close other apps first”",
+      "changed": "New button “Why: Will be tight — close other apps first”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-10",
+      "surface": "Chat",
+      "path": "Chat · Install claude code tab failed",
+      "crop": "chat#install-claude-code-tab-failed",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “NORMAL” is now “Add tags”; New text “Couldn't install Claude Code”; New text “The download did not finish. Check your internet connection.”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-11",
+      "surface": "Chat",
+      "path": "Chat · Install claude code tab failed phone",
+      "crop": "chat#install-claude-code-tab-failed-phone",
+      "headline": "New text “Couldn't install Claude Code”",
+      "changed": "New text “Couldn't install Claude Code”; New text “The download did not finish. Check your internet connection.”; New button “Close tab”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-12",
+      "surface": "Chat",
+      "path": "Chat · Installing claude code tab",
+      "crop": "chat#installing-claude-code-tab",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “NORMAL” is now “Add tags”; New text “Start a conversation with your assistant”; New text “Installing Claude Code”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-13",
+      "surface": "Chat",
+      "path": "Chat · Installing claude code tab phone",
+      "crop": "chat#installing-claude-code-tab-phone",
+      "headline": "New text “Start a conversation with your assistant”",
+      "changed": "New text “Start a conversation with your assistant”; New text “Installing Claude Code”; New text “40 %”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-14",
+      "surface": "Chat",
+      "path": "Chat · Messages workflow Claude Code",
+      "crop": "chat#messages-workflow-cc",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “… Used a tool and sent a note to a sub-agent …” is now “… Looked up your other sessions and messaged another session …”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-15",
+      "surface": "Chat",
+      "path": "Chat › Context",
+      "crop": "chat/context",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: “Clear and start over” is now “Clear”; New text “Session management”; New text “Unknown”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this"
+    },
+    {
+      "id": "C-16",
+      "surface": "Chat",
+      "path": "Model picker · Phone",
+      "crop": "chat/model-picker#phone",
+      "headline": "Things sit or look different",
+      "changed": "Things sit or look different: Most of the screen sits lower than it did. The boxes show where.",
+      "notice": "The same change shows on 3 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat › Resume · Filter sheet",
+        "Chat › Resume · Phone"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-17",
+      "surface": "Chat",
+      "path": "Terminal · Phone float",
+      "crop": "chat/terminal#phone-float",
+      "headline": "Words changed on a button",
+      "changed": "Words changed on a button: Halftone Dimension.",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-18",
+      "surface": "Marketplace & library",
+      "path": "Library · Phone",
+      "crop": "library#phone",
+      "headline": "New text “Your library”",
+      "changed": "New text “Your library”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-19",
+      "surface": "Marketplace & library",
+      "path": "Library · Plugin turned off phone",
+      "crop": "library#plugin-turned-off-phone",
+      "headline": "New text “Your library”",
+      "changed": "New text “Your library”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-20",
+      "surface": "Marketplace & library",
+      "path": "Marketplace › Skills · Phone",
+      "crop": "marketplace/skills#phone",
+      "headline": "New text “Marketplace”",
+      "changed": "New text “Marketplace”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-21",
+      "surface": "Settings",
+      "path": "Appearance · Finetune open",
+      "crop": "settings/appearance#finetune-open",
+      "headline": "Words changed",
+      "changed": "Words changed: “Disables particles, blur, …” is now “Improves performance by making panels solid and turning off particles, blur …”; Things also sit or look different: Most of the screen sits higher than it did. Point at this line, or tap it, to see where.",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this"
+    },
+    {
+      "id": "C-22",
+      "surface": "Settings",
+      "path": "Appearance · Phone",
+      "crop": "settings/appearance#phone",
+      "headline": "Words changed",
+      "changed": "Words changed: “Disables particles, blur, …” is now “Improves performance by making panels solid and turning off particles, blur …”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-23",
+      "surface": "Settings",
+      "path": "Cloud · Android chatgpt",
+      "crop": "settings/assistant/cloud#android-chatgpt",
+      "headline": "Things sit or look different",
+      "changed": "Things sit or look different: The boxes show where.",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-24",
+      "surface": "Settings",
+      "path": "Permissions",
+      "crop": "settings/assistant/permissions",
+      "headline": "New text “Messages from your other sessions”",
+      "changed": "New text “Messages from your other sessions”; New text “When one of your Claude Code sessions sends this one a message. Asking keeps a session that skips permissions from directing one that asks.”; New button “Messages from your other sessions”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this"
+    },
+    {
+      "id": "C-25",
+      "surface": "Settings",
+      "path": "Permissions · Phone",
+      "crop": "settings/assistant/permissions#phone",
+      "headline": "New text “Messages from your other sessions”",
+      "changed": "New text “Messages from your other sessions”; New text “When one of your Claude Code sessions sends this one a message. Asking keeps a session that skips permissions from directing one that asks.”; New button “Messages from your other sessions”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "C-26",
+      "surface": "Leaving & updating",
+      "path": "Update · Up to date",
+      "crop": "chat/update#up-to-date",
+      "headline": "Words changed",
+      "changed": "Words changed: “[1.3.4] — 2026-11-19” is now “v 1.3.4 · 2026-11-19”; Words changed: “[1.3.3] — 2026-11-02” is now “v 1.3.3 · 2026-11-02”; Words changed: “[1.3.0] — 2026-09-11” is now “v 1.3.0 · 2026-09-11”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this"
+    },
+    {
+      "id": "C-27",
+      "surface": "Chat",
+      "path": "Chat",
+      "crop": "chat",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: “… Plugin” is now “… YC”",
+      "notice": "The same change shows on 187 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Admin approval",
+        "Chat · Admin choices",
+        "Chat · Admin choices phone",
+        "Chat · Anthropic key rejected",
+        "Chat · Anthropic overloaded",
+        "Chat · Anthropic spend limit",
+        "Chat · Anthropic too long",
+        "Chat · Anthropic unknown",
+        "Chat · Attachments",
+        "Chat · Attachments phone",
+        "and 183 more"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-28",
+      "surface": "Pages",
+      "path": "Pages › Library · Phone",
+      "crop": "pages/library#phone",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: gone: “Close settings”. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 51 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Chat · Admin choices phone",
+        "Chat · Attachments phone",
+        "Chat · Background built-in assistant phone",
+        "Chat · Install claude code tab",
+        "Chat · Installing claude code tab",
+        "Chat · Built-in assistant startup ready",
+        "Chat · Permission phone",
+        "Chat · Phone",
+        "Chat · Queue stack phone",
+        "Chat · Queue uncertain phone",
+        "and 41 more"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-29",
+      "surface": "Pages",
+      "path": "Pages › Library · Phone",
+      "crop": "pages/library#phone",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: “Games”. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 32 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Games · Phone",
+        "Games · Signed out phone",
+        "Chess › Lobby · Phone",
+        "Library · Phone",
+        "Library · Plugin turned off phone",
+        "Detail · Phone",
+        "Turned off · Phone",
+        "Marketplace › Skills · Phone",
+        "Theme detail · Phone",
+        "Not installed · Phone",
+        "and 21 more"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-30",
+      "surface": "Buddy",
+      "path": "Buddy · Welcome",
+      "crop": "dev/buddy#welcome",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: gone: “All sessions”. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 8 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Buddy",
+        "Buddy · Chat",
+        "Buddy · Chat approval",
+        "Buddy · Chat question",
+        "Buddy · Welcome new",
+        "Buddy · Welcome resume",
+        "Buddy · Welcome resume error"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-31",
+      "surface": "Settings",
+      "path": "Permissions · Bottom",
+      "crop": "settings/assistant/permissions#bottom",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: “Ask when their settings differ”. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 4 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Permissions · Folder open hover",
+        "Permissions · Load failed",
+        "Permissions · Middle"
+      ]
+    },
+    {
+      "id": "C-32",
+      "surface": "Social",
+      "path": "Chess › Lobby · Phone",
+      "crop": "chat/games/chess/lobby#phone",
+      "headline": "Words changed out of sight (36)",
+      "changed": "Words changed out of sight (36): gone: “Switch to terminal”; gone: “Journal”; gone: “Inbox”; gone: “Git Status”; and 32 more. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 3 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Games · Phone",
+        "Games · Signed out phone"
+      ],
+      "highlight": "panel"
+    },
+    {
+      "id": "C-33",
+      "surface": "Settings",
+      "path": "Appearance",
+      "crop": "settings/appearance",
+      "headline": "Words changed out of sight (2)",
+      "changed": "Words changed out of sight (2): “Improves performance by making panels solid and turning off particles, blur a…”; gone: “Disables particles, blur, and animations”. They are on this screen, further down or behind what is open, where the picture does not reach.",
+      "notice": "The same change shows on 2 screens. Both pictures are shown in each look; switch look at the top.",
+      "yes": "Keep",
+      "no": "Not this",
+      "alsoChanges": [
+        "Appearance · Custom open"
+      ]
+    },
+    {
+      "id": "C-34",
+      "surface": "Settings",
+      "path": "Settings › About · Stats open",
+      "crop": "settings/about#stats-open",
+      "headline": "Words changed out of sight",
+      "changed": "Words changed out of sight: “… failed, …” is now “… failed or that you cancelled, …”",
+      "notice": "Both pictures are shown in each look; switch look at the top. What differs is boxed.",
+      "yes": "Keep",
+      "no": "Not this",
+      "highlight": "panel"
+    },
+    {
+      "id": "N-1",
+      "surface": "Getting started",
+      "path": "2 new screens",
+      "headline": "2 new screens in Getting started.",
+      "changed": "2 screens in Getting started did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "first-run#authenticate-offline",
+          "label": "First run · Authenticate …"
+        },
+        {
+          "crop": "first-run#authenticate-phone",
+          "label": "First run · Authenticate …"
+        }
+      ]
+    },
+    {
+      "id": "N-2",
+      "surface": "Chat (1 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (1 of 6).",
+      "changed": "8 screens in Chat (1 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#background-expired-cc",
+          "label": "Chat · Background expired …"
+        },
+        {
+          "crop": "chat#blocked-send",
+          "label": "Chat · Blocked send"
+        },
+        {
+          "crop": "chat#browser-form",
+          "label": "Chat · Browser form"
+        },
+        {
+          "crop": "chat#control-failure-clear",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-clear-detail",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact-detail",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-compact-interrupted",
+          "label": "Chat · Control failure …"
+        }
+      ]
+    },
+    {
+      "id": "N-3",
+      "surface": "Chat (2 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (2 of 6).",
+      "changed": "8 screens in Chat (2 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#control-failure-compact-summary",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#control-failure-phone",
+          "label": "Chat · Control failure …"
+        },
+        {
+          "crop": "chat#edit-ask",
+          "label": "Chat · Edit ask"
+        },
+        {
+          "crop": "chat#edit-choices",
+          "label": "Chat · Edit choices"
+        },
+        {
+          "crop": "chat#grant-chain",
+          "label": "Chat · Grant chain"
+        },
+        {
+          "crop": "chat#grant-chain-risky",
+          "label": "Chat · Grant chain …"
+        },
+        {
+          "crop": "chat#grant-curl-download",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-curl-redirect",
+          "label": "Chat · Grant curl …"
+        }
+      ]
+    },
+    {
+      "id": "N-4",
+      "surface": "Chat (3 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (3 of 6).",
+      "changed": "8 screens in Chat (3 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#grant-curl-redirect-site",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-curl-upload",
+          "label": "Chat · Grant curl …"
+        },
+        {
+          "crop": "chat#grant-npm-install",
+          "label": "Chat · Grant npm …"
+        },
+        {
+          "crop": "chat#held-message-cc",
+          "label": "Chat · Held message …"
+        },
+        {
+          "crop": "chat#held-message-titled-cc",
+          "label": "Chat · Held message …"
+        },
+        {
+          "crop": "chat#messages-workflow-cc-open",
+          "label": "Chat · Messages workflow …"
+        },
+        {
+          "crop": "chat#outside-comments",
+          "label": "Chat · Outside comments"
+        },
+        {
+          "crop": "chat#outside-comments-cc",
+          "label": "Chat · Outside comments …"
+        }
+      ]
+    },
+    {
+      "id": "N-5",
+      "surface": "Chat (4 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (4 of 6).",
+      "changed": "8 screens in Chat (4 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#outside-comments-phone",
+          "label": "Chat · Outside comments …"
+        },
+        {
+          "crop": "chat#outside-comments-today-cc",
+          "label": "Chat · Outside comments …"
+        },
+        {
+          "crop": "chat#phone-browser-final",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-browser-handoff",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-browser-site",
+          "label": "Chat · Phone browser …"
+        },
+        {
+          "crop": "chat#phone-pasted-picture",
+          "label": "Chat · Phone pasted …"
+        },
+        {
+          "crop": "chat#phone-pills-compact",
+          "label": "Chat · Phone pills …"
+        },
+        {
+          "crop": "chat#phone-slow",
+          "label": "Chat · Phone slow"
+        }
+      ]
+    },
+    {
+      "id": "N-6",
+      "surface": "Chat (5 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (5 of 6).",
+      "changed": "8 screens in Chat (5 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#phone-unreachable",
+          "label": "Chat · Phone unreachable"
+        },
+        {
+          "crop": "chat#queue-waiting-long",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#queue-waiting-long-phone",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#queue-waiting-phone",
+          "label": "Chat · Queue waiting …"
+        },
+        {
+          "crop": "chat#session-messages-cc",
+          "label": "Chat · Session messages …"
+        },
+        {
+          "crop": "chat#signin-back-cc",
+          "label": "Chat · Signin back …"
+        },
+        {
+          "crop": "chat#signin-failed-cc",
+          "label": "Chat · Signin failed …"
+        },
+        {
+          "crop": "chat#signin-offline-cc",
+          "label": "Chat · Signin offline …"
+        }
+      ]
+    },
+    {
+      "id": "N-7",
+      "surface": "Chat (6 of 6)",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat (6 of 6).",
+      "changed": "8 screens in Chat (6 of 6) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat#signin-waiting-cc",
+          "label": "Chat · Signin waiting …"
+        },
+        {
+          "crop": "chat#top-menu",
+          "label": "Chat · Top menu"
+        },
+        {
+          "crop": "chat#web-visit",
+          "label": "Chat · Web visit"
+        },
+        {
+          "crop": "chat#wf-approve",
+          "label": "Chat · Wf approve"
+        },
+        {
+          "crop": "chat#wf-run",
+          "label": "Chat · Wf run"
+        },
+        {
+          "crop": "chat#wf-run-phone",
+          "label": "Chat · Wf run …"
+        },
+        {
+          "crop": "chat#which-skill",
+          "label": "Chat · Which skill"
+        },
+        {
+          "crop": "chat#window-decided",
+          "label": "Chat · Window decided"
+        }
+      ]
+    },
+    {
+      "id": "N-8",
+      "surface": "Chat · background, browser and more",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · background, browser and more.",
+      "changed": "5 screens in Chat · background, browser and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/background#cc-expired",
+          "label": "Background · Claude Code …"
+        },
+        {
+          "crop": "chat/browser#protection-off",
+          "label": "Chat › Browser · …"
+        },
+        {
+          "crop": "chat/browser#protection-off-open",
+          "label": "Chat › Browser · …"
+        },
+        {
+          "crop": "chat/commands#claude-code",
+          "label": "Commands · Claude code"
+        },
+        {
+          "crop": "chat/commands#native",
+          "label": "Commands · Built-in assistant"
+        }
+      ]
+    },
+    {
+      "id": "N-9",
+      "surface": "Chat · context (1 of 2)",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · context (1 of 2).",
+      "changed": "5 screens in Chat · context (1 of 2) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/context#about",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-ask",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-busy",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-capped",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-count",
+          "label": "Chat › Context · …"
+        }
+      ]
+    },
+    {
+      "id": "N-10",
+      "surface": "Chat · context (2 of 2)",
+      "path": "5 new screens",
+      "headline": "5 new screens in Chat · context (2 of 2).",
+      "changed": "5 screens in Chat · context (2 of 2) did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/context#size-fixed",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-local",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-medium",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-phone",
+          "label": "Chat › Context · …"
+        },
+        {
+          "crop": "chat/context#size-standard",
+          "label": "Chat › Context · …"
+        }
+      ]
+    },
+    {
+      "id": "N-11",
+      "surface": "Chat · handoff, lighter-offer and more",
+      "path": "6 new screens",
+      "headline": "6 new screens in Chat · handoff, lighter-offer and more.",
+      "changed": "6 screens in Chat · handoff, lighter-offer and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/handoff",
+          "label": "Handoff"
+        },
+        {
+          "crop": "chat/handoff#note",
+          "label": "Handoff · Note"
+        },
+        {
+          "crop": "chat/lighter-offer",
+          "label": "Lighter offer"
+        },
+        {
+          "crop": "chat/past-chat",
+          "label": "Past chat"
+        },
+        {
+          "crop": "chat/resume#failed",
+          "label": "Chat › Resume · …"
+        },
+        {
+          "crop": "chat/resume#unavailable",
+          "label": "Chat › Resume · …"
+        }
+      ]
+    },
+    {
+      "id": "N-12",
+      "surface": "Chat · session-context",
+      "path": "4 new screens",
+      "headline": "4 new screens in Chat · session-context.",
+      "changed": "4 screens in Chat · session-context did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/session-context#claude-code-global",
+          "label": "Session context · Claude …"
+        },
+        {
+          "crop": "chat/session-context#global",
+          "label": "Session context · Global"
+        },
+        {
+          "crop": "chat/session-context#global-engine",
+          "label": "Session context · Global …"
+        },
+        {
+          "crop": "chat/session-context#project",
+          "label": "Session context · Project"
+        }
+      ]
+    },
+    {
+      "id": "N-13",
+      "surface": "Chat · sessions, skills and more",
+      "path": "8 new screens",
+      "headline": "8 new screens in Chat · sessions, skills and more.",
+      "changed": "8 screens in Chat · sessions, skills and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/sessions#failure-dot",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-drawer",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-new",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-previous",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/sessions#menu-tiles",
+          "label": "Chat › Sessions · …"
+        },
+        {
+          "crop": "chat/skills#native-greyed",
+          "label": "Chat › Skills · …"
+        },
+        {
+          "crop": "chat/skills#unreadable",
+          "label": "Chat › Skills · …"
+        },
+        {
+          "crop": "chat/workflow",
+          "label": "Workflow"
+        }
+      ]
+    },
+    {
+      "id": "N-14",
+      "surface": "Chat · overlay",
+      "path": "4 new screens",
+      "headline": "4 new screens in Chat · overlay.",
+      "changed": "4 screens in Chat · overlay did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/overlay#voice-no-sound",
+          "label": "Voice · No sound"
+        },
+        {
+          "crop": "dev/overlay#voice-no-words",
+          "label": "Voice · No words"
+        },
+        {
+          "crop": "dev/overlay#voice-silent",
+          "label": "Voice · Silent"
+        },
+        {
+          "crop": "dev/overlay#voice-too-quiet",
+          "label": "Voice · Too quiet"
+        }
+      ]
+    },
+    {
+      "id": "N-15",
+      "surface": "Projects",
+      "path": "2 new screens",
+      "headline": "2 new screens in Projects.",
+      "changed": "2 screens in Projects did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "projects#list-failed",
+          "label": "Projects · List failed"
+        },
+        {
+          "crop": "projects#phone-raised",
+          "label": "Projects · Phone raised"
+        }
+      ]
+    },
+    {
+      "id": "N-16",
+      "surface": "Marketplace & library",
+      "path": "1 new screen",
+      "headline": "One new screen in Marketplace & library.",
+      "changed": "Refresh failed is new since 1.3.4.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": "marketplace/refresh-failed"
+    },
+    {
+      "id": "N-17",
+      "surface": "Files & documents",
+      "path": "2 new screens",
+      "headline": "2 new screens in Files & documents.",
+      "changed": "2 screens in Files & documents did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/files#chip-missing",
+          "label": "Chat › Files · …"
+        },
+        {
+          "crop": "chat/files#chip-two-folders",
+          "label": "Chat › Files · …"
+        }
+      ]
+    },
+    {
+      "id": "N-18",
+      "surface": "Social",
+      "path": "5 new screens",
+      "headline": "5 new screens in Social.",
+      "changed": "5 screens in Social did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "chat/games/connect-four#ended-idle",
+          "label": "Connect four · Ended …"
+        },
+        {
+          "crop": "chat/games/connect-four#ended-other-device",
+          "label": "Connect four · Ended …"
+        },
+        {
+          "crop": "chat/games/connect-four#ended-signed-out",
+          "label": "Connect four · Ended …"
+        },
+        {
+          "crop": "chat/games/connect-four#ended-time-limit",
+          "label": "Connect four · Ended …"
+        },
+        {
+          "crop": "chat/games/connect-four#ended-unknown",
+          "label": "Connect four · Ended …"
+        }
+      ]
+    },
+    {
+      "id": "N-19",
+      "surface": "Settings · main, about and more",
+      "path": "8 new screens",
+      "headline": "8 new screens in Settings · main, about and more.",
+      "changed": "8 screens in Settings · main, about and more did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "settings#phone-raised",
+          "label": "Settings · Phone raised"
+        },
+        {
+          "crop": "settings/about#stats-read-failed",
+          "label": "Settings › About · …"
+        },
+        {
+          "crop": "settings/account#sign-out-everywhere",
+          "label": "Account · Sign out …"
+        },
+        {
+          "crop": "settings/assistant/browser#form-sites",
+          "label": "Assistant › Browser · …"
+        },
+        {
+          "crop": "settings/assistant/cloud#claude-offline",
+          "label": "Cloud · Claude offline"
+        },
+        {
+          "crop": "settings/assistant/local#engine-status-failed",
+          "label": "Local · Engine status …"
+        },
+        {
+          "crop": "settings/assistant/local/gemma-terms",
+          "label": "Gemma terms"
+        },
+        {
+          "crop": "settings/assistant/permissions#never-ask-open",
+          "label": "Permissions · Never ask …"
+        }
+      ]
+    },
+    {
+      "id": "N-20",
+      "surface": "Settings · theme-new-chat",
+      "path": "1 new screen",
+      "headline": "One new screen in Settings · theme-new-chat.",
+      "changed": "Theme new chat is new since 1.3.4.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": "settings/theme-new-chat"
+    },
+    {
+      "id": "N-21",
+      "surface": "Devices & sync",
+      "path": "8 new screens",
+      "headline": "8 new screens in Devices & sync.",
+      "changed": "8 screens in Devices & sync did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "settings/remote#save-failed",
+          "label": "Remote · Save failed"
+        },
+        {
+          "crop": "dev/gate#login-expired",
+          "label": "Sign in from a …"
+        },
+        {
+          "crop": "dev/gate#login-too-many",
+          "label": "Sign in from a …"
+        },
+        {
+          "crop": "dev/gate#tailscale",
+          "label": "Sign in from a …"
+        },
+        {
+          "crop": "settings/sync#folder-untrusted",
+          "label": "Sync · Folder untrusted"
+        },
+        {
+          "crop": "settings/sync#phone-additional-open",
+          "label": "Sync · Phone additional …"
+        },
+        {
+          "crop": "settings/sync#repo-public",
+          "label": "Sync · Repo public"
+        },
+        {
+          "crop": "settings/sync#repo-unconfirmed",
+          "label": "Sync · Repo unconfirmed"
+        }
+      ]
+    },
+    {
+      "id": "N-22",
+      "surface": "Leaving & updating",
+      "path": "1 new screen",
+      "headline": "One new screen in Leaving & updating.",
+      "changed": "Update · Older is new since 1.3.4.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": "chat/update#older"
+    },
+    {
+      "id": "N-23",
+      "surface": "Buddy",
+      "path": "3 new screens",
+      "headline": "3 new screens in Buddy.",
+      "changed": "3 screens in Buddy did not exist in 1.3.4. All of them are shown.",
+      "notice": "Keep all says yes to every screen shown. Not this, or Other with a note, flags all of them.",
+      "yes": "Keep all",
+      "no": "Not this",
+      "new": true,
+      "runs": [
+        "after"
+      ],
+      "crop": [
+        {
+          "crop": "dev/buddy#chat-large",
+          "label": "Buddy · Chat large"
+        },
+        {
+          "crop": "dev/buddy#chat-question-large",
+          "label": "Buddy · Chat question …"
+        },
+        {
+          "crop": "dev/buddy#moods",
+          "label": "Buddy · Moods"
+        }
+      ]
+    }
+  ]
+}

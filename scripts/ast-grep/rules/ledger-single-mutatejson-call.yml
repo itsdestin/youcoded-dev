@@ -7,7 +7,7 @@ message: >-
   so the change listener (the live specialists:run-changed push) sees it; a
   method calling home.mutateJson directly writes without notifying anyone.
 note: |
-  Invariant source: tests/specialist-delegation-ledger.test.ts (Plan B,
+  Invariant source: tests/specialist-work-ledger.test.ts (Plan B,
   2026-09-16; "THE GUARD: delegation-ledger.ts calls home.mutateJson exactly
   once (inside mutate())"). The retired case dropped whole-line comments and
   asserted the regex `await this\.home\.mutateJson\(` matched exactly ONCE.

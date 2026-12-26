@@ -36,7 +36,7 @@ verify:
   - test: youcoded/desktop/tests/buddy-bar-geometry.test.ts
   - test: youcoded/desktop/tests/buddy-bar-visibility.test.ts
   - test: youcoded/desktop/tests/buddy-dock.test.ts
-  - test: youcoded/desktop/tests/buddy-window-manager.test.ts
+  - test: youcoded/desktop/tests/floating-buddy-window.test.ts
   - test: youcoded/desktop/tests/sanitize-rig-svg.test.tsx
 ---
 # Buddy Floater (mascot, action bar, chat)

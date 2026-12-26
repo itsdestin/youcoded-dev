@@ -157,7 +157,7 @@ function seedFreshHome(home, profile, desktop) {
   const cc = join(home, '.claude.json');
   if (!existsSync(cc)) writeJson(cc, { hasCompletedOnboarding: true });
   // WHY hooks here: a test copy skips installing the app's chat hooks (in the real home they would point the real app at
-  // this checkout's files). A private home has none at all, and without them a new chat sits on "Initializing" forever.
+  // this checkout's files). A private home has none at all, and without them a new chat never finishes starting.
   // Here they are installed from the checkout under test, into the private home only.
   const hookResult = spawnSync(process.execPath, ['-e', `
     const fs = require('fs'), path = require('path'), os = require('os');

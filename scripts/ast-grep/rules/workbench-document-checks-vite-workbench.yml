@@ -7,7 +7,7 @@ message: >-
   landing page's production build of the workbench, and every safety gate that
   relies on it (the microphone gate first) disappears there.
 note: |
-  Invariant source: tests/useVoiceInput.test.ts › "isWorkbenchDocument checks
+  Invariant source: tests/voice-input-in-the-chat-box.test.ts › "isWorkbenchDocument checks
   VITE_WORKBENCH, which is what the site build sets" (retired by Plan B,
   2026-09-16). The retired case sliced workbench-mode.ts from
   `export function isWorkbenchDocument` to the first `}` and required the text

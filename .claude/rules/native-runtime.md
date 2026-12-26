@@ -11,8 +11,8 @@ verify:
     contains: "floorStop && configured.action !== 'deny'"
   - path: youcoded/desktop/src/main/harness/native-session-host.ts
     contains: "endQuiesce"
-  - test: youcoded/desktop/tests/harness-compaction.test.ts
-  - test: youcoded/desktop/tests/native-switch-model.test.ts
+  - test: youcoded/desktop/tests/conversation-summary.test.ts
+  - test: youcoded/desktop/tests/native-host-session.test.ts
   - path: youcoded/desktop/src/main/harness/harness-session.ts
   - path: youcoded/desktop/src/main/harness/step-stream.ts
     contains: "sawFirstChunk .. this.turnEverParked. && !willRetry"
@@ -38,19 +38,16 @@ verify:
     contains: "exposeSkillCatalog"
   - test: youcoded/desktop/tests/wire-adapter.test.ts
   - test: youcoded/desktop/tests/harness-session.test.ts
-  - test: youcoded/desktop/tests/native-session-host.test.ts
-  - test: youcoded/desktop/tests/native-send.test.ts
+  - test: youcoded/desktop/tests/native-send.test.tsx
   - test: youcoded/desktop/tests/native-home.test.ts
-  - test: youcoded/desktop/tests/session-namer.test.ts
-  - test: youcoded/desktop/tests/provider-registry.test.ts
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/naming-a-chat.test.ts
+  - test: youcoded/desktop/tests/ai-providers.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/permission-engine.test.ts
-  - test: youcoded/desktop/tests/harness-session-loop.test.ts
-  - test: youcoded/desktop/tests/harness-history-rebuild.test.ts
+  - test: youcoded/desktop/tests/reopened-chat-history.test.ts
   - test: youcoded/desktop/tests/harness-sdk-toolcall-contract.test.ts
-  - test: youcoded/desktop/tests/prefill-lifecycle.test.ts
-  - test: youcoded/desktop/tests/prefill-watchdog.test.ts
-  - test: youcoded/desktop/tests/harness-stall-watchdog.test.ts
+  - test: youcoded/desktop/tests/chat-state.test.ts
+  - test: youcoded/desktop/tests/harness-session-watchdogs.test.ts
   - test: youcoded/desktop/tests/archive-boundary.test.ts
 ---
 
@@ -74,7 +71,7 @@ verify:
 - `CapabilityProfile` never branches on a model name (`known-models.ts` alone inspects ids). The context window is read from `/props`, never guessed.
 - Near-limit compaction writes one validated summary and never prunes; append the `compact-summary` line, then adopt. The only stand-in (`standInSummary`) is for a request that cannot be sent at all and got a useless answer; never after a failed request, Stop or a model switch.
 
-## Stall watchdog and park (guard `harness-stall-watchdog.test.ts`)
+## Stall watchdog and park (guard `harness-session-watchdogs.test.ts`)
 - The park is a `return` that does NOT resolve the stall race; a late chunk still continues the turn.
 - Guard expression: `!isSpecialistChild && (sawFirstChunk || turnEverParked) && !willRetry`, with `willRetry = !emittedAny && isFirstAttempt` (`emittedAny`, not `sawFirstChunk`).
 - A turn that streamed nothing and never parked still fails with `StreamStallError`. A specialist child must never park (its parent would wait forever).

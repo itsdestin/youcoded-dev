@@ -1,0 +1,155 @@
+diff --git a/desktop/src/renderer/App.tsx b/desktop/src/renderer/App.tsx
+index be2ed2f70..2e1e13b95 100644
+--- a/desktop/src/renderer/App.tsx
++++ b/desktop/src/renderer/App.tsx
+@@ -31,7 +31,7 @@ import StartupNotices from './components/StartupNotices';
+ import { DevWindowLabel } from './components/DevWindowLabel';
+ 
+ import ErrorBoundary from './components/ErrorBoundary';
+-import { AnchorTip, Button, CARD_LEVEL_1, Dialog, ErrorState, OneJobCard, OneJobText, StatusStrip, Toast, Toggle } from './components/ui';
++import { Callout, AnchorTip, Button, CARD_LEVEL_1, Dialog, ErrorState, OneJobCard, OneJobText, StatusStrip, Toast, Toggle } from './components/ui';
+ import ViewToggleHint from './components/ViewToggleHint';
+ import { takeoverDialogCopy, HANDOFF_EXPLANATION } from './components/takeover-dialog-copy';
+ import { runLeaseTakeoverGate } from './state/resume-lease-gate';
+@@ -109,6 +109,7 @@ import CloseSessionPrompt, { CLOSE_PROMPT_SUPPRESS_KEY } from './components/Clos
+ import PreferencesPopup from './components/PreferencesPopup';
+ import { useNativeBinding, usePreset, NativeExtras, loadLastBinding, persistLastBinding, defaultRuntime, useAdoptDefaultAfterSetup, type Runtime, type Binding } from './components/RuntimeBinding';
+ import ModelPicker, { type ModelChoice } from './components/model/ModelPicker';
++import { useClaudeStatus } from './components/model/availability';
+ import ModelPickerPopup from './components/ModelPickerPopup';
+ import type { ModelBinding } from '../shared/provider-types';
+ import OpenTasksPopup from './components/OpenTasksPopup';
+@@ -606,6 +607,21 @@ function AppInner() {
+   const [welcomeRuntime, setWelcomeRuntime] = useState<Runtime>(() => defaultRuntime());
+   const [welcomeBinding, setWelcomeBinding] = useState<Binding | null>(() => loadLastBinding());
+   useAdoptDefaultAfterSetup(isFirstRun, setWelcomeRuntime); // first run: the form was built before setup chose the default
++  // SCRATCH (design-c): ?design=today|a|a-installing|b|c|c-installing picks which candidate the welcome form shows.
++  const ccDesign = (typeof location !== 'undefined' ? new URLSearchParams(location.search).get('design') : null) ?? 'today';
++  const { status: ccStatus, refresh: refreshCc } = useClaudeStatus();
++  const [ccInstalling, setCcInstalling] = useState(false);
++  const [ccInstallError, setCcInstallError] = useState<string | null>(null);
++  const ccInstallingShown = ccInstalling || ccDesign.endsWith('installing');
++  const ccMissing = welcomeRuntime === 'claude' && ccStatus?.state === 'not-installed';
++  const installCc = async () => {
++    setCcInstalling(true); setCcInstallError(null);
++    try {
++      const r = await (window as any).claude?.claudeCode?.install?.();
++      if (r && r.success === false) setCcInstallError(r.error ?? 'Claude Code could not be installed.');
++    } catch (e) { setCcInstallError(e instanceof Error ? e.message : 'Claude Code could not be installed.'); }
++    finally { setCcInstalling(false); refreshCc(); }
++  };
+   const welcomeNb = useNativeBinding({ active: welcomeFormOpen, runtime: welcomeRuntime, binding: welcomeBinding, setBinding: setWelcomeBinding });
+   // Native harness preset for the welcome form — shared lifecycle hook (see
+   // RuntimeBinding.usePreset). Follows the folder heuristic until the user picks a
+@@ -621,7 +637,7 @@ function AppInner() {
+     ? (welcomeNb.effectiveBinding
+         ? { runtime: 'native', providerId: welcomeNb.effectiveBinding.providerId, modelId: welcomeNb.effectiveBinding.modelId }
+         : null)
+-    : { runtime: 'claude', alias: welcomeModel };
++    : (ccDesign === 'b' && ccMissing ? null : { runtime: 'claude', alias: welcomeModel });
+ 
+   const applyWelcomeModelChoice = (c: ModelChoice) => {
+     if (c.runtime === 'claude') {
+@@ -3942,6 +3958,16 @@ function AppInner() {
+                       onManageModels={() => { setProvidersAutoOpen(true); setSettingsOpen(true); }}
+                     />
+                   </div>
++                  {ccDesign.startsWith('a') && (ccMissing || ccDesign === 'a-installing') && (
++                    ccInstallingShown ? (
++                      <StatusStrip tone="busy" detail="This can take a few minutes. You can keep this window open.">Installing Claude Code…</StatusStrip>
++                    ) : (
++                      <Callout tone="info" compact role="status"
++                        actions={<Button size="sm" variant="primary" onClick={() => void installCc()}>Install</Button>}>
++                        Claude Code isn't installed
++                      </Callout>
++                    )
++                  )}
+                   {/* Native-only extras that are NOT model selection (harness
+                       preset, local-engine memory-fit warning). They appear
+                       because a native model was picked, not because a runtime
+@@ -3985,6 +4011,11 @@ function AppInner() {
+                       )}
+                     </>
+                   )}
++                  {ccDesign.startsWith('c') && ccMissing && ccInstallingShown ? (
++                    <StatusStrip tone="busy" detail="First time only. This can take a few minutes.">Installing Claude Code, then starting your session…</StatusStrip>
++                  ) : ccDesign === 'c-installing' ? (
++                    <StatusStrip tone="busy" detail="First time only. This can take a few minutes.">Installing Claude Code, then starting your session…</StatusStrip>
++                  ) : (
+                   <div className="flex gap-2">
+                     {/* secondary, not ghost: this was the filled-grey family
+                         (bg-inset text-fg-dim hover:bg-edge) that decision 60 collapses
+@@ -4004,6 +4035,11 @@ function AppInner() {
+                         identical to "Remove project". See the note in SessionStrip. */}
+                     <Button
+                       onClick={() => {
++                        // SCRATCH candidate C: install first, then press Start again by itself.
++                        if (ccDesign === 'c' && ccMissing) {
++                          void installCc().then(() => setTimeout(() => (document.querySelector('[data-cc-start]') as HTMLButtonElement | null)?.click(), 50));
++                          return;
++                        }
+                         // Native runtime carries a provider/model binding; persist
+                         // the choice so it sticks. The disabled guard already blocks
+                         // a missing binding, but bail defensively.
+@@ -4043,7 +4079,8 @@ function AppInner() {
+                         };
+                         if (small) gateSmallModel(proceed); else proceed();
+                       }}
+-                      disabled={welcomeNb.nativeCreateBlocked}
++                      disabled={welcomeNb.nativeCreateBlocked || (ccMissing && (ccDesign.startsWith('a') || ccDesign === 'b'))}
++                      data-cc-start
+                       variant={welcomeDangerous && welcomeRuntime !== 'native' ? 'danger' : 'primary'}
+                       size="lg"
+                       className="flex-1 py-1.5"
+@@ -4051,6 +4088,7 @@ function AppInner() {
+                       {welcomeDangerous && welcomeRuntime !== 'native' ? 'Create (dangerous)' : firstTimeWelcome ? 'Start session' : 'Create session'}
+                     </Button>
+                   </div>
++                  )}
+                 </div>
+               ) : (
+                 /* Collapsed state: two side-by-side buttons */
+diff --git a/desktop/src/renderer/dev/workbench/screens/design-c.ts b/desktop/src/renderer/dev/workbench/screens/design-c.ts
+new file mode 100644
+index 000000000..386e491b6
+--- /dev/null
++++ b/desktop/src/renderer/dev/workbench/screens/design-c.ts
+@@ -0,0 +1,18 @@
++// SCRATCH (design-c): candidate photos for the "Claude Code is not installed" welcome-form choice.
++import type { ScreenEntry } from './types';
++const base = { tags: ['view', 'dev'], scenario: 'empty' as const };
++const ph = { viewport: { width: 390, height: 844 }, tags: ['view', 'dev', 'narrow'] };
++const nb = (design: string, extra: Record<string, string> = {}) => ({ claudeCode: 'not-installed', design, ...extra });
++export const DESIGN_C: readonly ScreenEntry[] = [
++  { ...base, name: 'welcome/new-session#cc-today', params: nb('today') },
++  { ...base, name: 'welcome/new-session#cc-today-open', params: nb('today'), open: ['Model', { do: 'type', target: { role: 'textbox', label: 'Search all models' }, text: 'Sonnet' }] },
++  { ...base, name: 'welcome/new-session#cc-a', params: nb('a') },
++  { ...base, name: 'welcome/new-session#cc-a-installing', params: nb('a-installing') },
++  { ...base, name: 'welcome/new-session#cc-b', params: nb('b') },
++  { ...base, name: 'welcome/new-session#cc-b-open', params: nb('b'), open: ['Model', { do: 'type', target: { role: 'textbox', label: 'Search all models' }, text: 'Sonnet' }] },
++  { ...base, name: 'welcome/new-session#cc-c', params: nb('c') },
++  { ...base, name: 'welcome/new-session#cc-c-installing', params: nb('c-installing') },
++  { ...base, ...ph, name: 'welcome/new-session#cc-today-phone', params: nb('today', { platform: 'android' }) },
++  { ...base, ...ph, name: 'welcome/new-session#cc-a-phone', params: nb('a', { platform: 'android' }) },
++  { ...base, ...ph, name: 'welcome/new-session#cc-b-phone', params: nb('b', { platform: 'android' }) },
++];
+diff --git a/desktop/src/renderer/dev/workbench/screens/index.ts b/desktop/src/renderer/dev/workbench/screens/index.ts
+index 087d7e62f..8f6d8d8b4 100644
+--- a/desktop/src/renderer/dev/workbench/screens/index.ts
++++ b/desktop/src/renderer/dev/workbench/screens/index.ts
+@@ -31,6 +31,7 @@ import { COVERAGE_A } from './coverage-a';
+ import { COVERAGE_B } from './coverage-b';
+ import { COVERAGE_C } from './coverage-c';
+ import { WHATS_NEW } from './whats-new';
++import { DESIGN_C } from './design-c';
+ 
+ export type { ScreenEntry } from './types';
+ 
+@@ -50,6 +51,7 @@ const LISTED: readonly ScreenEntry[] = [
+   ...BUDDY,
+   ...COVERAGE_A,
+   ...COVERAGE_B,
++  ...DESIGN_C,
+ ];
+ 
+ // WHY joined here (whats-new.ts says why): one place for the sentences, read beside the `newIn` marks

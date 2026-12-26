@@ -1,0 +1,67 @@
+diff --git a/desktop/src/renderer/components/SessionDrawer.tsx b/desktop/src/renderer/components/SessionDrawer.tsx
+index 7aa015ddf..0448e0702 100644
+--- a/desktop/src/renderer/components/SessionDrawer.tsx
++++ b/desktop/src/renderer/components/SessionDrawer.tsx
+@@ -57,6 +57,7 @@ import { ArtifactThumbnail } from './ArtifactThumbnail';
+ import { useScrollFade } from '../hooks/useScrollFade';
+ import './ui/Dialog.css';
+ import { ScreenMark, useScreenOpen } from '../shoot-mode';
++import { workbenchEditDesign } from '../workbench-mode';
+ import { officeHeaderAction, useOfficeEditScreen } from './office/use-office-edit-screen';
+ import { PanelIcon as Ic, PanelIconButton as IconBtn } from './panel-icon-button';
+ import { formatBytes } from '../../shared/format-bytes';
+@@ -1326,9 +1327,9 @@ export const SessionDrawer = React.memo(function SessionDrawer({ sessionId, proj
+               )}
+               {active && (
+                 <div
+-                  inert={!(editState.editing || !showList)}
++                  inert={!(editState.editing || !showList || workbenchEditDesign() !== 'today')}
+                   className={`absolute inset-x-0 bottom-9 z-20 pointer-events-none origin-bottom-right transition-all duration-200 ${
+-                    editState.editing || !showList ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
++                    editState.editing || !showList || workbenchEditDesign() !== 'today' ? 'opacity-100 scale-100' : 'opacity-0 scale-90'
+                   }`}
+                 >
+                   {/* Comments + Edit sit over the DOCUMENT: in Comments mode they
+@@ -1346,7 +1347,7 @@ export const SessionDrawer = React.memo(function SessionDrawer({ sessionId, proj
+                       bottom: commentsState.paneVisible ? commentsState.actionsBottom - 36 : 0,
+                     }}
+                   >
+-                  {commentsState.available && !editState.editing && (
++                  {commentsState.available && !editState.editing && !(showList && workbenchEditDesign() === 'b') && (
+                     <CommentsBtn
+                       state={commentsState}
+                       onClick={() => editRef.current?.toggleComments()}
+diff --git a/desktop/src/renderer/dev/workbench/screens/chat.ts b/desktop/src/renderer/dev/workbench/screens/chat.ts
+index 0028e4017..87a0a396d 100644
+--- a/desktop/src/renderer/dev/workbench/screens/chat.ts
++++ b/desktop/src/renderer/dev/workbench/screens/chat.ts
+@@ -373,6 +373,14 @@ export const CHAT: readonly ScreenEntry[] = [
+     open: ['Review changes', '▸ a1b2c3d chat: cache the per-session selector…', { do: 'hover', target: { role: 'button', labelStarts: '▸ a1b2c3d chat: cache the per-session selector' } }] },
+   // Card #134 round 4: the review's first read fails, so the area says so with Try again (the Before has the header over a blank timeline).
+   { ...chat('chat/files/open/a-launch-brief#git-review-failed', 'pane', 'viewer', 'error-state'), mark: 'chat/files', params: { fail: 'git.fileReview' }, open: ['Review changes'] },
++  { ...chat('chat/files/open/a-launch-brief#design-today-open', 'pane', 'viewer'), params: { design: 'today' }, open: ['Show list'], waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-today-closed', 'pane', 'viewer'), params: { design: 'today' }, waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-a', 'pane', 'viewer'), params: { design: 'a' }, open: ['Show list'], waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-b', 'pane', 'viewer'), params: { design: 'b' }, open: ['Show list'], waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-today-open-narrow', 'pane', 'viewer'), params: { design: 'today' }, viewport: { width: 701, height: 900 }, open: ['Show list'], waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-today-closed-narrow', 'pane', 'viewer'), params: { design: 'today' }, viewport: { width: 701, height: 900 }, waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-a-narrow', 'pane', 'viewer'), params: { design: 'a' }, viewport: { width: 701, height: 900 }, open: ['Show list'], waitMs: 600 },
++  { ...chat('chat/files/open/a-launch-brief#design-b-narrow', 'pane', 'viewer'), params: { design: 'b' }, viewport: { width: 701, height: 900 }, open: ['Show list'], waitMs: 600 },
+   chat('chat/files/open/a-q3-sales-comments', 'pane', 'viewer'),
+   // WHY exercise the actual Add comment action rather than seed an already-open draft.
+   { ...chat('chat/files/open/a-q3-sales-comments#new-comment', 'pane', 'viewer'),
+diff --git a/desktop/src/renderer/workbench-mode.ts b/desktop/src/renderer/workbench-mode.ts
+index 6a0bb6824..4fb12be44 100644
+--- a/desktop/src/renderer/workbench-mode.ts
++++ b/desktop/src/renderer/workbench-mode.ts
+@@ -203,3 +203,10 @@ export function workbenchNetworkOffline(): boolean {
+   return new URLSearchParams(location.search).get('network') === 'offline';
+ }
+ 
++
++/** SCRATCH design review (Edit/Comments with the file list open): ?design=a|b, anything else = today. */
++export function workbenchEditDesign(): 'today' | 'a' | 'b' {
++  if (!isWorkbenchMode()) return 'today';
++  const raw = new URLSearchParams(location.search).get('design');
++  return raw === 'a' || raw === 'b' ? raw : 'today';
++}

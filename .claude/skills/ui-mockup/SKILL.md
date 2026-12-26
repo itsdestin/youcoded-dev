@@ -141,7 +141,7 @@ Decisions must not live only in chat — and the deck answers ARE the record (th
 
 1. **The Before build pages** of the growing deck are what the build is held to (no contract is written for new work).
 2. Turn the `MOCK_ONLY` entries the approved UI depends on into real handlers (main +
-   `preload.ts` + `remote-shim.ts`, guarded by `ipc-channels.test.ts`),
+   `preload.ts` + `remote-shim.ts`, guarded by `bridge-surface.test.ts`),
    then drop them from the registry.
 3. **Run the build stage** (design §8): a short technical design (backend, data shape, reuse)
    → adversarial review, one findings file per round under `docs/active/reviews/`, stop on a

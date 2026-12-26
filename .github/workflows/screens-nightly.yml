@@ -1,0 +1,205 @@
+name: Screens nightly
+
+# Keeps the work board's Screens tab current: photographs every screen of the newest release and of youcoded master, in both
+# default themes, compares them, and saves the finished run as an artifact that scripts/shoot/what-changed/latest.mjs downloads.
+#
+# WHY (Destin, 2026-12-13: "i thought we had established that the screens tab should kinda always be kept up to date so i can see
+# the difference between last release and latest master at any time i look ... it shouldnt be a 3-hour blocking thing that happens
+# at the time of release"): the run is the same one the release check uses (scripts/shoot/what-changed.mjs); it just happens every
+# night on GitHub's free machines for public repos instead of on Destin's computer at release time.
+#
+# WHY SHARDS: a GitHub machine has 4 cores and a 6-hour limit. The full run is ~950 situations x 2 themes x 2 sides, so it is cut
+# into slices by screen name (what-changed.mjs --shard i/N), one machine each; a last job joins them (merge-shards.mjs).
+#
+# WHY IT SKIPS: nothing to learn when neither master nor the newest release moved (and the photo/compare code did not change)
+# since the last finished run. The "done" marker is a tiny cache entry named by those facts.
+#
+# GitHub only runs `schedule` from the default branch, so the nightly starts after this file is merged; until then use
+# "Run workflow" (workflow_dispatch) on any branch.
+
+on:
+  # TEMPORARY (proving the run before merge): GitHub cannot dispatch a workflow that is not yet on the default branch, so a push
+  # to this branch that edits this file starts it. Delete this block when the file is merged.
+  push:
+    branches: [session/test-suite-rethink]
+    paths: ['.github/workflows/screens-nightly.yml', 'scripts/shoot/**']
+  schedule:
+    # 08:07 UTC (01:07 Arizona). Off the hour on purpose: GitHub delays cron jobs scheduled at :00 under load.
+    - cron: '7 8 * * *'
+  workflow_dispatch:
+    inputs:
+      force:
+        description: 'Run even if nothing changed since the last finished run'
+        type: boolean
+        default: false
+
+concurrency:
+  group: screens-nightly
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  SHARDS: 12
+
+jobs:
+  plan:
+    name: Has anything changed?
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      tag: ${{ steps.facts.outputs.tag }}
+      master: ${{ steps.facts.outputs.master }}
+      key: ${{ steps.facts.outputs.key }}
+      go: ${{ steps.decide.outputs.go }}
+      shards: ${{ steps.decide.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - id: facts
+        run: |
+          set -euo pipefail
+          master=$(git ls-remote https://github.com/itsdestin/youcoded.git refs/heads/master | cut -f1)
+          # newest v* release tag (the sort understands v1.3.10 > v1.3.9); ^{} lines are the tags' own commits
+          tag=$(git ls-remote --tags https://github.com/itsdestin/youcoded.git 'v*' | sed 's#.*refs/tags/##' | grep -v '\^{}' | sort -V | tail -1)
+          # WHY the tree of the photo/compare code in the key: a change to how pictures are taken or compared changes the answer
+          # even when the app did not move. Only that code, not the whole workspace, or card edits would re-run it every night.
+          code=$(git rev-parse HEAD:scripts/shoot)
+          board=$(git rev-parse HEAD:pages/work-board/renderer)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"; echo "master=$master" >> "$GITHUB_OUTPUT"
+          echo "key=screens-done-$tag-${master:0:12}-${code:0:10}-${board:0:10}" >> "$GITHUB_OUTPUT"
+          echo "newest release $tag, youcoded master ${master:0:9}" >> "$GITHUB_STEP_SUMMARY"
+      - id: seen
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6
+        with:
+          path: done.txt
+          key: ${{ steps.facts.outputs.key }}
+          lookup-only: true
+      - id: decide
+        run: |
+          if [ "${{ steps.seen.outputs.cache-hit }}" = "true" ] && [ "${{ inputs.force }}" != "true" ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"; echo "Nothing changed since the last finished run: skipped." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+          echo "shards=[$(seq -s, 1 $SHARDS)]" >> "$GITHUB_OUTPUT"
+
+  shoot:
+    name: Photograph slice ${{ matrix.shard }}
+    needs: plan
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
+        with:
+          node-version: 22
+      # The app sits in youcoded/ (gitignored here), exactly where the tools look. Full history: the release is a tag.
+      - name: Get the app (master) and its packages
+        run: |
+          set -euo pipefail
+          git clone https://github.com/itsdestin/youcoded.git youcoded
+          git -C youcoded checkout --detach "${{ needs.plan.outputs.master }}"
+          cd youcoded/desktop
+          # No Electron download: pictures come from the photo-only web build, not the desktop shell.
+          ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+      # WHY here, and loudly (first CI run, 2026-12-13): the Office screens need the app's main process compiled, and shoot does it
+      # silently, hiding the compiler's complaint when it fails. Doing it as its own step shows the real message; a type complaint
+      # does not stop the files being written, and shoot only needs the files.
+      - name: Compile the main process (Office screens)
+        run: cd youcoded/desktop && (npx tsc -p tsconfig.json || echo "::warning::tsc reported problems (files are still written)"); ls dist/main/office | head
+      - name: Photograph the slice
+        run: |
+          set -uo pipefail
+          google-chrome-stable --version
+          node scripts/shoot/what-changed.mjs --since "${{ needs.plan.outputs.tag }}" --after youcoded \
+            --shard ${{ matrix.shard }}/$SHARDS --out "$RUNNER_TEMP/run" 2>&1 | tee "$RUNNER_TEMP/shoot.log"
+          code=${PIPESTATUS[0]}
+          [ "$code" = 0 ] || { echo "::error::the photo run stopped with code $code"; exit "$code"; }
+      # WHY a retake here, not later: the release's checkout and the browser setup exist only in this job.
+      - name: Take again the pictures that failed
+        run: |
+          set -uo pipefail
+          n=$(node -e "const c=require('$RUNNER_TEMP/run/changes.json');console.log(c.screens.filter(s=>s.status==='failed').length)")
+          echo "failed after the first pass: $n"
+          [ "$n" = 0 ] || node scripts/shoot/what-changed.mjs --retake "$RUNNER_TEMP/run" || echo "::warning::retake did not finish"
+      - name: Pack the slice
+        run: tar -C "$RUNNER_TEMP" --zstd -cf "$RUNNER_TEMP/slice.tar.zst" run
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: screens-slice-${{ matrix.shard }}
+          path: ${{ runner.temp }}/slice.tar.zst
+          compression-level: 0
+          retention-days: 2
+
+  merge:
+    name: Join the slices and build the board
+    needs: [plan, shoot]
+    if: needs.plan.outputs.go == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1  # v7
+        with:
+          node-version: 22
+      # WHY the app again: the board builder asks `shoot --list` for each screen's tags (what kind of screen it is).
+      - name: Get the app (master) and its packages
+        run: |
+          set -euo pipefail
+          git clone https://github.com/itsdestin/youcoded.git youcoded
+          git -C youcoded checkout --detach "${{ needs.plan.outputs.master }}"
+          cd youcoded/desktop
+          ELECTRON_SKIP_BINARY_DOWNLOAD=1 npm ci
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333  # v8
+        with:
+          pattern: screens-slice-*
+          path: ${{ runner.temp }}/slices
+      - name: Join the slices and compare
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/parts"
+          for f in "$RUNNER_TEMP"/slices/*/slice.tar.zst; do
+            d="$RUNNER_TEMP/parts/$(basename "$(dirname "$f")")"; mkdir -p "$d"
+            tar -C "$d" --zstd -xf "$f"; rm -f "$f"     # delete as we go: the machine's disk is small
+          done
+          node scripts/shoot/what-changed/merge-shards.mjs merge "$RUNNER_TEMP/final" "$RUNNER_TEMP"/parts/*/run
+      - name: Build the board's pictures
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/venv" && "$RUNNER_TEMP/venv/bin/pip" install --quiet pillow
+          "$RUNNER_TEMP/venv/bin/python" pages/work-board/renderer/make_changes.py "$RUNNER_TEMP/final"
+      - name: Pack what the board needs
+        run: |
+          set -euo pipefail
+          node scripts/shoot/what-changed/merge-shards.mjs pack-list "$RUNNER_TEMP/final" > "$RUNNER_TEMP/files.txt"
+          tar -C "$RUNNER_TEMP/final" --zstd -cf "$RUNNER_TEMP/screens-run.tar.zst" -T "$RUNNER_TEMP/files.txt"
+          ls -l "$RUNNER_TEMP/screens-run.tar.zst"
+          node -e "
+            const c=require('$RUNNER_TEMP/final/changes.json');const n={};for(const s of c.screens)n[s.status]=(n[s.status]||0)+1;
+            console.log(JSON.stringify(n));
+            require('fs').appendFileSync(process.env.GITHUB_STEP_SUMMARY, c.before.label+' vs '+c.after.label+' ('+c.after.commit+'): '+Object.entries(n).map(e=>e.join(' ')).join(', ')+' (pictures, both themes)\n')"
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9  # v7
+        with:
+          name: screens-run
+          path: ${{ runner.temp }}/screens-run.tar.zst
+          compression-level: 0
+          retention-days: 30
+      # Only now is "this code and this release" marked done, so a failed run is tried again tomorrow.
+      - run: echo "${{ needs.plan.outputs.key }}" > done.txt
+      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6
+        with:
+          path: done.txt
+          key: ${{ needs.plan.outputs.key }}

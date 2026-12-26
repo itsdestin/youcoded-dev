@@ -1,0 +1,92 @@
+{
+ "deck": "test-takeover-final",
+ "started": "2026-12-25T23:07:03.343Z",
+ "submitted": "2026-12-25T23:09:48Z",
+ "cur": 3,
+ "answers": {
+  "F-1": {
+   "ok": {
+    "board": true,
+    "gallery": true,
+    "safety": true,
+    "menu": true,
+    "sentences": true
+   },
+   "t": 1798240032441,
+   "v": "yes",
+   "seconds": 9,
+   "theme": "youcoded"
+  },
+  "F-2": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 4,
+   "theme": "youcoded",
+   "t": 1798240036271
+  },
+  "F-3": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 2,
+   "theme": "youcoded",
+   "t": 1798240037912
+  },
+  "N-0": {
+   "ok": {
+    "k-ios": true
+   },
+   "v": "yes",
+   "t": 1798240187684,
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "N-1": {
+   "ok": {
+    "n-specialists": true,
+    "n-assistants": true,
+    "n-agents": true,
+    "n-agy": true,
+    "n-conn": true,
+    "n-files": true,
+    "n-media": true,
+    "n-rec": true,
+    "n-voice": true,
+    "n-notif": true,
+    "n-import": true,
+    "n-usage": true
+   },
+   "t": 1798240187684,
+   "v": "yes",
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "pick",
+   "pick": "opus",
+   "t": 1798240187684,
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "Q-6": {
+   "v": "pick",
+   "pick": "mixed",
+   "t": 1798240187684,
+   "seconds": 30,
+   "theme": "youcoded"
+  },
+  "Q-7": {
+   "v": "other",
+   "t": 1798240187684,
+   "seconds": 30,
+   "theme": "youcoded",
+   "note": "idk. cuz i want to ensure our new general test philosophy and such is applied to the entire app, including after mesh merges. i dont want to accidentally reintroduce a bunch of old-style annoying tests that dont align with this philosophy when i merge mesh in? so idk..."
+  }
+ },
+ "built": {
+  "at": "2026-12-25T15:44:36Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "863aae6eb967c471a25143a07cbdafbe0aa72f79",
+  "spec_sha256": "274fd53e39976c2000c3d3275e5c2f0a0998ddb2c54917fac73234c6becd6ac7",
+  "spec_dirty": false
+ }
+}

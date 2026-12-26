@@ -25,14 +25,11 @@ verify:
   - test: youcoded/desktop/tests/transcript-routing.test.ts
   - path: youcoded/desktop/src/shared/attention-classifier.ts
     contains: "SPINNER_RE"
-  - test: youcoded/desktop/tests/chat-reducer.test.ts
-  - test: youcoded/desktop/tests/attention-reducer.test.ts
   - test: youcoded/desktop/tests/attention-banner.test.tsx
-  - test: youcoded/desktop/tests/transcript-watcher.test.ts
+  - test: youcoded/desktop/tests/chat-log-watcher.test.ts
   - test: youcoded/desktop/tests/transcript-page.test.ts
-  - test: youcoded/desktop/tests/history-paging-reducer.test.ts
-  - test: youcoded/desktop/tests/chatview-history-sentinel.test.tsx
-  - test: youcoded/desktop/tests/chatview-prepend-scroll-anchor.test.tsx
+  - test: youcoded/desktop/tests/chat-state.test.ts
+  - test: youcoded/desktop/tests/chat-screen.test.tsx
   - test: youcoded/desktop/tests/attention-classifier.test.ts
   - path: scripts/ast-grep/rules/toolcalls-never-cleared.yml
   - path: scripts/ast-grep/rules/spinner-re-anchored.yml

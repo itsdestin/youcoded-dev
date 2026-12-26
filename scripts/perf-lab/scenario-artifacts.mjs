@@ -791,10 +791,10 @@ export async function registerArtifacts(cdp, projectRoot, sessionId, files) {
  * Waits for a fresh session to finish initialising. Same two-phase shape as
  * scenario-workload's: a bare "wait for the overlay to be absent" is satisfied
  * instantly before the overlay has mounted, which would measure nothing. Text
- * is `Initializing session...` (App.tsx:2871).
+ * is `Initializing session...` in older builds; newer ones mark the bottom bar `data-chat-starting` instead.
  */
 async function waitForSessionReady(cdp, { appearMs = 1500, clearMs = 60000 } = {}) {
-  const gone = `!document.body.innerText.includes('Initializing session')`;
+  const gone = `!document.body.innerText.includes('Initializing session') && !document.querySelector('[data-chat-starting]')`;
   const t0 = Date.now();
   while (Date.now() - t0 < appearMs) {
     if (!(await cdp.evaluate(gone))) break;

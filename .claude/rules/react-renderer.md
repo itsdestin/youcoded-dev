@@ -17,7 +17,6 @@ verify:
   - path: youcoded/desktop/src/renderer/components/ui/Button.tsx
     contains: "mergeClasses"
   - test: youcoded/desktop/src/renderer/components/ui/Button.test.tsx
-  - test: youcoded/desktop/tests/primitive-adoption.test.ts
   - path: scripts/ast-grep/rules/no-hardcoded-z-index-or-scrim.yml
   - test: youcoded/desktop/tests/drawer-card-glass.test.ts
   - path: youcoded/desktop/src/renderer/platform.ts
@@ -52,8 +51,8 @@ Depth: `youcoded/docs/renderer-chrome.md`, overlays `youcoded/docs/shared-ui-arc
 - A new off-self fetch or load goes into `buildAppCsp()`.
 
 ## Controls, header, overlays
-- Every control uses its `components/ui/` primitive; `className` replaces base classes per conflict group (`mergeClasses`; `px-` must not drop `py-`). Guards: `primitive-adoption`, `Button.test.tsx`.
-- Chrome is unselectable; content buttons add `select-text`. Guards: `chrome-root-select-none-*`, `unselectable-chrome`.
+- Every control uses its `components/ui/` primitive; `className` replaces base classes per conflict group (`mergeClasses`; `px-` must not drop `py-`). Guard: `Button.test.tsx`.
+- Chrome is unselectable; content buttons add `select-text`. Guard: `chrome-root-select-none-*`.
 - No `min-w-0` on the header's left cluster; its layout is space-aware (`packSessions()`, ResizeObserver), with viewport branches only via `useNarrowViewport()`.
 - Overlays use `<Scrim>` + `<OverlayPanel>` or `.layer-surface`, never hand-written scrim, z-index, blur, shadow or radius; `SessionStrip`'s `z-[9000]` is load-bearing.
 - `.layer-surface` on a repeated tile or row drops paint on Windows. Guard `drawer-card-glass`.
@@ -61,4 +60,4 @@ Depth: `youcoded/docs/renderer-chrome.md`, overlays `youcoded/docs/shared-ui-arc
 ## State sync
 - Every screen is filled by `session:open`; new state is a numbered event or record fact. Phones get only watched conversations.
 - Live facts (queue, dividers, prompt cards, stuck) come from `session:live`; no screen infers them where `capabilities.sessionRecord`. Guard `session-live-two-screens`.
-- Sends carry a `sendId` and are never auto-resent. Guards `send-reconcile`, `instant-buttons`.
+- Sends carry a `sendId` and are never auto-resent. Guards `send-reconcile`, `buttons-respond-instantly`.

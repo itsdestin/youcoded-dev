@@ -1,0 +1,354 @@
+{
+ "title": "Testing work: joined with polish, last look",
+ "key": "test-takeover-final",
+ "out": "test-takeover.final.html",
+ "steps": [
+  {
+   "id": "p1",
+   "page": "Your last answers, carried out",
+   "intro": "Tick each row that holds; use the pencil if not."
+  },
+  {
+   "id": "F-1",
+   "words": true,
+   "surface": "Work board and releases",
+   "path": "Board in your app, release review, first Claude Code session",
+   "headline": "Your last answers, carried out",
+   "calls": [
+    {
+     "id": "board",
+     "decided": "Turn it on, with the timer",
+     "call": "The work board in your app's Pages will show the nightly comparison once this lands.",
+     "why": "The board already in your Pages picks it up; nothing new is written there. A timer fetches the newest one at 3:15 each morning, switched on after merging. Until the first nightly run, the tab says none exists yet."
+    },
+    {
+     "id": "gallery",
+     "decided": "Leave them out",
+     "call": "The notification gallery is left out of the release review.",
+     "why": "The sample review went from 75 slides to 57. They stay on the Screens tab."
+    },
+    {
+     "id": "safety",
+     "decided": "Skip both",
+     "call": "A new user skips both Claude Code's colour question and its short safety notice.",
+     "why": "They go straight to \"Trust this folder?\". Checked again on Windows, Mac and Linux."
+    },
+    {
+     "id": "menu",
+     "decided": "Its own piece of work",
+     "call": "The confusing model menu is written up as its own piece of work, in your words.",
+     "why": "It was added to the existing model-menu item, so designs come first there."
+    },
+    {
+     "id": "sentences",
+     "decided": "never pin exact wording",
+     "call": "The last tests that compared whole sentences now check what happened instead.",
+     "why": "43 checks in 28 files; the guard now catches that kind too."
+    }
+   ]
+  },
+  {
+   "id": "p2",
+   "page": "Found in the last review, and fixed",
+   "intro": "A fresh reviewer read every change. Nothing blocking; these were fixed."
+  },
+  {
+   "id": "F-2",
+   "words": true,
+   "surface": "The testing work",
+   "path": "Review",
+   "headline": "Found in the last review, and fixed",
+   "list": "found-in-review",
+   "calls": [
+    {
+     "id": "r-private",
+     "call": "Answering Claude Code's colour question loosened the lock on its settings file.",
+     "why": "That file can hold keys for services you've connected. It now stays private, and a test checks it.",
+     "result": "pass"
+    },
+    {
+     "id": "r-alarm",
+     "call": "Test runs on unfinished work could set off or hide the board's \"check failed\" line.",
+     "why": "It now only reads the main app's finished runs.",
+     "result": "pass"
+    },
+    {
+     "id": "r-wrong",
+     "call": "The Screens tab could have shown a test comparison as the nightly one.",
+     "why": "It now only takes the main app's nightly run.",
+     "result": "pass"
+    },
+    {
+     "id": "r-order",
+     "call": "At release, the long screen comparison started before asking whether to skip it.",
+     "why": "The question now comes first; skipping means it never runs.",
+     "result": "pass"
+    },
+    {
+     "id": "r-slow",
+     "call": "Opening the board could stall up to 20 seconds while it checked online.",
+     "why": "It now checks in the background; opening takes about a second.",
+     "result": "pass"
+    },
+    {
+     "id": "r-reopen",
+     "call": "A real bug found by a flaky test: reopening a chat after one failed file read skipped cleaning up helpers from a closed app.",
+     "why": "They could show as still running. Fixed, with a test that reproduces it.",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "p3",
+   "page": "Checks",
+   "intro": "What I ran on the version joined with polish."
+  },
+  {
+   "id": "F-3",
+   "words": true,
+   "surface": "The testing work",
+   "path": "Checks run before this deck",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "k-tests",
+     "call": "Every test, on Windows, Mac and Linux, plus Android's.",
+     "why": "All pass, about 29,300 on each computer. The code also has to pass one last all-in-one check before anything lands; that hasn't run yet.",
+     "result": "pass"
+    },
+    {
+     "id": "k-screens",
+     "call": "Every screen and every saved click-through.",
+     "why": "All 1,469 screens open and photograph; all 21 click-throughs work.",
+     "result": "pass"
+    },
+    {
+     "id": "k-walk",
+     "call": "The real app, installed fresh and used like a new person would, on Windows and Linux.",
+     "why": "All 23 steps worked on both, including Install on Start.",
+     "result": "pass"
+    },
+    {
+     "id": "k-installers",
+     "call": "Test installers could not be built from any branch. Fixed.",
+     "why": "GitHub had dropped old records our version numbering relied on. The next beta would have been stuck too.",
+     "result": "pass"
+    }
+   ]
+  },
+  {
+   "id": "p4",
+   "page": "For you to check and decide",
+   "intro": "One change to know about, names a phone user reads, and three decisions."
+  },
+  {
+   "id": "N-0",
+   "words": true,
+   "surface": "New chat",
+   "path": "New session, without Claude Code installed",
+   "headline": "One thing that changed since you approved it",
+   "calls": [
+    {
+     "id": "k-ios",
+     "call": "Install on Start will show up less often than when you approved it.",
+     "why": "Polish now opens new chats on a model that can already run. Someone without Claude Code sees the install only after picking Claude."
+    }
+   ]
+  },
+  {
+   "id": "N-1",
+   "words": true,
+   "surface": "Phone",
+   "path": "The short notice when a phone can't do something yet",
+   "headline": "Plain names for twelve things a phone can't do yet",
+   "calls": [
+    {
+     "id": "n-specialists",
+     "call": "Changing specialists isn't available on the phone yet.",
+     "why": "Opening, saving or deleting a specialist. Seeing the list still works."
+    },
+    {
+     "id": "n-assistants",
+     "call": "Changing your assistants isn't available on the phone yet.",
+     "why": "Saving or removing one of your assistants."
+    },
+    {
+     "id": "n-agents",
+     "call": "Other agents aren't available on the phone yet.",
+     "why": "Adding, removing or switching other agent programs on or off."
+    },
+    {
+     "id": "n-agy",
+     "call": "Setting up Antigravity isn't available on the phone yet.",
+     "why": "Signing in or out, installing it, or its plugin."
+    },
+    {
+     "id": "n-conn",
+     "call": "Signing in to a connection isn't available on the phone yet.",
+     "why": "Signing in to a connected service. The rest of Connections works."
+    },
+    {
+     "id": "n-files",
+     "call": "Finding files on the computer isn't available on the phone yet.",
+     "why": "Searching the computer for a file, or saving pasted text as one."
+    },
+    {
+     "id": "n-media",
+     "call": "Opening or saving pictures, videos and sounds isn't available on the phone yet.",
+     "why": "Opening, showing or saving something the assistant made, and its settings."
+    },
+    {
+     "id": "n-rec",
+     "call": "Saving recordings isn't available on the phone yet.",
+     "why": "Saving or deleting a voice recording."
+    },
+    {
+     "id": "n-voice",
+     "call": "Downloading read-aloud voices isn't available on the phone yet.",
+     "why": "Downloading a voice for reading replies aloud."
+    },
+    {
+     "id": "n-notif",
+     "call": "Notification settings aren't available on the phone yet.",
+     "why": "Reading or changing how the computer alerts you."
+    },
+    {
+     "id": "n-import",
+     "call": "Importing chats isn't available on the phone yet.",
+     "why": "Bringing in chats from ChatGPT or Claude."
+    },
+    {
+     "id": "n-usage",
+     "call": "Usage history isn't available on the phone yet.",
+     "why": "What each account has used over time."
+    }
+   ]
+  },
+  {
+   "id": "Q-5",
+   "words": true,
+   "surface": "New users",
+   "path": "First chat, after pasting an Anthropic key",
+   "headline": "Which model should someone with an Anthropic key start on?",
+   "today": "The app picks whichever model is first in a public list we don't control. On 20 December that was Fable 5.2. Today it is Opus 4.6, from February.",
+   "checked": "Seen in the real walk-through on both dates, and in the app's code.",
+   "problem": "A new user's first impression, and what they pay, changes at random. The current pick is an old model that costs more than newer ones.",
+   "proposal": "Start on the newest Sonnet. It would be a small separate piece of work, not part of this one.",
+   "options": [
+    {
+     "id": "sonnet",
+     "label": "The newest Sonnet",
+     "pros": [
+      "Current and capable.",
+      "About half the price of the Opus and a quarter of Fable."
+     ],
+     "cons": [
+      "Not the strongest model."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "opus",
+     "label": "The newest Opus",
+     "pros": [
+      "A stronger first impression."
+     ],
+     "cons": [
+      "Costs about twice as much as Sonnet, on the user's own key."
+     ]
+    },
+    {
+     "id": "leave",
+     "label": "Leave it",
+     "pros": [
+      "No work."
+     ],
+     "cons": [
+      "The first model keeps changing without anyone choosing it."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-6",
+   "words": true,
+   "surface": "Nightly walk-through",
+   "path": "Runs online each night after this lands",
+   "headline": "The nightly walk-through costs more than I told you. Still every night?",
+   "today": "You agreed to it at about 10 cents a run. That was wrong: it is 13 to 21 cents for each of three computers.",
+   "checked": "Added up from the last two real runs.",
+   "problem": "That is about 40 to 60 cents a night, or $12 to $19 a month, instead of $3.",
+   "proposal": "Linux every night; all three computers once a week and at every release.",
+   "options": [
+    {
+     "id": "mixed",
+     "label": "Linux nightly, all three weekly",
+     "pros": [
+      "About $5 to $8 a month.",
+      "Most breaks still show up the next morning."
+     ],
+     "cons": [
+      "A problem only on Windows or Mac can wait up to a week."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "All three every night",
+     "pros": [
+      "Any break shows up the next morning."
+     ],
+     "cons": [
+      "About $12 to $19 a month."
+     ]
+    },
+    {
+     "id": "weekly",
+     "label": "All three, weekly only",
+     "pros": [
+      "About $2 to $3 a month."
+     ],
+     "cons": [
+      "A break anywhere can wait a week."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-7",
+   "words": true,
+   "surface": "Order of work",
+   "path": "Testing work and Mesh, both headed for polish",
+   "headline": "Should this go into polish before or after Mesh?",
+   "today": "Both are waiting to join polish. Mesh already overlaps polish in 132 files; going second to this work makes that about 160.",
+   "checked": "Measured with a trial join of all three.",
+   "problem": "Whichever goes second has to sort out the overlap.",
+   "proposal": "Before Mesh. I would sort out the extra 28 files. This picks an order only; I would still ask before putting anything in.",
+   "options": [
+    {
+     "id": "before",
+     "label": "Before Mesh",
+     "pros": [
+      "Mesh's big join gets checked by every screen, click-through and the real app."
+     ],
+     "cons": [
+      "About 28 more overlapping files when Mesh joins."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "after",
+     "label": "After Mesh",
+     "pros": [
+      "Mesh joins sooner with less to sort out."
+     ],
+     "cons": [
+      "Mesh joins without these checks.",
+      "This work needs another large catch-up and a full recheck."
+     ]
+    }
+   ]
+  }
+ ],
+ "one_off": "The testing tools behind the app, not an app feature."
+}

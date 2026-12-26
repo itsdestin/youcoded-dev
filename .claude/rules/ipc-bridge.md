@@ -21,26 +21,26 @@ verify:
   - test: youcoded/desktop/tests/ipc-error.test.ts
   - path: youcoded/desktop/src/main/dev-tools.ts
     contains: "buildIssueBody"
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - path: youcoded/desktop/src/main/ipc/channel-table.ts
     contains: "serveRemoteChannel"
   - path: youcoded/desktop/src/shared/backend-contract.ts
     contains: "desktopOnly"
   - path: youcoded/desktop/src/shared/bridge-methods.ts
   - path: youcoded/desktop/scripts/build-preload.mjs
-  - test: youcoded/desktop/tests/channel-table-complete.test.ts
+  - test: youcoded/desktop/tests/channel-table-rules.test.ts
   - test: youcoded/desktop/tests/phone-open-set.test.ts
 ---
 
 # IPC bridge (cross-platform parity)
 
-Desktop, Android and remote browsers run the same React UI over one JSON protocol. Depth: `youcoded/docs/shared-ui-architecture.md`. Drift guard: `ipc-channels.test.ts`.
+Desktop, Android and remote browsers run the same React UI over one JSON protocol. Depth: `youcoded/docs/shared-ui-architecture.md`. Drift guard: `bridge-surface.test.ts`.
 
 - **`preload.ts` and `remote-shim.ts` expose the same `window.claude` shape**, typed by `Window['claude']` in `shared/backend-contract.ts`; a missing shared API crashes React. Exceptions: `window.claude.window`, `window.claude.android`, `voice.sendAudio`, `voice.micAccess` and the `voice` namespace in a plain browser.
 - **The phone runs the desktop backend:** the app's own page is the local OWNER, so `desktopOnly`/`remoteAllowed:false` refuse only visiting phones; phone-only calls go through `invokeAndroidHost` and `HostJsBridge.kt`.
 - **Electron loads the bundled preload** (`npm run build:main`). A bare `tsc` leaves one that cannot load, and the window has no `window.claude`.
 - **A desktop-only channel REJECTS elsewhere:** add it to `REJECT_ON_NOT_OK` or an array caller gets an object.
-- **One feature = one table entry:** (1) `ChannelTypes` and `IPC` names in `backend-contract.ts`; (2) `defineChannel` in `main/ipc/<family>.ts`, listed in `channel-table.ts`; (3) the method in `shared/bridge-methods.ts`, or in `preload.ts` and `remote-shim.ts` only where the two differ. No hand-written `ipcMain.handle` or `remote-server.ts` case (`channel-table-complete.test.ts`).
+- **One feature = one table entry:** (1) `ChannelTypes` and `IPC` names in `backend-contract.ts`; (2) `defineChannel` in `main/ipc/<family>.ts`, listed in `channel-table.ts`; (3) the method in `shared/bridge-methods.ts`, or in `preload.ts` and `remote-shim.ts` only where the two differ. No hand-written `ipcMain.handle` or `remote-server.ts` case (`channel-table-rules.test.ts`).
 - **Phone policy lives on the entry**; what a phone may call is pinned in `phone-open-set.test.ts`, and changing it is Destin's decision.
 - **Claude Code coupling** (parsing its output, files or behaviour) gets an entry in `youcoded/docs/cc-dependencies.md`.
 - **Android packaging needs the web bundle** (`bundleWebUi` / `scripts/build-web-ui.sh`) or the WebView is blank; `transcript-watcher.ts` is the only transcript parser.

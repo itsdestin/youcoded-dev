@@ -25,16 +25,38 @@ import zlib from 'node:zlib';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { setStage, deleteCards, combineCards, setPaused, loadCards, STAGE_WORD } from './cards.mjs';
 import { workspaceOf, masterHasCards, masterCopy, onMaster } from './cards-master.mjs';
-import { buildPage, PAGE_DIR, prefetch, prefetched, LIVE_GH_CALLS } from './manage.mjs';
+import { buildPage, PAGE_DIR, prefetch, prefetched, LIVE_GH_CALLS, CHECK_GH_CALLS } from './manage.mjs';
 import { execFileSync } from 'node:child_process';
 import { scan } from './prune-worktrees.mjs';
 import { tryAcquireLock } from './lib/lock.mjs';
+import { latestRun, statusFile } from './screens-latest.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 // WHY a cap per answer: the app caps a program's output (2 MB); a picture batch stops short of it and the
 // page asks again for the rest.
 const PICTURE_BUDGET = 1_500_000;
 const PICTURE_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp' };
+
+// WHY on by default (Destin, 2026-12-19: "turn it on, with the timer"): the installed board shows the nightly comparison's pictures.
+// The installed program is started by the app, which sets no variables, so the default has to live here, not in a marker file.
+// It is safe because it only ever READS scratch/what-changed/latest/board (nothing is written to his Pages folder) and, with no
+// downloaded run yet, nightlyBoard returns null and the page keeps its old sample pictures. Off switch, if ever wanted: the env
+// var WORK_BOARD_NIGHTLY=0, or an empty file scratch/what-changed/hide-in-page in the workspace.
+const NIGHTLY_OFF_MARKER = ['scratch', 'what-changed', 'hide-in-page'];
+export function nightlyBoard(root) {
+  const ws = workspaceOf(root);
+  if (process.env.WORK_BOARD_NIGHTLY === '0' || fs.existsSync(path.join(ws, ...NIGHTLY_OFF_MARKER))) return null;
+  const run = latestRun(path.join(ws, 'scratch', 'what-changed'));
+  return run ? path.resolve(run, 'board') : null;
+}
+/** A page picture name -> the file it means, or null. thumbs/ and shots/ are the page's own; changes/<shots|thumbs|cmp>/ are the nightly run's. */
+function pictureFile(root, name) {
+  const under = (base, rel) => { const f = path.resolve(base, rel); return f.startsWith(path.resolve(base) + path.sep) ? f : null; };
+  const m = /^changes\/((?:shots|thumbs|cmp)\/.+)$/.exec(name);
+  if (m) { const b = nightlyBoard(root); return b ? under(b, m[1]) : null; }
+  const f = under(PAGE_DIR, name);
+  return f && (f.startsWith(path.join(PAGE_DIR, 'thumbs') + path.sep) || f.startsWith(path.join(PAGE_DIR, 'shots') + path.sep)) ? f : null;
+}
 
 /** Where the items are read from: a fresh copy of master once master carries them, else `root`. */
 function readRoot(root) {
@@ -155,6 +177,12 @@ export function tidyFacts(root, cards, { now = Date.now(), useGh = true, cacheSc
   return { deps, idle };
 }
 
+/** The Screens tab's run, when the switch is on (else the old sample pictures, as before). */
+function nightlyArgs(root) {
+  const board = nightlyBoard(root);
+  return board ? { changes: board, refresh: statusFile(path.join(workspaceOf(root), 'scratch', 'what-changed')) } : {};
+}
+
 const ids = (list) => (Array.isArray(list) ? list : []).map(Number).filter(Number.isInteger);
 
 /** Answer one request. Exported for the tests; `root` is any checkout inside the workspace. */
@@ -174,10 +202,10 @@ export function handle(root, req) {
         if (waited) { try { const html = fs.readFileSync(file, 'utf8'); dropDrawLock(); return pack(html); } catch { /* the first failed: draw here */ } }
         try {
           // WHY start GitHub first: its six answers arrive while the git work below runs, not after it
-          const asked = prefetch([...LIVE_GH_CALLS, ...TIDY_GH_CALLS], workspaceOf(root));
+          const asked = prefetch([...LIVE_GH_CALLS, ...TIDY_GH_CALLS, ...CHECK_GH_CALLS], workspaceOf(root));
           const r = readRoot(root);
           await asked;
-          const html = buildPage(r, { pageMode: true, tidy: tidyFacts(root, loadCards(r), { cacheScan: true }) });
+          const html = buildPage(r, { pageMode: true, tidy: tidyFacts(root, loadCards(r), { cacheScan: true }), ...nightlyArgs(root) });
           try { fs.writeFileSync(file + '.tmp', html); fs.renameSync(file + '.tmp', file); } catch { /* next open just waits */ }
           return pack(html);
         } finally { dropDrawLock(); }
@@ -203,10 +231,10 @@ export function handle(root, req) {
     case 'pictures': {
       const out = {}; let used = 0;
       for (const name of Array.isArray(req.names) ? req.names : []) {
-        // WHY the containment check: only the page's own picture folders, never a path a page could aim elsewhere
-        const file = path.resolve(PAGE_DIR, String(name));
-        const type = PICTURE_TYPES[path.extname(file).toLowerCase()];
-        if (!type || !(file.startsWith(path.join(PAGE_DIR, 'thumbs') + path.sep) || file.startsWith(path.join(PAGE_DIR, 'shots') + path.sep))) continue;
+        // WHY the containment check: only the page's own picture folders (and, switch on, the nightly run's), never a path a page could aim elsewhere
+        const file = pictureFile(root, String(name));
+        const type = file && PICTURE_TYPES[path.extname(file).toLowerCase()];
+        if (!type) continue;
         if (!fs.existsSync(file)) continue;
         const data = fs.readFileSync(file).toString('base64');
         if (used + data.length > PICTURE_BUDGET && used > 0) break;

@@ -65,7 +65,15 @@ function ensureMainBuild(desktop, log) {
   // and moving changed files in whole means a reader sees the old file or the new one, never half.
   const out = mkdtempSync(join(tmpdir(), 'shoot-main-build-'));
   try {
-    execFileSync('npx', ['tsc', '-p', 'tsconfig.json', '--outDir', out], { cwd: desktop, stdio: ['ignore', 'ignore', 'pipe'] });
+    // WHY a compiler complaint is tolerated when the files came out (nightly screens run): the release's photo copy is old
+    // code built against TODAY's packages, so `tsc` reports type errors and exits non-zero while still writing every file.
+    // A missing output is still a stop, with the compiler's own words.
+    try { execFileSync('npx', ['tsc', '-p', 'tsconfig.json', '--outDir', out], { cwd: desktop, stdio: ['ignore', 'pipe', 'pipe'], encoding: 'utf8' }); }
+    catch (e) {
+      const missing = names.filter((n) => !existsSync(join(out, 'main/office', `${n}.js`)));
+      if (missing.length) throw new Error(`${e.message}\n${String(e.stdout ?? '').split('\n').slice(0, 8).join('\n')} (no output for ${missing.join(', ')})`);
+      log('office editor: the compiler reported type problems but wrote its files; going on');
+    }
     rmSync(join(out, 'main/preload.js'), { force: true }); // tsc's copy cannot load in a window; keep the bundled one
     publishBuild(out, join(desktop, 'dist'));
   } finally {

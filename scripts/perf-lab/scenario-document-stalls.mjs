@@ -435,7 +435,7 @@ export async function runDocumentStallCases(app,fixture,manifest,{sessionId,chec
         const made=await cdp.evaluate(`window.claude.session.create(${JSON.stringify({name:'stall-documents-private',cwd:manifest.root,skipPermissions:true,provider:'claude'})})`);
         if(!made?.id)throw Error('Fake Claude session create returned no id');sessionId=made.id;ownSession=true;
       }
-      await waitUntil(()=>cdp.evaluate(`(() => {const p=[...document.querySelectorAll('[data-session-strip] [data-session-id]')].find(p=>p.dataset.sessionId===${JSON.stringify(sessionId)});p?.click();return !!document.querySelector('[data-chat-session-id="'+${JSON.stringify(sessionId)}+'"]:not([aria-hidden="true"])') && !document.body.textContent.includes('Initializing session');})()`));
+      await waitUntil(()=>cdp.evaluate(`(() => {const p=[...document.querySelectorAll('[data-session-strip] [data-session-id]')].find(p=>p.dataset.sessionId===${JSON.stringify(sessionId)});p?.click();return !!document.querySelector('[data-chat-session-id="'+${JSON.stringify(sessionId)}+'"]:not([aria-hidden="true"])') && !document.body.textContent.includes('Initializing session') && !document.querySelector('[data-chat-starting]');})()`));
       const folder=await cdp.evaluate(`window.claude.folders.add(${JSON.stringify(manifest.root)},'Stall lab private fixtures')`);if(!folder)throw Error('folders.add refused private fixture root');
       const files=Object.fromEntries(selected.filter(f=>f.kind!=='path-list'&&!custom[f.kind]).map(f=>[f.id,{rel:relative(manifest.root,f.file),abs:f.file}]));
       await registerArtifacts(cdp,manifest.root,sessionId,files);

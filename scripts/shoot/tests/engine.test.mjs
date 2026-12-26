@@ -134,6 +134,27 @@ test('a page a tab opens is closed, and the tab stays visible with frames runnin
   } finally { pool.close(); }
 });
 
+// WHY (2026-12-13, chat#tooltip-session-files "Page.navigate timed out after 15s" twice in verify, fine alone): a screen that
+// types into a file leaves a "leave this page?" guard (beforeunload) on its tab; the NEXT screen that tab took waited forever on
+// Chrome's unanswered dialog. Measured: without the engine answering it, this navigate times out at 15 s; with it, ~10 ms.
+test('a tab leaves a page that asks "leave this site?" instead of waiting on the dialog', { skip: !canChrome && 'needs Chrome' }, async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'youcoded-shoot-leave-'));
+  writeFileSync(join(dir, 'index.html'), '<!doctype html><body>x<script>addEventListener("beforeunload",e=>{e.preventDefault();e.returnValue=""})</script>');
+  writeFileSync(join(dir, 'next.html'), '<!doctype html><body>next');
+  const server = await serve(dir);
+  const pool = await openPool({ tabs: 1, browsers: 1, width: 800, height: 600 });
+  try {
+    const tab = pool.tabs[0];
+    await tab.navigate(`http://127.0.0.1:${server.port}/index.html`);
+    for (let i = 0; i < 100 && !(await tab.evaluate('document.readyState === "complete"').catch(() => false)); i++) await new Promise((r) => setTimeout(r, 50));
+    // A click is the "user activation" Chrome requires before it will show the dialog at all.
+    for (const type of ['mousePressed', 'mouseReleased']) await tab.send('Input.dispatchMouseEvent', { type, x: 5, y: 5, button: 'left', clickCount: 1 });
+    await tab.navigate(`http://127.0.0.1:${server.port}/next.html`);
+    for (let i = 0; i < 100 && (await tab.evaluate('document.body.innerText').catch(() => '')) !== 'next'; i++) await new Promise((r) => setTimeout(r, 50));
+    assert.equal(await tab.evaluate('document.body.innerText'), 'next');
+  } finally { pool.close(); server.close(); rmSync(dir, { recursive: true, force: true }); }
+});
+
 // WHY (2026-10-12, verify under load): several sessions shoot from ONE checkout. When one of them
 // rebuilt the photo-only copy (its source had changed), `--emptyOutDir` emptied the folder the
 // others were serving: their next page load got index.html instead of a script, screens missed
@@ -198,4 +219,15 @@ test('still keeps waiting past its cap while the page holds its first picture, u
 test('still ends as soon as the hold is released and nothing is in flight', async () => {
   const win = { __shootInflight: 0, __shootHoldUntil: 8000 };
   assert.ok((await runStill(3000, win)(20000)) < 100);
+});
+
+import { runQueue } from '../engine.mjs';
+
+// WHY (what-changed v1.3.4 run, 2026-11-26): one stuck page used to fail every later screen its tab took (288 pictures).
+test('a tab whose page stopped answering is replaced before the next screen', async () => {
+  let made = 0; const closed = [];
+  const mk = () => { const id = ++made; return { id, close: () => closed.push(id), fresh: async () => mk(), send: async () => {} }; /* send: the queue collects garbage between screens */ };
+  const seen = await runQueue({ tabs: [mk()] }, ['a', 'b', 'c'], async (tab, job) => ({ job, tab: tab.id, reason: job === 'a' ? 'Page.navigate timed out after 15s' : undefined }));
+  assert.deepEqual(seen.map((r) => r.tab), [1, 2, 2]);
+  assert.deepEqual(closed, [1]);
 });

@@ -212,9 +212,17 @@ jobs:
       # browsers are swept without touching strangers, the pool stays sane. The
       # two-tabs-two-themes case needs Chrome and the app's node_modules, and skips
       # itself here — it runs wherever `shoot` does.
+      # The screen comparison reads pictures with two of the app's packages, and the Screens tab's sample is
+      # drawn with Pillow. The app's own dependencies are not installed here, so these three are.
       - name: Test shoot's engine
         if: ${{ !cancelled() }}
-        run: node --test scripts/shoot/tests/*.test.mjs
+        run: |
+          set -euo pipefail
+          python3 -m venv "$RUNNER_TEMP/shoot-venv" && "$RUNNER_TEMP/shoot-venv/bin/pip" install --quiet pillow
+          export PATH="$RUNNER_TEMP/shoot-venv/bin:$PATH"
+          at() { node -p "const p = require('./youcoded/desktop/package.json'); '$1@' + (p.dependencies?.['$1'] ?? p.devDependencies['$1'])"; }
+          npm install --no-save --no-package-lock --no-audit --no-fund "$(at pngjs)" "$(at diff)"
+          node --test scripts/shoot/tests/*.test.mjs
 
       # drag-fuzz's output writer (card #18(f)): 60 fake scenarios, frames kept out of the
       # summary. No browser needed. Further ui-review node tests are added to this step's list.

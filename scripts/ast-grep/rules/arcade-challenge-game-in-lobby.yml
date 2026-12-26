@@ -2,12 +2,12 @@ id: arcade-challenge-game-in-lobby
 language: tsx
 severity: error
 message: >-
-  GameLobby must join the challenged game (`challengeGame`), not assume
+  ArcadeShell (where a challenge is answered) must join the challenged game (`challengeGame`), not assume
   Connect 4.
 note: |
-  Invariant source: tests/arcade-authority.test.ts (Plan B t6a review fix, 2026-09-16; "the challenge carries which game, end to end"). — its GameLobby.tsx link; the other links are the sibling arcade-challenge-game-* rules.
+  Invariant source: tests/arcade-authority.test.ts (Plan B t6a review fix, 2026-09-16; "the challenge carries which game, end to end"). — its accept link, answered in ArcadeShell.tsx; the other links are the sibling arcade-challenge-game-* rules.
 files:
-  - "**/src/renderer/components/game/GameLobby.tsx"
+  - "**/src/renderer/components/game/ArcadeShell.tsx"
   - "**/fixtures/arcade-challenge-game-in-lobby.tsx"
 utils:
   # A non-comment leaf token: the retired guards read files through

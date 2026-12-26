@@ -221,3 +221,61 @@ exactly the top layer closed — or, for a screen whose entry sets `escapeStepsB
 inside a popup that owns its own ✕ and Escape, like the add-a-backup wizard), unless every layer stayed open.
 
 Spec: `docs/archive/specs/2026-09-24-shoot-and-explore.md`. Tests: `node --test scripts/shoot/tests/*.test.mjs`.
+
+## What changed since the last release
+
+`node scripts/shoot/what-changed.mjs [--since v1.3.3] [--after .] [--themes a,b|all] [--only 'settings/*'] [--out <dir>]`
+compares every shipping screen at the last release with the current code (`--help` lists every option):
+
+1. **Release side.** A detached checkout of the newest `v*` tag at `scratch/release-<tag>` (made once, reused), with a
+   hardlink copy of this checkout's `node_modules`. When the lockfiles differ it goes ahead and names the changed
+   packages in `run.json` (a look change caused only by a package update cannot show). Then its **photo copy**
+   (`what-changed/photo-copy.mjs`, at `scratch/release-photo/`): the release's own app code with today's photo-only
+   screen list, practice pages and sample data laid over it, so the release can be photographed on every screen today's
+   list knows. A screen the release cannot open is listed as such, never pictured from the wrong code.
+2. **Pictures.** Both sides with `--freeze` (fixed clock, fixed "random", reduced motion), default themes YouCoded and
+   Halftone Dimension (Destin, 2026-11-12). Developer catalogues and personal sample Pages are left out. Each picture gets a
+   `<theme>.elements.json` beside it (buttons, fields, words, pictures with boxes; `--no-elements` turns it off).
+3. **Compare** (`what-changed/compare.mjs`) into `<out>/changes.json` (format: `what-changed/FORMAT.md`). Every
+   changed picture is then taken once more per side, and differences that also appear between a side's own two
+   pictures (flicker) are dropped.
+
+**The nightly comparison (Destin, 2026-12-13):** `node scripts/manage.mjs` with no `--changes` shows the Screens tab on
+`scratch/what-changed/latest` (last release vs latest master, photographed each night on GitHub). Opening the board asks
+`what-changed/latest.mjs` for a newer run in the background (at most every 30 minutes, 10 after a failure); the page never
+waits for it. The tab's first line says how old the comparison is and, when the check failed (offline, `gh` not signed in,
+no nightly yet), says it is the last one downloaded. `--no-latest` shows no run; `--changes <run>` shows that run. Code:
+`scripts/screens-latest.mjs`, tests `scripts/screens-latest.test.mjs`. The board installed in the app's Pages folder does not do
+this yet (its pictures need a route the Pages folder does not have).
+
+`--compare-only <run>` redoes just the comparison (reusing the repeat pictures). **To look at a run:**
+`node scripts/shoot/what-changed/answer.mjs [<run>]` does the next two steps for you. By hand:
+`python3 pages/work-board/renderer/make_changes.py <run>`, then `node scripts/manage.mjs --no-git --changes <run>`; the
+work board's Screens tab then has "Changed since <release>" and "New since <release>" filters, and each picture's
+popup compares both sides. Restart `manage.mjs` after rebuilding, or it keeps serving the old page. A state marked
+`newIn: 'after'` in the screen list needs a one-sentence "what to look for" in `screens/whats-new.ts` (a test enforces
+it); the board shows it. Remove the release checkout with `git -C youcoded worktree remove --force scratch/release-<tag>`.
+
+### The release review: Keep / Not this, or skip (Destin, 2026-11-02, 2026-11-12, 2026-12-13)
+
+The Screens tab is for looking; it has no answer buttons. The release review is its own review deck. In plain words:
+
+1. The assistant first asks "Review the changed screens, or skip the screen check?" (release skill, step 6).
+2. **Review:** after the run is made, `node scripts/shoot/what-changed/review-deck.mjs <run> --candidate <commit>` writes
+   and builds `<run>/release-review/release-review.json`: one slide per changed screen (both looks, before and after,
+   Keep / Not this; a change that shows in many places is one slide naming the others) and brand-new screens grouped by area and
+   then by the next level of the screen's path, at most 8 per slide, every one drawn ("Chat · files (1 of 3)"); Keep all / Not this /
+   Other covers exactly the screens on that slide. It is served like every deck.
+   The list of slides comes from the run (the Screens tab's own grouping), never from a client.
+3. After he submits, `review-deck.mjs --collect <the deck's answers file>` writes `<run>/decisions.json`
+   (Keep = keep; Not this and Other = Not this; a slide left unanswered stays unanswered).
+4. `node scripts/shoot/what-changed/release-check.mjs <run> --candidate <commit>` exits non-zero, naming what is left, when:
+   the run is for other code, a picture was not taken, anything is unanswered or its picture changed since, or anything is
+   marked Not this. Only Destin's written override in the release skill's `release-overrides.md` lets a failure through.
+5. **Skip:** `release-check.mjs <run> --candidate <commit> --skip "<his reason>"` records his choice and reason in
+   `<run>/screen-check-skipped.json` and exits 0; later checks of the same run pass the same way and say so.
+
+Answers live in `<run>/decisions.json` (format: `what-changed/FORMAT.md`); a new run starts with none. Code:
+`what-changed/review-deck.mjs` and `what-changed/decisions.mjs` (shared with the check); tests:
+`tests/what-changed-review-deck.test.mjs`, `tests/what-changed-decisions.test.mjs`. `pages/work-board/renderer/sample_run.py
+<folder>` makes a pretend run (real pictures, invented differences) for building or photographing; never evidence about the app.

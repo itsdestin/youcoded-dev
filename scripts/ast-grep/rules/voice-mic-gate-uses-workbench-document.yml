@@ -8,7 +8,7 @@ message: >-
   production build of the workbench — so the gate would vanish and the
   marketing page would ask visitors for their microphone.
 note: |
-  Invariant source: tests/useVoiceInput.test.ts › "useVoiceInput gates on
+  Invariant source: tests/voice-input-in-the-chat-box.test.ts › "useVoiceInput gates on
   isWorkbenchDocument, never isWorkbenchMode" (retired by Plan B, 2026-09-16).
   The retired case read useVoiceInput.ts and required
     1. `isWorkbenchDocument` anywhere in the RAW text (comments included), and
