@@ -132,7 +132,7 @@ Four files are too big to read whole, so search them by symbol: `youcoded/deskto
 | projects page and context editor | `youcoded/desktop/src/renderer/components/project-view/` |
 | marketplace screen | `youcoded/desktop/src/renderer/components/marketplace/` |
 | terminal pane | `youcoded/desktop/src/renderer/components/TerminalView.tsx` |
-| "Initializing session…" screen | `youcoded/desktop/src/renderer/components/InitializingCover.tsx` |
+| A new chat starting quietly: early message held, startup notice (was the "Initializing session…" screen) | `youcoded/desktop/src/renderer/hooks/useStartupNotice.ts`, `youcoded/desktop/src/renderer/state/past-chat-reader.ts` |
 | chat/terminal toggle and its hint | `youcoded/desktop/src/renderer/components/WideViewToggle.tsx`, `youcoded/desktop/src/renderer/components/NarrowViewToggle.tsx`, `youcoded/desktop/src/renderer/components/ViewToggleHint.tsx` |
 | buddy face, position, floating window | `youcoded/desktop/src/renderer/components/mascot/mascot-poses.ts`, `youcoded/desktop/src/renderer/components/buddy/`, `youcoded/desktop/src/main/buddy-window-manager.ts` |
 | Permissions screen | `youcoded/desktop/src/renderer/components/PermissionsSection.tsx` |

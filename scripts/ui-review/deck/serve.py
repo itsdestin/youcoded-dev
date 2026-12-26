@@ -150,10 +150,24 @@ def save_state(apath, state, submit=False, served_build=None, log=None):
     return 200, {'ok': True}
 
 
+def is_blank(a):
+    """True for a step he only passed over: no choice, no words, no marks (page.js `isBlank`)."""
+    return not a or (isinstance(a, dict) and (a.get('v') or 'skip') == 'skip' and not set(a) - {'v', 'seconds', 'theme', 'zoom', 't'})
+
+
+def _left_as_answered(sid, saved, incoming):
+    """True when he pressed "Leave as answered" on this topic after the file last had it reopened."""
+    def at(state, key):
+        v = (state.get(key) or {}).get(sid)
+        return v if isinstance(v, (int, float)) else 0
+    return at(incoming, 'left') > at(saved, 'reopenedAt')
+
+
 def dropped_answers(apath, incoming):
     """Step ids whose saved answer the incoming state would erase — the reason a write is refused.
-    A step counts as answered when its entry is non-empty; an empty file, a missing file, or a
-    file for a different deck never blocks anything."""
+    A blank entry, or a topic he has since left as answered, is not a loss: the page drops both
+    on reload, so refusing would block every later save. An empty file, a missing file, or a file
+    for a different deck never blocks anything."""
     try:
         with open(apath) as f:
             saved = json.load(f)
@@ -161,7 +175,7 @@ def dropped_answers(apath, incoming):
         return []
     if not isinstance(saved, dict) or saved.get('deck') != (incoming or {}).get('deck'):
         return []
-    have = {k for k, v in (saved.get('answers') or {}).items() if v}
+    have = {k for k, v in (saved.get('answers') or {}).items() if not is_blank(v) and not _left_as_answered(k, saved, incoming)}
     keep = {k for k, v in ((incoming or {}).get('answers') or {}).items() if v}
     return sorted(have - keep)
 

@@ -1035,6 +1035,44 @@ test('a save that fails says so and retries, and a restart or a stale page loses
   } finally { c.close(); srv.kill(); }
 });
 
+test('a growing deck reopened part-way still saves, and keeps what he said on a list that asks nothing', async () => {
+  const tmp = mkdtempSync(join(tmpdir(), 'deck-reopen-'));
+  const opt = (id, label) => ({ id, label, summary: 'About ' + label, pros: ['Good.'], cons: ['Bad.'] });
+  const list = id => ({ id, words: true, context: true, surface: 'S', path: 'P', headline: 'Some facts', calls: [{ id: 'r', call: 'A fact.', why: 'Because.' }] });
+  const page = (id, title) => ({ id, page: title, intro: 'Pick.', stage: 'design' });
+  const qn = id => ({ id, words: true, surface: 'S', path: 'P', headline: 'Which one?', today: 't', problem: 'p', proposal: 'x', options: [opt('a', 'Alpha'), opt('b', 'Beta')], late: 'A test fixture.' });
+  const spec = join(tmp, 'ro.json'), file = join(tmp, 'ro.answers.json');
+  writeFileSync(spec, JSON.stringify({ title: 'RO', key: 'ro', out: 'ro.html', themes: ['midnight'], grows: true, tag: 'f', stage: 'design',
+    steps: [page('P-1', 'One'), qn('Q-1'), list('C-1'), list('C-2'), page('P-2', 'Two'), qn('Q-2')] }));
+  { const r = spawnSync('python3', [RC, 'build', spec], { encoding: 'utf8' }); assert.equal(r.status, 0, r.stderr); }
+  const port = await freePort();
+  const srv = spawn('python3', [RC, 'serve', spec, '--no-build', '--port', String(port), '--timeout', '2'], { stdio: 'ignore' });
+  const disk = () => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return { answers: {} }; } };
+  const until = async (f, what) => { for (let i = 0; i < 60; i++) { if (await f()) return; await sleep(100); } assert.fail('timed out waiting for ' + what); };
+  let c;
+  try {
+    c = await cdp(await freePort(), 1280, 800);
+    const open = async n => { await c.send('Page.navigate', { url: `http://127.0.0.1:${port}/ro.html?step=${n}` }); await sleep(300); await until(() => c.evaluate('!!window.__deckReady').catch(() => false), 'the deck'); };
+    const pick = (q, o) => c.evaluate(`document.querySelector('article.q[data-id="${q}"] .variant[data-pick="${o}"]').click()`);
+    await until(() => fetch(`http://127.0.0.1:${port}/ro.html`).then(r => r.ok, () => false), 'the server');
+    await open(1); await pick('Q-1', 'a');
+    await c.evaluate("document.querySelector('#next').click()");
+    await until(() => disk().answers['Q-1']?.v === 'pick' && disk().cur === 1, 'the first page to reach the file');
+    assert.equal(disk().answers['C-1'], undefined, 'passing a list that asks nothing records nothing');
+    // A file from before this: one list passed over, one he commented on.
+    const d = disk(), mark = { pic: 'row r', x: 1, y: 1, w: 9, h: 9, text: 'too dark' };
+    d.answers['C-1'] = { v: 'skip', seconds: 54, theme: 'midnight', t: 1 };
+    d.answers['C-2'] = { v: 'skip', seconds: 54, theme: 'midnight', t: 1, marks: [mark] };
+    writeFileSync(file, JSON.stringify(d));
+    await open(2); await pick('Q-2', 'b');
+    await until(() => disk().answers['Q-2']?.pick === 'b', 'an answer given after reopening to reach the file');
+    assert.equal(await c.evaluate("document.querySelector('#saved').textContent"), 'Saved ✓');
+    assert.equal(disk().answers['Q-1'].pick, 'a');
+    assert.deepEqual(disk().answers['C-2'].marks, [mark], 'his comment on a list that asks nothing survives');
+    assert.deepEqual(c.errors.filter(e => !/409/.test(String(e))), []);
+  } finally { if (c) c.close(); srv.kill(); }
+});
+
 // WHY (submit-ticket friction, proposal 10): a tall popup's before/after (a 620×750 close-up
 // shot at 1.5×) scored under the 50% floor side by side, so the page fell back to COMPACT and
 // stacked the two pictures at full size — only the top of "Today" was on screen until you

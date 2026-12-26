@@ -481,7 +481,7 @@ export function launchConfiguration({ fixture, display = ':99', waylandSocket, p
 // WHY a short private runtime folder (2026-11-11): since 2026-10-22 the app puts its hook socket at
 // $XDG_RUNTIME_DIR/youcoded/claude-desktop-hooks-<pid>.sock (youcoded desktop/src/main/hook-relay.ts, hookPipeName).
 // With the runtime folder inside a fixture HOME under a deep worktree that path was 160 characters; Linux allows a
-// socket path of at most 107, so the socket never opened and every Claude Code chat hung on "Initializing session".
+// socket path of at most 107, so the socket never opened and every Claude Code chat never finished starting.
 // A fresh folder under /tmp keeps it near 60. Same safety model as the fixture: mkdtemp makes it new and owner-only
 // (0700), it is never the real home or /run/user, and launchApp removes it at teardown.
 export const UNIX_SOCKET_PATH_MAX = 107;
