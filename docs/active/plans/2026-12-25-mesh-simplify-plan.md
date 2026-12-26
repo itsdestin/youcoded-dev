@@ -32,7 +32,9 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
    - Chats: run ids; then delete the distrust layer; one state per chat; drop timers. Measure, then decide on the store.
    - Files: slow-transfer bug; one store per project; one pull for large files, live changes, first copy, side files. A new tip never cancels a pull in progress; a prepared bundle is kept until confirmed.
    - Devices: one saved group file; joiner follows its own note; one deliver.
+   Also, from the step 1 review: a message handler that keeps failing stalls its chat group with only a log line (`link.ts`, retried for ever). Devices track: it must show, not stall quietly. Chats track: `START_OVER_QUIET_MS` and what only "start over" needed can go.
    No edits to existing app files outside `main/mesh` in steps 1 and 2.
+   State after step 1 (2026-12-25): split and delivery fixes joined and reviewed, app `session/64-mesh-sync-build`. Reach another part with `this.mesh.<projectOwner|deviceOwner|chatOwner>`; a test's stand-in goes on the owner that calls the method, or it is silently unused.
 3. **Prove it.** Random-move and two-device simulators clean, then the two real computers with the lists in the reviews.
 4. **Join polish** on a new branch from polish, on Destin's word: Mesh files as they are, wiring rewritten (one forwarding rule, one tab-replaced event, one pushed state), Welcome back removed, tests in the new style (#903 is in polish at 6a9775ed9).
 5. **Finish.** Real phone, Windows, Mac, Antigravity move; security review (Claude and Gemini); full final check; one walkthrough with him; server on, then release, each on his word.
