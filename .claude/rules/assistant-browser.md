@@ -33,7 +33,7 @@ session kinds"), `tools-offered-to-claude-code.test.ts`.
 ## The engine never runs on the main thread
 **Invariant:** playwright-core lives in the utilityProcess (`browser-host.ts`, forked by
 `browser-electron.ts`); main holds only `BrowserClient`. Pictures stream only while a panel
-watches, ack-paced; an unchanged picture is acknowledged at once (it fires no load event).
+watches, ack-paced; an unchanged picture is acknowledged at once (no load event).
 **Why:** CDP traffic is real CPU. **Guard:** `assistant-browser-host.test.ts`, `BrowserPanel.test.tsx`.
 
 ## The Browser asks, never the session's permission system
