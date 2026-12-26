@@ -160,3 +160,6 @@ Code review: 12 of 13 findings fixed, F10 not real (each computer has its own pi
 - After Cancel, a chat never carries on by itself until he messages it, turns the wait back on, or a reply finishes.
 
 **Also to prove in a dev copy:** Claude Code records the typed answer word for word (else Send reports a failure that was not one), and a slow reopen from a phone (30-second limit there).
+
+**Standard checks at `999b102fa`:** all pass except the code-shape rules, which fail only because this workspace branch holds older copies of them. With the rules from `origin/session/polish-campaign` the app has no violations. Update this branch before `verify.sh --final`.
+**Waiting for his OK:** opening a test copy for the "to prove" lists above.
