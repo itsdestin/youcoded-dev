@@ -14,8 +14,8 @@ This file now holds **only cross-repo invariants** — constraints that span two
 
 ## IPC and cross-platform parity
 
-- **A message-type string must be byte-identical across `backend-contract.ts` (it generates `preload.ts`'s list) and `remote-shim.ts` (Android runs this backend; its own list, `HostJsBridge.TYPES`, is guarded by `android-host-channels.test.ts`).** *Why:* a typo silently fails on one platform (the shared React UI crashes or a feature no-ops). *Guard:* `youcoded/desktop/tests/ipc-channels.test.ts`; depth in rule `.claude/rules/ipc-bridge.md` + `youcoded/docs/shared-ui-architecture.md`.
-- **`preload.ts` and `remote-shim.ts` must expose the same SHARED `window.claude` shape** (intentional exceptions: `window.claude.window` Electron-only, `window.claude.android` Android-only). *Why:* a missing shared API crashes React on that platform. *Guard:* `ipc-channels.test.ts`.
+- **A message-type string must be byte-identical across `backend-contract.ts` (it generates `preload.ts`'s list) and `remote-shim.ts` (Android runs this backend; its own list, `HostJsBridge.TYPES`, is guarded by `android-host-channels.test.ts`).** *Why:* a typo silently fails on one platform (the shared React UI crashes or a feature no-ops). *Guard:* `youcoded/desktop/tests/bridge-surface.test.ts`; depth in rule `.claude/rules/ipc-bridge.md` + `youcoded/docs/shared-ui-architecture.md`.
+- **`preload.ts` and `remote-shim.ts` must expose the same SHARED `window.claude` shape** (intentional exceptions: `window.claude.window` Electron-only, `window.claude.android` Android-only). *Why:* a missing shared API crashes React on that platform. *Guard:* `bridge-surface.test.ts`.
 - **When you add CC-coupled code, add an entry to `youcoded/docs/cc-dependencies.md`.** Coupling = parsing CC output (transcript JSONL, statusline JSON), consuming a CC file, depending on CLI behavior/flags/exit codes, or matching a CC text pattern (spinner glyphs, prompt markers). *Why:* that spine doc feeds the `review-cc-changes` release agent; an omitted touchpoint downgrades it to free-reasoning mode. *Guard:* the release-agent review.
 
 ## Registries and bundled plugins

@@ -509,7 +509,7 @@ async function createSession(cdp, opts) {
 
 /**
  * Waits for one freshly-created Claude Code session to finish initialising.
- * The overlay text is `Initializing session...` (App.tsx:2871).
+ * Older builds cover the chat with `Initializing session...`; newer ones mark the bottom bar `data-chat-starting`.
  *
  * Two phases on purpose: a bare "wait until the text is absent" is satisfied
  * INSTANTLY if the overlay has not mounted yet, which would measure nothing and
@@ -518,7 +518,7 @@ async function createSession(cdp, opts) {
  * the poll), that is fine and we move on rather than failing the run.
  */
 export async function waitForSessionReady(cdp, { appearMs = 1500, clearMs = 30000 } = {}) {
-  const gone = `!document.body.innerText.includes('Initializing session')`;
+  const gone = `!document.body.innerText.includes('Initializing session') && !document.querySelector('[data-chat-starting]')`;
   const t0 = Date.now();
   let appeared = false;
   // The overlay renders for the ACTIVE session as soon as create resolves

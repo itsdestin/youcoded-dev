@@ -1,0 +1,97 @@
+{
+ "deck": "install-on-start-walkthrough-after",
+ "started": "2026-12-09T07:37:12.752Z",
+ "submitted": "2026-12-09T07:42:33Z",
+ "cur": 4,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "install": true
+   },
+   "t": 1796801918607,
+   "changes": {
+    "replace": "i think we should look for existing examples of loading/downloading bars with our spinner and a live percent or mb download level. so it visibly progresses instead of looking stalled. should be a few options elsewhere we can consider utilizing for ui reference"
+   },
+   "v": "other",
+   "seconds": 86,
+   "theme": "devils-garden"
+  },
+  "W-2": {
+   "changes": {
+    "failed": "this is terrible. need to re-try. reference existing screens/settings/chats/errors/etc.",
+    "installing": "see prev",
+    "phone": "alignment is bad. and we should better optimize this for hte phone screen."
+   },
+   "v": "other",
+   "ok": {},
+   "t": 1796801986596,
+   "seconds": 68,
+   "theme": "devils-garden"
+  },
+  "W-3": {
+   "ok": {
+    "s1": true,
+    "s2": true,
+    "s3": true,
+    "s4": true
+   },
+   "t": 1796802002175,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "devils-garden"
+  },
+  "W-4": {
+   "ok": {
+    "fail": true,
+    "signin": true,
+    "phone": true,
+    "once": true
+   },
+   "t": 1796802131298,
+   "changes": {
+    "words": "\"first launch only\" instead of time. plus prev mentioned changes",
+    "inchat": "what? this seems like it should still just show as a \"new session\" with the download and such shown in that window instead of hte chat? so it still feels like the new session was created, but is waiting for a download."
+   },
+   "v": "other",
+   "seconds": 129,
+   "theme": "devils-garden"
+  },
+  "W-7": {
+   "ok": {
+    "b1": true,
+    "b2": true
+   },
+   "t": 1796802151301,
+   "v": "yes",
+   "seconds": 5,
+   "theme": "devils-garden"
+  },
+  "W-5": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "devils-garden",
+   "t": 1796802151301
+  },
+  "W-6": {
+   "v": "yes",
+   "accepted": true,
+   "seconds": 5,
+   "theme": "devils-garden",
+   "t": 1796802151301
+  },
+  "W-8": {
+   "v": "skip",
+   "seconds": 5,
+   "theme": "devils-garden",
+   "t": 1796802151301
+  }
+ },
+ "built": {
+  "at": "2026-12-09T07:36:26Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "b674aec5099169e8e4898f2344f1e0d3660899d2",
+  "spec_sha256": "c14dba5b2700b0ee23fc55b00b1d01358723b2807b35edeb1354cece368033e2",
+  "spec_dirty": true
+ }
+}

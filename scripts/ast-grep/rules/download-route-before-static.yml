@@ -9,7 +9,7 @@ message: >-
   answers an expired download link with index.html and a 200, and in dev the
   proxy hands it to Vite (remote access batch 3, §10).
 note: |
-  Invariant source: tests/remote-download.test.ts — "the route is matched
+  Invariant source: tests/remote-file-download.test.ts — "the route is matched
   before the static handler AND before the Vite proxy" (Plan B, 2026-09-16).
   The retired check (comments stripped) required `http.createServer((req, res)
   => {` in the file, then, in the text from there to the end of the file,

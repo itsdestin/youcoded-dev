@@ -33,8 +33,6 @@ verify:
     contains: "splitTurns"
   - path: youcoded/desktop/src/renderer/dev/workbench/fixture-loader.ts
     contains: "turn_complete"
-  - test: youcoded/desktop/tests/workbench-reply-script.test.ts
-  - test: youcoded/desktop/tests/workbench-fixture-actions.test.ts
   - path: youcoded/docs/tools/gen-legal-pages.mjs
     contains: "changelog"
   - path: youcoded/.github/workflows/site-deploy.yml
@@ -48,7 +46,7 @@ The site is `youcoded/docs/index.html`. Its pictures are never drawn: loops, sti
 - **Assets are generated, never hand-edited:** `bash scripts/ui-review/site-assets.sh <worktree>` rebuilds `docs/media/` and `docs/site/` (release checklist). It never touches `docs/gallery/idea-*.webp`; Destin changes those by hand, only when he asks (`site-idea-stills.sh`). Bump `?v=` on `og:image` or shared links keep the old picture.
 - **Never write recordings under `docs/site/`:** `npm run build:site` empties it. Loops live in `docs/media/`.
 - **One JSON scene per clip** (`scripts/ui-review/scenes/`). Wait with `waitFor`/`waitForText`, never a fixed `settle`, before clicking anything a scripted reply produces; the poster is the last frame. `record.mjs` films a fresh build of the current source.
-- **The "model" is a fixture:** `?reply=<name>` plays `fixtures/replies/<name>.jsonl`, one `turn_complete` per turn; a conversation fixture must end with one. Guards: `workbench-reply-script`, `workbench-fixture-actions`, `mock-shim-window`.
+- **The "model" is a fixture:** `?reply=<name>` plays `fixtures/replies/<name>.jsonl`, one `turn_complete` per turn; a conversation fixture must end with one. Guard: `mock-shim-window`.
 - **The live embed:** its theme button clicks the app's own gear and Appearance row; never reload the iframe; it ignores the pointer until clicked; swap stills on `whenEmbedPainted()`, not `load`.
 - **Copy:** "let me edit the website" means `site-copy-editor.py serve youcoded/docs/index.html`; proposed copy is reviewed with `copy-preview.py`, never a table, contact sheet or chat description. The footer's Anthropic sentence is verbatim; keep the spec's never-claim list (`docs/archive/specs/2026-08-27-landing-page-rebuild-design.md`, "Not in scope").
 - **Privacy, Terms, Security and Changelog pages are generated** from the root `*.md` by `docs/tools/gen-legal-pages.mjs`; never edit the HTML. A new page needs a row there, a footer link and a `sitemap.xml` line. Guard: `legal-pages.test.mjs`.

@@ -1,0 +1,82 @@
+{
+  "title": "Testing work: your changes, and the last decisions",
+  "key": "test-takeover-round3",
+  "out": "test-takeover.round3.html",
+  "themes": ["midnight", "light"],
+  "steps": [
+    {"id": "p1", "page": "What I changed after your answers", "intro": "Each thing you asked to change last round. Tick a row if it holds; use the pencil if not."},
+    {
+      "id": "W-1", "words": true, "surface": "Work board and releases", "path": "Screens tab, release steps, first Claude Code session",
+      "headline": "What I changed after your answers",
+      "calls": [
+        {"id": "restored", "decided": "i dont want an always-on keep button on each screens page", "call": "The Screens tab is back to the version you approved. No Keep or Not this buttons.", "why": "The fixes since stay: one tile per change, only the changed words quoted, and the red line for a failed check.", "picture": "pictures/screens-tab-latest.png"},
+        {"id": "uptodate", "decided": "the screens tab should kinda always be kept up to date", "call": "Every night, a free online job compares the latest main app with the last release.", "why": "It takes about 85 minutes on GitHub's machines, not yours, and skips itself when nothing changed. The tab's top line says when it was compared, e.g. \"Compared today at 4:31 PM · the latest code vs 1.3.4\"."},
+        {"id": "separate", "decided": "this should be an entirely separate interaction surface", "call": "Release approvals moved to a separate review deck, like this one, made only when you release.", "why": "Each changed screen is its own slide. New screens come in small groups, never more than 8, and every screen a Keep covers is shown on that slide.", "picture": "pictures/release-review-sample-changed-slide.png"},
+        {"id": "groups", "decided": "Group new screens by area", "call": "A group of new screens: one Keep all for the 8 shown.", "why": "The sample was made from an older comparison, so it shows Meadow; the next one uses YouCoded and Halftone.", "picture": "pictures/release-review-sample-new-split-slide.png"},
+        {"id": "skip", "decided": "i should have the option to skip the screen check altogether", "call": "At each release you're asked: review the changed screens, or skip the screen check.", "why": "Skipping asks for one line of reason and keeps it with the release."},
+        {"id": "colour", "decided": "Answer it for them", "call": "After Install on Start, the first session goes straight to \"Trust this folder?\".", "why": "Claude Code's colour question is gone. Checked on Windows, Mac and Linux.", "picture": "pictures/after-install-windows.png"},
+        {"id": "green", "decided": "if you know shit is wrong, you should fix it before i waste my time", "call": "Three checks that failed only sometimes are fixed; every check passes again.", "why": "Two were tests racing themselves; one was a screenshot left stuck on a \"leave this page?\" prompt."}
+      ]
+    },
+    {"id": "p2", "page": "Last decisions", "intro": "Four things only you can decide, and one small change to this deck tool."},
+    {
+      "id": "Q-1", "words": true, "surface": "Work board", "path": "The work board in your app's Pages, Screens tab",
+      "headline": "Should the work board in your app show the nightly comparison?",
+      "today": "The nightly comparison shows on the developer copy of the board. The copy in your app's Pages still shows an older one, because it can't load the nightly pictures by itself.",
+      "checked": "Read how Pages load pictures in the app's code today, and tried the switched-off fix in a test.",
+      "problem": "The board you actually look at isn't up to date, which is what you asked for.",
+      "proposal": "Turn the fix on, and add a small timer on this computer that downloads the newest comparison each morning. Nothing is written into your Pages folder and the app doesn't restart; you reload the page once.",
+      "options": [
+        {"id": "on", "label": "Turn it on, with the timer", "pros": ["The board in your app is always last night's comparison.", "No change to your app or its Pages folder."], "cons": ["About 0.8 GB downloaded each morning there's a new comparison.", "A timer is a small system setting on this computer."], "recommended": true},
+        {"id": "on-manual", "label": "Turn it on, no timer", "pros": ["No system setting."], "cons": ["It only updates when the developer board is opened."]},
+        {"id": "off", "label": "Leave it off", "pros": ["Nothing changes."], "cons": ["The board in your app stays out of date."]}
+      ]
+    },
+    {
+      "id": "Q-2", "words": true, "surface": "Release review", "path": "The review deck at release time",
+      "headline": "Should the release review include every notification message?",
+      "today": "About 150 of the new screens are a developer gallery that shows each notification message one by one. In the release review that's 18 near-identical slides.",
+      "checked": "Counted in the sample review made from the 1.3.4 comparison.",
+      "problem": "They differ only in wording, and you've said wording doesn't need your review.",
+      "proposal": "Leave the notification gallery out of the release review. It stays on the Screens tab if you ever want to look.",
+      "options": [
+        {"id": "leave-out", "label": "Leave them out", "pros": ["About 18 fewer slides per release."], "cons": ["A badly worded or broken-looking notification isn't put in front of you."], "recommended": true},
+        {"id": "include", "label": "Include them", "pros": ["Every notification passes your eye."], "cons": ["18 near-identical slides this time."]}
+      ]
+    },
+    {
+      "id": "Q-3", "words": true, "surface": "New Claude Code session", "path": "First session after Install on Start",
+      "headline": "Skipping Claude Code's colour question also skips its short safety notice. Is that fine?",
+      "today": "To skip the colour question, the app tells Claude Code its first-time setup is done. That also skips Claude Code's one-screen \"Security notes\" (it can make mistakes; be careful with files you don't trust).",
+      "checked": "Tried against a real Claude Code: the colour setting alone did not skip the question; marking setup done did.",
+      "problem": "There's no way to skip one without the other.",
+      "proposal": "Keep skipping both. YouCoded already asks before each action Claude Code takes, and shows \"Trust this folder?\" first.",
+      "options": [
+        {"id": "skip-both", "label": "Skip both", "pros": ["A new user goes straight to the folder question."], "cons": ["They never see Claude Code's own safety notice."], "recommended": true},
+        {"id": "neither", "label": "Skip neither", "pros": ["Claude Code's own notice is seen."], "cons": ["The colour question comes back, which means nothing inside YouCoded."]}
+      ]
+    },
+    {
+      "id": "Q-4", "words": true, "surface": "Model menu", "path": "Model menu, on a computer without Claude Code",
+      "headline": "The model menu is confusing without Claude Code. Fix it in this work, or as its own piece?",
+      "today": "Without Claude Code, the menu shows four grey Claude Code rows, each with an \"Install Claude Code\" link that looks clickable, under \"You have not set up any model providers\". Picking a row does nothing.",
+      "checked": "The picture is the real menu, photographed today by the app's screenshot tool.",
+      "problem": "You couldn't tell what it does from the picture last round, and a new user can't either. Install on Start can't be reached from it.",
+      "proposal": "Make it its own piece of work: designs to choose from first, then building. This testing work is ready apart from this.",
+      "picture": "pictures/model-picker-claude-not-installed.png",
+      "caption": "Today: the model menu without Claude Code",
+      "options": [
+        {"id": "own", "label": "Its own piece of work", "pros": ["This testing work can land now.", "The menu gets proper designs for you to choose from."], "cons": ["The confusing menu stays until that work lands."], "recommended": true},
+        {"id": "here", "label": "Fix it in this work", "pros": ["Install on Start becomes easy to reach in the same landing."], "cons": ["Adds a design round or two before anything lands."]}
+      ]
+    },
+    {
+      "id": "S-1", "words": true, "surface": "Review decks", "path": "The deck tool itself",
+      "headline": "A small change to this deck tool: picture slides can now say Keep and Not this instead of Yes and No.",
+      "changed": "Needed for the release review. Every other deck looks exactly as before; I compared each kind of slide before and after, and they are identical.",
+      "notice": "Only the release review's buttons read differently.",
+      "yes": "Holds",
+      "no": "Fails"
+    }
+  ]
+}

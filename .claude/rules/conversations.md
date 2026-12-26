@@ -13,7 +13,7 @@ verify:
   - path: youcoded/desktop/src/main/session-id-mapping.ts
     contains: "startup"
   - test: youcoded/desktop/tests/session-id-mapping.test.ts
-  - test: youcoded/desktop/tests/session-browser.test.ts
+  - test: youcoded/desktop/tests/past-chats-list.test.ts
   - path: youcoded/desktop/src/main/conversations/takeover.ts
   - path: youcoded/desktop/src/main/conversations/service.ts
     contains: "containedTranscriptPath"
@@ -22,11 +22,10 @@ verify:
     contains: "walkSlugParts"
   - path: youcoded/desktop/src/main/device-identity.ts
   - test: youcoded/desktop/tests/transcript-mirror.test.ts
-  - test: youcoded/desktop/tests/conversation-store-core.test.ts
-  - test: youcoded/desktop/tests/conversation-reconciler.test.ts
-  - test: youcoded/desktop/tests/slug-path-resolution.test.ts
-  - test: youcoded/desktop/tests/holder-takeover.test.ts
-  - test: youcoded/desktop/tests/ipc-handlers.test.ts
+  - test: youcoded/desktop/tests/conversation-records-on-disk.test.ts
+  - test: youcoded/desktop/tests/chats-started-outside-the-app.test.ts
+  - test: youcoded/desktop/tests/taking-over-a-chat.test.ts
+  - test: youcoded/desktop/tests/window-requests.test.ts
   - test: youcoded/desktop/tests/takeover-dialog-copy.test.ts
 ---
 

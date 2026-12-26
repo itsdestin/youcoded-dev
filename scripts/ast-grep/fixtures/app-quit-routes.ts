@@ -1,5 +1,5 @@
-// Violation fixture for main-registers-all-quit-routes: the SIGTERM/SIGINT
-// route (and its string literals) is missing entirely.
+// Violation fixture for main-registers-all-quit-routes: the stop-signal
+// route (installSignalQuit) is missing entirely.
 app.on('window-all-closed', () => {
   app.quit();
 });

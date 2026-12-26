@@ -6,7 +6,7 @@ message: >-
   `provider === 'shell'` — a remote client may not open a plain shell session
   directly; shells come only from the validated Run in terminal path.
 note: |
-  Invariant source: tests/session-manager.test.ts, shell sessions section (Plan B, 2026-09-16; "the
+  Invariant source: tests/starting-and-closing-chats.test.ts, shell sessions section (Plan B, 2026-09-16; "the
   remote session:create case refuses a client-supplied shell provider" —
   behaviour pinned in tests/remote-server.test.ts and tests/session-channels.test.ts).
   RETARGETED 2026-09-30 (one-core R3-4): the check used to be an

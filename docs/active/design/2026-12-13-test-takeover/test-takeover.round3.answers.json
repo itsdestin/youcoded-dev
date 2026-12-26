@@ -1,0 +1,64 @@
+{
+ "deck": "test-takeover-round3",
+ "started": "2026-12-19T23:02:28.820Z",
+ "submitted": "2026-12-19T23:05:12Z",
+ "cur": 1,
+ "answers": {
+  "W-1": {
+   "ok": {
+    "restored": true,
+    "uptodate": true,
+    "separate": true,
+    "groups": true,
+    "skip": true,
+    "colour": true,
+    "green": true
+   },
+   "t": 1797721412427,
+   "v": "yes",
+   "seconds": 64,
+   "theme": "golden-sunbreak"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "on",
+   "t": 1797721511395,
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  },
+  "Q-2": {
+   "v": "pick",
+   "pick": "leave-out",
+   "t": 1797721511395,
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "skip-both",
+   "t": 1797721511395,
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "own",
+   "t": 1797721511395,
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  },
+  "S-1": {
+   "v": "yes",
+   "t": 1797721511395,
+   "seconds": 20,
+   "theme": "golden-sunbreak"
+  }
+ },
+ "built": {
+  "at": "2026-12-14T00:10:01Z",
+  "branch": "session/test-suite-rethink",
+  "commit": "fe3997908c93d66695aa9ad6fff7cd2e6db1b72c",
+  "spec_sha256": "670d255056109bc91309dea8a5b7984a42142fcb3ffbbe65ed85c1b31f4b4234",
+  "spec_dirty": true
+ }
+}

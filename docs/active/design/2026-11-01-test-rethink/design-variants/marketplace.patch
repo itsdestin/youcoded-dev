@@ -1,0 +1,117 @@
+diff --git a/desktop/src/renderer/App.tsx b/desktop/src/renderer/App.tsx
+index be2ed2f70..c522b6787 100644
+--- a/desktop/src/renderer/App.tsx
++++ b/desktop/src/renderer/App.tsx
+@@ -127,6 +127,8 @@ import { createFirstPageLoader, type FirstPageLoader, type PageHint } from './st
+ import { createRefillRetry } from './state/refill-retry';
+ 
+ import FirstRunView from './components/FirstRunView';
++import { marketDesign } from './workbench-mode';
++import { MarketplaceIcon } from './components/screen-icons';
+ import { getCapabilities, getPlatform, isRemoteMode, onConnectionModeChange } from './platform';
+ import { phoneTerminalLayout } from './device';
+ import { deferredScreen } from './components/deferred-screen';
+@@ -3837,6 +3839,7 @@ function AppInner() {
+                 onToggleSettings={() => setSettingsOpen(prev => !prev)}
+                 settingsBadge={settingsBadge}
+                 settingsDangerBadge={settingsDangerBadge}
++                onOpenMarketplace={marketDesign() === 'a' || marketDesign() === 'c' ? () => openMarketplace() : undefined}
+               />
+             </div>
+           <div
+@@ -4090,6 +4093,18 @@ function AppInner() {
+                   )}
+                 </>
+               )}
++              {/* SCRATCH design B/C: same secondary look as Resume session */}
++              {(marketDesign() === 'b' || marketDesign() === 'c') && (
++                <Button
++                  variant="secondary"
++                  size="lg"
++                  className="panel-glass welcome-resume w-full px-6"
++                  onClick={() => openMarketplace()}
++                >
++                  <MarketplaceIcon className="w-4 h-4 shrink-0" />
++                  <span className="text-sm font-medium">Browse skills and themes</span>
++                </Button>
++              )}
+             </div>
+           </div>
+           </>
+diff --git a/desktop/src/renderer/components/HeaderBar.tsx b/desktop/src/renderer/components/HeaderBar.tsx
+index 6832e3f5e..38e31d0dc 100644
+--- a/desktop/src/renderer/components/HeaderBar.tsx
++++ b/desktop/src/renderer/components/HeaderBar.tsx
+@@ -19,7 +19,7 @@ import { Tooltip } from './ui';
+ import { ON_INSET_CONTROL, HEADER_ICON_BUTTON } from './header/control-states';
+ import { FOCUS_RING } from './ui/Button';
+ import { PagesButton, PinnedPageButtons } from './pages/PagesButton';
+-import { ProjectsIcon } from './screen-icons';
++import { ProjectsIcon, MarketplaceIcon } from './screen-icons';
+ 
+ const isMac = typeof navigator !== 'undefined' && navigator.platform.startsWith('Mac');
+ 
+@@ -685,7 +685,9 @@ export default React.memo(function HeaderBar({
+  *  engine's header styles apply, and useChromeMeasurements (which queries
+  *  `.header-bar` inside App's headerRef wrapper) publishes --top-chrome-height
+  *  for the chrome-glass frame exactly as it does for a session. */
+-export function BareHeaderBar({ settingsOpen, onToggleSettings, settingsBadge, settingsDangerBadge }: {
++export function BareHeaderBar({ settingsOpen, onToggleSettings, settingsBadge, settingsDangerBadge, onOpenMarketplace }: {
++  // SCRATCH design A: when given, a marketplace button sits after Projects.
++  onOpenMarketplace?: () => void;
+   settingsOpen: boolean;
+   onToggleSettings: () => void;
+   settingsBadge?: boolean;
+@@ -709,6 +711,13 @@ export function BareHeaderBar({ settingsOpen, onToggleSettings, settingsBadge, s
+         />
+         <PagesButton />
+         <ProjectsButton />
++        {onOpenMarketplace && (
++          <Tooltip text="Marketplace" placement="bottom">
++            <button type="button" className={HEADER_ICON_BUTTON} onClick={onOpenMarketplace} aria-label="Open marketplace">
++              <MarketplaceIcon />
++            </button>
++          </Tooltip>
++        )}
+         <PinnedPageButtons />
+       </div>
+       {/* Empty middle — stays part of the drag region. */}
+diff --git a/desktop/src/renderer/dev/workbench/screens/chat.ts b/desktop/src/renderer/dev/workbench/screens/chat.ts
+index 0028e4017..2e011d0dd 100644
+--- a/desktop/src/renderer/dev/workbench/screens/chat.ts
++++ b/desktop/src/renderer/dev/workbench/screens/chat.ts
+@@ -178,6 +178,18 @@ export const CHAT: readonly ScreenEntry[] = [
+   // A returning user: past conversations but none open, so Resume session shows beside New session.
+   { name: 'welcome#returning', tags: ['view'], scenario: 'returning' },
+   { name: 'welcome/new-session', tags: ['view'], scenario: 'empty', sameAs: { name: 'welcome', why: 'a first-ever launch opens the form already' } },
++  { name: 'welcome#market-today', tags: ['view', 'design'], scenario: 'empty', params: {}, sameAs: { name: 'welcome', why: 'unchanged shipped screen' } },
++  { name: 'welcome#market-today-phone', tags: ['view', 'narrow', 'design'], scenario: 'empty', params: {}, viewport: { width: 390, height: 844 } },
++  { name: 'welcome#market-today-returning', tags: ['view', 'design'], scenario: 'returning', params: {} },
++  { name: 'welcome#market-a', tags: ['view', 'design'], scenario: 'empty', params: { design: 'a' } },
++  { name: 'welcome#market-a-phone', tags: ['view', 'narrow', 'design'], scenario: 'empty', params: { design: 'a' }, viewport: { width: 390, height: 844 } },
++  { name: 'welcome#market-a-returning', tags: ['view', 'design'], scenario: 'returning', params: { design: 'a' } },
++  { name: 'welcome#market-b', tags: ['view', 'design'], scenario: 'empty', params: { design: 'b' } },
++  { name: 'welcome#market-b-phone', tags: ['view', 'narrow', 'design'], scenario: 'empty', params: { design: 'b' }, viewport: { width: 390, height: 844 } },
++  { name: 'welcome#market-b-returning', tags: ['view', 'design'], scenario: 'returning', params: { design: 'b' } },
++  { name: 'welcome#market-c', tags: ['view', 'design'], scenario: 'empty', params: { design: 'c' } },
++  { name: 'welcome#market-c-phone', tags: ['view', 'narrow', 'design'], scenario: 'empty', params: { design: 'c' }, viewport: { width: 390, height: 844 } },
++  { name: 'welcome#market-c-returning', tags: ['view', 'design'], scenario: 'returning', params: { design: 'c' } },
+   { name: 'projects', tags: ['view', 'projects'] },
+   { name: 'marketplace', tags: ['view', 'marketplace'] },
+   { name: 'library', tags: ['view', 'marketplace'] },
+diff --git a/desktop/src/renderer/workbench-mode.ts b/desktop/src/renderer/workbench-mode.ts
+index 6a0bb6824..b05caa4fd 100644
+--- a/desktop/src/renderer/workbench-mode.ts
++++ b/desktop/src/renderer/workbench-mode.ts
+@@ -203,3 +203,11 @@ export function workbenchNetworkOffline(): boolean {
+   return new URLSearchParams(location.search).get('network') === 'offline';
+ }
+ 
++
++/** SCRATCH design switch: which "way into the marketplace" the welcome screen shows
++ *  (`?design=a|b|c`). WHY: lets one build photograph each candidate. Anything else = shipped. */
++export function marketDesign(): 'a' | 'b' | 'c' | null {
++  if (!isWorkbenchMode()) return null;
++  const raw = new URLSearchParams(location.search).get('design');
++  return raw === 'a' || raw === 'b' || raw === 'c' ? raw : null;
++}

@@ -291,7 +291,13 @@ export class OwnedProcesses {
     }
   }
   capture() {
-    const r = this.read(this.leaderPid);
+    let r = this.read(this.leaderPid);
+    // WHY: Linux shows an empty command line for a moment after a process starts. Only that blank is read
+    // again, a bounded number of times; any other mismatch, or a line still blank, is refused below.
+    for (let n = 0; n < 40 && r && !r.cmdline && r.ppid === this.parentPid; n++) {
+      (this.rereadPause ?? defaultPause)(5);
+      r = this.read(this.leaderPid);
+    }
     if (!r || r.ppid !== this.parentPid || r.pgrp !== r.pid || r.session !== r.pid || !r.cmdline.includes(this.jobDir)) {
       throw new Error('Detached private launch identity/parent/group mismatch');
     }

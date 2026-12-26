@@ -307,6 +307,14 @@ async function makeTab(b, targetId) {
     // WHY (2026-10-30 security audit F4): the app page now carries a Content-Security-Policy; a screen that needs something the policy
     // refuses logs a browser message, not an exception, so it would never reach the PAGE ERROR list. Surface it there.
     if (m.method === 'Log.entryAdded' && /Content Security Policy/i.test(m.params?.entry?.text ?? '')) errors.push(`CSP: ${m.params.entry.text}`.slice(0, 400));
+    // WHY (2026-12-13, chat#tooltip-session-files "Page.navigate timed out after 15s", twice in verify, fine alone): the Office/file
+    // editor screens that type into a file (a-chatview#edit-typed) leave an unsaved-changes guard on the page (a beforeunload handler,
+    // ActiveArtifactView). A tab is reused, so whichever screen that tab took NEXT navigated away from it, Chrome raised "Leave site?",
+    // and Page.navigate waited on a dialog nobody answers. Only the screen after an editing one failed, so it looked random. Nothing
+    // here is a person to ask and the work is thrown away anyway: accept it, only for this one kind of dialog.
+    if (m.method === 'Page.javascriptDialogOpening' && m.params?.type === 'beforeunload') {
+      b.send('Page.handleJavaScriptDialog', { accept: true }, sessionId, 5_000).catch(() => {});
+    }
     for (const f of listeners) f(m);
   });
   const send = (method, params, ms) => b.send(method, params, sessionId, ms);
@@ -335,13 +343,19 @@ async function makeTab(b, targetId) {
     async prepare({ theme, width: w, height: h, reducedEffects = false }) {
       // WHY (first-draw-stability under load): SHOOT_CPU_THROTTLE=N slows only THIS page N times, to reproduce a busy machine deterministically.
       if (process.env.SHOOT_CPU_THROTTLE) await send('Emulation.setCPUThrottlingRate', { rate: Number(process.env.SHOOT_CPU_THROTTLE) });
-      if (`${w}x${h}` !== size) { await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: SHOT_SCALE, mobile: false }); size = `${w}x${h}`; }
+      // WHY size is forgotten first (2026-11-26): a size change that times out can still land later; remembering the old size
+      // then skipped the next change and shot screens at the wrong size. Forgotten, the next screen always sets it again.
+      if (`${w}x${h}` !== size) { size = ''; await send('Emulation.setDeviceMetricsOverride', { width: w, height: h, deviceScaleFactor: SHOT_SCALE, mobile: false }); size = `${w}x${h}`; }
       // WHY (2026-11-11): a tab is reused from screen to screen and the app remembers, per tab, which chat it was on
       // (desktop-place.ts, card #146). A screen that opened another chat left the next screens in this tab on that
       // chat: 9 file and project screens went "no opener registered" in the full check and passed alone. Each screen
       // starts with that one memory emptied, once, here (not on every load: a journey may reload on purpose).
       // Only that one key: emptying everything made two different screens draw the same picture (chat = dev/toast#none).
-      await evaluate(`try{sessionStorage.removeItem('youcoded-desktop-place')}catch{}`, 5000).catch(() => {});
+      // WHY the status bar's widget choices too (2026-12-01): the workbench's statusbar-* screens switch every widget on
+      // and save that; the next screens in the same tab then drew those switches on. Which tab a screen lands in varies
+      // by run, so "Status bar widgets" on a phone read as changed since the release (three switches on vs off) when
+      // nothing had changed. The statusbar-* screens set it again themselves on load.
+      await evaluate(`try{sessionStorage.removeItem('youcoded-desktop-place');localStorage.removeItem('youcoded-statusbar-widgets')}catch{}`, 5000).catch(() => {});
       if (themeScript) await send('Page.removeScriptToEvaluateOnNewDocument', { identifier: themeScript });
       const effects = reducedEffects ? `localStorage.setItem('youcoded-reduced-effects','1');` : '';
       themeScript = (await send('Page.addScriptToEvaluateOnNewDocument', { source: `try{localStorage.setItem('youcoded-theme',${JSON.stringify(theme)});${effects}}catch{}` })).identifier;
@@ -357,7 +371,8 @@ async function privateTab(b) {
   const { browserContextId } = await b.send('Target.createBrowserContext', { disposeOnDetach: true });
   const { targetId } = await b.send('Target.createTarget', { url: 'about:blank', browserContextId });
   const tab = await makeTab(b, targetId);
-  return { ...tab, close: () => b.send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}) };
+  // WHY `fresh` (what-changed v1.3.4 run, 2026-11-26): see runQueue — a tab whose page stopped answering is swapped for a new one.
+  return { ...tab, close: () => b.send('Target.disposeBrowserContext', { browserContextId }).catch(() => {}), fresh: () => privateTab(b) };
 }
 
 // Browsers this process started and has not closed: stopped when it ends, however it ends.
@@ -446,7 +461,15 @@ export async function runQueue(pool, jobs, work) {
   const queue = [...jobs]; const results = [];
   await Promise.all(pool.tabs.map(async (tab) => {
     while (queue.length) {
-      const job = queue.shift(); await backOff(); results.push(await work(tab, job));
+      const job = queue.shift(); await backOff();
+      const r = await work(tab, job); results.push(r);
+      // WHY (what-changed v1.3.4 run, 2026-11-26): one page that stopped answering (an old release opening an Office
+      // file) left its tab dead, and every later screen that tab took failed too — "timed out", then "Script not found"
+      // for good, because the half-finished theme change could not be undone. 288 of 1,084 release pictures were lost
+      // that way. A tab that gave either answer is thrown away and a new private one takes the next screen.
+      if (tab.fresh && /timed out after \d+s|Script not found/.test(String(r?.reason ?? ''))) {
+        try { const next = await tab.fresh(); tab.close(); tab = next; } catch { /* the browser itself is gone: keep the tab, the failures say so */ }
+      }
       // WHY (2026-12-09): a tab is reused for many screens, and its page process grew to ~700 MB because
       // the engine rarely collects while the computer has memory to spare. Collecting between screens
       // frees what the last screen left behind (alone: 12.0 → 10.8 GB peak per `shoot --check`). Best

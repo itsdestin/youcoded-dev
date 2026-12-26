@@ -30,7 +30,8 @@ if(window.name.startsWith('board-toast:')){const m=window.name.slice(12);window.
 
 // ---------- pictures: asked for only when they come into view, a batch at a time ----------
 const PIC=new Map(),WANT=new Set();let busy=false;
-const isFile=s=>/^(thumbs|shots)\//.test(s||'');
+// WHY changes/: the nightly comparison's pictures (cmp = the before/after popup) come through the same program, when it is switched on
+const isFile=s=>/^(thumbs\/|shots\/|changes\/(shots|thumbs|cmp)\/)/.test(s||'');
 async function pump(){if(busy||!WANT.size)return;busy=true;const names=[...WANT].slice(0,60);
   try{const j=await run({op:'pictures',names});for(const n of names){WANT.delete(n);if(j.pictures[n])PIC.set(n,j.pictures[n])}
     document.querySelectorAll('img[data-pic]').forEach(i=>{const u=PIC.get(i.dataset.pic);if(u&&i.src!==u)i.src=u})}

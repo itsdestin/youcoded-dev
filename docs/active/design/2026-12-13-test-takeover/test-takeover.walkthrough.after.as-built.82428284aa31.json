@@ -1,0 +1,172 @@
+{
+  "title": "Testing work: what is built, and what is left",
+  "key": "test-takeover-walkthrough-after",
+  "out": "test-takeover.walkthrough.after.html",
+  "themes": ["midnight", "light"],
+  "build": "after",
+  "steps": [
+    {"id": "p1", "page": "What you asked for, and what you got", "intro": "Everything you asked for since 1 November, in your words, and where it stands. Tick a row if it holds; use the pencil if not."},
+    {
+      "id": "W-1", "words": true, "surface": "The testing work", "path": "The whole project, started 1 November",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {"id": "wording", "decided": "we should literally never pin exact wording", "call": "No test checks exact wording or looks any more.", "why": "An automatic rule now refuses sentences, phrases and colour or spacing checks in any form. It found 203 more that had slipped past and all were replaced with checks of what happens."},
+        {"id": "simpler", "decided": "we shouldn't waste time testing a small element, if that small element breaking would break a bigger element we could test instead", "call": "About 280 fewer test files and about 86,000 fewer lines.", "why": "Many small tests became fewer, larger ones that use a feature the way a person does. Each cut was proven by breaking the app on purpose; that tool is now saved for future cleanups."},
+        {"id": "quick", "decided": "everyday changs should be extremely quick", "call": "The tests now do about half the work they did.", "why": "Total test time fell from about 4,400 to 2,300 seconds. The wait you'd feel went from about 6.5 to 5.6 minutes, measured on a busy computer."},
+        {"id": "walk", "decided": "Each release must prove the finished app works for a real user on every platform.", "call": "A walk-through installs the real app on Windows, Mac and Linux and uses it like a new user.", "why": "22 steps: first chat, files, a command, a document, web pages, a model switch, Install on Start and more. It passed on all three today."},
+        {"id": "block", "decided": "stop unless you say why", "call": "A failed walk-through stops a release unless you write a reason.", "why": "Written into the release steps; your reason is kept on record."},
+        {"id": "nightly", "decided": "depending on estimated cost, may increase to like once a week or every few days", "call": "Measured: about 3 cents per computer per run, about $3 a month nightly.", "why": "It was secretly running on the most expensive model; now it uses the cheapest. Any single run stops itself at $2. How often is your pick on the Choices page."},
+        {"id": "daily", "decided": "Daily check that outside services still exist", "call": "Every day, 19 outside services the app relies on are checked.", "why": "Includes the addresses Claude Code installs from, added today after the review."},
+        {"id": "alerts", "decided": "build the work board thing, then also inteagrate into our ntfy system", "call": "A failed check sends your phone an alert and shows a red line on the work board.", "why": "Uses the phone alerts you already have. You got a few test alerts today."},
+        {"id": "looks", "decided": "youcoded and halftone", "call": "Before a release, every screen is photographed and compared with the last release.", "why": "Each real change shows once, with the words that changed. The themes were wrong (Meadow Mist); fixed today to YouCoded and Halftone."},
+        {"id": "keep", "decided": "restore it, as approved", "call": "You mark each changed screen Keep or Not this, and the release waits for every answer.", "why": "Tried on a real comparison: answers save, and the release check cannot be fooled by a short list."},
+        {"id": "fixfirst", "decided": "if you know shit is wrong, you should fix it before i waste my time", "call": "Everything was rechecked and fixed before this deck.", "why": "An independent review, a real walk-through and a real photo run. They found 4 issues, wrong themes, a bug that would block every release, and duplicate tiles. All fixed."},
+        {"id": "firstchat", "decided": "fix here", "call": "A new user who pastes a key and presses Start gets a chat.", "why": "Passes on all three computers."},
+        {"id": "install", "decided": "the installing spinner should replace the full menu", "call": "Install on Start works on real computers without Claude Code.", "why": "8 to 14 seconds, with a live MB count. Pictures on the next page."},
+        {"id": "agents", "decided": "you should use/manage agents to resolve these now instead of filing", "call": "Bugs found along the way were fixed, not filed.", "why": "Comment panes refreshed for nothing; turning sync on could look saved when it wasn't; on Windows a file could be silently overwritten; error reports could include half a private key."},
+        {"id": "thin", "decided": "Fill four thin spots", "call": "Real tests added for the theme engine, backup check, settings and phone file reads.", "why": "They now catch most of the deliberate breaks the old tests missed."},
+        {"id": "cards", "decided": "the rest become cards", "call": "Home/Money tests, pretend phone, security plan and the sync note are cards.", "why": "Cards 355, 356 and 357; the sync note is on the Mesh card, 64."},
+        {"id": "deleted", "decided": "May I delete the old picture-comparison leftovers?", "call": "The old photo runs and old viewer are deleted.", "why": "About 12 GB freed. The newest run is kept."}
+      ]
+    },
+    {"id": "p2", "page": "Every screen that changed", "intro": "Real pictures from today's runs. Click one to open it large; drag on it to comment on a part."},
+    {
+      "id": "W-2", "words": true, "surface": "The app and the work board", "path": "Start form, and the work board's Screens tab",
+      "headline": "Every screen that changed", "gallery": true,
+      "calls": [
+        {"id": "g-form", "call": "Start form, Claude Code chosen, not installed", "why": "Windows, real installer. Press Start as usual.", "picture": "pictures/install-on-start-windows-1-form.png"},
+        {"id": "g-installing", "call": "Installing Claude Code", "why": "The form is replaced by the installing card, as you asked.", "picture": "pictures/install-on-start-windows-3-installing.png"},
+        {"id": "g-progress", "call": "Live download progress", "why": "The MB count moves so it never looks stalled.", "picture": "pictures/install-on-start-windows-4-progress-1.png"},
+        {"id": "g-session", "call": "The new session opens", "why": "It opens on Claude Code's own colour question; see the Choices page.", "picture": "pictures/install-on-start-linux-5-session.png"},
+        {"id": "g-overview", "call": "Screens tab: what changed since the last release", "why": "A count of what is answered, one tile per change.", "picture": "pictures/real-screens-overview.png"},
+        {"id": "g-popup", "call": "One change, with Keep and Not this", "why": "Last release on the left, now on the right, the changed words listed.", "picture": "pictures/real-change-popup-keep-not-this.png"},
+        {"id": "g-next", "call": "After an answer, the next change opens", "why": "So you can go straight through the list.", "picture": "pictures/real-next-change-after-answering.png"},
+        {"id": "g-alert", "call": "Work board: a failed check", "why": "A red line at the top of Today, with Open.", "picture": "pictures/work-board-failed-check.png"}
+      ]
+    },
+    {"id": "p3", "page": "Behind the scenes", "intro": "What happens with no screen, in order."},
+    {
+      "id": "W-3", "words": true, "surface": "Releases and checks", "path": "GitHub and the release steps",
+      "headline": "What happens before each release, and every day", "numbered": true,
+      "calls": [
+        {"id": "s1", "call": "Every night after the main app builds, a check opens the real app. If it fails, your phone gets an alert.", "why": "Starts the day this work lands; GitHub only runs it on the main app."},
+        {"id": "s2", "call": "Every day, the outside-services check runs. If a service is gone, your phone gets an alert.", "why": "Same alert channel."},
+        {"id": "s3", "call": "When you ask for a release, every screen is photographed on the last release and the new one.", "why": "Takes 1.5 to 3 hours, depending on how busy the computer is."},
+        {"id": "s4", "call": "You answer Keep or Not this for each change on the work board.", "why": "One link opens the board on the right tab."},
+        {"id": "s5", "call": "The walk-through runs on Windows, Mac and Linux.", "why": "About 10 cents."},
+        {"id": "s6", "call": "The release check reads your answers, the walk-through and the latest daily and nightly checks. Anything unanswered, Not this, or failed stops the release unless you write a reason.", "why": "Your reason is kept with the release."}
+      ]
+    },
+    {"id": "p4", "page": "Choices", "intro": "Four decisions only you can make, then choices I made that you could notice."},
+    {
+      "id": "Q-A", "words": true, "surface": "Nightly walk-through", "path": "GitHub, the walk-through on its own schedule",
+      "headline": "How often should the full walk-through run on its own?",
+      "today": "It runs only when asked. A run costs about 10 cents for all three computers and stops itself at $2.",
+      "checked": "Measured from four real runs today, read from the app's own records of what each answer cost.",
+      "problem": "Between releases, a break that only shows on a real install is not found until release day.",
+      "proposal": "Run it every night: about $3 a month.",
+      "options": [
+        {"id": "nightly", "label": "Every night", "pros": ["A break is found the next morning.", "About $3 a month."], "cons": ["Up to 30 phone alerts a month if something stays broken."], "recommended": true},
+        {"id": "few", "label": "Every 3 days", "pros": ["About $1 a month."], "cons": ["A break can wait 3 days to be found."]},
+        {"id": "weekly", "label": "Weekly", "pros": ["Under 50 cents a month."], "cons": ["A break can wait a week."]}
+      ]
+    },
+    {
+      "id": "Q-B", "words": true, "surface": "Model menu", "path": "Start form, model menu, on a computer without Claude Code",
+      "headline": "Should Claude Code models be pickable when Claude Code isn't installed yet?",
+      "today": "Without Claude Code, every Claude Code model in the menu is greyed out with an Install link. Install on Start only happens for someone whose saved choice is already Claude Code.",
+      "checked": "Seen on the real Linux and Mac apps in today's walk-through; the greying dates from September.",
+      "problem": "Install on Start, which you approved, can't be reached from the menu. A new user must go to settings to install first.",
+      "proposal": "Make the rows pickable, with a short note that it installs when you start.",
+      "picture": "pictures/model-picker-claude-not-installed.png",
+      "caption": "Today: the model menu without Claude Code",
+      "options": [
+        {"id": "pickable", "label": "Pickable, installs on Start", "pros": ["One path: pick it, press Start, it installs.", "Matches the Install on Start you approved."], "cons": ["Someone may pick it without knowing Claude Code needs its own sign-in afterwards."], "recommended": true},
+        {"id": "keep", "label": "Keep greyed", "pros": ["Nobody starts a download by accident."], "cons": ["Install on Start stays hidden for most people."]}
+      ]
+    },
+    {
+      "id": "Q-C", "words": true, "surface": "New Claude Code session", "path": "The first session after Install on Start",
+      "headline": "Should the app answer Claude Code's first-time colour question for the user?",
+      "today": "Right after installing, the first session opens on Claude Code's own question: pick a colour scheme for its terminal. Then it asks for sign-in.",
+      "checked": "Seen on all three computers in today's walk-through (picture on the screens page).",
+      "problem": "The colours only matter in a terminal, not inside YouCoded's chat, so a new user faces a question that means nothing to them.",
+      "proposal": "The app answers it silently with a sensible choice, so the user goes straight to signing in.",
+      "options": [
+        {"id": "auto", "label": "Answer it for them", "pros": ["One fewer confusing step for a new user."], "cons": ["Someone using Claude Code in a terminal too gets the app's pick there; they can change it."], "recommended": true},
+        {"id": "leave", "label": "Leave the question", "pros": ["Nothing chosen without asking."], "cons": ["A question that means nothing, at the very first moment."]}
+      ]
+    },
+    {
+      "id": "Q-D", "words": true, "surface": "Work board", "path": "Work board, Screens tab, before a release",
+      "headline": "How should brand-new screens be answered before a release?",
+      "today": "The real comparison with 1.3.4 found 34 changed screens and 256 brand-new ones: 290 answers. About 150 of the new ones are each wording of a notification, in a developer gallery.",
+      "checked": "Counted from today's real photo run of 948 situations.",
+      "problem": "290 one-by-one answers is hours per release. It's this large because 1.3.4 was many changes ago; later releases will have fewer.",
+      "proposal": "Changed screens are answered one by one; new screens are grouped by area, one answer per group.",
+      "options": [
+        {"id": "group", "label": "Group new screens by area", "pros": ["About 34 + 20 answers instead of 290.", "Every new screen still passes your eye."], "cons": ["One Keep covers a group, so a single bad screen inside it is easier to miss."], "recommended": true},
+        {"id": "each", "label": "One by one", "pros": ["Every screen gets its own answer."], "cons": ["Hours per release this time."]},
+        {"id": "changed-only", "label": "Only changed screens need answers", "pros": ["Fastest."], "cons": ["New screens can ship without you seeing them."]}
+      ]
+    },
+    {
+      "id": "W-4", "words": true, "surface": "The testing work", "path": "Choices made while building",
+      "headline": "Choices I made",
+      "calls": [
+        {"id": "c-themes", "call": "One Keep or Not this covers both themes of a screen.", "why": "Halves the answers; both pictures are shown together."},
+        {"id": "c-small", "call": "Differences too small to see are not asked (6 in today's run).", "why": "The release check still counts them, and says how many."},
+        {"id": "c-buttons", "call": "Keep is the filled button; Ask the assistant is plain.", "why": "Keep is the usual answer."},
+        {"id": "c-hooks", "call": "8 tests still check a style name, each marked with why.", "why": "In those cases the style name is the only way to see the behaviour, for example whether a panel is hidden."},
+        {"id": "c-firststep", "call": "The walk-through's first chat uses the app's default model; the rest use the cheapest.", "why": "Proves a new user's default works. Costs about 1 to 10 cents extra per computer."},
+        {"id": "c-installstep", "call": "Install on Start in the walk-through warns but doesn't block a release yet.", "why": "It has passed once on all three; after one more clean run I make it block."},
+        {"id": "c-closetab", "call": "Closing the install tab, then pressing Start again: nothing shows until the download ends.", "why": "You saw this on 9 December and kept it. The review raised it again."},
+        {"id": "c-whatsnew", "call": "36 short what's-new sentences on the work board were drafted from screen names.", "why": "The main app added those screens while this work waited."}
+      ]
+    },
+    {"id": "p5", "page": "Checks", "intro": "What each check showed, and what's left for you."},
+    {
+      "id": "W-5", "words": true, "surface": "The testing work", "path": "Checks run before this deck",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {"id": "k-online", "call": "Online checks on Windows, Mac, Linux and the Android build.", "why": "Every test group passed on today's version.", "result": "pass"},
+        {"id": "k-walk", "call": "The real walk-through on all three computers, including Install on Start.", "why": "All 22 steps passed on each.", "result": "pass"},
+        {"id": "k-photo", "call": "A real photo comparison with 1.3.4, answered with Keep / Not this.", "why": "948 situations, none missed after a retake; the release check blocked correctly.", "result": "pass"},
+        {"id": "k-break", "call": "Breaking the app on purpose in the four thin spots.", "why": "The new tests catch most breaks the old ones missed; the rest change nothing a user would see.", "result": "pass"},
+        {"id": "k-local", "call": "The full check on this computer.", "why": "Types, every test, dead code, style rules, every screen opens, saved click paths.", "result": "pass"},
+        {"id": "k-review", "check": "code-review", "call": "A fresh reviewer read every change.", "why": "No blockers; 4 things to fix, listed below.", "result": "pass"}
+      ]
+    },
+    {
+      "id": "W-7", "words": true, "surface": "The testing work", "path": "While building",
+      "headline": "What changed while building", "list": "changed-while-building",
+      "calls": [
+        {"id": "b-model", "call": "The walk-through's switch to the cheap model never happened.", "why": "Every answer ran on the most expensive model. Fixed, and the run now fails if it happens again.", "built": "adjusted"},
+        {"id": "b-install", "call": "The walk-through reaches Install on Start through a saved Claude Code choice.", "why": "The greyed menu rows block the other way in.", "built": "adjusted"},
+        {"id": "b-themes", "call": "The comparison now uses YouCoded and Halftone.", "why": "It had used Meadow Mist, which you never picked.", "built": "adjusted"},
+        {"id": "b-sleeps", "call": "27 test files needed their waits fixed, not 94.", "why": "Most of the 94 were waits that are allowed and correct.", "built": "adjusted"},
+        {"id": "b-keep", "call": "Keep / Not this, the answer count and the release check.", "why": "As approved.", "built": "as planned"},
+        {"id": "b-alerts", "call": "Phone alerts and the red line on the work board.", "why": "As approved.", "built": "as planned"}
+      ]
+    },
+    {
+      "id": "W-8", "words": true, "surface": "The testing work", "path": "The fresh review",
+      "headline": "Found in review", "list": "found-in-review",
+      "calls": [
+        {"id": "f-probes", "call": "The daily check didn't cover the addresses Claude Code installs from.", "why": "Fixed: three addresses added."},
+        {"id": "f-double", "call": "A failed nightly build would have sent a second, misleading alert.", "why": "Fixed: the checks only follow a build that worked."},
+        {"id": "f-list", "call": "The release check trusted the list of screens the board sent it.", "why": "Fixed: it works out the full list itself."},
+        {"id": "f-note", "call": "A failed Keep or Not this save wiped the note you typed.", "why": "Fixed: the note stays, with a small error line."},
+        {"id": "f-closetab", "call": "Closing the install tab, then pressing Start, shows nothing until the download ends.", "why": "Kept as you chose on 9 December; listed under Choices."}
+      ]
+    },
+    {
+      "id": "W-6", "words": true, "surface": "The testing work", "path": "Left for you",
+      "headline": "Left for you to try",
+      "calls": [
+        {"id": "v-cap", "call": "Set a monthly spending limit on the test key in the Anthropic Console.", "why": "A hard limit only you can set; each run already stops itself at $2.", "result": "todo"},
+        {"id": "v-board", "call": "Once you're happy with the Screens tab, I put the updated work board into your Pages.", "why": "You approved that on 12 November, after you accept it.", "result": "todo"}
+      ]
+    }
+  ]
+}

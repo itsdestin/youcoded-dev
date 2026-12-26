@@ -1,0 +1,12 @@
+# WHY 03:15 local: the nightly workflow runs at 08:07 UTC = 01:07 Arizona (no daylight saving), and takes a while; two hours later
+# the result is waiting. Persistent=true: if the computer was off or asleep at 03:15, it runs once when it next wakes.
+[Unit]
+Description=Each morning, fetch the nightly screens comparison
+
+[Timer]
+OnCalendar=*-*-* 03:15:00
+Persistent=true
+RandomizedDelaySec=5min
+
+[Install]
+WantedBy=timers.target

@@ -1,0 +1,88 @@
+{
+  "title": "Install on Start: what was built",
+  "key": "install-on-start-walkthrough-after",
+  "out": "install-on-start.walkthrough.after.html",
+  "build": "after",
+  "themes": ["youcoded"],
+  "steps": [
+    {"id": "p1", "page": "What you asked for, and what you got", "intro": "One row per thing you asked for, in your own words."},
+    {
+      "id": "W-1", "words": true, "surface": "Start a session", "path": "The start form, with a Claude Code model chosen on a computer without Claude Code",
+      "headline": "What you asked for, and what you got",
+      "calls": [
+        {"id": "install", "call": "Pressing Start session installs Claude Code first, then starts the session.", "why": "The form looks the same as today. Nothing extra to read or press.", "decided": "Install on Start", "picture": "pictures/ios-form.png"},
+        {"id": "replace", "call": "While it installs, one progress line replaces the whole form.", "why": "Project folder, model and the skip-permissions switch are all gone until it finishes.", "decided": "the installing spinner should replace the full menu (i shouldn't see project folder/model/skip perms toggle while installing)", "picture": "pictures/ios-installing.png"}
+      ]
+    },
+    {"id": "p2", "page": "Every screen that changed", "intro": "All the pictures in one place. Click one to open it large; drag on it to comment on a part."},
+    {
+      "id": "W-2", "words": true, "surface": "Start a session", "path": "The welcome screen after pressing Start session",
+      "headline": "Every screen that changed", "gallery": true,
+      "calls": [
+        {"id": "installing", "call": "Installing", "why": "The progress line, where the form was.", "picture": "pictures/ios-installing.png"},
+        {"id": "failed", "call": "Install failed", "why": "A red box with the installer's own reason and Try again. The form comes back under it.", "picture": "pictures/ios-failed.png"},
+        {"id": "phone", "call": "Installing, on a phone", "why": "The same line at phone width.", "picture": "pictures/ios-phone.png"}
+      ]
+    },
+    {"id": "p3", "page": "Behind the scenes", "intro": "What happens that has no screen, in order."},
+    {
+      "id": "W-3", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "What happens when you press Start session", "numbered": true,
+      "calls": [
+        {"id": "s1", "call": "The app looks up whether Claude Code is on the computer, using the answer it already remembers.", "why": "Starts are as fast as before for everyone who has it."},
+        {"id": "s2", "call": "Only if that answer is a definite \"not installed\" does it check again, then install.", "why": "If it cannot tell, it does not download anything on a guess; the start goes ahead and reports its own problem."},
+        {"id": "s3", "call": "When the install finishes, the session starts by itself.", "why": "You are not asked to press Start a second time."},
+        {"id": "s4", "call": "A model that runs inside YouCoded skips all of this.", "why": "It never needs Claude Code."}
+      ]
+    },
+    {"id": "p4", "page": "Choices I made", "intro": "Things you could notice that I decided without asking."},
+    {
+      "id": "W-4", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "Choices I made",
+      "calls": [
+        {"id": "words", "call": "The line reads \"Installing Claude Code, then starting your session…\" with \"First time only. This can take a few minutes.\" under it.", "why": "Says why the wait is long and that it will not happen again. Yours to reword."},
+        {"id": "fail", "call": "A failed install shows \"Couldn't install Claude Code\" followed by the installer's own reason, with Try again.", "why": "The same red box the app already uses when a session fails to start. With no reason given, none is made up."},
+        {"id": "inchat", "call": "If a chat is already open when you start another, a short notice at the bottom says it is installing, and says so if it fails.", "why": "The welcome screen is not showing then, so the progress line would not be seen."},
+        {"id": "signin", "call": "After installing, the session starts even though you are not signed in to Claude yet.", "why": "The session itself then asks you to sign in, as it already does for anyone signed out."},
+        {"id": "phone", "call": "From a phone connected to your computer, the install runs on the computer.", "why": "A phone cannot hold Claude Code itself. The line does not say which device is downloading."},
+        {"id": "once", "call": "Pressing Start again while it installs does nothing.", "why": "Stops two installs running at once."}
+      ]
+    },
+    {"id": "p5", "page": "Checks", "intro": "What each check showed."},
+    {
+      "id": "W-5", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "Checks I ran, and what they showed",
+      "calls": [
+        {"id": "c1", "call": "The three new states open and were photographed.", "why": "Installing, failed and phone, on a practice copy of the app with a pretend installer.", "result": "pass", "picture": "pictures/ios-failed.png"},
+        {"id": "c2", "call": "A fresh reviewer read the finished change.", "why": "Someone who saw none of this conversation. Found three things, listed below; all fixed.", "result": "pass", "check": "code-review"},
+        {"id": "c3", "call": "The full app check.", "why": "All ten parts passed: types, the whole test suite, unused code, two lint checks, code rules, error handling, every screen opens, and the saved click paths.", "result": "pass"},
+        {"id": "c4", "call": "A real install on a computer without Claude Code.", "why": "Not run. Every picture here uses a pretend installer, so a real download has not been watched end to end.", "result": "unclear"}
+      ]
+    },
+    {
+      "id": "W-7", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "What changed while building", "list": "changed-while-building",
+      "calls": [
+        {"id": "b1", "call": "The progress line replaces the whole form.", "why": "As you asked on the design deck.", "built": "as planned"},
+        {"id": "b2", "call": "The app uses its remembered answer about Claude Code instead of re-checking on every start.", "why": "The first version re-checked each time, which made every new session start slower.", "built": "adjusted"}
+      ]
+    },
+    {
+      "id": "W-8", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "Found in review", "list": "found-in-review",
+      "calls": [
+        {"id": "f1", "call": "Every new session waited for a fresh check of Claude Code.", "why": "Fixed: the remembered answer is used, and only a \"not installed\" is checked again."},
+        {"id": "f2", "call": "After a failed install announced in a chat, the same failure appeared again as a red box once every chat was closed.", "why": "Fixed: the red box shows only when the failure happened on the welcome screen."},
+        {"id": "f3", "call": "With a chat open, pressing New session twice during a slow install could start two installs and two sessions.", "why": "Fixed: a second press during an install is ignored."},
+        {"id": "f4", "call": "The Android app on its own (not connected to a computer) was not traced.", "why": "Not fixed, not confirmed: if it ever reports Claude Code as missing, the person would see the install-failed box with Android's reason."}
+      ]
+    },
+    {
+      "id": "W-6", "words": true, "surface": "Start a session", "path": "Pressing Start session",
+      "headline": "Left for you to try",
+      "calls": [
+        {"id": "v1", "call": "On a computer without Claude Code, pick a Claude Code model and press Start session.", "why": "Only a real machine shows how long the wait feels and whether the session starts cleanly after it.", "result": "todo"}
+      ]
+    }
+  ]
+}

@@ -24,6 +24,22 @@ test('protected live app above supervisor permits owned children, but protected 
   assert.ok(!signals.some(([pid])=>pid===30||pid===21||pid===9||pid===10));
 });
 
+test('a command line Linux has not filled in yet is read again; one that stays blank or is wrong is refused', () => {
+  const started = (lines) => {
+    let reads = 0;
+    const { table } = rig();
+    const { family } = rig({ read: (pid) => pid === 20 ? { ...table.get(20), cmdline: lines[Math.min(reads++, lines.length - 1)] } : table.get(pid) ?? null });
+    family.rereadPause = () => {};
+    return { family, reads: () => reads };
+  };
+  const late = started(['', '', '/tmp/perf-lab/private-owned-job/job.json']);
+  late.family.capture(); assert.equal(late.family.leader.pid, 20);
+  const blank = started(['']);
+  assert.throws(() => blank.family.capture(), /launch identity/); assert.ok(blank.reads() < 100);
+  const wrong = started(['someone else']);
+  assert.throws(() => wrong.family.capture(), /launch identity/); assert.equal(wrong.reads(), 1);
+});
+
 test('mixed-time parent reuse cannot authorize an unrelated child in another session', () => {
   const { table, family, signals } = rig(); family.capture();
   table.set(21, row(21, 20, { session: 99, pgrp: 99 }));

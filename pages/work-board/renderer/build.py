@@ -94,7 +94,9 @@ PLACES = [  # (name, screen prefixes)
   ('Settings', ['settings']),
   ('Devices & sync', ['settings/sync','settings/remote','settings/android','chat/takeover','projects/turn-on-sync']),
   ('Leaving & updating', ['app/unsaved-before-quit','chat/update','chat/close-session','chat/quit-sessions']),
-  ('Developer tools', ['dev/','settings/development']),
+  ('Buddy', ['buddy']),
+  # WHY settings/development left this line (2026-11-14): Report a bug and Contribute are ordinary Settings pages
+  ('Developer tools', ['dev/']),
 ]
 DESC = {  # plain sentences for the main screens; everything else says so honestly
   'chat':'The conversation. Where you talk to the assistant and it answers, asks, and shows its work.',
@@ -234,7 +236,7 @@ if LIVE_CARDS:
     _payload = json.load(open(LIVE_CARDS))
     # WHY tidy from the payload (plan deck Q-10, 2026-10-16): the Work board's program reads idle copies and
     # dependency updates live; without it (node scripts/manage.mjs) Tidy up keeps the Oct 12 snapshot
-    today = ltab.render(_payload['cards'], LEFTOVERS, DEV_ONLY, T, sechead, fold, pic, tidy=_payload.get('tidy'))
+    today = ltab.render(_payload['cards'], LEFTOVERS, DEV_ONLY, T, sechead, fold, pic, tidy=_payload.get('tidy'), checks=_payload.get('checks'))
 else:
     today = ttab.render(EFFORTS, DEV_ONLY, LEFTOVERS, SUGGEST, pic, T, sechead, fold)
 
@@ -253,9 +255,25 @@ else:
 # control row and the picture popup; this only feeds it the page's data.
 QPATS = [(q, pats) for q, pats in QUESTIONS if pats and not pats[0].startswith('#')]
 REL_PATS = []  # WHY empty: the Screens list used to light up screens from the typed release list; nothing reads it now
+# WHY `--changes <run>/board` (Destin, 2026-11-04: the Screens tab "should've gotten you 90% there"): a
+# what-changed run, prepared by make_changes.py, feeds this tab its newest pictures of every screen and what
+# changed on each since the release; the popup shows both sides. Without it the tab is as it was.
+CHANGES_DIR = _arg('--changes')
+CHANGES = json.load(open(os.path.join(CHANGES_DIR, 'changes.json'))) if CHANGES_DIR else None
+# WHY a note about the last fetch of a newer run (manage.mjs writes it, Destin 2026-12-13): the tab says how old the comparison is and
+# whether the last try to refresh it worked, so an old picture is never mistaken for a current one
+# WHY read the run's own changes.json for the time: the board's copy (make_changes.py) does not carry when the comparison was made
+if CHANGES is not None and not CHANGES.get('generatedAt'):
+    try: CHANGES['generatedAt'] = json.load(open(os.path.join(CHANGES_DIR, '..', 'changes.json'))).get('generatedAt')
+    except Exception: pass
+_REFRESH = _arg('--refresh-json')
+if CHANGES is not None and _REFRESH and os.path.exists(_REFRESH):
+    try: CHANGES['refresh'] = json.load(open(_REFRESH))
+    except Exception: pass
+_snames = sorted(json.load(open(os.path.join(CHANGES_DIR, 'sizes.json')))) if CHANGES_DIR else names
 # WHY no efforts in the live board (2026-11-11): EFFORTS is the typed Oct 12 list; it made tiles say "being changed" and the popup list work last touched 30 days ago
-SGROUPS = stab.build(HERE, names, place_of, DESC, [] if LIVE_CARDS else EFFORTS, REL_PATS, QPATS, matches)
-app = [stab.head_controls(TIP, work=not LIVE_CARDS), '<p class="t-xs muted scount" id="scount"></p><div id="sbody"></div>']
+SGROUPS = stab.build(HERE, _snames, place_of, DESC, [] if LIVE_CARDS else EFFORTS, REL_PATS, QPATS, matches, pics=CHANGES_DIR and dict(dir=CHANGES_DIR, url='changes/'), changes=CHANGES)
+app = [stab.head_controls(TIP, CHANGES, work=not LIVE_CARDS), ('<p class="t-xs muted scount" id="sage"></p>' if CHANGES is not None else '') + '<p class="t-xs muted scount" id="scount"></p><div id="sbody"></div>']
 cols = ['Chat','Projects','Pages','Marketplace','Settings','Devices & sync']
 BDOT = {2: 'bdot.2', 1: 'bdot.1', 0: 'bdot.0'}
 bt = ['<p class="t-xs muted">Filled dot: you set it here. Hollow: it is used here. A first draft; it will be built properly later.</p><div class="tablewrap"><table class="blocks"><thead><tr><th></th>' + ''.join(f'<th><span data-tip="{T("scr.blocks.col")}">{E(c)}</span></th>' for c in cols) + '<th></th></tr></thead><tbody>']
@@ -390,7 +408,7 @@ document.addEventListener('keydown',e=>{{if(e.key==='Escape'&&!(typeof DCUR!=='u
 $$('[data-view]').forEach(b=>b.onclick=()=>{{$$('[data-view]').forEach(x=>x.setAttribute('aria-selected',x===b));$$('.view').forEach(v=>v.classList.toggle('on',v.id===b.dataset.view));closePanel();$('#scroller').scrollTop=0;$$('#panehead .lensbar').forEach(l=>l.hidden=l.dataset.view!==b.dataset.view);fades()}});
 $('#theme').onchange=e=>document.documentElement.dataset.theme=e.target.value;
 </script><script>
-{stab.JS % (json.dumps(SGROUPS), json.dumps([] if LIVE_CARDS else [dict(title=e['title'], days=e['days']) for e in EFFORTS]), json.dumps({k: w for k, _, w in stab.KINDS}), json.dumps([p for p, _ in PLACES] + ['Other']), json.dumps(TIP))}
+{stab.JS % (json.dumps(SGROUPS), json.dumps([] if LIVE_CARDS else [dict(title=e['title'], days=e['days']) for e in EFFORTS]), json.dumps({k: w for k, _, w in stab.KINDS}), json.dumps([p for p, _ in PLACES] + ['Other']), json.dumps(TIP), json.dumps(stab.change_meta(CHANGES)))}
 </script><script>
 {(VJS % (json.dumps(vision_nodes), json.dumps(STATUS_WORD)))}
 {bptab.JS}

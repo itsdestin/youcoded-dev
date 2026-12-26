@@ -7,7 +7,8 @@ message: >-
   so the ChatGPT limit card and the chip beside it can never print the reset
   time two different ways.
 note: |
-  Invariant source: tests/chatgpt-oauth.test.ts › "the 5-hour sentence is
+  Invariant source: the old tests/chatgpt-oauth.test.ts (now
+  chatgpt-token-and-limit-parsing.test.ts) › "the 5-hour sentence is
   byte-identical to the approved wording, on every locale" — its source half
   `expect(src).toMatch(/from '\.\/time-format'/)` (retired by Plan B,
   2026-09-16). The behaviour half of that case (the exact sentence, and

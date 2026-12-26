@@ -17,8 +17,8 @@ verify:
   - path: youcoded/desktop/src/main/artifacts/visible-artifacts.ts
   - path: youcoded/desktop/src/main/artifacts/import-file.ts
     contains: "MOVE_SOURCE_NOT_REMOVED"
-  - test: youcoded/desktop/tests/artifacts/import-file.test.ts
-  - test: youcoded/desktop/tests/SessionDrawer.test.tsx
+  - test: youcoded/desktop/tests/artifacts/importing-a-file.test.ts
+  - test: youcoded/desktop/tests/chat-list-drawer.test.tsx
   - test: youcoded/desktop/tests/ProjectView.test.ts
   - path: youcoded/desktop/src/main/artifacts/cas-write.ts
     contains: "mutateFileUnderLock"
@@ -32,7 +32,7 @@ verify:
   - test: youcoded/desktop/tests/artifacts/visible-artifacts.test.ts
   - test: youcoded/desktop/tests/artifacts/canonicalize.test.ts
   - test: youcoded/desktop/tests/artifacts/cas-write.test.ts
-  - test: youcoded/desktop/tests/ipc-channels.test.ts
+  - test: youcoded/desktop/tests/bridge-surface.test.ts
   - test: youcoded/desktop/tests/missing-artifacts-cache.test.tsx
   - path: youcoded/desktop/src/renderer/hooks/useMissingArtifacts.ts
     contains: "never cleared before"
