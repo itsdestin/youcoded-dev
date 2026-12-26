@@ -47,6 +47,7 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - A message that keeps failing shows in the existing "Something went wrong" box on Devices.
 - A chat that reached 16 rewrites says so (existing words if any fit).
 - A full disk shows nothing on either device; syncing resumes when space is freed.
+- New words needed: a chat that stopped syncing after 16 rewrites; an old chat file that cannot be read; a chat copy stopped by a full disk ("Not enough room" exists, but only for moving).
 
 ## Bugs that must be gone (code paths confirmed by a second reader)
 - New sets are never registered with the public server, so it would refuse them.
@@ -63,6 +64,8 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - "Initializing session" page is already gone there (PR 905): reuse `useStartupNotice`, `useStaysTrue`, `past-chat-reader.ts`, `App.tsx` holdPick (the Mesh's own `holdPick` means something else: rename it). Welcome back removal is ours to build.
 - Phones may use most `browser:*` channels; new pushes go in `PLAIN_PUSHES` in `remote-shim.ts`. `ipc-channels.test.ts` and `remote-shim-refusals.test.ts` are replaced by bridge-surface, bridge-arguments, channel-table-rules, phone-open-set, remote-browser-refusals.
 - The per-reply Copy button was removed on his request: don't bring it back.
+- Stop pressed just after sending is lost (built-in assistant): `startTurns` in `harness/native-session-host.ts` claims the turn, then `send()` in `harness-session.ts` resets `interrupted`. Remember a Stop made while a turn is claimed; `send()` still records the message, then stops at once.
+- `ipc-handlers.ts` near `meshSettled(10_000)`: it gives up silently before asking whether the chat runs elsewhere, and its comment about the restore is out of date.
 - Build here too: move divider and the assistant's note, read/unread sync, red dots on other devices' rows, error-ended replies not counted as finished.
 - Everyday settings sync (his words, DECISIONS "What syncs"): one `SYNCED_PREFS` table and one hook, rows from section B of `../reviews/2026-12-25-mesh-simpler-design/what-should-sync.md` (not comments outside projects). Never send an untouched default; an item missing on this device is hidden, not deleted. Section D items wait for his answer. An automation must never run on two devices.
 - Automations: `2026-12-25-mesh-automations.md`.
