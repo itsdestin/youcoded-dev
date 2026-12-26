@@ -311,7 +311,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row menu: The current choice gets a grey background in every small menu that has one.
   Approved row enter: When you reach Install or the star with the keyboard and press Enter: It installs or adds the star. Today it opens the card’s details instead.
   Approved row enter: Enter does what the button says. Clicking with a mouse stays the same.
-## design-corrections | What he corrected on the designs | current
+## design-corrections | What you corrected on the designs | current
 - D54 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-c.png
   Notice and error box: Approve. (also: pictures/tpl-notice-p.png, pictures/tpl-notice-cd.png, pictures/tpl-notice-x.png) (answered)
   Approved change: Agents copy this to tell someone about news, a warning or a problem, with the buttons inside the box.
