@@ -6,7 +6,9 @@
   "tag": "feature",
   "stage": "design",
   "rounds_before": 0,
-  "retired": {},
+  "retired": {
+    "K-7": "It waits until the page that shows these designs is built."
+  },
   "steps": [
     {
       "id": "PU-1",
@@ -556,7 +558,8 @@
       "problem": "Drawings that miss what you already have in mind cost a round.",
       "proposal": "A line on what you imagine: a layout, an app it should feel like, what you would do on it first.",
       "answer": "words",
-      "prompt": "How you picture it (optional)"
+      "prompt": "How you picture it (optional)",
+      "resolved": "Your request to filter and sort is kept for the page that shows these designs. That page comes last."
     },
     {
       "id": "PD-1",
@@ -1002,67 +1005,6 @@
       "resolved": "A card under the picture, the drawing your note was on. Your note about the names is the next topic, with new names drawn."
     },
     {
-      "id": "K-7",
-      "words": true,
-      "visual": true,
-      "surface": "Work board",
-      "path": "Surfaces tab → a surface → situations",
-      "headline": "What should the situations be called?",
-      "today": "Names are short code labels: Usual, Bare, Meta unreadable, Note typing. Elsewhere: cc, native, stress, pointed, fold open. About 125 situations across all surfaces.",
-      "checked": "Your note on the last drawing, 2026-12-01, and every situation name in the app's screen list.",
-      "problem": "Names like Usual and Bare are unnatural, and code words like meta or cc mean nothing to a reader.",
-      "proposal": "Rename all of them to plain words that say what is on screen: the person's action (Writing a note), what is there (Only a note) or what went wrong (Details won’t load). A check fails a name with a code word or a lone describing word like Bare. The drawings differ in whether the list is grouped.",
-      "options": [
-        {
-          "id": "grouped",
-          "label": "Plain names under headings",
-          "recommended": true,
-          "picture": "pictures/kit5-Q10.png",
-          "summary": "The same plain names, sorted under short headings: Normal, While you change something, When something goes wrong, Other screen sizes.",
-          "pros": [
-            "The headings show how situations relate, without reading each explanation.",
-            "Problem versions are easy to find on every surface.",
-            "Same headings on every surface, so lists read the same way."
-          ],
-          "cons": [
-            "Taller list: headings take a line each.",
-            "A surface with only two situations gets headings it hardly needs, so those would show none."
-          ],
-          "reuse": {
-            "from": [
-              "Surfaces popup: situations list",
-              "Small grey labels used across the Work board"
-            ],
-            "new": [
-              "Situation headings"
-            ]
-          }
-        },
-        {
-          "id": "flat",
-          "label": "Plain names, one list",
-          "picture": "pictures/kit5-Q9.png",
-          "summary": "The same plain names in one list, the typical one first.",
-          "pros": [
-            "Shortest list.",
-            "Nothing new to keep in step."
-          ],
-          "cons": [
-            "How situations relate is only in each one's explanation card.",
-            "A problem version can sit anywhere in the list."
-          ],
-          "reuse": {
-            "from": [
-              "Surfaces popup: situations list"
-            ],
-            "new": [
-              "Nothing new"
-            ]
-          }
-        }
-      ]
-    },
-    {
       "id": "PR-1",
       "page": "Ideas worth borrowing from other tools",
       "intro": "Two helpers studied the best-known tools for AI-built UI. Tick what to adopt here; the rest stays out or becomes its own work.",
@@ -1123,6 +1065,866 @@
             "today": "Pages are free-form code the assistant writes.",
             "problem": "Free-form pages can break or drift from the theme.",
             "change": "Noted on the Pages work item, #90, to weigh when that work starts."
+          }
+        }
+      ]
+    },
+    {
+      "id": "PT-1",
+      "page": "Popups to approve",
+      "stage": "design",
+      "part": "approved-templates",
+      "intro": "Agents will copy these. Nothing in the app changes today. Once approved, agents redo the same test screens, and you see old and new side by side."
+    },
+    {
+      "id": "T-onejob",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Popups",
+      "headline": "One-job popup",
+      "screens": [
+        {
+          "picture": "pictures/tpl-onejob-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-onejob-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-delete-c.png",
+          "label": "Deleting",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-onejob-x.png",
+          "label": "Never copy: no card inside",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for a small popup that does one thing, such as renaming, confirming, deleting or entering a key.",
+      "notice": "New small popups will look like Rename session, Remove project and the OpenRouter key popup.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-groups",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Popups",
+      "headline": "Popup with several groups",
+      "screens": [
+        {
+          "picture": "pictures/tpl-groups-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-groups-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-groups-x.png",
+          "label": "Never copy: buttons inside a card",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for a longer popup. The cards scroll, and the buttons stay at the bottom.",
+      "notice": "New longer popups will look like Close session, Submit a ticket and the unsaved changes warning.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-detail",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Popups",
+      "headline": "Detail page",
+      "screens": [
+        {
+          "picture": "pictures/tpl-detail-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-detail-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-detail-x.png",
+          "label": "Never copy: facts in different sizes",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for what opens when someone presses a card. It shows the name, status, facts and buttons first, then the reading.",
+      "notice": "New detail pages will look like plugin and connected service details in the Marketplace.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "PT-2",
+      "page": "Messages and errors to approve",
+      "stage": "design",
+      "part": "approved-templates",
+      "intro": "Where a notice’s only button goes on a phone, and what an empty list shows, are asked later."
+    },
+    {
+      "id": "T-notice",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Messages",
+      "headline": "Notice and error box",
+      "screens": [
+        {
+          "picture": "pictures/tpl-notice-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-notice-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-notice-cd.png",
+          "label": "Dark theme",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-notice-x.png",
+          "label": "Never copy: buttons outside the box",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this to tell someone about news, a warning or a problem, with the buttons inside the box.",
+      "notice": "New notices will look like the ones in Backup & sync, Performance and failed Marketplace installs.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-failed",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Messages",
+      "headline": "Failed action",
+      "screens": [
+        {
+          "picture": "pictures/tpl-failed-c.png",
+          "label": "Sending failed, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-failed-p.png",
+          "label": "Sending failed, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-download-c.png",
+          "label": "Download failed",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-failed-x.png",
+          "label": "Never copy: old buttons still there",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this when Send, Download or Install fails. The message replaces the buttons, and nothing the person wrote is lost.",
+      "notice": "New failures will look like a ticket that could not be sent and a Marketplace install that failed.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-empty",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Messages",
+      "headline": "Empty, loading and full-screen error",
+      "screens": [
+        {
+          "picture": "pictures/tpl-first-c.png",
+          "label": "Never used, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-first-p.png",
+          "label": "Never used, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-pick-c.png",
+          "label": "Nothing picked: one grey line",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-loading-p.png",
+          "label": "Loading, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-screenerr-c.png",
+          "label": "Nothing loaded, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-screenerr-p.png",
+          "label": "Nothing loaded, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-screenerr-x.png",
+          "label": "Never copy: tiny error, blank screen",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy these when a screen has never been used, nothing is picked, something is loading, or nothing could load.",
+      "notice": "New screens will look like Pages before you have any, and Your library when it cannot load.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "PT-3",
+      "page": "Buttons, settings and lists to approve",
+      "stage": "design",
+      "part": "approved-templates",
+      "intro": "The parts people press, switch, type in and choose from. Whether switches get a clearer outline is asked later."
+    },
+    {
+      "id": "T-buttons",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Controls",
+      "headline": "Button rows",
+      "screens": [
+        {
+          "picture": "pictures/tpl-buttons-c1.png",
+          "label": "Beside the text, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-buttons-c2.png",
+          "label": "Stacked, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-buttons-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-buttons-x.png",
+          "label": "Never copy: buttons at the left",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy these whenever they place buttons: one, two or three, deleting something, or spending money.",
+      "notice": "New buttons will sit like those in Rename session, Remove project, Fast mode and Backup & sync.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-settings",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Controls",
+      "headline": "Settings group",
+      "screens": [
+        {
+          "picture": "pictures/tpl-settings-c.png",
+          "label": "Closed, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-settings-p.png",
+          "label": "Closed, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-settings-open-c.png",
+          "label": "Open, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-settings-open-p.png",
+          "label": "Open, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-settings-x.png",
+          "label": "Never copy: settings without a card",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for a few related settings. A row can open to show more.",
+      "notice": "New settings will look like Remote access, Performance and Submit a ticket.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-form",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Controls",
+      "headline": "Form controls",
+      "screens": [
+        {
+          "picture": "pictures/tpl-form-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-form-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        }
+      ],
+      "changed": "Agents copy these when people type, tick or choose inside a card. A problem shows right under its box.",
+      "notice": "New forms will look like Account and Submit a ticket.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-menus",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Controls",
+      "headline": "Menus and pick lists",
+      "screens": [
+        {
+          "picture": "pictures/tpl-menu-c.png",
+          "label": "Small menu, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-dropdown-c.png",
+          "label": "Dropdown, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-menu-p.png",
+          "label": "Small menu, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-dropdown-p.png",
+          "label": "Dropdown, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-picker-c.png",
+          "label": "Search and add, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-picker-p.png",
+          "label": "Search and add, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-menu-x.png",
+          "label": "Never copy: Add with no divider",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy these for choosing one thing: a small menu, a dropdown, or a list you can search and add to.",
+      "notice": "New menus will look like the Marketplace account menu and the project switcher.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "PT-4",
+      "page": "Cards and full screens to approve",
+      "stage": "design",
+      "part": "approved-templates",
+      "intro": "The pictures still show uneven labels. New designs will use the one height you approved. Where a status sits is asked on the next page."
+    },
+    {
+      "id": "T-grid",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Cards and screens",
+      "headline": "Card grid",
+      "screens": [
+        {
+          "picture": "pictures/tpl-grid-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-grid-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-grid-x.png",
+          "label": "Never copy: facts on two lines",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for things people open or install. The facts stay on one line and fade at the end.",
+      "notice": "New card pages will look like Your library and the Marketplace.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-chips",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Cards and screens",
+      "headline": "Chips, pills and tags",
+      "screens": [
+        {
+          "picture": "pictures/tpl-chips-c.png",
+          "label": "Computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-chips-p.png",
+          "label": "Phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-chips-x.png",
+          "label": "Never copy: filters too short",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy this for small labels: filters beside a search box, a status, facts and tags.",
+      "notice": "New labels will look like those in Marketplace details, Session details and the project switcher.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "T-panels",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Cards and screens",
+      "headline": "Side panel and full screen",
+      "screens": [
+        {
+          "picture": "pictures/tpl-panel-c.png",
+          "label": "Side panel, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-panel-p.png",
+          "label": "Side panel, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-full-c.png",
+          "label": "Full screen, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-full-p.png",
+          "label": "Full screen, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-chip-c.png",
+          "label": "Popup from a chip, computer",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-chip-p.png",
+          "label": "Popup from a chip, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/tpl-panel-x.png",
+          "label": "Never copy: popup from top bar",
+          "shows": "mistake"
+        }
+      ],
+      "changed": "Agents copy these to choose where something opens. The top bar opens a side panel or a full screen. Popups open only from Settings or a status chip.",
+      "notice": "New features will open like Games and Session files at the side, or Your library and Projects in full screen.",
+      "yes": "Approve",
+      "no": "Change it"
+    },
+    {
+      "id": "PQ-1",
+      "page": "Six looks to pick",
+      "stage": "design",
+      "part": "app-looks",
+      "intro": "Each pick would change the app you use now, in later work. Nothing changes until after you have picked."
+    },
+    {
+      "id": "A-heights",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Cards",
+      "headline": "Should cards already in the app get the one-height labels too?",
+      "today": "You approved one height for these labels in new designs. Cards already in the app use three: facts are the tallest, then the status, then tags.",
+      "checked": "Seen in the pictures below and in the app’s code, 2026-12-25.",
+      "problem": "New screens would have even labels while the older cards beside them stay uneven.",
+      "proposal": "Give every card in the app one label height. The main thing you would see is slightly taller tags.",
+      "options": [
+        {
+          "id": "one",
+          "label": "One height everywhere",
+          "pros": [
+            "New and old cards match.",
+            "Each card looks tidier."
+          ],
+          "cons": [
+            "Tags get slightly taller across the app, so cards with tags grow a little."
+          ],
+          "picture": "pictures/tpl-a-same-c.png",
+          "shows": "proposed",
+          "recommended": true
+        },
+        {
+          "id": "leave",
+          "label": "Leave the app’s cards",
+          "pros": [
+            "Nothing you are used to moves."
+          ],
+          "cons": [
+            "New screens and older cards will not match."
+          ],
+          "picture": "pictures/tpl-a-today-c.png",
+          "shows": "today"
+        }
+      ]
+    },
+    {
+      "id": "A-notice",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Notices on a phone",
+      "headline": "On a phone, where should a notice’s only button go?",
+      "today": "It depends on how long the text is. The button sits beside short text and drops below longer text, at the right.",
+      "checked": "Seen in the phone pictures of the notice box, 2026-12-25.",
+      "problem": "Two notices on one phone screen can put their buttons in different places. A button beside the text also squeezes it into more lines.",
+      "proposal": "Put it under the text at full width. You said before that when text and buttons stack, the button should be full width, not at the right.",
+      "options": [
+        {
+          "id": "full",
+          "label": "Full width under the text",
+          "pros": [
+            "It is always in the same place and easy to tap.",
+            "The text gets the whole width."
+          ],
+          "cons": [
+            "A very short notice gets taller.",
+            "It changes the notice you approved, which has its button at the right. Computers keep that."
+          ],
+          "picture": "pictures/tpl-b-full-p.png",
+          "shows": "proposed",
+          "recommended": true
+        },
+        {
+          "id": "right",
+          "label": "At the right, beside the text",
+          "pros": [
+            "Short notices stay small.",
+            "It matches the notice you approved, and your liking for one line when both fit."
+          ],
+          "cons": [
+            "The text is squeezed into a narrow column.",
+            "A long button name leaves little room for the text."
+          ],
+          "picture": "pictures/tpl-b-right-p.png",
+          "shows": "today"
+        }
+      ]
+    },
+    {
+      "id": "A-empty",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Empty lists",
+      "headline": "What should a list show when it has nothing in it?",
+      "today": "Empty lists, such as the skills list, show one grey line, sometimes with a small button. A screen you have never used, such as Pages, shows a card.",
+      "checked": "Read in the app’s code, 2026-12-25. This was never settled for lists.",
+      "problem": "You said the card is for when nothing exists yet or a screen is new. That could include an empty list, so agents would guess.",
+      "proposal": "Keep the quiet line for a list inside a screen. Keep the card for a whole screen that has never been used.",
+      "options": [
+        {
+          "id": "line",
+          "label": "Quiet line, small button",
+          "pros": [
+            "It stays out of the way of everything else on the screen.",
+            "It matches what the app does now."
+          ],
+          "cons": [
+            "It is easy to miss.",
+            "The small button sits in the middle, which you usually avoid."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-c-line-c.png",
+              "label": "Computer",
+              "shows": "today"
+            },
+            {
+              "picture": "pictures/tpl-c-line-p.png",
+              "label": "Phone",
+              "shows": "today"
+            }
+          ],
+          "recommended": true
+        },
+        {
+          "id": "card",
+          "label": "The first-time card",
+          "pros": [
+            "It is clear what to do next.",
+            "The button is full width."
+          ],
+          "cons": [
+            "It is a lot for one empty list, and two on one screen would compete."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-c-card-c.png",
+              "label": "Computer",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/tpl-c-card-p.png",
+              "label": "Phone",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A-outlines",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Switches and circles",
+      "headline": "Should switches that are off, and circles not picked, get a visible outline?",
+      "today": "A switch that is off, or a circle not picked, is almost the same color as the row behind it.",
+      "checked": "Seen in light and dark pictures, 2026-12-25.",
+      "problem": "It is hard to see that there is something to press, in light and dark themes.",
+      "proposal": "Give both a clear outline. This would change every switch and circle in the app.",
+      "options": [
+        {
+          "id": "visible",
+          "label": "Visible outline",
+          "pros": [
+            "You can see every choice at a glance.",
+            "What is on or picked still stands out most."
+          ],
+          "cons": [
+            "Settings pages with many switches look slightly busier."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-d-visible-c.png",
+              "label": "Computer, light",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/tpl-d-visible-cd.png",
+              "label": "Computer, dark",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/tpl-d-visible-p.png",
+              "label": "Phone, light",
+              "shows": "proposed"
+            }
+          ],
+          "recommended": true
+        },
+        {
+          "id": "leave",
+          "label": "Leave them faint",
+          "pros": [
+            "The page stays quieter."
+          ],
+          "cons": [
+            "Choices that are off are still easy to miss."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-d-today-c.png",
+              "label": "Computer, light",
+              "shows": "today"
+            },
+            {
+              "picture": "pictures/tpl-d-today-cd.png",
+              "label": "Computer, dark",
+              "shows": "today"
+            },
+            {
+              "picture": "pictures/tpl-d-today-p.png",
+              "label": "Phone, light",
+              "shows": "today"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "A-status",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Cards",
+      "headline": "Where should a card’s status sit?",
+      "today": "The app does both. Friends and detail pages put it beside the name. Marketplace and library cards put it at the far right.",
+      "checked": "Seen in the app’s pictures and code, 2026-12-25.",
+      "problem": "Agents copy whichever card they open first, so new screens keep mixing the two.",
+      "proposal": "Put it beside the name. You already chose that for friends. Marketplace and library cards would move theirs. The session list stays as it is.",
+      "options": [
+        {
+          "id": "name",
+          "label": "Beside the name",
+          "pros": [
+            "It is clear what the status belongs to.",
+            "It matches friends and detail pages."
+          ],
+          "cons": [
+            "Statuses no longer line up down a column of cards."
+          ],
+          "picture": "pictures/tpl-e-name-c.png",
+          "shows": "today",
+          "recommended": true
+        },
+        {
+          "id": "right",
+          "label": "At the far right",
+          "pros": [
+            "Statuses line up, so many cards are quick to scan."
+          ],
+          "cons": [
+            "On a wide card it sits far from the name.",
+            "Friends and detail pages would have to change."
+          ],
+          "picture": "pictures/tpl-e-right-c.png",
+          "shows": "today"
+        }
+      ]
+    },
+    {
+      "id": "A-banner",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Marketplace",
+      "headline": "Should View details on the Marketplace banner move to the bottom right?",
+      "today": "View details sits at the bottom left of the Featured banner. The page dots are at the bottom right.",
+      "checked": "Seen in the Marketplace pictures, 2026-12-25.",
+      "problem": "You have said a dark button should never sit at the bottom left. This one does, and agents may copy it.",
+      "proposal": "Move the button to the bottom right, like other main buttons. The page dots would move to the left.",
+      "options": [
+        {
+          "id": "right",
+          "label": "Bottom right",
+          "pros": [
+            "It follows your rule, with no exception for agents to copy."
+          ],
+          "cons": [
+            "On a wide window the button is far from the text it belongs to.",
+            "The page dots move too."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-f-right-c.png",
+              "label": "Computer",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/tpl-f-right-p.png",
+              "label": "Phone",
+              "shows": "proposed"
+            }
+          ],
+          "recommended": true
+        },
+        {
+          "id": "left",
+          "label": "Leave it at the left",
+          "pros": [
+            "A banner reads like a poster: name, text, then button, all in one place.",
+            "You allowed exceptions when something at the right balances it, and the dots partly do."
+          ],
+          "cons": [
+            "It stays the one main button at the bottom left, so agents need a written exception."
+          ],
+          "screens": [
+            {
+              "picture": "pictures/tpl-f-left-c.png",
+              "label": "Computer",
+              "shows": "today"
+            },
+            {
+              "picture": "pictures/tpl-f-left-p.png",
+              "label": "Phone",
+              "shows": "today"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PF-1",
+      "page": "Small fixes to tick",
+      "stage": "design",
+      "part": "app-looks",
+      "intro": "Three small things found in the app while making these designs. Ticked ones are fixed in later work."
+    },
+    {
+      "id": "F-1",
+      "words": true,
+      "surface": "Small fixes",
+      "path": "Marketplace and menus",
+      "headline": "Tick each fix you want",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "installed",
+          "call": "Make “Installed” green on Marketplace cards",
+          "when": "When you browse the Marketplace",
+          "then": "“Installed” is green on the cards, as it already is on the detail page. Today it is grey.",
+          "before": "pictures/tpl-fix-installed-today.png",
+          "picture": "pictures/tpl-fix-installed-green.png",
+          "before_shows": "today",
+          "shows": "proposed",
+          "before_name": "Grey on cards",
+          "picture_name": "Green, on sample cards",
+          "more": {
+            "today": "The cards show “Installed” in grey.",
+            "problem": "You said a tinted pill looks good for “Installed”. The same word is green on one screen and grey on the other.",
+            "change": "The cards use the green one."
+          }
+        },
+        {
+          "id": "menu",
+          "call": "Mark the current choice in small menus",
+          "when": "When you click your status in Games",
+          "then": "The menu shows which one is on now, Online or Incognito. Today neither is marked.",
+          "picture": "pictures/tpl-menu-c.png",
+          "shows": "proposed",
+          "picture_name": "Choice marked",
+          "more": {
+            "today": "If you open the menu with a mouse, all the choices look the same.",
+            "problem": "You have to close the menu to check which one is on.",
+            "change": "The current choice gets a grey background in every small menu that has one."
+          }
+        },
+        {
+          "id": "enter",
+          "call": "Make Enter work on Install and the star",
+          "when": "When you reach Install or the star with the keyboard and press Enter",
+          "then": "It installs or adds the star. Today it opens the card’s details instead.",
+          "more": {
+            "today": "Pressing Enter on either button opens the card.",
+            "problem": "People who use a keyboard cannot install or star anything from the cards.",
+            "change": "Enter does what the button says. Clicking with a mouse stays the same."
           }
         }
       ]

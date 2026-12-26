@@ -1089,7 +1089,7 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .screenbar .hint.said{display:none}
 /* WHY (Destin picked "Label every picture"): a small label in the corner of every picture says what it shows. Quiet, never over the middle of the picture. */
 .picshows{position:absolute;left:8px;top:8px;z-index:2;padding:2px 8px;border-radius:999px;font:600 11px/1.5 var(--font);letter-spacing:.02em;color:var(--fg);background:color-mix(in srgb,var(--panel) 88%,transparent);border:1px solid var(--edge);pointer-events:none;white-space:nowrap}
-.picshows.proposed{border-color:var(--accent)} .picshows.built{border-color:var(--yes)}
+.picshows.proposed{border-color:var(--accent)} .picshows.built{border-color:var(--yes)} .picshows.mistake{border-color:var(--no)}
 .viewer .vtitle .picshows{position:static;margin-left:10px;display:inline-block;vertical-align:middle}
 .qpic>a{position:relative}
 /* WHY (Destin: pictures drawn at a fixed ~585px with dead space beside them): a question's or option's picture fills the card's width. */
@@ -1236,7 +1236,9 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .call>.attcard .tilechip,.qpic .picchip{position:absolute;top:8px;right:8px;z-index:2;display:inline-flex;align-items:center;gap:5px;max-width:calc(100% - 16px);padding:3px 8px 3px 10px;border-radius:999px;border:1px solid var(--edge-strong);background:color-mix(in srgb,var(--panel) 90%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 2px 8px rgba(0,0,0,.14);color:var(--fg);font:600 11.5px/1.4 var(--font);pointer-events:none;transition:border-color .16s ease,background .16s ease,color .16s ease,box-shadow .16s ease}
 .call>.attcard .tilechip.proposed,.qpic .picchip.proposed{border-color:var(--accent)}
 .call>.attcard .tilechip.built,.qpic .picchip.built{border-color:var(--yes)}
+.call>.attcard .tilechip.mistake,.qpic .picchip.mistake{border-color:var(--no)}
 .call>.attcard .tilechip .picshows,.qpic .picchip .picshows{position:static;padding:0;border:0;border-radius:0;background:none;font:inherit;color:inherit;letter-spacing:0}
+.call>.attcard .tilechip.mistake .picshows,.qpic .picchip.mistake .picshows{color:color-mix(in srgb,var(--no) 78%,var(--fg))}
 .call>.attcard .tilechip .tilename{font-size:11.5px;font-weight:500;color:var(--fg-2);max-width:180px}
 .call>.attcard .tilechip .picshows + .tilename::before{content:"·";margin-right:5px;color:var(--fg-muted)}
 .call>.attcard .tilechip .tileopen,.qpic .picchip .tileopen{display:inline-flex;align-items:center;padding:0;border:0;border-radius:0;color:var(--fg-muted);transition:transform .16s ease,color .16s ease}
@@ -1306,6 +1308,7 @@ body[data-grows] .top .wrap{flex-wrap:nowrap}
 .screens.two{flex-wrap:nowrap}
 .screens.two .qpic{flex:0 1 auto;max-width:calc(50% - 6px)} .screens.two .qpic>a img{max-height:380px}
 .q>.qbody>.screens{margin-top:0}
+@media (min-width:701px){.q>.qbody>.screens .qpic>a img{max-height:270px}}
 .cannot{margin:0;font-size:13px;line-height:1.5;color:var(--fg-2)}
 .calltext .when{color:var(--fg-muted)}
 .cmps{display:flex;flex-wrap:wrap;gap:16px 28px;margin-top:10px} .cmp{min-width:0;max-width:100%}

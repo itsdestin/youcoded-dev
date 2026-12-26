@@ -3,8 +3,8 @@
 Kept in its own file so the two features (Destin, review-deck rethink) read in one place.
 """
 
-SHOWS = ('today', 'proposed', 'built')
-SHOWS_NAMES = {'today': 'Today', 'proposed': 'Proposed', 'built': 'Built'}
+SHOWS = ('today', 'proposed', 'built', 'mistake')
+SHOWS_NAMES = {'today': 'Today', 'proposed': 'Proposed', 'built': 'Built', 'mistake': 'Mistake'}
 
 
 def fold_choices(spec):
@@ -27,7 +27,7 @@ def fold_choices(spec):
 def _check_shows(where, x, errors):
     v = x.get('shows')
     if v is not None and v not in SHOWS:
-        errors.append(f'{where}: shows is "today" (the app as it is), "proposed" (not built yet) or "built" (the finished screen)')
+        errors.append(f'{where}: shows is "today" (the app as it is), "proposed" (not built yet), "built" (the finished screen) or "mistake" (what must not be copied)')
 
 
 def label_errors(spec):

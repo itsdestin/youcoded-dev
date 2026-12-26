@@ -252,7 +252,7 @@
   // A question, and each of its options, may now carry a picture; a click opens it full size.
   // WHY a small label in every picture's corner (Destin picked "Label every picture"): Today = the app as it is, Proposed = not built yet, Built = the finished screen.
   const ATT_ARROW = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 7h10v10"/><path d="M7 17 17 7"/></svg>';
-  const SHOWS_NAME = { today: 'Today', proposed: 'Proposed', built: 'Built' };
+  const SHOWS_NAME = { today: 'Today', proposed: 'Proposed', built: 'Built', mistake: 'Mistake' };
   const shownTag = v => SHOWS_NAME[v] ? `<span class="picshows ${v}">${SHOWS_NAME[v]}</span>` : '';
   // WHY frosted top-right chip with open icon, clickable only (Destin, Dec 21: "on those image cards i want the images
   // to just be clickable instead of having the drag comment box option/indicator, and only show the drag comments and

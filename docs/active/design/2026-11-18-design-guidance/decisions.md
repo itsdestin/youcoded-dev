@@ -1,5 +1,5 @@
 # Design guide rebuild
-Goal: New UI that a fresh agent gets right on the first try, by copying approved examples instead of inventing its own version.
+Goal: New UI that a fresh agent gets right on the first try, by copying approved designs instead of inventing its own version.
 ## everywhere | What applies to every part | current
 - D1 | 2026-11-18 | design-guidance#U-1 | pic: none
   The goal is new UI that a fresh agent gets right on the first try, with no rounds of correction. Holds. (answered)
@@ -28,7 +28,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
 - D43 | 2026-11-18 | chat:befb157e-54cd-4e9c-a404-a870adc9a8b7 | pic: none
   Said in chat, about: the scope and aim of this work
   > we should just focus on the actual prose and visual guidance. we should attempt to clean up old/outdated docs and resolve any open contradictions. i want to discuss how we can rebuild our written/visual design/ui guidance materials to maximize uitility and reduce time spent iterating on ui. i want to get as close as we can to one-shotting all ui for new features.
-## examples | Ready-made examples: how they are made and used | current
+## examples | How ready-made designs are used | current
 - D44 | 2026-11-18 | chat:dd2c17f0-c54a-464b-ac39-64cea3b6d71d | pic: none
   Said in chat, about: option A, “A living kit plus a short guide”, as the agent put it: one page inside the Workbench that draws every real piece and about 20 approved ready-made examples. Each has a short name, an approved picture, a “don't do this” picture beside it, and the screens that use it. The guide shrinks to principles, plus “pick your examples by name” and a short wording guide. Before building, an agent writes down which examples it's using, then copies their real code. Automatic checks catch the repeat offenders. The open questions get answered first, in a few decks. Cons it named: the most work up front, and each example needs your approval once. (Changed later: where the page lives, D21; when the open questions are asked, D13.)
   > i think i'm broadly okay with a, but definitely want to better understand some of the specifics of the design and such
@@ -61,7 +61,10 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row b-compare: A changed screen is compared with its template's picture, and differences show up on the deck.
   Approved row b-skip-tools: Each is built around its own parts or design files, not ours.
   Approved row b-skip-tools: We copy their ideas, not the tools.
-## examples-kinds | Ready-made examples: which kinds | current
+- D49 | 2026-12-25 | chat:d08f1394-0e86-4480-a8c9-d6d518c41d07 | pic: none
+  Said in chat, about: This chat takes over the design guide work and builds the ready-made screens first, then the shorter guide, then the page that shows them, last. The unanswered question about what to call situations waits until that page. Review renders waits until the ready-made screens have been tested.
+  > sounds good!
+## examples-kinds | Which designs come first | built
 - D11 | 2026-11-18 | design-guidance#L-1/ex-one-job+ex-notice+ex-failed-action+ex-button-rows+ex-settings-group+ex-multi-group-popup+ex-detail-page+ex-card-grid+ex-menus-lists+ex-empty-loading+ex-chips-pills+ex-side-panel | pic: none
   The first ready-made examples, picked from the mistakes you corrected most often → One-job popup • Notice and error box • Failed action • Button rows • Settings group • Popup with several groups • Detail page • Card grid • Menus and pick lists • Empty, loading and full-screen error • Chips, pills and tags in a row • Side panel and full screen (ticked)
   Approved row ex-one-job: A small popup that does one thing, one card holding its words, box and stacked buttons. Took six decks to settle.
@@ -126,6 +129,9 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row early: You still do your final wording pass on the real screens, but you stop seeing rough text before it.
   Approved row early: A helper who only does wording goes over each design before you see it.
   Approved row warn: The agent asks in order: can we prevent it, can it fix itself, can the person do something? If not, it is not shown, unless it is about safety, privacy or losing work.
+- D50 | 2026-12-25 | chat:6f2011ff-365e-40bd-a1af-de42d4a0ad50 | pic: none
+  Said in chat, about: Which word the app uses for helpers, sub-agents and specialists: Specialist everywhere.
+  > i prefer specialists i think
 ## checks | Automatic checks | current
 - D14 | 2026-11-18 | design-guidance#Q-5 | pic: none
   Should automatic checks catch the mistakes you corrected most often? He picked: Add them (picked)
@@ -137,7 +143,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   How wording and screens would get better → A check catches the simple things before you see them. (ticked)
   Approved row auto: Lines across boxes, scrolling lists that cut off sharply instead of fading, button order, uneven heights, labels written as questions, and changes to your exact words.
   Approved row auto: A deck with one of these problems would not reach you until it is fixed.
-## page | The page that shows examples, on the Work board | planned
+## page | The page that shows the designs, on the Work board | planned
 - D48 | 2026-11-18 | chat:041a725f-e02d-4e03-a705-afd7d5ae97ce | pic: none
   Said in chat, about: the visual guide he asked for
   > I only took a thorough investigation slash audit slash analysis of basically everything in the workspace relating to U code's design principles and UI guidance and UX guidance. Um I want to see all of this, I want it to be explained to me, and then we're going to after that take a second and maybe think through how to improve some of this and make some better visual guides for U Code UI that let both me and Agent kind of see what components exist, what kinds of screens exist, what kinds of menus exist, what kinds of errors and tools and et cetera exist. Um so I can have a visual guide that I can like reference when building new UI to be like, oh I want this, this, that, the other thing. If that makes sense. 
@@ -145,11 +151,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   You want one visual reference you can point at: every building block, every ready-made example, every screen. Holds. (answered)
   Approved change: Nothing like this exists. Today there is an icon sheet, a status-pill sheet and an old August screenshot gallery.
   Approved notice: You could say "I want this popup, with that notice, and those buttons" by pointing at named things.
-- D7 | 2026-11-18 | design-guidance#U-7 | pic: none
-  The kit is drawn by the app's real code, so it can never drift from what the app looks like. Holds. (answered)
-  Approved change: The August screenshot gallery went out of date within weeks because it was pictures, not the real pieces.
-  Approved notice: Change a button in the app and the kit shows the new button automatically.
-- D21 | 2026-11-18 | design-guidance#Q-1 | pic: none | clash: D7 | D7 says the kit is drawn by the app's real code, not pictures. D21 puts it on a Page, which can only show pictures, retaken automatically.
+- D21 | 2026-11-18 | design-guidance#Q-1 | pic: none
   The kit is a YouCoded Page that updates itself. Should it be a new tab on the Work board, or its own page? He picked: A tab on the Work board (picked)
   Approved proposal: Either way: the page redraws from the newest code when opened, and its pictures, the kit's and the Screens tab's, are retaken automatically whenever a change to the app's look lands. Agents still copy the real code.
   Approved option text: A Design kit tab beside Screens. Each piece and example links straight to the screens that use it, in the same page.
@@ -178,7 +180,11 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: The stack shows "one design, many uses" at a glance.
   Approved option con: Surfaces behind are only hinted at until you click.
   Approved option con: Components are a tab away.
-## page-surface | The page: what opens when you press a template or a surface | planned
+- D7 | 2026-11-18 | design-guidance#U-7 | pic: none
+  The kit is drawn by the app's real code, so it can never drift from what the app looks like. Holds. (answered)
+  Approved change: The August screenshot gallery went out of date within weeks because it was pictures, not the real pieces.
+  Approved notice: Change a button in the app and the kit shows the new button automatically.
+## page-surface | What opens when you press a design on that page | planned
 - D24 | 2026-11-24 | design-guidance#K-2 | pic: pictures/kit-D1.png
   What should open when you click an example or piece? He picked: Same popup as Screens (picked)
   Approved proposal: Drawn inside the real Work board with its own styles. The screen pictures inside are a month old and the counts are made up; the real tab has live ones.
@@ -227,7 +233,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row f-flags: Kept as filters on the tab, gone from the popup.
   Approved row f-first: Marks screens that only appear during first-time setup.
   Approved row f-first: A short line under the job line, only on those screens.
-## later | Also approved: brand fixes, Pages, ideas for later | planned
+## later | Later: brand fixes, Pages, other ideas | planned
 - D38 | 2026-12-01 | design-guidance#R-1/b-chat-ui+b-safe-pages | pic: none
   What to borrow from shadcn, Storybook, Vercel and others → Own work later: rich cards and mini-apps in chat • Own work later: simple Pages from approved parts (ticked)
   Approved row b-chat-ui: MCP Apps lets a tool show a chart or form inside chat, and already works in Claude and ChatGPT.
@@ -248,4 +254,6 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option text: Fixed alongside the guide clean-up.
   Approved option pro: Done sooner.
   Approved option con: Mixes a visible app change into docs work.
+## approved-templates | Designs for you to approve | current
+## app-looks | Looks and small fixes in the app | current
 ## unsorted | Not filed yet | current

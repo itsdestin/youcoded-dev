@@ -11,6 +11,7 @@ import re
 import subprocess
 
 from . import helpers, mistakes
+from .choices import SHOWS
 from .boxes import diff_regions, image_size
 from .choices import fold_choices
 from .grows import STAGES, STAGE_NAMES, _steps, earlier_rounds, is_grows, real, step_info
@@ -125,8 +126,8 @@ def _screen_problems(spec):
             why = picture_problem(spec, where.split('/')[0], s.get('picture'))
             if why:
                 errs.append(f'{at}: {why}')
-            if s.get('shows') not in ('today', 'proposed', 'built'):
-                errs.append(f'{at}: shows is "today", "proposed" or "built"')
+            if s.get('shows') not in SHOWS:
+                errs.append(f'{at}: shows is "today", "proposed", "built" or "mistake"')
             if s.get('state') is not None and s['state'] not in STATES:
                 errs.append(f'{at}: state is one of {", ".join(STATES)}')
             lab = label_of(s)
