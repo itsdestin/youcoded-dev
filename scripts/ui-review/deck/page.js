@@ -410,10 +410,13 @@
       + (t.built ? `<div class="sline"><dt>${esc(r)} · built</dt><dd>${esc(t.built)}</dd></div>` : '')
       + (t.said ? `<div class="sline you"><dt>${esc(r)} · you</dt><dd>${esc(quoted(t.said))}</dd></div>` : '');
   }).join('') + `</dl>`;
+  const STORY_LABELS = { today: 'Before', problem: 'Where it came from', change: 'How it works now', affects: 'Also touches', pros: 'Good', cons: 'Bad' };
   const moreLines = c => {
     if (!c.more) return '';
     const parts = typeof c.more === 'string' ? { does: c.more } : c.more;
-    return `<dl class="morelines">` + ['does', 'returns', 'why'].filter(k => parts[k]).map(k => `<div class="mline"><dt>${MORE_LABELS[k]}</dt><dd>${esc(parts[k])}</dd></div>`).join('') + `</dl>`;
+    const draw = (keys, labels) => keys.filter(k => parts[k] && parts[k].length).map(k => `<div class="mline"><dt>${labels[k]}</dt><dd>${esc([].concat(parts[k]).join(' '))}</dd></div>`).join('');
+    const lines = draw(['does', 'returns', 'why'], MORE_LABELS), story = draw(Object.keys(STORY_LABELS), STORY_LABELS);
+    return (lines ? `<dl class="morelines">${lines}</dl>` : '') + (story ? `<details class="morestory"><summary>More</summary><dl class="morelines">${story}</dl></details>` : '');
   };
   // The (i) explainer (the app's AnchorTip: a small round (i), the words open beside it on hover or focus). Used where a
   // fold would fight a click: an option card (the whole card picks) and a design's headline.
