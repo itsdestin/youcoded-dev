@@ -12,9 +12,9 @@ Start: app `ddec97eaa`, Mesh core 43,989 source lines, server 2,586. No size tar
 ## Settled choices
 | Part | Choice | Why |
 |---|---|---|
-| Chats: protection against paired devices lying | Delete, after random run ids exist | He decided to trust paired devices; frames are already signed and checked |
+| Chats: protection against paired devices lying | Delete what only guards against a lying device; keep restored-backup handling | He decided to trust paired devices; frames are already signed and checked |
 | Who runs a chat (`control/decide.ts`, `combine*.ts`) | Keep | Already right for two presses while offline and first pairing. "Highest run wins" is wrong; do not build it |
-| Chat storage | Run ids only name storage: `{random id, writer, parent, from line, hash}`; a new run at each app start or rewrite. Shrinking the store further is a separate go/no-go after measuring | Removes restored-backup clashes and the 16-rewrite limit without re-proving everything |
+| Chat storage | Leave the store. No run per app start (changed 2026-12-26): each one copies the whole chat on every device (10.8 MB became 346 MB after 30 starts). Only a rewrite gets a random id, with no limit on how many | Compacting only appends, so rewrites are rare; restored-backup handling is about 100 lines and works |
 | Moving a chat | Simplify in place | Rebuilt Dec 22; 12 of 12 real moves |
 | Watching and typing | Leave | Works |
 | File transfer | Rebuild as one "ask for what I lack" pull | Three engines, four retry layers |
@@ -29,11 +29,11 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 0. **Decisions corrected** against raw answers; one list of what is true now.
 1. **Clear and split**, one builder. Delete unreachable and test-only code. Give each owner `start(link)`, `stop()`, `reset()`, then move code out of `service.ts` one owner per commit: projects, device set and pairing, chats with moves, thin top. Outside names unchanged. At the same time, away from `service.ts`: the delivery and server fixes (first three bugs below, and a line acknowledged though never saved, `link.ts:933`).
 2. **Three tracks at once**, one builder each, a fresh reviewer per step:
-   - Chats: run ids; then delete the distrust layer; one state per chat; drop timers. Measure, then decide on the store.
+   - Chats: random id per rewrite; delete the distrust layer; the start-up lock; then one state per chat and fewer timers.
    - Files: slow-transfer bug; one store per project; one pull for large files, live changes, first copy, side files. A new tip never cancels a pull in progress; a prepared bundle is kept until confirmed.
    - Devices: one saved group file; joiner follows its own note; one deliver.
    Also, from the step 1 review: a message handler that keeps failing stalls its chat group with only a log line (`link.ts`, retried for ever). Devices track: it must show, not stall quietly. Chats track: `START_OVER_QUIET_MS` and what only "start over" needed can go.
-   Chats track, after run ids: the chat store's lock guesses from process numbers whether its old holder died (`store/lock.ts`); in doubt the Mesh refuses to start after a crash, for ever, and says only `start-failed`. Use a lock the system releases by itself when the process dies, and delete the guessing. Check it on Windows, Mac and Android.
+   Chats track: the chat store's lock guesses from process numbers whether its old holder died (`store/lock.ts`); in doubt the Mesh refuses to start after a crash, for ever, and says only `start-failed`. Use a lock the system releases by itself when the process dies, and delete the guessing. Check it on Windows, Mac and Android.
    Two-computer rigs (`desktop/tests/mesh-rig`, `MESH_RIG=1`) pass 22 of 22; run them in every step's review. They do not cover files, moves, typing, same wifi, the super-host, or the server refusing an unlisted set.
    No edits to existing app files outside `main/mesh` in steps 1 and 2.
    State after step 1 (2026-12-25): split and delivery fixes joined and reviewed, app `session/64-mesh-sync-build`. Reach another part with `this.mesh.<projectOwner|deviceOwner|chatOwner>`; a test's stand-in goes on the owner that calls the method, or it is silently unused.
