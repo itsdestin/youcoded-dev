@@ -265,6 +265,8 @@ Not his decision, our default:
 ## What syncs (settings, tags, names)
 - Anything a person would expect to be the same on all their devices syncs, not only files and messages. **[his words]** "most things that a user would kinda intuitively assume sync across devices should be included in sync. this includes pages, status bar chip settings, quick chip settings, tags and such, etc. not JUST files and messages." (chat, 12-25) When unsure, it syncs; what stays per device needs a reason a person would agree with (this screen's size, this computer's hardware, sign-ins and keys).
 - Everything: chat names, tag names and colours, each chat's effort and permission setting, project names, notes, read/unread, deleted chats. The newer change wins. **[picked]** "yes to syncing everything" (chat, 12-18). Check it against the code with an independent reviewer.
+- The theme and look sync only when a single switch is on, off by default. **[his words]** "i think we should just have a single "sync theme across devices?" toggle that defaults to being off." (chat, 12-25)
+- An automation runs on one device each time, picked automatically from the devices that are on; nobody chooses a device. **[his words]** "effectively we need a system that kinda automatically determines which devices are online and picks a single device to run the automation each time" (chat, 12-25). His automations decks hold the rest.
 - Held back: archived chats, unsent drafts; list order stays as is. Same message.
 - Phones keep every chat in the first release. **[picked]** simplify#Q-4, 12-22
 - A phone syncs on mobile data too (specialists' work and big files wait as above). **[picked]** q12#Q-8
@@ -364,6 +366,7 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 
 | Where | Words | Source |
 |---|---|---|
+| Settings switch (off by default) | "Sync theme across devices?" (capital corrected) | chat, 12-25 |
 | Pairing window (both screens) | "Pair this device?" · "Pair **Device name**? It should show this number:" · "This will unify additional paired devices into a network consisting of:" · the list · no line under it | simplify#Q-13, Q-22, Q-64 |
 | Paired window | "New devices paired" · "This phone is now paired with:" (computer: "computer") · [Done] | simplify#Q-23 |
 | Add a device (capitals corrected from his) | "Open YouCoded, then Settings > Devices > Join. Scan or type the code below. Codes reset in 4m." No separate "or type this code" line | simplify#Q-62 |
