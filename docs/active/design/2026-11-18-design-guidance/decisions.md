@@ -311,46 +311,37 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row menu: The current choice gets a grey background in every small menu that has one.
   Approved row enter: When you reach Install or the star with the keyboard and press Enter: It installs or adds the star. Today it opens the card’s details instead.
   Approved row enter: Enter does what the button says. Clicking with a mouse stays the same.
-## unsorted | Not filed yet | current
+## design-corrections | What he corrected on the designs | current
 - D54 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-c.png
   Notice and error box: Approve. (also: pictures/tpl-notice-p.png, pictures/tpl-notice-cd.png, pictures/tpl-notice-x.png) (answered)
   Approved change: Agents copy this to tell someone about news, a warning or a problem, with the buttons inside the box.
   Approved notice: New notices will look like the ones in Backup & sync, Performance and failed Marketplace installs.
-  For the part: approved-templates
 - D55 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
   An area he marked on the picture (2.8% from the left, 33.4% down) for: Notice and error box: “Phone”
   > i hate this. i absolutely despise when we have taller cards like this, then wrap the text early and like vertically center the button in the card. these buttons should always be bottom or top aligned
-  For the part: approved-templates
 - D56 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
   An area he marked on the picture (10.2% from the left, 68.5% down) for: Notice and error box: “Phone”
   > and kinda like seen further down, i'm wondering if this should be a full-width button? i think i want to explore a few more ways of styling these on different screens and with different text lengths, box sizes, etc to improve cleanliness and reduce dead space
-  For the part: approved-templates
 - D58 | 2026-12-26 | design-guidance#T-empty | pic: pictures/tpl-first-c.png
   Empty, loading and full-screen error: Something else. (also: pictures/tpl-first-p.png, pictures/tpl-pick-c.png, pictures/tpl-loading-p.png, pictures/tpl-screenerr-c.png, pictures/tpl-screenerr-p.png, pictures/tpl-screenerr-x.png)
   > a few issues here. i think the "loading" text/spinner, empty state notice, and errors and such, on phone should always be centered in the window, instead of sitting at the top.
-  For the part: approved-templates
 - D61 | 2026-12-26 | design-guidance#T-form | pic: pictures/tpl-form-c.png
   Form controls: Something else. (also: pictures/tpl-form-p.png)
   > i feel like in this case, the "may already taken" error should be more clearly attached to the text box?? but idk. i also feel like we have a few different variants of these form-style controls throughout the app, and i'd like to maybe see them side-by-side so i can try to unify or make them more consistent. 
-  For the part: approved-templates
 - D62 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
   Menus and pick lists: Something else. (also: pictures/tpl-dropdown-c.png, pictures/tpl-menu-p.png, pictures/tpl-dropdown-p.png, pictures/tpl-picker-c.png, pictures/tpl-picker-p.png, pictures/tpl-menu-x.png)
   > for "search and add", i feel like this is another instance where we have a few different unique variants throughout the app.
-  For the part: approved-templates
 - D63 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
   An area he marked on the picture (20% from the left, 28.5% down) for: Menus and pick lists: “Small menu, computer”
   > this is realllly bad. we always need to make sure the hover/select containers for options inside a thing have corner rounding that matches the outer container.
-  For the part: approved-templates
 - D65 | 2026-12-26 | design-guidance#T-chips | pic: pictures/tpl-chips-c.png
   Chips, pills and tags: Something else. (also: pictures/tpl-chips-p.png, pictures/tpl-chips-x.png)
   > no. this is terrible. like actually actively the opposite of many decisions i've made. the "sync" or whatever chips should ALWAYS be at the top right (fully right-aligned inside the card) unless i explicitly approve/request otherwise. i also think there are way too many different stlyes of tag/chip on this single card and it looks really janky
-  For the part: approved-templates
 - D66 | 2026-12-26 | design-guidance#T-panels | pic: pictures/tpl-panel-c.png
   Side panel and full screen: Approve. (also: pictures/tpl-panel-p.png, pictures/tpl-full-c.png, pictures/tpl-full-p.png, pictures/tpl-chip-c.png, pictures/tpl-chip-p.png, pictures/tpl-panel-x.png)
   > improve centering on phone
   Approved change: Agents copy these to choose where something opens. The top bar opens a side panel or a full screen. Popups open only from Settings or a status chip.
   Approved notice: New features will open like Games and Session files at the side, or Your library and Projects in full screen.
-  For the part: approved-templates
 - D68 | 2026-12-26 | design-guidance#A-notice | pic: pictures/tpl-b-full-p.png
   On a phone, where should a notice’s only button go? He picked: Full width under the text
   > its hard tho cuz on very wide banner style errors, it sometimes makes more sense to put the button on the right? but most narrow errors look better with it below. and i hate when text wraps to make room for a poorly positioned button, it leave a bunch of dead space. like i feel as tho the error box, text, and button should all be a little more dynamic and aware of eachother
@@ -359,12 +350,10 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: The text gets the whole width.
   Approved option con: A very short notice gets taller.
   Approved option con: It changes the notice you approved, which has its button at the right. Computers keep that.
-  For the part: app-looks
 - D69 | 2026-12-26 | design-guidance#A-empty | pic: none
   What should a list show when it has nothing in it? Something else.
   > idk. i think i'd need to see more examples. idk if i love either of these, there might be a cleaner middleground somewhere.
-  For the part: app-looks
 - D72 | 2026-12-26 | design-guidance#A-banner | pic: none
   Should View details on the Marketplace banner move to the bottom right? Something else.
   > idk if i like either of these. neither feels quite as clean as i'd like
-  For the part: app-looks
+## unsorted | Not filed yet | current
