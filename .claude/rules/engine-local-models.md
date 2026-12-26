@@ -55,6 +55,5 @@ verify:
 - Faster builds: CUDA on Windows/NVIDIA, ROCm on Windows and Linux/AMD; gfx target checked on Linux only. `rocm-prereqs.ts` picks the button, not whether to offer.
 - Added folders are read from an in-memory index only `refreshFolders()` fills; polls and preset writes never touch a drive. A path with `#`, `;`, CR, LF, NUL or padding is never written, and no download targets a leftover mount point.
 - `load-failure.ts` alone decides retries (only "engine busy", twice); SDK retries are off for `local-engine`.
-- Context, sleep and chunk size apply with `?reload=1`; other engine-wide settings respawn and must null `supervisorBinary`.
-- **A save first dry-runs on the binary** (`checkFlagsAgainstBinary`), which misses bad preset VALUES: the app checks ranges (`REPLY_LIMITS`).
+- Context, sleep and chunk apply with `?reload=1`; other switches respawn and null `supervisorBinary`.
 - The router rescans only on `GET /models?reload=1`: a WRITE, never a poll. `listModels()` is listing only; serving goes through `ensureServable` (fail open) and `refreshModels()` after download or delete. A cancelled download keeps its `.partial`.
