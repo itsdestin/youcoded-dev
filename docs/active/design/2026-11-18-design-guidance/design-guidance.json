@@ -1822,14 +1822,14 @@
       "today": "Notices are tinted boxes: grey for news, orange for a warning, red for an error. “Details” is a wide row inside the box.",
       "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
       "problem": "You asked to see more ways to style them, with less dead space. The Details row makes a short error tall.",
-      "proposal": "Make Details a normal button beside Try again, and make the first sentence darker so it reads first. All three looks already follow your button rules.",
+      "proposal": "Make Details a normal button beside Try again, and make the first sentence stand out more so it reads first. All three looks already follow your button rules.",
       "options": [
         {
           "id": "details-button",
           "label": "Details as a button",
           "pros": [
             "The shortest error box, with the least dead space.",
-            "You see what happened first, because the first sentence is darker."
+            "You see what happened first, because the first sentence stands out more."
           ],
           "cons": [
             "Two buttons sit side by side on an error, where there was one.",
