@@ -54,6 +54,7 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - A full disk shows nothing on either device; syncing resumes when space is freed.
 - "Devices couldn't start" offers only Report bug and Diagnose; restarting the app is the only way back. Add Try again?
 - A chat copy whose newest messages are only on a device that is off can be resumed; nothing on screen says the end is missing. What should it say?
+- A computer was off and wrote replies, the chat was continued on another one, and that one was then removed: the "Continue here" popup does not say the replies are kept as a second version (the ordinary popup does). Same sentence there?
 - New words needed: a chat that stopped syncing after 16 rewrites; an old chat file that cannot be read; a chat copy stopped by a full disk ("Not enough room" exists, but only for moving).
 
 ## Bugs that must be gone (code paths confirmed by a second reader)
