@@ -143,3 +143,12 @@ More for the After build deck:
 
 **To prove in a dev copy:** reading Claude Code's limit line and pressing Esc, what it writes when the connection drops, a real cut-off chat, answering a saved question, the phone path.
 **For step 4:** stopped cards take the chat's job. **For step 5:** a page never gets `stop.detail`.
+
+Step 5 is built (catch-up card, `inbox:here`, the `inbox` page connection). More for the After build deck:
+- The catch-up card has no time estimate, no job sentence and no "Nothing went wrong": the app cannot know them. It reads "First: <question>" with Start, and has an added ✕. "Finished" lists only finished chats he has not read.
+- It shows even when nothing is waiting, and stays until started or closed. Moving the mouse does not count as being here; keys, clicks, taps and scrolling do.
+- A page sees questions as written (keys hidden), and fixed phrases for permissions, plans and stops. Snoozed and working chats are left out. It must ask again for news, and cannot also have the whole internet.
+- Cancel on stopped cards is still an outline button: the shared parts have no filled secondary.
+- Phone: `inbox:here` and a page's read are open to a paired phone (needs his sign-off).
+
+**Open:** clicks inside a page or the Browser panel may not count as being here. The page-builder skill (`wecoded-marketplace`) does not know the connection.
