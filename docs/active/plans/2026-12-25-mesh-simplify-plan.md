@@ -46,3 +46,10 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - A chat stops syncing silently after 16 rewrites.
 - Native Stop pressed in the start-up gap is lost.
 - A missing large file can vanish from the list.
+
+## Facts for step 4 (from the polish session, 2026-12-25)
+- Polish is app `2bb0522d3`, workspace `6e2517e87` (test rebuild and phone browser in; Local Engine Settings not yet).
+- "Initializing session" page is already gone there (PR 905): reuse `useStartupNotice`, `useStaysTrue`, `past-chat-reader.ts`, `App.tsx` holdPick (the Mesh's own `holdPick` means something else: rename it). Welcome back removal is ours to build.
+- Phones may use most `browser:*` channels; new pushes go in `PLAIN_PUSHES` in `remote-shim.ts`. `ipc-channels.test.ts` and `remote-shim-refusals.test.ts` are replaced by bridge-surface, bridge-arguments, channel-table-rules, phone-open-set, remote-browser-refusals.
+- The per-reply Copy button was removed on his request: don't bring it back.
+- Build here too: move divider and the assistant's note, read/unread sync, red dots on other devices' rows, error-ended replies not counted as finished.
