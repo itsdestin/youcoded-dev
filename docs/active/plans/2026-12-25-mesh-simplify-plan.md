@@ -17,7 +17,7 @@ Start: app `ddec97eaa`, Mesh core 43,989 source lines, server 2,586. No size tar
 | Chat storage | Leave the store. No run per app start (changed 2026-12-26): each one copies the whole chat on every device (10.8 MB became 346 MB after 30 starts). Only a rewrite gets a random id, with no limit on how many | Compacting only appends, so rewrites are rare; restored-backup handling is about 100 lines and works |
 | Moving a chat | Simplify in place | Rebuilt Dec 22; 12 of 12 real moves |
 | Watching and typing | Leave | Works |
-| File transfer | Changed 2026-12-26 after review: the first-copy pull also carries live changes, one prepared copy per asker; the push code goes. Large files, side files and the person's own .git keep their transfer | A new single engine would bring back restarts on slow links |
+| File transfer | Keep the engines as they are, fixed (decided 2026-12-26, after two designs were measured) | A single pull removes about 550 lines, adds a few hundred and two new saved details, and re-proves a path that now finishes on slow links |
 | Project history | One hidden store, not two; keep git and the merge code | Merge is proven |
 | Device list, keys, encryption | Leave as is | Security-reviewed |
 | Joining groups, saved device state, delivery | Simplify | Joiner and its other devices take different paths |
@@ -30,7 +30,7 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 1. **Clear and split**, one builder. Delete unreachable and test-only code. Give each owner `start(link)`, `stop()`, `reset()`, then move code out of `service.ts` one owner per commit: projects, device set and pairing, chats with moves, thin top. Outside names unchanged. At the same time, away from `service.ts`: the delivery and server fixes (first three bugs below, and a line acknowledged though never saved, `link.ts:933`).
 2. **Three tracks at once**, one builder each, a fresh reviewer per step:
    - Chats: random id per rewrite; delete the distrust layer; the start-up lock; then one state per chat and fewer timers.
-   - Files: slow-transfer bug; one store per project; one pull for large files, live changes, first copy, side files. A new tip never cancels a pull in progress; a prepared bundle is kept until confirmed.
+   - Files: slow-transfer bug; one store per project; repairs that keep deletions deleted; then remove timers and states already covered by the regular round. No new transfer engine.
    - Devices: one saved group file; joiner follows its own note; one deliver.
    Also, from the step 1 review: a message handler that keeps failing stalls its chat group with only a log line (`link.ts`, retried for ever). Devices track: it must show, not stall quietly. Chats track: `START_OVER_QUIET_MS` and what only "start over" needed can go.
    Chats track: the chat store's lock guesses from process numbers whether its old holder died (`store/lock.ts`); in doubt the Mesh refuses to start after a crash, for ever, and says only `start-failed`. Use a lock the system releases by itself when the process dies, and delete the guessing. Check it on Windows, Mac and Android.
