@@ -15,8 +15,8 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Files, browsing the computer, Git, wallpapers, friends, integrations, bug reports and reopening closed chats landed in youcoded#889 (Windows test fix #891). Office editing from a phone, the phone file screen, and press-and-hold selection are merged into session/polish-campaign (youcoded#893, a7a6800fb), not yet in the main app
-Next: The assistant's browser from a phone, then voice (needs #115). When polish reaches the main app: bring the Office add-on's session/112-office-on-phone branch (released as v0.1.48) into its main before the next add-on release, and archive the file-screen drawings on the workspace branch of the same name
+Done: Assistant's browser from a phone built on session/112-browser-on-phone (draft PR youcoded#906), not merged; Office from a phone is in the polish branch
+Next: Destin tries the browser on a phone
 Blocked: Nothing. Real-device pass still owed: PowerPoint on an iPhone (can freeze on simulated iPhones, older than this work), Office in the installed Android app, signed-in friends, installing an integration, sending a bug report. Known limits: a file deleted or renamed on the computer while a phone has it open cannot be saved from the phone; Discard after 30 s offline may offer the changes again
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
