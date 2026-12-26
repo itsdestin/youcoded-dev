@@ -1487,6 +1487,8 @@
       // WHY approved_before too (Destin, 2026-12-13: "i shouldnt be wasting time re-confirming things i already confirmed"): an after-build row identical
       // to a before-build row he ticked carries that tick, like an unchanged row of a reopened list.
       const d = diffOf(st); if (!tickable(st) || !((d && d.kind === 'calls') || st.calls.some(c => c.approved_before))) continue;
+      // An answered topic he has not reopened takes no ticks: pruneStale() drops them from the next save, which the server then refuses as lost answers.
+      if (st.grow && st.grow.answered && !(state.reopened || {})[st.id]) continue;
       const done = (state.carried || {})[st.id] || [], todo = st.calls.filter(c => (c.approved_before || (d && d.kind === 'calls' && (d.rows[c.id] || {}).carried)) && !done.includes(c.id));
       if (!todo.length) continue;
       const a = { ...(state.answers[st.id] || {}) }; a.ok = { ...(a.ok || {}) };

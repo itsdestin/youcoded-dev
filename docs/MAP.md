@@ -127,7 +127,7 @@ Four files are too big to read whole, so search them by symbol: `youcoded/deskto
 | greyed model rows and why | `youcoded/desktop/src/renderer/components/model/availability.ts` |
 | themes screen; Appearance layout choices | `youcoded/desktop/src/renderer/components/ThemeScreen.tsx`, `youcoded/desktop/src/renderer/themes/look-overrides.ts`, `youcoded/desktop/src/renderer/components/appearance/LookSettings.tsx`, `youcoded/desktop/src/renderer/state/theme-context.tsx`, `youcoded/desktop/src/main/ipc/appearance.ts` |
 | model picker | `youcoded/desktop/src/renderer/components/model/ModelPicker.tsx` |
-| local models screen and engine card | `youcoded/desktop/src/renderer/components/LocalModelsSection.tsx`, `youcoded/desktop/src/renderer/components/LocalModelBrowser.tsx`, `youcoded/desktop/src/renderer/components/LocalModelRow.tsx`, `youcoded/desktop/src/renderer/components/EngineCard.tsx` |
+| local models screen and engine card | `youcoded/desktop/src/renderer/components/LocalModelsSection.tsx`, `youcoded/desktop/src/renderer/components/LocalModelBrowser.tsx`, `youcoded/desktop/src/renderer/components/LocalModelRow.tsx`, `youcoded/desktop/src/renderer/components/EngineCard.tsx`, `youcoded/desktop/src/renderer/components/EngineSettingsDialog.tsx`, `youcoded/desktop/src/renderer/components/LocalModelSettingsDialog.tsx`, `youcoded/desktop/src/renderer/components/local-settings/parts.tsx` |
 | file/artifact panel | `youcoded/desktop/src/renderer/components/artifact-views/ActiveArtifactView.tsx` |
 | projects page and context editor | `youcoded/desktop/src/renderer/components/project-view/` |
 | marketplace screen | `youcoded/desktop/src/renderer/components/marketplace/` |

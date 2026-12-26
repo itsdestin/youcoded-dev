@@ -1746,3 +1746,11 @@ recurred — the repetition is the data.
 - I started a 37 GB download without asking → applied: lab `CLAUDE.md`, ask before any large download.
 - I quoted a speed gain from disturbed samples (17%, really 6%) → applied: six alternating pairs and medians, corrected in chat.
 - deleted/merged: the submission list kept in the #338 handoff; it now points to the lab's one list.
+
+## 2026-12-26 — local engine and model settings, built and merged (session/388-local-engine-settings: youcoded#902)
+- The done gate failed only after Destin submitted: my check-result rows had no `from`, so he had to submit twice → card: #395 (build should run the gate's row checks).
+- The second deck, with every topic already answered, could not save or submit: the page re-ticked rows on answered topics and the server refused the next save as lost answers. I first blamed his browser tab → applied: `scripts/ui-review/deck/page.js`; pinning test on #395.  [two wasted turns of his]
+- The deck's page tests hung for 4 h 41 min and I waited on the notice instead of checking → card: #395 (time limit). Check a background run that is past twice its usual time.
+- `verify.sh --final` took four runs: Escape now asks before closing (screen checker did not know) → applied: `escapeAsks` in `scripts/shoot/shoot.mjs`; an unfaded scroll box I added after the last working `verify.sh`; a timing-dependent new test that failed only on GitHub → applied: both fixed. Run the working checks after the LAST commit, before the final run.  [about 1 h]
+- Destin on wording: "its fine" as built, no wording pass → recorded: card #388.
+- deleted/merged: `LocalSettingsDraft.tsx` and the engine card's old Advanced fold.

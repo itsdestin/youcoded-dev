@@ -1,0 +1,136 @@
+{
+ "deck": "local-engine-settings",
+ "started": "2026-12-25T07:29:38.554Z",
+ "submitted": "2026-12-25T07:39:58Z",
+ "cur": 2,
+ "answers": {
+  "S-1": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "S-2": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "S-3": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "S-4": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "S-5": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "S-6": {
+   "v": "yes",
+   "t": 1798183821221,
+   "seconds": 6,
+   "theme": "youcoded"
+  },
+  "T-1": {
+   "v": "skip",
+   "seconds": 6,
+   "theme": "youcoded",
+   "t": 1798183821221
+  },
+  "L-1": {
+   "ok": {
+    "ctx": true,
+    "sleep": true,
+    "guess": true,
+    "guess-n": true,
+    "compress": true,
+    "compress-v": true,
+    "layers": true,
+    "moe": true,
+    "chunk": true,
+    "flash": true,
+    "parallel": true,
+    "cache": true,
+    "device": true,
+    "temp": true,
+    "max-reply": true,
+    "thinking": true
+   },
+   "t": 1798184093967,
+   "changes": {
+    "threads": "we should also figure out how this default is picked and ensure we're always choosing the best default settings for each device",
+    "samplers": "and we should ensure either we or llama.cpp are pciking the best possible defaults for each device"
+   },
+   "v": "other",
+   "seconds": 273,
+   "theme": "youcoded"
+  },
+  "Q-1": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798184397101,
+   "seconds": 61,
+   "theme": "youcoded"
+  },
+  "Q-2": {
+   "v": "other",
+   "t": 1798184397101,
+   "note": "and maybe we add a follow-up card for a more robust benchmarking/experimentation environment inside youcoded, possible as a page",
+   "seconds": 61,
+   "theme": "youcoded"
+  },
+  "Q-3": {
+   "v": "pick",
+   "pick": "later",
+   "t": 1798184397101,
+   "note": "just smart defaults that most users, developers, hobbyists, etc would find acceptable and well-considered",
+   "seconds": 61,
+   "theme": "youcoded"
+  },
+  "Q-4": {
+   "v": "pick",
+   "pick": "allow",
+   "t": 1798184397101,
+   "seconds": 61,
+   "theme": "youcoded"
+  },
+  "Q-5": {
+   "v": "wrote",
+   "text": "not specifically.",
+   "t": 1798184397101,
+   "seconds": 61,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T01:53:59Z",
+  "branch": "session/388-local-engine-settings",
+  "commit": "6e58fc44ab18c4ac8f1f9f8538585c4ea77647c0",
+  "spec_sha256": "46096d935617b7c9be9f313fbe4b9e907a4af402126401f2707326e2ff61e957",
+  "spec_dirty": false,
+  "ids": [
+   "T-1",
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "L-1",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5"
+  ]
+ }
+}

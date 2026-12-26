@@ -1,0 +1,90 @@
+{
+ "deck": "local-engine-settings",
+ "started": "2026-12-25T07:53:00.632Z",
+ "submitted": "2026-12-25T09:09:33Z",
+ "cur": 3,
+ "answers": {
+  "D-1": {
+   "v": "pick",
+   "pick": "window",
+   "t": 1798189577736,
+   "seconds": 151,
+   "theme": "youcoded"
+  },
+  "D-2": {
+   "v": "pick",
+   "seconds": 100,
+   "theme": "youcoded",
+   "t": 1798189621556,
+   "pick": "groups"
+  },
+  "D-3": {
+   "v": "pick",
+   "pick": "dot",
+   "t": 1798189732041,
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "D-4": {
+   "v": "pick",
+   "pick": "bar",
+   "t": 1798189732041,
+   "note": "we can improve the visual styling of this tho. feels inconsistent and poorly designed",
+   "seconds": 55,
+   "theme": "youcoded"
+  },
+  "L-2": {
+   "ok": {
+    "d-ctx": true,
+    "d-threads": true,
+    "d-replies": true,
+    "d-guess": true,
+    "d-rest": true
+   },
+   "t": 1798189772705,
+   "v": "yes",
+   "seconds": 21,
+   "theme": "youcoded"
+  },
+  "L-3": {
+   "ok": {
+    "s-phone": true,
+    "s-failed": true,
+    "s-inherit": true,
+    "s-speed": true
+   },
+   "t": 1798189772705,
+   "v": "yes",
+   "seconds": 21,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T07:48:45Z",
+  "branch": "session/388-local-engine-settings",
+  "commit": "41fd260afaedc3b1e8fa64abc1687796d9c3b954",
+  "spec_sha256": "d252a33b52e3064a238cafbc535fb03973538d9c055bc77fec47b3fed31c5ae1",
+  "spec_dirty": false,
+  "ids": [
+   "T-1",
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "L-1",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "L-2",
+   "L-3"
+  ]
+ }
+}

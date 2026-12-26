@@ -1,0 +1,72 @@
+{
+ "deck": "local-engine-settings",
+ "started": "2026-12-25T12:50:07.330Z",
+ "submitted": null,
+ "cur": 0,
+ "answers": {
+  "Z-1": {
+   "ok": {
+    "z-notice": true,
+    "z-checked": true
+   },
+   "t": 1798203007352
+  },
+  "Z-5": {
+   "ok": {
+    "v-close": true
+   },
+   "t": 1798203007352
+  }
+ },
+ "built": {
+  "at": "2026-12-25T12:50:06Z",
+  "branch": "session/388-local-engine-settings",
+  "commit": "3a74c88bfa60fe2f383dd3aa5433112012ad06ad",
+  "spec_sha256": "5cd2d768876ddf0b05c8eacd7c0d8b363a267741a6a76493bf1f13a285320bf3",
+  "spec_dirty": true,
+  "ids": [
+   "T-1",
+   "S-1",
+   "S-2",
+   "S-3",
+   "S-4",
+   "S-5",
+   "S-6",
+   "L-1",
+   "Q-1",
+   "Q-2",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "D-1",
+   "D-2",
+   "D-3",
+   "D-4",
+   "L-2",
+   "L-3",
+   "W-1",
+   "W-2",
+   "W-3",
+   "W-4",
+   "W-5",
+   "W-6",
+   "Z-1",
+   "Z-2",
+   "Z-3",
+   "Z-4",
+   "Z-5",
+   "Z-6",
+   "Z-7",
+   "Z-8"
+  ]
+ },
+ "carried": {
+  "Z-1": [
+   "z-notice",
+   "z-checked"
+  ],
+  "Z-5": [
+   "v-close"
+  ]
+ }
+}
