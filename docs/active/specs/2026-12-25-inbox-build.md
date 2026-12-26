@@ -120,7 +120,7 @@ Step 2 is built (page, cards, pin, dots, amber chats). More for the After build 
 - A delete permission is titled by what is deleted ("Delete ~/Pictures/Duplicates?"), not by a written sentence as drawn.
 - Finished cards are titled by the assistant's note or the chat's name, and the button says "Open the chat".
 - Working rows say "Running a command" or "Changing a file".
-- No Skip on a question card, so a saved question can only be answered, snoozed or opened.
+- A saved question has the chat card's Skip (✕, top right). It drops the question for good, with no undo, and could be taken for "close this card". A live question has none.
 - Enter does not answer a permission in the Inbox (in a chat it means Yes). Arrow keys move through the open question's choices.
 - "N need you" counts finished chats; the dot does not. Unpinned, the dot shows only in the page list.
 - Undrawn wording: already answered, closed, failed, the amber card, saved cards, "Back tomorrow at …".
@@ -152,3 +152,11 @@ Step 5 is built (catch-up card, `inbox:here`, the `inbox` page connection). More
 - Phone: `inbox:here` and a page's read are open to a paired phone (needs his sign-off).
 
 **Open:** clicks inside a page or the Browser panel may not count as being here. The page-builder skill (`wecoded-marketplace`) does not know the connection.
+
+Code review: 12 of 13 findings fixed, F10 not real (each computer has its own pins file). More for the After build deck:
+- A saved permission card has no Skip: it goes when the chat is closed or gets a message.
+- A card that just appeared or moved ignores clicks for half a second.
+- Send on a saved question waits up to 8 seconds, until the message shows in the chat.
+- After Cancel, a chat never carries on by itself until he messages it, turns the wait back on, or a reply finishes.
+
+**Also to prove in a dev copy:** Claude Code records the typed answer word for word (else Send reports a failure that was not one), and a slow reopen from a phone (30-second limit there).

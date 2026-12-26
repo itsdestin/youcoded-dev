@@ -41,3 +41,4 @@ Reviewed: `youcoded` `session/workflow-review`, diff `5c6771514..8e0d8bf3b` (HEA
 
 ## Decision
 F1 to F13: accepted. F1: the approved promise wins, so questions and snoozes stay whichever way the window is closed; only closing a chat itself removes its card. F4: a saved question gets the same Skip as the chat's own card, listed for the owner on the After build pages.
+Fixed in `8e0d8bf3b..2c23ede98`, all but F10, which is not real: pins are stored per device.
