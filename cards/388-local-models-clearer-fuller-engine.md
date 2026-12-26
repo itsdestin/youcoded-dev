@@ -1,7 +1,7 @@
 ---
 id: 388
 title: Local models: clearer, fuller engine and model settings without typing raw flags
-stage: planning
+stage: merged
 tags: local-models, settings/local-models, desktop, user-interface, feature
 related: 262, 338, 345, 177, 344
 vision: chat.converse.local
