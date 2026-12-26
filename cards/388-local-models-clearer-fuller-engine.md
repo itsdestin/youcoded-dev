@@ -11,8 +11,8 @@ why: Destin, 2026-12-24: a much cleaner, more complete UI for the local engine a
 work: session/388-local-engine-settings
 ---
 Progress
-Done: Understanding round answered (all six hold; keep flags box; Test speed button; no presets, smart defaults; phone may manage a computer). Rough layouts built and photographed
-Next: Destin picks layouts on the Design pages
+Done: Built and merged (youcoded#902). Destin went through After build changing nothing; wording is fine as built, no wording pass. Phone access to the four new calls approved on the deck.
+Next: Testing space is #391. Not tested on a real model: guess-ahead distance, expert layers; and a real phone.
 Blocked: nothing.
 
 Chats
