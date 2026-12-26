@@ -15,8 +15,8 @@ vision: sync.follow.remote, everywhere.platforms.web
 work: session/112-remote-parity, session/112-settings-folder-check, session/112-office-on-phone
 ---
 Progress
-Done: Assistant's browser from a phone built on session/112-browser-on-phone (draft PR youcoded#906), not merged; Office from a phone is in the polish branch
-Next: Destin tries the browser on a phone
+Done: Assistant's browser from a phone finished, reviewed twice, full check passed (draft PR youcoded#906), not merged
+Next: Destin tries it on a phone, then decides on merging into the polish branch
 Blocked: Nothing. Real-device pass still owed: PowerPoint on an iPhone (can freeze on simulated iPhones, older than this work), Office in the installed Android app, signed-in friends, installing an integration, sending a bug report. Known limits: a file deleted or renamed on the computer while a phone has it open cannot be saved from the phone; Discard after 30 s offline may offer the changes again
 
 See also #1: 112's remaining item (a), Android joining the shared phone protocol, is phases A2 to A4 of the Android rebuild in 1.
