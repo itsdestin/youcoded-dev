@@ -195,6 +195,7 @@ Not his decision, our default:
 - (Deleting a second version is in the first release: see Versions.)
 
 ## Projects and files
+- Files that change how the assistant behaves (a project's CLAUDE.md, assistant or editor settings) sync like any other file; nothing is held for approval. **[his words]** "yes they should sync" (chat, 12-25). The held-files line approved 12-12 is dropped. Secrets, keys and a device's own private settings file stay behind.
 **Turning sync on**
 - A project is listed everywhere and downloads to a device only when you turn sync on there. **[picked]** q9#Q-2, 11-12
 - This is the normal project sync, ongoing, history (git) included, not a one-time copy. **[his words]** "this should literally be the same as enabling the existing sycn feature for a project." project-copy#E-9; project-copy-2#S-6
@@ -262,6 +263,7 @@ Not his decision, our default:
 - Say "specialists", not "helpers" or "sub-agents". **[his words]** "i prefer specialists i think" (chat, 12-25)
 
 ## What syncs (settings, tags, names)
+- Anything a person would expect to be the same on all their devices syncs, not only files and messages. **[his words]** "most things that a user would kinda intuitively assume sync across devices should be included in sync. this includes pages, status bar chip settings, quick chip settings, tags and such, etc. not JUST files and messages." (chat, 12-25) When unsure, it syncs; what stays per device needs a reason a person would agree with (this screen's size, this computer's hardware, sign-ins and keys).
 - Everything: chat names, tag names and colours, each chat's effort and permission setting, project names, notes, read/unread, deleted chats. The newer change wins. **[picked]** "yes to syncing everything" (chat, 12-18). Check it against the code with an independent reviewer.
 - Held back: archived chats, unsent drafts; list order stays as is. Same message.
 - Phones keep every chat in the first release. **[picked]** simplify#Q-4, 12-22
@@ -345,7 +347,7 @@ Not his decision, our default:
 
 ## Open
 1. "Enable cloud caching?": keep the question mark? He typed it (simplify#Q-15, Q-25), ticked a row turning it into a statement (agent-workflow#L-decide, 12-25), later that day said of other toggles "i like the question for some of these toggles". The app has the "?". Leave it until he answers.
-2. Files that can run things (assistant/editor settings): hold them for approval, or sync like any file? Asked twice (project-copy-3#Q-7, q15#F-1), answered "what are you talking about?" and "what?". Held-files line approved 12-12; nothing in the engine holds a file today; his ticked "not synced" list (simplify#L-22) does not name them.
+2. (Settled 12-25: files that change how the assistant behaves sync like any other file. See Projects and files.)
 3. Getting a missing synced folder back (simplify#Q-78, unanswered). He asked "is sync still technically enabled in this case?" (Q-76): it is, and nothing is deleted on the other device. "Enable sync" is the wrong button there.
 4. That project's page: redraw. "i think we can clean this up a bit" simplify#L-28.
 5. Many files Windows can't name: redraw; "this is kinda terrible ui/ux" simplify#L-29 (Q-79 unanswered).

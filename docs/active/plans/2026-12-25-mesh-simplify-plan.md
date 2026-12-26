@@ -53,3 +53,4 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - Phones may use most `browser:*` channels; new pushes go in `PLAIN_PUSHES` in `remote-shim.ts`. `ipc-channels.test.ts` and `remote-shim-refusals.test.ts` are replaced by bridge-surface, bridge-arguments, channel-table-rules, phone-open-set, remote-browser-refusals.
 - The per-reply Copy button was removed on his request: don't bring it back.
 - Build here too: move divider and the assistant's note, read/unread sync, red dots on other devices' rows, error-ended replies not counted as finished.
+- Everyday settings sync (his words, DECISIONS "What syncs"): one `SYNCED_PREFS` table and one hook, rows from section B of `../reviews/2026-12-25-mesh-simpler-design/what-should-sync.md` (not comments outside projects). Never send an untouched default; an item missing on this device is hidden, not deleted. Section D items wait for his answer. An automation must never run on two devices.
