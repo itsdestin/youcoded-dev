@@ -17,7 +17,7 @@ Start: app `ddec97eaa`, Mesh core 43,989 source lines, server 2,586. No size tar
 | Chat storage | Leave the store. No run per app start (changed 2026-12-26): each one copies the whole chat on every device (10.8 MB became 346 MB after 30 starts). Only a rewrite gets a random id, with no limit on how many | Compacting only appends, so rewrites are rare; restored-backup handling is about 100 lines and works |
 | Moving a chat | Simplify in place | Rebuilt Dec 22; 12 of 12 real moves |
 | Watching and typing | Leave | Works |
-| File transfer | Rebuild as one "ask for what I lack" pull | Three engines, four retry layers |
+| File transfer | Changed 2026-12-26 after review: the first-copy pull also carries live changes, one prepared copy per asker; the push code goes. Large files, side files and the person's own .git keep their transfer | A new single engine would bring back restarts on slow links |
 | Project history | One hidden store, not two; keep git and the merge code | Merge is proven |
 | Device list, keys, encryption | Leave as is | Security-reviewed |
 | Joining groups, saved device state, delivery | Simplify | Joiner and its other devices take different paths |
@@ -41,6 +41,12 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 3. **Prove it.** Random-move and two-device simulators clean, then the two real computers with the lists in the reviews.
 4. **Join polish** on a new branch from polish, on Destin's word: Mesh files as they are, wiring rewritten (one forwarding rule, one tab-replaced event, one pushed state), Welcome back removed, tests in the new style (#903 is in polish at 6a9775ed9).
 5. **Finish.** Real phone, Windows, Mac, Antigravity move; security review (Claude and Gemini); full final check; one walkthrough with him; server on, then release, each on his word.
+
+## For Destin, with drawings, before or at the walkthrough
+- A large file no device has any more says "Waiting" for ever, with no button. Only a device that has the file can remove it. What should it say and offer?
+- A message that keeps failing shows in the existing "Something went wrong" box on Devices.
+- A chat that reached 16 rewrites says so (existing words if any fit).
+- A full disk shows nothing on either device; syncing resumes when space is freed.
 
 ## Bugs that must be gone (code paths confirmed by a second reader)
 - New sets are never registered with the public server, so it would refuse them.
