@@ -159,6 +159,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: Uses the page you already open every day.
   Approved option con: The Work board gets one more tab.
   Approved option con: Only on your devices, like the Work board; not something other users get.
+  Unsettled: D7 says the kit is drawn by the app's real code, not pictures. D21 puts it on a Page, which can only show pictures, retaken automatically. Ask before the page is built.
 - D22 | 2026-11-18 | design-guidance#Q-2 | pic: none
   The Work board already shows every screen. Should the kit build on its Screens tab instead of a second gallery? He picked: Extend the Screens tab (picked)
   Approved proposal: Pieces and examples are built first, together. Then screens and pieces get linked both ways.
