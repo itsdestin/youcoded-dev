@@ -1,0 +1,48 @@
+---
+status: active
+---
+# Mesh: simplify, then join polish once, then finish
+
+Read `2026-12-25-mesh-simplify-brief.md` first. Reviews behind this: `docs/active/reviews/2026-12-25-mesh-simpler-design/` (chats, files, app-joins, built-vs-decided); the devices review is private: `/home/destin/youcoded-dev/worktrees/sessions/64-mesh-scratch/private-review/devices.md`.
+
+Critic's findings, accepted in full (they overrule the chats and devices reviews where they differ): `/home/destin/youcoded-dev/worktrees/sessions/64-mesh-scratch/private-review/critic.md`.
+
+Start: app `ddec97eaa`, Mesh core 43,989 source lines, server 2,586. No size target to chase: every step must end smaller, with fewer timers and saved records, and is measured. A step that needs a new special case stops and comes back to the manager.
+
+## Settled choices
+| Part | Choice | Why |
+|---|---|---|
+| Chats: protection against paired devices lying | Delete, after random run ids exist | He decided to trust paired devices; frames are already signed and checked |
+| Who runs a chat (`control/decide.ts`, `combine*.ts`) | Keep | Already right for two presses while offline and first pairing. "Highest run wins" is wrong; do not build it |
+| Chat storage | Run ids only name storage: `{random id, writer, parent, from line, hash}`; a new run at each app start or rewrite. Shrinking the store further is a separate go/no-go after measuring | Removes restored-backup clashes and the 16-rewrite limit without re-proving everything |
+| Moving a chat | Simplify in place | Rebuilt Dec 22; 12 of 12 real moves |
+| Watching and typing | Leave | Works |
+| File transfer | Rebuild as one "ask for what I lack" pull | Three engines, four retry layers |
+| Project history | One hidden store, not two; keep git and the merge code | Merge is proven |
+| Device list, keys, encryption | Leave as is | Security-reviewed |
+| Joining groups, saved device state, delivery | Simplify | Joiner and its other devices take different paths |
+| App wiring | Rewrite once, on top of polish | 136 clashing files, none in the Mesh folder |
+
+Must stay: signed frames and delivery receipts; save before send or acknowledge; line count plus hash when devices compare; a new check that a version belongs to the frame's chat.
+
+## Order
+0. **Decisions corrected** against raw answers; one list of what is true now.
+1. **Clear and split**, one builder. Delete unreachable and test-only code. Give each owner `start(link)`, `stop()`, `reset()`, then move code out of `service.ts` one owner per commit: projects, device set and pairing, chats with moves, thin top. Outside names unchanged. At the same time, away from `service.ts`: the delivery and server fixes (first three bugs below, and a line acknowledged though never saved, `link.ts:933`).
+2. **Three tracks at once**, one builder each, a fresh reviewer per step:
+   - Chats: run ids; then delete the distrust layer; one state per chat; drop timers. Measure, then decide on the store.
+   - Files: slow-transfer bug; one store per project; one pull for large files, live changes, first copy, side files. A new tip never cancels a pull in progress; a prepared bundle is kept until confirmed.
+   - Devices: one saved group file; joiner follows its own note; one deliver.
+   No edits to existing app files outside `main/mesh` in steps 1 and 2.
+3. **Prove it.** Random-move and two-device simulators clean, then the two real computers with the lists in the reviews.
+4. **Join polish** on a new branch from polish, on Destin's word: Mesh files as they are, wiring rewritten (one forwarding rule, one tab-replaced event, one pushed state), Welcome back removed, tests in the new style (#903 is in polish at 6a9775ed9).
+5. **Finish.** Real phone, Windows, Mac, Antigravity move; security review (Claude and Gemini); full final check; one walkthrough with him; server on, then release, each on his word.
+
+## Bugs that must be gone (code paths confirmed by a second reader)
+- New sets are never registered with the public server, so it would refuse them.
+- The server keeps messages after delivery, because the writer never confirms its own; same for mixed wifi and server delivery. Breaks his cloud caching sentence.
+- After the server's 90-day erase a device can miss messages.
+- A slow project update is deleted after an hour, then restarted larger.
+- An unreadable old chat file is hidden instead of shown; a chat can start without its history or beside another copy after a silent timeout.
+- A chat stops syncing silently after 16 rewrites.
+- Native Stop pressed in the start-up gap is lost.
+- A missing large file can vanish from the list.
