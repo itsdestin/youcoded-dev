@@ -15,8 +15,8 @@ platform: Phone and web
 vision: chat.converse.voice, everywhere.platforms.web
 ---
 Progress
-Done: Part (b) needs a real phone (remote web view has no microphone); added to the phone checklist.
-Next: Real-phone retest; part (a) still waits on #115.
+Done: Android app: voice typing now works while connected to a computer (session/112-browser-on-phone, not merged)
+Next: Try it on a real phone; a plain phone browser still waits on #115
 Blocked: waits on #115.
 
 See also #115: 115's encrypted browser connection is exactly what would give a phone browser the microphone that 117(a) is missing.
