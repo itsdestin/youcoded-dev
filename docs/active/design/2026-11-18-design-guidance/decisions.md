@@ -256,5 +256,115 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: Done sooner.
   Approved option con: Mixes a visible app change into docs work.
 ## approved-templates | Designs for you to approve | current
+- D51 | 2026-12-26 | design-guidance#T-onejob | pic: pictures/tpl-onejob-c.png
+  One-job popup: Approve. (also: pictures/tpl-onejob-p.png, pictures/tpl-delete-c.png, pictures/tpl-onejob-x.png) (answered)
+  Approved change: Agents copy this for a small popup that does one thing, such as renaming, confirming, deleting or entering a key.
+  Approved notice: New small popups will look like Rename session, Remove project and the OpenRouter key popup.
+- D52 | 2026-12-26 | design-guidance#T-groups | pic: pictures/tpl-groups-c.png
+  Popup with several groups: Approve. (also: pictures/tpl-groups-p.png, pictures/tpl-groups-x.png) (answered)
+  Approved change: Agents copy this for a longer popup. The cards scroll, and the buttons stay at the bottom.
+  Approved notice: New longer popups will look like Close session, Submit a ticket and the unsaved changes warning.
+- D53 | 2026-12-26 | design-guidance#T-detail | pic: pictures/tpl-detail-c.png
+  Detail page: Approve. (also: pictures/tpl-detail-p.png, pictures/tpl-detail-x.png) (answered)
+  Approved change: Agents copy this for what opens when someone presses a card. It shows the name, status, facts and buttons first, then the reading.
+  Approved notice: New detail pages will look like plugin and connected service details in the Marketplace.
+- D57 | 2026-12-26 | design-guidance#T-failed | pic: pictures/tpl-failed-c.png
+  Failed action: Approve. (also: pictures/tpl-failed-p.png, pictures/tpl-download-c.png, pictures/tpl-failed-x.png) (answered)
+  Approved change: Agents copy this when Send, Download or Install fails. The message replaces the buttons, and nothing the person wrote is lost.
+  Approved notice: New failures will look like a ticket that could not be sent and a Marketplace install that failed.
+- D59 | 2026-12-26 | design-guidance#T-buttons | pic: pictures/tpl-buttons-c1.png
+  Button rows: Approve. (also: pictures/tpl-buttons-c2.png, pictures/tpl-buttons-p.png, pictures/tpl-buttons-x.png) (answered)
+  Approved change: Agents copy these whenever they place buttons: one, two or three, deleting something, or spending money.
+  Approved notice: New buttons will sit like those in Rename session, Remove project, Fast mode and Backup & sync.
+- D60 | 2026-12-26 | design-guidance#T-settings | pic: pictures/tpl-settings-c.png
+  Settings group: Approve. (also: pictures/tpl-settings-p.png, pictures/tpl-settings-open-c.png, pictures/tpl-settings-open-p.png, pictures/tpl-settings-x.png) (answered)
+  Approved change: Agents copy this for a few related settings. A row can open to show more.
+  Approved notice: New settings will look like Remote access, Performance and Submit a ticket.
+- D64 | 2026-12-26 | design-guidance#T-grid | pic: pictures/tpl-grid-c.png
+  Card grid: Approve. (also: pictures/tpl-grid-p.png, pictures/tpl-grid-x.png) (answered)
+  Approved change: Agents copy this for things people open or install. The facts stay on one line and fade at the end.
+  Approved notice: New card pages will look like Your library and the Marketplace.
 ## app-looks | Looks and small fixes in the app | current
+- D67 | 2026-12-26 | design-guidance#A-heights | pic: pictures/tpl-a-same-c.png
+  Should cards already in the app get the one-height labels too? He picked: One height everywhere (picked)
+  Approved proposal: Give every card in the app one label height. The main thing you would see is slightly taller tags.
+  Approved option pro: New and old cards match.
+  Approved option pro: Each card looks tidier.
+  Approved option con: Tags get slightly taller across the app, so cards with tags grow a little.
+- D70 | 2026-12-26 | design-guidance#A-outlines | pic: pictures/tpl-d-visible-c.png
+  Should switches that are off, and circles not picked, get a visible outline? He picked: Visible outline (also: pictures/tpl-d-visible-cd.png, pictures/tpl-d-visible-p.png) (picked)
+  Approved proposal: Give both a clear outline. This would change every switch and circle in the app.
+  Approved option pro: You can see every choice at a glance.
+  Approved option pro: What is on or picked still stands out most.
+  Approved option con: Settings pages with many switches look slightly busier.
+- D71 | 2026-12-26 | design-guidance#A-status | pic: pictures/tpl-e-right-c.png
+  Where should a card’s status sit? He picked: At the far right (picked)
+  Proposed before his pick: Put it beside the name. You already chose that for friends. Marketplace and library cards would move theirs. The session list stays as it is.
+  Approved option pro: Statuses line up, so many cards are quick to scan.
+  Approved option con: On a wide card it sits far from the name.
+  Approved option con: Friends and detail pages would have to change.
+- D73 | 2026-12-26 | design-guidance#F-1/installed+menu+enter | pic: none
+  Tick each fix you want → Make “Installed” green on Marketplace cards • Mark the current choice in small menus • Make Enter work on Install and the star (ticked)
+  Approved row installed: When you browse the Marketplace: “Installed” is green on the cards, as it already is on the detail page. Today it is grey.
+  Approved row installed: The cards use the green one.
+  Approved row menu: When you click your status in Games: The menu shows which one is on now, Online or Incognito. Today neither is marked.
+  Approved row menu: The current choice gets a grey background in every small menu that has one.
+  Approved row enter: When you reach Install or the star with the keyboard and press Enter: It installs or adds the star. Today it opens the card’s details instead.
+  Approved row enter: Enter does what the button says. Clicking with a mouse stays the same.
 ## unsorted | Not filed yet | current
+- D54 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-c.png
+  Notice and error box: Approve. (also: pictures/tpl-notice-p.png, pictures/tpl-notice-cd.png, pictures/tpl-notice-x.png) (answered)
+  Approved change: Agents copy this to tell someone about news, a warning or a problem, with the buttons inside the box.
+  Approved notice: New notices will look like the ones in Backup & sync, Performance and failed Marketplace installs.
+  For the part: approved-templates
+- D55 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
+  An area he marked on the picture (2.8% from the left, 33.4% down) for: Notice and error box: “Phone”
+  > i hate this. i absolutely despise when we have taller cards like this, then wrap the text early and like vertically center the button in the card. these buttons should always be bottom or top aligned
+  For the part: approved-templates
+- D56 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
+  An area he marked on the picture (10.2% from the left, 68.5% down) for: Notice and error box: “Phone”
+  > and kinda like seen further down, i'm wondering if this should be a full-width button? i think i want to explore a few more ways of styling these on different screens and with different text lengths, box sizes, etc to improve cleanliness and reduce dead space
+  For the part: approved-templates
+- D58 | 2026-12-26 | design-guidance#T-empty | pic: pictures/tpl-first-c.png
+  Empty, loading and full-screen error: Something else. (also: pictures/tpl-first-p.png, pictures/tpl-pick-c.png, pictures/tpl-loading-p.png, pictures/tpl-screenerr-c.png, pictures/tpl-screenerr-p.png, pictures/tpl-screenerr-x.png)
+  > a few issues here. i think the "loading" text/spinner, empty state notice, and errors and such, on phone should always be centered in the window, instead of sitting at the top.
+  For the part: approved-templates
+- D61 | 2026-12-26 | design-guidance#T-form | pic: pictures/tpl-form-c.png
+  Form controls: Something else. (also: pictures/tpl-form-p.png)
+  > i feel like in this case, the "may already taken" error should be more clearly attached to the text box?? but idk. i also feel like we have a few different variants of these form-style controls throughout the app, and i'd like to maybe see them side-by-side so i can try to unify or make them more consistent. 
+  For the part: approved-templates
+- D62 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
+  Menus and pick lists: Something else. (also: pictures/tpl-dropdown-c.png, pictures/tpl-menu-p.png, pictures/tpl-dropdown-p.png, pictures/tpl-picker-c.png, pictures/tpl-picker-p.png, pictures/tpl-menu-x.png)
+  > for "search and add", i feel like this is another instance where we have a few different unique variants throughout the app.
+  For the part: approved-templates
+- D63 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
+  An area he marked on the picture (20% from the left, 28.5% down) for: Menus and pick lists: “Small menu, computer”
+  > this is realllly bad. we always need to make sure the hover/select containers for options inside a thing have corner rounding that matches the outer container.
+  For the part: approved-templates
+- D65 | 2026-12-26 | design-guidance#T-chips | pic: pictures/tpl-chips-c.png
+  Chips, pills and tags: Something else. (also: pictures/tpl-chips-p.png, pictures/tpl-chips-x.png)
+  > no. this is terrible. like actually actively the opposite of many decisions i've made. the "sync" or whatever chips should ALWAYS be at the top right (fully right-aligned inside the card) unless i explicitly approve/request otherwise. i also think there are way too many different stlyes of tag/chip on this single card and it looks really janky
+  For the part: approved-templates
+- D66 | 2026-12-26 | design-guidance#T-panels | pic: pictures/tpl-panel-c.png
+  Side panel and full screen: Approve. (also: pictures/tpl-panel-p.png, pictures/tpl-full-c.png, pictures/tpl-full-p.png, pictures/tpl-chip-c.png, pictures/tpl-chip-p.png, pictures/tpl-panel-x.png)
+  > improve centering on phone
+  Approved change: Agents copy these to choose where something opens. The top bar opens a side panel or a full screen. Popups open only from Settings or a status chip.
+  Approved notice: New features will open like Games and Session files at the side, or Your library and Projects in full screen.
+  For the part: approved-templates
+- D68 | 2026-12-26 | design-guidance#A-notice | pic: pictures/tpl-b-full-p.png
+  On a phone, where should a notice’s only button go? He picked: Full width under the text
+  > its hard tho cuz on very wide banner style errors, it sometimes makes more sense to put the button on the right? but most narrow errors look better with it below. and i hate when text wraps to make room for a poorly positioned button, it leave a bunch of dead space. like i feel as tho the error box, text, and button should all be a little more dynamic and aware of eachother
+  Approved proposal: Put it under the text at full width. You said before that when text and buttons stack, the button should be full width, not at the right.
+  Approved option pro: It is always in the same place and easy to tap.
+  Approved option pro: The text gets the whole width.
+  Approved option con: A very short notice gets taller.
+  Approved option con: It changes the notice you approved, which has its button at the right. Computers keep that.
+  For the part: app-looks
+- D69 | 2026-12-26 | design-guidance#A-empty | pic: none
+  What should a list show when it has nothing in it? Something else.
+  > idk. i think i'd need to see more examples. idk if i love either of these, there might be a cleaner middleground somewhere.
+  For the part: app-looks
+- D72 | 2026-12-26 | design-guidance#A-banner | pic: none
+  Should View details on the Marketplace banner move to the bottom right? Something else.
+  > idk if i like either of these. neither feels quite as clean as i'd like
+  For the part: app-looks
