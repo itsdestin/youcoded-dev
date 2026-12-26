@@ -63,6 +63,28 @@ fine('order', 'a set of choices with one chosen', card('<div class="row"><button
 fine('order', 'delete far left, Save at the right', card('<div class="row"><button style="color:red">Delete</button><button>Cancel</button><button class="fill">Save</button></div>'));
 fine('order', 'a status button above a full-width action', card('<div class="stack" style="align-items:flex-start"><button style="width:120px">Synced</button><button class="fill">New chat</button></div>'));
 
+// A lone filled button at the bottom-left of a popup, card or notice.
+const save = '<button class="fill">Save</button>', dialog = (inside, style = '') => `<div role="dialog" aria-label="Rename" class="card" style="${style}">${inside}</div>`;
+wrong('order', 'alone at the bottom-left of a card', card(`<p>Pick a name.</p>${save}`), /"Save" sits alone at the bottom-left/);
+wrong('order', 'alone at the bottom-left of a popup, in a row of its own', dialog(`<h2>Rename</h2><input style="width:100%"><div class="row">${save}</div>`), /bottom-left in "Rename"/);
+wrong('order', 'alone at the bottom-left of a notice, beside its icon', card(`<div class="row" style="align-items:flex-start"><svg width="20" height="20"></svg><div style="flex:1"><p>It did not load.</p>${save}</div></div>`), /bottom-left/);
+wrong('order', 'alone at the bottom-left with one line of small print under it', card(`<p>Pick a name.</p>${save}<p>You can change it later.</p>`), /bottom-left/);
+wrong('order', 'a red one alone at the bottom-left', card('<p>Remove it for good.</p><button class="red">Remove</button>'), /"Remove" sits alone/);
+wrong('order', 'alone at the bottom-left of a banner, with only its page dots lower down', card(`<h2>Featured</h2><p>A plugin.</p>${save}<div style="position:absolute;right:12px;bottom:2px;display:flex;gap:4px">${'<button aria-label="Next" style="width:8px;height:8px;padding:0;background:#999"></button>'.repeat(3)}</div>`), /bottom-left/);
+fine('order', 'alone at the bottom-right', card(`<p>Pick a name.</p><div class="row" style="justify-content:flex-end">${save}</div>`));
+fine('order', 'alone and full width', card(`<p>Pick a name.</p><button class="fill" style="width:100%">Save</button>`));
+fine('order', 'full width of its own column', dialog(`<div class="row" style="align-items:flex-start"><div style="width:150px"><p>Pick a name.</p><button class="fill" style="width:100%">Save</button></div><div style="flex:1"><p>What it looks like</p></div></div>`));
+fine('order', 'centred in an empty state', card(`<div style="text-align:center"><p>Nothing here yet.</p>${save}</div>`));
+fine('order', 'centred on a first-run screen', `<div style="height:600px;display:flex;flex-direction:column;align-items:center;justify-content:center"><h2>Welcome</h2>${save}</div>`);
+fine('order', 'balanced by something at the right of its line', card(`<p>Pick a name.</p><div class="row" style="justify-content:space-between">${save}<span>2 of 3</span></div>`));
+fine('order', 'on one line after its text', card(`<p>Names</p><div class="row"><span>Pick a name.</span>${save}</div>`));
+fine('order', 'in the flow of a page, which is no card', `<div style="padding:40px"><h2>About</h2><p>Some words.</p>${save}<p>More words.</p></div>`);
+fine('order', 'in the flow of a card, with more to do under it', card(`<p>First, pick a name.</p>${save}<p>Then a folder.</p><input style="width:100%">`));
+fine('order', 'a toolbar', card(`<div class="row">${save}</div>`));
+fine('order', 'the chosen chip, wrapped onto its own line', card('<p>Show</p><div class="row" style="flex-wrap:wrap"><button style="width:250px">All</button><button style="width:200px" class="fill">Images</button></div>'));
+fine('order', 'a chosen tab', card('<p>Show</p><div role="tablist"><button role="tab" aria-selected="true" class="fill">All</button></div>'));
+fine('order', 'in a chat bubble', `<div class="card assistant-bubble"><p>Here it is.</p>${save}</div>`);
+
 wrong('height', 'a tall search box beside a small button', card('<div class="row"><div style="border:1px solid #999;padding:8px"><input placeholder="Search files" style="border:0;height:20px"></div><button>Add file</button></div>'), /"Add file" is 30px, "Search files" is 38px/);
 wrong('height', 'two buttons', card('<div class="row"><button>Cancel</button><button style="height:36px">Keep</button></div>'), /different heights/);
 fine('height', 'one height', card('<div class="row"><button>Cancel</button><button>Keep</button></div>'));
@@ -73,7 +95,7 @@ fine('height', 'rows wrapped onto two lines', card('<div class="row" style="flex
 wrong('question', 'a setting\'s name', card('<b>Which service is this for?</b><input>'), /"Which service is this for\?"/);
 wrong('question', 'a popup that only explains', '<div role="dialog" aria-label="Help" class="card"><h2>What is Tailscale?</h2><p>It connects.</p><button aria-label="Close">✕</button></div>', /in "Help"/);
 fine('question', 'a yes-or-no popup', '<div role="dialog" class="card"><h2>Remove backup?</h2><button class="red">Remove</button><button>Cancel</button></div>'.replace('</h2>', '</h2><div class="stack">').replace('</div>', '</div></div>'));
-fine('question', 'a popup answered by a switch', '<div role="dialog" class="card"><h2>Reduce visual effects?</h2><div class="card"><button role="switch" aria-checked="false"></button></div><button class="fill">Dismiss</button></div>');
+fine('question', 'a popup answered by a switch', '<div role="dialog" class="card"><h2>Reduce visual effects?</h2><div class="card"><button role="switch" aria-checked="false"></button></div><button class="fill" style="width:100%">Dismiss</button></div>');
 fine('question', 'the name of a switch', '<div role="dialog" aria-label="Close" class="card"><h2>Close window</h2><div class="card"><button role="switch" aria-checked="false"></button><label>Resume next time?</label></div><div class="row"><button>Cancel</button><button class="fill">Close it</button></div></div>');
 wrong('question', 'a text field in a popup that also has a switch', '<div role="dialog" aria-label="Close" class="card"><h2>Close window</h2><div class="card"><button role="switch" aria-checked="false"></button><label>Resume</label></div><div class="card"><label>Which folder?</label><input></div></div>', /Which folder/);
 fine('question', 'words in a sentence, a document or someone\'s chat name', card('<p><b>Why?</b> Because.</p><button><b>Why is the sky blue?</b></button><div><h2>Why?</h2><p>x</p><p>y</p></div>'));
@@ -136,7 +158,7 @@ const ROW = [{ row: 'buttons', clips: false, at: [1, 2, 3, 4], children: [{ labe
 const SEEN = ['height', 'line', 'cutoff', 'order', 'question'];
 
 test('the picture says which kinds were looked for: his words only when his page is known', async () => {
-  assert.deepEqual((await checkScreen(tabSaying(1, [], []))).checks, { v: 2, ran: SEEN, mistakes: [] });
+  assert.deepEqual((await checkScreen(tabSaying(1, [], []))).checks, { v: 3, ran: SEEN, mistakes: [] });
   assert.deepEqual((await checkScreen(tabSaying(1, [], []), { pairs: null })).checks.ran, SEEN);
   assert.deepEqual((await checkScreen(tabSaying(1, [], []), { pairs: [] })).checks.ran, [...SEEN, 'words']);
   assert.equal(readRewordings(null), null);

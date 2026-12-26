@@ -11,7 +11,7 @@ import { inPage } from './explore-page.mjs';
 import { MEASURE_PARTS, PARTS_SELECTOR, partsProblems } from './parts-agree.mjs';
 
 /** Raise when a rule changes what it finds, so a reader can tell an old result from a current one. */
-export const MISTAKES_VERSION = 2;
+export const MISTAKES_VERSION = 3;
 /** As long as shoot gives a busy page to answer its other questions: a slow computer must not read as a broken check. */
 const CHECK_MS = 20_000;
 
@@ -167,6 +167,31 @@ export function findMistakes(marked) {
       const l = Math.min(...line.map((c) => c.r.left)), t = Math.min(...line.map((c) => c.r.top));
       report('height', `controls on one line have different heights${place(row)}: "${name(low)}" is ${Math.round(low.r.height)}px, "${name(high)}" is ${Math.round(high.r.height)}px`, l, t, Math.max(...line.map((c) => c.r.right)) - l, Math.max(...line.map((c) => c.r.bottom)) - t);
     }
+  }
+
+  // A filled button on its own at the bottom-left of a popup, card or notice: words above it, no other control beside or
+  // under it, and empty space to its right. A page is not a box, so a button in a page's flow is never looked at.
+  const hasWords = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+  const isPage = (e, r) => !e.matches(POPUP) && r.width > W * 0.7 && r.height > H * 0.7;
+  for (const [e, r] of inView) {
+    if (!e.matches('button,[role=button]') || e.matches(CHOICE) || e.closest(NOT_RULED + ',.assistant-bubble,.user-bubble,[role=toolbar],[role=tablist]')) continue;
+    if (!/\p{L}{2}/u.test(e.innerText || '') || look(e) !== 'filled' || !seen(e)) continue;
+    let box = e.parentElement; while (box && box !== document.body && !isBox(box)) box = box.parentElement;
+    if (!box || box === document.body || isPage(box, box.getBoundingClientRect())) continue;
+    const parts = [...box.querySelectorAll('*')].filter((n) => !e.contains(n) && !n.contains(e) && css(n).visibility !== 'hidden' && (n.matches(CONTROL + ',img,svg,video,canvas') || hasWords(n)))
+      .map((n) => ({ n, r: n.getBoundingClientRect() })).filter((p) => p.r.width > 1 && p.r.height > 1 && !(p.n.matches('button') && p.r.width <= 12 && p.r.height <= 12));   // a banner's page dots neither balance a button nor follow it
+    const control = (n) => !!n.closest(CONTROL);
+    if (parts.some((p) => level(p.r, r) && (p.r.left >= r.right - 1 || control(p.n) || hasWords(p.n)))) continue;
+    const under = parts.filter((p) => p.r.top >= r.bottom - 1);
+    if (!parts.some((p) => p.r.bottom <= r.top + 1 && hasWords(p.n)) || under.some((p) => control(p.n)) || under.filter((p) => hasWords(p.n)).length > 1) continue;
+    // The column it sits in: the first thing around it that holds anything else. A chip among wrapped chips has them in its own row.
+    let row = e, column = e.parentElement;
+    while (column !== box && !parts.some((p) => column.contains(p.n))) { row = column; column = column.parentElement; }
+    if (css(column).flexWrap !== 'nowrap' && [...column.children].some((c) => c !== row && c.matches('button,[role=button]'))) continue;
+    const c = column.getBoundingClientRect(), s = css(column);
+    const before = r.left - c.left - px(s.paddingLeft) - px(s.borderLeftWidth), after = c.right - px(s.paddingRight) - px(s.borderRightWidth) - r.right;
+    if (before > 12 || after < 24) continue;
+    report('order', `the filled button "${short(words(e))}" sits alone at the bottom-left${place(e)}. Put it at the right, or make it full width`, r.left, r.top, r.width, r.height);
   }
 
   // ── 5. A label written as a question ──────────────────────────────────────────────────────────

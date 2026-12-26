@@ -126,7 +126,7 @@ fail on them. A check that could not run prints `NOT CHECKED`, and does fail `--
 |---|---|---|
 | `line` | a solid line across the whole width of a card or popup, same surface above and below | the tapered line; a picture meeting its caption bar |
 | `cutoff` | a scrolling area with more to show, cut sharply at that edge | the window's own edge; areas holding frosted cards, which a fade would un-frost (`scroll-mask.test.ts` names them) |
-| `order` | one filled button left of, or stacked under, an outlined one | tabs, filters and other choices; a red-outlined delete at the far left |
+| `order` | one filled button left of, or stacked under, an outlined one; a filled button alone at the bottom-left of a popup, card or notice | tabs, filters and other choices; a red-outlined delete at the far left; a lone button that is full width, centred, at the right or balanced by something on its line, one with more to do under it, and one in the flow of a page |
 | `height` | buttons, dropdowns, tab strips or search boxes on one line over 2px apart; also every `PARTS` finding | icon-only buttons, multi-line boxes |
 | `question` | a heading, field name or setting name ending in "?" with no two answer buttons in its box | a yes-or-no question; the name of a switch |
 | `words` | a sentence (6+ words) he retyped, now worded differently, or still the wording he replaced | capitals, punctuation, spelling, a name filled in |
@@ -144,7 +144,7 @@ quote may be a remark, so those stay with `scripts/ui-review/decision-checker.md
 
 ```
 {"by": "shoot", "screen": "settings/sync", "theme": "light",
- "checks": {"v": 2, "ran": ["height", "line", "cutoff", "order", "question"],
+ "checks": {"v": 3, "ran": ["height", "line", "cutoff", "order", "question"],
             "mistakes": [{"kind": "order", "say": "the filled button …", "at": [x, y, w, h]}]}}
 ```
 
@@ -152,7 +152,7 @@ quote may be a remark, so those stay with `scripts/ui-review/decision-checker.md
 was known: without it, his words were not checked. `at` is in pixels of the full picture, so a crop compares it with
 its own `crop` box. `failed` (a reason) = a check broke: `mistakes` then holds what the others found, and the picture is
 not clean. No `checks` = taken before this existed, not clean. `v` goes up when a rule or this format changes (`v: 1`
-had no `ran`).
+had no `ran`; `v: 2` did not look for a button alone at the bottom-left).
 
 ## The icon sheet
 
