@@ -15,9 +15,9 @@ vision: everywhere.added.play, together.added.legal
 work: session/31-google-play
 ---
 Progress
-Done: 2026-11-05: the privacy policy on the website was rewritten to match what the app and the server really do (youcoded PR #717).
-Next: Destin has not decided when Google Play happens. The Play developer account (in the company's name) and the trademark filing are not started.
-Blocked: nothing recorded; the Play listing waits on the Android rebuild (card 1, phase P6).
+Done: Everything for Google Play is built and final-checked on session/31-google-play (youcoded#910, wecoded-marketplace#150); store words, form answers, pictures and Destin's steps in docs/active/design/2026-12-26-google-play-listing on that branch.
+Next: Destin: open the Play account, answer the deck, try the test copy on a phone. Then merge the marketplace server first, then the app; release; upload.
+Blocked: Destin's Play account and phone test. Also: online beta builds refuse to number themselves because old GitHub build history is gone (scripts/beta-version.mjs).
 
 See also #1: The Android rebuild in 1 aims at a Google Play listing; 31 is the Play account and store paperwork that listing needs.
 
