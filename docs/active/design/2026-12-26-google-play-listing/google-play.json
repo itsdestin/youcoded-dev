@@ -1,0 +1,250 @@
+{
+ "title": "Google Play",
+ "key": "google-play",
+ "out": "google-play.html",
+ "branch": "session/31-google-play",
+ "grows": true,
+ "tag": "feature",
+ "stage": "after",
+ "hands_off": "yeah fuck it just use the duns address. try to get this as ready for me as you can and lmk what you actually need me to do when we need it to kove forward",
+ "themes": [
+  "youcoded",
+  "midnight"
+ ],
+ "steps": [
+  {
+   "id": "P-1",
+   "page": "What you asked for",
+   "intro": "Your own words, then each thing.",
+   "stage": "after"
+  },
+  {
+   "id": "L-1",
+   "words": true,
+   "surface": "Google Play",
+   "path": "The store",
+   "headline": "What you asked for",
+   "calls": [
+    {
+     "id": "a1",
+     "call": "Get the app ready for Google Play.",
+     "why": "The app changes, store words, pictures and form answers are done. Google still has to approve it."
+    },
+    {
+     "id": "a2",
+     "call": "Use the D-U-N-S address.",
+     "why": "It is in your steps. Google shows it publicly on the listing."
+    },
+    {
+     "id": "a3",
+     "call": "Say what you need to do.",
+     "why": "Ten steps, in steps.md beside this page."
+    }
+   ],
+   "list": "asked-for"
+  },
+  {
+   "id": "P-2",
+   "page": "Choices I made for you",
+   "intro": "Everything I decided in your place.",
+   "stage": "after"
+  },
+  {
+   "id": "L-2",
+   "words": true,
+   "surface": "Phone app",
+   "path": "Chat and Settings",
+   "headline": "Choices I made for you",
+   "calls": [
+    {
+     "id": "c1",
+     "call": "Report sits last in the menu you get by holding a reply.",
+     "why": "Google requires it for AI chat. It is out of the way there.",
+     "visual": true,
+     "picture": "deck/menu.png",
+     "shows": "built"
+    },
+    {
+     "id": "c2",
+     "call": "The report shows exactly what will be sent, and needs no account.",
+     "why": "Most people who chat never sign in. Reports are private and deleted after 90 days.",
+     "visual": true,
+     "picture": "deck/report.png",
+     "shows": "built"
+    },
+    {
+     "id": "c3",
+     "call": "Report appears in the Android and iPhone apps, not on computers.",
+     "why": "Only the phone stores ask for it."
+    },
+    {
+     "id": "c4",
+     "call": "The Play copy has no Donate row.",
+     "why": "Google does not clearly allow the link. The website copy keeps it."
+    },
+    {
+     "id": "c5",
+     "call": "The Play copy never says an update is available.",
+     "why": "Play updates it."
+    },
+    {
+     "id": "c6",
+     "call": "The \"assistant is running\" notification gets a Stop button.",
+     "why": "Google wants people able to end background work. Stop also closes the app and ends a reply in progress."
+    },
+    {
+     "id": "c7",
+     "call": "Google Services shows \"Can't run on this device\" on phones.",
+     "why": "Its setup downloads a program, which Google bans and phones refuse to run."
+    },
+    {
+     "id": "c8",
+     "call": "The listing is for ages 18 and over.",
+     "why": "Claude requires 18. The cost: teens cannot find it on Play."
+    }
+   ],
+   "list": "choices-made"
+  },
+  {
+   "id": "P-3",
+   "page": "What changed",
+   "intro": "The store listing, the website, and what the review found.",
+   "stage": "after"
+  },
+  {
+   "id": "W-1",
+   "words": true,
+   "surface": "Store and website",
+   "path": "The listing",
+   "headline": "Every new public picture and page",
+   "calls": [
+    {
+     "id": "shots",
+     "call": "Six store pictures",
+     "why": "All from the app itself, with practice data.",
+     "visual": true,
+     "picture": "deck/shots.png",
+     "shows": "built"
+    },
+    {
+     "id": "banner",
+     "call": "The store banner",
+     "why": "Your logo, tagline and the Home page example.",
+     "visual": true,
+     "picture": "deck/banner.png",
+     "shows": "built"
+    },
+    {
+     "id": "delete",
+     "call": "A page on youcoded.ai for deleting an account",
+     "why": "Google requires one that works without the app. It promises we answer emailed requests within 30 days.",
+     "visual": true,
+     "picture": "deck/delete.png",
+     "shows": "built"
+    },
+    {
+     "id": "words",
+     "call": "Short line under the name: \"Your AI assistant that builds the apps, games and looks you ask for.\"",
+     "why": "The full description is in listing.md."
+    },
+    {
+     "id": "privacy",
+     "call": "The privacy policy gains a section on reported replies.",
+     "why": "It said we never receive an AI's answer. A report is now the one exception."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "L-3",
+   "words": true,
+   "surface": "Phone app",
+   "path": "Behind the scenes",
+   "headline": "What changed while building",
+   "calls": [
+    {
+     "id": "b1",
+     "call": "The app supports Android 16.",
+     "why": "As planned.",
+     "built": "as planned"
+    },
+    {
+     "id": "b2",
+     "call": "The phone never downloads programs.",
+     "why": "I thought this was already done. Four installers could still be reached, so I closed them.",
+     "built": "adjusted"
+    },
+    {
+     "id": "b3",
+     "call": "You can have an account deleted for someone who emails.",
+     "why": "The new page promises it and there was no way to do it.",
+     "built": "adjusted"
+    }
+   ],
+   "list": "changed-while-building"
+  },
+  {
+   "id": "L-4",
+   "words": true,
+   "surface": "Phone app",
+   "path": "The code",
+   "headline": "Found in review",
+   "calls": [
+    {
+     "id": "f1",
+     "call": "A report could include a file the assistant had opened.",
+     "why": "Fixed: only the reply's own words are sent."
+    },
+    {
+     "id": "f2",
+     "call": "Sign-in could download Claude Code if the built-in copy failed.",
+     "why": "Fixed: it says it can't be installed on a phone."
+    },
+    {
+     "id": "f3",
+     "call": "One person could use up everyone's daily reports.",
+     "why": "Fixed: 20 a day each."
+    },
+    {
+     "id": "f4",
+     "call": "Nobody could read the reports.",
+     "why": "Fixed: ask Claude to show them. You also get an alert with the count."
+    },
+    {
+     "id": "f5",
+     "call": "Stop then a quick reopen could clash.",
+     "why": "Fixed."
+    }
+   ],
+   "list": "found-in-review"
+  },
+  {
+   "id": "P-4",
+   "page": "Checks",
+   "intro": "What each check showed. Still to do: try it on a real phone. None was connected here.",
+   "stage": "after"
+  },
+  {
+   "id": "L-5",
+   "words": true,
+   "surface": "Phone app",
+   "path": "Checks",
+   "headline": "Checks I ran, and what they showed",
+   "calls": [
+    {
+     "id": "r1",
+     "call": "A second reviewer read every changed file.",
+     "why": "Nine findings, all fixed.",
+     "result": "pass",
+     "check": "code-review"
+    },
+    {
+     "id": "r2",
+     "call": "The server's own tests.",
+     "why": "All 537 pass.",
+     "result": "pass"
+    }
+   ]
+  }
+ ]
+}
