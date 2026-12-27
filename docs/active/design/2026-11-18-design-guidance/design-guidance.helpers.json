@@ -1,0 +1,183 @@
+{
+ "references": {
+  "Notices with details": {
+   "code": "270c6cfb85b0f7c1",
+   "chat": "fae433fb-def1-4fa6-91fc-a34abbb5794c",
+   "screens": [
+    {
+     "picture": "references/46a8e080712358baf453.png",
+     "label": "Failed tidy-up on phone",
+     "take": "Phone width: sentence, open Details row, then button",
+     "sha": "46a8e080712358baf453",
+     "taken": "2026-12-27T00:57:44.470Z"
+    },
+    {
+     "picture": "references/2c4fb716e99af95231c3.png",
+     "label": "Failed download popup",
+     "take": "Popup width, long details wrapping inside the box",
+     "sha": "2c4fb716e99af95231c3",
+     "taken": "2026-12-27T00:57:41.120Z"
+    },
+    {
+     "picture": "references/2bd4e14700d45a556c75.png",
+     "label": "Failed update popup",
+     "take": "Closed Details row above two bottom-right buttons",
+     "sha": "2bd4e14700d45a556c75",
+     "taken": "2026-12-27T00:57:48.721Z"
+    },
+    {
+     "picture": "references/4e6eb010b616f529e6d9.png",
+     "label": "Marketplace could not refresh",
+     "take": "Very wide one-line box, button at right",
+     "sha": "4e6eb010b616f529e6d9",
+     "taken": "2026-12-27T00:57:31.320Z"
+    }
+   ],
+   "new": [
+    "Full-width button under the text on phones",
+    "Button placement that adapts to text length and box width",
+    "Orange notice with a wide Details row and button"
+   ]
+  },
+  "Labels on cards": {
+   "code": "e6387863b90b6d15",
+   "chat": "fae433fb-def1-4fa6-91fc-a34abbb5794c",
+   "screens": [
+    {
+     "picture": "references/830a2797d7c86365a536.png",
+     "label": "Marketplace",
+     "take": "Status top right, fact chips in one row",
+     "sha": "830a2797d7c86365a536",
+     "taken": "2026-12-27T00:55:27.365Z"
+    },
+    {
+     "picture": "references/60eafc6f55f1ad73e501.png",
+     "label": "Your library",
+     "take": "Installed label beside title, star in corner",
+     "sha": "60eafc6f55f1ad73e501",
+     "taken": "2026-12-27T00:55:26.879Z"
+    },
+    {
+     "picture": "references/2d55428687415cbdb92a.png",
+     "label": "Project switcher list",
+     "take": "Tinted status with dot, facts as plain text",
+     "sha": "2d55428687415cbdb92a",
+     "taken": "2026-12-27T00:56:57.433Z"
+    },
+    {
+     "picture": "references/2c108fec2ecd566c4fff.png",
+     "label": "Resume session",
+     "take": "Coloured tags on own line, quiet facts below",
+     "sha": "2c108fec2ecd566c4fff",
+     "taken": "2026-12-27T00:56:47.720Z"
+    },
+    {
+     "picture": "references/753ac85b7ed95ce5def7.png",
+     "label": "Skills",
+     "take": "One small source label at card bottom",
+     "sha": "753ac85b7ed95ce5def7",
+     "taken": "2026-12-27T00:56:53.043Z"
+    }
+   ],
+   "new": []
+  },
+  "Empty lists inside a screen": {
+   "code": "d76e077c04c6c499",
+   "chat": "fae433fb-def1-4fa6-91fc-a34abbb5794c",
+   "screens": [
+    {
+     "picture": "references/4b2bbbf82e67b5a5d23f.png",
+     "label": "Empty library",
+     "take": "Centred quiet sentence, small button only when useful",
+     "sha": "4b2bbbf82e67b5a5d23f",
+     "taken": "2026-12-27T00:56:45.919Z"
+    },
+    {
+     "picture": "references/fcc3c568456827e2a58b.png",
+     "label": "Games with no friends",
+     "take": "One quiet line inside the existing card",
+     "sha": "fcc3c568456827e2a58b",
+     "taken": "2026-12-27T00:57:08.259Z"
+    },
+    {
+     "picture": "references/197ca7428b4d5a17ee26.png",
+     "label": "Empty voice word list",
+     "take": "Short line in the card, adding stays below",
+     "sha": "197ca7428b4d5a17ee26",
+     "taken": "2026-12-27T00:57:10.077Z"
+    },
+    {
+     "picture": "references/4af9328a6469a124b222.png",
+     "label": "Model search with no match",
+     "take": "Centred sentence with one small outlined button",
+     "sha": "4af9328a6469a124b222",
+     "taken": "2026-12-27T00:57:00.250Z"
+    }
+   ],
+   "new": []
+  },
+  "Marketplace banner": {
+   "code": "aeabeff2e5ec3526",
+   "chat": "fae433fb-def1-4fa6-91fc-a34abbb5794c",
+   "screens": [
+    {
+     "picture": "references/830a2797d7c86365a536.png",
+     "label": "Marketplace today",
+     "take": "Keep its words and dots; match cards below",
+     "sha": "830a2797d7c86365a536",
+     "taken": "2026-12-27T00:55:27.365Z"
+    },
+    {
+     "picture": "references/ff5efdc0deabd1606e09.png",
+     "label": "Project heading card",
+     "take": "Small label, big title, main button bottom right",
+     "sha": "ff5efdc0deabd1606e09",
+     "taken": "2026-12-27T00:56:48.840Z"
+    },
+    {
+     "picture": "references/60eafc6f55f1ad73e501.png",
+     "label": "Your library cards",
+     "take": "Card corners, shadow, spacing, label chips",
+     "sha": "60eafc6f55f1ad73e501",
+     "taken": "2026-12-27T00:55:26.879Z"
+    },
+    {
+     "picture": "references/bdf6b8db68a6c142e819.png",
+     "label": "Office home",
+     "take": "Modest height, icon tiles, shared content width",
+     "sha": "bdf6b8db68a6c142e819",
+     "taken": "2026-12-27T00:56:54.176Z"
+    }
+   ],
+   "new": []
+  },
+  "Folder list in New session": {
+   "code": "87be7f366d0272ea",
+   "chat": "fae433fb-def1-4fa6-91fc-a34abbb5794c",
+   "screens": [
+    {
+     "picture": "references/d5edf6abe541201e29e0.png",
+     "label": "Model picker",
+     "take": "Row spacing, highlighted choice, manage row at bottom, roomy panel",
+     "sha": "d5edf6abe541201e29e0",
+     "taken": "2026-12-27T00:56:58.243Z"
+    },
+    {
+     "picture": "references/2d55428687415cbdb92a.png",
+     "label": "Project switcher list",
+     "take": "Folder name over path, warning labels right",
+     "sha": "2d55428687415cbdb92a",
+     "taken": "2026-12-27T00:56:57.433Z"
+    },
+    {
+     "picture": "references/9c7bd6114eae47f85464.png",
+     "label": "New session form",
+     "take": "The folder and model fields it opens from",
+     "sha": "9c7bd6114eae47f85464",
+     "taken": "2026-12-27T00:56:59.415Z"
+    }
+   ],
+   "new": []
+  }
+ }
+}
