@@ -12,6 +12,7 @@ summary: Public launch: the company paperwork and trademark, then a Google Play 
 area: Release & business
 platform: Android only
 vision: everywhere.added.play, together.added.legal
+work: session/31-google-play
 ---
 Progress
 Done: 2026-11-05: the privacy policy on the website was rewritten to match what the app and the server really do (youcoded PR #717).
@@ -21,6 +22,7 @@ Blocked: nothing recorded; the Play listing waits on the Android rebuild (card 1
 See also #1: The Android rebuild in 1 aims at a Google Play listing; 31 is the Play account and store paperwork that listing needs.
 
 Chats
+- 2026-12-27 session/31-google-play: chat started
 
 From the old roadmap (dev-workspace › release, status parked, seen on android, last checked 2026-10-01)
 No Google Play listing — Android installs only from a GitHub APK, and from 2027 Google requires a verified developer even for sideloads. The LLC's D-U-N-S number arrived 2026-09-10, so this is unblocked: next the Play developer account in the LLC's name, then the bundle upload, data-safety form, content rating and account-deletion link. Destin 2026-10-01: "google play isnt priority" — Apple and Windows signing first (reverses 2026-09-10's deck Q-3) Destin 2026-10-05 triage (roadmap-triage-2026-10-05#2): "1.3.2+. not a current priority just yet"
