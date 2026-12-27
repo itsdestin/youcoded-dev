@@ -287,6 +287,7 @@ Not his decision, our default:
 - Our server is on by default once two devices pair, with a line saying so and a switch. No sign-in at launch. **[picked]** q13#Q-3, q12#Q-11
 - A one-device user costs and uses nothing. **[his words]** "users with only a single device should not cost anything or use our worker" q15#R-2
 - It is a waiting room, not a backup: a message goes once every device has it, else after 30 days; 1 GB per paired set, oldest chats let go; all erased after 90 days with no device. **[picked]** q10#Q-1, q12#S-1, q7#Q-3, q13#Q-4
+- Project file changes wait there too, inside the same 1 GB: "everything waiting on it: chat lines, helper files and project file changes". A large project or very large helper files reach a new device only while a device that has them is on. **[yes]** q9#S-3, 11-12; files travel "through the same keepers" and arrive with the chat at a takeover **[picked]** q5#Q-6. (Changed without asking him on 12-11, found 12-26, being put right.)
 - Say nothing about a full server unless it blocks a chat you're resuming. **[his words]** q15#R-3
 - One switch counts for all devices. **[ticked]** simplify#L-4. Turning it off stops new storing; what waits stays until delivered or expired. **[picked]** #Q-25 (told on the card)
 - The switch sits under the devices; title and description are his (below). **[picked]** simplify#Q-15; **[his words]** #Q-25
