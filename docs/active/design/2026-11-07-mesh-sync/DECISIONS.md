@@ -146,6 +146,9 @@ Not his decision, our default:
 - A project that isn't synced there opens the enable-sync window, in both directions (also when sending a chat away); no refusal text. **[his words]** "i thought we had built an entire process/ui to sync projects first" simplify#L-15, 12-23
 - A signed-out device offers Sign in, one check for every way in. A project copy runs even signed out; the chat moves only if signed in. **[ticked]** walkthrough-1, 12-13
 - Offline: Continue here still works, with a clear warning. **[picked]** q5#Q-4
+- A device that knows it is behind says so: "Desktop has 120 newer lines and is offline", also as a mark in the chat list **[yes]** q7#Q-1; for project files "Desktop has newer files and is offline" **[yes]** q10#Q-2, 11-12.
+- Each device keeps replaced versions of a project file for 30 days. **[picked]** q5#Q-6.
+- After the update a one-time message names the devices that still have to be updated. **[yes]** q14#U-13.
 - When this device knows it is behind and you continue anyway, it is named as a new version. **[picked]** q7#Q-2, 11-11
 - Two devices claim at once: the first heard wins, the other is told. **[picked]** q9#S-4
 - While devices haven't agreed who runs a chat, show "checking" and allow Continue here after a short wait. **[picked]** q15#C-9
@@ -242,7 +245,7 @@ Not his decision, our default:
 - Switching branches changes files on all devices. **[ticked]** simplify#L-19
 - A synced project takes about 3 times its size per device: shrink it before release, without slowing the main work. **[picked]** "Shrink first" project-copy-3#Q-2
 - A name Windows can't use: one sentence with a suggested new name. **[ticked]** simplify#L-29
-- Files that change how the assistant or editor behaves: **not finally decided** (see Open). What he approved: a strip and the line "Some files that change how your assistant or editor works were not copied." **[picked]** project-copy-3#W-2, T-9, 12-12. His "same as enabling the existing sycn feature" was about git, not these files.
+- Files that change how the assistant or editor behaves sync like any other (his "yes they should sync", 12-25, above). The strip and line approved 12-12 (project-copy-3#W-2, T-9) are dropped.
 
 Not his decision, our default:
 - "sync is complete" shows only once the files can really be used (he only rejected the other line with "what?").
@@ -289,7 +292,7 @@ Not his decision, our default:
 - It is a waiting room, not a backup: a message goes once every device has it, else after 30 days; 1 GB per paired set, oldest chats let go; all erased after 90 days with no device. **[picked]** q10#Q-1, q12#S-1, q7#Q-3, q13#Q-4
 - Project file changes wait there too, inside the same 1 GB: "everything waiting on it: chat lines, helper files and project file changes". A large project or very large helper files reach a new device only while a device that has them is on. **[yes]** q9#S-3, 11-12; files travel "through the same keepers" and arrive with the chat at a takeover **[picked]** q5#Q-6. (Changed without asking him on 12-11, found 12-26, being put right.)
 - Say nothing about a full server unless it blocks a chat you're resuming. **[his words]** q15#R-3
-- One switch counts for all devices. **[ticked]** simplify#L-4. Turning it off stops new storing; what waits stays until delivered or expired. **[picked]** #Q-25 (told on the card)
+- One switch counts for all devices. **[ticked]** simplify#L-4. Turning it off stops new storing; what waits stays until delivered or expired. **[picked]** #Q-25 (the approved card text does not say it)
 - The switch sits under the devices; title and description are his (below). **[picked]** simplify#Q-15; **[his words]** #Q-25
 - No home-made copy of our server; self-hosting means a super-host. **[picked]** q8#Q-4
 - Free for everyone at fixed limits for now. **[his words]** "it's just going to be free for everyone at our current fixed limits" q7#Q-8
