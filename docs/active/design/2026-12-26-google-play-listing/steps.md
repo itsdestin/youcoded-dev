@@ -9,7 +9,9 @@ card: 31
 Everything else is prepared (listing.md, images/). Stop at any step and send Claude what the screen says.
 
 ## Now: open the account
-1. **Google account.** Use destin@youcoded.ai with two-step verification on. If it has no Google account yet, make one at accounts.google.com with "Use your existing email".
+1. **Google account.** Sign in as **admin@youcoded.ai**, the company Google account made 2026-10-17. Turn on two-step verification. Do not make a new one with destin@youcoded.ai.
+   - Forgot the password: use "Forgot password"; the sign-up mail went to your Gmail.
+   - If Google says Play Console is turned off: admin.google.com > Apps > Additional Google services > Google Play Console > On.
 2. **Sign up** at play.google.com/console/signup and pick **Organization**.
 3. **Fill in:**
    - Organization: Destin's Adventures, LLC
