@@ -1318,30 +1318,6 @@
       "no": "Change it"
     },
     {
-      "id": "T-form",
-      "words": true,
-      "surface": "Ready-made designs",
-      "path": "Controls",
-      "headline": "Form controls",
-      "screens": [
-        {
-          "picture": "pictures/tpl-form-c.png",
-          "label": "Computer",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/tpl-form-p.png",
-          "label": "Phone",
-          "shows": "proposed"
-        }
-      ],
-      "changed": "Agents copy these when people type, tick or choose inside a card. A problem shows right under its box.",
-      "notice": "New forms will look like Account and Submit a ticket.",
-      "yes": "Approve",
-      "no": "Change it",
-      "resolved": "The error now has its own question with three looks. Every form look in the app is shown side by side, with two questions about making them match."
-    },
-    {
       "id": "PT-4",
       "page": "Cards and full screens to approve",
       "stage": "design",
@@ -2546,9 +2522,7 @@
             }
           ]
         }
-      ],
-      "reopened": "You preferred the colored boxes and the wide Details row, but none of the looks quite fit.",
-      "reframed": "Every look is now on the same real screens, and they differ in one thing only."
+      ]
     },
     {
       "id": "P-error",
@@ -2601,8 +2575,7 @@
       "changed": "The red outline is new. The message keeps its own row, now at the same small distance under every box. Nothing else on these forms changes.",
       "notice": "Every form in the app will do this. The message pushes what is below it down a little, as it does today.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You said to go back to the row under the box, and to add a red outline to the text box."
+      "no": "Change it"
     },
     {
       "id": "PS-2",
@@ -2787,8 +2760,6 @@
           ]
         }
       ],
-      "reopened": "You said the last looks were a step back, and you could not tell which real cards they were for.",
-      "reframed": "Every look is now on the app’s real cards, and each picture names its screen.",
       "matched": "Labels on cards"
     },
     {
@@ -2952,8 +2923,6 @@
           ]
         }
       ],
-      "reopened": "You could not tell which screens the last looks were for, so you could not judge them.",
-      "reframed": "Both looks are now on six real screens. The next card names every other place.",
       "matched": "Empty lists inside a screen"
     },
     {
@@ -3079,7 +3048,6 @@
           ]
         }
       ],
-      "reopened": "You said the last looks were getting worse and drifting away from how the app looks.",
       "matched": "Marketplace banner"
     },
     {
@@ -3087,71 +3055,7 @@
       "page": "Lists you pick from",
       "stage": "design",
       "part": "real-screens",
-      "intro": "First the folder list you asked for, then four lists to match it. Tick each new look you want, or press the pencil to change it or keep today’s."
-    },
-    {
-      "id": "S-folder",
-      "words": true,
-      "surface": "New session",
-      "path": "New session → Project folder",
-      "headline": "The folder list in New session, redrawn to match the model menu below it",
-      "screens": [
-        {
-          "picture": "pictures/r4-folder-today-few.png",
-          "label": "Today: a few projects",
-          "shows": "today"
-        },
-        {
-          "picture": "pictures/r4-folder-now-few.png",
-          "label": "New: a few projects",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-list-now-new.png",
-          "label": "The model menu, as proposed below",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-now-many.png",
-          "label": "New: more than five projects",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-now-search.png",
-          "label": "New: searching",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-now-none.png",
-          "label": "New: no match",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-today-phone.png",
-          "label": "Today: phone",
-          "shows": "today"
-        },
-        {
-          "picture": "pictures/r4-folder-now-phone.png",
-          "label": "New: phone, a few projects",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-now-phone-many.png",
-          "label": "New: phone, more than five",
-          "shows": "proposed"
-        },
-        {
-          "picture": "pictures/r4-folder-now-dark.png",
-          "label": "New: dark theme",
-          "shows": "proposed"
-        }
-      ],
-      "changed": "Each folder is one line, like a model. With more than five projects, a search box appears. “No folder” is a normal row with the same icon, and says only “Just chat”. The chosen folder is grey, without the tick.",
-      "notice": "A row shows the folder’s place in short, such as “projects”. The full path shows when you point at the row, so a phone no longer shows it. The grey row stays even if you keep the model menu’s black one. Default project folder in Settings changes too.",
-      "yes": "Approve",
-      "no": "Change it",
-      "matched": "Folder list in New session"
+      "intro": "Tick each new look you want, or press the pencil to change it or keep today’s."
     },
     {
       "id": "P-search",
@@ -3229,9 +3133,264 @@
             "change": "Its place and look change. It still shows for every search."
           }
         }
+      ]
+    },
+    {
+      "id": "PS-6",
+      "page": "Matching lists, forms and errors",
+      "stage": "design",
+      "part": "search-lists",
+      "intro": "Two designs to approve and two small choices. Press any picture to see it larger."
+    },
+    {
+      "id": "S-folder",
+      "words": true,
+      "surface": "New session",
+      "path": "New session → Project folder",
+      "headline": "The folder list in New session, now built from the same pieces as the model menu",
+      "screens": [
+        {
+          "picture": "pictures/r5-folder-pair.png",
+          "label": "New: folder list, “co” typed",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-model-pair.png",
+          "label": "Model menu, “son” typed",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-few.png",
+          "label": "New: a few projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-none.png",
+          "label": "New: no match",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-search-phone.png",
+          "label": "New: phone, searching",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-model-search-phone.png",
+          "label": "Model menu: phone, searching",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-same.png",
+          "label": "New: same name, pointing at one",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-few-phone.png",
+          "label": "New: phone, a few projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-pair-dark.png",
+          "label": "New: dark theme",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-model-pair-dark.png",
+          "label": "Model menu: dark theme",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-many.png",
+          "label": "New: more than five projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-settings.png",
+          "label": "New: Settings → Default project folder",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-folder-today.png",
+          "label": "Today: computer",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r5-folder-today-phone.png",
+          "label": "Today: phone",
+          "shows": "today"
+        }
       ],
-      "reopened": "You were confused, and needed to see each list in its real place.",
-      "reframed": "Each list is shown open where you use it, today beside the change. You can say yes to some and no to others."
+      "changed": "The box, search, rows and last line are now the same pieces in both menus, so their sizes match. Rows show only the name. “No folder” is a normal row. Search appears with more than five projects.",
+      "notice": "Paths and the tick are gone, and the chosen folder is grey. Two projects with the same name look alike until you point at one to see its path. A phone has no pointing. Holding a row shows its path, but letting go may choose it. There is no filter button, because there is nothing to filter.",
+      "yes": "Approve",
+      "no": "Change it",
+      "matched": "Folder list in New session",
+      "reopened": "You said it was not right: the search boxes did not match, and the labels after each name were not approved and meant nothing.",
+      "reframed": "The labels are gone. Both menus are shown first, side by side at the same size, each with a search typed."
+    },
+    {
+      "id": "P-switcher",
+      "words": true,
+      "visual": true,
+      "surface": "Projects",
+      "path": "Projects → press the project’s name",
+      "headline": "Should the search in the project switcher get a box too?",
+      "today": "“Jump to project…” is a plain line at the top, with no box around it. Your approved change to the rows below is already in these pictures.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
+      "problem": "The model menus and the new folder list have a search box. You said the project and model search boxes do not match, and may have meant this one too.",
+      "proposal": "Use the same search box here. Nothing else in the popup changes.",
+      "options": [
+        {
+          "id": "box",
+          "label": "Same box as the model menu",
+          "recommended": true,
+          "pros": [
+            "All these lists search the same way.",
+            "It is clearer where you type."
+          ],
+          "cons": [
+            "The popup gets slightly taller.",
+            "On a computer, the search text gets slightly smaller."
+          ],
+          "picture": "pictures/r5-switcher-box.png",
+          "caption": "Projects on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r5-switcher-box-phone.png",
+              "label": "Projects on a phone, searching",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r5-switcher-box-dark.png",
+              "label": "Projects, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "line",
+          "label": "Leave it as you approved it",
+          "pros": [
+            "Nothing more changes.",
+            "The search text stays larger on a computer."
+          ],
+          "cons": [
+            "It stays the only one of these lists with no search box."
+          ],
+          "picture": "pictures/r5-switcher-line.png",
+          "caption": "Projects on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r5-switcher-line-phone.png",
+              "label": "Projects on a phone, searching",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r5-switcher-line-dark.png",
+              "label": "Projects, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T-form",
+      "words": true,
+      "surface": "Ready-made designs",
+      "path": "Controls",
+      "headline": "Form controls: text boxes, ticks and dropdowns",
+      "screens": [
+        {
+          "picture": "pictures/r5-form-c.png",
+          "label": "Computer: text boxes",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-form-p.png",
+          "label": "Phone: text boxes",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-form-pick-c.png",
+          "label": "Computer: ticks and a dropdown",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r5-form-pick-p.png",
+          "label": "Phone: ticks and a dropdown",
+          "shows": "proposed"
+        }
+      ],
+      "changed": "It now follows what you asked for: a red outline with the message in a row right under the box, dark names above, grey words below, and Save inside its box.",
+      "notice": "Nothing in the app changes yet. New forms will copy this. Older forms still differ until they are updated.",
+      "yes": "Approve",
+      "no": "Change it",
+      "reopened": "You asked for the error to belong more clearly to its text box, and for forms to match each other."
+    },
+    {
+      "id": "P-single",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Settings → Assistant settings → Local models",
+      "headline": "In a medium-width error with Details, how wide should a single button be?",
+      "today": "These pictures use the look you picked, with Details on its own line. In a narrow box, a single button is full width. In a medium box, as here, it is short and at the right.",
+      "checked": "Seen in new pictures of the app with your picked look, and read in its code, 2026-12-26.",
+      "problem": "The short button leaves empty space beside it. You said you dislike that.",
+      "proposal": "Make a single button full width here too. Very wide errors, such as those in a chat, stay as you picked. So do errors with two buttons.",
+      "options": [
+        {
+          "id": "full",
+          "label": "Full width",
+          "recommended": true,
+          "pros": [
+            "No empty space beside the button.",
+            "It matches narrow errors, and Add model folder just below it."
+          ],
+          "cons": [
+            "A long, filled button draws more attention."
+          ],
+          "picture": "pictures/r5-notice-full.png",
+          "caption": "Local models on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r5-notice-full-dark.png",
+              "label": "Local models, dark theme",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r5-notice-short.png",
+              "label": "No Details: stays beside the text",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "right",
+          "label": "Short, at the right",
+          "pros": [
+            "The button is quieter."
+          ],
+          "cons": [
+            "It leaves the empty space you dislike.",
+            "The same error changes shape between a narrow and a medium box."
+          ],
+          "picture": "pictures/r5-notice-right.png",
+          "caption": "Local models on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r5-notice-right-dark.png",
+              "label": "Local models, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ]
     }
   ]
 }
