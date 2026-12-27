@@ -4110,6 +4110,7 @@
   },
   {
    "id": "Q-78",
+   "resolved": "Settled: files come back only when you press, and the word is “Restore”. The page is drawn again from scratch.",
    "words": true,
    "visual": true,
    "surface": "Projects",
@@ -4154,6 +4155,7 @@
   },
   {
    "id": "L-33",
+   "resolved": "The page is drawn again. No special case for an unplugged drive: such a folder is simply missing.",
    "words": true,
    "surface": "Projects",
    "path": "The same page",
@@ -4235,6 +4237,7 @@
   },
   {
    "id": "Q-80",
+   "resolved": "Nothing is built for it: “No folder” is due to be replaced.",
    "words": true,
    "visual": false,
    "surface": "Moving a chat",
@@ -4275,6 +4278,7 @@
   },
   {
    "id": "Q-81",
+   "resolved": "A moved chat uses the new computer’s home folder, and home is never a synced project. “My YouCoded” is later work.",
    "words": true,
    "visual": false,
    "surface": "Moving a chat",
@@ -4315,7 +4319,7 @@
 {
  "id": "P-39",
  "page": "What your devices share",
- "intro": "Four new choices. The page before this one still holds earlier questions you haven’t answered.",
+ "intro": "Four choices about what your devices share.",
  "stage": "design"
 },
 {
@@ -4397,6 +4401,7 @@
 },
 {
  "id": "Q-84",
+   "resolved": "Left as built: history is copied once. You found the question confusing, so this is our default, not your choice.",
  "words": true,
  "visual": false,
  "surface": "Projects",
@@ -4469,6 +4474,166 @@
   }
  ],
  "late": "Came up while checking the built work against your earlier notes."
+},
+{
+ "id": "P-40",
+ "page": "Missing folder, drawn again",
+ "intro": "Three new designs; the buttons do nothing yet. Phone, laptop-off and restoring pictures are at the bottom.",
+ "stage": "design"
+},
+{
+ "id": "Q-86",
+ "words": true,
+ "visual": true,
+ "surface": "Projects",
+ "path": "A project whose folder is gone",
+ "headline": "A project’s folder is gone from this computer. Which page should you see?",
+ "today": "The page shows “0 files”, empty tabs, “Add a description” and two sentences saying the same thing.",
+ "checked": "Read the current page’s code; the three designs are built roughly in the app with a made-up project.",
+ "problem": "It is cluttered, and you called the first redraw bad.",
+ "proposal": "A new page with two buttons. “Restore” copies the files back from your laptop. “Locate folder” points to a folder you moved.",
+ "variants": [
+  {
+   "id": "a",
+   "label": "A: centred",
+   "summary": "A large empty folder in the middle, the two buttons under it.",
+   "picture": "images-r18/a.png",
+   "shows": "proposed",
+   "pros": [
+    "You see what is wrong at a glance.",
+    "One obvious next step.",
+    "Looks like the page of a project that is only on another device."
+   ],
+   "cons": [
+    "The most empty space, so your chats start lower."
+   ],
+   "recommended": true
+  },
+  {
+   "id": "b",
+   "label": "B: folder row",
+   "summary": "The missing folder is one row inside the top card.",
+   "picture": "images-r18/b.png",
+   "shows": "proposed",
+   "pros": [
+    "Smallest, so you see the most chats."
+   ],
+   "cons": [
+    "Quiet: it can read as just another setting.",
+    "Closest to the page you rejected."
+   ]
+  },
+  {
+   "id": "c",
+   "label": "C: two devices",
+   "summary": "Your laptop and this computer side by side, with Restore between them.",
+   "picture": "images-r18/c.png",
+   "shows": "proposed",
+   "pros": [
+    "Shows which way the files go without a sentence."
+   ],
+   "cons": [
+    "Big: on a phone your chats are nearly off screen.",
+    "Doesn’t fit when three devices have the files."
+   ]
+  }
+ ]
+},
+{
+ "id": "F-4",
+ "words": true,
+ "surface": "Projects",
+ "path": "The same page",
+ "headline": "The same three on a phone, with the laptop off, and while restoring",
+ "context": true,
+ "gallery": true,
+ "calls": [
+  {
+   "id": "a",
+   "call": "A: centred",
+   "why": "Each picture shows computer and phone.",
+   "picture": "images-r18/a-off-run.png",
+   "shows": "proposed",
+   "picture_name": "Off, then restoring",
+   "before": "images-r18/a-on.png",
+   "before_name": "Laptop on",
+   "before_shows": "proposed"
+  },
+  {
+   "id": "b",
+   "call": "B: folder row",
+   "why": "Each picture shows computer and phone.",
+   "picture": "images-r18/b-off-run.png",
+   "shows": "proposed",
+   "picture_name": "Off, then restoring",
+   "before": "images-r18/b-on.png",
+   "before_name": "Laptop on",
+   "before_shows": "proposed"
+  },
+  {
+   "id": "c",
+   "call": "C: two devices",
+   "why": "Each picture shows computer and phone.",
+   "picture": "images-r18/c-off-run.png",
+   "shows": "proposed",
+   "picture_name": "Off, then restoring",
+   "before": "images-r18/c-on.png",
+   "before_name": "Laptop on",
+   "before_shows": "proposed"
+  }
+ ]
+},
+{
+ "id": "L-34",
+ "words": true,
+ "visual": true,
+ "surface": "Projects",
+ "path": "The same page",
+ "headline": "The new words. Tick each one, or change it.",
+ "picture": "images-r18/a.png",
+ "shows": "proposed",
+ "gallery": true,
+ "calls": [
+  {
+   "id": "missing",
+   "call": "“Folder missing”",
+   "why": "Above where the folder used to be.",
+   "visual": true,
+   "picture": "images-r18/a.png",
+   "shows": "proposed",
+   "more": {
+    "today": "The page says “This project’s location is missing on this device.”",
+    "problem": "A long sentence for something a picture already shows.",
+    "change": "Two words."
+   }
+  },
+  {
+   "id": "locate",
+   "call": "“Locate folder”",
+   "why": "The button for a folder you moved.",
+   "visual": true,
+   "picture": "images-r18/a.png",
+   "shows": "proposed",
+   "more": {
+    "today": "The last drawing said “Find the moved folder”.",
+    "problem": "Long for a button.",
+    "change": "Two words."
+   }
+  },
+  {
+   "id": "off",
+   "call": "“Laptop is off”",
+   "why": "Under Restore, which is greyed out until your laptop is on.",
+   "visual": true,
+   "picture": "images-r18/a-off.png",
+   "shows": "proposed",
+   "more": {
+    "today": "Copying a project says “Laptop is off. Turn it on to copy the project.”",
+    "problem": "Too long to sit under a button.",
+    "change": "Three words. “Laptop” is that device’s own name."
+   }
+  }
+ ]
 }
  ],
  "retired": {
