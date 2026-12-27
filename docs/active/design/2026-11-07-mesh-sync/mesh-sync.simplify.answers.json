@@ -1,63 +1,83 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-25T22:42:34.880Z",
- "submitted": "2026-12-25T22:45:41Z",
- "cur": 0,
+ "started": "2026-12-27T10:27:22.856Z",
+ "submitted": "2026-12-27T10:54:03Z",
+ "cur": 2,
  "answers": {
-  "Q-76": {
+  "Q-78": {
+   "note": "\"get the files back\" makes us sound like we're a bunch of braindead chimps. \"restore\" is fine. this ui is just bad overall. have a sonnet agents review other pages and completely try again. ",
+   "t": 1798368046536,
    "v": "pick",
    "pick": "a",
-   "t": 1798238740307,
-   "note": "is sync still technically enabled in this case? if so, it seems like we should auto-restore hte missing files? but idk",
-   "seconds": 37,
+   "seconds": 161,
    "theme": "youcoded"
   },
-  "L-28": {
+  "L-33": {
    "ok": {},
-   "v": "other",
-   "t": 1798238740307,
+   "t": 1798368046536,
    "changes": {
-    "page": "i think we can clean this up a bit"
+    "clean": "but we can still GREATLY improve the ui and visual styling in this unsynced state",
+    "drive": "confused why we built this error case. do we even plausibly allow users to have a \"synced\" project on a portable/disconnectable drive? i thought \"synced\" projects were always stored in the same place as the app? "
    },
-   "seconds": 37,
+   "v": "other",
+   "seconds": 161,
    "theme": "youcoded"
   },
-  "Q-77": {
+  "Q-79": {
    "v": "pick",
    "pick": "a",
-   "t": 1798238740307,
-   "seconds": 37,
+   "t": 1798368046536,
+   "seconds": 161,
    "theme": "youcoded"
   },
-  "L-29": {
-   "ok": {
-    "one": true
-   },
-   "t": 1798238740307,
+  "Q-80": {
    "v": "other",
-   "changes": {
-    "many": "this is kinda terrible ui/ux"
-   },
-   "seconds": 37,
+   "t": 1798368046536,
+   "note": "i think this doesnt really matter. cuz we eventually plan to replace no folder/home with new incognito/your assistant (which i just realized we should change to \"my youcoded\" on relevant card) options. i assume incognito will not have real files to sync at all, while \"my youcoded\" will be a normal synced project built in to the app. and in that case i'd think this may conflict or not be relevant",
+   "seconds": 161,
    "theme": "youcoded"
   },
-  "L-32": {
-   "ok": {
-    "stopped": true,
-    "other": true,
-    "hidden": true
-   },
-   "t": 1798238740307,
-   "v": "yes",
-   "seconds": 37,
+  "Q-81": {
+   "v": "other",
+   "t": 1798368046536,
+   "note": "i think yes. but also we should never really count the \"home\" folder as a synced or syncable project. this will probably be another special case like \"incognito\" and \"my youcoded\". however, when we add \"my youcoded\", we should not offer home by default and only show home folders if the user explicitly adds to their project list.",
+   "seconds": 161,
+   "theme": "youcoded"
+  },
+  "Q-82": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1798368842324,
+   "seconds": 199,
+   "theme": "youcoded"
+  },
+  "Q-83": {
+   "v": "pick",
+   "pick": "each",
+   "t": 1798368842324,
+   "seconds": 199,
+   "theme": "youcoded"
+  },
+  "Q-84": {
+   "v": "other",
+   "t": 1798368842324,
+   "note": "this is very confusing",
+   "seconds": 199,
+   "theme": "youcoded"
+  },
+  "Q-85": {
+   "v": "pick",
+   "pick": "after",
+   "t": 1798368842324,
+   "seconds": 199,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-25T22:37:58Z",
+  "at": "2026-12-27T03:36:36Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "9a072ea17b80483461a00220999ec2eaf9ebcf38",
-  "spec_sha256": "321cf6fc8d65334b0ad5785a7b69ef1d288623ae84e254abb1f65de670a42bf4",
+  "commit": "ec33da07204459e4a79341ad37edb2a6b52add3f",
+  "spec_sha256": "25edcb4eb278b993bf9baeb8b749d8ce5c1b3da8f9ec79b94f7e7c6de6cb9f4d",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -161,7 +181,16 @@
    "L-28",
    "Q-77",
    "L-29",
-   "L-32"
+   "L-32",
+   "Q-78",
+   "L-33",
+   "Q-79",
+   "Q-80",
+   "Q-81",
+   "Q-82",
+   "Q-83",
+   "Q-84",
+   "Q-85"
   ]
  }
 }

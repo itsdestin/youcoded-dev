@@ -107,6 +107,7 @@ Not his decision, our default:
 - A computer's terminal on a phone refits to the phone's width, as Remote access does (readable, no sideways scroll). **[his words]** "i feel like the existing remote access approach is pretty decent?" simplify#Q-66, 12-25
 - Any paired device can answer permission requests; they look identical everywhere. **[picked]** q12#Q-3; design-watching#W-11
 - "Always allow" from any device; no per-chat switch for letting other devices type; one tap on a phone. **[picked]** q15#P-6, P-7, P-8, 11-15
+- An "Always allow" counts only on the computer that ran the chat; each computer asks for itself. **[picked]** simplify#Q-83, 12-27
 - Who approved: only a line inside the expanded permission card. **[his words]** "this should not be a separate notice." design-watching#W-12, 12-07
 - No switch to keep a chat on one device. **[his words]** "this would be fucking miserable" q15#P-9, 11-15
 - Chip directly right of the model chip, phone and computer. **[his words]** design-watching#W-1, W-2, 12-07
@@ -230,6 +231,12 @@ Not his decision, our default:
 - No buddy character on welcome screens, the taken-over screen, the no-projects card or the tour (the floating buddy stays). Centre that card, text left, no separate "projects" line. **[ticked]** and **[his words]** simplify#L-24, 12-25
 - One label per project; it turns red "Sync problem" only when you must act or a file isn't getting across; smaller notices sit inside it; no orange mark. **[picked]** simplify#Q-77, 12-25
 - A synced project whose folder is gone from here is one row, "Only on Laptop". **[picked]** simplify#Q-76, 12-25
+- Its files come back only when you press a button, never by themselves; a second button finds a folder you moved. The word is "Restore". **[picked]** A; **[his words]** ""get the files back" makes us sound like we're a bunch of braindead chimps. "restore" is fine." simplify#Q-78, 12-27
+- That page drops the description, counts, file tabs and "New conversation". **[ticked with a note]** simplify#L-33. No special case for an unplugged drive: he questioned it ("confused why we built this error case"); it is not built, such a folder is simply missing.
+- Several files Windows can't name: one sentence, one button, a window with old and new names side by side, all renamed at once. **[picked]** A, simplify#Q-79, 12-27
+- A chat in the home folder that moves runs in the new computer's own home folder. The home folder is never a synced or syncable project. Later, with "My YouCoded": home is not offered by default, only if you add it to your projects. **[his words]** simplify#Q-81, 12-27
+- Claude's own notes about a project travel with a synced project, before the release. **[picked]** simplify#Q-82, 12-27
+- A project's git history is copied once, as built. He found the question confusing (simplify#Q-84), so this is our default, not his pick.
 - A stopped project can sync again, on all devices; "You can't undo this here." is removed. **[picked]** simplify#Q-70; **[ticked]** #L-21
 - With Sync off in Settings the box has no Stop syncing; a second failure adds Report bug and Diagnose. **[ticked]** simplify#L-12
 - Stop syncing takes it off devices with no copy; devices with a copy keep it. **[ticked]** simplify#L-20
@@ -350,15 +357,16 @@ Not his decision, our default:
 - New chats and automations prefer the super-host. **[ticked]** self-hosting#E-1
 - Searching chats that never ran here. simplify#L-13
 - A full versions management view. **[his words]** q5#N-10
+- A Duplicate button for chats. **[picked]** after the release, simplify#Q-85, 12-27
 
 ## Open
 1. "Enable cloud caching?": keep the question mark? He typed it (simplify#Q-15, Q-25), ticked a row turning it into a statement (agent-workflow#L-decide, 12-25), later that day said of other toggles "i like the question for some of these toggles". The app has the "?". Leave it until he answers.
 2. (Settled 12-25: files that change how the assistant behaves sync like any other file. See Projects and files.)
-3. Getting a missing synced folder back (simplify#Q-78, unanswered). He asked "is sync still technically enabled in this case?" (Q-76): it is, and nothing is deleted on the other device. "Enable sync" is the wrong button there.
-4. That project's page: redraw. "i think we can clean this up a bit" simplify#L-28.
-5. Many files Windows can't name: redraw; "this is kinda terrible ui/ux" simplify#L-29 (Q-79 unanswered).
-6. Files made in a "No folder" chat: do they move with it? (simplify#Q-80, unanswered)
-7. A home-folder chat moved to another computer: use its home folder? (simplify#Q-81, unanswered)
+3. (Settled 12-27: simplify#Q-78. See Projects and files.)
+4. That project's page: redraw from scratch, being done. **[his words]** "this ui is just bad overall. have a sonnet agents review other pages and completely try again." simplify#Q-78; "we can still GREATLY improve the ui and visual styling in this unsynced state" #L-33, 12-27.
+5. (Settled 12-27: simplify#Q-79. See Projects and files.)
+6. (Dropped 12-27: simplify#Q-80, "i think this doesnt really matter". Nothing is built for it; "No folder" is to be replaced, card 57.)
+7. (Settled 12-27: simplify#Q-81. See Projects and files.)
 8. Super-host row after catching up: approved list says "Always on" (self-hosting#E-1), the tag is "super-host". Which words?
 9. The phone cuts off the title "Keep syncing when the app is closed" (noted on simplify#L-16).
 10. Remote access later: Tailscale or a route through our server; password or approving each browser. "idk yet." remote#Q-2, Q-5.
