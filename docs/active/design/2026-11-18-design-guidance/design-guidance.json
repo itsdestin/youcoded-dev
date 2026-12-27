@@ -1680,8 +1680,7 @@
       "changed": "You said the highlight needs “corner rounding that matches the outer container”. The designs for small menus, dropdowns and search lists now do that.",
       "notice": "New menus will never have a square highlight inside a round menu. The search lists already in the app have their own page in this round.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You said the highlight’s corners must match the menu around it, and that “search and add” has several versions in the app."
+      "no": "Change it"
     },
     {
       "id": "T-empty",
@@ -1724,8 +1723,7 @@
       "changed": "You said these should “always be centered in the window, instead of sitting at the top”. All three now sit in the middle on a phone.",
       "notice": "This is for a whole screen with nothing else on it. An empty list inside a screen is asked separately in this round.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You said loading, empty and error messages on a phone should be centered in the window, not at the top."
+      "no": "Change it"
     },
     {
       "id": "T-panels",
@@ -1763,8 +1761,7 @@
       "changed": "You said “improve centering on phone”. The ✕ now lines up with the right edge of the cards, and the bottom button has equal space around it.",
       "notice": "The change is small. Whether the title should be centered too is asked separately in this round.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You approved this and asked for better centering on phone."
+      "no": "Change it"
     },
     {
       "id": "T-chips",
@@ -1802,300 +1799,7 @@
       "changed": "You said status should “ALWAYS be at the top right”. It now is, on cards and on detail pages. The star sits just left of it.",
       "notice": "A card with no status keeps its star at the far right. The grey and colored labels under the name are asked separately in this round.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You said the sync status should always be at the top right, and that one card had too many label styles."
-    },
-    {
-      "id": "PN-2",
-      "page": "Notices, labels and errors",
-      "stage": "design",
-      "part": "app-looks",
-      "intro": "Pick a look for each. The app stays as it is until you have seen the real change."
-    },
-    {
-      "id": "P-notice",
-      "words": true,
-      "visual": true,
-      "surface": "Look of the app",
-      "path": "Notices",
-      "headline": "Which look should notices and errors have?",
-      "today": "Notices are tinted boxes: grey for news, orange for a warning, red for an error. “Details” is a wide row inside the box.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "You asked to see more ways to style them, with less dead space. The Details row makes a short error tall.",
-      "proposal": "Make Details a normal button beside Try again, and make the first sentence stand out more so it reads first. All three looks already follow your button rules.",
-      "options": [
-        {
-          "id": "details-button",
-          "label": "Details as a button",
-          "pros": [
-            "The shortest error box, with the least dead space.",
-            "You see what happened first, because the first sentence stands out more."
-          ],
-          "cons": [
-            "Two buttons sit side by side on an error, where there was one.",
-            "The text has two shades."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-notice-details-button-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-notice-details-button-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "tinted",
-          "label": "Tinted, Details row",
-          "pros": [
-            "Closest to what you already know.",
-            "Details is clearly something that opens."
-          ],
-          "cons": [
-            "The tallest error box.",
-            "All the text is the same grey, so nothing stands out."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-notice-tinted-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-notice-tinted-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "plain-card",
-          "label": "Plain, colored icon",
-          "pros": [
-            "The calmest look, with little color.",
-            "Details is only a small arrow."
-          ],
-          "cons": [
-            "Errors are easier to miss.",
-            "The icon takes space, so long text wraps to more lines on a phone."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-notice-plain-card-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-notice-plain-card-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "P-labels",
-      "words": true,
-      "visual": true,
-      "surface": "Look of the app",
-      "path": "Cards",
-      "headline": "How should the labels on a card look?",
-      "today": "The app has three label styles: status pills and grey fact boxes on Marketplace cards, and colored tags on sessions. The project card you saw last time mixed all three.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "You said there are too many styles on one card and it looks janky.",
-      "proposal": "Let only the status be a pill. Facts become plain grey words, and tags become a small colored icon with a word.",
-      "options": [
-        {
-          "id": "status-only",
-          "label": "Only status is a pill",
-          "pros": [
-            "One pill per card, so the status is easy to spot.",
-            "A green tag can no longer be mistaken for “Synced”, or a red one for a problem."
-          ],
-          "cons": [
-            "Tags stand out less.",
-            "Tags on cards would look different from tags you add in Session details."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-labels-status-only-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-labels-status-only-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "gray-facts",
-          "label": "Plain facts, colored tags",
-          "pros": [
-            "Tags look the same as everywhere else in the app.",
-            "Facts are quiet."
-          ],
-          "cons": [
-            "Two kinds of colored pill stay on each card, and a red tag can look like a problem.",
-            "The tallest card."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-labels-gray-facts-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-labels-gray-facts-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "one-style",
-          "label": "One grey style",
-          "pros": [
-            "Everything matches.",
-            "Cards are short."
-          ],
-          "cons": [
-            "Many pills in one row, so nothing stands out.",
-            "On a phone the last ones are cut off."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-labels-one-style-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-labels-one-style-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "two-lines",
-          "label": "Tags at the right",
-          "pros": [
-            "Cards are short, with little dead space.",
-            "Status and tags line up at the right."
-          ],
-          "cons": [
-            "On a phone, tags push the facts out of view.",
-            "Status and tags sit close together and look alike."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-labels-two-lines-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-labels-two-lines-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ]
-    },
-    {
-      "id": "P-error",
-      "words": true,
-      "visual": true,
-      "surface": "Look of the app",
-      "path": "Text boxes",
-      "headline": "How should an error attach to its text box?",
-      "today": "In most places a pink box appears a little below the text box, and the text box itself does not change. Renaming a file is the only place where the edge turns red.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "You said the error should be more clearly attached to the text box.",
-      "proposal": "Join them: the text box and its error become one shape.",
-      "options": [
-        {
-          "id": "joined",
-          "label": "Joined to the box",
-          "pros": [
-            "There is no doubt which box is wrong.",
-            "Long messages fit."
-          ],
-          "cons": [
-            "Everything below moves down when it appears.",
-            "It is a new look for the app."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-error-joined-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-error-joined-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "under",
-          "label": "Small box right under",
-          "pros": [
-            "It matches how renaming a file already looks.",
-            "It is quieter than the joined look."
-          ],
-          "cons": [
-            "There is still a gap between the two.",
-            "Everything below moves down when it appears."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-error-under-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-error-under-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "inside",
-          "label": "Inside the box",
-          "pros": [
-            "Nothing on the page moves.",
-            "It is the most compact."
-          ],
-          "cons": [
-            "Only two or three words fit.",
-            "It takes the place of the Save button."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-error-inside-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-error-inside-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ]
+      "no": "Change it"
     },
     {
       "id": "PN-3",
@@ -2103,240 +1807,6 @@
       "stage": "design",
       "part": "app-looks",
       "intro": "Pick a look for each. The app stays as it is until you have seen the real change."
-    },
-    {
-      "id": "A-empty",
-      "words": true,
-      "visual": true,
-      "surface": "Look of the app",
-      "path": "Empty lists",
-      "headline": "What should an empty list inside a screen show?",
-      "today": "Empty lists, such as the skills list, show one grey line, sometimes with a small button in the middle.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "The line is easy to miss, and the big first-time card is too much for one empty list.",
-      "proposal": "Use a slim outlined row where the first item would go. The words are at the left and the button at the right. On a phone the button goes below at full width.",
-      "options": [
-        {
-          "id": "row",
-          "label": "Slim outlined row",
-          "pros": [
-            "It clearly marks an empty spot.",
-            "On a computer it takes one line."
-          ],
-          "cons": [
-            "The dashed edge is one more line style to look at.",
-            "On a phone it is taller than plain text."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-empty-row-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-empty-row-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "heading-button",
-          "label": "Button beside the heading",
-          "pros": [
-            "The least space of all.",
-            "The button can stay there once the list has items."
-          ],
-          "cons": [
-            "The message is plain text and easy to miss.",
-            "The button is far from the message."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-empty-heading-button-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-empty-heading-button-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "icon-row",
-          "label": "Row with an icon",
-          "pros": [
-            "It looks finished, and has room to explain."
-          ],
-          "cons": [
-            "It looks like a real item in the list.",
-            "It is taller, and has more to read."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-empty-icon-row-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-empty-icon-row-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "centered",
-          "label": "Centered box",
-          "pros": [
-            "The hardest to miss."
-          ],
-          "cons": [
-            "The most dead space.",
-            "The button sits in the middle, which you usually avoid."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-empty-centered-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-empty-centered-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ],
-      "reopened": "You did not love the quiet line or the first-time card, and thought there might be a cleaner middle ground."
-    },
-    {
-      "id": "A-banner",
-      "words": true,
-      "visual": true,
-      "surface": "Look of the app",
-      "path": "Marketplace",
-      "headline": "How should the Marketplace’s Featured banner look?",
-      "today": "One pick shows at a time and changes by itself. View details is at the bottom left, and the dots are at the bottom right.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "The button and the dots pull in different directions, and most of the banner is empty.",
-      "proposal": "Show all three picks at once as small cards. You press a card to open it, so there is no button or dots.",
-      "options": [
-        {
-          "id": "three-cards",
-          "label": "Three cards",
-          "pros": [
-            "You see every pick without waiting.",
-            "No dead space, no dots, and no button to place."
-          ],
-          "cons": [
-            "No single pick gets the spotlight.",
-            "On a phone you swipe sideways to see the others."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-banner-three-cards-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-banner-three-cards-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "whole-banner",
-          "label": "Whole banner opens",
-          "pros": [
-            "The quietest look.",
-            "Pressing anywhere opens it."
-          ],
-          "cons": [
-            "The small arrow is easy to miss.",
-            "It is mostly empty on a wide window."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-banner-whole-banner-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-banner-whole-banner-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "title-line",
-          "label": "Button beside the name",
-          "pros": [
-            "The button is clear and near the name.",
-            "The description uses the full width."
-          ],
-          "cons": [
-            "It is mostly empty on a wide window.",
-            "The dots stay."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-banner-title-line-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-banner-title-line-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "side-card",
-          "label": "Button in a side card",
-          "pros": [
-            "It fills the empty right side.",
-            "You see who made it before you open it."
-          ],
-          "cons": [
-            "The tallest on a phone.",
-            "A card inside a banner is busier."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-banner-side-card-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-banner-side-card-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ],
-      "reopened": "You did not like View details at the bottom left or the bottom right. Neither felt clean enough.",
-      "screens": [
-        {
-          "picture": "pictures/r3-banner-today-c.png",
-          "label": "Today, computer",
-          "shows": "today"
-        },
-        {
-          "picture": "pictures/tpl-f-left-p.png",
-          "label": "Today, phone",
-          "shows": "today"
-        }
-      ]
     },
     {
       "id": "P-center",
@@ -2818,7 +2288,8 @@
           "call": "Not pictured",
           "why": "The list of voices for reading aloud. Each look is pictured in one place. Number 8, for example, is also in Projects and the Marketplace."
         }
-      ]
+      ],
+      "resolved": "The folder list has its own card this round, with the changes you asked for. The other lists are shown open in their real places."
     },
     {
       "id": "PN-7",
@@ -2826,73 +2297,6 @@
       "stage": "design",
       "part": "app-looks",
       "intro": "Two questions about the lists you just saw. Nothing in the app changes until you have seen it."
-    },
-    {
-      "id": "P-search",
-      "words": true,
-      "visual": true,
-      "surface": "Search lists",
-      "path": "Projects, models and providers",
-      "headline": "Should every list you search and pick from look the same?",
-      "today": "The project switcher, the two model menus and Add provider each have their own look. The chosen row is grey in some and black in others.",
-      "checked": "Seen in pictures of the app and read in its code, 2026-12-26.",
-      "problem": "The same action looks different each time. Lines, highlights and the last row all vary.",
-      "proposal": "Use one look for those four: search at the top, then rows, a thin line and a centered last row, such as “Add a project”. The highlight is always grey, with matching corners.",
-      "options": [
-        {
-          "id": "one",
-          "label": "One look for all",
-          "pros": [
-            "Once you know one, you know them all.",
-            "New lists have one look to copy."
-          ],
-          "cons": [
-            "Model menus lose their black row, so the chosen model stands out less.",
-            "Four familiar menus change."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-picker-c.png",
-              "label": "Computer",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r3-picker-p.png",
-              "label": "Phone",
-              "shows": "proposed"
-            }
-          ],
-          "recommended": true
-        },
-        {
-          "id": "leave",
-          "label": "Leave them as they are",
-          "pros": [
-            "Nothing you are used to moves.",
-            "The chosen model keeps its black row."
-          ],
-          "cons": [
-            "The mix stays, and new lists may add to it."
-          ],
-          "screens": [
-            {
-              "picture": "pictures/r3-q-list-projects.png",
-              "label": "Project switcher",
-              "shows": "today"
-            },
-            {
-              "picture": "pictures/r3-q-list-model.png",
-              "label": "New session: model",
-              "shows": "today"
-            },
-            {
-              "picture": "pictures/r3-q-list-chip.png",
-              "label": "Model menu in a chat",
-              "shows": "today"
-            }
-          ]
-        }
-      ]
     },
     {
       "id": "P-tags",
@@ -2945,7 +2349,889 @@
             }
           ]
         }
+      ],
+      "resolved": "Dropped. Tags stay exactly as they are today, and you will not be asked again."
+    },
+    {
+      "id": "PS-1",
+      "page": "Errors, on real screens",
+      "stage": "design",
+      "part": "real-screens",
+      "intro": "Every picture is the real app with the change made in a test copy. Your app has not changed."
+    },
+    {
+      "id": "P-notice",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Chats, Settings popups, updates, Marketplace",
+      "headline": "Errors with a Details row, in chats, Settings, updates and Marketplace installs: where should Details sit?",
+      "today": "Details is a wide row inside the red box. The button sits below it at the right, with empty space beside it. When an error has no Details, its text can wrap early to make room for the button.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
+      "problem": "You prefer the colored box and the wide Details row, but no look quite fit. You also dislike early wrapping, floating buttons and dead space.",
+      "proposal": "Keep the box and the wide row. Text always uses the full width before it wraps. Only the place of Details differs. Errors with no Details look the same in all three, as in the last two pictures here.",
+      "screens": [
+        {
+          "picture": "pictures/r4-notice-today-chat.png",
+          "label": "Today: a chat on a computer",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-notice-today-popup.png",
+          "label": "Today: Settings → Contribute",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-notice-today-phone.png",
+          "label": "Today: a chat on a phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-notice-resume-today.png",
+          "label": "Today: Resume session, no Details",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-notice-resume-now.png",
+          "label": "All three: Resume session",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-notice-market-now.png",
+          "label": "All three: Marketplace",
+          "shows": "proposed"
+        }
+      ],
+      "options": [
+        {
+          "id": "foot",
+          "label": "Along the bottom",
+          "pros": [
+            "The cleanest look: Details is part of the red box, not a box inside it.",
+            "On a narrow box or a phone the button is full width, as you prefer."
+          ],
+          "cons": [
+            "The button comes before Details. Today it comes after.",
+            "When two long buttons do not fit beside the text, they take their own line at the right."
+          ],
+          "recommended": true,
+          "picture": "pictures/r4-notice-foot-chat.png",
+          "caption": "A chat on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-notice-foot-popup.png",
+              "label": "Settings → Contribute, closed",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-foot-open.png",
+              "label": "Settings → Contribute, opened",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-foot-sync.png",
+              "label": "Settings → Backup & sync",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-foot-phone.png",
+              "label": "A chat on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-foot-update.png",
+              "label": "Update available, two buttons",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-foot-dark.png",
+              "label": "Contribute, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "beside",
+          "label": "Beside the button",
+          "pros": [
+            "The shortest box, with the least empty space.",
+            "Two buttons still fit beside Details in the update popup."
+          ],
+          "cons": [
+            "The button is not full width on a phone or a narrow box.",
+            "Opened details show in a second box under the row."
+          ],
+          "picture": "pictures/r4-notice-beside-chat.png",
+          "caption": "A chat on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-notice-beside-popup.png",
+              "label": "Settings → Contribute, closed",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-beside-open.png",
+              "label": "Settings → Contribute, opened",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-beside-sync.png",
+              "label": "Settings → Backup & sync",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-beside-phone.png",
+              "label": "A chat on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-beside-update.png",
+              "label": "Update available, two buttons",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-beside-dark.png",
+              "label": "Contribute, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "own",
+          "label": "On its own line",
+          "pros": [
+            "The closest to today.",
+            "On a narrow box or a phone the button is full width, as you prefer."
+          ],
+          "cons": [
+            "The tallest box, and a box inside a box.",
+            "The button comes before Details in a wide box and after it in a narrow one.",
+            "Two long buttons can take their own line at the right."
+          ],
+          "picture": "pictures/r4-notice-own-chat.png",
+          "caption": "A chat on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-notice-own-popup.png",
+              "label": "Settings → Contribute, closed",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-own-open.png",
+              "label": "Settings → Contribute, opened",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-own-sync.png",
+              "label": "Settings → Backup & sync",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-own-phone.png",
+              "label": "A chat on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-own-update.png",
+              "label": "Update available, two buttons",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-notice-own-dark.png",
+              "label": "Contribute, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ],
+      "reopened": "You preferred the colored boxes and the wide Details row, but none of the looks quite fit.",
+      "reframed": "Every look is now on the same real screens, and they differ in one thing only."
+    },
+    {
+      "id": "P-error",
+      "words": true,
+      "surface": "Look of the app",
+      "path": "Pick a handle, Account, Add a chip",
+      "headline": "A mistake in a text box: red outline, with the message in its row right under",
+      "screens": [
+        {
+          "picture": "pictures/r4-error-today-handle.png",
+          "label": "Today: Pick a handle",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-error-now-handle.png",
+          "label": "New: Pick a handle",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-error-today-account.png",
+          "label": "Today: Settings → Account",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-error-now-account.png",
+          "label": "New: Settings → Account",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-error-today-chip.png",
+          "label": "Today: Add a chip",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-error-now-chip.png",
+          "label": "New: Add a chip",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-error-now-phone.png",
+          "label": "New: Pick a handle, phone",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-error-now-dark.png",
+          "label": "New: dark theme",
+          "shows": "proposed"
+        }
+      ],
+      "changed": "The red outline is new. The message keeps its own row, now at the same small distance under every box. Nothing else on these forms changes.",
+      "notice": "Every form in the app will do this. The message pushes what is below it down a little, as it does today.",
+      "yes": "Approve",
+      "no": "Change it",
+      "reopened": "You said to go back to the row under the box, and to add a red outline to the text box."
+    },
+    {
+      "id": "PS-2",
+      "page": "Labels on cards, on real screens",
+      "stage": "design",
+      "part": "real-screens",
+      "intro": "Press any picture to see it larger. Nothing in your app has changed."
+    },
+    {
+      "id": "P-labels",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Every card with labels",
+      "headline": "Labels on Marketplace, Your library, Skills, Projects and Resume session cards: how should the grey facts look?",
+      "today": "Statuses are rounded and tags are colored. Grey facts have four looks: squared boxes in the Marketplace, dark rounded ones in Your library, tiny ones in Skills and white ones in Projects. Session files and Office files have no labels.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
+      "problem": "The last round used made-up cards and felt like a step back. On the real cards, the grey facts are what does not match.",
+      "proposal": "Give every grey fact one look. All three include what you already picked: one label height, status at the top right and a green “Installed”. In Your library the plugin’s name moves up beside the author. Resume session keeps its plain words.",
+      "screens": [
+        {
+          "picture": "pictures/r4-labels-today-library.png",
+          "label": "Today: Your library",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-today-phone.png",
+          "label": "Today: Your library on a phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-today-market.png",
+          "label": "Today: Marketplace",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-today-skills.png",
+          "label": "Today: Skills",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-today-projects.png",
+          "label": "Today: Projects → Instructions",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-today-resume.png",
+          "label": "Today: Resume session",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-labels-square-resume.png",
+          "label": "All three: Resume session",
+          "shows": "proposed"
+        }
+      ],
+      "options": [
+        {
+          "id": "square",
+          "label": "Squared boxes",
+          "pros": [
+            "The closest to today: it is what Marketplace cards already have.",
+            "You can tell a fact from a status by its shape."
+          ],
+          "cons": [
+            "Cards keep two shapes: squared facts, and rounded statuses and tags.",
+            "In Your library the last fact can fade off, because the plugin’s name takes room."
+          ],
+          "recommended": true,
+          "picture": "pictures/r4-labels-square-library.png",
+          "caption": "Your library",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-labels-square-market.png",
+              "label": "Marketplace",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-square-skills.png",
+              "label": "Skills",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-square-projects.png",
+              "label": "Projects → Instructions",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-square-phone.png",
+              "label": "Your library on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-square-dark.png",
+              "label": "Your library, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "round",
+          "label": "Rounded boxes",
+          "pros": [
+            "Every label on every card has the same shape."
+          ],
+          "cons": [
+            "A grey fact is easier to mistake for a status.",
+            "Labels are wider, so the last fact fades off more often."
+          ],
+          "picture": "pictures/r4-labels-round-library.png",
+          "caption": "Your library",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-labels-round-market.png",
+              "label": "Marketplace",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-round-skills.png",
+              "label": "Skills",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-round-projects.png",
+              "label": "Projects → Instructions",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-round-phone.png",
+              "label": "Your library on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-round-dark.png",
+              "label": "Your library, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "words",
+          "label": "Plain words",
+          "pros": [
+            "The lightest cards. Only statuses and tags stand out.",
+            "Resume session already shows its facts this way."
+          ],
+          "cons": [
+            "The biggest change to the Marketplace.",
+            "Facts such as “Likely safe” are easier to miss."
+          ],
+          "picture": "pictures/r4-labels-words-library.png",
+          "caption": "Your library",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-labels-words-market.png",
+              "label": "Marketplace",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-words-skills.png",
+              "label": "Skills",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-words-projects.png",
+              "label": "Projects → Instructions",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-words-phone.png",
+              "label": "Your library on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-labels-words-dark.png",
+              "label": "Your library, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ],
+      "reopened": "You said the last looks were a step back, and you could not tell which real cards they were for.",
+      "reframed": "Every look is now on the app’s real cards, and each picture names its screen.",
+      "matched": "Labels on cards"
+    },
+    {
+      "id": "PS-3",
+      "page": "Empty lists, on real screens",
+      "stage": "design",
+      "part": "real-screens",
+      "intro": "These are lists with nothing in them, on a screen that has other things."
+    },
+    {
+      "id": "A-empty",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Empty lists",
+      "headline": "Empty lists in Your library, Projects, Games, Skills, Permissions and Marketplace search: how should they look?",
+      "today": "Most show small grey words in the middle, well below their heading. Some have a small button under the words. Games shows its words at the left.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
+      "problem": "The words float away from the list they are about and leave a big gap. Screens with nothing at all on them are separate: you already approved those as centered.",
+      "proposal": "Put the words where the first item would go. The button sits at the right of the same line. When it does not fit there, it goes below at full width.",
+      "screens": [
+        {
+          "picture": "pictures/r4-empty-today-library.png",
+          "label": "Today: Your library",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-phone.png",
+          "label": "Today: Your library on a phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-games.png",
+          "label": "Today: Games → Friends",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-search.png",
+          "label": "Today: Marketplace search, phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-skills.png",
+          "label": "Today: Skills on a phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-allow.png",
+          "label": "Today: Settings → Permissions",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-empty-today-projects.png",
+          "label": "Today: Projects → Conversations",
+          "shows": "today"
+        }
+      ],
+      "options": [
+        {
+          "id": "soft",
+          "label": "Soft box",
+          "pros": [
+            "You can see where the list is, even when it is empty.",
+            "One box holds the words and the button, so they read as a pair."
+          ],
+          "cons": [
+            "In Games and Permissions it is a box inside a card.",
+            "In a wide window the button is still far from the words."
+          ],
+          "recommended": true,
+          "picture": "pictures/r4-empty-soft-library.png",
+          "caption": "Your library",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-empty-soft-phone.png",
+              "label": "Your library on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-allow.png",
+              "label": "Settings → Permissions",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-games.png",
+              "label": "Games → Friends",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-search.png",
+              "label": "Marketplace search, phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-skills.png",
+              "label": "Skills on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-projects.png",
+              "label": "Projects → Conversations",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-soft-dark.png",
+              "label": "Your library, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "plain",
+          "label": "Plain line",
+          "pros": [
+            "The quietest look, and it takes the least space."
+          ],
+          "cons": [
+            "It is easy to miss.",
+            "In a wide window the button is far from its words, with nothing to join them."
+          ],
+          "picture": "pictures/r4-empty-plain-library.png",
+          "caption": "Your library",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-empty-plain-phone.png",
+              "label": "Your library on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-allow.png",
+              "label": "Settings → Permissions",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-games.png",
+              "label": "Games → Friends",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-search.png",
+              "label": "Marketplace search, phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-skills.png",
+              "label": "Skills on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-projects.png",
+              "label": "Projects → Conversations",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-empty-plain-dark.png",
+              "label": "Your library, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ],
+      "reopened": "You could not tell which screens the last looks were for, so you could not judge them.",
+      "reframed": "Both looks are now on six real screens. The next card names every other place.",
+      "matched": "Empty lists inside a screen"
+    },
+    {
+      "id": "L-empty",
+      "words": true,
+      "context": true,
+      "surface": "Empty lists",
+      "path": "All over the app",
+      "headline": "Everywhere the look you pick will be used",
+      "calls": [
+        {
+          "id": "screens",
+          "call": "Full screens",
+          "why": "Your library: favorites, installed and updates. Projects: files, conversations and instructions. Marketplace: search and comments. Office: recent files, search and earlier versions."
+        },
+        {
+          "id": "side",
+          "call": "Side panels and drawers",
+          "why": "Skills: none installed, no favorites. Session files. Games: friends, and messages in a game. Comments on a file."
+        },
+        {
+          "id": "settings",
+          "call": "Settings and small popups",
+          "why": "Permissions: always allowed. Backup & sync: devices. Voice vocabulary: your words. Session details: tags. Resume session: the tag filter."
+        },
+        {
+          "id": "unseen",
+          "call": "Not pictured this round",
+          "why": "Library updates, Office, Session files, game messages, comments, devices, voice words and tags. They get the same look. Marketplace search is pictured on a phone only."
+        },
+        {
+          "id": "not",
+          "call": "Not these",
+          "why": "A search menu with no match keeps its own short line. A whole screen or side with nothing on it stays centered, as you approved."
+        }
       ]
+    },
+    {
+      "id": "PS-4",
+      "page": "The Marketplace banner",
+      "stage": "design",
+      "part": "real-screens",
+      "intro": "Both keep today’s picks and are shown with the page around them."
+    },
+    {
+      "id": "A-banner",
+      "words": true,
+      "visual": true,
+      "surface": "Look of the app",
+      "path": "Marketplace",
+      "headline": "The Featured banner at the top of the Marketplace: which of these two?",
+      "today": "One pick shows at a time. View details is at the bottom left and the dots are at the bottom right. The banner touches the buttons above it, with no gap.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26. The gap above the banner was measured: there is none.",
+      "problem": "You turned down the button at the bottom left and at the bottom right. You also said the new ideas were drifting away from the app.",
+      "proposal": "Keep today’s picks and words, and use only patterns the app already has. Both options add the missing gap above the banner, the same size as the gap below it.",
+      "screens": [
+        {
+          "picture": "pictures/r4-banner-today-c.png",
+          "label": "Today: computer",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-banner-today-p.png",
+          "label": "Today: phone",
+          "shows": "today"
+        }
+      ],
+      "options": [
+        {
+          "id": "card",
+          "label": "Like the other cards",
+          "pros": [
+            "Borrowed from Editor’s Choice on the same page: the same heading and the same card.",
+            "No button to place. You press the card, as on the rest of the page.",
+            "You see at once whether you have it installed."
+          ],
+          "cons": [
+            "Featured stands out less.",
+            "In a wide window the right side of the card is mostly empty."
+          ],
+          "recommended": true,
+          "picture": "pictures/r4-banner-card-c.png",
+          "caption": "Marketplace on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-banner-card-p.png",
+              "label": "Marketplace on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-banner-card-d.png",
+              "label": "Marketplace, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "top",
+          "label": "Button at the top right",
+          "pros": [
+            "Borrowed from the cards in Settings → Cloud providers: name at the left, button at the right.",
+            "It keeps the big name and the clear button, and is much shorter than today."
+          ],
+          "cons": [
+            "In a wide window the button is far from the name.",
+            "The dots stay at the bottom right, and on a phone they can take a line of their own."
+          ],
+          "picture": "pictures/r4-banner-top-c.png",
+          "caption": "Marketplace on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r4-banner-top-p.png",
+              "label": "Marketplace on a phone",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r4-banner-top-d.png",
+              "label": "Marketplace, dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ],
+      "reopened": "You said the last looks were getting worse and drifting away from how the app looks.",
+      "matched": "Marketplace banner"
+    },
+    {
+      "id": "PS-5",
+      "page": "Lists you pick from",
+      "stage": "design",
+      "part": "real-screens",
+      "intro": "First the folder list you asked for, then the four lists that should match it."
+    },
+    {
+      "id": "S-folder",
+      "words": true,
+      "surface": "New session",
+      "path": "New session → Project folder",
+      "headline": "The folder list in New session, redrawn to match the model menu below it",
+      "screens": [
+        {
+          "picture": "pictures/r4-folder-today-few.png",
+          "label": "Today: a few projects",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-folder-now-few.png",
+          "label": "New: a few projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-list-now-new.png",
+          "label": "The model menu, as proposed below",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-now-many.png",
+          "label": "New: more than five projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-now-search.png",
+          "label": "New: searching",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-now-none.png",
+          "label": "New: no match",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-today-phone.png",
+          "label": "Today: phone",
+          "shows": "today"
+        },
+        {
+          "picture": "pictures/r4-folder-now-phone.png",
+          "label": "New: phone, a few projects",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-now-phone-many.png",
+          "label": "New: phone, more than five",
+          "shows": "proposed"
+        },
+        {
+          "picture": "pictures/r4-folder-now-dark.png",
+          "label": "New: dark theme",
+          "shows": "proposed"
+        }
+      ],
+      "changed": "Each folder is one line, like a model. With more than five projects, a search box appears. “No folder” is a normal row with the same icon, and says only “Just chat”. The chosen folder is grey, without the tick.",
+      "notice": "A row shows the folder’s place in short, such as “projects”. The full path shows when you point at the row, so a phone no longer shows it. The grey row stays even if you keep the model menu’s black one. Default project folder in Settings changes too.",
+      "yes": "Approve",
+      "no": "Change it",
+      "matched": "Folder list in New session"
+    },
+    {
+      "id": "P-search",
+      "words": true,
+      "surface": "Search lists",
+      "path": "Projects, models and providers",
+      "headline": "Four lists you search and pick from: tick each change you want",
+      "gallery": true,
+      "calls": [
+        {
+          "id": "projects",
+          "call": "Projects: the project switcher",
+          "when": "When you press the project’s name in Projects",
+          "then": "The project you are in loses its black outline and keeps the grey background.",
+          "before": "pictures/r4-list-today-projects.png",
+          "picture": "pictures/r4-list-now-projects.png",
+          "before_shows": "today",
+          "shows": "proposed",
+          "before_name": "Today",
+          "picture_name": "Proposed",
+          "more": {
+            "today": "The lit row has a grey background and a black outline. Its corners are tighter than the popup’s.",
+            "problem": "No other list in the app outlines a row.",
+            "change": "Only the outline and the corners change. The rows, statuses and Add a project stay."
+          }
+        },
+        {
+          "id": "new",
+          "call": "New session: the model menu",
+          "when": "When you choose a model for a new session",
+          "then": "The chosen model is grey instead of black, and the lines across the menu are lighter or gone.",
+          "before": "pictures/r4-list-today-new.png",
+          "picture": "pictures/r4-list-now-new.png",
+          "before_shows": "today",
+          "shows": "proposed",
+          "before_name": "Today",
+          "picture_name": "Proposed",
+          "more": {
+            "today": "The chosen model is a black row. A line crosses the whole menu above and below the list.",
+            "problem": "The same menu in a chat already shows the chosen model in grey.",
+            "change": "The chosen model stands out less than it does today. The search, stars and order stay."
+          }
+        },
+        {
+          "id": "chat",
+          "call": "A chat: the model menu",
+          "when": "When you press the model’s name under the message box",
+          "then": "“Manage models and providers” moves to its own centered line, and stays in view while the list scrolls.",
+          "before": "pictures/r4-list-today-chat.png",
+          "picture": "pictures/r4-list-now-chat.png",
+          "before_shows": "today",
+          "shows": "proposed",
+          "before_name": "Today",
+          "picture_name": "Proposed",
+          "more": {
+            "today": "“Manage models and providers” is the last row of the list. With many models, you scroll to reach it.",
+            "problem": "It looks like one more model.",
+            "change": "A thin line sets it apart, as in the project switcher. The menu gets slightly taller."
+          }
+        },
+        {
+          "id": "provider",
+          "call": "Settings → Cloud providers: Add provider",
+          "when": "When you type a provider’s name",
+          "then": "“Other address…” is centered under a thin line, so it no longer looks like a provider.",
+          "before": "pictures/r4-list-today-provider.png",
+          "picture": "pictures/r4-list-now-provider.png",
+          "before_shows": "today",
+          "shows": "proposed",
+          "before_name": "Today",
+          "picture_name": "Proposed",
+          "more": {
+            "today": "“Other address…” is listed like the providers above it.",
+            "problem": "It is a way out, not a match for what you typed.",
+            "change": "Its place and look change. It still shows for every search."
+          }
+        }
+      ],
+      "reopened": "You were confused, and needed to see each list in its real place.",
+      "reframed": "Each list is shown open where you use it, today beside the change. You can say yes to some and no to others."
     }
   ]
 }
