@@ -57,3 +57,28 @@ Not current. Do not build from this page.
 - D65 | 2026-12-26 | design-guidance#T-chips | pic: pictures/tpl-chips-c.png | replaced-by: D77 | He answered this again on 2026-12-26.
   Chips, pills and tags: Something else. (also: pictures/tpl-chips-p.png, pictures/tpl-chips-x.png)
   > no. this is terrible. like actually actively the opposite of many decisions i've made. the "sync" or whatever chips should ALWAYS be at the top right (fully right-aligned inside the card) unless i explicitly approve/request otherwise. i also think there are way too many different stlyes of tag/chip on this single card and it looks really janky
+- D80 | 2026-12-26 | design-guidance#P-error | pic: none | replaced-by: D90 | He answered this again on 2026-12-26.
+  How should an error attach to its text box? Something else.
+  > okay lets just go back to how it was last round, with row under. but add the red outline to the text box
+- D69 | 2026-12-26 | design-guidance#A-empty | pic: none | replaced-by: D92 | He answered this again on 2026-12-26.
+  What should a list show when it has nothing in it? Something else.
+  > idk. i think i'd need to see more examples. idk if i love either of these, there might be a cleaner middleground somewhere.
+- D72 | 2026-12-26 | design-guidance#A-banner | pic: none | replaced-by: D93 | He answered this again on 2026-12-26.
+  Should View details on the Marketplace banner move to the bottom right? Something else.
+  > idk if i like either of these. neither feels quite as clean as i'd like
+## real-screens
+- D78 | 2026-12-26 | design-guidance#P-notice | pic: none | replaced-by: D89 | He answered this again on 2026-12-26.
+  Which look should notices and errors have? Something else.
+  > i dont know if any of these quite fit what i was looking for? i definitely prefer the colored boxes tho, and think i prefer the expanded details row.
+- D79 | 2026-12-26 | design-guidance#P-labels | pic: none | replaced-by: D91 | He answered this again on 2026-12-26.
+  How should the labels on a card look? Something else.
+  > we're regressing a bit it seems with this round? i'm also not sure which real card variants these would appear on? i think i need to see examples of this on real surfaces to judge appropriatley
+- D81 | 2026-12-26 | design-guidance#A-empty | pic: none | replaced-by: D92 | He answered this again on 2026-12-26.
+  What should an empty list inside a screen show? Something else.
+  > its hard to tell what these would look like in various real applications. like idk what pages/surfaces/etc this would appear on, so i cant really judge any of these well.
+- D82 | 2026-12-26 | design-guidance#A-banner | pic: pictures/r3-banner-today-c.png | replaced-by: D93 | He answered this again on 2026-12-26.
+  How should the Marketplace’s Featured banner look? Something else. (also: pictures/tpl-f-left-p.png)
+  > once again these seem to be getting worse somehow and drifting further from existing app ui principles.
+- D87 | 2026-12-26 | design-guidance#P-search | pic: none | replaced-by: D95 | He answered this again on 2026-12-26.
+  Should every list you search and pick from look the same? Something else.
+  > confused. i feel like i need to see more of each in context under the various new proposed designs. hard for me to envision otherwise

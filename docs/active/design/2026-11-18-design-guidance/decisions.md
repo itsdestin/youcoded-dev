@@ -369,35 +369,61 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: The text gets the whole width.
   Approved option con: A very short notice gets taller.
   Approved option con: It changes the notice you approved, which has its button at the right. Computers keep that.
-- D69 | 2026-12-26 | design-guidance#A-empty | pic: none
-  What should a list show when it has nothing in it? Something else.
-  > idk. i think i'd need to see more examples. idk if i love either of these, there might be a cleaner middleground somewhere.
-- D72 | 2026-12-26 | design-guidance#A-banner | pic: none
-  Should View details on the Marketplace banner move to the bottom right? Something else.
-  > idk if i like either of these. neither feels quite as clean as i'd like
-- D80 | 2026-12-26 | design-guidance#P-error | pic: none
-  How should an error attach to its text box? Something else.
-  > okay lets just go back to how it was last round, with row under. but add the red outline to the text box
 ## real-screens | What to show again, on real screens | current
-- D78 | 2026-12-26 | design-guidance#P-notice | pic: none
-  Which look should notices and errors have? Something else.
-  > i dont know if any of these quite fit what i was looking for? i definitely prefer the colored boxes tho, and think i prefer the expanded details row.
-- D79 | 2026-12-26 | design-guidance#P-labels | pic: none
-  How should the labels on a card look? Something else.
-  > we're regressing a bit it seems with this round? i'm also not sure which real card variants these would appear on? i think i need to see examples of this on real surfaces to judge appropriatley
-- D81 | 2026-12-26 | design-guidance#A-empty | pic: none
-  What should an empty list inside a screen show? Something else.
-  > its hard to tell what these would look like in various real applications. like idk what pages/surfaces/etc this would appear on, so i cant really judge any of these well.
-- D82 | 2026-12-26 | design-guidance#A-banner | pic: pictures/r3-banner-today-c.png
-  How should the Marketplace’s Featured banner look? Something else. (also: pictures/tpl-f-left-p.png)
-  > once again these seem to be getting worse somehow and drifting further from existing app ui principles.
 - D86 | 2026-12-26 | design-guidance#L-search/close | pic: pictures/r3-look-folder.png
   An area he marked on the picture (4.5% from the left, 9.1% down) for: Two that look similar, but you cannot type, “New session: folder”
   > i'd like to make this much more closely resemble the model picker design. maybe including a search once a user has like more than 5 projects. and make no folder look more like a normal folder row.
-- D87 | 2026-12-26 | design-guidance#P-search | pic: none
-  Should every list you search and pick from look the same? Something else.
-  > confused. i feel like i need to see more of each in context under the various new proposed designs. hard for me to envision otherwise
 - D88 | 2026-12-26 | design-guidance#P-tags | pic: none
   When you add a tag, should tags stay small labels or become rows? Something else.
   > very confused about what the question is here
+- D89 | 2026-12-26 | design-guidance#P-notice | pic: pictures/r4-notice-own-chat.png
+  Errors with a Details row, in chats, Settings and updates: where should Details sit? He picked: On its own line (also: pictures/r4-notice-own-popup.png, pictures/r4-notice-own-open.png, pictures/r4-notice-own-sync.png, pictures/r4-notice-own-phone.png, pictures/r4-notice-own-update.png, pictures/r4-notice-own-dark.png) (picked)
+  Proposed before his pick: Keep the box and the wide row. Text always uses the full width before it wraps. Only the place of Details differs. Errors with no Details look the same in all three, as in the last two pictures here.
+  Approved option pro: The closest to today.
+  Approved option pro: On a narrow box or a phone the button is full width, as you prefer.
+  Approved option con: The tallest box, and a box inside a box.
+  Approved option con: The button comes before Details in a wide box and after it in a narrow one.
+  Approved option con: Two long buttons can take their own line at the right.
+- D90 | 2026-12-26 | design-guidance#P-error | pic: pictures/r4-error-today-handle.png
+  A mistake in a text box: red outline, with the message in its row right under: Approve. (also: pictures/r4-error-now-handle.png, pictures/r4-error-today-account.png, pictures/r4-error-now-account.png, pictures/r4-error-today-chip.png, pictures/r4-error-now-chip.png, pictures/r4-error-now-phone.png, pictures/r4-error-now-dark.png) (answered)
+  Approved change: The red outline is new. The message keeps its own row, now at the same small distance under every box. Nothing else on these forms changes.
+  Approved notice: Every form in the app will do this. The message pushes what is below it down a little, as it does today.
+- D91 | 2026-12-26 | design-guidance#P-labels | pic: pictures/r4-labels-square-library.png
+  Labels on Marketplace, Your library, Skills, Projects and Resume session cards: how should the grey facts look? He picked: Squared boxes (also: pictures/r4-labels-square-market.png, pictures/r4-labels-square-skills.png, pictures/r4-labels-square-projects.png, pictures/r4-labels-square-phone.png, pictures/r4-labels-square-dark.png) (picked)
+  Approved proposal: Give every grey fact one look. All three include what you already picked: one label height, status at the top right and a green “Installed”. In Your library the plugin’s name moves up beside the author. Resume session keeps its plain words.
+  Approved option pro: The closest to today: it is what Marketplace cards already have.
+  Approved option pro: You can tell a fact from a status by its shape.
+  Approved option con: Cards keep two shapes: squared facts, and rounded statuses and tags.
+  Approved option con: In Your library the last fact can fade off, because the plugin’s name takes room.
+- D92 | 2026-12-26 | design-guidance#A-empty | pic: pictures/r4-empty-soft-library.png
+  Empty lists in Your library, Projects, Games, Skills, Permissions and Marketplace search: how should they look? He picked: Soft box (also: pictures/r4-empty-soft-phone.png, pictures/r4-empty-soft-allow.png, pictures/r4-empty-soft-games.png, pictures/r4-empty-soft-search.png, pictures/r4-empty-soft-skills.png, pictures/r4-empty-soft-projects.png, pictures/r4-empty-soft-dark.png) (picked)
+  Approved proposal: Put the words where the first item would go. The button sits at the right of the same line. When it does not fit there, it goes below at full width.
+  Approved option pro: You can see where the list is, even when it is empty.
+  Approved option pro: One box holds the words and the button, so they read as a pair.
+  Approved option con: In Games and Permissions it is a box inside a card.
+  Approved option con: In a wide window the button is still far from the words.
+- D93 | 2026-12-26 | design-guidance#A-banner | pic: pictures/r4-banner-card-c.png
+  The Featured banner at the top of the Marketplace: which of these two? He picked: Like the other cards (also: pictures/r4-banner-card-p.png, pictures/r4-banner-card-d.png) (picked)
+  Approved proposal: Keep today’s picks and words, and use only patterns the app already has. Both options add the missing gap above the banner, the same size as the gap below it.
+  Approved option pro: Borrowed from Editor’s Choice on the same page: the same heading and the same card.
+  Approved option pro: No button to place. You press the card, as on the rest of the page.
+  Approved option pro: You see at once whether you have it installed.
+  Approved option con: Featured stands out less.
+  Approved option con: In a wide window the right side of the card is mostly empty.
 ## unsorted | Not filed yet | current
+- D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png
+  The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
+  > this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?
+  For the part: real-screens
+- D95 | 2026-12-26 | design-guidance#P-search/projects+new+chat+provider | pic: none
+  Four lists you search and pick from: tick each new look you want → Projects: the project switcher • New session: the model menu • A chat: the model menu • Settings → Cloud providers: Add provider (ticked)
+  Approved row projects: When you press the project’s name in Projects: The project you are in loses its black outline and keeps the grey background.
+  Approved row projects: Only the outline and the corners change. The rows, statuses and Add a project stay.
+  Approved row new: When you choose a model for a new session: The chosen model is grey instead of black, and the lines across the menu are lighter or gone.
+  Approved row new: The chosen model stands out less than it does today. The search, stars and order stay.
+  Approved row chat: When you press the model’s name under the message box: “Manage models and providers” moves to its own centered line, and stays in view while the list scrolls.
+  Approved row chat: A thin line sets it apart, as in the project switcher. The menu gets slightly taller.
+  Approved row provider: When you type a provider’s name: “Other address…” is centered under a thin line, so it no longer looks like a provider. Press a picture to see the whole menu.
+  Approved row provider: Its place and look change. It still shows for every search.
+  Only accepted: this files itself once its part is known, has room, and nothing filed on the same question stands beside it.
+  For the part: real-screens
