@@ -4,9 +4,8 @@ severity: error
 message: >-
   ProjectView must render <FilesTab> unconditionally and pass it
   `hidden={tab !== 'files'}` — never `tab === 'files' && <FilesTab …>`.
-  Unmounting the Files tab drops the main-process project watcher, and
-  rebuilding it re-walks the whole project tree: eight Files/Conversations
-  clicks cost 7.2–8.0 s of main-process stall (perf-lab, 2026-09-09).
+  Unmounting the Files tab re-reads the folder on every return and loses
+  the reader's place in it.
 note: |
   Invariant source: tests/project-view-files-tab-stays-mounted.test.tsx
   (Plan B, 2026-09-16) — "ProjectView mounts FilesTab unconditionally and

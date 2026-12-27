@@ -19,6 +19,8 @@ verify:
     contains: "MOVE_SOURCE_NOT_REMOVED"
   - test: youcoded/desktop/tests/artifacts/importing-a-file.test.ts
   - test: youcoded/desktop/tests/chat-list-drawer.test.tsx
+  - test: youcoded/desktop/tests/watch-hub.test.ts
+  - test: youcoded/desktop/tests/files-tab-live-refresh.test.tsx
   - test: youcoded/desktop/tests/ProjectView.test.ts
   - path: youcoded/desktop/src/main/artifacts/cas-write.ts
     contains: "mutateFileUnderLock"
@@ -57,11 +59,12 @@ verify:
 Per-project sidecars + a central index track every file Claude touches; I/O is main-process via `window.claude.artifacts.*`. **Depth: `youcoded/docs/artifacts.md`; guards = frontmatter `verify:` tests.**
 
 ## Concept split
-- **ONE Files tab, ONE section** (2026-07-23). In-folder artifacts are UNDIFFERENTIATED — never badge or re-split. An `External Artifacts` section was REMOVED (noise); **never re-add it**.
+- **ONE Files tab, ONE section**. In-folder artifacts are UNDIFFERENTIATED — never badge or re-split. **Never re-add an `External Artifacts` section.**
 - **`LIST_ALL_FILES` is NOT pure discovery** — `projectAllFiles()` UNIONS tracked internal artifacts discovery missed. Keep the union; no allowlist.
 - **`trackedArtifacts()` is the SOLE tracked-visibility decider.** Order: INCLUDED → EXCLUDED hidden → internal with ≥1 non-`read` version; externals hidden unless pinned. Include/exclude paths are canonical ABSOLUTE — canonicalize BOTH sides.
 - **`+ Add file` IMPORTS (Move/Copy), it does not pin.** It reuses `authorizeArtifactWrite` **without** `confirmed`; `.youcoded-import-*.part` temps are filtered from discovery AND sync `DEFAULT_IGNORES`.
 - **Discovery** (search/filter/counts only) stops at nested repos, is bounded, never persists `discovered:true`.
+- **Live refresh watches only what is on screen** (`watch-hub.ts`); own writes use `ownWrite(realPath)`.
 - **Browsing is `artifacts:list-folder`**: one folder, paged, uncapped; unreadable → `<ErrorState>`.
 
 ## Recorded paths
@@ -75,8 +78,8 @@ Per-project sidecars + a central index track every file Claude touches; I/O is m
 
 ## Concurrency
 - **`casWrite` uses a mkdir-based lock** (bare CAS = TOCTOU data loss); central-index writers use `mutateFileUnderLock`. `appendVersion` retries CAS 5× — never add a second loop.
-- **Append path is burst-safe** (2026-08-15 replay OOM): per-project queue, `*Coalesced` helpers, one tracker refresh, dedupe on `(sessionId, toolUseId)`. Never call `appendVersionsDirect` from a handler.
-- **Every read goes through `readSidecarShared`; only mutate-and-write paths call `readSidecar`** (2026-08-27 OOM, PR #335). ONE parsed copy per project, **READ-ONLY**; `casWrite` head-probes 4 KB.
+- **Append path is burst-safe**: per-project queue, `*Coalesced` helpers, one tracker refresh, dedupe on `(sessionId, toolUseId)`. Never call `appendVersionsDirect` from a handler.
+- **Every read goes through `readSidecarShared`; only mutate-and-write paths call `readSidecar`**. ONE parsed copy per project, **READ-ONLY**; `casWrite` head-probes 4 KB.
 
 ## Binary viewers & security
 - **`artifacts:read-binary` is GUARDED** (`read-binary-access.ts`): project roots + tracked externals only; secret dirs refused even inside roots; 50MB gate. Viewers use it, never `fetch('file://…')`.
@@ -89,4 +92,4 @@ Per-project sidecars + a central index track every file Claude touches; I/O is m
 - **Drawer state is per-session keyed by `sessionId`**, labels SESSION-scoped; layout-level. Status glyphs (`●◐○`) BANNED. `.youcoded/` auto-gitignored.
 - **`showDeletedArtifacts` is SESSION-DRAWER-ONLY — deliberate** (a tombstone, not a recovery path). Cross-device-SYNCED — don't delete the "unused" flag.
 - **`EXCLUDE` has NO renderer caller** (legacy round-trip only); in-folder files can't be excluded.
-- **The Android app runs this same backend** (clean rebuild, 2026-10-14): no Kotlin mirror to keep in step.
+- **The Android app runs this same backend**: no Kotlin mirror to keep in step.
