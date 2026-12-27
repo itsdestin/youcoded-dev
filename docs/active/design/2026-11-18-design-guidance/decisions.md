@@ -410,6 +410,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: You see at once whether you have it installed.
   Approved option con: Featured stands out less.
   Approved option con: In a wide window the right side of the card is mostly empty.
+## picked-looks | Looks you picked on real screens | current
 ## unsorted | Not filed yet | current
 - D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png
   The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
