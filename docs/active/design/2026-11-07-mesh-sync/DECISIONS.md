@@ -233,6 +233,7 @@ Not his decision, our default:
 - A synced project whose folder is gone from here is one row, "Only on Laptop". **[picked]** simplify#Q-76, 12-25
 - Its files come back only when you press a button, never by themselves; a second button finds a folder you moved. The word is "Restore". **[picked]** A; **[his words]** ""get the files back" makes us sound like we're a bunch of braindead chimps. "restore" is fine." simplify#Q-78, 12-27
 - That page drops the description, counts, file tabs and "New conversation". **[ticked with a note]** simplify#L-33. No special case for an unplugged drive: he questioned it ("confused why we built this error case"); it is not built, such a folder is simply missing.
+- That page is one compact card: name and chip, then a row with the missing folder, where it was, and both buttons at its end; the chats follow below. **[picked]** B "folder row", simplify#Q-86, 12-27 (picture images-r18/b.png). While the other device is off, Restore is greyed.
 - Several files Windows can't name: one sentence, one button, a window with old and new names side by side, all renamed at once. **[picked]** A, simplify#Q-79, 12-27
 - A chat in the home folder that moves runs in the new computer's own home folder. The home folder is never a synced or syncable project. Later, with "My YouCoded": home is not offered by default, only if you add it to your projects. **[his words]** simplify#Q-81, 12-27
 - Claude's own notes about a project travel with a synced project, before the release. **[picked]** simplify#Q-82, 12-27
@@ -363,7 +364,7 @@ Not his decision, our default:
 1. "Enable cloud caching?": keep the question mark? He typed it (simplify#Q-15, Q-25), ticked a row turning it into a statement (agent-workflow#L-decide, 12-25), later that day said of other toggles "i like the question for some of these toggles". The app has the "?". Leave it until he answers.
 2. (Settled 12-25: files that change how the assistant behaves sync like any other file. See Projects and files.)
 3. (Settled 12-27: simplify#Q-78. See Projects and files.)
-4. That project's page: redraw from scratch, being done. **[his words]** "this ui is just bad overall. have a sonnet agents review other pages and completely try again." simplify#Q-78; "we can still GREATLY improve the ui and visual styling in this unsynced state" #L-33, 12-27.
+4. (Settled 12-27: simplify#Q-86. See Projects and files.)
 5. (Settled 12-27: simplify#Q-79. See Projects and files.)
 6. (Dropped 12-27: simplify#Q-80, "i think this doesnt really matter". Nothing is built for it; "No folder" is to be replaced, card 57.)
 7. (Settled 12-27: simplify#Q-81. See Projects and files.)
@@ -412,6 +413,7 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 | Sync finished (in chat) | "Project name sync is complete. The assistant may now access this project's files." | project-copy-2#S-4 |
 | No projects here | "This project is not synced to this device. Enable sync, or create a new project." | simplify#Q-72 |
 | Project chips | "Only on this device" · "Only on Laptop" · "Sync paused" · "Sync problem" · "Synced" · button "Enable sync" | simplify#L-25, L-26, Q-77 |
+| Folder gone | "Folder missing" · [Locate folder] · [Restore] · under the greyed Restore: "Laptop is off" | simplify#L-34, Q-78 |
 | Synced box | [Stop syncing] outlined red · [Sync now] filled · check popup: [Stop syncing “name”] [Cancel], "The folder stays on all your devices but stops syncing." | simplify#Q-54, Q-56, L-21 |
 | Paused texts | "Sync paused. Each device keeps its copy." · "A different project is at this project’s location now, so this one isn’t syncing." · "This folder came with its own hidden sync data that YouCoded did not create, so it isn’t syncing." | simplify#L-32 |
 | Windows name | "Windows can’t save “What? notes.md”. Rename it to “What notes.md” to sync it there." | simplify#L-29 |
