@@ -243,6 +243,12 @@
      "call": "The server's own tests.",
      "why": "All 537 pass.",
      "result": "pass"
+    },
+    {
+     "id": "r4",
+     "call": "The app's full final check, here and on GitHub.",
+     "why": "Passed: every test, all 886 screens and the saved click paths. It does not include a real phone.",
+     "result": "pass"
     }
    ]
   }
