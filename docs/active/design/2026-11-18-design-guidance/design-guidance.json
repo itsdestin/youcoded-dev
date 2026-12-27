@@ -2365,7 +2365,7 @@
       "visual": true,
       "surface": "Look of the app",
       "path": "Chats, Settings popups, updates, Marketplace",
-      "headline": "Errors with a Details row, in chats, Settings, updates and Marketplace installs: where should Details sit?",
+      "headline": "Errors with a Details row, in chats, Settings and updates: where should Details sit?",
       "today": "Details is a wide row inside the red box. The button sits below it at the right, with empty space beside it. When an error has no Details, its text can wrap early to make room for the button.",
       "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
       "problem": "You prefer the colored box and the wide Details row, but no look quite fit. You also dislike early wrapping, floating buttons and dead space.",
@@ -2996,7 +2996,7 @@
       "page": "The Marketplace banner",
       "stage": "design",
       "part": "real-screens",
-      "intro": "Both keep today’s picks and are shown with the page around them."
+      "intro": "Both keep today’s picks and are shown with the page around them. “Installed” will also turn green, as you picked."
     },
     {
       "id": "A-banner",
@@ -3087,7 +3087,7 @@
       "page": "Lists you pick from",
       "stage": "design",
       "part": "real-screens",
-      "intro": "First the folder list you asked for, then the four lists that should match it."
+      "intro": "First the folder list you asked for, then four lists to match it. Tick each new look you want, or press the pencil to change it or keep today’s."
     },
     {
       "id": "S-folder",
@@ -3158,7 +3158,7 @@
       "words": true,
       "surface": "Search lists",
       "path": "Projects, models and providers",
-      "headline": "Four lists you search and pick from: tick each change you want",
+      "headline": "Four lists you search and pick from: tick each new look you want",
       "gallery": true,
       "calls": [
         {
@@ -3216,7 +3216,7 @@
           "id": "provider",
           "call": "Settings → Cloud providers: Add provider",
           "when": "When you type a provider’s name",
-          "then": "“Other address…” is centered under a thin line, so it no longer looks like a provider.",
+          "then": "“Other address…” is centered under a thin line, so it no longer looks like a provider. Press a picture to see the whole menu.",
           "before": "pictures/r4-list-today-provider.png",
           "picture": "pictures/r4-list-now-provider.png",
           "before_shows": "today",
