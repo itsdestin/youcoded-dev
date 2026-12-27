@@ -63,6 +63,9 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - From the check of all decisions against the code (list with owners: `/home/destin/mesh-join/GAPS.md`): draft words for "waiting", a chat that stopped syncing, an unreadable part, Linux without a password safe, and what a paired device may do.
 - Tell him: a project's `.mcp.json` stays behind because it often holds keys (tool connections don't travel); a project's git history is copied once, later commits don't travel, only the files do. Does either need to change?
 - "Runs on": on a phone the super-host is listed and picked first (self-hosting#E-1). On computers too?
+- Tell him: after a phone loses its key it shows the red box with Pair again, but no list of the other devices with red dots (design-2#S-2): their names were locked with the lost key.
+- Draft words from builder 3: "Waiting" · "This chat has stopped syncing." · "An older copy of this chat on this computer can't be read." · small labels "Stopped syncing", "Part can't be read". Move divider: "Moved to Laptop" · "Continued on Laptop. If Desktop was mid-reply, files it changed stay changed."
+- Tell him: Drive, iCloud and GitHub backups now include chats that only ran on another device, so they grow.
 - `docs/privacy.html` must describe paired devices and what our server holds, before the server goes on.
 - Before the server goes on: a daily ceiling for the whole server (what it costs at most per day, and what people notice when it is reached). His decision, with real figures.
 - New words needed: a chat that stopped syncing after 16 rewrites; an old chat file that cannot be read; a chat copy stopped by a full disk ("Not enough room" exists, but only for moving).
