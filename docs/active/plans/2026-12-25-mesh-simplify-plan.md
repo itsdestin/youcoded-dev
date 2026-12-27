@@ -45,6 +45,7 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
    Machine rule: never create, delete or move `node_modules` copies or worktrees under `youcoded-dev` while his app is open (it froze his app); tests run with `nice -n 19` and `--maxWorkers=6`, one heavy job at a time.
 3. **Prove it.** Random-move and two-device simulators clean, then the two real computers with the lists in the reviews.
 4. **Join polish** on a new branch from polish, on Destin's word: Mesh files as they are, wiring rewritten (one forwarding rule, one tab-replaced event, one pushed state), Welcome back removed, tests in the new style (#903 is in polish at 6a9775ed9).
+   Map and work packages: `2026-12-26-mesh-polish-join-map.md` (1,117 files outside the Mesh folder; 815 copy over, 295 written again). Bring master (Local Engine Settings) in first. Changes to the map: the shared base must build and start from the first day, with stand-ins for what later packages fill in, so every package can be tested as it lands; 4 to 6 builders at once. Its question 2 is already decided: device on, watch live; device off, the "Phone is offline" popup asks first (design-chats-3#O-1, simplify#L-14).
 5. **Finish.** Real phone, Windows, Mac, Antigravity move; security review (Claude and Gemini); full final check; one walkthrough with him; server on, then release, each on his word.
 
 ## For Destin, with drawings, before or at the walkthrough
@@ -55,6 +56,9 @@ Must stay: signed frames and delivery receipts; save before send or acknowledge;
 - "Devices couldn't start" offers only Report bug and Diagnose; restarting the app is the only way back. Add Try again?
 - A chat copy whose newest messages are only on a device that is off can be resumed; nothing on screen says the end is missing. What should it say?
 - A computer was off and wrote replies, the chat was continued on another one, and that one was then removed: the "Continue here" popup does not say the replies are kept as a second version (the ordinary popup does). Same sentence there?
+- Android file button: he picked Download (simplify#Q-58); polish has since put Share there. Show both buttons.
+- The close-window popup once "resume next launch" is gone: its sentence, and where "Automations don't run while YouCoded is closed" goes.
+- A phone opening a chat that lives on another device, on polish's new phone screen.
 - New words needed: a chat that stopped syncing after 16 rewrites; an old chat file that cannot be read; a chat copy stopped by a full disk ("Not enough room" exists, but only for moving).
 
 ## Bugs that must be gone (code paths confirmed by a second reader)
