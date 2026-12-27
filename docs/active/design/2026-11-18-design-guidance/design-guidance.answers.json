@@ -1,43 +1,23 @@
 {
  "deck": "design-guidance",
- "started": "2026-12-27T11:50:36.877Z",
- "submitted": "2026-12-27T11:58:18Z",
+ "started": "2026-12-27T12:12:17.219Z",
+ "submitted": "2026-12-27T12:13:17Z",
  "cur": 0,
  "answers": {
-  "S-folder": {
-   "v": "yes",
-   "t": 1798372696857,
-   "seconds": 115,
-   "theme": "youcoded"
-  },
   "P-switcher": {
    "v": "pick",
-   "pick": "box",
-   "t": 1798372696857,
-   "note": "not sure how i feel about either. kinda like a, but dont like thte x right next to the search line. maybe try normal header \"your projects\" with search bar under header and line? idk for sure though",
-   "seconds": 115,
-   "theme": "youcoded"
-  },
-  "T-form": {
-   "v": "yes",
-   "t": 1798372696857,
-   "seconds": 115,
-   "theme": "youcoded"
-  },
-  "P-single": {
-   "v": "pick",
-   "pick": "full",
-   "t": 1798372696857,
-   "note": "",
-   "seconds": 115,
+   "pick": "header",
+   "t": 1798373595647,
+   "note": "i think this but only show the search box when the user has more than like 4/5 projects and its scrollable",
+   "seconds": 58,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-27T02:44:19Z",
+  "at": "2026-12-27T12:06:15Z",
   "branch": "session/agent-workflow-redesign",
-  "commit": "09ea06f3febe6d95f9c956701c6f9baf8aff267b",
-  "spec_sha256": "605843c0215220e58c8a7e36390a119af8ff3c8497673ceecc9e306d6d5eb08b",
+  "commit": "3eac90ab3671ffd3d999f823024327c2a5533537",
+  "spec_sha256": "06f515a2093b3db438e4baafbd85bb2d6e8b5dc2d6d34f2a5cf54898ff73805e",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -97,9 +77,9 @@
    "A-banner",
    "P-search",
    "S-folder",
-   "P-switcher",
    "T-form",
-   "P-single"
+   "P-single",
+   "P-switcher"
   ],
   "pics": [
    "94f90f62a1af 2ce78808ac9109115fc0",
@@ -296,12 +276,19 @@
    "c1a1fb88a09a 4aee3e8abbf85e655afd",
    "4b70cbf27e5a 6c09a2e5a92cc00d7433",
    "667233365643 6535f8d29ec557abf939",
-   "30db862bab82 8f6f718f8fc5802c0ed2",
-   "0da241ff2eda 217c077a92989bd901cf",
-   "a0c6905a5349 76530306b97714d42fe5",
-   "12fe7627e3aa fba244e10e539555e06c",
-   "352c15dbd1e9 6a046be45ed75b27205d",
-   "b4990be86a7c 3439df5d3641093df111",
+   "06c41477af70 a29e554678d3f1f7977c",
+   "7175b0977caa 2a8341ad1e2d750b1e16",
+   "dd0eb35a08a4 0b381b400f8793434917",
+   "481606cc69ae 0ee9a250be6a37687651",
+   "9d417e777874 80b89ca9f311379366e2",
+   "ff800f6869d0 334574af7d997870d2bf",
+   "bdb4422de42c 3f6f434dbbf36da18e9b",
+   "649bb4578ccc e630993ce766c22f2ff7",
+   "0566524bf259 a907be098265c737eea5",
+   "bb301e1021ee 5f176114bce6368b1049",
+   "56539f62eb0a fd812bc69a0328ca95b8",
+   "fe8a23716d64 06ff24841d66eed27ece",
+   "12b8cdb03658 fdab051fff3ba34e810e",
    "7ffed7077d2a 918361d5b6bb3890c30f",
    "88216f9fe533 247eeb79a5a4c4ddacb8",
    "713f4a7c66ad 412da785e4bd2f2a6bd9",

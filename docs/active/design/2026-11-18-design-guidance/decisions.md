@@ -433,12 +433,12 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: No empty space beside the button.
   Approved option pro: It matches narrow errors, and Add model folder just below it.
   Approved option con: A long, filled button draws more attention.
-- D97 | 2026-12-27 | design-guidance#P-switcher | pic: pictures/r5-switcher-box.png
-  Should the search in the project switcher get a box too? He picked: Same box as the model menu (also: pictures/r5-switcher-box-phone.png, pictures/r5-switcher-box-dark.png)
-  > not sure how i feel about either. kinda like a, but dont like thte x right next to the search line. maybe try normal header "your projects" with search bar under header and line? idk for sure though
-  Approved proposal: Use the same search box here. Nothing else in the popup changes.
-  Approved option pro: All these lists search the same way.
-  Approved option pro: It is clearer where you type.
-  Approved option con: The popup gets slightly taller.
-  Approved option con: On a computer, the search text gets slightly smaller.
+- D100 | 2026-12-27 | design-guidance#P-switcher | pic: pictures/r6-switcher-header.png
+  How should the top of the project switcher look? He picked: Your idea: title, then search (also: pictures/r6-switcher-header-phone.png, pictures/r6-switcher-header-dark.png, pictures/r6-switcher-header-phone-list.png, pictures/r6-switcher-header-many.png, pictures/r6-switcher-header-none.png, pictures/r6-switcher-ordinary.png)
+  > i think this but only show the search box when the user has more than like 4/5 projects and its scrollable
+  Approved proposal: Use your idea: a “Your projects” title with the ✕, a line, then the search box. The list and Add a project stay the same.
+  Approved option pro: The ✕ is beside the title, as in the app’s other popups.
+  Approved option pro: The search box is full width and matches the model menu.
+  Approved option con: The popup is taller than today by most of one project row. In a normal window you still see as many projects.
+  Approved option con: On a phone held sideways, you see slightly less of the list.
 ## unsorted | Not filed yet | current

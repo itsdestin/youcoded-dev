@@ -89,3 +89,11 @@ Not current. Do not build from this page.
 - D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png | replaced-by: D96 | He answered this again on 2026-12-27.
   The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
   > this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?
+- D97 | 2026-12-27 | design-guidance#P-switcher | pic: pictures/r5-switcher-box.png | replaced-by: D100 | He answered this again on 2026-12-27.
+  Should the search in the project switcher get a box too? He picked: Same box as the model menu (also: pictures/r5-switcher-box-phone.png, pictures/r5-switcher-box-dark.png)
+  > not sure how i feel about either. kinda like a, but dont like thte x right next to the search line. maybe try normal header "your projects" with search bar under header and line? idk for sure though
+  Approved proposal: Use the same search box here. Nothing else in the popup changes.
+  Approved option pro: All these lists search the same way.
+  Approved option pro: It is clearer where you type.
+  Approved option con: The popup gets slightly taller.
+  Approved option con: On a computer, the search text gets slightly smaller.
