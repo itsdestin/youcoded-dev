@@ -376,6 +376,7 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
 - D88 | 2026-12-26 | design-guidance#P-tags | pic: none
   When you add a tag, should tags stay small labels or become rows? Something else.
   > very confused about what the question is here
+## picked-looks | Looks you picked on real screens | current
 - D89 | 2026-12-26 | design-guidance#P-notice | pic: pictures/r4-notice-own-chat.png
   Errors with a Details row, in chats, Settings and updates: where should Details sit? He picked: On its own line (also: pictures/r4-notice-own-popup.png, pictures/r4-notice-own-open.png, pictures/r4-notice-own-sync.png, pictures/r4-notice-own-phone.png, pictures/r4-notice-own-update.png, pictures/r4-notice-own-dark.png) (picked)
   Proposed before his pick: Keep the box and the wide row. Text always uses the full width before it wraps. Only the place of Details differs. Errors with no Details look the same in all three, as in the last two pictures here.
@@ -410,12 +411,10 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option pro: You see at once whether you have it installed.
   Approved option con: Featured stands out less.
   Approved option con: In a wide window the right side of the card is mostly empty.
-## picked-looks | Looks you picked on real screens | current
-## unsorted | Not filed yet | current
+## search-lists | Search lists and the folder list | current
 - D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png
   The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
   > this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?
-  For the part: real-screens
 - D95 | 2026-12-26 | design-guidance#P-search/projects+new+chat+provider | pic: none
   Four lists you search and pick from: tick each new look you want → Projects: the project switcher • New session: the model menu • A chat: the model menu • Settings → Cloud providers: Add provider (ticked)
   Approved row projects: When you press the project’s name in Projects: The project you are in loses its black outline and keeps the grey background.
@@ -426,5 +425,4 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row chat: A thin line sets it apart, as in the project switcher. The menu gets slightly taller.
   Approved row provider: When you type a provider’s name: “Other address…” is centered under a thin line, so it no longer looks like a provider. Press a picture to see the whole menu.
   Approved row provider: Its place and look change. It still shows for every search.
-  Only accepted: this files itself once its part is known, has room, and nothing filed on the same question stands beside it.
-  For the part: real-screens
+## unsorted | Not filed yet | current
