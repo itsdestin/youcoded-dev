@@ -3140,7 +3140,7 @@
       "page": "Matching lists, forms and errors",
       "stage": "design",
       "part": "search-lists",
-      "intro": "Two designs to approve and two small choices. Press any picture to see it larger."
+      "intro": "Press any picture to see it larger."
     },
     {
       "id": "S-folder",
@@ -3224,77 +3224,7 @@
       "notice": "Paths and the tick are gone, and the chosen folder is grey. Two projects with the same name look alike until you point at one to see its path. A phone has no pointing. Holding a row shows its path, but letting go may choose it. There is no filter button, because there is nothing to filter.",
       "yes": "Approve",
       "no": "Change it",
-      "matched": "Folder list in New session",
-      "reopened": "You said it was not right: the search boxes did not match, and the labels after each name were not approved and meant nothing.",
-      "reframed": "The labels are gone. Both menus are shown first, side by side at the same size, each with a search typed."
-    },
-    {
-      "id": "P-switcher",
-      "words": true,
-      "visual": true,
-      "surface": "Projects",
-      "path": "Projects → press the project’s name",
-      "headline": "Should the search in the project switcher get a box too?",
-      "today": "“Jump to project…” is a plain line at the top, with no box around it. Your approved change to the rows below is already in these pictures.",
-      "checked": "Seen in new pictures of the app and read in its code, 2026-12-26.",
-      "problem": "The model menus and the new folder list have a search box. You said the project and model search boxes do not match, and may have meant this one too.",
-      "proposal": "Use the same search box here. Nothing else in the popup changes.",
-      "options": [
-        {
-          "id": "box",
-          "label": "Same box as the model menu",
-          "recommended": true,
-          "pros": [
-            "All these lists search the same way.",
-            "It is clearer where you type."
-          ],
-          "cons": [
-            "The popup gets slightly taller.",
-            "On a computer, the search text gets slightly smaller."
-          ],
-          "picture": "pictures/r5-switcher-box.png",
-          "caption": "Projects on a computer",
-          "shows": "proposed",
-          "screens": [
-            {
-              "picture": "pictures/r5-switcher-box-phone.png",
-              "label": "Projects on a phone, searching",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r5-switcher-box-dark.png",
-              "label": "Projects, dark theme",
-              "shows": "proposed"
-            }
-          ]
-        },
-        {
-          "id": "line",
-          "label": "Leave it as you approved it",
-          "pros": [
-            "Nothing more changes.",
-            "The search text stays larger on a computer."
-          ],
-          "cons": [
-            "It stays the only one of these lists with no search box."
-          ],
-          "picture": "pictures/r5-switcher-line.png",
-          "caption": "Projects on a computer",
-          "shows": "proposed",
-          "screens": [
-            {
-              "picture": "pictures/r5-switcher-line-phone.png",
-              "label": "Projects on a phone, searching",
-              "shows": "proposed"
-            },
-            {
-              "picture": "pictures/r5-switcher-line-dark.png",
-              "label": "Projects, dark theme",
-              "shows": "proposed"
-            }
-          ]
-        }
-      ]
+      "matched": "Folder list in New session"
     },
     {
       "id": "T-form",
@@ -3327,8 +3257,7 @@
       "changed": "It now follows what you asked for: a red outline with the message in a row right under the box, dark names above, grey words below, and Save inside its box.",
       "notice": "Nothing in the app changes yet. New forms will copy this. Older forms still differ until they are updated.",
       "yes": "Approve",
-      "no": "Change it",
-      "reopened": "You asked for the error to belong more clearly to its text box, and for forms to match each other."
+      "no": "Change it"
     },
     {
       "id": "P-single",
@@ -3391,6 +3320,129 @@
           ]
         }
       ]
+    },
+    {
+      "id": "PS-7",
+      "page": "The project switcher",
+      "stage": "design",
+      "part": "search-lists",
+      "intro": "One choice. The first design is the one you suggested. Press any picture to see it larger."
+    },
+    {
+      "id": "P-switcher",
+      "words": true,
+      "visual": true,
+      "surface": "Projects",
+      "path": "Projects → press the project’s name",
+      "headline": "How should the top of the project switcher look?",
+      "today": "“Jump to project…” is a plain line with the ✕ beside it, and the popup has no title. Your approved change to the rows is already in every picture.",
+      "checked": "Seen in new pictures of the app and read in its code, 2026-12-27.",
+      "problem": "The other lists have a search box and this one does not. You liked the box, but not the ✕ right beside it.",
+      "proposal": "Use your idea: a “Your projects” title with the ✕, a line, then the search box. The list and Add a project stay the same.",
+      "options": [
+        {
+          "id": "header",
+          "label": "Your idea: title, then search",
+          "recommended": true,
+          "pros": [
+            "The ✕ is beside the title, as in the app’s other popups.",
+            "The search box is full width and matches the model menu."
+          ],
+          "cons": [
+            "The popup is taller than today by most of one project row. In a normal window you still see as many projects.",
+            "On a phone held sideways, you see slightly less of the list."
+          ],
+          "picture": "pictures/r6-switcher-header.png",
+          "caption": "Projects on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r6-switcher-header-phone.png",
+              "label": "Phone, searching",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-header-dark.png",
+              "label": "Dark theme",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-header-phone-list.png",
+              "label": "Phone, just opened",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-header-many.png",
+              "label": "Many projects",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-header-none.png",
+              "label": "No match",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-ordinary.png",
+              "label": "To compare: Add a project popup",
+              "shows": "today"
+            }
+          ]
+        },
+        {
+          "id": "box",
+          "label": "Search box beside the ✕",
+          "pros": [
+            "It has the same search box, and is only slightly taller than today."
+          ],
+          "cons": [
+            "The ✕ is right beside the search box, which you disliked.",
+            "It has no title."
+          ],
+          "picture": "pictures/r6-switcher-box.png",
+          "caption": "Projects on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r6-switcher-box-phone.png",
+              "label": "Phone, searching",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-box-dark.png",
+              "label": "Dark theme",
+              "shows": "proposed"
+            }
+          ]
+        },
+        {
+          "id": "line",
+          "label": "As it is today",
+          "pros": [
+            "It is the shortest, and nothing more changes."
+          ],
+          "cons": [
+            "The ✕ is still on the search line.",
+            "It stays the only one of these lists with no search box."
+          ],
+          "picture": "pictures/r6-switcher-line.png",
+          "caption": "Projects on a computer",
+          "shows": "proposed",
+          "screens": [
+            {
+              "picture": "pictures/r6-switcher-line-phone.png",
+              "label": "Phone, searching",
+              "shows": "proposed"
+            },
+            {
+              "picture": "pictures/r6-switcher-line-dark.png",
+              "label": "Dark theme",
+              "shows": "proposed"
+            }
+          ]
+        }
+      ],
+      "reopened": "You leaned towards the search box, but disliked the ✕ beside it and suggested a normal title above.",
+      "reframed": "Your idea is now drawn on the real screen and shown first."
     }
   ]
 }
