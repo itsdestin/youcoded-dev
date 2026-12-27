@@ -284,6 +284,22 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Card grid: Approve. (also: pictures/tpl-grid-p.png, pictures/tpl-grid-x.png) (answered)
   Approved change: Agents copy this for things people open or install. The facts stay on one line and fade at the end.
   Approved notice: New card pages will look like Your library and the Marketplace.
+- D74 | 2026-12-26 | design-guidance#T-menus | pic: pictures/r3-menu-before-c.png
+  Menus: the highlight’s corners match the menu: Approve. (also: pictures/r3-menu-c.png, pictures/r3-menu-p.png, pictures/r3-dropdown-c.png, pictures/r3-picker-c.png) (answered)
+  Approved change: You said the highlight needs “corner rounding that matches the outer container”. The designs for small menus, dropdowns and search lists now do that.
+  Approved notice: New menus will never have a square highlight inside a round menu. The search lists already in the app have their own page in this round.
+- D75 | 2026-12-26 | design-guidance#T-empty | pic: pictures/r3-loading-before.png
+  Loading, empty and error messages: centered on a phone: Approve. (also: pictures/r3-loading-now.png, pictures/r3-first-time-before.png, pictures/r3-first-time-now.png, pictures/r3-screen-error-before.png, pictures/r3-screen-error-now.png) (answered)
+  Approved change: You said these should “always be centered in the window, instead of sitting at the top”. All three now sit in the middle on a phone.
+  Approved notice: This is for a whole screen with nothing else on it. An empty list inside a screen is asked separately in this round.
+- D76 | 2026-12-26 | design-guidance#T-panels | pic: pictures/r3-panel-top-before.png
+  Side panel and full screen on a phone: even edges: Approve. (also: pictures/r3-panel-top-now.png, pictures/r3-panel-foot-before.png, pictures/r3-panel-foot-now.png, pictures/r3-full-top-now.png) (answered)
+  Approved change: You said “improve centering on phone”. The ✕ now lines up with the right edge of the cards, and the bottom button has equal space around it.
+  Approved notice: The change is small. Whether the title should be centered too is asked separately in this round.
+- D77 | 2026-12-26 | design-guidance#T-chips | pic: pictures/r3-chips-before.png
+  Status: always at the top right: Approve. (also: pictures/r3-chips-now.png, pictures/r3-grid-now.png, pictures/r3-detail-before.png, pictures/r3-detail-now.png) (answered)
+  Approved change: You said status should “ALWAYS be at the top right”. It now is, on cards and on detail pages. The star sits just left of it.
+  Approved notice: A card with no status keeps its star at the far right. The grey and colored labels under the name are asked separately in this round.
 ## app-looks | Looks and small fixes in the app | current
 - D67 | 2026-12-26 | design-guidance#A-heights | pic: pictures/tpl-a-same-c.png
   Should cards already in the app get the one-height labels too? He picked: One height everywhere (picked)
@@ -311,6 +327,26 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row menu: The current choice gets a grey background in every small menu that has one.
   Approved row enter: When you reach Install or the star with the keyboard and press Enter: It installs or adds the star. Today it opens the card’s details instead.
   Approved row enter: Enter does what the button says. Clicking with a mouse stays the same.
+- D83 | 2026-12-26 | design-guidance#P-center | pic: pictures/r3-title-left.png
+  On a phone, should a screen’s title be centered? He picked: Title at the left (picked)
+  Approved proposal: Keep the title at the left, like every other screen on the phone.
+  Approved option pro: It matches the app’s other phone screens.
+  Approved option pro: Long titles have more room.
+  Approved option con: The top looks heavier on the left.
+- D84 | 2026-12-26 | design-guidance#P-name | pic: pictures/r3-q-name-below.png
+  Where should a text box’s name and grey words go? He picked: Dark name, grey words below (picked)
+  Approved proposal: Use one order everywhere: dark name, box, grey words below. A few number boxes in local model settings would keep the name beside the box.
+  Approved option pro: The name is easy to read and sits right on its box.
+  Approved option pro: It matches the popup design you approved.
+  Approved option con: Many forms in the app would visibly change.
+  Approved option con: You read the help after you reach the box.
+- D85 | 2026-12-26 | design-guidance#P-button | pic: pictures/r3-q-button-inside.png
+  Where should a text box’s button go? He picked: Inside the box (picked)
+  Approved proposal: When one box has its own action, such as Save or Add, put the button inside it. A form with several boxes and one Save keeps its buttons at the bottom.
+  Approved option pro: The button clearly belongs to that box.
+  Approved option pro: It saves a line of space.
+  Approved option con: Many forms would visibly change.
+  Approved option con: Less room for text on a phone.
 ## design-corrections | What you corrected on the designs | current
 - D54 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-c.png
   Notice and error box: Approve. (also: pictures/tpl-notice-p.png, pictures/tpl-notice-cd.png, pictures/tpl-notice-x.png) (answered)
@@ -322,26 +358,9 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
 - D56 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
   An area he marked on the picture (10.2% from the left, 68.5% down) for: Notice and error box: “Phone”
   > and kinda like seen further down, i'm wondering if this should be a full-width button? i think i want to explore a few more ways of styling these on different screens and with different text lengths, box sizes, etc to improve cleanliness and reduce dead space
-- D58 | 2026-12-26 | design-guidance#T-empty | pic: pictures/tpl-first-c.png
-  Empty, loading and full-screen error: Something else. (also: pictures/tpl-first-p.png, pictures/tpl-pick-c.png, pictures/tpl-loading-p.png, pictures/tpl-screenerr-c.png, pictures/tpl-screenerr-p.png, pictures/tpl-screenerr-x.png)
-  > a few issues here. i think the "loading" text/spinner, empty state notice, and errors and such, on phone should always be centered in the window, instead of sitting at the top.
 - D61 | 2026-12-26 | design-guidance#T-form | pic: pictures/tpl-form-c.png
   Form controls: Something else. (also: pictures/tpl-form-p.png)
   > i feel like in this case, the "may already taken" error should be more clearly attached to the text box?? but idk. i also feel like we have a few different variants of these form-style controls throughout the app, and i'd like to maybe see them side-by-side so i can try to unify or make them more consistent. 
-- D62 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
-  Menus and pick lists: Something else. (also: pictures/tpl-dropdown-c.png, pictures/tpl-menu-p.png, pictures/tpl-dropdown-p.png, pictures/tpl-picker-c.png, pictures/tpl-picker-p.png, pictures/tpl-menu-x.png)
-  > for "search and add", i feel like this is another instance where we have a few different unique variants throughout the app.
-- D63 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png
-  An area he marked on the picture (20% from the left, 28.5% down) for: Menus and pick lists: “Small menu, computer”
-  > this is realllly bad. we always need to make sure the hover/select containers for options inside a thing have corner rounding that matches the outer container.
-- D65 | 2026-12-26 | design-guidance#T-chips | pic: pictures/tpl-chips-c.png
-  Chips, pills and tags: Something else. (also: pictures/tpl-chips-p.png, pictures/tpl-chips-x.png)
-  > no. this is terrible. like actually actively the opposite of many decisions i've made. the "sync" or whatever chips should ALWAYS be at the top right (fully right-aligned inside the card) unless i explicitly approve/request otherwise. i also think there are way too many different stlyes of tag/chip on this single card and it looks really janky
-- D66 | 2026-12-26 | design-guidance#T-panels | pic: pictures/tpl-panel-c.png
-  Side panel and full screen: Approve. (also: pictures/tpl-panel-p.png, pictures/tpl-full-c.png, pictures/tpl-full-p.png, pictures/tpl-chip-c.png, pictures/tpl-chip-p.png, pictures/tpl-panel-x.png)
-  > improve centering on phone
-  Approved change: Agents copy these to choose where something opens. The top bar opens a side panel or a full screen. Popups open only from Settings or a status chip.
-  Approved notice: New features will open like Games and Session files at the side, or Your library and Projects in full screen.
 - D68 | 2026-12-26 | design-guidance#A-notice | pic: pictures/tpl-b-full-p.png
   On a phone, where should a notice’s only button go? He picked: Full width under the text
   > its hard tho cuz on very wide banner style errors, it sometimes makes more sense to put the button on the right? but most narrow errors look better with it below. and i hate when text wraps to make room for a poorly positioned button, it leave a bunch of dead space. like i feel as tho the error box, text, and button should all be a little more dynamic and aware of eachother
@@ -356,4 +375,29 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
 - D72 | 2026-12-26 | design-guidance#A-banner | pic: none
   Should View details on the Marketplace banner move to the bottom right? Something else.
   > idk if i like either of these. neither feels quite as clean as i'd like
+- D80 | 2026-12-26 | design-guidance#P-error | pic: none
+  How should an error attach to its text box? Something else.
+  > okay lets just go back to how it was last round, with row under. but add the red outline to the text box
+## real-screens | What to show again, on real screens | current
+- D78 | 2026-12-26 | design-guidance#P-notice | pic: none
+  Which look should notices and errors have? Something else.
+  > i dont know if any of these quite fit what i was looking for? i definitely prefer the colored boxes tho, and think i prefer the expanded details row.
+- D79 | 2026-12-26 | design-guidance#P-labels | pic: none
+  How should the labels on a card look? Something else.
+  > we're regressing a bit it seems with this round? i'm also not sure which real card variants these would appear on? i think i need to see examples of this on real surfaces to judge appropriatley
+- D81 | 2026-12-26 | design-guidance#A-empty | pic: none
+  What should an empty list inside a screen show? Something else.
+  > its hard to tell what these would look like in various real applications. like idk what pages/surfaces/etc this would appear on, so i cant really judge any of these well.
+- D82 | 2026-12-26 | design-guidance#A-banner | pic: pictures/r3-banner-today-c.png
+  How should the Marketplace’s Featured banner look? Something else. (also: pictures/tpl-f-left-p.png)
+  > once again these seem to be getting worse somehow and drifting further from existing app ui principles.
+- D86 | 2026-12-26 | design-guidance#L-search/close | pic: pictures/r3-look-folder.png
+  An area he marked on the picture (4.5% from the left, 9.1% down) for: Two that look similar, but you cannot type, “New session: folder”
+  > i'd like to make this much more closely resemble the model picker design. maybe including a search once a user has like more than 5 projects. and make no folder look more like a normal folder row.
+- D87 | 2026-12-26 | design-guidance#P-search | pic: none
+  Should every list you search and pick from look the same? Something else.
+  > confused. i feel like i need to see more of each in context under the various new proposed designs. hard for me to envision otherwise
+- D88 | 2026-12-26 | design-guidance#P-tags | pic: none
+  When you add a tag, should tags stay small labels or become rows? Something else.
+  > very confused about what the question is here
 ## unsorted | Not filed yet | current

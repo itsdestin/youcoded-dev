@@ -39,3 +39,21 @@ Not current. Do not build from this page.
 - D34 | 2026-11-27 | design-guidance#K-4 | pic: pictures/kit3-Q4.png | replaced-by: D36 | The next round listed each fact with keep or cut, and he ticked every row.
   An area he marked on the picture (12.5% from the left, 21.8% down) for: Which side should the facts sit on, now that the where-it-is trail is the title? Facts left, picture right
   > it not entirely clear to me what all of these are, or that they're all actually useful/helpful context when looking at this detail page. what are they for, how are they supposed to be used, and how can we make them clearer and more useful? which actually add value, and which should be removed?
+## design-corrections
+- D62 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png | replaced-by: D74 | He answered this again on 2026-12-26.
+  Menus and pick lists: Something else. (also: pictures/tpl-dropdown-c.png, pictures/tpl-menu-p.png, pictures/tpl-dropdown-p.png, pictures/tpl-picker-c.png, pictures/tpl-picker-p.png, pictures/tpl-menu-x.png)
+  > for "search and add", i feel like this is another instance where we have a few different unique variants throughout the app.
+- D63 | 2026-12-26 | design-guidance#T-menus | pic: pictures/tpl-menu-c.png | replaced-by: D74 | He answered this again on 2026-12-26.
+  An area he marked on the picture (20% from the left, 28.5% down) for: Menus and pick lists: “Small menu, computer”
+  > this is realllly bad. we always need to make sure the hover/select containers for options inside a thing have corner rounding that matches the outer container.
+- D58 | 2026-12-26 | design-guidance#T-empty | pic: pictures/tpl-first-c.png | replaced-by: D75 | He answered this again on 2026-12-26.
+  Empty, loading and full-screen error: Something else. (also: pictures/tpl-first-p.png, pictures/tpl-pick-c.png, pictures/tpl-loading-p.png, pictures/tpl-screenerr-c.png, pictures/tpl-screenerr-p.png, pictures/tpl-screenerr-x.png)
+  > a few issues here. i think the "loading" text/spinner, empty state notice, and errors and such, on phone should always be centered in the window, instead of sitting at the top.
+- D66 | 2026-12-26 | design-guidance#T-panels | pic: pictures/tpl-panel-c.png | replaced-by: D76 | He answered this again on 2026-12-26.
+  Side panel and full screen: Approve. (also: pictures/tpl-panel-p.png, pictures/tpl-full-c.png, pictures/tpl-full-p.png, pictures/tpl-chip-c.png, pictures/tpl-chip-p.png, pictures/tpl-panel-x.png)
+  > improve centering on phone
+  Approved change: Agents copy these to choose where something opens. The top bar opens a side panel or a full screen. Popups open only from Settings or a status chip.
+  Approved notice: New features will open like Games and Session files at the side, or Your library and Projects in full screen.
+- D65 | 2026-12-26 | design-guidance#T-chips | pic: pictures/tpl-chips-c.png | replaced-by: D77 | He answered this again on 2026-12-26.
+  Chips, pills and tags: Something else. (also: pictures/tpl-chips-p.png, pictures/tpl-chips-x.png)
+  > no. this is terrible. like actually actively the opposite of many decisions i've made. the "sync" or whatever chips should ALWAYS be at the top right (fully right-aligned inside the card) unless i explicitly approve/request otherwise. i also think there are way too many different stlyes of tag/chip on this single card and it looks really janky
