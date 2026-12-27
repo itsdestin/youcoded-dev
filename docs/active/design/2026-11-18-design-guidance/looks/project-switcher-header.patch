@@ -1,8 +1,31 @@
+diff --git a/desktop/src/renderer/components/FolderSwitcher.tsx b/desktop/src/renderer/components/FolderSwitcher.tsx
+index cc3f5dc59..6e6df883d 100644
+--- a/desktop/src/renderer/components/FolderSwitcher.tsx
++++ b/desktop/src/renderer/components/FolderSwitcher.tsx
+@@ -5,7 +5,7 @@ import { useEscClose } from '../hooks/use-esc-close';
+ import { syncDotFor, findSpaceFor, type SyncStatusData } from './sync-dot-state';
+ import {
+   fieldClasses, Pill, Tooltip, ErrorState, PICK_ROW_END, PickMenuEmpty, PickMenuFoot, PickMenuList, PickMenuPanel,
+-  PickMenuRow, PickMenuSearch, usePickMenuPosition,
++  PickMenuRow, PickMenuSearch, SEARCH_ABOVE, usePickMenuPosition,
+ } from './ui';
+ import { FIELD_TRIGGER_STATES } from './ui/field';
+ import { useOnRemoteReconnect } from '../hooks/useOnRemoteReconnect';
+@@ -33,9 +33,6 @@ interface Props {
+   onManageProjects?: () => void;
+ }
+ 
+-/** With more projects than this, the list gets a search box. */
+-const SEARCH_ABOVE = 5;
+-
+ // Status colours are theme-independent.
+ const DOT_CLASS: Record<'green' | 'red' | 'gray', string> = {
+   green: 'bg-[#44A05C]',
 diff --git a/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx b/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
-index 02f7dc704..cee946b68 100644
+index 02f7dc704..4bb038ccb 100644
 --- a/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
 +++ b/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
-@@ -1,9 +1,8 @@
+@@ -1,14 +1,14 @@
 -// ProjectSwitcher — the project jumper opened from the ProjectHero name: a search row, a list of
 -// projects, and an "Add a project" footer. The project you are in has no marker: the highlight
 -// rests on it, follows pointer or arrow keys, and returns when the pointer leaves (screen readers
@@ -10,23 +33,71 @@ index 02f7dc704..cee946b68 100644
 -// Uses the popups' tapered divider (.dialog-header).
 -import '../ui/Dialog.css';
 +// ProjectSwitcher — the project jumper opened from the ProjectHero name: the popups' title row, the
-+// model menu's search box, a list of projects, and an "Add a project" footer. The project you are
++// model menu's search box (only with more than SEARCH_ABOVE projects), a list of projects, and an "Add a project" footer. The project you are
 +// in has no marker: the highlight rests on it, follows pointer or arrow keys, and returns when the
 +// pointer leaves (screen readers get aria-current). The remove bin shows only on a moved highlight
 +// (always on touch).
  import React, { useEffect, useMemo, useRef, useState } from 'react';
  import { Scrim, OverlayPanel } from '../overlays/Overlay';
  import { useEscClose } from '../../hooks/use-esc-close';
-@@ -25,7 +24,7 @@ interface ProjectSwitcherProps {
+ import type { CentralIndexProject } from '../../../shared/artifacts/types';
+ import { syncPillFor, findSpaceFor, type SyncStatusData } from '../sync-dot-state';
++import { useNarrowViewport } from '../../hooks/use-narrow-viewport';
+ import { useScrollFade } from '../../hooks/useScrollFade';
+ 
+ interface ProjectSwitcherProps {
+@@ -25,7 +25,7 @@ interface ProjectSwitcherProps {
  
  // Shared glyphs — see ./icons.tsx.
  import { PlusIcon, TrashIcon } from './icons';
 -import { Button, CloseButton, Pill, SearchFilterPill, SectionLabel } from '../ui';
-+import { Button, DialogHeader, PickMenuSearch, Pill, SectionLabel } from '../ui';
++import { Button, DialogHeader, PickMenuSearch, Pill, SEARCH_ABOVE, SectionLabel } from '../ui';
  import { ScreenMark } from '../../shoot-mode';
  import { prefersTouchInput } from '../../utils/touch-input';
  import { Tooltip } from '../ui';
-@@ -107,26 +106,19 @@ export function ProjectSwitcher({
+@@ -39,20 +39,26 @@ export function ProjectSwitcher({
+   onDeleteProject,
+   syncStatus,
+ }: ProjectSwitcherProps) {
+-  const [query, setQuery] = useState('');
++  const [typed, setTyped] = useState('');
++  // Counts every project, not the matches, so the box stays while typing.
++  const hasSearch = projects.length > SEARCH_ABOVE;
++  // Removing a project can take the box away with words still in it.
++  const query = hasSearch ? typed : '';
++  const narrow = useNarrowViewport();
+   const inputRef = useRef<HTMLInputElement>(null);
+   // The see-through .scroll-mask fade.
+   const listRef = useRef<HTMLDivElement>(null);
+   useScrollFade<HTMLDivElement>(listRef);
+ 
+-  // The input's onKeyDown only fires while focused, and clicking a row blurs it.
++  // The list keys only work while the box or the list has focus.
+   useEscClose(true, onClose);
+ 
+-  // Focus by ref (autoFocus can race the overlay mount). Not on touch: the keyboard covers the list.
++  // Focus by ref (autoFocus can race the overlay mount). Not the box on touch: the keyboard covers
++  // the list.
+   useEffect(() => {
+-    if (prefersTouchInput()) return;  // already true in the phone app
+-    inputRef.current?.focus();
+-  }, []);
++    if (!hasSearch) listRef.current?.focus();
++    else if (!prefersTouchInput()) inputRef.current?.focus();
++  }, [hasSearch]);
+ 
+   // Matches name or path, case-insensitive.
+   const filtered = useMemo(() => {
+@@ -94,6 +100,8 @@ export function ProjectSwitcher({
+       return;
+     }
+     if (e.key === 'Enter') {
++      // A focused row or bin acts on its own Enter.
++      if (e.target instanceof HTMLButtonElement) return;
+       e.preventDefault();
+       const sel = filtered[highlightIndex];
+       if (sel) onSelect(sel);
+@@ -107,29 +115,24 @@ export function ProjectSwitcher({
          layer={2}
          role="dialog"
          aria-modal={true}
@@ -40,36 +111,40 @@ index 02f7dc704..cee946b68 100644
 -        <div className="dialog-header p-2.5 flex items-center gap-2">
 -          {/* The model menu's search box. */}
 -          <SearchFilterPill
--            inputRef={inputRef}
++        <DialogHeader title="Your projects" onClose={onClose} />
++        {hasSearch && (
++          <PickMenuSearch
+             inputRef={inputRef}
 -            filterHeight
 -            className="flex-1 min-w-0"
--            placeholder="Jump to project…"
--            inputAriaLabel="Jump to project…"
--            value={query}
+             placeholder="Jump to project…"
+             inputAriaLabel="Jump to project…"
+             value={query}
 -            onChange={setQuery}
--            onKeyDown={handleKeyDown}
--          />
++            onChange={setTyped}
+             onKeyDown={handleKeyDown}
+           />
 -          {/* The drawn ✕; Esc still closes. */}
 -          <CloseButton label="Close project switcher" onClick={onClose} />
 -        </div>
-+        <DialogHeader title="Your projects" onClose={onClose} />
-+        <PickMenuSearch
-+          inputRef={inputRef}
-+          placeholder="Jump to project…"
-+          inputAriaLabel="Jump to project…"
-+          value={query}
-+          onChange={setQuery}
-+          onKeyDown={handleKeyDown}
-+        />
++        )}
  
-         {/* The design guide's section heading. */}
-         <div className="px-2 pt-2">
-@@ -137,7 +129,7 @@ export function ProjectSwitcher({
+-        {/* The design guide's section heading. */}
+-        <div className="px-2 pt-2">
++        {/* The design guide's section heading. Straight under the title it keeps a Dialog body's gap. */}
++        <div className={`px-2 ${hasSearch ? 'pt-2' : narrow ? 'pt-3' : 'pt-4'}`}>
+           <div className="px-2">
+             <SectionLabel>Recent</SectionLabel>
+           </div>
+@@ -137,7 +140,10 @@ export function ProjectSwitcher({
  
          <div
            ref={listRef}
 -          className="scroll-mask overflow-y-auto scrollbar-none p-2 max-h-[50vh] flex flex-col gap-0.5"
-+          className="scroll-mask overflow-y-auto scrollbar-none p-2 min-h-0 max-h-[50vh] flex flex-col gap-0.5"
++          tabIndex={-1}
++          onKeyDown={handleKeyDown}
++          // No ring: the grey row shows where the keys are.
++          className="outline-none scroll-mask overflow-y-auto scrollbar-none p-2 min-h-0 max-h-[50vh] flex flex-col gap-0.5"
            onMouseLeave={() => { setHighlightIndex(restIndex); setMoved(false); }}
          >
            {filtered.length === 0 && (
@@ -128,11 +203,32 @@ index 757bc54cc..f94b61410 100644
            )}
            {scrollBody ? (
              // scroll-mask on every body. min-h-0 lets this flex-1 body shrink and scroll. `dialog-scroll`
+diff --git a/desktop/src/renderer/components/ui/PickMenu.tsx b/desktop/src/renderer/components/ui/PickMenu.tsx
+index 2873b0b46..4def1be6e 100644
+--- a/desktop/src/renderer/components/ui/PickMenu.tsx
++++ b/desktop/src/renderer/components/ui/PickMenu.tsx
+@@ -92,6 +92,9 @@ export const PickMenuPanel = React.forwardRef<HTMLDivElement, {
+ /** `flat` = drawn inside another popup, with no panel of its own. */
+ type Flat = { flat?: boolean };
+ 
++/** With more projects than this, a list of projects gets a search box. */
++export const SEARCH_ABOVE = 5;
++
+ export const PickMenuSearch = React.forwardRef<HTMLDivElement, Omit<SearchFilterPillProps, 'filterHeight'> & Flat>(
+   function PickMenuSearch({ flat, ...pill }, ref) {
+     return <div className={flat ? 'pb-2' : 'p-2 pb-0'}><SearchFilterPill ref={ref} filterHeight {...pill} /></div>;
 diff --git a/desktop/src/renderer/components/ui/index.ts b/desktop/src/renderer/components/ui/index.ts
-index 91a42658a..420853ceb 100644
+index 91a42658a..65129f55c 100644
 --- a/desktop/src/renderer/components/ui/index.ts
 +++ b/desktop/src/renderer/components/ui/index.ts
-@@ -51,7 +51,7 @@ export {
+@@ -45,13 +45,13 @@ export { ProgressBar } from './ProgressBar';
+ export { SearchFilterPill } from './SearchFilterPill';
+ export {
+   PICK_ROW_END, PickMenuEmpty, PickMenuFoot, PickMenuList, PickMenuPanel, PickMenuRow, PickMenuSearch,
+-  usePickMenuPosition,
++  SEARCH_ABOVE, usePickMenuPosition,
+ } from './PickMenu';
+ 
  export { FilterChip } from './FilterChip';
  export { FilterMenuChip } from './FilterMenuChip';
  export { ChevronDown } from './ChevronDown';
@@ -141,3 +237,45 @@ index 91a42658a..420853ceb 100644
  
  export { SettingRow, RowStatus } from './SettingRow';
  
+diff --git a/desktop/tests/ProjectSwitcher.test.tsx b/desktop/tests/ProjectSwitcher.test.tsx
+index 31dd24620..1757b016b 100644
+--- a/desktop/tests/ProjectSwitcher.test.tsx
++++ b/desktop/tests/ProjectSwitcher.test.tsx
+@@ -111,3 +111,37 @@ describe('project switcher rows', () => {
+     expect(counts.querySelector('b')?.textContent).toBe('21');
+   });
+ });
++
++describe('project switcher search and keys', () => {
++  const many = (n: number) => Array.from({ length: n }, (_, i) => proj(`p${i}`, `/w/p${i}`));
++  const open = (list: CentralIndexProject[], onSelect = vi.fn()) => {
++    const ui = (l: CentralIndexProject[]) => (
++      <ProjectSwitcher projects={l} activeId="/w/p1" onSelect={onSelect} onClose={vi.fn()} onAddProject={vi.fn()} />
++    );
++    const { rerender } = render(ui(list));
++    return { onSelect, show: (l: CentralIndexProject[]) => rerender(ui(l)) };
++  };
++
++  it('five projects: no search box, and the arrow keys and Enter work at once', () => {
++    const { onSelect } = open(many(5));
++    expect(screen.queryByRole('textbox')).toBeNull();
++    fireEvent.keyDown(document.activeElement!, { key: 'ArrowDown' });
++    fireEvent.keyDown(document.activeElement!, { key: 'Enter' });
++    expect(onSelect).toHaveBeenCalledWith(expect.objectContaining({ name: 'p2' }));
++  });
++
++  it('six projects: the box has focus and stays when nothing matches', () => {
++    open(many(6));
++    const box = screen.getByRole('textbox');
++    expect(document.activeElement).toBe(box);
++    fireEvent.change(box, { target: { value: 'zzz' } });
++    expect(screen.getByRole('textbox')).toBe(box);
++  });
++
++  it('dropping to five while searching shows every project again', () => {
++    const { show } = open(many(6));
++    fireEvent.change(screen.getByRole('textbox'), { target: { value: 'p0' } });
++    show(many(5));
++    expect(screen.getByText('p4')).toBeTruthy();
++  });
++});
