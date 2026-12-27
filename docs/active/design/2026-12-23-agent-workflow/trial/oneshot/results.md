@@ -31,3 +31,23 @@ Both helpers ran in three of the four (not Office 1). In the first round the sam
 The two markers disagreed on one of the 22 marks for the "today" builds (tabs 1, correction 5).
 
 A separate dry run of the whole new way on a practice feature finished honestly in 7 minutes, about a third of it designing. Its bugs and busywork were then fixed.
+
+# Third round, 2026-12-27: with the approved ready-made designs
+
+Six builds per feature marked blind in one fresh round by two markers each: two "today", two "firmer" (second round's setup; new Context popup builds), two "designs" (the same plus the approved designs and an instruction to look them up and copy). Side by side: `round3/`.
+
+| Feature (corrections) | Today | Firmer | Designs |
+|---|---|---|---|
+| Context popup (10 x 2 builds) | 19 / 19 | 19 / 18 | 17 / 15 |
+| Tabs (5 x 2) | 5 / 5 | 3 / 3 | 5 / 5 |
+| Office (6 x 2) | 7 / 7 | 5 / 5 | 6 / 6 |
+| **Corrections repeated, of 42 (marker 1 / 2)** | **31 / 31** | **27 / 26** | **28 / 26** |
+| Other problems (marker 1 / 2) | 29 / 29 | 28 / 31 | 26 / 27 |
+
+**The designs made no measurable difference.** They tie with the firmer setup. All six designs builds opened the list and the designs. The four-point gap to "today" is about the size of one unlucky build (Office today 1 has five of six; its rename corrections 4 and 5 overlap).
+
+- **Worse with designs:** both Tabs builds put cards inside a larger card; markers called it boxes in boxes. Neither "today" build has it on its main tabs.
+- **Seven of the ten Context corrections hit all six builds** (2, 3, 4, 5, 7, 9, 10), as do Office 1 and 7. They are arrangement choices Destin made after seeing a design.
+- **All builds of a feature look alike**, whatever the guidance. None tried a different arrangement.
+- Limits: two builds per setup; designs were made after his corrections; marking of Tabs 4 and Context 8 depends on how the correction is read.
+- Average of the designs builds: $5.36 and 12.0 minutes. The eight runs: $42.59.
