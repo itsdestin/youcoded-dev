@@ -11,8 +11,8 @@ why: "i want to skip the small fix, i just want to prioritize the real fix now."
 work: session/file-watch-rebuild
 ---
 Progress
-Done: nothing yet.
-Next: plan it.
+Done: Built on the polish branch (draft PR 909); passes on Linux, Windows and macOS; fresh review fixed
+Next: Final check, Android check, then Destin tries it
 Blocked: nothing.
 
 Chats
