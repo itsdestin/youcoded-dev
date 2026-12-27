@@ -1,0 +1,130 @@
+diff --git a/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx b/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
+index faa902651..3d7014d90 100644
+--- a/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
++++ b/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
+@@ -27,6 +27,8 @@ interface Props {
+   // memoized card the SAME onOpen.
+   onOpen(id: string): void;
+   installed?: boolean;
++  /** Alone across the page: no room held for a second line of words. */
++  wide?: boolean;
+   updateAvailable?: boolean;
+   iconUrl?: string;
+   /** Integrations run their own flow through onOpen: no corner affordance. */
+@@ -67,7 +69,7 @@ function componentSummary(c: SkillComponents | null | undefined): string | null
+   return parts.join(" · ") || null;
+ }
+ 
+-function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, suppressCorner, statusBadge, pluginBadge, compact }: Props) {
++function MarketplaceCard({ item, onOpen, installed, wide, updateAvailable, iconUrl, suppressCorner, statusBadge, pluginBadge, compact }: Props) {
+   const stats = useMarketplaceStats();
+   const mp = useMarketplace();
+   const kind = item.kind;
+@@ -369,7 +371,7 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+       </div>
+       {hasFactChips && <div className="flex min-w-0"><ChipRow>{factChips}</ChipRow></div>}
+       {/* Two lines reserved so cards in a row keep the same shape. */}
+-      <p className="text-xs text-fg-2 line-clamp-2 min-h-[2rem]">{blurb}</p>
++      <p className={`text-xs text-fg-2 line-clamp-2 min-h-[2rem] ${wide ? "sm:min-h-0" : ""}`}>{blurb}</p>
+       {pluginBadge && (
+         <Tooltip text={`Open ${pluginBadge.name}`}>
+           <button
+diff --git a/desktop/src/renderer/components/marketplace/MarketplaceHero.tsx b/desktop/src/renderer/components/marketplace/MarketplaceHero.tsx
+index e14f22cc6..05e089921 100644
+--- a/desktop/src/renderer/components/marketplace/MarketplaceHero.tsx
++++ b/desktop/src/renderer/components/marketplace/MarketplaceHero.tsx
+@@ -2,7 +2,7 @@
+ 
+ import React, { useEffect, useRef, useState } from "react";
+ import type { FeaturedHeroSlot, SkillEntry } from "../../../shared/types";
+-import { Button } from "../ui";
++import MarketplaceCard from "./MarketplaceCard";
+ 
+ const ROTATION_MS = 6000;
+ // Below this a touch is a tap.
+@@ -12,9 +12,10 @@ interface Props {
+   slots: FeaturedHeroSlot[];
+   lookup(id: string): SkillEntry | undefined;
+   onOpen(id: string): void;
++  isInstalled(entry: SkillEntry): boolean;
+ }
+ 
+-export default function MarketplaceHero({ slots, lookup, onOpen }: Props) {
++export default function MarketplaceHero({ slots, lookup, onOpen, isInstalled }: Props) {
+   const [index, setIndex] = useState(0);
+   const reduceMotion = typeof window !== "undefined" &&
+     window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+@@ -46,37 +47,28 @@ export default function MarketplaceHero({ slots, lookup, onOpen }: Props) {
+   const slot = slots[Math.min(index, slots.length - 1)];
+   const entry = lookup(slot.id);
+ 
++  if (!entry) return null;
++
+   return (
+-    <section
+-      role="region"
+-      aria-label="Featured"
+-      className="layer-surface relative overflow-hidden min-h-[110px] sm:min-h-[180px] p-4 sm:p-6 flex flex-col justify-end gap-2 touch-pan-y select-none"
+-      onTouchStart={handleTouchStart}
+-      onTouchEnd={handleTouchEnd}
+-    >
+-      <div className="relative z-10">
+-        <p className="text-xs text-fg-dim">Featured</p>
+-        <h2 className="text-base sm:text-2xl font-semibold text-fg">
+-          {entry?.displayName || slot.id}
+-        </h2>
+-        <p className="text-sm text-fg-2 max-w-xl mt-1 line-clamp-1 sm:line-clamp-none">{slot.blurb}</p>
+-        <Button size="lg" onClick={() => onOpen(slot.id)} className="mt-3 self-start">
+-          View details
+-        </Button>
+-      </div>
+-      {slots.length > 1 && (
+-        <div className="absolute bottom-3 right-4 flex gap-1.5 z-10">
+-          {slots.map((_, i) => (
+-            <button
+-              key={i}
+-              type="button"
+-              aria-label={`Go to slot ${i + 1}`}
+-              onClick={() => setIndex(i)}
+-              className={`w-2 h-2 rounded-full transition-opacity ${i === index ? "bg-fg opacity-90" : "bg-fg-dim opacity-40 hover:opacity-70"}`}
+-            />
+-          ))}
+-        </div>
+-      )}
++    <section role="region" aria-label="Featured" className="flex flex-col gap-2 touch-pan-y select-none" onTouchStart={handleTouchStart} onTouchEnd={handleTouchEnd}>
++      {/* The rows' own heading, with the dots at its right. */}
++      <header className="flex items-end justify-between gap-3 px-1">
++        <h3 className="text-base font-medium text-fg">Featured</h3>
++        {slots.length > 1 && (
++          <div className="shrink-0 flex gap-1.5 pb-1.5">
++            {slots.map((_, i) => (
++              <button
++                key={i}
++                type="button"
++                aria-label={`Go to slot ${i + 1}`}
++                onClick={() => setIndex(i)}
++                className={`w-2 h-2 rounded-full transition-opacity ${i === index ? "bg-fg opacity-90" : "bg-fg-dim opacity-40 hover:opacity-70"}`}
++              />
++            ))}
++          </div>
++        )}
++      </header>
++      <MarketplaceCard key={entry.id} wide item={{ kind: "skill", entry: { ...entry, tagline: slot.blurb } }} installed={isInstalled(entry)} onOpen={onOpen} />
+     </section>
+   );
+ }
+diff --git a/desktop/src/renderer/components/marketplace/MarketplaceScreen.tsx b/desktop/src/renderer/components/marketplace/MarketplaceScreen.tsx
+index 29b95e599..a7c128334 100644
+--- a/desktop/src/renderer/components/marketplace/MarketplaceScreen.tsx
++++ b/desktop/src/renderer/components/marketplace/MarketplaceScreen.tsx
+@@ -417,8 +417,9 @@ export default function MarketplaceScreen({
+       </div>
+ 
+       {mode === "discovery" && mp.featured.hero && mp.featured.hero.length > 0 && (
+-        <div className="px-3 sm:px-4">
++        <div className="px-3 sm:px-4 mt-2">
+           <MarketplaceHero
++            isInstalled={isInstalled}
+             slots={mp.featured.hero}
+             lookup={(id) => skillById.get(id)}
+             onOpen={(id) => open({ kind: "skill", id })}

@@ -1,0 +1,291 @@
+diff --git a/desktop/src/renderer/components/FolderSwitcher.tsx b/desktop/src/renderer/components/FolderSwitcher.tsx
+index f27d923af..5e948597c 100644
+--- a/desktop/src/renderer/components/FolderSwitcher.tsx
++++ b/desktop/src/renderer/components/FolderSwitcher.tsx
+@@ -5,7 +5,8 @@ import { createPortal } from 'react-dom';
+ import { useScrollFade } from '../hooks/useScrollFade';
+ import { useEscClose } from '../hooks/use-esc-close';
+ import { syncDotFor, findSpaceFor, type SyncStatusData } from './sync-dot-state';
+-import { fieldClasses, Pill, Tooltip, ErrorState } from './ui';
++import { fieldClasses, Pill, SearchFilterPill, Tooltip, ErrorState } from './ui';
++import './ui/Dialog.css';
+ import { FIELD_TRIGGER_STATES } from './ui/field';
+ import { useOnRemoteReconnect } from '../hooks/useOnRemoteReconnect';
+ import { NO_FOLDER_CWD, NO_FOLDER_DIR_NAME } from '../../shared/no-folder';
+@@ -30,9 +31,18 @@ interface Props {
+   /** Opens Project View ("Manage projects…"). Omitted where Project View
+    *  doesn't exist (the buddy window) — the footer row hides itself. */
+   onManageProjects?: () => void;
+-  /** Assistant settings only: the list matches the control's width and rows are
+-   *  one line. Elsewhere a fixed 320px, centred and overhanging its host. */
+-  panelMatchesTrigger?: boolean;
++}
++
++/** A search box appears once the list is longer than this. */
++const SEARCH_ABOVE = 5;
++
++/** Where the folder is, short: its parent, without the home folder in front. The full path is the hover hint. */
++function folderPlace(path: string): string {
++  const parts = path.replace(/\\/g, '/');
++  const home = parts.match(/^(?:[A-Za-z]:)?\/(?:home|Users)\/[^/]+/)?.[0];
++  if (parts === home) return 'your home folder';
++  const parent = parts.slice(0, parts.lastIndexOf('/')) || '/';
++  return home && parent.startsWith(home) ? parent.slice(home.length + 1) || 'Home' : parent;
+ }
+ 
+ // Status colours are theme-independent.
+@@ -42,7 +52,7 @@ const DOT_CLASS: Record<'green' | 'red' | 'gray', string> = {
+   gray: 'bg-fg-faint',
+ };
+ 
+-export default function FolderSwitcher({ value, onChange, autoSelect = true, onManageProjects, panelMatchesTrigger = false }: Props) {
++export default function FolderSwitcher({ value, onChange, autoSelect = true, onManageProjects }: Props) {
+   const [folders, setFolders] = useState<SavedFolder[]>([]);
+   // The last read failed. Shown only when there is no list to show (see the panel below).
+   const [loadFailed, setLoadFailed] = useState(false);
+@@ -100,21 +110,17 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     return () => { if (typeof unsubscribe === 'function') unsubscribe(); };
+   }, [open, load]);
+ 
++  const [search, setSearch] = useState('');
++  useEffect(() => { if (!open) setSearch(''); }, [open]);
++
+   // Portaled with fixed positioning: the host menu's overflow-hidden would clip it.
+-  // PANEL_WIDTH must match the panel's `w-80`; wider than the host menu on purpose.
+-  const PANEL_WIDTH = 320;
++  // The model menu's width: the control's own.
+   const measure = useCallback(() => {
+     const rect = triggerRef.current?.getBoundingClientRect();
+     if (!rect) return;
+     const margin = 8;
+-    // Never wider than the window less its margins (the buddy window is narrow).
+-    const width = Math.min(panelMatchesTrigger ? rect.width : PANEL_WIDTH, window.innerWidth - margin * 2);
+-    const left = panelMatchesTrigger
+-      ? Math.min(Math.max(rect.left, margin), Math.max(window.innerWidth - width - margin, margin))
+-      : Math.min(
+-          Math.max(rect.left + rect.width / 2 - width / 2, margin),
+-          window.innerWidth - width - margin,
+-        );
++    const width = Math.min(rect.width, window.innerWidth - margin * 2);
++    const left = Math.min(Math.max(rect.left, margin), Math.max(window.innerWidth - width - margin, margin));
+     const top = rect.bottom + 4;
+     // Never past the viewport bottom.
+     const below = window.innerHeight - top - margin;
+@@ -126,7 +132,7 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     }
+     const maxHeight = Math.max(below, 120);
+     setPanelPos({ top, left, maxHeight, width });
+-  }, [panelMatchesTrigger]);
++  }, []);
+ 
+   useLayoutEffect(() => {
+     if (!open) { setPanelPos(null); return; }
+@@ -135,6 +141,13 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     return () => window.removeEventListener('resize', measure);
+   }, [open, measure]);
+ 
++  // Opens with the chosen row clear of the edge fade, and moves no further, so "No folder" stays in view when it can.
++  const placed = !!panelPos;
++  useLayoutEffect(() => {
++    if (!open || !placed) return;
++    listRef.current?.querySelector('[aria-pressed="true"]')?.scrollIntoView({ block: 'nearest' });
++  }, [open, placed, folders.length, listRef]);
++
+   // "Inside" is the trigger wrapper OR the portaled panel.
+   useEffect(() => {
+     if (!open) return;
+@@ -162,6 +175,36 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     setOpen(false);
+   }, [onChange]);
+ 
++  const q = search.trim().toLowerCase();
++  // The synced display name wins over the local nickname.
++  const nameOf = (f: SavedFolder) => ((findSpaceFor(f.path, syncStatus) as any)?.displayName as string | undefined) || f.nickname;
++  const shownFolders = q ? folders.filter((f) => `${nameOf(f)} ${folderPlace(f.path)}`.toLowerCase().includes(q)) : folders;
++
++  /** One row, as in the model menu: mark, name · place, then its state at the right. */
++  const row = (path: string, name: string, place: string, opts: { hint?: string; faded?: boolean; 'data-no-folder-row'?: string }, state?: React.ReactNode) => {
++    const { hint, faded, ...data } = opts;
++    const selected = path === value;
++    return (
++      <Tooltip key={path} text={hint ?? ''}>
++        <button
++          type="button"
++          {...data}
++          aria-pressed={selected}
++          onClick={() => handleSelect(path)}
++          style={{ borderRadius: 'calc(var(--radius-xl) - 1px - 0.5rem)' }}
++          className={`w-full shrink-0 scroll-my-10 text-left text-xs px-2 py-2 transition-colors flex items-center gap-2 ${
++            selected ? 'bg-inset text-fg font-medium' : faded ? 'text-fg-muted hover:bg-inset/60' : 'text-fg-2 hover:bg-inset/60'}`}
++        >
++          <svg className="w-3.25 h-3.25 shrink-0 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
++            <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
++          </svg>
++          <span className="truncate block min-w-0 flex-1">{name}<span className="text-fg-muted font-normal"> · {place}</span></span>
++          {state}
++        </button>
++      </Tooltip>
++    );
++  };
++
+   // Find nickname for current value
+   const currentFolder = folders.find(f => f.path === value);
+   const displayLabel = currentFolder
+@@ -201,108 +244,41 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+           className="layer-surface fixed overflow-hidden flex flex-col"
+           style={{ top: panelPos.top, bottom: panelPos.bottom, left: panelPos.left, width: panelPos.width, maxHeight: panelPos.maxHeight, zIndex: POPOVER_Z, animation: 'dropdown-in 120ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
+         >
+-          {/* "No folder" is always first; main swaps the sentinel for the app-owned
+-              empty folder (shared/no-folder.ts), on the phone too. */}
+-          <div className="py-1 border-b border-edge-dim">
+-            <div
+-              onClick={() => handleSelect(NO_FOLDER_CWD)}
+-              data-no-folder-row=""
+-              className={`flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer transition-colors ${
+-                value === NO_FOLDER_CWD ? 'bg-accent/10 text-fg' : 'text-fg-2 hover:bg-inset hover:text-fg'
+-              }`}
+-            >
+-              <svg className="w-3 h-3 shrink-0 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h8M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+-              </svg>
+-              <div className="flex-1 min-w-0">
+-                <div className="text-xs truncate">{NO_FOLDER_DIR_NAME}</div>
+-                <div className="text-3xs text-fg-muted truncate">Just chat — no files, no instructions</div>
+-              </div>
++          {folders.length > SEARCH_ABOVE && (
++            <div className="p-2 pb-0">
++              <SearchFilterPill value={search} onChange={setSearch} placeholder="Search projects…" inputAriaLabel="Search projects" />
+             </div>
+-          </div>
++          )}
+           {loadFailed && folders.length === 0 && (
+             <div className="p-2">
+               <ErrorState variant="inline" message="Couldn't load your projects." onRetry={() => { void load(); }} />
+             </div>
+           )}
+-          {/* min-h-0 lets the list shrink first when the panel is clamped. */}
+-          {folders.length > 0 && (
+-            <div ref={listRef} className="scroll-mask relative overflow-y-auto overflow-x-hidden min-h-0 scrollbar-none max-h-48">
+-              <div className="py-1">
+-              {folders.map((f) => {
+-                const isSelected = f.path === value;
+-                const dot = syncDotFor(f.path, syncStatus);
+-                // The synced display name wins over the local nickname.
+-                const shown = ((findSpaceFor(f.path, syncStatus) as any)?.displayName as string | undefined) || f.nickname;
+-
+-                return (
+-                  <div
+-                    key={f.path}
+-                    onClick={() => handleSelect(f.path)}
+-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer transition-colors ${
+-                      isSelected
+-                        ? 'bg-accent/10 text-fg'
+-                        : f.exists
+-                          ? 'text-fg-2 hover:bg-inset hover:text-fg'
+-                          : 'text-fg-muted hover:bg-inset'
+-                    }`}
+-                  >
+-                    <svg className={`w-3 h-3 shrink-0 ${f.exists ? 'text-fg-muted' : 'text-red-400/60'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+-                    </svg>
+-
+-                    {/* No rename/remove actions here; don't re-add. */}
+-                    {panelMatchesTrigger ? (
+-                      // Name and path on one line.
+-                      <div className="flex-1 min-w-0 flex items-baseline gap-1.5">
+-                        <span className="text-xs shrink-0">{shown}</span>
+-                        <Tooltip text={f.path}>
+-                          <span className="text-3xs text-fg-muted truncate">{f.path}</span>
+-                        </Tooltip>
+-                      </div>
+-                    ) : (
+-                      <div className="flex-1 min-w-0">
+-                        <div className="text-xs truncate">{shown}</div>
+-                        <Tooltip text={f.path}>
+-                          <div className="text-3xs text-fg-muted truncate">
+-                            {f.path}
+-                          </div>
+-                        </Tooltip>
+-                      </div>
+-                    )}
+-
+-                    {/* A tinted amber pill, not red words. */}
+-                    {!f.exists && (
+-                      <Tooltip text="Directory not found">
+-                        <span className="shrink-0"><Pill tone="warning">Missing</Pill></span>
+-                      </Tooltip>
+-                    )}
+-
+-                    {isSelected && (
+-                      <svg className="w-3 h-3 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+-                      </svg>
+-                    )}
+-
+-                    {/* Only when syncSpaces.status() resolved. */}
+-                    {dot && (
+-                      <Tooltip text={dot.label}>
+-                      <span
+-                        className={`w-2 h-2 rounded-full shrink-0 ${DOT_CLASS[dot.color]}`}
+-                        aria-label={dot.label}
+-                      />
+-                      </Tooltip>
+-                    )}
+-                  </div>
+-                );
+-              })}
+-              </div>
+-            </div>
+-          )}
++          <div ref={listRef} className="scroll-mask min-h-0 max-h-64 overflow-y-auto overflow-x-hidden touch-pan-y scrollbar-none p-2 flex flex-col gap-px">
++            {/* "No folder" is first; main swaps the sentinel for the app-owned empty folder (shared/no-folder.ts). */}
++            {(!q || NO_FOLDER_DIR_NAME.toLowerCase().includes(q)) && row(NO_FOLDER_CWD, NO_FOLDER_DIR_NAME, 'Just chat', { 'data-no-folder-row': '' })}
++            {shownFolders.map((f) => {
++              const dot = syncDotFor(f.path, syncStatus);
++              return row(f.path, nameOf(f), folderPlace(f.path), { hint: f.path, faded: !f.exists }, (
++                <>
++                  {!f.exists && (
++                    <Tooltip text="Directory not found"><span className="shrink-0"><Pill tone="warning">Missing</Pill></span></Tooltip>
++                  )}
++                  {dot && (
++                    <Tooltip text={dot.label}><span className={`w-2 h-2 mr-1 rounded-full shrink-0 ${DOT_CLASS[dot.color]}`} aria-label={dot.label} /></Tooltip>
++                  )}
++                </>
++              ));
++            })}
++            {q && shownFolders.length === 0 && !NO_FOLDER_DIR_NAME.toLowerCase().includes(q) && (
++              <p className="text-xs text-fg-muted text-center py-4 px-2 leading-relaxed">No projects match “{search.trim()}”.</p>
++            )}
++          </div>
+ 
+           {/* The only action: everything else lives in Project View. */}
+           {onManageProjects ? (
+-            <div className="border-t border-edge">
++            <div className="shrink-0">
++              <div aria-hidden className="tapered-rule" />
+               <button
+                 onClick={() => { setOpen(false); onManageProjects(); }}
+                 className="w-full px-2.5 py-2 text-xs text-fg-dim hover:bg-inset hover:text-fg transition-colors flex items-center justify-center gap-1.5"
+@@ -312,7 +288,8 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+             </div>
+           ) : (
+             // Only where Project View doesn't exist (buddy window): the only way to add a folder there.
+-            <div className="border-t border-edge">
++            <div className="shrink-0">
++              <div aria-hidden className="tapered-rule" />
+               <button
+                 onClick={async () => {
+                   try {
+diff --git a/desktop/src/renderer/components/assistant-settings/pages.tsx b/desktop/src/renderer/components/assistant-settings/pages.tsx
+index a1c866c5f..5288d0fc9 100644
+--- a/desktop/src/renderer/components/assistant-settings/pages.tsx
++++ b/desktop/src/renderer/components/assistant-settings/pages.tsx
+@@ -117,7 +117,7 @@ function ProjectFolderRow({ defaults, onDefaultsChange }: PageContext) {
+         value={defaults.projectFolder}
+         onChange={(path) => onDefaultsChange({ projectFolder: path })}
+         autoSelect={false}
+-        panelMatchesTrigger
++       
+       />
+     </FieldRow>
+   );

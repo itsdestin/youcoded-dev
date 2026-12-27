@@ -1,0 +1,156 @@
+diff --git a/desktop/src/renderer/dev/workbench/mock/catch-all.ts b/desktop/src/renderer/dev/workbench/mock/catch-all.ts
+index 286e25007..e9c3248e0 100644
+--- a/desktop/src/renderer/dev/workbench/mock/catch-all.ts
++++ b/desktop/src/renderer/dev/workbench/mock/catch-all.ts
+@@ -104,7 +104,7 @@ export function applyFailSwitch(impls: Record<string, Record<string, unknown>>):
+       parent[key] = copy;
+       parent = copy;
+     }
+-    parent[parts[parts.length - 1]] = async () => { throw new Error(`Mock failure (${path})`); };
++    parent[parts[parts.length - 1]] = async () => { throw new Error(path === 'session.browse' ? 'the computer did not answer' : `Mock failure (${path})`); };
+   }
+ }
+ 
+diff --git a/desktop/src/renderer/dev/workbench/mock/files.ts b/desktop/src/renderer/dev/workbench/mock/files.ts
+index 13f54c249..62f6f8276 100644
+--- a/desktop/src/renderer/dev/workbench/mock/files.ts
++++ b/desktop/src/renderer/dev/workbench/mock/files.ts
+@@ -91,17 +91,25 @@ const WORKBENCH_TEXT_HEADS: Record<string, string> = {
+   ts: 'interface Attachment {\n  path: string;\n  name: string;\n}',
+ };
+ 
++/** `?folders=many`: more projects than fit, one of them moved. */
++const MANY_FOLDERS = [
++  ['/home/you', 'Home'], ['/home/you/projects/econ-201', 'Econ 201'], ['/home/you/projects/thesis', 'Thesis'],
++  ['/home/you/code/youcoded', 'youcoded'], ['/home/you/Documents/garden', 'Garden'], ['/home/you/Documents/recipes', 'Recipes'],
++  ['/home/you/Documents/budget-2026', 'Budget 2026'], ['/home/you/Documents/lisbon', 'Trip to Lisbon'],
++  ['/home/you/Pictures/house', 'House photos'], ['/home/you/projects/spanish', 'Spanish class'],
++].map(([path, nickname]) => ({ path, nickname, addedAt: 0, exists: nickname !== 'House photos' }));
++
+ export function createFileMocks(ctx: MockContext) {
+   const { store, descriptions, activeScenario, studentSwitch, SYNC_NOW, noProjectsSwitch, descriptionFor } = ctx;
+   // folders:set-description, as folders.rename writes the nickname.
+   const folders = {
+     // The default-folder dropdown and header switcher read this list.
+-    list: async () => [
++    list: async () => (new URLSearchParams(location.search).get('folders') === 'many' ? MANY_FOLDERS : [
+       { path: '/home/you', nickname: 'Home', addedAt: 0, exists: true },
+       { path: '/home/you/projects/econ-201', nickname: 'Econ 201', addedAt: 0, exists: true },
+       { path: '/home/you/projects/thesis', nickname: 'Thesis', addedAt: 0, exists: true },
+       { path: '/home/you/code/youcoded', nickname: 'youcoded', addedAt: 0, exists: true },
+-    ],
++    ]),
+     rename: async () => ({ ok: true }),
+     // The removed project leaves the fake index too (the real service keeps a synced one off).
+     remove: async (path: string) => { removedProjects.add(path); return true; },
+@@ -121,6 +129,7 @@ export function createFileMocks(ctx: MockContext) {
+     }
+     const past = store.getState().past
+       .filter((p) => p.projectPath === projectPath);
++    if (new URLSearchParams(location.search).get('conversations') === 'none') return [];
+     if (!studentSwitch) return past;
+     const live = store.getState().sessions
+       .filter((x: any) => x.cwd === projectPath && !past.some((p) => p.name === x.name))
+diff --git a/desktop/src/renderer/dev/workbench/mock/sessions.ts b/desktop/src/renderer/dev/workbench/mock/sessions.ts
+index 781ba7e04..ebb548473 100644
+--- a/desktop/src/renderer/dev/workbench/mock/sessions.ts
++++ b/desktop/src/renderer/dev/workbench/mock/sessions.ts
+@@ -301,7 +301,7 @@ export function createSessionMocks(ctx: MockContext, accounts: Pick<ReturnType<t
+   };
+   // Removal matches (tool, pattern, action), unique per project since remember() dedupes.
+   const permissions: Ns<'permissions'> = {
+-    list: async () => store.getState().permissions,
++    list: async () => (new URLSearchParams(location.search).get('allowed') === 'none' ? [] : store.getState().permissions),
+     remove: async (slug, rule) => {
+       if (store.refuseWrites) return false;
+       let hit = false;
+diff --git a/desktop/src/renderer/dev/workbench/mock/social.ts b/desktop/src/renderer/dev/workbench/mock/social.ts
+index 91063c7d9..2d7ae7a80 100644
+--- a/desktop/src/renderer/dev/workbench/mock/social.ts
++++ b/desktop/src/renderer/dev/workbench/mock/social.ts
+@@ -42,7 +42,9 @@ export function createSocialMocks(ctx: MockContext) {
+     user: async () => (signedInSwitch ? FIXTURE_USER : null),
+     // account-context calls refresh() on window focus, so it must mirror the switch or focus signs out.
+     refresh: async () => (signedInSwitch ? FIXTURE_USER : null),
+-  };
++    setHandle: async (handle: string) => (handle.endsWith('maya')
++      ? { ok: false, status: 409, message: 'that handle is taken' } : { ok: true }),
++  } as Ns<'account'>;
+   // One scripted friend, "Jake", so the lobby and a game work. Only when signed in.
+   const jakeNowSec = Math.floor(Date.now() / 1000);
+   const JAKE_FRIEND = {
+diff --git a/desktop/src/renderer/dev/workbench/screens/index.ts b/desktop/src/renderer/dev/workbench/screens/index.ts
+index a19b4c002..5f5ac3a09 100644
+--- a/desktop/src/renderer/dev/workbench/screens/index.ts
++++ b/desktop/src/renderer/dev/workbench/screens/index.ts
+@@ -14,6 +14,7 @@ import { PAGES } from './pages';
+ import { APP } from './app';
+ import { TOUR } from './tour';
+ import { TEMPLATES } from './templates';
++import { LOOKS } from './looks';
+ 
+ export type { ScreenEntry } from './types';
+ 
+@@ -26,4 +27,5 @@ export const SCREENS: readonly ScreenEntry[] = [
+   ...APP,
+   ...TOUR,
+   ...TEMPLATES,
++  ...LOOKS,
+ ];
+diff --git a/desktop/src/renderer/dev/workbench/screens/looks.ts b/desktop/src/renderer/dev/workbench/screens/looks.ts
+new file mode 100644
+index 000000000..be4cbc928
+--- /dev/null
++++ b/desktop/src/renderer/dev/workbench/screens/looks.ts
+@@ -0,0 +1,51 @@
++// The states the design round photographs (computer and phone).
++import type { ScreenEntry } from './types';
++
++const PHONE = { width: 390, height: 844 };
++const type = (role: string, label: string, text: string) => ({ do: 'type', target: { role, label }, text });
++const tick = (label: string) => ({ do: 'click', target: { role: 'checkbox', label } });
++const folder = { do: 'click', target: { role: 'button', labelStarts: 'youcoded' } };
++const model = { do: 'click', target: { role: 'button', label: 'Model' } };
++const both = (e: ScreenEntry): ScreenEntry[] => [
++  { ...e, tags: ['looks'] },
++  { ...e, name: `${e.name}-phone`, tags: ['looks'], ...(e.name.startsWith('welcome/') ? { mark: 'welcome' } : {}), viewport: PHONE, params: { platform: 'android', ...e.params } },
++];
++
++export const LOOKS: readonly ScreenEntry[] = [
++  // New session
++  ...both({ name: 'welcome/new-session#folder-few', tags: [], scenario: 'empty', open: [folder] }),
++  ...both({ name: 'welcome/new-session#folder-many', tags: [], scenario: 'empty', params: { folders: 'many' }, open: [folder] }),
++  ...both({ name: 'welcome/new-session#folder-search', tags: [], scenario: 'empty', params: { folders: 'many' }, open: [folder, type('textbox', 'Search projects', 'ho')] }),
++  ...both({ name: 'welcome/new-session#folder-none', tags: [], scenario: 'empty', params: { folders: 'many' }, open: [folder, type('textbox', 'Search projects', 'taxes')] }),
++  ...both({ name: 'welcome/new-session#model', tags: [], scenario: 'empty', open: [model] }),
++  ...both({ name: 'welcome/new-session#model-search', tags: [], scenario: 'empty', open: [model, type('textbox', 'Search all models', 'son')] }),
++  // Forms
++  ...both({ name: 'handle-prompt#taken', tags: [], params: { signedIn: '1', handleMissing: '1' }, open: [type('textbox', 'Handle', 'maya'), 'Save'] }),
++  ...both({ name: 'settings/account#handle-taken', tags: [], params: { signedIn: '1' }, open: ['Edit account', type('textbox', 'Handle', 'maya'), 'Save handle', 'Confirm change'] }),
++  { name: 'chat/quick-chips/add#empty-phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' }, open: ['Add'] },
++  // Empty lists
++  { name: 'library#empty-phone', tags: ['looks'], mark: 'library', viewport: PHONE, params: { marketplace: 'empty', platform: 'android' } },
++  ...both({ name: 'projects/conversations#none', tags: [], params: { conversations: 'none' } }),
++  ...both({ name: 'projects/files#no-match', tags: [], open: [type('textbox', 'Search files', 'taxes')] }),
++  ...both({ name: 'chat/skills#no-favorites', tags: [], open: [tick('Admin'), tick('Favorites only')] }),
++  ...both({ name: 'chat/games#no-friends-open', tags: [], params: { signedIn: '1', friends: 'none', friendsOpen: '1' } }),
++  ...both({ name: 'settings/assistant/permissions#none', tags: [], params: { allowed: 'none' }, open: [{ do: 'scroll', dir: 'down', times: 9 }] }),
++  ...both({ name: 'marketplace/skills#no-match', tags: [], mark: 'marketplace', open: [type('textbox', 'Search the marketplace', 'taxes')] }),
++  // Notices
++  { name: 'chat#control-failure-wide', tags: ['looks'], session: 'wb-2', params: { controlFailure: 'compact-detail' } },
++  { name: 'chat#control-failure-wide-phone', tags: ['looks'], session: 'wb-2', viewport: PHONE, params: { controlFailure: 'compact-detail', platform: 'android' } },
++  { name: 'settings/development/contribute#failed-phone', tags: ['looks'], viewport: PHONE, scenario: 'refused', open: ['Download YouCoded’s code'], waitMs: 3500 },
++  { name: 'settings/sync#back-up-failed-phone', tags: ['looks'], viewport: PHONE, params: { sync: 'ok', fail: 'sync.force', platform: 'android' }, open: [{ do: 'scroll', dir: 'down', times: 8 }, 'Back up all now', { do: 'scroll', dir: 'up', times: 8 }] },
++  { name: 'chat/resume#load-failed-phone', tags: ['looks'], viewport: PHONE, params: { fail: 'session.browse', platform: 'android' } },
++  { name: 'chat/update#failed-phone', tags: ['looks'], viewport: PHONE, params: { update: 'fail', platform: 'android' } },
++  { name: 'chat/resume#phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' } },
++  { name: 'library#phone', tags: ['looks'], mark: 'library', viewport: PHONE, params: { platform: 'android' } },
++  { name: 'projects/conversations#phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' } },
++  { name: 'projects/context#phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' } },
++  { name: 'marketplace#banner-phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' } },
++  // Search lists
++  { name: 'chat/model-picker#native', tags: ['looks'], session: 'wb-2' },
++  { name: 'chat/model-picker#native-phone', tags: ['looks'], session: 'wb-2', viewport: PHONE, params: { platform: 'android' } },
++  { name: 'settings/assistant/cloud/add-provider#open', tags: ['looks'], open: [{ do: 'type', target: { role: 'combobox', label: 'Provider' }, text: 'i' }] },
++  { name: 'projects/switcher#phone', tags: ['looks'], viewport: PHONE, params: { platform: 'android' } },
++];
