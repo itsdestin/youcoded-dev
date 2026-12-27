@@ -4311,7 +4311,165 @@
     }
    ],
    "late": "It came up while checking what a moved chat brings with it."
+  },
+{
+ "id": "P-39",
+ "page": "What your devices share",
+ "intro": "Four new choices. The page before this one still holds earlier questions you haven’t answered.",
+ "stage": "design"
+},
+{
+ "id": "Q-82",
+ "words": true,
+ "visual": false,
+ "surface": "What syncs",
+ "path": "A synced project, chats with Claude",
+ "headline": "Should Claude’s own notes about a project follow that project to your other devices?",
+ "today": "As Claude works, it writes itself notes about a project: what you prefer, what went wrong, what is left. Those notes stay on the computer where they were written. The project’s files travel; the notes don’t.",
+ "checked": "Read the code that decides what travels between devices (not run).",
+ "problem": "Carry on with the project on your other computer and Claude has forgotten what it learned on the first.",
+ "proposal": "Notes for projects you sync travel with them. Nothing new on screen. Your personal instructions stay with the setup work you already put after the release.",
+ "options": [
+  {
+   "id": "now",
+   "label": "Sync them now",
+   "recommended": true,
+   "pros": [
+    "Claude knows the same things about a project everywhere, which is why I recommend it."
+   ],
+   "cons": [
+    "A note may mention something true on one computer only, such as a folder’s location.",
+    "If both computers change a note while apart, Claude may read only one version.",
+    "More to build before the release."
+   ]
+  },
+  {
+   "id": "later",
+   "label": "After the release",
+   "pros": [
+    "Nothing more to build now.",
+    "Can be designed together with your personal instructions."
+   ],
+   "cons": [
+    "Until then each computer learns separately."
+   ]
   }
+ ],
+ "late": "Came up while checking which everyday things travel."
+},
+{
+ "id": "Q-83",
+ "words": true,
+ "visual": false,
+ "surface": "Permissions",
+ "path": "A permission request, “Always allow”",
+ "headline": "When you tap “Always allow” on one computer, should your other computers stop asking too?",
+ "today": "“Always allow” is remembered only on the computer running that chat. Start or move a chat on another computer and it asks again. The chat’s own permission setting, Skip permissions included, does move with it.",
+ "checked": "Read the code that saves these answers and the settings that travel (not run).",
+ "problem": "You can be asked again for something you already allowed.",
+ "proposal": "Decide whether these answers, and whether new chats start with Skip permissions, belong to one computer or to all of them.",
+ "options": [
+  {
+   "id": "each",
+   "label": "Each computer separately",
+   "recommended": true,
+   "pros": [
+    "One tap never frees the assistant on a computer you weren’t thinking about.",
+    "Recommended because a mistake here can run commands."
+   ],
+   "cons": [
+    "You answer the same question once per computer."
+   ]
+  },
+  {
+   "id": "all",
+   "label": "All computers",
+   "pros": [
+    "Fewer questions; your computers behave alike."
+   ],
+   "cons": [
+    "One tap on your phone lets that action run unasked on every computer.",
+    "Takes building before the release."
+   ]
+  }
+ ],
+ "late": "Came up while checking which everyday things travel."
+},
+{
+ "id": "Q-84",
+ "words": true,
+ "visual": false,
+ "surface": "Projects",
+ "path": "A synced project that keeps a version history (git)",
+ "headline": "A project’s version history is copied over once. Should later history keep following too?",
+ "today": "Code projects often keep a history of saved versions (git). When such a project first reaches your other computer, that history comes too. After that only the files travel, and each computer’s history goes its own way.",
+ "checked": "Read the code that copies a project to another device (not run).",
+ "problem": "You said history should come along. It does once; later versions you save on one computer show on the other only as unsaved changes.",
+ "proposal": "Keep it as built, or make later history travel too. Projects without a history aren’t affected.",
+ "options": [
+  {
+   "id": "once",
+   "label": "Keep: copy once",
+   "recommended": true,
+   "pros": [
+    "Two computers can never tangle your history.",
+    "Nothing more to build. Recommended for both reasons."
+   ],
+   "cons": [
+    "The histories drift apart; neither shows everything."
+   ]
+  },
+  {
+   "id": "follow",
+   "label": "Keep history following",
+   "pros": [
+    "Both computers show the same history."
+   ],
+   "cons": [
+    "If both saved versions while apart, the app must join them, and a mistake damages your history.",
+    "A sizeable new piece of work before the release."
+   ]
+  }
+ ],
+ "late": "Came up while checking the built work against your earlier answers."
+},
+{
+ "id": "Q-85",
+ "words": true,
+ "visual": false,
+ "surface": "Chats",
+ "path": "A chat you want to take in a second direction",
+ "headline": "You wanted a way to duplicate a chat. Before the release, or after?",
+ "today": "There is no Duplicate button. The app makes a separate copy of a chat in one place only: “Resume conversation” on a second version.",
+ "checked": "Searched the app’s screens for a duplicate or copy-chat button (code read).",
+ "problem": "To try another direction without disturbing a chat, you have to start a new one and explain everything again.",
+ "proposal": "Add a Duplicate button, now or later. Where it goes would be drawn for you first. Your devices work the same without it.",
+ "options": [
+  {
+   "id": "after",
+   "label": "After the release",
+   "recommended": true,
+   "pros": [
+    "Doesn’t hold up the release, which is why I recommend it."
+   ],
+   "cons": [
+    "No duplicating until then."
+   ]
+  },
+  {
+   "id": "now",
+   "label": "Before the release",
+   "pros": [
+    "You have it at launch.",
+    "Part of the work exists, from copying a second version."
+   ],
+   "cons": [
+    "Adds drawing, building and testing before the release."
+   ]
+  }
+ ],
+ "late": "Came up while checking the built work against your earlier notes."
+}
  ],
  "retired": {
   "Q-32": "The (i) it asked about is gone.",
