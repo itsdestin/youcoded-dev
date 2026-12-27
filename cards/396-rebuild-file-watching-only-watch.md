@@ -11,8 +11,8 @@ why: "i want to skip the small fix, i just want to prioritize the real fix now."
 work: session/file-watch-rebuild
 ---
 Progress
-Done: Final check passed on b52b337a7 (draft PR 909)
-Next: Destin tries it in a test copy; then merge into polish on his word
+Done: Merged into the polish branch (youcoded PR 909) after a second independent review and a passing final check
+Next: Before release: check on a normal Windows PC (antivirus, OneDrive) and a real Android phone. When polish reaches master: remove scripts/perf-lab/watcher-burst.mjs, its test and the watcher case in stall-core.mjs, then close
 Blocked: nothing.
 
 Chats
