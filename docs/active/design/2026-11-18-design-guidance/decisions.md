@@ -358,9 +358,6 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
 - D56 | 2026-12-26 | design-guidance#T-notice | pic: pictures/tpl-notice-p.png
   An area he marked on the picture (10.2% from the left, 68.5% down) for: Notice and error box: “Phone”
   > and kinda like seen further down, i'm wondering if this should be a full-width button? i think i want to explore a few more ways of styling these on different screens and with different text lengths, box sizes, etc to improve cleanliness and reduce dead space
-- D61 | 2026-12-26 | design-guidance#T-form | pic: pictures/tpl-form-c.png
-  Form controls: Something else. (also: pictures/tpl-form-p.png)
-  > i feel like in this case, the "may already taken" error should be more clearly attached to the text box?? but idk. i also feel like we have a few different variants of these form-style controls throughout the app, and i'd like to maybe see them side-by-side so i can try to unify or make them more consistent. 
 - D68 | 2026-12-26 | design-guidance#A-notice | pic: pictures/tpl-b-full-p.png
   On a phone, where should a notice’s only button go? He picked: Full width under the text
   > its hard tho cuz on very wide banner style errors, it sometimes makes more sense to put the button on the right? but most narrow errors look better with it below. and i hate when text wraps to make room for a poorly positioned button, it leave a bunch of dead space. like i feel as tho the error box, text, and button should all be a little more dynamic and aware of eachother
@@ -412,9 +409,6 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved option con: Featured stands out less.
   Approved option con: In a wide window the right side of the card is mostly empty.
 ## search-lists | Search lists and the folder list | current
-- D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png
-  The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
-  > this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?
 - D95 | 2026-12-26 | design-guidance#P-search/projects+new+chat+provider | pic: none
   Four lists you search and pick from: tick each new look you want → Projects: the project switcher • New session: the model menu • A chat: the model menu • Settings → Cloud providers: Add provider (ticked)
   Approved row projects: When you press the project’s name in Projects: The project you are in loses its black outline and keeps the grey background.
@@ -425,4 +419,26 @@ Goal: New UI that a fresh agent gets right on the first try, by copying approved
   Approved row chat: A thin line sets it apart, as in the project switcher. The menu gets slightly taller.
   Approved row provider: When you type a provider’s name: “Other address…” is centered under a thin line, so it no longer looks like a provider. Press a picture to see the whole menu.
   Approved row provider: Its place and look change. It still shows for every search.
+- D96 | 2026-12-27 | design-guidance#S-folder | pic: pictures/r5-folder-pair.png
+  The folder list in New session, now built from the same pieces as the model menu: Approve. (also: pictures/r5-model-pair.png, pictures/r5-folder-few.png, pictures/r5-folder-none.png, pictures/r5-folder-search-phone.png, pictures/r5-model-search-phone.png, pictures/r5-folder-same.png, pictures/r5-folder-few-phone.png, pictures/r5-folder-pair-dark.png, pictures/r5-model-pair-dark.png, pictures/r5-folder-many.png, pictures/r5-folder-settings.png, pictures/r5-folder-today.png, pictures/r5-folder-today-phone.png) (answered)
+  Approved change: The box, search, rows and last line are now the same pieces in both menus, so their sizes match. Rows show only the name. “No folder” is a normal row. Search appears with more than five projects.
+  Approved notice: Paths and the tick are gone, and the chosen folder is grey. Two projects with the same name look alike until you point at one to see its path. A phone has no pointing. Holding a row shows its path, but letting go may choose it. There is no filter button, because there is nothing to filter.
+- D98 | 2026-12-27 | design-guidance#T-form | pic: pictures/r5-form-c.png
+  Form controls: text boxes, ticks and dropdowns: Approve. (also: pictures/r5-form-p.png, pictures/r5-form-pick-c.png, pictures/r5-form-pick-p.png) (answered)
+  Approved change: It now follows what you asked for: a red outline with the message in a row right under the box, dark names above, grey words below, and Save inside its box.
+  Approved notice: Nothing in the app changes yet. New forms will copy this. Older forms still differ until they are updated.
+- D99 | 2026-12-27 | design-guidance#P-single | pic: pictures/r5-notice-full.png
+  In a medium-width error with Details, how wide should a single button be? He picked: Full width (also: pictures/r5-notice-full-dark.png, pictures/r5-notice-short.png) (picked)
+  Approved proposal: Make a single button full width here too. Very wide errors, such as those in a chat, stay as you picked. So do errors with two buttons.
+  Approved option pro: No empty space beside the button.
+  Approved option pro: It matches narrow errors, and Add model folder just below it.
+  Approved option con: A long, filled button draws more attention.
+- D97 | 2026-12-27 | design-guidance#P-switcher | pic: pictures/r5-switcher-box.png
+  Should the search in the project switcher get a box too? He picked: Same box as the model menu (also: pictures/r5-switcher-box-phone.png, pictures/r5-switcher-box-dark.png)
+  > not sure how i feel about either. kinda like a, but dont like thte x right next to the search line. maybe try normal header "your projects" with search bar under header and line? idk for sure though
+  Approved proposal: Use the same search box here. Nothing else in the popup changes.
+  Approved option pro: All these lists search the same way.
+  Approved option pro: It is clearer where you type.
+  Approved option con: The popup gets slightly taller.
+  Approved option con: On a computer, the search text gets slightly smaller.
 ## unsorted | Not filed yet | current

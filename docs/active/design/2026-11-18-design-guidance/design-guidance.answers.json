@@ -1,68 +1,43 @@
 {
  "deck": "design-guidance",
- "started": "2026-12-27T02:12:07.386Z",
- "submitted": "2026-12-27T02:19:14Z",
- "cur": 5,
+ "started": "2026-12-27T11:50:36.877Z",
+ "submitted": "2026-12-27T11:58:18Z",
+ "cur": 0,
  "answers": {
-  "P-notice": {
-   "v": "pick",
-   "pick": "own",
-   "t": 1798337646238,
-   "seconds": 60,
-   "theme": "youcoded"
-  },
-  "P-error": {
-   "v": "yes",
-   "t": 1798337646238,
-   "seconds": 60,
-   "theme": "youcoded"
-  },
-  "P-labels": {
-   "v": "pick",
-   "pick": "square",
-   "t": 1798337715327,
-   "seconds": 69,
-   "theme": "youcoded"
-  },
-  "A-empty": {
-   "v": "pick",
-   "pick": "soft",
-   "t": 1798337757837,
-   "seconds": 22,
-   "theme": "youcoded"
-  },
-  "A-banner": {
-   "v": "pick",
-   "pick": "card",
-   "t": 1798337798138,
-   "seconds": 40,
-   "theme": "youcoded"
-  },
   "S-folder": {
-   "note": "this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?",
-   "t": 1798337953894,
-   "v": "other",
-   "seconds": 78,
+   "v": "yes",
+   "t": 1798372696857,
+   "seconds": 115,
    "theme": "youcoded"
   },
-  "P-search": {
-   "ok": {
-    "projects": true,
-    "chat": true,
-    "new": true,
-    "provider": true
-   },
-   "t": 1798337953894,
+  "P-switcher": {
+   "v": "pick",
+   "pick": "box",
+   "t": 1798372696857,
+   "note": "not sure how i feel about either. kinda like a, but dont like thte x right next to the search line. maybe try normal header \"your projects\" with search bar under header and line? idk for sure though",
+   "seconds": 115,
+   "theme": "youcoded"
+  },
+  "T-form": {
    "v": "yes",
-   "seconds": 78,
+   "t": 1798372696857,
+   "seconds": 115,
+   "theme": "youcoded"
+  },
+  "P-single": {
+   "v": "pick",
+   "pick": "full",
+   "t": 1798372696857,
+   "note": "",
+   "seconds": 115,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-27T02:03:19Z",
+  "at": "2026-12-27T02:44:19Z",
   "branch": "session/agent-workflow-redesign",
-  "commit": "0272020df2527bda6a172321161417121130713c",
-  "spec_sha256": "81e7f7e11aea6cea54cc958f7623f21c73f0119211dc500265b2714fb71e0622",
+  "commit": "09ea06f3febe6d95f9c956701c6f9baf8aff267b",
+  "spec_sha256": "605843c0215220e58c8a7e36390a119af8ff3c8497673ceecc9e306d6d5eb08b",
   "spec_dirty": false,
   "ids": [
    "U-1",
@@ -98,7 +73,6 @@
    "T-failed",
    "T-buttons",
    "T-settings",
-   "T-form",
    "T-grid",
    "A-heights",
    "A-notice",
@@ -121,8 +95,11 @@
    "A-empty",
    "L-empty",
    "A-banner",
+   "P-search",
    "S-folder",
-   "P-search"
+   "P-switcher",
+   "T-form",
+   "P-single"
   ],
   "pics": [
    "94f90f62a1af 2ce78808ac9109115fc0",
@@ -240,15 +217,6 @@
    "453d71249925 7204d26a680125676c47",
    "5aab9ae245b9 4fd61b1eff7bd5759879",
    "715cef034f69 8ae8800cfeac20f618bd",
-   "22c78702e9d0 d4eb3142af1d96861e77",
-   "44479b7236ed 4f5acd674c6cd73447ae",
-   "804a0c79076a 0c3706d6dc8987b96713",
-   "4e3c7e92d1d3 c8c1e1f2b8e681baa15e",
-   "e386dd0ad56a c3695b46e0f3b51837da",
-   "ccafd62c5796 db1a900b97b1cfd63b7b",
-   "7a3a8731f007 eb5e0907c17eee35d4d0",
-   "c1c68a840b71 6dcea8e7b926316b191c",
-   "9cd6b55ac105 bb2d79c1612907997407",
    "f749fbcd41df b80a01cd00fd805df082",
    "abfbc4d6418e d0e46db20f3472fee275",
    "47ed49f92856 61fba530452190b19570",
@@ -305,6 +273,35 @@
    "062b491fc52b 31061c30bf20b33fe8df",
    "b8545e298a03 32feea7870308f3ab02b",
    "43002120fc5a e5b894502f61bec2030e",
+   "a862878613de 71e54a9c8726ee7f08dd",
+   "00206f67f5af 1d011e1069de21e7fa07",
+   "71822b201458 173648d719613d33bff0",
+   "ee40b95771db a8e118be488813846f87",
+   "403d3cfbdeda 938ed5f0bde41349157e",
+   "f9d07d1ec7d5 89d32eb596a557af4862",
+   "689710eb548c 4bcbb3d894d33e99a23c",
+   "b1934ce2b53e 121d527688a6c41f9bd8",
+   "ce66df9ef9f6 e18ebaf38d883fc97e6f",
+   "45a036491967 75b71bc1d91317c7e417",
+   "2d39304ef93f af91cf8b816ee17541b9",
+   "3221739e64f1 4a8b59ae5ffe950697a6",
+   "9632c87f8a89 cd0cba99b57277763f71",
+   "0fbd9cfb3ca9 22429c65ff0190d03e8c",
+   "8b4465826e96 a2cf5254b010fe0b36df",
+   "c850e3b31f5e 72e4ba126ce76db19a4b",
+   "6b674294139c b2b876f7785953831f35",
+   "423b589d5adc f67dd29eb83de78b8856",
+   "294a14c98cb1 295f7952e8c5f7f1151c",
+   "0af23f96f962 227f45c60e14fe4588be",
+   "c1a1fb88a09a 4aee3e8abbf85e655afd",
+   "4b70cbf27e5a 6c09a2e5a92cc00d7433",
+   "667233365643 6535f8d29ec557abf939",
+   "30db862bab82 8f6f718f8fc5802c0ed2",
+   "0da241ff2eda 217c077a92989bd901cf",
+   "a0c6905a5349 76530306b97714d42fe5",
+   "12fe7627e3aa fba244e10e539555e06c",
+   "352c15dbd1e9 6a046be45ed75b27205d",
+   "b4990be86a7c 3439df5d3641093df111",
    "7ffed7077d2a 918361d5b6bb3890c30f",
    "88216f9fe533 247eeb79a5a4c4ddacb8",
    "713f4a7c66ad 412da785e4bd2f2a6bd9",
@@ -330,8 +327,6 @@
    "e241d3fedf01 7da3f6ad70fa839f8dce",
    "0fb4e750a6f9 db208b93481f20a515d1",
    "b3f80280389b 81280f6efbf5bafafbac",
-   "65140968e50a b7e247dea6da94aa3c5c",
-   "3b9b45d13055 7d3bced5cb2ab76981f7",
    "da3a4e03e64a a6ddaa113634e17ae990",
    "94a5aba503d1 c14181973aeb284fe0dc",
    "083b7a779f56 6c16352150e9e17c05e7",

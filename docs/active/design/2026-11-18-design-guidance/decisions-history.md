@@ -66,6 +66,9 @@ Not current. Do not build from this page.
 - D72 | 2026-12-26 | design-guidance#A-banner | pic: none | replaced-by: D93 | He answered this again on 2026-12-26.
   Should View details on the Marketplace banner move to the bottom right? Something else.
   > idk if i like either of these. neither feels quite as clean as i'd like
+- D61 | 2026-12-26 | design-guidance#T-form | pic: pictures/tpl-form-c.png | replaced-by: D98 | He answered this again on 2026-12-27.
+  Form controls: Something else. (also: pictures/tpl-form-p.png)
+  > i feel like in this case, the "may already taken" error should be more clearly attached to the text box?? but idk. i also feel like we have a few different variants of these form-style controls throughout the app, and i'd like to maybe see them side-by-side so i can try to unify or make them more consistent. 
 ## real-screens
 - D78 | 2026-12-26 | design-guidance#P-notice | pic: none | replaced-by: D89 | He answered this again on 2026-12-26.
   Which look should notices and errors have? Something else.
@@ -82,3 +85,7 @@ Not current. Do not build from this page.
 - D87 | 2026-12-26 | design-guidance#P-search | pic: none | replaced-by: D95 | He answered this again on 2026-12-26.
   Should every list you search and pick from look the same? Something else.
   > confused. i feel like i need to see more of each in context under the various new proposed designs. hard for me to envision otherwise
+## search-lists
+- D94 | 2026-12-26 | design-guidance#S-folder | pic: pictures/r4-folder-today-few.png | replaced-by: D96 | He answered this again on 2026-12-27.
+  The folder list in New session, redrawn to match the model menu below it: Something else. (also: pictures/r4-folder-now-few.png, pictures/r4-list-now-new.png, pictures/r4-folder-now-many.png, pictures/r4-folder-now-search.png, pictures/r4-folder-now-none.png, pictures/r4-folder-today-phone.png, pictures/r4-folder-now-phone.png, pictures/r4-folder-now-phone-many.png, pictures/r4-folder-now-dark.png)
+  > this is not right at all. try again. there are still huge inconsistencies between the proposals (look at the model vs project search boxes side by side). also, these labels (code/projects/your home folder/etc) on project were not approved and also seem entirely meaningless?
