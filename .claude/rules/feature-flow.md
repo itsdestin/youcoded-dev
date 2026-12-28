@@ -33,13 +33,13 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
 2. **First deck.** "Here is how I understand this" (Holds / Fails), scope and hard-rule questions, one `optional` box for how he pictures it.
-3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made where it will live, with fake data. A fresh helper on `wording-editor.md` edits the words first. Give both the brief's name and the deck's path; the deck needs their records. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
+3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, where it will live, fake data. **They differ in arrangement (order, grouping, number of steps), not just style.** `youcoded/docs/component-and-template-list.md` settles looks only. Never a card around boxed rows. A fresh helper on `wording-editor.md` edits the words first. Give both their brief and deck path. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
 5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
 6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers, even for a small screen.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
@@ -58,7 +58,7 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 **Guard:** `test_build.py`, `test_rethink.py`, `test_after_repeats.py`.
 
 ## The checks menu
-**Invariant:** before the build the Checks page lists every check and reviewer (`scripts/ui-review/{code-reviewer,ux-tester}.md`) with Will run / Skip and why for THIS build. **On unless he switches them off:** code review, tracing rows to answers, the fresh grader (`grader.md`), the done gate; the UX tester is off unless asked. A comment on a check goes to that checker. After the build each chosen check is a row with status and proof; the code review's row carries `"check": "code-review"`. Never report a check not run.
+**Invariant:** before the build the Checks page lists every check (`scripts/ui-review/{code-reviewer,ux-tester}.md`) with Will run / Skip and why for THIS build. **On unless he switches them off:** code review, tracing rows to answers, the fresh grader (`grader.md`), the done gate; the UX tester is off unless asked. A comment on a check goes to that checker. After the build each is a row with status and proof; the code review's carries `"check": "code-review"`. Never report a check not run.
 **Guard:** `test_gate.py`.
 
 ## Records
