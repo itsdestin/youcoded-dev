@@ -10,7 +10,7 @@ summary: Chats with no project folder: test the "No folder" choice, decide incog
 area: Chat
 side: both
 vision: projects.folder.nofolder, projects.folder.builtin
-work: session/android-ux-test
+work: session/android-ux-test, session/57-my-youcoded
 ---
 Progress
 Done: Chats can start with "No folder," which runs the assistant in a clean, empty folder the app keeps (no files or instructions). Shipped in the September 2026 build. On the phone, a session with no folder now opens that same clean spot (shipped 2026-09-16).
@@ -18,6 +18,7 @@ Next: Destin, 2026-12-27: the built-in project is called "My YouCoded" (was "You
 Blocked: the phone part is in an unmerged Android test branch (session/android-ux-test), waiting on card #213.
 
 Chats
+- 2026-12-28 session/57-my-youcoded: chat started
 - 2026-11-08 session/android-ux-test: Phone stopgap (card #213, youcoded 47d32af06): the phone no longer offers its app-private Home as a project, shows the No folder row, and opens a new session with no folder there. Destin 2026-11-08: fold the phone into this card's rethink of presets and no-folder sessions.
 
 From the old roadmap (native-harness › sessions, status needs-verify, seen on all, last checked 2026-09-19)
