@@ -21,19 +21,19 @@ verify:
 `python3 scripts/ui-review/review-cards.py <command> <spec.json>`; copy `scripts/ui-review/templates/<kind>.json`. Every field and refusal: `deck/AUTHORING.md`.
 
 ## Every feature: ONE growing deck
-Never a separate deck per question, round or step; `templates/<kind>.json` only for one-off questions outside any feature; older decks come in with `import-earlier`; a new separate deck without `one_off` is refused. Contracts are retired.
+Never a separate deck per step; `templates/<kind>.json` only for one-off questions outside any feature; older decks come in with `import-earlier`; a new separate deck without `one_off` is refused. Contracts are retired.
 
 ## One growing deck per feature
 **Invariant:** `"grows": true`: one spec rebuilt each round, AT one `"stage"`; requested changes need `reopened` or `resolved`; his question or confusion is never answered in chat—reopen `reframed` (answer in options; chat only says the round is ready); answered topics fold into "Previously answered"; reopening preserves settled rows and shows diffs. A page is heading + one line; titles, rows, or page lines citing rounds or step ids are refused (use `more`). Open row `more` holds real decision context (today/problem/change, optional affects/alternatives/pros/cons—omit if nothing deeper helps); `"visual": true` needs `picture`. Unanswered/page/general notes require `notes_handled`. After build: "What changed while building" and "Found in review". Hands-off (`"hands_off"`, stage `after`) adds "What you asked for" and "Choices I made for you".
 **Why:** "sticky note" (round 8). **Guard:** `test_grows.py`, `test_rethink.py`, `test_hands_off.py`, `deck-render.test.mjs`.
 
 ## Few questions, never the same one twice
-**Invariant:** one card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; the stage moves only when finished (AUTHORING "Few, never twice").
+**Invariant:** one card per decision. A typed answer needs `resolved`/`reopened`; a `reopened` card must have changed; a chat answer goes on its card as `answered`; each stage holds its own kind of open topic unless `late`; a stage moves when finished (AUTHORING "Few, never twice").
 **Why:** "far too many and often duplicative questions" (2026-12-13). **Guard:** `test_round18_checks.py`, `test_import_earlier.py`.
 
 ## Lists: one kind of row per card
-**Invariant:** a words step with `calls` is ONE kind: facts (`context: true`), his to change (a tick and a pencil per row; a row neither ticked nor changed is "not looked at", never approved), or results (every row a `result`; run/skip checks carry `more`). Mixed lists are refused. `trail`, `more`, `reuse`, `picture`/`before` follow AUTHORING.md; no "Details" fold. Each page ends with a comment box.
-**Why:** "why is it the only row in this card that has the… chip?" (round 8). **Guard:** `test_rethink.py`, `test_serve.py`, `deck-render.test.mjs`.
+**Invariant:** a words step with `calls` is ONE kind: facts (`context: true`), his to change (each says `when` he runs into it and what `then` changes; a row neither ticked nor changed is "not looked at", never approved), or results (every row a `result`; run/skip checks carry `more`). Mixed lists are refused. `trail`, `more`, `reuse`, `picture`/`before` follow AUTHORING.md; no "Details" fold. Each page ends with a comment box.
+**Why:** "why is it the only row in this card that has the… chip?" (round 8). **Guard:** `test_rethink.py`, `test_designs.py`, `deck-render.test.mjs`.
 
 ## Wording is edited on the real screen, after the build
 **Invariant:** no text box per label. A `screen` step edits `shoot --page`'s scrubbed still copy; `liveScreen` adds Use it / Edit words. Only if he asks earlier: a frozen mockup (`mock/<name>.html`).

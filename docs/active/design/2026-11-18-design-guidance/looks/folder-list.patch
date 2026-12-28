@@ -1,0 +1,1008 @@
+diff --git a/desktop/src/renderer/components/FolderSwitcher.tsx b/desktop/src/renderer/components/FolderSwitcher.tsx
+index f27d923af..cc3f5dc59 100644
+--- a/desktop/src/renderer/components/FolderSwitcher.tsx
++++ b/desktop/src/renderer/components/FolderSwitcher.tsx
+@@ -1,15 +1,16 @@
+ // The session picker's folder dropdown. It ONLY picks: add, import, rename and
+ // remove live in Project View ("Manage projects…"); no per-row hover actions.
+-import { useState, useEffect, useLayoutEffect, useRef, useCallback } from 'react';
+-import { createPortal } from 'react-dom';
+-import { useScrollFade } from '../hooks/useScrollFade';
++import { useState, useEffect, useRef, useCallback } from 'react';
+ import { useEscClose } from '../hooks/use-esc-close';
+ import { syncDotFor, findSpaceFor, type SyncStatusData } from './sync-dot-state';
+-import { fieldClasses, Pill, Tooltip, ErrorState } from './ui';
++import {
++  fieldClasses, Pill, Tooltip, ErrorState, PICK_ROW_END, PickMenuEmpty, PickMenuFoot, PickMenuList, PickMenuPanel,
++  PickMenuRow, PickMenuSearch, usePickMenuPosition,
++} from './ui';
+ import { FIELD_TRIGGER_STATES } from './ui/field';
+ import { useOnRemoteReconnect } from '../hooks/useOnRemoteReconnect';
+ import { NO_FOLDER_CWD, NO_FOLDER_DIR_NAME } from '../../shared/no-folder';
+-import { POPOVER_Z } from './overlays/Overlay';
++import { matchesQuery } from '../../shared/text-match';
+ 
+ interface SavedFolder {
+   path: string;
+@@ -30,11 +31,11 @@ interface Props {
+   /** Opens Project View ("Manage projects…"). Omitted where Project View
+    *  doesn't exist (the buddy window) — the footer row hides itself. */
+   onManageProjects?: () => void;
+-  /** Assistant settings only: the list matches the control's width and rows are
+-   *  one line. Elsewhere a fixed 320px, centred and overhanging its host. */
+-  panelMatchesTrigger?: boolean;
+ }
+ 
++/** With more projects than this, the list gets a search box. */
++const SEARCH_ABOVE = 5;
++
+ // Status colours are theme-independent.
+ const DOT_CLASS: Record<'green' | 'red' | 'gray', string> = {
+   green: 'bg-[#44A05C]',
+@@ -42,7 +43,7 @@ const DOT_CLASS: Record<'green' | 'red' | 'gray', string> = {
+   gray: 'bg-fg-faint',
+ };
+ 
+-export default function FolderSwitcher({ value, onChange, autoSelect = true, onManageProjects, panelMatchesTrigger = false }: Props) {
++export default function FolderSwitcher({ value, onChange, autoSelect = true, onManageProjects }: Props) {
+   const [folders, setFolders] = useState<SavedFolder[]>([]);
+   // The last read failed. Shown only when there is no list to show (see the panel below).
+   const [loadFailed, setLoadFailed] = useState(false);
+@@ -52,8 +53,8 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+   const triggerRef = useRef<HTMLButtonElement>(null);
+   // The panel is portaled, so the outside-click check needs its own ref.
+   const panelRef = useRef<HTMLDivElement>(null);
+-  const listRef = useScrollFade<HTMLDivElement>();
+-  const [panelPos, setPanelPos] = useState<{ top?: number; bottom?: number; left: number; maxHeight: number; width: number } | null>(null);
++  const { position: panelPos } = usePickMenuPosition(open, triggerRef);
++  const [search, setSearch] = useState('');
+ 
+   const load = useCallback(async () => {
+     try {
+@@ -78,7 +79,7 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+   // doesn't re-run these.
+   const loadRef = useRef(load);
+   loadRef.current = load;
+-  useEffect(() => { if (open) void loadRef.current(); }, [open]);
++  useEffect(() => { if (open) { setSearch(''); void loadRef.current(); } }, [open]);
+   useOnRemoteReconnect(() => { void loadRef.current(); });
+ 
+   // catch → null: hosts with no syncspaces handlers render no dot.
+@@ -100,41 +101,6 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     return () => { if (typeof unsubscribe === 'function') unsubscribe(); };
+   }, [open, load]);
+ 
+-  // Portaled with fixed positioning: the host menu's overflow-hidden would clip it.
+-  // PANEL_WIDTH must match the panel's `w-80`; wider than the host menu on purpose.
+-  const PANEL_WIDTH = 320;
+-  const measure = useCallback(() => {
+-    const rect = triggerRef.current?.getBoundingClientRect();
+-    if (!rect) return;
+-    const margin = 8;
+-    // Never wider than the window less its margins (the buddy window is narrow).
+-    const width = Math.min(panelMatchesTrigger ? rect.width : PANEL_WIDTH, window.innerWidth - margin * 2);
+-    const left = panelMatchesTrigger
+-      ? Math.min(Math.max(rect.left, margin), Math.max(window.innerWidth - width - margin, margin))
+-      : Math.min(
+-          Math.max(rect.left + rect.width / 2 - width / 2, margin),
+-          window.innerWidth - width - margin,
+-        );
+-    const top = rect.bottom + 4;
+-    // Never past the viewport bottom.
+-    const below = window.innerHeight - top - margin;
+-    // Too little room below and more above: open upward.
+-    const above = rect.top - 4 - margin;
+-    if (below < 200 && above > below) {
+-      setPanelPos({ bottom: window.innerHeight - rect.top + 4, left, maxHeight: above, width });
+-      return;
+-    }
+-    const maxHeight = Math.max(below, 120);
+-    setPanelPos({ top, left, maxHeight, width });
+-  }, [panelMatchesTrigger]);
+-
+-  useLayoutEffect(() => {
+-    if (!open) { setPanelPos(null); return; }
+-    measure();
+-    window.addEventListener('resize', measure);
+-    return () => window.removeEventListener('resize', measure);
+-  }, [open, measure]);
+-
+   // "Inside" is the trigger wrapper OR the portaled panel.
+   useEffect(() => {
+     if (!open) return;
+@@ -162,6 +128,17 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+     setOpen(false);
+   }, [onChange]);
+ 
++  // The synced display name wins over the local nickname.
++  const nameOf = (f: SavedFolder) => ((findSpaceFor(f.path, syncStatus) as any)?.displayName as string | undefined) || f.nickname;
++  // Names only: a match on a path would look like a mistake, since rows do not show it.
++  const shownFolders = folders.filter((f) => matchesQuery(search, nameOf(f)));
++  const showNoFolder = matchesQuery(search, NO_FOLDER_DIR_NAME);
++  const folderIcon = (
++    <svg className="w-3.25 h-3.25" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2} aria-hidden>
++      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
++    </svg>
++  );
++
+   // Find nickname for current value
+   const currentFolder = folders.find(f => f.path === value);
+   const displayLabel = currentFolder
+@@ -190,151 +167,89 @@ export default function FolderSwitcher({ value, onChange, autoSelect = true, onM
+       </button>
+ 
+ 
+-      {/* Portaled (see `measure`). POPOVER_Z because the hosting SessionStrip menu
+-          is the z-[9000] exception (PITFALLS → Overlays). */}
+-      {open && panelPos && createPortal(
+-        <div
+-          ref={panelRef}
+-          // Host menus' outside-click handlers look for this; contains() can't see a
+-          // portal, so without it the host closes on mousedown and the click is lost.
+-          data-folder-switcher-portal=""
+-          className="layer-surface fixed overflow-hidden flex flex-col"
+-          style={{ top: panelPos.top, bottom: panelPos.bottom, left: panelPos.left, width: panelPos.width, maxHeight: panelPos.maxHeight, zIndex: POPOVER_Z, animation: 'dropdown-in 120ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
+-        >
+-          {/* "No folder" is always first; main swaps the sentinel for the app-owned
+-              empty folder (shared/no-folder.ts), on the phone too. */}
+-          <div className="py-1 border-b border-edge-dim">
+-            <div
+-              onClick={() => handleSelect(NO_FOLDER_CWD)}
+-              data-no-folder-row=""
+-              className={`flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer transition-colors ${
+-                value === NO_FOLDER_CWD ? 'bg-accent/10 text-fg' : 'text-fg-2 hover:bg-inset hover:text-fg'
+-              }`}
+-            >
+-              <svg className="w-3 h-3 shrink-0 text-fg-muted" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+-                <path strokeLinecap="round" strokeLinejoin="round" d="M8 12h8M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+-              </svg>
+-              <div className="flex-1 min-w-0">
+-                <div className="text-xs truncate">{NO_FOLDER_DIR_NAME}</div>
+-                <div className="text-3xs text-fg-muted truncate">Just chat — no files, no instructions</div>
+-              </div>
+-            </div>
+-          </div>
+-          {loadFailed && folders.length === 0 && (
+-            <div className="p-2">
+-              <ErrorState variant="inline" message="Couldn't load your projects." onRetry={() => { void load(); }} />
+-            </div>
++      {open && panelPos && (
++        // Host menus' outside-click handlers look for this marker; without it the host closes on
++        // mousedown and the click is lost.
++        <PickMenuPanel ref={panelRef} position={panelPos} data-folder-switcher-portal="">
++          {folders.length > SEARCH_ABOVE && (
++            <PickMenuSearch value={search} onChange={setSearch} placeholder="Search projects…" inputAriaLabel="Search projects" />
+           )}
+-          {/* min-h-0 lets the list shrink first when the panel is clamped. */}
+-          {folders.length > 0 && (
+-            <div ref={listRef} className="scroll-mask relative overflow-y-auto overflow-x-hidden min-h-0 scrollbar-none max-h-48">
+-              <div className="py-1">
+-              {folders.map((f) => {
+-                const isSelected = f.path === value;
+-                const dot = syncDotFor(f.path, syncStatus);
+-                // The synced display name wins over the local nickname.
+-                const shown = ((findSpaceFor(f.path, syncStatus) as any)?.displayName as string | undefined) || f.nickname;
+-
+-                return (
+-                  <div
+-                    key={f.path}
+-                    onClick={() => handleSelect(f.path)}
+-                    className={`flex items-center gap-1.5 px-2.5 py-1.5 cursor-pointer transition-colors ${
+-                      isSelected
+-                        ? 'bg-accent/10 text-fg'
+-                        : f.exists
+-                          ? 'text-fg-2 hover:bg-inset hover:text-fg'
+-                          : 'text-fg-muted hover:bg-inset'
+-                    }`}
+-                  >
+-                    <svg className={`w-3 h-3 shrink-0 ${f.exists ? 'text-fg-muted' : 'text-red-400/60'}`} fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+-                      <path strokeLinecap="round" strokeLinejoin="round" d="M3 7v10a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-6l-2-2H5a2 2 0 00-2 2z" />
+-                    </svg>
+-
+-                    {/* No rename/remove actions here; don't re-add. */}
+-                    {panelMatchesTrigger ? (
+-                      // Name and path on one line.
+-                      <div className="flex-1 min-w-0 flex items-baseline gap-1.5">
+-                        <span className="text-xs shrink-0">{shown}</span>
+-                        <Tooltip text={f.path}>
+-                          <span className="text-3xs text-fg-muted truncate">{f.path}</span>
+-                        </Tooltip>
+-                      </div>
+-                    ) : (
+-                      <div className="flex-1 min-w-0">
+-                        <div className="text-xs truncate">{shown}</div>
+-                        <Tooltip text={f.path}>
+-                          <div className="text-3xs text-fg-muted truncate">
+-                            {f.path}
+-                          </div>
+-                        </Tooltip>
+-                      </div>
+-                    )}
+-
+-                    {/* A tinted amber pill, not red words. */}
++          <PickMenuList>
++            {/* Always first; main swaps the sentinel for the app-owned empty folder
++                (shared/no-folder.ts), on the phone too. */}
++            {showNoFolder && (
++              <PickMenuRow
++                data-no-folder-row=""
++                selected={value === NO_FOLDER_CWD}
++                onPick={() => handleSelect(NO_FOLDER_CWD)}
++                icon={<span className="text-fg-muted">{folderIcon}</span>}
++              >
++                {NO_FOLDER_DIR_NAME}
++              </PickMenuRow>
++            )}
++            {loadFailed && folders.length === 0 && (
++              <div className="px-4 py-3">
++                <ErrorState variant="inline" message="Couldn't load your projects." onRetry={() => { void load(); }} />
++              </div>
++            )}
++            {/* No rename/remove actions here; don't re-add. */}
++            {shownFolders.map((f) => {
++              const dot = syncDotFor(f.path, syncStatus);
++              return (
++                <PickMenuRow
++                  key={f.path}
++                  selected={f.path === value}
++                  dim={!f.exists}
++                  hint={f.path}
++                  onPick={() => handleSelect(f.path)}
++                  icon={<span className={f.exists ? 'text-fg-muted' : 'text-red-400/60'}>{folderIcon}</span>}
++                  end={<>
+                     {!f.exists && (
+                       <Tooltip text="Directory not found">
+-                        <span className="shrink-0"><Pill tone="warning">Missing</Pill></span>
++                        {/* Alone, it ends where a star or a dot would. */}
++                        <span className={`shrink-0 flex ${dot ? '' : 'mr-2.5'}`}><Pill tone="warning">Missing</Pill></span>
+                       </Tooltip>
+                     )}
+-
+-                    {isSelected && (
+-                      <svg className="w-3 h-3 shrink-0 text-accent" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={3}>
+-                        <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
+-                      </svg>
+-                    )}
+-
+                     {/* Only when syncSpaces.status() resolved. */}
+                     {dot && (
+                       <Tooltip text={dot.label}>
+-                      <span
+-                        className={`w-2 h-2 rounded-full shrink-0 ${DOT_CLASS[dot.color]}`}
+-                        aria-label={dot.label}
+-                      />
++                        <span className={PICK_ROW_END}>
++                          <span className={`w-2 h-2 rounded-full ${DOT_CLASS[dot.color]}`} aria-label={dot.label} />
++                        </span>
+                       </Tooltip>
+                     )}
+-                  </div>
+-                );
+-              })}
+-              </div>
+-            </div>
+-          )}
+-
++                  </>}
++                >
++                  {nameOf(f)}
++                </PickMenuRow>
++              );
++            })}
++            {!showNoFolder && shownFolders.length === 0 && <PickMenuEmpty message={`No projects match “${search.trim()}”.`} />}
++          </PickMenuList>
+           {/* The only action: everything else lives in Project View. */}
+           {onManageProjects ? (
+-            <div className="border-t border-edge">
+-              <button
+-                onClick={() => { setOpen(false); onManageProjects(); }}
+-                className="w-full px-2.5 py-2 text-xs text-fg-dim hover:bg-inset hover:text-fg transition-colors flex items-center justify-center gap-1.5"
+-              >
+-                Manage projects…
+-              </button>
+-            </div>
++            <PickMenuFoot onClick={() => { setOpen(false); onManageProjects(); }}>Manage projects…</PickMenuFoot>
+           ) : (
+             // Only where Project View doesn't exist (buddy window): the only way to add a folder there.
+-            <div className="border-t border-edge">
+-              <button
+-                onClick={async () => {
+-                  try {
+-                    const folder = await window.claude.dialog.openFolder();
+-                    if (folder) {
+-                      await window.claude.folders.add(folder);
+-                      await load();
+-                      onChange(folder);
+-                      setOpen(false);
+-                    }
+-                  } catch {
+-                    // Cancel resolves to null above; a thrown error is a no-op.
++            <PickMenuFoot
++              onClick={async () => {
++                try {
++                  const folder = await window.claude.dialog.openFolder();
++                  if (folder) {
++                    await window.claude.folders.add(folder);
++                    await load();
++                    onChange(folder);
++                    setOpen(false);
+                   }
+-                }}
+-                className="w-full px-2.5 py-2 text-xs text-fg-dim hover:bg-inset hover:text-fg transition-colors flex items-center justify-center gap-1.5"
+-              >
+-                Browse for folder…
+-              </button>
+-            </div>
++                } catch {
++                  // Cancel resolves to null above; a thrown error is a no-op.
++                }
++              }}
++            >
++              Browse for folder…
++            </PickMenuFoot>
+           )}
+-        </div>,
+-        document.body
++        </PickMenuPanel>
+       )}
+     </div>
+   );
+diff --git a/desktop/src/renderer/components/assistant-settings/pages.tsx b/desktop/src/renderer/components/assistant-settings/pages.tsx
+index a1c866c5f..d397d64ae 100644
+--- a/desktop/src/renderer/components/assistant-settings/pages.tsx
++++ b/desktop/src/renderer/components/assistant-settings/pages.tsx
+@@ -117,7 +117,6 @@ function ProjectFolderRow({ defaults, onDefaultsChange }: PageContext) {
+         value={defaults.projectFolder}
+         onChange={(path) => onDefaultsChange({ projectFolder: path })}
+         autoSelect={false}
+-        panelMatchesTrigger
+       />
+     </FieldRow>
+   );
+diff --git a/desktop/src/renderer/components/model/ModelPicker.tsx b/desktop/src/renderer/components/model/ModelPicker.tsx
+index fb10acc65..dce2c8e41 100644
+--- a/desktop/src/renderer/components/model/ModelPicker.tsx
++++ b/desktop/src/renderer/components/model/ModelPicker.tsx
+@@ -1,11 +1,12 @@
+-import '../ui/Dialog.css';
+ import React, { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+ import { createPortal } from 'react-dom';
+-import { Button, ErrorState, fieldClasses, SectionLabel, Tooltip } from '../ui';
++import {
++  Button, ErrorState, fieldClasses, PICK_ROW_END, PickMenuEmpty, PickMenuFoot, PickMenuList, PickMenuPanel,
++  PickMenuRow, PickMenuSearch, SectionLabel, Tooltip, usePickMenuPosition,
++} from '../ui';
+ import { FIELD_TRIGGER_STATES } from '../ui/field';
+ import { plainMessage } from '../../utils/ipc-error';
+ import { triggerTip } from '../guide/tips';
+-import { SearchFilterPill } from '../ui/SearchFilterPill';
+ import { POPOVER_Z } from '../overlays/Overlay';
+ import { useEscClose } from '../../hooks/use-esc-close';
+ import { useOnRemoteReconnect } from '../../hooks/useOnRemoteReconnect';
+@@ -29,7 +30,6 @@ import {
+ import { matchesQuery } from '../../../shared/text-match';
+ // WHY: search can match 300+ rows, so the list draws through the shared reveal window.
+ import { useChunkedReveal } from '../../hooks/use-chunked-reveal';
+-import { useScrollFade } from '../../hooks/useScrollFade';
+ import { ANTIGRAVITY_BRAND, resolveModelBrand, type ProviderIconKey } from '../provider-brand';
+ import { ProviderIcon } from '../ProviderIcon';
+ import { nativeChoiceNeedsApiKey, unavailableReason, useClaudeStatus, type CatalogRow, type ProviderRow } from './availability';
+@@ -203,10 +203,6 @@ function Group({ label, children }: { label: string; children: React.ReactNode }
+   );
+ }
+ 
+-/** The panel's corner less its border and the gap beside the rows. */
+-const ROW_CORNER = { borderRadius: 'calc(var(--radius-xl) - 1px - 0.5rem)' };
+-const ROW_CORNER_FLAT = { borderRadius: 'calc(var(--radius-xl) - 1px - 0.75rem)' };
+-
+ export default function ModelPicker({
+   value,
+   onSelect,
+@@ -301,19 +297,15 @@ export default function ModelPicker({
+   const filterPopRef = useRef<HTMLDivElement>(null);
+   // The list div that scrolls (not the outer panel); the reveal window measures against it.
+   const listRef = useRef<HTMLDivElement>(null);
+-  // Feeds the CSS edge fade on browsers without scroll-driven animations.
+-  useScrollFade(listRef);
+   const flat = layout === 'flat';
+   const embedded = layout === 'inline' || flat;
+-  const [panelPos, setPanelPos] = useState<{ top?: number; bottom?: number; left: number; width: number; maxHeight: number } | null>(null);
+   const [filterPos, setFilterPos] = useState<{ top: number; left: number } | null>(null);
+ 
+   const FILTER_W = 264;
+ 
+-  // Anchor beside the trigger (below if it fits, else above), centred, clamped to the viewport.
+-  const measure = useCallback(() => {
+-    // The filter popover is portaled because `.layer-surface` clips overflow. Positioned BEFORE
+-    // the trigger check: 'inline' has no trigger and still needs it.
++  const { position: panelPos, measure } = usePickMenuPosition(open, triggerRef, () => {
++    // The filter popover is portaled because `.layer-surface` clips overflow; 'inline' has no
++    // trigger and still needs it placed.
+     const pill = pillRef.current?.getBoundingClientRect();
+     if (pill) {
+       setFilterPos({
+@@ -321,29 +313,7 @@ export default function ModelPicker({
+         left: Math.max(8, Math.min(pill.right - FILTER_W, window.innerWidth - FILTER_W - 8)),
+       });
+     }
+-    const el = triggerRef.current;
+-    if (!el) return;
+-    const r = el.getBoundingClientRect();
+-    const gap = 4;
+-    const edge = 8;
+-    // WHY Math.min: a viewport narrower than 320px + gutters (the buddy chat window) must not clip the panel.
+-    const width = Math.min(Math.max(r.width, 320), window.innerWidth - edge * 2);
+-    const centred = r.left + r.width / 2 - width / 2;
+-    // WHY visualViewport: on a phone the keyboard does not resize the page, so innerHeight
+-    // would place the panel behind the keyboard.
+-    const vv = window.visualViewport;
+-    const visibleBottom = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
+-    const spaceBelow = visibleBottom - r.bottom - edge;
+-    const spaceAbove = r.top - edge;
+-    const opensUpward = spaceBelow < 180 && spaceAbove > spaceBelow;
+-    setPanelPos({
+-      // WHY: near the bottom of a short window, open upward rather than clip the list.
+-      ...(opensUpward ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
+-      left: Math.max(edge, Math.min(centred, window.innerWidth - width - edge)),
+-      width,
+-      maxHeight: Math.max(180, (opensUpward ? spaceAbove : spaceBelow) - gap),
+-    });
+-  }, []);
++  });
+ 
+   /**
+    * The list is re-fetched on each open and when a local download finishes (`reload`), so a
+@@ -458,25 +428,7 @@ export default function ModelPicker({
+     if (filterOpen) setFilterOpen(false); else setOpen(false);
+   }, [filterOpen]));
+ 
+-  useLayoutEffect(() => { if (open) measure(); }, [open, measure]);
+   useLayoutEffect(() => { if (open && filterOpen) measure(); }, [open, filterOpen, measure]);
+-  useEffect(() => {
+-    if (!open) return;
+-    window.addEventListener('resize', measure);
+-    window.addEventListener('scroll', measure, true);
+-    // The keyboard resizes only the visual viewport, and its height arrives late: measure twice.
+-    const vv = window.visualViewport;
+-    let later: ReturnType<typeof setTimeout>[] = [];
+-    const onVv = () => { measure(); later.forEach(clearTimeout); later = [setTimeout(measure, 150), setTimeout(measure, 450)]; };
+-    vv?.addEventListener('resize', onVv);
+-    return () => {
+-      window.removeEventListener('resize', measure);
+-      window.removeEventListener('scroll', measure, true);
+-      vv?.removeEventListener('resize', onVv);
+-      later.forEach(clearTimeout);
+-    };
+-  }, [open, measure]);
+-
+   useEffect(() => {
+     // WHY not in 'inline': closing on outside press collapses the dialog under the pointer and
+     // swallows the click on its other controls.
+@@ -682,42 +634,19 @@ export default function ModelPicker({
+     const selected = !!value && choiceKey(value) === e.key && !e.unavailable;
+     const fav = favorites.has(e.key);
+     const brand = brandForEntry(e);
+-    // On the accent fill the mark uses currentColor: brand colour can fail contrast on a
+-    // theme-authored accent. Only marks carry brand colour; names stay in the text colour.
+-    const markColor = brand?.color;
+     return (
+-      // Outer div keeps the row margin; the inner one carries the fill, so it covers the star column.
+-      <div key={e.key} className={`group/model flex items-center ${flat ? '' : 'px-2'}`}>
+-        {/* Hover shades this same box, so hover and selected have one shape. */}
+-        <div style={flat ? ROW_CORNER_FLAT : ROW_CORNER} className={`flex-1 min-w-0 flex items-center gap-1 transition-colors ${selected ? 'bg-inset' : e.unavailable ? '' : 'hover:bg-inset/60'}`}>
+-          <Tooltip text={e.unavailable ? `${e.label} · ${e.sourceLabel} — ${e.unavailable}` : ''}>
+-          <button
+-            type="button"
+-            disabled={!!e.unavailable}
+-            onClick={() => pick(e.choice, { provider: e.sourceLabel, model: e.label })}
+-            aria-pressed={selected}
+-            className={`flex-1 min-w-0 text-left text-xs rounded px-2 py-2 transition-colors flex items-center gap-2 ${
+-              e.unavailable
+-                ? 'text-fg-faint cursor-default'
+-                : selected ? 'text-fg font-medium' : 'text-fg-2'
+-            }`}
+-          >
+-            {/* Fixed width even with no mark, so names line up. */}
+-            <span
+-              className={`w-3.25 shrink-0 inline-flex items-center justify-center ${e.unavailable ? 'opacity-45' : ''}`}
+-              style={markColor ? { color: markColor } : undefined}
+-            >
+-              {brand?.icon
+-                ? <ProviderIcon icon={brand.icon} size={13} />
+-                : <ModelIcon className="w-3 h-3 opacity-40" />}
+-            </span>
+-            <span className="truncate block min-w-0">
+-              {e.label}
+-              <span className="text-fg-muted font-normal"> · {e.sourceLabel}</span>
+-            </span>
+-          </button>
+-          </Tooltip>
+-          {/* Outside the row button (buttons cannot nest), so "Add an API key" can be its own control. */}
++      <PickMenuRow
++        key={e.key}
++        flat={flat}
++        selected={selected}
++        disabled={!!e.unavailable}
++        hint={e.unavailable ? `${e.label} · ${e.sourceLabel} — ${e.unavailable}` : ''}
++        onPick={() => pick(e.choice, { provider: e.sourceLabel, model: e.label })}
++        // Only marks carry brand colour; names stay in the text colour.
++        iconColor={brand?.color}
++        icon={brand?.icon ? <ProviderIcon icon={brand.icon} size={13} /> : <ModelIcon className="w-3 h-3 opacity-40" />}
++        end={<>
++          {/* "Add an API key" is its own control. */}
+           {e.unavailable && (
+             e.needsApiKey ? (
+               <button
+@@ -750,27 +679,29 @@ export default function ModelPicker({
+               <span className="ml-auto shrink-0 pl-2 text-3xs text-fg-faint">{e.unavailable}</span>
+             )
+           )}
+-          {/* touch-reveal + coarse-hit: hover does not exist on touch. On-accent colour when selected,
+-              for the same contrast reason as the mark. */}
++          {/* touch-reveal + coarse-hit: hover does not exist on touch. */}
+           <Tooltip text={fav ? 'Remove from favourites' : 'Add to favourites'}>
+           <button
+             type="button"
+             onClick={() => toggleFavorite(e.key)}
+             aria-pressed={fav}
+             aria-label={fav ? `Unfavourite ${e.label}` : `Favourite ${e.label}`}
+-            className={`shrink-0 w-6 h-6 mr-1 rounded inline-flex items-center justify-center transition-opacity coarse-hit touch-reveal ${
++            className={`${PICK_ROW_END} rounded transition-opacity coarse-hit touch-reveal ${
+               fav
+                   ? 'text-accent opacity-100'
+                   : selected && !flat
+                   ? 'text-fg-2 opacity-100'
+-                  : 'text-fg-faint opacity-0 group-hover/model:opacity-100 hover:text-fg-2'
++                  : 'text-fg-faint opacity-0 group-hover/pick:opacity-100 hover:text-fg-2'
+             }`}
+           >
+             <StarGlyph filled={fav} />
+           </button>
+           </Tooltip>
+-        </div>
+-      </div>
++        </>}
++      >
++        {e.label}
++        <span className="text-fg-muted font-normal"> · {e.sourceLabel}</span>
++      </PickMenuRow>
+     );
+   };
+ 
+@@ -807,8 +738,9 @@ export default function ModelPicker({
+       {open && (() => {
+         const panelBody = (
+           <>
+-            {!hideSearch && <div className={flat ? 'pb-2' : 'p-2 pb-0'}>
+-              <SearchFilterPill
++            {!hideSearch && (
++              <PickMenuSearch
++                flat={flat}
+                 ref={pillRef}
+                 value={search}
+                 onChange={setSearch}
+@@ -818,15 +750,9 @@ export default function ModelPicker({
+                 filterOpen={filterOpen}
+                 onToggleFilter={() => setFilterOpen((f) => !f)}
+               />
+-            </div>}
++            )}
+ 
+-            <div
+-              ref={listRef}
+-              // overflow-x-hidden + touch-pan-y: overflow-y alone still scrolls sideways on iOS.
+-              className={flat ? 'scroll-mask overflow-y-auto overflow-x-hidden touch-pan-y scrollbar-none min-h-0 overscroll-contain' : 'scroll-mask flex-1 min-h-0 overflow-y-auto overflow-x-hidden touch-pan-y py-1.5'}
+-              // Six and a half rows, so a cut-off row says "more below".
+-              style={flat ? { maxHeight: 238 } : undefined}
+-            >
++            <PickMenuList flat={flat} listRef={listRef}>
+               {!loaded ? (
+                 <p className="text-xs text-fg-muted text-center py-4">Loading…</p>
+               ) : (
+@@ -867,19 +793,7 @@ export default function ModelPicker({
+                     </div>
+                   )}
+                   {onClear && (
+-                    <div className="group/model flex items-center px-2">
+-                      <div className={`flex-1 min-w-0 flex items-center gap-1 transition-colors ${!value ? 'bg-inset' : 'hover:bg-inset/60'}`} style={ROW_CORNER}>
+-                        <button
+-                          type="button"
+-                          onClick={() => { onClear(); setOpen(false); setFilterOpen(false); }}
+-                          aria-pressed={!value}
+-                          className={`flex-1 min-w-0 text-left text-xs rounded px-2 py-2 transition-colors flex items-center gap-2 ${!value ? 'text-fg font-medium' : 'text-fg-2'}`}
+-                        >
+-                          <span className="w-3.25 shrink-0" />
+-                          <span className="truncate block min-w-0">{clearLabel}</span>
+-                        </button>
+-                      </div>
+-                    </div>
++                    <PickMenuRow selected={!value} onPick={() => { onClear(); setOpen(false); setFilterOpen(false); }}>{clearLabel}</PickMenuRow>
+                   )}
+                   {visibleRows.map(row)}
+                   {/* Rendered only while rows remain, so the observer is torn down once the list is whole. */}
+@@ -922,14 +836,12 @@ export default function ModelPicker({
+ 
+                   {rows.length === 0 && anyPickable && (searching && !hideSearch && canRefresh ? (
+                     // Lists are fetched once a day, so offer a refresh: a newly released model may be missing.
+-                    <div className="px-3 py-4 flex flex-col items-center gap-2.5 text-center">
+-                      <p className="text-sm text-fg leading-relaxed">
+-                        {refreshState.kind === 'done'
+-                          ? (refreshState.added > 0
+-                            ? `The model list is updated, but nothing matches “${search.trim()}”.`
+-                            : `The model list is up to date. Nothing matches “${search.trim()}”.`)
+-                          : `No models match “${search.trim()}”.`}
+-                      </p>
++                    <PickMenuEmpty message={refreshState.kind === 'done'
++                      ? (refreshState.added > 0
++                        ? `The model list is updated, but nothing matches “${search.trim()}”.`
++                        : `The model list is up to date. Nothing matches “${search.trim()}”.`)
++                      : `No models match “${search.trim()}”.`}
++                    >
+                       {refreshState.kind === 'failed' ? (
+                         <ErrorState variant="inline"
+                           message={`Couldn't reach ${refreshState.failed.join(' and ')} to check for new models. Your current list is unchanged.`}
+@@ -940,7 +852,7 @@ export default function ModelPicker({
+                           {refreshState.kind === 'running' ? 'Checking for new models…' : 'Check for new models'}
+                         </Button>
+                       )}
+-                    </div>
++                    </PickMenuEmpty>
+                   ) : (
+                     <p className="text-xs text-fg-muted text-center py-4 px-4 leading-relaxed">
+                       {/* With a chip active the pool is the whole catalogue, so empty means the filters matched nothing. */}
+@@ -951,20 +863,10 @@ export default function ModelPicker({
+                   ))}
+                 </>
+               )}
+-            </div>
++            </PickMenuList>
+ 
+-            {/* Pinned outside the scroll area. */}
+             {onManageModels && (
+-              <div className="shrink-0">
+-                <div aria-hidden className="tapered-rule" />
+-                <button
+-                  type="button"
+-                  onClick={() => { setOpen(false); onManageModels(); }}
+-                  className="w-full px-2.5 py-2 text-xs text-fg-dim hover:bg-inset hover:text-fg transition-colors flex items-center justify-center gap-1.5"
+-                >
+-                  Manage models and providers…
+-                </button>
+-              </div>
++              <PickMenuFoot onClick={() => { setOpen(false); onManageModels(); }}>Manage models and providers…</PickMenuFoot>
+             )}
+           </>
+         );
+@@ -979,21 +881,9 @@ export default function ModelPicker({
+           >
+             {panelBody}
+           </div>
+-        ) : panelPos && createPortal(
+-          <div
+-            ref={panelRef}
+-            // Host menus' outside-click checks look for this marker; contains() cannot see a portal.
+-            data-model-picker-portal=""
+-            className="layer-surface fixed flex flex-col overflow-hidden"
+-            style={{
+-              top: panelPos.top, bottom: panelPos.bottom, left: panelPos.left, width: panelPos.width,
+-              maxHeight: panelPos.maxHeight, zIndex: POPOVER_Z,
+-              animation: 'dropdown-in 120ms cubic-bezier(0.16, 1, 0.3, 1) both',
+-            }}
+-          >
+-            {panelBody}
+-          </div>,
+-          document.body,
++        ) : panelPos && (
++          // Host menus' outside-click checks look for this marker.
++          <PickMenuPanel ref={panelRef} position={panelPos} data-model-picker-portal="">{panelBody}</PickMenuPanel>
+         );
+       })()}
+       {open && filterOpen && filterPos && createPortal(
+diff --git a/desktop/src/renderer/components/ui/PickMenu.tsx b/desktop/src/renderer/components/ui/PickMenu.tsx
+new file mode 100644
+index 000000000..2873b0b46
+--- /dev/null
++++ b/desktop/src/renderer/components/ui/PickMenu.tsx
+@@ -0,0 +1,206 @@
++import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
++import { createPortal } from 'react-dom';
++import { POPOVER_Z } from '../overlays/Overlay';
++import { useScrollFade } from '../../hooks/useScrollFade';
++import { SearchFilterPill, type SearchFilterPillProps } from './SearchFilterPill';
++import { Tooltip } from './Tooltip';
++
++/**
++ * The menu you pick one thing from, under a field: panel, search box, rows and last row. The
++ * model menu and the folder list are both made of these, so a size changed here changes in both.
++ */
++
++export type PickMenuPosition = { top?: number; bottom?: number; left: number; width: number; maxHeight: number };
++
++/** Anchored beside the trigger (below if it fits, else above), centred, clamped to the window. */
++export function usePickMenuPosition(
++  open: boolean,
++  triggerRef: React.RefObject<HTMLElement | null>,
++  /** Runs on every measure, for a popover the host places itself. */
++  alsoMeasure?: () => void,
++): { position: PickMenuPosition | null; measure: () => void } {
++  const [position, setPosition] = useState<PickMenuPosition | null>(null);
++  const alsoRef = useRef(alsoMeasure);
++  alsoRef.current = alsoMeasure;
++
++  const measure = useCallback(() => {
++    alsoRef.current?.();
++    const el = triggerRef.current;
++    if (!el) return;
++    const r = el.getBoundingClientRect();
++    const gap = 4;
++    const edge = 8;
++    // WHY Math.min: a viewport narrower than 320px + gutters (the buddy chat window) must not clip the panel.
++    const width = Math.min(Math.max(r.width, 320), window.innerWidth - edge * 2);
++    const centred = r.left + r.width / 2 - width / 2;
++    // WHY visualViewport: on a phone the keyboard does not resize the page, so innerHeight
++    // would place the panel behind the keyboard.
++    const vv = window.visualViewport;
++    const visibleBottom = vv ? Math.min(window.innerHeight, vv.offsetTop + vv.height) : window.innerHeight;
++    const spaceBelow = visibleBottom - r.bottom - edge;
++    const spaceAbove = r.top - edge;
++    const opensUpward = spaceBelow < 180 && spaceAbove > spaceBelow;
++    setPosition({
++      // WHY: near the bottom of a short window, open upward rather than clip the list.
++      ...(opensUpward ? { bottom: window.innerHeight - r.top + gap } : { top: r.bottom + gap }),
++      left: Math.max(edge, Math.min(centred, window.innerWidth - width - edge)),
++      width,
++      maxHeight: Math.max(180, (opensUpward ? spaceAbove : spaceBelow) - gap),
++    });
++  }, [triggerRef]);
++
++  useLayoutEffect(() => { if (open) measure(); }, [open, measure]);
++  useEffect(() => {
++    if (!open) return;
++    window.addEventListener('resize', measure);
++    window.addEventListener('scroll', measure, true);
++    // The keyboard resizes only the visual viewport, and its height arrives late: measure twice.
++    const vv = window.visualViewport;
++    let later: ReturnType<typeof setTimeout>[] = [];
++    const onVv = () => { measure(); later.forEach(clearTimeout); later = [setTimeout(measure, 150), setTimeout(measure, 450)]; };
++    vv?.addEventListener('resize', onVv);
++    return () => {
++      window.removeEventListener('resize', measure);
++      window.removeEventListener('scroll', measure, true);
++      vv?.removeEventListener('resize', onVv);
++      later.forEach(clearTimeout);
++    };
++  }, [open, measure]);
++
++  return { position, measure };
++}
++
++/** The floating panel. A host passes its own `data-*-portal` marker: contains() cannot see a portal. */
++export const PickMenuPanel = React.forwardRef<HTMLDivElement, {
++  position: PickMenuPosition; children: React.ReactNode;
++} & { [marker: `data-${string}`]: string }>(
++  function PickMenuPanel({ position, children, ...marker }, ref) {
++    return createPortal(
++      <div
++        ref={ref}
++        {...marker}
++        className="layer-surface fixed flex flex-col overflow-hidden"
++        style={{ ...position, zIndex: POPOVER_Z, animation: 'dropdown-in 120ms cubic-bezier(0.16, 1, 0.3, 1) both' }}
++      >
++        {children}
++      </div>,
++      document.body,
++    );
++  },
++);
++
++/** `flat` = drawn inside another popup, with no panel of its own. */
++type Flat = { flat?: boolean };
++
++export const PickMenuSearch = React.forwardRef<HTMLDivElement, Omit<SearchFilterPillProps, 'filterHeight'> & Flat>(
++  function PickMenuSearch({ flat, ...pill }, ref) {
++    return <div className={flat ? 'pb-2' : 'p-2 pb-0'}><SearchFilterPill ref={ref} filterHeight {...pill} /></div>;
++  },
++);
++
++/** The scrolling part. */
++export function PickMenuList({ flat, listRef, children }: Flat & {
++  listRef?: React.RefObject<HTMLDivElement | null>; children: React.ReactNode;
++}) {
++  const own = useRef<HTMLDivElement>(null);
++  const ref = listRef ?? own;
++  useScrollFade(ref);
++  return (
++    <div
++      ref={ref}
++      // overflow-x-hidden + touch-pan-y: overflow-y alone still scrolls sideways on iOS.
++      className={flat ? 'scroll-mask overflow-y-auto overflow-x-hidden touch-pan-y scrollbar-none min-h-0 overscroll-contain' : 'scroll-mask flex-1 min-h-0 overflow-y-auto overflow-x-hidden touch-pan-y py-1.5'}
++      // Six and a half rows, so a cut-off row says "more below".
++      style={flat ? { maxHeight: 238 } : undefined}
++    >
++      {children}
++    </div>
++  );
++}
++
++/** The panel's corner less its border and the gap beside the rows. */
++const ROW_CORNER = { borderRadius: 'calc(var(--radius-xl) - 1px - 0.5rem)' };
++const ROW_CORNER_FLAT = { borderRadius: 'calc(var(--radius-xl) - 1px - 0.75rem)' };
++
++export type PickMenuRowProps = Flat & {
++  selected: boolean;
++  onPick: () => void;
++  children: React.ReactNode;
++  /** Its space stays when empty, so names line up. */
++  icon?: React.ReactNode;
++  iconColor?: string;
++  /** Shown but cannot be picked. */
++  disabled?: boolean;
++  /** Can be picked, but quieter. */
++  dim?: boolean;
++  /** The hover hint. */
++  hint?: string;
++  /** Beside the row's button (buttons cannot nest): PickMenuRowEnd, or a control of its own. */
++  end?: React.ReactNode;
++} & { [data: `data-${string}`]: string | undefined };
++
++export function PickMenuRow({ flat, selected, onPick, children, icon, iconColor, disabled, dim, hint, end, ...data }: PickMenuRowProps) {
++  return (
++    // Outer div keeps the row margin; the inner one carries the fill, so it covers the end column.
++    <div className={`group/pick flex items-center ${flat ? '' : 'px-2'}`}>
++      {/* Hover shades this same box, so hover and selected have one shape. */}
++      <div style={flat ? ROW_CORNER_FLAT : ROW_CORNER} className={`flex-1 min-w-0 flex items-center gap-1 transition-colors ${selected ? 'bg-inset' : disabled ? '' : 'hover:bg-inset/60'}`}>
++        <Tooltip text={hint ?? ''}>
++          <button
++            type="button"
++            {...data}
++            disabled={disabled}
++            onClick={onPick}
++            aria-pressed={selected}
++            className={`flex-1 min-w-0 text-left text-xs rounded px-2 py-2 transition-colors flex items-center gap-2 ${
++              disabled ? 'text-fg-faint cursor-default' : selected ? 'text-fg font-medium' : dim ? 'text-fg-muted' : 'text-fg-2'
++            }`}
++          >
++            <span
++              className={`w-3.25 shrink-0 inline-flex items-center justify-center ${disabled ? 'opacity-45' : ''}`}
++              style={iconColor ? { color: iconColor } : undefined}
++            >
++              {icon}
++            </span>
++            <span className="truncate block min-w-0">{children}</span>
++          </button>
++        </Tooltip>
++        {end}
++      </div>
++    </div>
++  );
++}
++
++/** The column at a row's right end: a star, a status dot. */
++export const PICK_ROW_END = 'shrink-0 w-6 h-6 mr-1 inline-flex items-center justify-center';
++
++/** Nothing matched what was typed. */
++export function PickMenuEmpty({ message, children }: { message: string; children?: React.ReactNode }) {
++  return (
++    <div className="px-3 py-4 flex flex-col items-center gap-2.5 text-center">
++      <p className="text-sm text-fg leading-relaxed">{message}</p>
++      {children}
++    </div>
++  );
++}
++
++// The popups' tapered line, drawn as a border: a 1px-high box is one or two screen pixels thick
++// at 150% scaling, depending on where it lands, so two menus would show different lines.
++const TAPER = 'linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)';
++const FOOT_LINE = { maskImage: TAPER, WebkitMaskImage: TAPER };
++
++/** The last row, pinned outside the scrolling part. */
++export function PickMenuFoot({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
++  return (
++    <div className="shrink-0">
++      <div aria-hidden className="mx-4 border-t border-edge-card" style={FOOT_LINE} />
++      <button
++        type="button"
++        onClick={onClick}
++        className="w-full px-2.5 py-2 text-xs text-fg-dim hover:bg-inset hover:text-fg transition-colors flex items-center justify-center gap-1.5"
++      >
++        {children}
++      </button>
++    </div>
++  );
++}
+diff --git a/desktop/src/renderer/components/ui/SearchFilterPill.tsx b/desktop/src/renderer/components/ui/SearchFilterPill.tsx
+index 469a4fdaa..0cbeb7f27 100644
+--- a/desktop/src/renderer/components/ui/SearchFilterPill.tsx
++++ b/desktop/src/renderer/components/ui/SearchFilterPill.tsx
+@@ -40,6 +40,10 @@ export type SearchFilterPillProps = {
+   /** Omit for no trigger. */
+   onToggleFilter?: () => void;
+   filterLabel?: string;
++  /** As tall as with a filter button, for a box without one beside boxes that have it. */
++  filterHeight?: boolean;
++  inputRef?: React.Ref<HTMLInputElement>;
++  onKeyDown?: React.KeyboardEventHandler<HTMLInputElement>;
+   className?: string;
+   children?: React.ReactNode;
+ };
+@@ -49,7 +53,7 @@ export const SearchFilterPill = React.forwardRef<HTMLDivElement, SearchFilterPil
+     {
+       value, onChange, placeholder, inputAriaLabel,
+       activeFilters = 0, filterOpen = false, onToggleFilter,
+-      filterLabel: idleLabel = 'Filter and sort', className = '', children,
++      filterLabel: idleLabel = 'Filter and sort', filterHeight = false, inputRef, onKeyDown, className = '', children,
+     },
+     ref,
+   ) {
+@@ -58,9 +62,11 @@ export const SearchFilterPill = React.forwardRef<HTMLDivElement, SearchFilterPil
+     const hasTrigger = !!onToggleFilter;
+     return (
+       <div ref={ref} className={`relative ${className}`.trim()}>
+-        <div className={`flex items-center gap-2 bg-inset border border-edge rounded-control pl-3 ${hasTrigger ? 'pr-1' : 'pr-3'} py-1 w-full focus-within:border-accent`}>
++        <div className={`flex items-center gap-2 bg-inset border border-edge rounded-control pl-3 ${hasTrigger ? 'pr-1' : 'pr-3'} py-1 ${filterHeight ? 'min-h-9.5' : ''} w-full focus-within:border-accent`}>
+           <span className="text-fg-muted shrink-0"><SearchGlyph /></span>
+           <input
++            ref={inputRef}
++            onKeyDown={onKeyDown}
+             type="text"
+             placeholder={placeholder}
+             aria-label={inputAriaLabel}
+diff --git a/desktop/src/renderer/components/ui/index.ts b/desktop/src/renderer/components/ui/index.ts
+index 9102730ff..91a42658a 100644
+--- a/desktop/src/renderer/components/ui/index.ts
++++ b/desktop/src/renderer/components/ui/index.ts
+@@ -43,6 +43,10 @@ export { SegmentedTabs, SegmentedTabLabel, PluginIcon, PaletteIcon } from './Seg
+ export { ProgressBar } from './ProgressBar';
+ 
+ export { SearchFilterPill } from './SearchFilterPill';
++export {
++  PICK_ROW_END, PickMenuEmpty, PickMenuFoot, PickMenuList, PickMenuPanel, PickMenuRow, PickMenuSearch,
++  usePickMenuPosition,
++} from './PickMenu';
+ 
+ export { FilterChip } from './FilterChip';
+ export { FilterMenuChip } from './FilterMenuChip';
+diff --git a/desktop/tests/FolderSwitcher.test.tsx b/desktop/tests/FolderSwitcher.test.tsx
+index a80e26439..8aab124c3 100644
+--- a/desktop/tests/FolderSwitcher.test.tsx
++++ b/desktop/tests/FolderSwitcher.test.tsx
+@@ -47,3 +47,39 @@ describe('the project picker list', () => {
+     expect(panel.style.top).toBe('134px');
+   });
+ });
++
++describe('the project picker is made of the model menu’s parts', () => {
++  const folder = (name: string, path = `/home/me/work/${name}`) => ({ path, nickname: name, addedAt: 1, exists: true });
++  const five = ['one', 'two', 'three', 'four', 'five'].map((n) => folder(n));
++  const open = async (folders: unknown[]) => {
++    (window as any).claude.folders.list = vi.fn(async () => folders);
++    return openAt({ w: 1200, h: 900 }, { top: 100, bottom: 130, left: 400, width: 280 });
++  };
++  const rows = (panel: HTMLElement) => [...panel.querySelectorAll('button[aria-pressed]')].map((b) => b.textContent);
++
++  it('rows show the name alone, and "No folder" is a row like the others', async () => {
++    const panel = await open(five);
++    expect(rows(panel)).toEqual(['No folder', 'one', 'two', 'three', 'four', 'five']);
++    const icons = [...panel.querySelectorAll('button[aria-pressed] svg')].map((i) => i.innerHTML);
++    expect(new Set(icons).size).toBe(1);
++  });
++
++  it('has no search box with five projects', async () => {
++    expect((await open(five)).querySelector('input')).toBeNull();
++  });
++
++  it('has one with six, as tall as a search box with a filter button', async () => {
++    const input = (await open([...five, folder('six')])).querySelector('input')!;
++    expect(input.parentElement!.className).toMatch(/min-h-9\.5/);
++  });
++
++  it('searches names, not paths, and says when nothing matches', async () => {
++    const panel = await open([...five, folder('six')]);
++    const input = screen.getByLabelText('Search projects');
++    fireEvent.change(input, { target: { value: 'thr' } });
++    expect(rows(panel)).toEqual(['three']);
++    fireEvent.change(input, { target: { value: 'work' } });
++    expect(rows(panel)).toEqual([]);
++    expect(screen.getByText('No projects match “work”.')).toBeTruthy();
++  });
++});

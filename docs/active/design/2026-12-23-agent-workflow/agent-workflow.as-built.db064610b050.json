@@ -1,0 +1,930 @@
+{
+ "title": "Agents that remember what you decided",
+ "key": "agent-workflow",
+ "out": "agent-workflow.html",
+ "grows": true,
+ "tag": "workflow",
+ "stage": "understanding",
+ "steps": [
+  {
+   "id": "P-start",
+   "page": "Start here",
+   "intro": "You stopped the Mesh chat on December 23 because it kept losing your decisions. This is the plan to fix that. Nothing is built. Background is at the bottom.",
+   "stage": "understanding"
+  },
+  {
+   "id": "C-start",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What this deck is for",
+   "headline": "The short version",
+   "calls": [
+    {
+     "id": "why",
+     "call": "On December 23 you stopped the Mesh chat. It kept showing you things you had already rejected.",
+     "why": "Mesh is the feature that connects your devices so chats and projects can move between them. It is paused until you say otherwise."
+    },
+    {
+     "id": "who",
+     "call": "Claude and two separate Gemini reviewers looked into it and argued over the answer.",
+     "why": "They read the Mesh chat, its decks, other feature chats and the tools agents use."
+    },
+    {
+     "id": "what",
+     "call": "This deck is the plan that came out of it, in small parts you can change.",
+     "why": "It covers how agents remember your decisions, how big features get split up, who does the work, and how to tell if it helps."
+    },
+    {
+     "id": "not",
+     "call": "Your decks are not being cut back.",
+     "why": "Earlier versions of this plan tried to shorten them or move reviews into chat. You said no, and that is gone."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "L-want",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What you have said, in your words",
+   "headline": "Did I understand what you want?",
+   "calls": [
+    {
+     "id": "find",
+     "call": "Agents look for existing patterns and your past decisions before they design or ask.",
+     "why": "You said agents “simply need to be more proactive at trying to find existing patterns/practices/principles and relevant prior user decisions”.",
+     "more": {
+      "today": "The instructions say to explore first, but nothing shows whether an agent did.",
+      "problem": "The redesign of the cards in chats (“Chat Cards”) replaced your usual loading spinner. Another chat redesigned a menu you had spent hours on.",
+      "change": "Looking first becomes part of the process, with results you can see."
+     }
+    },
+    {
+     "id": "manage",
+     "call": "The main chat manages. Helpers do most of the work and get replaced often.",
+     "why": "You said agents should “preserve their own context window for big picture thinking and decision making”.",
+     "more": {
+      "today": "Mesh used helpers, but kept one of them going for two days across design, wording, code and decks.",
+      "problem": "That helper ran out of memory and had to restart from a summary about 15 times. The main chat did so more than a dozen times.",
+      "change": "Each helper gets one small job and ends. The main chat keeps the goal and your decisions."
+     }
+    },
+    {
+     "id": "decks",
+     "call": "Decks stay your main way to steer and review a feature, at whatever length it needs.",
+     "why": "You said you would “rather have a long but well-prepared and well-considered deck that lets me steer the feature appropriately”.",
+     "more": {
+      "today": "One deck grows with a feature, from first questions to the finished build.",
+      "problem": "The trouble is what agents put in it: items with no background, or things you already settled.",
+      "change": "The format stays. What goes into it gets better."
+     }
+    },
+    {
+     "id": "cold",
+     "call": "Every item makes sense to someone who has been away for five weeks.",
+     "why": "You described someone “with literally no context who went on vacation for 5 weeks and is just returning”.",
+     "more": {
+      "today": "The deck tool insists on background for questions, but not for rows in a list like this one.",
+      "problem": "The last Mesh deck was 38 rows, and none had background.",
+      "change": "Rows have to meet the same standard as questions."
+     }
+    },
+    {
+     "id": "mine",
+     "call": "You can always tell your decisions from an agent’s ideas.",
+     "why": "About another deck you said: “i dont know what comes from my earlier guidance/decisions, and what you designed yourself”.",
+     "more": {
+      "today": "Decks mix your decisions and the agent’s choices.",
+      "problem": "You cannot judge something fairly without knowing whether you asked for it.",
+      "change": "Anything based on your words shows them. Anything new is marked as the agent’s idea."
+     }
+    },
+    {
+     "id": "less",
+     "call": "Less wasted time, without piling on more rules.",
+     "why": "You asked for what would “actually solve the many issues we keep encountering, rather than just adding more layers of governance”.",
+     "more": {
+      "today": "The agent instructions and deck tool were changed more than 400 times in three months.",
+      "problem": "The same complaints kept coming back.",
+      "change": "Agents fix the cause first, so nothing depends on remembering. A written rule is the last resort, and replaces an old one."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-cause",
+   "page": "What keeps going wrong",
+   "intro": "Two causes, for you to confirm. A real example, with pictures, is lower on this page.",
+   "stage": "understanding"
+  },
+  {
+   "id": "C-story",
+   "words": true,
+   "surface": "How features get built",
+   "path": "A real example from Mesh",
+   "headline": "How your decision about two switches got lost",
+   "calls": [
+    {
+     "id": "s1",
+     "call": "You chose a design with both switches below your list of devices.",
+     "why": "One switch connects devices over home wifi. The other lets our server hold chats for devices that are off.",
+     "picture": "pictures/switches-approved.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "s2",
+     "call": "The agent wrote down only half of it.",
+     "why": "Its notes said the server switch goes under the devices. They did not mention the wifi switch."
+    },
+    {
+     "id": "s3",
+     "call": "The next drawing left the wifi switch out, so nobody could see the mistake.",
+     "why": "The picture you were shown looked right."
+    },
+    {
+     "id": "s4",
+     "call": "It was built with the wifi switch at the very top, and you were asked to approve that.",
+     "why": "You wrote: “as i've already said, these toggle should all be below the lists of devices”. In the picture (computer left, phone right), “Enable cloud caching?” is the server switch. “Save old chats in full” is a separate one.",
+     "picture": "pictures/switches-built.png",
+     "shows": "built"
+    },
+    {
+     "id": "s5",
+     "call": "Later, new reviewers checked the same deck. Three had only the notes, and all three missed it.",
+     "why": "A fourth was also given your picture, and caught it. So the page has to keep pictures, not just words."
+    }
+   ],
+   "context": true,
+   "numbered": true
+  },
+  {
+   "id": "L-cause",
+   "words": true,
+   "surface": "How features get built",
+   "path": "The two causes",
+   "headline": "Do these causes ring true?",
+   "calls": [
+    {
+     "id": "reach",
+     "call": "Your decisions are saved, but they do not reach the agent when it needs them.",
+     "why": "They are spread across chats, deck answers and long notes, and the agent has to remember to look.",
+     "more": {
+      "today": "Mesh had a list of your decisions, 348 lines long, in the order you made them, with outdated answers left in.",
+      "problem": "A helper read all of it, then lost most of its memory a minute later. After that it relied on searching for words.",
+      "change": "The right few decisions are handed to the agent, so it does not have to remember to look."
+     }
+    },
+    {
+     "id": "big",
+     "call": "Features get too big for anyone to keep in their head, including you.",
+     "why": "Mesh covered pairing, moving chats, large files, servers and more, all at once.",
+     "more": {
+      "today": "Mesh ran for more than six weeks and 47 rounds of decks, with nothing finished that you could use.",
+      "problem": "A decision about sending a chat was not applied to receiving one. You had to remember how dozens of screens fit together.",
+      "change": "One complete piece is designed, built and reviewed before the next begins."
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-memory",
+   "page": "Remembering your decisions",
+   "intro": "The first change: one up-to-date page per feature, given to agents automatically. A sample is at the bottom of this page.",
+   "stage": "understanding"
+  },
+  {
+   "id": "C-page",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What such a page could look like",
+   "headline": "Sample: a few lines from a page for Mesh",
+   "calls": [
+    {
+     "id": "e1",
+     "call": "Both switches go below the list of devices.",
+     "why": "From the picture you chose on December 22. The picture is saved with it.",
+     "picture": "pictures/switches-approved.png",
+     "shows": "proposed"
+    },
+    {
+     "id": "e2",
+     "call": "Closing a chat on one device closes it on every device.",
+     "why": "You said on December 9: “closing a conversation should move it  out of active sessions on every device”."
+    },
+    {
+     "id": "e3",
+     "call": "If a device does not have a chat’s project, offer to copy it or carry on without it.",
+     "why": "From your deck answers. It applies to sending a chat and to receiving one."
+    },
+    {
+     "id": "e4",
+     "call": "Still open: where should “Save old chats in full” go?",
+     "why": "It sits above your paired devices now. Open questions stay here until you answer, so they are asked once."
+    }
+   ],
+   "context": true
+  },
+  {
+   "id": "Q-page",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Where decisions are kept",
+   "headline": "Should each feature have one page showing only what is true now?",
+   "today": "Each big feature keeps its own notes in whatever form the agent chose. Mesh’s list is in date order, with old answers still in it.",
+   "problem": "Agents either read far too much and forget it, or search for the wrong word and miss it. You end up repeating yourself.",
+   "proposal": "One page per feature, sorted by what a person is doing. A new answer replaces the old one. The main chat gets it again whenever its memory resets, and each helper gets only its part.",
+   "checked": "Read in the Mesh decision list on December 23.",
+   "options": [
+    {
+     "id": "page",
+     "label": "One current page",
+     "pros": [
+      "Short enough to be handed over every time.",
+      "Related screens sit together, so a decision reaches all of them."
+     ],
+     "cons": [
+      "If something is filed wrongly, agents will repeat the mistake until someone notices."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "history",
+     "label": "Keep dated lists",
+     "pros": [
+      "Nothing new to build.",
+      "The full history is in one place."
+     ],
+     "cons": [
+      "Old and new answers sit together, so agents can follow the wrong one."
+     ]
+    },
+    {
+     "id": "search",
+     "label": "Search only",
+     "pros": [
+      "No page to keep up to date."
+     ],
+     "cons": [
+      "In a test, a new tool that searches your old deck answers clearly found one of three decisions Mesh had missed."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-chat",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Decisions you make in chat",
+   "headline": "How should something you decide in chat get onto that page?",
+   "today": "Deck answers are saved word for word. What you say in chat stays in that chat, unless an agent chooses to write it down.",
+   "problem": "Your rule that closing a chat closes it everywhere was said in chat. A new tool that searches your old deck answers could not find it.",
+   "proposal": "When you decide something in chat, the agent saves your exact words to the page and lists them in the next deck, so you can correct them. Deck answers would be copied in by a tool.",
+   "checked": "Tested with the unfinished search tool on December 23.",
+   "options": [
+    {
+     "id": "quote",
+     "label": "Save and show me",
+     "pros": [
+      "You never have to do anything special.",
+      "You see the quote in the next deck and can correct it."
+     ],
+     "cons": [
+      "An agent may sometimes save a passing thought as a decision."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "say",
+     "label": "Only when I say so",
+     "pros": [
+      "Nothing is saved by mistake."
+     ],
+     "cons": [
+      "You have to remember to say it, and forgotten ones are lost."
+     ]
+    },
+    {
+     "id": "ask",
+     "label": "Check with me each time",
+     "pros": [
+      "Always accurate."
+     ],
+     "cons": [
+      "Interrupts you in the middle of a conversation."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-settled",
+   "words": true,
+   "surface": "How features get built",
+   "path": "The start of each deck",
+   "headline": "How much of “Settled so far” should a deck show you?",
+   "today": "A growing deck keeps your earlier answers in folded rows. It does not show how the agent understood them, or what it took from chat.",
+   "problem": "If an agent misunderstood you, you only find out when you see the wrong thing built.",
+   "proposal": "Each new round could open with a short list of what the agent now believes is decided, in your words.",
+   "checked": "Read in the deck instructions on December 23.",
+   "options": [
+    {
+     "id": "new",
+     "label": "Only what changed",
+     "pros": [
+      "A few lines to check each round.",
+      "Mistakes are caught before anything is built on them."
+     ],
+     "cons": [
+      "You would not see an older mistake unless you open the full list."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "Everything, every time",
+     "pros": [
+      "Nothing can hide."
+     ],
+     "cons": [
+      "Gets long, and repeats things you have already checked."
+     ]
+    },
+    {
+     "id": "link",
+     "label": "Folded away",
+     "pros": [
+      "Nothing extra to read."
+     ],
+     "cons": [
+      "Easy to skip, so mistakes slip through, including anything taken from chat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-sibling",
+   "words": true,
+   "surface": "How features get built",
+   "path": "When your answer nearly fits",
+   "headline": "What should an agent do when you decided something for one screen and a related screen needs the same answer?",
+   "today": "You already said chats should follow an earlier answer and tell you. That covers the same question, not a similar one.",
+   "problem": "You decided a chat could be brought to a device that lacks its project. Sending one to such a device still showed a dead end with only OK.",
+   "proposal": "Agents would check the related cases each time: the other direction, the waiting step, the phone and the other device.",
+   "checked": "Your December 21 answer, and the Mesh code read on December 23.",
+   "options": [
+    {
+     "id": "apply",
+     "label": "Apply it and tell me",
+     "pros": [
+      "Far fewer questions.",
+      "Related screens match from the start."
+     ],
+     "cons": [
+      "Now and then it will apply something you meant for one place only."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Ask me",
+     "pros": [
+      "Nothing is assumed."
+     ],
+     "cons": [
+      "Many more questions that feel like repeats."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-size",
+   "page": "Splitting up big features",
+   "intro": "The second change: finish one complete thing at a time.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-cut",
+   "words": true,
+   "surface": "How features get built",
+   "path": "How a big feature is divided",
+   "headline": "How should a big feature be split up?",
+   "today": "There is no set way. Mesh was built in many places at once and reviewed across dozens of rounds.",
+   "problem": "Nothing is ever finished, each deck jumps between subjects, and related screens drift apart.",
+   "proposal": "Split it by what a person does. “Move a chat to my phone” would cover both directions, waiting, a missing project and the phone screens, from first deck to final review.",
+   "checked": "Read in the Mesh plans and decks on December 23.",
+   "options": [
+    {
+     "id": "journey",
+     "label": "One thing you do",
+     "pros": [
+      "Each deck is about one subject, start to finish.",
+      "You can try a finished piece in a test copy of the app in days or weeks, not months."
+     ],
+     "cons": [
+      "A later piece may mean changing an earlier one."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "screen",
+     "label": "One screen at a time",
+     "pros": [
+      "Easy to divide up."
+     ],
+     "cons": [
+      "Hides how screens connect, which is where Mesh broke."
+     ]
+    },
+    {
+     "id": "whole",
+     "label": "The whole feature",
+     "pros": [
+      "You see the full picture before anything is final."
+     ],
+     "cons": [
+      "Nothing is finished until everything is.",
+      "Decks cover many subjects at once."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-big",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Seeing the big picture",
+   "headline": "Before the pieces start, how much of the whole feature do you want to steer?",
+   "today": "A feature’s first deck checks the agent’s understanding, then moves on to designs.",
+   "problem": "With smaller pieces, you could lose sight of how it all fits together, or find out late that a piece is missing.",
+   "proposal": "The first deck could show the whole feature as a list of things a person can do, in order, with what “finished” means for each.",
+   "checked": "Read in the feature instructions on December 23.",
+   "options": [
+    {
+     "id": "map",
+     "label": "List, then pieces",
+     "pros": [
+      "You can reorder, add or drop pieces before any work starts.",
+      "New ideas get a place on the list, not in the current piece."
+     ],
+     "cons": [
+      "One more thing to review at the start."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "draw",
+     "label": "Rough designs of everything",
+     "pros": [
+      "You see how the whole thing might look."
+     ],
+     "cons": [
+      "Much more to review early, and most of it will change."
+     ]
+    },
+    {
+     "id": "skip",
+     "label": "Just start",
+     "pros": [
+      "Fastest start."
+     ],
+     "cons": [
+      "More surprises later."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-merge",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What happens to finished pieces",
+   "headline": "Once you approve a piece, should it join the main app while the rest is still being built?",
+   "today": "Big features stay separate until everything is done. Mesh is more than 1,400 saved changes apart from the main app.",
+   "problem": "The longer it stays apart, the harder it is to combine and check, and other work keeps changing underneath it.",
+   "proposal": "Each piece you approve could join the main app but stay hidden from everyone until you decide the feature is ready. You would try it in a test copy.",
+   "checked": "Counted on the Mesh branch on December 23.",
+   "options": [
+    {
+     "id": "off",
+     "label": "Join, hidden",
+     "pros": [
+      "Problems show up while they are small.",
+      "Other chats build on the same version."
+     ],
+     "cons": [
+      "Unfinished features sit inside the app. A mistake in one could affect other parts, even while hidden."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Wait until it is all done",
+     "pros": [
+      "Nothing unfinished in the main app."
+     ],
+     "cons": [
+      "The final step stays large and risky, as with Mesh."
+     ]
+    },
+    {
+     "id": "each",
+     "label": "Decide each time",
+     "pros": [
+      "You choose join or wait for each piece."
+     ],
+     "cons": [
+      "One more question for every piece."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-team",
+   "page": "Who does the work",
+   "intro": "The third change: a main chat that manages, and helpers that do one job and leave.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-team",
+   "words": true,
+   "surface": "How features get built",
+   "path": "How the work is shared out",
+   "headline": "How I would set this up, unless you change it",
+   "calls": [
+    {
+     "id": "t1",
+     "call": "The main chat keeps the goal, your decisions and the plan for each deck. It rarely reads code itself.",
+     "why": "This is what you asked for: it saves its memory for the big picture.",
+     "more": {
+      "today": "The Mesh main chat ran over 800 commands itself and received over 650 helper reports.",
+      "problem": "Its memory filled with detail and kept resetting.",
+      "change": "Helpers do the digging and send back a few lines."
+     }
+    },
+    {
+     "id": "t2",
+     "call": "Each helper gets one small job, the part of the page it needs, and the existing screens to copy from.",
+     "why": "When the job is done, the helper ends. The next job gets a new one.",
+     "more": {
+      "today": "Helpers often start with a short instruction and no decisions. About half of Mesh’s were pointed to your decision list.",
+      "problem": "They guess, or invent something the app already has.",
+      "change": "Their part of the page is given to them automatically."
+     }
+    },
+    {
+     "id": "t3",
+     "call": "Whoever builds something never does its final check.",
+     "why": "People and agents both miss their own mistakes.",
+     "more": {
+      "today": "The Mesh helper that built the screens also made the decks showing them.",
+      "problem": "It showed you its own mistake, with the caption “The switch at the top.”",
+      "change": "A new helper compares the result with your picture and exact words."
+     }
+    },
+    {
+     "id": "t4",
+     "call": "The main chat plans what each deck covers and in what order. A new helper writes it.",
+     "why": "The main chat knows the story. The helper brings fresh eyes and room to write properly.",
+     "more": {
+      "today": "On Mesh, the helper that built everything also wrote the deck, from a short request.",
+      "problem": "It assumed you knew everything it knew.",
+      "change": "The writer starts from what a person does, not from the code."
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q-model",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Which AI does which work",
+   "headline": "Which work should use Opus, the stronger model?",
+   "today": "YouCoded gives every Claude helper the smaller model, Sonnet, unless told otherwise. That was done to save money. Nearly all of Mesh’s helpers used it.",
+   "problem": "The screens, wording and decks you review were mostly made by the smaller model. That probably made things worse, but Opus is not a cure: the Chat Cards redesign used it and had similar problems.",
+   "proposal": "Choose where the stronger model is worth it. This would be for building YouCoded. It would not change the app for other people.",
+   "checked": "Read in the app’s code and the Mesh records on December 23.",
+   "options": [
+    {
+     "id": "seen",
+     "label": "What I see",
+     "pros": [
+      "Screens, wording, decks and final checks get the better model.",
+      "Routine work stays cheap."
+     ],
+     "cons": [
+      "Uses your weekly limit faster than today. How much faster is not known yet."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "trial",
+     "label": "Try it once first",
+     "pros": [
+      "You see the cost and the difference on one piece before deciding."
+     ],
+     "cons": [
+      "Everything else stays on the smaller model for now."
+     ]
+    },
+    {
+     "id": "all",
+     "label": "Everything",
+     "pros": [
+      "Best quality throughout."
+     ],
+     "cons": [
+      "You could hit your weekly limit much sooner, which stops all work."
+     ]
+    },
+    {
+     "id": "same",
+     "label": "Leave it",
+     "pros": [
+      "No extra cost."
+     ],
+     "cons": [
+      "The things you review stay as they are."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-decks",
+   "page": "Your decks",
+   "intro": "Decks stay. This is about what goes into them.",
+   "stage": "understanding"
+  },
+  {
+   "id": "L-decks",
+   "words": true,
+   "surface": "How features get built",
+   "path": "What stays and what improves",
+   "headline": "How decks would change, unless you change it",
+   "calls": [
+    {
+     "id": "k1",
+     "call": "Staying: one deck per feature, at any length, from first questions to finished build.",
+     "why": "So do your comment boxes, the lists of small choices, and choosing which checks run.",
+     "more": {
+      "today": "This is what you built up over months of feedback.",
+      "problem": "I nearly proposed removing parts of it without checking why they exist.",
+      "change": "Nothing here is removed."
+     }
+    },
+    {
+     "id": "k2",
+     "call": "Better: every row has to say when you would run into it and what changes for you.",
+     "why": "The deck tool would refuse a row without it, as it already does for questions.",
+     "more": {
+      "today": "A row needs only two short lines.",
+      "problem": "“When the other device cannot take it” passed the tool’s checks and told you nothing.",
+      "change": "Rows get the same treatment as questions."
+     }
+    },
+    {
+     "id": "k3",
+     "call": "Better: a picture shows what comes before and after it.",
+     "why": "For anything with steps, you would see the steps side by side.",
+     "more": {
+      "today": "A picture usually shows one screen alone.",
+      "problem": "You cannot tell how you got there or what the next screen looks like.",
+      "change": "Related screens are shown together, including the phone."
+     }
+    },
+    {
+     "id": "k4",
+     "call": "Better: a finished screen appears beside the picture you approved.",
+     "why": "You can see at a glance whether it was built the way you chose.",
+     "more": {
+      "today": "After a build you mostly see the new screen alone.",
+      "problem": "You have to remember what you picked days or weeks ago.",
+      "change": "Both are on the card. A helper compares them first."
+     }
+    }
+   ]
+  },
+  {
+   "id": "Q-reader",
+   "words": true,
+   "surface": "How features get built",
+   "path": "A practice reader",
+   "headline": "Should someone with no background read each deck before you do?",
+   "today": "On December 21 you chose a tester for new features once they are built. It does not read decks.",
+   "problem": "In a small test, a fresh reader caught 6 of the 14 things you objected to in two old decks. It also flagged 44 of about 120 you had been fine with.",
+   "proposal": "A new helper reads the deck as if it were you, back from five weeks away, and says what it cannot follow. Claude and Gemini disagree about whether this is worth it.",
+   "checked": "Tested on December 23 on two old decks from the Chat Cards redesign.",
+   "options": [
+    {
+     "id": "advice",
+     "label": "Yes, as advice",
+     "pros": [
+      "Catches some confusing items before you see them.",
+      "Cannot block a deck or remove anything."
+     ],
+     "cons": [
+      "Takes a little longer, and some good items get reworded for no reason."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "block",
+     "label": "Yes, and it can block",
+     "pros": [
+      "Nothing it finds confusing reaches you."
+     ],
+     "cons": [
+      "Too many false alarms. Agents could spend days polishing."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "No",
+     "pros": [
+      "Faster. This is what Gemini suggests."
+     ],
+     "cons": [
+      "You stay the first person to notice a confusing item."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-tidy",
+   "page": "Clearing the way",
+   "intro": "Two finished tools that no other chat can use yet.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-stuck",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Fixes that never arrived",
+   "headline": "Should every chat get two tools that were finished on December 21, before the rest of this plan starts?",
+   "today": "Another chat built a tool that searches your past deck answers, and instructions for a tester to try new features before you do. Both sit beside its unfinished Inbox idea.",
+   "problem": "No other chat has them, including Mesh, which could have used both.",
+   "proposal": "Bring in only those two. The Inbox idea, one place to see what every chat needs from you, stays where it is, with its deck still waiting for you.",
+   "checked": "Read on that chat’s branch on December 23.",
+   "options": [
+    {
+     "id": "two",
+     "label": "Bring in those two",
+     "pros": [
+      "Every new chat gets them.",
+      "They are the starting point for looking up past decisions."
+     ],
+     "cons": [
+      "The search is weak so far: it found one of three missed decisions, and does not cover chat."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Wait for the rest",
+     "pros": [
+      "One change to review, not two."
+     ],
+     "cons": [
+      "Nobody benefits until the Inbox is finished."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Leave them out",
+     "pros": [
+      "Nothing changes until this plan is proven."
+     ],
+     "cons": [
+      "Chats keep working without either one."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-try",
+   "page": "Trying it out",
+   "intro": "How to find out whether this works before every chat uses it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-first",
+   "words": true,
+   "surface": "How features get built",
+   "path": "The first real use",
+   "headline": "What should be built this way first?",
+   "today": "Mesh is paused. Every other chat works the usual way.",
+   "problem": "Changing how every chat works at once would be risky if this turns out not to help.",
+   "proposal": "Use it on one piece of work, then decide. Before that, new helpers must be able to find the decisions Mesh missed. If they cannot, I fix that before anything is built.",
+   "checked": "Mesh was stopped at your request on December 23.",
+   "options": [
+    {
+     "id": "mesh",
+     "label": "Moving a Mesh chat",
+     "pros": [
+      "Tests this where things went most wrong.",
+      "Restarts only the part that moves a chat between devices. Work already done is kept."
+     ],
+     "cons": [
+      "Mesh is already tangled, so a bad result might not be this plan’s fault."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "small",
+     "label": "A new, small feature",
+     "pros": [
+      "A cleaner test."
+     ],
+     "cons": [
+      "Small features already tend to go well, so it proves less."
+     ]
+    },
+    {
+     "id": "both",
+     "label": "Both",
+     "pros": [
+      "The clearest answer."
+     ],
+     "cons": [
+      "Twice as much for you to review."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-judge",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Knowing whether it worked",
+   "headline": "What would convince you this is better?",
+   "today": "Agents report passing tests and finished work. Nobody tracks what a feature costs you.",
+   "problem": "A chat can look successful while you are repeating yourself for the sixth week.",
+   "proposal": "After each piece I would show you the results. The first four can be compared with Mesh, using its old decks. Choose any that matter to you.",
+   "checked": "No such report exists in the project as of December 23.",
+   "options": [
+    {
+     "id": "repeat",
+     "label": "I repeat myself less",
+     "pros": [
+      "Counts how often you say you already answered something."
+     ],
+     "cons": [
+      "Relies on you writing it down."
+     ]
+    },
+    {
+     "id": "clear",
+     "label": "I ask “what?” less",
+     "pros": [
+      "Counts how often a card confuses you."
+     ],
+     "cons": [
+      "A shorter deck would score better without being clearer."
+     ]
+    },
+    {
+     "id": "match",
+     "label": "It matches what I approved",
+     "pros": [
+      "Checks your pictures and exact words against what was built."
+     ],
+     "cons": [
+      "Says nothing about whether the idea was good."
+     ]
+    },
+    {
+     "id": "days",
+     "label": "It is finished sooner",
+     "pros": [
+      "Counts days from first deck to your approval."
+     ],
+     "cons": [
+      "Includes days when you were away."
+     ]
+    },
+    {
+     "id": "feel",
+     "label": "It feels better",
+     "pros": [
+      "Covers what the counts miss."
+     ],
+     "cons": [
+      "Cannot be measured, only asked."
+     ]
+    }
+   ],
+   "pick": "several"
+  },
+  {
+   "id": "Q-free",
+   "words": true,
+   "surface": "How features get built",
+   "path": "Anything else",
+   "headline": "What is missing, or what would you do differently?",
+   "today": "This plan covers remembering decisions, splitting up features, who does the work, and trying it out.",
+   "problem": "It comes from one bad feature and a few others. You have seen far more of this than any agent has.",
+   "proposal": "Write anything that comes to mind, or leave it empty.",
+   "checked": "This is the plan as it stands on December 23.",
+   "answer": "words",
+   "prompt": "Anything I missed or got wrong"
+  }
+ ]
+}

@@ -61,7 +61,10 @@ def crop_shot(src, dst, box):
             raise ValueError(f'the box {box} does not fit inside the {im.width}x{im.height} picture')
         out = BytesIO()
         im.crop((left, top, left + w, top + h)).save(out, 'PNG')
-    info = dict(info, crop=[left, top, w, h])
+        full = info.get('full') or [im.width, im.height]
+    # Always counted from the picture as it was taken, also for a crop of a crop: the label's mistakes are placed on that one.
+    was = info.get('crop') or [0, 0]
+    info = dict(info, crop=[was[0] + left, was[1] + top, w, h], full=full)
     with open(dst, 'wb') as f:
         f.write(_with_mark(out.getvalue(), info))
     return info

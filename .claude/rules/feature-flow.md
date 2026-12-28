@@ -32,29 +32,29 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 
 ## The order
 1. **Explore first:** screens, code, his earlier decisions.
-2. **First deck.** "Here is how I understand this" (Holds / Fails), then scope and hard-rule questions, and one skippable box for how he pictures the screens.
-3. **Design.** Two to four drawn designs per screen. Steps 2-7 are ONE growing deck per feature (`"grows": true`), AT one `"stage"` you advance; never a new deck per step.
+2. **First deck.** "Here is how I understand this" (Holds / Fails), scope and hard-rule questions, one `optional` box for how he pictures it.
+3. **Design.** A fresh helper on `reference-finder.md` picks screens to match. Two to four designs per screen, made where it will live, with fake data. A fresh helper on `wording-editor.md` edits the words first. Give both the brief's name and the deck's path; the deck needs their records. Once he picks: remove the others from the app; show every state on one card (`states_of`), asking of each part "what if it is late, missing, or open through a restart?". Steps 2-7 are ONE growing deck (`"grows": true`), AT one `"stage"` you advance.
 4. **Before build pages**, ending in the checks menu.
-5. **Build**; the checks he switched on run, then the grader, then a list "What changed while building": each row built as planned, or adjusted and why.
-6. **After build pages**, the main steering round. Finished when `review-cards.py walkthrough-check <before.json>` passes: every request is a row (`"from"`, or `"dropped"` with why), every check left on has a result, both lists are there and answered, and he changes nothing. No merge without his word.
+5. **Build**: only connect the approved screen; a visible change goes to him first. Then his checks, the grader, and "What changed while building".
+6. **After build pages.** Finished when `review-cards.py walkthrough-check <before.json>` passes (every request, approved design and check accounted for) and he changes nothing.
 7. **Wording pass** on the real screens (`screen` steps), last.
 
-**Hands-off:** when he tells a session to do the work without him (no questions, no feedback), that is the go-ahead: skip steps 2-4, ask nothing, bring no earlier deck. Explore, follow the design guide, run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Route:** name it in your first message, then go ahead. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
+**Hands-off:** when he tells a session to do the work without him, skip his part of steps 2-4 and ask nothing. **Start both step 3 helpers, even for a small screen.** Run default checks; stop for money, deletion, privacy, anything hard to undo. End with ONE growing deck at stage `after` with `"hands_off": "<his exact words>"` and the lists "What you asked for" and "Choices I made for you" (`templates/hands-off.json`); `walkthrough-check <deck>.json` gates it. **Guard:** `test_gate.py`, `test_rethink.py`, `test_hands_off.py`.
 
 ## What is asked, shown, listed, never shown
 **Invariant:**
-- **Asked in words, early:** scope and hard rules (money, privacy, anything that removes or changes a control, where understandings differ).
+- **Asked in words, early:** scope and hard rules (money, privacy, removed or changed controls, where understandings differ).
 - **Decided on drawings, early, never in words:** layout, placement, the path between screens, how parts interact.
-- **Listed as rows:** defaults and phone layout first, then failure states, sizes, order, speed. Unsure: list it.
+- **Listed as rows:** defaults and phone layout first, then failure states, sizes, order, speed. 
 - **Wording:** last, on real screens (early only if he asks, on a mockup).
-- **Never shown:** code organisation, libraries, a reviewer's raw report. Tests added or removed ARE shown, plainly.
+- **Never shown:** code organisation, libraries, raw reviews. Tests added or removed are shown.
 
 
 ## Reuse the app's own parts
-**Invariant:** per screen, adopt every existing part that could do the job and record what is reused and new behind each design's (i), never in chat.
+**Invariant:** use every existing part that fits; what is reused and new goes behind each design's (i), never in chat.
 
 ## The walkthrough, before and after
-**Invariant:** the growing deck's Before and After build pages, same pages: asked for · screens · behind the scenes · choices · checks · what is left. After the build, rows he approved, unchanged, fold shut (`approved_before`).
+**Invariant:** Before and After build show the same pages: asked for · screens · behind the scenes · choices · checks · what is left. After the build, rows he approved, unchanged, fold shut (`approved_before`).
 **Guard:** `test_build.py`, `test_rethink.py`, `test_after_repeats.py`.
 
 ## The checks menu
@@ -62,10 +62,10 @@ No contract. Depth: `scripts/ui-review/deck/AUTHORING.md`.
 **Guard:** `test_gate.py`.
 
 ## Records
-**Invariant:** `docs/**/*.answers.json` are tracked; older separate decks of a feature live in its `earlier-rounds/`. **Guard:** `test_grows.py`.
+**Invariant:** `docs/**/*.answers.json` are tracked; older decks live in `earlier-rounds/`. **Guard:** `test_grows.py`.
 
 ## The build stage
-**Invariant:** design → reviewer rounds in `docs/active/reviews/` (cap three) → tasks → build (`.claude/rules/performance.md`).
+**Invariant:** design → up to three reviews in `docs/active/reviews/` → tasks → build (`.claude/rules/performance.md`).
 
 ## Older work with a contract
 **Invariant:** a feature with a signed `<feature>.contract.json` finishes under it (`contract-check`, `close-out.sh`). Write no new contract.

@@ -1,0 +1,212 @@
+{
+ "deck": "agent-workflow",
+ "started": "2026-12-24T01:18:41.255Z",
+ "submitted": "2026-12-24T01:55:15Z",
+ "cur": 7,
+ "answers": {
+  "L-want": {
+   "ok": {
+    "find": true,
+    "manage": true,
+    "decks": true,
+    "cold": true,
+    "mine": true,
+    "less": true
+   },
+   "t": 1798075337902,
+   "v": "yes",
+   "seconds": 109,
+   "theme": "youcoded"
+  },
+  "C-start": {
+   "v": "skip",
+   "seconds": 109,
+   "theme": "youcoded",
+   "t": 1798075337902
+  },
+  "L-cause": {
+   "ok": {
+    "reach": true
+   },
+   "t": 1798075562591,
+   "v": "other",
+   "changes": {
+    "big": "yes this is generally true, but i want to clarify: i want to continue to be able to drop large features into and manage them from within a single session. like the solution to \"mesh session\" getting lost is not making me manage 10 subcomponent sessions, it's making the single parent/feature session better at managing its context and managing the feature buildouts. some features are just big, but i should conceptually be able to think of and work with them as a single \"feature\" in a single session, even if that session chooses to work on my vision across various subsystems or components."
+   },
+   "seconds": 113,
+   "theme": "youcoded"
+  },
+  "C-story": {
+   "v": "skip",
+   "seconds": 113,
+   "theme": "youcoded",
+   "t": 1798075562591
+  },
+  "Q-page": {
+   "v": "pick",
+   "pick": "page",
+   "t": 1798076421615,
+   "note": "thats fine. and to be clear, we need to ensure that outdated/superseded decisions never persist. maximum anti-rot is our goal here",
+   "seconds": 172,
+   "theme": "youcoded"
+  },
+  "Q-chat": {
+   "v": "pick",
+   "pick": "quote",
+   "t": 1798076421615,
+   "note": "doesnt even really need to show me. my words can be recorded if they're relevant, tho we should always keep track of *when* something was said so we can tell if a contradictory statement (i sometimes change my mind) supersedes an earlier one. and contradictions in my own intentions should be brought directly to my attention for reconciliation, and the whole chain (destin said X, then said Y, explained contradiction with X) is probably useful in itself. do with that what u will.",
+   "seconds": 172,
+   "theme": "youcoded"
+  },
+  "Q-settled": {
+   "v": "other",
+   "t": 1798076421615,
+   "note": "kinda confused here. what is this and how does it differ from today exactly?",
+   "seconds": 172,
+   "theme": "youcoded"
+  },
+  "Q-sibling": {
+   "v": "pick",
+   "pick": "apply",
+   "t": 1798076421615,
+   "seconds": 172,
+   "theme": "youcoded"
+  },
+  "C-page": {
+   "v": "skip",
+   "seconds": 172,
+   "theme": "youcoded",
+   "t": 1798076421615
+  },
+  "Q-cut": {
+   "v": "other",
+   "t": 1798076735581,
+   "note": "idk i think we should always start with like big-picture understanding. like if you look at earliest mesh decks and chat messages from earlier sessions, decks were vital to kinda gathering the big picture understanding of what my end-to-edn goal was, which is necessary to understand which subsystems and such we're actually designing/building. i think a single deck still largely makes the most sense here? but i'm open to seeing alternatives setups and ways of managing this big work",
+   "seconds": 105,
+   "theme": "youcoded"
+  },
+  "Q-big": {
+   "v": "other",
+   "t": 1798076735581,
+   "note": "confused. i think a kinda makes sense, but its hard for me to actually comprehend/visualize this given the limited detail. ",
+   "seconds": 105,
+   "theme": "youcoded"
+  },
+  "Q-merge": {
+   "v": "other",
+   "t": 1798076735581,
+   "note": "i think i'd need some elaboration here. like what does \"hidden\" mean? and what would the process look like for something like \"mesh\", which probably would have significant conflict with features it's replacing like the existing github sync? ",
+   "seconds": 105,
+   "theme": "youcoded"
+  },
+  "L-team": {
+   "ok": {
+    "t1": true,
+    "t2": true,
+    "t3": true,
+    "t4": true
+   },
+   "t": 1798077013302,
+   "v": "yes",
+   "seconds": 139,
+   "theme": "youcoded"
+  },
+  "Q-model": {
+   "v": "pick",
+   "pick": "seen",
+   "t": 1798077013302,
+   "note": "and also big-picture like backend/architechture/etc planning. opus should roughly lay out the seams, purposes, etc of code.",
+   "seconds": 139,
+   "theme": "youcoded"
+  },
+  "L-decks": {
+   "ok": {
+    "k1": true,
+    "k2": true,
+    "k3": true,
+    "k4": true
+   },
+   "t": 1798077171441,
+   "v": "yes",
+   "seconds": 79,
+   "theme": "youcoded"
+  },
+  "Q-reader": {
+   "v": "pick",
+   "pick": "advice",
+   "t": 1798077171441,
+   "note": "and the reader should have some sort of explicit \"you are an external tester who is not particularly familiar with ai, the app, etc) kinda instruction so it knows its not supposed to be like a senior dev or youcoded team member lmao. ",
+   "seconds": 79,
+   "theme": "youcoded"
+  },
+  "Q-stuck": {
+   "v": "other",
+   "t": 1798077215299,
+   "note": "the inbox session is still actively working, so you should coordniate with it rather than pull this out of it.",
+   "seconds": 44,
+   "theme": "youcoded"
+  },
+  "Q-first": {
+   "v": "pick",
+   "pick": "small",
+   "t": 1798077314389,
+   "note": "maybe new medium feature. i think \"moving a mesh chat\" is probably too small of a subcomponent to be something that i would want tothink of or consider as its own work? if that makes sense. idk, it should be part of the bigger mesh deck",
+   "seconds": 33,
+   "theme": "youcoded"
+  },
+  "Q-judge": {
+   "v": "picks",
+   "picks": [
+    "repeat",
+    "clear",
+    "days",
+    "match",
+    "feel"
+   ],
+   "t": 1798077314389,
+   "note": "and one-shot copy/ui/feature builds without my intervention or guidance come out cleaner and closer to mergeable",
+   "seconds": 33,
+   "theme": "youcoded"
+  },
+  "Q-free": {
+   "v": "wrote",
+   "seconds": 33,
+   "theme": "youcoded",
+   "t": 1798077314389,
+   "text": "idk. pretty good so far"
+  }
+ },
+ "built": {
+  "at": "2026-12-24T01:13:48Z",
+  "branch": "session/agent-workflow-redesign",
+  "commit": "e4ad58c890181abfcf2d3c61b2a4644a4d02e07e",
+  "spec_sha256": "db064610b050d49d4fbaafd0022ebaafb317333fa32544462d89f9e971033e0e",
+  "spec_dirty": true,
+  "ids": [
+   "C-start",
+   "L-want",
+   "C-story",
+   "L-cause",
+   "C-page",
+   "Q-page",
+   "Q-chat",
+   "Q-settled",
+   "Q-sibling",
+   "Q-cut",
+   "Q-big",
+   "Q-merge",
+   "L-team",
+   "Q-model",
+   "L-decks",
+   "Q-reader",
+   "Q-stuck",
+   "Q-first",
+   "Q-judge",
+   "Q-free"
+  ]
+ },
+ "pageNotes": {
+  "P-start": "this is kinda tangential but still related, i also want to kinda include in this at least a basic analysis of how i have reacted to and changed written copy and ui elements. copy and ui have CONSISTENTLY been the greatest weaknesses in new buildouts, and it feels like i keep re-hashing the same kinds of issues and making hte same kinds of modifications. this may overlap with our design guide rebuild somewhat, so you may or may not want to coordinate with that session or hand this part off? up to you.",
+  "P-cause": "i said this when i first started building the decks, but the entire point of using real screens and such for ui mockups in decks is that i wanted to be able to iterate on a single version of a screen, and then eventually basically copy-paste it exactly as is into the app. i dont want a separate \"mockup\" that then gets translated and re-built into the real app. i want a \"prototype\" that we refine until it *is* the built screen in the app. if that makes sense."
+ }
+}

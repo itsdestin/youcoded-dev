@@ -1,7 +1,7 @@
 {
   "_comment": [
     "WALKTHROUGH — the whole of one piece of work, end to end, as pages of LISTS he scrolls. Shown twice: before building (drawings, suggested checks) and after (screenshots, check results). Same pages both times, so the second read is quick.",
-    "A list row stands unless he opens its pencil and types. He can drag a rectangle on any picture. A list he leaves untouched is accepted when he moves to the next page — there is no button to press.",
+    "He ticks each row that is fine, or opens its pencil and types what should change. A row he does neither on is \"not looked at\": it is never approved, and the done gate fails on it. A list of checks stands as suggested unless he changes a status. He can comment on any picture.",
     "Pages, in this order (Destin, 2026-11-10): 1 What you asked for and what you got · 2 Every screen that changed · 3 Behind the scenes · 4 Choices I made · 5 Checks, ending with what is left for him to verify. Drop a page that would be empty; never add a sixth.",
     "The work is FINISHED when he has gone through this deck after the build and changed nothing. There is no separate sign-off deck."
   ],
@@ -118,7 +118,7 @@
       "intro": "Before the build: checks I suggest. After: what each one showed."
     },
     {
-      "_comment": "After the build every row carries `result` (pass / fail / unclear) and, where there is one, a picture as proof. Before the build, leave `result` off: the rows are the checks you SUGGEST, and he edits the list with the pencils. Never report a check you did not run.",
+      "_comment": "After the build every row carries `result` (pass / fail / unclear) and, where there is one, a picture as proof. Before the build every row carries `result` run or skip, with `more`: they are the checks you SUGGEST, and he switches them. Never report a check you did not run.",
       "id": "W-5",
       "words": true,
       "surface": "Chat search",

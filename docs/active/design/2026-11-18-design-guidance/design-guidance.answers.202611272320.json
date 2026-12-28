@@ -1,0 +1,65 @@
+{
+ "deck": "design-guidance",
+ "started": "2026-11-27T23:17:03.112Z",
+ "submitted": "2026-11-27T23:20:01Z",
+ "cur": 0,
+ "answers": {
+  "K-4": {
+   "v": "pick",
+   "pick": "facts-left",
+   "t": 1795821600376,
+   "marks": [
+    {
+     "pic": "option facts-left",
+     "x": 12.5,
+     "y": 21.8,
+     "w": 22.3,
+     "h": 10.5,
+     "text": "it not entirely clear to me what all of these are, or that they're all actually useful/helpful context when looking at this detail page. what are they for, how are they supposed to be used, and how can we make them clearer and more useful? which actually add value, and which should be removed?"
+    },
+    {
+     "pic": "option facts-left",
+     "x": 16.7,
+     "y": 46.6,
+     "w": 17.8,
+     "h": 35.3,
+     "text": "i also think, for all of our surfaces, the \"situations\" need to be clearer/more intuitive. there needs to be some mechanism (either a hover note or a new text box) that actually explains what a specific situation is, when a user would encounter it, how it differs from and is simlar to the others, etc."
+    }
+   ],
+   "seconds": 35,
+   "theme": "halftone-dimension"
+  }
+ },
+ "built": {
+  "at": "2026-11-27T23:15:41Z",
+  "branch": "session/150-design-guidance-rebuild",
+  "commit": "abcd586e66f77b4ddf1e9a3726b882381a4db546",
+  "spec_sha256": "238a2e9fb1569837ffbc58bd81cc930c588c60ff3f5dcd8153da241d94bacaad",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "Q-1",
+   "Q-2",
+   "L-1",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-9",
+   "U-9",
+   "K-1",
+   "K-2",
+   "K-3",
+   "K-4"
+  ]
+ }
+}

@@ -3,8 +3,8 @@
 Kept in its own file so the two features (Destin, review-deck rethink) read in one place.
 """
 
-SHOWS = ('today', 'proposed', 'built')
-SHOWS_NAMES = {'today': 'Today', 'proposed': 'Proposed', 'built': 'Built'}
+SHOWS = ('today', 'proposed', 'built', 'mistake')
+SHOWS_NAMES = {'today': 'Today', 'proposed': 'Proposed', 'built': 'Built', 'mistake': 'Mistake'}
 
 
 def fold_choices(spec):
@@ -27,7 +27,7 @@ def fold_choices(spec):
 def _check_shows(where, x, errors):
     v = x.get('shows')
     if v is not None and v not in SHOWS:
-        errors.append(f'{where}: shows is "today" (the app as it is), "proposed" (not built yet) or "built" (the finished screen)')
+        errors.append(f'{where}: shows is "today" (the app as it is), "proposed" (not built yet), "built" (the finished screen) or "mistake" (what must not be copied)')
 
 
 def label_errors(spec):
@@ -45,8 +45,8 @@ def label_errors(spec):
         things = [(sid, st)] + [(f'{sid}/{o.get("id")}', o) for o in st.get('options') or [] if isinstance(o, dict)]
         if st.get('pick_picture'):
             for o in st.get('options') or []:
-                if isinstance(o, dict) and not o.get('picture'):
-                    errors.append(f'{sid}/{o.get("id")}: a pick between pictures needs a picture on every variant ("picture": a file beside the spec)')
+                if isinstance(o, dict) and not o.get('picture') and not o.get('screens'):
+                    errors.append(f'{sid}/{o.get("id")}: a pick between pictures needs a picture on every variant ("picture": a file beside the spec, or "screens" for several)')
         for where, x in things:
             _check_shows(where, x, errors)
             if open_ and x.get('picture') and not x.get('shows'):

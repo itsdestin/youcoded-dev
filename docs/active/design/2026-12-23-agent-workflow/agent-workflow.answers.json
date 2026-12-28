@@ -1,0 +1,143 @@
+{
+ "deck": "agent-workflow",
+ "started": "2026-12-25T22:32:52.433Z",
+ "submitted": "2026-12-25T22:37:03Z",
+ "cur": 7,
+ "answers": {
+  "Q-look": {
+   "note": "eh this is like very slightly better but still pretty bad? was this with our new design guide and such pulled in or no?",
+   "t": 1798238081980,
+   "v": "other",
+   "seconds": 62,
+   "theme": "youcoded"
+  },
+  "Q-when": {
+   "v": "pick",
+   "pick": "first",
+   "t": 1798238101915,
+   "seconds": 10,
+   "theme": "youcoded"
+  },
+  "Q-saved": {
+   "v": "pick",
+   "pick": "now",
+   "t": 1798238101915,
+   "seconds": 10,
+   "theme": "youcoded"
+  },
+  "L-words": {
+   "ok": {
+    "chat": true,
+    "tech": true,
+    "old": true,
+    "cause": true
+   },
+   "t": 1798238118296,
+   "v": "yes",
+   "seconds": 16,
+   "theme": "youcoded"
+  },
+  "L-small": {
+   "ok": {
+    "folder": true,
+    "skills": true,
+    "menu": true,
+    "files": true,
+    "market": true,
+    "edit": true,
+    "theme": true
+   },
+   "t": 1798238201776,
+   "changes": {
+    "resume": "no i like this more as a question. ",
+    "skip": "i like the question for some of these toggles"
+   },
+   "v": "other",
+   "seconds": 83,
+   "theme": "youcoded"
+  },
+  "Q-oldchats": {
+   "v": "pick",
+   "pick": "helpers",
+   "t": 1798238222151,
+   "seconds": 20,
+   "theme": "youcoded"
+  }
+ },
+ "built": {
+  "at": "2026-12-25T14:27:42Z",
+  "branch": "session/agent-workflow-redesign",
+  "commit": "9e3f3c49f232d292b575405ace00bf49537d9fd8",
+  "spec_sha256": "f83004bf7e40ed2a00381f24a011545c77cb5b541e57d08880b11c5b3f94209b",
+  "spec_dirty": false,
+  "ids": [
+   "C-built",
+   "C-how",
+   "Q-look",
+   "Q-when",
+   "Q-saved",
+   "L-words",
+   "L-small",
+   "Q-oldchats",
+   "C-start",
+   "L-want",
+   "C-story",
+   "L-cause",
+   "C-page",
+   "Q-page",
+   "Q-chat",
+   "L-rot",
+   "Q-settled",
+   "Q-sibling",
+   "Q-cut",
+   "C-map",
+   "Q-big",
+   "L-proto",
+   "L-looks",
+   "C-words",
+   "C-screens",
+   "L-fix",
+   "Q-guide",
+   "L-team",
+   "Q-model",
+   "L-decks",
+   "Q-reader",
+   "Q-stuck",
+   "L-own",
+   "Q-first",
+   "Q-which",
+   "L-try",
+   "Q-judge",
+   "Q-free",
+   "Q-merge",
+   "C-clash",
+   "C-block",
+   "L-decide",
+   "L-rules",
+   "L-first",
+   "L-second",
+   "Q-studio",
+   "L-not"
+  ],
+  "pics": [
+   "f731f22f184f 403af792be30da24a405",
+   "b9eef7e9abff 816b5dea93ecd2201024",
+   "124ae20487ec 95f183d05b18dff624bb",
+   "81610578bbc7 8fec7b70ca42f75589f6",
+   "c071ac28524f fcb4a7c7c4ef98982601",
+   "92a17165b1cd d92802aeaa6a793f7a10",
+   "e548b369fa6b 5b2ef3e26082a374881a",
+   "0353b9162b7e 5e51ca28c13616ad5b53",
+   "69347eb4d232 87f931997ef6c2fb7aec",
+   "8d18cf6df8fd fcd46738fdfa14b16e7a",
+   "903775181b52 a0c6a36ff7bb815a8e17",
+   "02c50ebe2ed6 a55ac54155754b68312b",
+   "31498543ca94 dbd3b0967270af2a6073",
+   "87bd4a52900e aa22ec8846fcc085daad"
+  ]
+ },
+ "passed": [
+  "P-built",
+  "P-how"
+ ]
+}

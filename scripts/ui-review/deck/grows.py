@@ -52,9 +52,24 @@ def is_grows(spec):
     return spec.get('grows') is True
 
 
+def verb(a):
+    """How he answered: yes / no / pick / wrote ... A picture pasted into the typed-answer box is an answer, though a page may have saved it as `skip`."""
+    v = (a or {}).get('v') or 'skip'
+    return 'wrote' if v == 'skip' and _pasted(a, 'text') else v
+
+
+def _pasted(a, box):
+    return ((a or {}).get('attach') or {}).get(box) or []
+
+
 def real(a):
-    """A real answer: something chosen, not left or skipped."""
-    return bool(a) and bool(a.get('v')) and a.get('v') != 'skip'
+    """A real answer: something chosen, typed or pasted, not left or skipped."""
+    return verb(a) != 'skip'
+
+
+def pictured(x):
+    """One picture, several side by side, or the finished one beside the approved one."""
+    return bool(x.get('picture') or x.get('screens') or x.get('finished'))
 
 
 def answer_view(st, a):
@@ -64,13 +79,13 @@ def answer_view(st, a):
     rows = {c.get('id'): c.get('call', '') for c in st.get('calls') or [] if isinstance(c, dict)}
     opts = {o.get('id'): o.get('label', '') for o in st.get('options') or [] if isinstance(o, dict)}
     a = a or {}
-    v = a.get('v') or 'skip'
+    v = verb(a)
     if v == 'pick':
         answer = opts.get(a.get('pick')) or str(a.get('pick') or '')
     elif v == 'picks':
         answer = ', '.join(opts.get(p) or str(p) for p in a.get('picks') or [])
     elif v == 'wrote':
-        answer = ''
+        answer = 'You attached ' + ', '.join(f'a {"picture" if p.get("kind") == "image" else "file"} ({p.get("name")})' for p in _pasted(a, 'text')) if _pasted(a, 'text') else ''
     elif v == 'no' and st.get('none'):
         answer = 'None of these'   # a pick between pictures (deck/choices.py)
     elif st.get('calls') and v == 'yes':
@@ -109,7 +124,7 @@ def is_plain_acceptance(st, a):
     """True when his answer asked for nothing: a plain yes / a pick / a typed answer, with no note,
     no marks on a picture, no row changes and no row left unlooked. Anything else is a request the
     next round must say what became of."""
-    v = a.get('v')
+    v = verb(a)
     if v not in ('yes', 'pick', 'picks', 'wrote'):
         return False
     if (a.get('note') or '').strip() or a.get('marks') or a.get('changes') or a.get('edits') or a.get('asks'):
@@ -118,7 +133,7 @@ def is_plain_acceptance(st, a):
         return False
     # WHY a typed answer is never "nothing asked" (Destin approved 2026-12-13: "Written answers are tracked like notes"; the Dec 3 audit found
     # a session silently dropped his typed vision, "filterable and sortable"): what he typed must get a "resolved" or "reopened" line next round.
-    if v == 'wrote' and (a.get('text') or '').strip():
+    if v == 'wrote' and ((a.get('text') or '').strip() or _pasted(a, 'text')):
         return False
     if tickable(st) and unlooked_rows(st, a):
         return False
@@ -255,6 +270,27 @@ def new_ids(spec, info):
     return {sid for sid, i in info.items() if sid not in before and not i['answered'] and not _by_id(spec, sid).get('reopened')}
 
 
+def unseen_pages(spec, info):
+    """Ids of pages that ask nothing but hold facts he has not been shown: they stay in their place and are not counted as done."""
+    before = previous_ids(spec)
+    if before is None:
+        if earlier_rounds(spec):
+            return set()   # what he saw is not known
+        before = set()
+    out, on = set(), {}
+    for st in spec.get('steps') or []:
+        if is_page(st):
+            on = {'id': st.get('id'), 'steps': [], 'old': bool(st.get('imported_from'))}
+            continue
+        if not on:
+            continue
+        on['steps'].append(st)
+        asks = any(not s.get('context') and not info[s.get('id')]['answered'] for s in on['steps'])
+        fresh = any(s.get('context') and s.get('id') not in before for s in on['steps'])
+        (out.add if fresh and not asks and not on['old'] else out.discard)(on['id'])
+    return out
+
+
 def _by_id(spec, sid):
     return next((st for st in _steps(spec) if st.get('id') == sid), {})
 
@@ -312,7 +348,12 @@ def step_info(spec, **kw):
                 sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
                 old_st = (old_by_round.get(sha) or {}).get(sid) if sha else None
                 ans, notes = answer_view(old_st or st, a)
-                story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a})
+                story.append({'round': r['label'], 'answer': ans, 'notes': notes, '_a': a, '_n': r['n'], '_built': r.get('built')})
+            elif a or not story:
+                # Skippable as he saw it, never as the file says now: a box marked afterwards was a question he left open.
+                sha = (r.get('built') or {}).get('spec_sha256') if isinstance(r.get('built'), dict) else ''
+                if ((old_by_round.get(sha) or {}).get(sid) or {}).get('optional'):
+                    story.append({'round': r['label'], 'answer': 'Skipped', 'notes': [], '_a': {**(a or {}), 'v': 'skip'}, '_n': r['n'], '_built': r.get('built')})
         hand = st.get('answered')
         latest = story[-1] if story else None
         hand_story = []
@@ -338,7 +379,7 @@ def step_info(spec, **kw):
             if s_['_a'] is not None and tickable(st):
                 s_['ticked'] = sum(1 for v in row_states(st, s_['_a']).values() if v == 'ok')
                 s_['rows'] = len(st.get('calls') or [])
-        info['story'] = [{k: v for k, v in s_.items() if k != '_a'} for s_ in story]
+        info['story'] = [{k: v for k, v in s_.items() if not k.startswith('_')} for s_ in story]
         # WHY (Destin, round 11: the answered card must show "how my response differed"): for a tick-or-change list
         # the card says how many rows he ticked; his comments on rows are already in `notes`.
         if last and info['answered'] and last['_a'] is not None:
@@ -361,6 +402,7 @@ def step_info(spec, **kw):
             info['late'] = st['late'].strip()
         info['_latest'] = latest
         info['_last'] = last
+        info['_story'] = story
         out[sid] = info
     return out
 
@@ -387,8 +429,8 @@ def round_notes(rnd, step_ids):
     elif rnd.get('notesAttach'):
         out['general'] = pics
     for sid, a in rnd['answers'].items():
-        if isinstance(a, dict) and not real(a) and (a.get('note') or '').strip():
-            out[sid] = a['note'].strip()
+        if isinstance(a, dict) and not real(a) and ((a.get('note') or '').strip() or _pasted(a, 'note')):
+            out[sid] = (a.get('note') or '').strip() or pics
     return out
 
 
@@ -421,6 +463,14 @@ def handled_view(spec):
     return out
 
 
+SKIPPED = '{}: He skipped this. Remove the card and add it to `retired` with why.'
+
+
+def _skipped_box(st, rounds):
+    a = rounds[-1]['answers'].get(st.get('id')) if rounds else None
+    return st.get('answer') == 'words' and isinstance(a, dict) and not real(a)
+
+
 def problems(spec):
     """The refusals that keep a rebuild from silently losing something he said (plain sentences)."""
     errs = []
@@ -430,7 +480,7 @@ def problems(spec):
     rounds = earlier_rounds(spec)
     for st in _steps(spec):
         latest = info[st.get('id')]['_latest']
-        if not latest or isinstance(st.get('answered'), dict):
+        if not latest or not real(latest['_a']) or isinstance(st.get('answered'), dict):
             continue
         # WHY (Destin, 2026-11-18: "My follow-ups typically indicate a deck question was poorly formed or lacked context... The decks should be
         # largely self-contained"): an answer in the NEWEST round that asks something back or says he is confused is never answered in chat.
@@ -461,6 +511,9 @@ def problems(spec):
                 continue
             if page is not None and page.get('stage') in STAGES and STAGES.index(page['stage']) < STAGES.index(cur) \
                     and not st.get('context') and not info[st.get('id')]['answered']:
+                if _skipped_box(st, rounds):
+                    errs.append(SKIPPED.format(st.get('id')))
+                    continue
                 errs.append(f'{st.get("id")}: "{st.get("headline", st.get("id"))}" is still open but sits on the {STAGE_NAMES[page["stage"]]} page, '
                             f'an earlier stage than the deck is at ({STAGE_NAMES[cur]}); answer it first, or move it to a {STAGE_NAMES[cur]} page')
     # WHY (Destin, round 11: rows "frequently make references to earlier rounds, external content, etc, that i wouldn't know off the
@@ -480,7 +533,8 @@ def problems(spec):
         for c in st.get('calls') or []:
             if isinstance(c, dict):
                 cite(f'{st.get("id")}/{c.get("id")}', c.get('call'), 'the bold line')
-                cite(f'{st.get("id")}/{c.get("id")}', c.get('why'), 'the plain line')
+                for k in ('why', 'when', 'then'):
+                    cite(f'{st.get("id")}/{c.get("id")}', c.get(k), 'the plain line')
     # WHY (Destin, round 12: "this is a visual question, but lacks a visual reference"): something he would SEE is judged from a picture, never from words.
     # An open question or row flagged "visual": true must carry a `picture`.
     # WHY (round 12: "what we include in more should be… more similar to our existing context/pros/cons structure"): on an open list he can change, a row's
@@ -489,12 +543,12 @@ def problems(spec):
         if info[st.get('id')]['answered']:
             continue
         sid = st.get('id')
-        if st.get('visual') and not (st.get('picture') or (st.get('options') and all(o.get('picture') for o in st['options'] if isinstance(o, dict)))):
+        if st.get('visual') and not (pictured(st) or (st.get('options') and all(pictured(o) for o in st['options'] if isinstance(o, dict)))):
             errs.append(f'{sid}: "{st.get("headline", sid)}" is flagged visual but has no picture; a change he would see is judged from a picture, so add "picture" (a file beside the spec)')
         for c in st.get('calls') or []:
             if not isinstance(c, dict):
                 continue
-            if c.get('visual') and not c.get('picture'):
+            if c.get('visual') and not pictured(c):
                 errs.append(f'{sid}/{c.get("id")}: this row is flagged visual but has no picture; add "picture" (and "before" when it changed), or take "visual" off')
             m = c.get('more')
             if tickable(st) and m is not None and not (isinstance(m, dict) and any(m.get(k) for k in ('today', 'problem', 'change'))):
@@ -542,11 +596,11 @@ def problems(spec):
     errs.extend(stage_move_problems(spec, rounds, info))
     from . import reopen_diff   # here, not at the top: reopen_diff imports this module
     errs.extend(reopen_diff.unchanged_problems(spec))
-    return errs
+    return list(dict.fromkeys(errs))
 
 
 def _has_picture(st):
-    return bool(st.get('picture') or any(isinstance(o, dict) and o.get('picture') for o in (st.get('options') or []) + (st.get('variants') or [])))
+    return any(isinstance(x, dict) and (x.get('picture') or x.get('screens')) for x in [st] + (st.get('options') or []) + (st.get('variants') or []))
 
 
 def _asks_pick(st):
@@ -608,6 +662,9 @@ def stage_move_problems(spec, rounds, info):
         if stage != old['stage'] or st.get('context') or sid in retired or sid not in info:
             continue
         if not info[sid]['answered']:
+            if _skipped_box(st, rounds):
+                errs.append(SKIPPED.format(sid))
+                continue
             errs.append(f'{sid}: the deck moved from {STAGE_NAMES[old["stage"]]} to {STAGE_NAMES[cur]}, but "{st.get("headline", sid)}" was still open in '
                         f'{STAGE_NAMES[old["stage"]]}; a stage is finished before the deck moves on. Keep the deck at {STAGE_NAMES[old["stage"]]} until he answers it, '
                         f'or retire it with why')
@@ -884,7 +941,7 @@ def mark_approved_before(spec, base, stem):
             ss, sc = src
             if (sc.get('call') or '').strip() != c['call'].strip():
                 continue
-            if c.get('picture') and c.get('picture') != sc.get('picture'):
+            if c.get('picture') and c.get('picture') != sc.get('picture') or c.get('approved') or c.get('screens') != sc.get('screens'):
                 continue
             if c.get('state') in ('new', 'changed') or c.get('dropped'):
                 continue

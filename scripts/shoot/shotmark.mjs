@@ -14,10 +14,13 @@ import { crc32 } from 'node:zlib';
 export const SHOT_KEY = 'youcoded-shot';
 const SIG = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 
+/** PNG text is Latin-1: any other letter would be cut to one wrong byte, so it is written as \\uXXXX (Python's json does the same). */
+const ascii = (json) => json.replace(/[\u0080-\uffff]/g, (c) => '\\u' + c.charCodeAt(0).toString(16).padStart(4, '0'));
+
 /** Returns a copy of `png` carrying the label `info` (e.g. {by: 'shoot', screen, theme}). A non-PNG is returned as is. */
 export function markShot(png, info) {
   if (!Buffer.isBuffer(png) || png.length < 33 || !png.subarray(0, 8).equals(SIG)) return png;
-  const data = Buffer.concat([Buffer.from(SHOT_KEY, 'latin1'), Buffer.from([0]), Buffer.from(JSON.stringify(info), 'latin1')]);
+  const data = Buffer.concat([Buffer.from(SHOT_KEY, 'latin1'), Buffer.from([0]), Buffer.from(ascii(JSON.stringify(info)), 'latin1')]);
   const type = Buffer.from('tEXt', 'latin1');
   const len = Buffer.alloc(4); len.writeUInt32BE(data.length);
   const crc = Buffer.alloc(4); crc.writeUInt32BE(crc32(Buffer.concat([type, data])) >>> 0);

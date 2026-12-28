@@ -1,0 +1,40 @@
+diff --git a/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx b/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
+index f3c93a059..02f7dc704 100644
+--- a/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
++++ b/desktop/src/renderer/components/project-view/ProjectSwitcher.tsx
+@@ -24,8 +24,8 @@ interface ProjectSwitcherProps {
+ }
+ 
+ // Shared glyphs — see ./icons.tsx.
+-import { SearchIcon, PlusIcon, TrashIcon } from './icons';
+-import { Button, CloseButton, Pill, SectionLabel } from '../ui';
++import { PlusIcon, TrashIcon } from './icons';
++import { Button, CloseButton, Pill, SearchFilterPill, SectionLabel } from '../ui';
+ import { ScreenMark } from '../../shoot-mode';
+ import { prefersTouchInput } from '../../utils/touch-input';
+ import { Tooltip } from '../ui';
+@@ -113,17 +113,16 @@ export function ProjectSwitcher({
+         <ScreenMark name="projects/switcher" />
+         {/* The popups' tapered divider. */}
+         <div className="dialog-header p-2.5 flex items-center gap-2">
+-          <span className="text-fg-muted pl-1">
+-            <SearchIcon size={17} />
+-          </span>
+-          <input
+-            ref={inputRef}
+-            type="text"
++          {/* The model menu's search box. */}
++          <SearchFilterPill
++            inputRef={inputRef}
++            filterHeight
++            className="flex-1 min-w-0"
+             placeholder="Jump to project…"
++            inputAriaLabel="Jump to project…"
+             value={query}
+-            onChange={(e) => setQuery(e.target.value)}
++            onChange={setQuery}
+             onKeyDown={handleKeyDown}
+-            className="flex-1 bg-transparent outline-none text-base text-fg placeholder:text-fg-muted"
+           />
+           {/* The drawn ✕; Esc still closes. */}
+           <CloseButton label="Close project switcher" onClick={onClose} />

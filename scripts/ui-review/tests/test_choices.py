@@ -102,6 +102,7 @@ class Choices(unittest.TestCase):
                     'calls': [{'id': 'r1', 'call': 'Moved', 'why': 'Beside the box.', **kw}]}
         self.has(self.errors(row(picture='a.png')), 'has no "shows"')
         self.assertEqual(self.errors(row(picture='a.png', shows='built')), [])
+        self.assertEqual(self.errors(row(picture='a.png', shows='mistake')), [])
         self.assertEqual(self.errors(row(picture='a.png', before='b.png')), [])
 
     def test_an_answered_topics_old_picture_is_exempt(self):

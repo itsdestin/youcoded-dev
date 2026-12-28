@@ -1,0 +1,89 @@
+{
+ "deck": "design-guidance",
+ "started": "2026-12-01T22:31:48.550Z",
+ "submitted": "2026-12-01T22:34:27Z",
+ "cur": 1,
+ "answers": {
+  "K-5": {
+   "ok": {
+    "f-job": true,
+    "f-template": true,
+    "f-situations": true,
+    "f-work": true,
+    "f-kind": true,
+    "f-place": true,
+    "f-clicks": true,
+    "f-flags": true,
+    "f-first": true
+   },
+   "t": 1796164447803,
+   "v": "yes",
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "K-6": {
+   "marks": [
+    {
+     "pic": "option line-under",
+     "x": 16.7,
+     "y": 37.4,
+     "w": 14,
+     "h": 34.7,
+     "text": "i still don't love the names for each situation. these could be clearer/more inutitive. \"usual\" is just unnatural for example."
+    }
+   ],
+   "v": "other",
+   "t": 1796164447803,
+   "seconds": 20,
+   "theme": "devils-garden"
+  },
+  "R-1": {
+   "ok": {
+    "b-lookup": true,
+    "b-compare": true,
+    "b-skip-tools": true,
+    "b-chat-ui": true,
+    "b-safe-pages": true
+   },
+   "t": 1796164467075,
+   "v": "yes",
+   "seconds": 19,
+   "theme": "devils-garden"
+  }
+ },
+ "built": {
+  "at": "2026-11-30T21:00:01Z",
+  "branch": "session/150-design-guidance-rebuild",
+  "commit": "33cf975a84c8d1d22901915836f38966da10a283",
+  "spec_sha256": "e7ab5cbaceab2ddb99ffd21fa0e89f9b8030120403f05633486a05e32625a81d",
+  "spec_dirty": false,
+  "ids": [
+   "U-1",
+   "U-2",
+   "U-3",
+   "U-4",
+   "U-5",
+   "U-6",
+   "U-7",
+   "U-8",
+   "Q-1",
+   "Q-2",
+   "L-1",
+   "Q-3",
+   "Q-4",
+   "Q-5",
+   "Q-6",
+   "Q-7",
+   "Q-8",
+   "Q-9",
+   "U-9",
+   "K-1",
+   "K-2",
+   "K-3",
+   "K-4",
+   "K-5",
+   "K-6",
+   "R-1"
+  ]
+ }
+}

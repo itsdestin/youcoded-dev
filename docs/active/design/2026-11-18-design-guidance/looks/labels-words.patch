@@ -1,0 +1,338 @@
+diff --git a/desktop/src/renderer/components/SessionCardDetails.tsx b/desktop/src/renderer/components/SessionCardDetails.tsx
+index 770307367..94aa6ba38 100644
+--- a/desktop/src/renderer/components/SessionCardDetails.tsx
++++ b/desktop/src/renderer/components/SessionCardDetails.tsx
+@@ -38,7 +38,7 @@ export function SessionCardTags({ session: s, tagsById, className = '' }: {
+   if (!((s.tags && s.tags.length > 0) || s.note)) return null;
+   const tags = (s.tags ?? []).map((id) => tagsById.get(id)).filter((t): t is TagRecord => !!t);
+   return (
+-    <div className={`flex items-center gap-1 mt-0.5 flex-wrap ${className}`}>
++    <div className={`flex items-center gap-1 mt-0.5 mb-1 flex-wrap ${className}`}>
+       {/* Three or more: one stacked button that rolls out on hover. */}
+       {tags.length >= 3 ? <TagStack tags={tags} /> : tags.map((t) => <TagChip key={t.id} tag={t} />)}
+       {s.note && <Tooltip text={s.note}>
+diff --git a/desktop/src/renderer/components/SkillCard.tsx b/desktop/src/renderer/components/SkillCard.tsx
+index cfc7c47cb..06374959c 100644
+--- a/desktop/src/renderer/components/SkillCard.tsx
++++ b/desktop/src/renderer/components/SkillCard.tsx
+@@ -1,7 +1,7 @@
+ import React, { useRef } from 'react';
+ import type { SkillEntry } from '../../shared/types';
+ import FavoriteStar from './marketplace/FavoriteStar';
+-import { CARD_LEVEL_1 } from './ui';
++import { CARD_LEVEL_1, Chip, CHIP } from './ui';
+ import { Tooltip } from './ui';
+ import { isFirstPartyPluginName } from '../../shared/first-party-plugin';
+ 
+@@ -25,10 +25,6 @@ interface Props {
+   unavailable?: string;
+ }
+ 
+-// Every badge here is identity, not status, so none gets a status colour.
+-const IDENTITY_BADGE =
+-  'bg-accent/15 text-accent border border-accent/30';
+-
+ const typeLabels: Record<string, string> = {
+   prompt: 'Prompt',
+   plugin: 'Plugin',
+@@ -58,9 +54,9 @@ function PluginBadge({ name, onClick }: PluginBadgeProps) {
+       <button
+         type="button"
+         onClick={(e) => { e.stopPropagation(); onClick(); }}
+-        className={`text-4xs font-medium px-1 py-0.5 rounded-sm shrink-0 ${IDENTITY_BADGE} hover:bg-accent/25 transition-colors truncate max-w-[120px]`}
++        className={`${CHIP} hover:text-fg transition-colors max-w-full`}
+       >
+-        {name}
++        <span className="truncate leading-normal">{name}</span>
+       </button>
+     </Tooltip>
+   );
+@@ -72,9 +68,7 @@ function SourceTag({ skill }: { skill: SkillEntry }) {
+     ? 'YC'
+     : (typeLabels[skill.type] ?? 'Plugin');
+   return (
+-    <span className={`text-4xs font-medium px-1 py-0.5 rounded-sm shrink-0 ${IDENTITY_BADGE}`}>
+-      {label}
+-    </span>
++    <Chip>{label}</Chip>
+   );
+ }
+ 
+diff --git a/desktop/src/renderer/components/marketplace/FactChips.tsx b/desktop/src/renderer/components/marketplace/FactChips.tsx
+index 5b13b290d..7f8b15030 100644
+--- a/desktop/src/renderer/components/marketplace/FactChips.tsx
++++ b/desktop/src/renderer/components/marketplace/FactChips.tsx
+@@ -1,6 +1,6 @@
+ // The fact-chip row shared by detail pages and the Marketplace / library cards.
+ import React from 'react';
+-import { Chip } from '../ui';
++import { Chip, FACT_ROW } from '../ui';
+ import { MIN_VOTES_FOR_PCT, ThumbIcon, thumbsSummary } from './FeedbackSection';
+ import './DetailPage.css';
+ 
+@@ -11,7 +11,7 @@ export function ChipRow({ children }: { children: React.ReactNode }) {
+     // py-1/-my-1: a scroller clips vertically too, cutting borders at 1.5× scale. shrink-0 so chips
+     // never squeeze. Pinned by tests/marketplace-detail-shell.test.ts.
+     <div data-detail-chips
+-      className="scroll-mask-x scroll-mask--chips flex-1 min-w-0 flex items-center gap-1.5 flex-nowrap overflow-x-auto py-1 -my-1 [&>*]:shrink-0">
++      className={`scroll-mask-x scroll-mask--chips flex-1 min-w-0 flex items-center ${FACT_ROW} flex-nowrap overflow-x-auto py-1 -my-1 [&>*]:shrink-0`}>
+       {children}
+     </div>
+   );
+diff --git a/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx b/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
+index faa902651..2f40efdbc 100644
+--- a/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
++++ b/desktop/src/renderer/components/marketplace/MarketplaceCard.tsx
+@@ -12,7 +12,8 @@ import UpdateButton from "./UpdateButton";
+ import { ScanBadge, AuthorBadge } from "./TrustBadges";
+ import { capabilityLine } from "./CapabilityList";
+ import { ChipRow, CountChip, ThumbsChip } from "./FactChips";
+-import { Button, Callout, Chip, Pill } from "../ui";
++import { Button, Callout, Chip, CHIP, Pill } from "../ui";
++import type { PillTone } from "../ui/Pill";
+ import { THEME_PREVIEW_FRAME } from "../appearance/ThemeCard";
+ import { CATALOG_TYPE_LABEL, isInstallableSource } from "../../../shared/catalog-types";
+ import { Tooltip } from '../ui';
+@@ -46,14 +47,8 @@ interface Props {
+ }
+ 
+ // Status colours are hardcoded on purpose: green/amber/red mean the same in every theme.
+-const STATUS_TONE_CLASS: Record<'ok' | 'warn' | 'err' | 'neutral' | 'locked', string> = {
+-  // Tint and outline carry the state; the words stay the text colour.
+-  ok: 'bg-green-500/15 text-fg-2 border border-green-500/30',
+-  warn: 'bg-amber-500/15 text-fg-2 border border-amber-500/30',
+-  err: 'bg-red-500/15 text-fg-2 border border-red-500/30',
+-  neutral: 'bg-inset text-fg-2 border border-edge',
+-  // "Not for this platform": theme tokens, and distinct from `neutral`.
+-  locked: 'bg-inset/50 text-fg-dim border border-edge',
++const STATUS_TONE: Record<'ok' | 'warn' | 'err' | 'neutral' | 'locked', PillTone> = {
++  ok: 'ok', warn: 'warning', err: 'danger', neutral: 'neutral', locked: 'neutral',
+ };
+ 
+ function componentSummary(c: SkillComponents | null | undefined): string | null {
+@@ -138,6 +133,13 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+     <>
+       {catalog && <ScanBadge scan={catalog.scan} responsiveLabel />}
+       {author && <AuthorBadge author={author} />}
++      {pluginBadge && (
++        <Tooltip text={`Open ${pluginBadge.name}`}>
++          <button type="button" onClick={(e) => { e.stopPropagation(); pluginBadge.onClick(); }} className={`${CHIP} hover:text-fg transition-colors`}>
++            {pluginBadge.name}
++          </button>
++        </Tooltip>
++      )}
+       {typeLabel && <Chip>{typeLabel}</Chip>}
+       {peekChip && <Chip>{peekChip}</Chip>}
+       {pluginStats && <ThumbsChip up={pluginStats.thumbs_up} down={pluginStats.thumbs_down} />}
+@@ -145,7 +147,7 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+       {likes > 0 && <CountChip n={likes} word="like" />}
+     </>
+   );
+-  const hasFactChips = !!(catalog || author || typeLabel || peekChip || pluginStats || installs > 0 || likes > 0);
++  const hasFactChips = !!(catalog || author || pluginBadge || typeLabel || peekChip || pluginStats || installs > 0 || likes > 0);
+ 
+   const title = item.kind === "skill" ? item.entry.displayName : item.entry.name;
+   // The notice sits inside the card. Its click must not also open details.
+@@ -199,7 +201,7 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+         : isInstalling
+           ? { text: 'Installing…', tone: 'neutral' }
+           : isInstalled
+-            ? { text: 'Installed', tone: 'neutral' }
++            ? { text: 'Installed', tone: 'ok' }
+             : null;
+ 
+     return (
+@@ -231,11 +233,9 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+         <div className="flex-1 min-w-0 flex flex-col gap-1">
+           <div className="flex items-center gap-2 min-w-0">
+             <h3 className="font-medium text-fg truncate">{title}</h3>
+-            {turnedOff && <Pill tone="danger">Turned off</Pill>}
++            {turnedOff && <Pill tone="danger" className="ml-auto">Turned off</Pill>}
+             {!turnedOff && !showUpdateAction && compactStatus && (
+-              <span className={`shrink-0 text-3xs px-2 py-0.5 rounded-full ${STATUS_TONE_CLASS[compactStatus.tone]}`}>
+-                {compactStatus.text}
+-              </span>
++              <Pill tone={STATUS_TONE[compactStatus.tone]} className="ml-auto">{compactStatus.text}</Pill>
+             )}
+           </div>
+           {hasFactChips && <ChipRow>{factChips}</ChipRow>}
+@@ -245,7 +245,7 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+ 
+         {/* Inline install button (skills only) for one-tap install on touch; stopPropagation keeps
+             the card from opening. */}
+-        <div className="shrink-0 flex flex-col items-end gap-1.5">
++        <div className="shrink-0 flex flex-col items-end gap-1.5 empty:hidden">
+           {showUpdateAction && <UpdateButton id={updateId} kind={kind} />}
+           {!suppressCorner && !notInstallable && kind === 'skill' && !isInstalled && !isInstalling && (
+             <Tooltip text="Install">
+@@ -346,23 +346,11 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+         {turnedOff ? (
+           <Pill tone="danger" className="relative z-10">Turned off</Pill>
+         ) : statusBadge ? (
+-          <span
+-            className={`relative z-10 text-3xs shrink-0 px-2 py-0.5 rounded-full ${STATUS_TONE_CLASS[statusBadge.tone]}`}
+-          >
+-            {statusBadge.text}
+-          </span>
++          <Pill tone={STATUS_TONE[statusBadge.tone]} className="relative z-10">{statusBadge.text}</Pill>
+         ) : showUpdateAction ? (
+           <UpdateButton id={updateId} kind={kind} />
+         ) : (isInstalling || isInstalled) && (
+-          <span
+-            className={`relative z-10 text-3xs shrink-0 px-2 py-0.5 rounded-full ${
+-              isInstalling
+-                ? 'text-accent border border-accent/50 bg-accent/10 animate-pulse'
+-                : STATUS_TONE_CLASS.neutral
+-            }`}
+-          >
+-            {isInstalling ? 'Installing…' : 'Installed'}
+-          </span>
++          <Pill tone={isInstalling ? 'info' : 'ok'} className="relative z-10">{isInstalling ? 'Installing…' : 'Installed'}</Pill>
+         )}
+         {corner}
+         </div>
+@@ -370,17 +358,6 @@ function MarketplaceCard({ item, onOpen, installed, updateAvailable, iconUrl, su
+       {hasFactChips && <div className="flex min-w-0"><ChipRow>{factChips}</ChipRow></div>}
+       {/* Two lines reserved so cards in a row keep the same shape. */}
+       <p className="text-xs text-fg-2 line-clamp-2 min-h-[2rem]">{blurb}</p>
+-      {pluginBadge && (
+-        <Tooltip text={`Open ${pluginBadge.name}`}>
+-          <button
+-            type="button"
+-            onClick={(e) => { e.stopPropagation(); pluginBadge.onClick(); }}
+-            className="self-start text-3xs font-medium px-2 py-0.5 rounded-full shrink-0 bg-accent/10 text-accent border border-accent/30 hover:bg-accent/20 transition-colors truncate max-w-full"
+-          >
+-            {pluginBadge.name}
+-          </button>
+-        </Tooltip>
+-      )}
+       {/* Only the risky capabilities, as words; full sentences are on the detail page. */}
+       {capLine && <Tooltip text={capLine}>
+         <p className="mt-auto hidden sm:block text-2xs text-fg-dim truncate">{capLine}</p>
+diff --git a/desktop/src/renderer/components/marketplace/TrustBadges.tsx b/desktop/src/renderer/components/marketplace/TrustBadges.tsx
+index 76f26aaa3..9a0dbdf1e 100644
+--- a/desktop/src/renderer/components/marketplace/TrustBadges.tsx
++++ b/desktop/src/renderer/components/marketplace/TrustBadges.tsx
+@@ -93,7 +93,7 @@ export function AuthorBadge({ author, size = 'sm' }: { author: string; size?: 's
+             <path d="M4 21a8 8 0 0 1 16 0" />
+           </svg>
+         </span>
+-        <span className="truncate min-w-0">{author}</span>
++        <span className="truncate leading-normal min-w-0">{author}</span>
+       </span>
+     </Tooltip>
+   );
+diff --git a/desktop/src/renderer/components/project-view/tabs/ContextTab.tsx b/desktop/src/renderer/components/project-view/tabs/ContextTab.tsx
+index cc401cd43..68b00ef8c 100644
+--- a/desktop/src/renderer/components/project-view/tabs/ContextTab.tsx
++++ b/desktop/src/renderer/components/project-view/tabs/ContextTab.tsx
+@@ -10,7 +10,7 @@ import type {
+ import { ContextIntroBanner } from '../ContextIntroBanner';
+ // Shared with ContextEditorOverlay.
+ import { timingLabel } from '../context-labels';
+-import { CARD_LEVEL_1, ErrorState } from '../../ui';
++import { CARD_LEVEL_1, Chip, ErrorState } from '../../ui';
+ import { TabHeading } from '../TabHeading';
+ import { useScrollFade } from '../../../hooks/useScrollFade';
+ 
+@@ -157,12 +157,10 @@ export function ContextTab({ groups, onEditFile, onOpenInfo, loadError, onRetry
+                         <FileGlyph scope={group.scope} size={17} />
+                       </span>
+                       <span className="min-w-0 flex-1">
+-                        <span className="flex items-center gap-2">
+-                          <span className="text-sm font-medium font-mono text-fg truncate">{f.label}</span>
++                        <span className="flex items-center gap-2 min-w-0">
++                          <span className="text-sm font-medium font-mono text-fg whitespace-nowrap">{f.label}</span>
+                           {/* Plain-text load badge. */}
+-                          <span className="inline-flex items-center text-3xs text-fg-dim bg-well border border-edge-dim rounded-full px-2 py-0.5 shrink-0">
+-                            {timingLabel(f)}
+-                          </span>
++                          <Chip className="min-w-0 shrink"><span className="truncate leading-normal">{timingLabel(f)}</span></Chip>
+                         </span>
+                         {f.description ? (
+                           <span className="block text-xs text-fg-2 truncate mt-0.5">{f.description}</span>
+diff --git a/desktop/src/renderer/components/tags/TagChip.tsx b/desktop/src/renderer/components/tags/TagChip.tsx
+index 85d06094f..9e9369ef6 100644
+--- a/desktop/src/renderer/components/tags/TagChip.tsx
++++ b/desktop/src/renderer/components/tags/TagChip.tsx
+@@ -54,13 +54,13 @@ export function TagChip({ tag, onRemove, onAdd, dim = false, archivedLook = fals
+ 
+   if (archivedLook) {
+     return (
+-      <span className={`shrink-0 inline-flex items-center gap-1 pl-1 ${action ? 'pr-1' : 'pr-1.5'} h-3.75 rounded-full border border-edge-dim bg-inset text-4xs leading-none text-fg-muted opacity-70 ${className}`}>
++      <span className={`shrink-0 inline-flex items-center gap-1 pl-1 ${action ? 'pr-1' : 'pr-1.5'} h-5 rounded-full border border-edge-dim bg-inset text-2xs leading-none text-fg-muted opacity-70 ${className}`}>
+         <TagWord label={tag.label} size={12} iconClass="text-fg-faint" />{action}
+       </span>
+     );
+   }
+   return (
+-    <span className={`shrink-0 inline-flex items-center gap-1 pl-1 ${action ? 'pr-1' : 'pr-1.5'} h-3.75 rounded-full border text-4xs leading-none ${dim ? 'text-fg-muted border-dashed' : 'text-fg-2'} ${className}`}
++    <span className={`shrink-0 inline-flex items-center gap-1 pl-1 ${action ? 'pr-1' : 'pr-1.5'} h-5 rounded-full border text-2xs leading-none ${dim ? 'text-fg-muted border-dashed' : 'text-fg-2'} ${className}`}
+       style={{ backgroundColor: dim ? 'transparent' : `color-mix(in srgb, ${c} 15%, transparent)`, borderColor: `color-mix(in srgb, ${c} ${dim ? 40 : 30}%, transparent)` }}>
+       <TagWord label={tag.label} size={12} iconStyle={{ color: c }} />{action}
+     </span>
+@@ -111,7 +111,7 @@ export function TagStack({ tags }: { tags: Pick<TagRecord, 'label' | 'color'>[]
+           {tags.map((t, i) => <TagChip key={i} tag={t} />)}
+         </span>
+       ) : (
+-        <span className="inline-flex items-center px-1 py-0.25 rounded-full border border-edge-dim bg-inset">
++        <span className="inline-flex items-center px-1 h-5 rounded-full border border-edge-dim bg-inset">
+           <TagIconStack tags={tags} />
+         </span>
+       )}
+diff --git a/desktop/src/renderer/components/ui/Chip.tsx b/desktop/src/renderer/components/ui/Chip.tsx
+index 1f82c2599..47ba6d83b 100644
+--- a/desktop/src/renderer/components/ui/Chip.tsx
++++ b/desktop/src/renderer/components/ui/Chip.tsx
+@@ -5,7 +5,15 @@ import { Tooltip } from './Tooltip';
+  * The fact chip: one short fact in a row of them, all one size. Not Badge (compact record chip)
+  * nor Pill (a round tinted status).
+  */
+-export const CHIP = 'inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-2xs text-fg-2 bg-inset border border-edge-dim whitespace-nowrap';
++const LOOK = 'words' as 'square' | 'round' | 'words';
++const SHAPE = {
++  square: 'h-5 gap-1 rounded-sm px-1.5 text-fg-2 bg-inset border border-edge-dim',
++  round: 'h-5 gap-1 rounded-full px-2 text-fg-2 bg-inset border border-edge-dim',
++  words: 'h-4 gap-1 text-fg-muted',
++}[LOOK];
++/** The gap between facts in a row: words need a dot between them. */
++export const FACT_ROW = LOOK === 'words' ? "gap-1.5 [&>*+*]:before:content-['·'] [&>*+*]:before:mr-0.5" : 'gap-1.5';
++export const CHIP = `inline-flex items-center text-2xs leading-none whitespace-nowrap ${SHAPE}`;
+ 
+ export function Chip({ children, className = '', title, ...rest }: { children: ReactNode; className?: string } & Omit<HTMLAttributes<HTMLSpanElement>, 'className' | 'children'> & Record<`data-${string}`, unknown>) {
+   const chip = <span className={`${CHIP} ${className}`.trim()} data-chip {...rest}>{children}</span>;
+diff --git a/desktop/src/renderer/components/ui/Pill.tsx b/desktop/src/renderer/components/ui/Pill.tsx
+index 9710626f5..811e95add 100644
+--- a/desktop/src/renderer/components/ui/Pill.tsx
++++ b/desktop/src/renderer/components/ui/Pill.tsx
+@@ -27,7 +27,7 @@ const DOT: Record<PillTone, string> = {
+ export function Pill({ tone = 'neutral', dot = false, children, className = '' }: { tone?: PillTone; dot?: boolean; children: ReactNode; className?: string }) {
+   return (
+     <span
+-      className={`inline-flex items-center shrink-0 rounded-full border ${dot ? 'gap-1 pl-1.5 pr-2' : 'px-2'} py-px text-3xs leading-tight text-fg-2 whitespace-nowrap ${TONE[tone]} ${className}`.trim()}
++      className={`inline-flex items-center shrink-0 rounded-full border ${dot ? 'gap-1 pl-1.5 pr-2' : 'px-2'} h-5 text-2xs leading-none text-fg-2 whitespace-nowrap ${TONE[tone]} ${className}`.trim()}
+     >
+       {dot && <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full shrink-0 ${DOT[tone]}`} />}
+       {children}
+@@ -47,7 +47,7 @@ export function PillButton({ tone = 'neutral', dot = false, open, onClick, child
+       aria-haspopup="menu"
+       aria-expanded={open}
+       aria-label={ariaLabel}
+-      className={`inline-flex items-center shrink-0 gap-1 rounded-full border ${dot ? 'pl-1.5' : 'pl-2'} pr-1.5 py-px text-3xs leading-tight text-fg-2 whitespace-nowrap transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${TONE[tone]} ${className}`.trim()}
++      className={`inline-flex items-center shrink-0 gap-1 rounded-full border ${dot ? 'pl-1.5' : 'pl-2'} pr-1.5 h-5 text-2xs leading-none text-fg-2 whitespace-nowrap transition-colors hover:text-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent ${TONE[tone]} ${className}`.trim()}
+     >
+       {dot && <span aria-hidden="true" className={`w-1.5 h-1.5 rounded-full shrink-0 ${DOT[tone]}`} />}
+       {children}
+diff --git a/desktop/src/renderer/components/ui/index.ts b/desktop/src/renderer/components/ui/index.ts
+index 9102730ff..6cacfff99 100644
+--- a/desktop/src/renderer/components/ui/index.ts
++++ b/desktop/src/renderer/components/ui/index.ts
+@@ -7,7 +7,7 @@ export { Button, buttonClasses, FOCUS_RING } from './Button';
+ 
+ export { Badge } from './Badge';
+ 
+-export { Chip, CHIP } from './Chip';
++export { Chip, CHIP, FACT_ROW } from './Chip';
+ 
+ export { CloseButton } from './CloseButton';
+ 

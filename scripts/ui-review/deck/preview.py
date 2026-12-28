@@ -43,13 +43,14 @@ def page_count(spec):
     if p is not None and spec.get('grows'):
         # WHY (round 19 preview took ~20 copies of the last page): a growing deck shows only the current stage's pages, and page.js (foldDone)
         # folds two or more pages with nothing open into one "Answered earlier" page, so count what the page actually shows.
-        from .grows import STAGES, step_data
+        from .grows import STAGES, step_data, step_info, unseen_pages
+        unseen = unseen_pages(spec, step_info(spec))
         gd = step_data(spec)
         cur = spec.get('stage')
         def record(pg):
             return pg.get('stage') in STAGES and cur in STAGES and STAGES.index(pg['stage']) < STAGES.index(cur)
         def needs(pg):
-            return any(not st.get('context') and not (gd.get(st.get('id')) or {}).get('answered') for st in pg['steps'])
+            return pg.get('id') in unseen or any(not st.get('context') and not (gd.get(st.get('id')) or {}).get('answered') for st in pg['steps'])
         live = [pg for pg in p if not record(pg)]
         done = sum(1 for pg in live if not needs(pg))
         return len(live) - done + (1 if done >= 2 else done)
@@ -103,7 +104,7 @@ def preview(spec, sizes=None, themes=None, out=None, log=print):
                     os.remove(os.path.join(out, f))
     os.makedirs(out, exist_ok=True)
 
-    srv, url = make_server(spec, 0, lambda state: None)
+    srv, url = make_server(spec, 0, lambda state: None, read_only=True)
     # A daemon thread, not serve(): serve() blocks until a submit and takes the deck's lock,
     # which would then refuse the real `serve` that follows this preview.
     threading.Thread(target=srv.serve_forever, daemon=True).start()

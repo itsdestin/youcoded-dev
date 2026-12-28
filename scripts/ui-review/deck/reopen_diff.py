@@ -16,7 +16,7 @@ import json
 import os
 
 from .gate import as_he_saw_it
-from .grows import _steps, earlier_rounds, real
+from .grows import _steps, earlier_rounds, is_plain_acceptance, real
 from .spec import is_calls, is_choice, is_decide, row_of_pic, row_states, tickable
 
 
@@ -52,6 +52,10 @@ def _row_said(old_st, old_a, cid):
     return ' / '.join(said)
 
 
+def _line(c):
+    return c.get('why') or f'{c.get("when")}: {c.get("then")}'
+
+
 def _list_diff(st, old_st, old_a):
     old_rows = {c.get('id'): c for c in old_st.get('calls') or [] if isinstance(c, dict)}
     states = row_states(old_st, old_a) if tickable(old_st) else {}
@@ -64,8 +68,8 @@ def _list_diff(st, old_st, old_a):
             n_new += 1
             continue
         call_changed = o.get('call') != c.get('call')
-        why_changed = o.get('why') != c.get('why')
-        pic_changed = o.get('picture') != c.get('picture') or o.get('before') != c.get('before')
+        why_changed = _line(o) != _line(c)
+        pic_changed = not _same(o, c, ('picture', 'before', 'screens', 'finished'))
         more_changed = not _same(o, c, ('more',))
         decided_changed = o.get('decided') != c.get('decided')
         said = _row_said(old_st, old_a, cid)
@@ -82,7 +86,7 @@ def _list_diff(st, old_st, old_a):
             if call_changed:
                 row['before'] = _clip(o.get('call'))
             elif why_changed:
-                row['before'] = _clip(o.get('why'))
+                row['before'] = _clip(_line(o))
             n_changed += 1
         else:
             # Unchanged: what he settled stays settled (a tick carries; a comment on an unchanged row is shown, not carried).
@@ -184,11 +188,26 @@ def compute(spec):
 
 
 # Fields that only record a topic's story; changing them changes nothing he would read on the card.
-_BOOKKEEPING = {'reopened', 'resolved', 'past', 'reframed', 'answered', 'trail', 'checked', 'grow', 'late'}
+_BOOKKEEPING = {'reopened', 'resolved', 'past', 'reframed', 'answered', 'trail', 'checked', 'grow', 'late', 'part'}
 
 
 def _card(st):
     return json.dumps({k: v for k, v in st.items() if k not in _BOOKKEEPING and not k.startswith('_')}, sort_keys=True)
+
+
+def accepted(spec):
+    """Ids of topics still marked `reopened` that he has since accepted, exactly as they stand here, in the newest round."""
+    out, rounds = [], earlier_rounds(spec)
+    built = rounds[-1].get('built') if rounds else None
+    if not isinstance(built, dict) or not built.get('spec_sha256') or not any(st.get('reopened') for st in _steps(spec)):
+        return out
+    old = as_he_saw_it(os.path.join(spec.get('_base') or '.', (spec.get('_stem') or '') + '.json'), built)[0]
+    was = {s.get('id'): s for s in _steps(old)} if isinstance(old, dict) else {}
+    for st in _steps(spec):
+        o, a = was.get(st.get('id')), rounds[-1]['answers'].get(st.get('id'))
+        if st.get('reopened') and o and o.get('reopened') == st['reopened'] and _card(o) == _card(st) and (is_plain_acceptance(o, a) if real(a) else o.get('optional')):
+            out.append(st['id'])
+    return out
 
 
 def unchanged_problems(spec):

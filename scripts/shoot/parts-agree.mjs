@@ -52,7 +52,7 @@ export const MEASURE_PARTS = `(() => {
     const clips = cs.overflowX !== 'visible' || cs.overflowY !== 'visible';
     const top = r.top + row.clientTop; const bottom = top + row.clientHeight;
     const children = [...row.children].filter(seen).map((c) => { const b = c.getBoundingClientRect(); return { label: label(c), top: b.top, bottom: b.bottom, height: b.height }; });
-    if (children.length) rows.push({ row: name(row), clips, clip: { top, bottom }, children });
+    if (children.length) rows.push({ row: name(row), clips, clip: { top, bottom }, children, at: [r.left, r.top, r.width, r.height] });
   }
   // Centres: rows marked data-centres-agree (see CENTRES_SELECTOR).
   const ownText = (el) => [...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
@@ -70,15 +70,19 @@ export const MEASURE_PARTS = `(() => {
         parts.push({ label: label(n), top: b.top, bottom: b.bottom, height: b.height });
       }
     }
-    if (parts.length > 1) rows.push({ row: row.getAttribute('data-centres-agree') || 'row', centres: true, children: parts });
+    const r = row.getBoundingClientRect();
+    if (parts.length > 1) rows.push({ row: row.getAttribute('data-centres-agree') || 'row', centres: true, children: parts, at: [r.left, r.top, r.width, r.height] });
   }
   return rows;
 })()`;
 
 /** The rules, on measured rows. Returns one plain sentence per problem. */
-export function partsFindings(rows, { heightSlack = 1, clipRoom = 0.5, centreSlack = 1 } = {}) {
+export const partsFindings = (rows, slack) => partsProblems(rows, slack).map((p) => p.say);
+
+/** The same with the row's box, in CSS pixels: [{say, at}]. */
+export function partsProblems(rows, { heightSlack = 1, clipRoom = 0.5, centreSlack = 1 } = {}) {
   const out = [];
-  for (const { row, clips, clip, children, centres } of rows) {
+  for (const { row, clips, clip, children, centres, at } of rows) {
     if (centres) {
       const first = children[0];
       const line = children.filter((c) => c.top < first.bottom && c.bottom > first.top);   // same line as the first
@@ -86,7 +90,7 @@ export function partsFindings(rows, { heightSlack = 1, clipRoom = 0.5, centreSla
       const lo = Math.min(...mids), hi = Math.max(...mids);
       if (line.length > 1 && hi - lo > centreSlack) {
         const a = line[mids.indexOf(lo)], b = line[mids.indexOf(hi)];
-        out.push(`${row}: parts are not on one centre line — "${a.label}" is centred ${round(hi - lo)}px higher than "${b.label}"`);
+        out.push({ say: `${row}: parts are not on one centre line — "${a.label}" is centred ${round(hi - lo)}px higher than "${b.label}"`, at });
       }
       continue;
     }
@@ -95,13 +99,13 @@ export function partsFindings(rows, { heightSlack = 1, clipRoom = 0.5, centreSla
       const min = Math.min(...hs), max = Math.max(...hs);
       if (max - min > heightSlack) {
         const lo = children[hs.indexOf(min)], hi = children[hs.indexOf(max)];
-        out.push(`${row}: parts differ in height — "${lo.label}" ${round(min)}px, "${hi.label}" ${round(max)}px`);
+        out.push({ say: `${row}: parts differ in height — "${lo.label}" ${round(min)}px, "${hi.label}" ${round(max)}px`, at });
       }
     }
     if (clips) {
       for (const c of children) {
         if (c.top < clip.top + clipRoom || c.bottom > clip.bottom - clipRoom) {
-          out.push(`${row}: "${c.label}" touches or leaves the row's clip edge (it would be cut at 1.5×)`);
+          out.push({ say: `${row}: "${c.label}" touches or leaves the row's clip edge (it would be cut at 1.5×)`, at });
           break;   // one line per row: the cause is the row, not each child
         }
       }
