@@ -19,6 +19,7 @@ Blocked: the phone part is in an unmerged Android test branch (session/android-u
 
 Chats
 - 2026-12-28 session/57-my-youcoded: chat started
+- 2026-12-28 session/57-my-youcoded: chat started
 - 2026-11-08 session/android-ux-test: Phone stopgap (card #213, youcoded 47d32af06): the phone no longer offers its app-private Home as a project, shows the No folder row, and opens a new session with no folder there. Destin 2026-11-08: fold the phone into this card's rethink of presets and no-folder sessions.
 
 From the old roadmap (native-harness › sessions, status needs-verify, seen on all, last checked 2026-09-19)
