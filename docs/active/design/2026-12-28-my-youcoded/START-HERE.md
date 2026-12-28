@@ -41,4 +41,4 @@ Sources: Mesh `mesh-sync.simplify.answers.202612271054.json` (branch `session/64
 The "How context works" popup, per-project skills (#75), environments, the wider Projects page. The polish chat ("1.3.4–1.3.6 active session triage") owns those and is changing `NewSessionForm.tsx`, `BuddyNewSessionForm.tsx`, `SessionStrip.tsx`, `environments.tsx`, `AddProjectModal.tsx`, `ProjectView.tsx`, `FilesTab.tsx` and `first-run/*`. Tell it before editing them. The built-in environment is already named "Assistant": avoid a name clash.
 
 ## The app branch
-It starts from the polish branch, which is held off GitHub on purpose. **Never push `youcoded` on this branch.** Back it up as a git bundle on the desktop PC, as the polish chat does. This workspace branch is pushed as usual, so keep unfixed weaknesses out of it.
+It starts from the polish branch, which stays local for now. **Never push `youcoded` on this branch.** Back it up as a git bundle on the desktop PC, as the polish chat does. This workspace branch is pushed as usual.
