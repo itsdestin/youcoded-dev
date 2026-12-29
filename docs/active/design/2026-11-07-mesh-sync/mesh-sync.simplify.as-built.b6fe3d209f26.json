@@ -4637,7 +4637,7 @@
 },
   {
    "id": "P-42",
-   "page": "Eight real choices",
+   "page": "Nine real choices",
    "intro": "Most are already built the way I recommend. You have not decided any of them.",
    "stage": "after"
   },
@@ -4943,6 +4943,41 @@
    "shows": "built"
   },
   {
+   "id": "Q-95",
+   "words": true,
+   "surface": "Our server",
+   "path": "Not on a screen",
+   "headline": "Our server needs a daily spending limit. Start low?",
+   "today": "The server is not switched on yet. It is built to stop storing for the day once a set limit is reached.",
+   "problem": "When it is reached, until the next day: devices that are off get nothing new, and adding a device can fail. Nothing is lost.",
+   "proposal": "Start low, and raise it as people arrive.",
+   "checked": "Read in the server’s code. Nothing to picture.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "low",
+     "label": "Start low",
+     "pros": [
+      "The smallest worst-case bill. You are warned at half."
+     ],
+     "cons": [
+      "A busy day can stop storing for everyone, and no sentence in the app says why."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "high",
+     "label": "Start much higher",
+     "pros": [
+      "People are unlikely to ever meet it."
+     ],
+     "cons": [
+      "A flood or a fault can run up a far bigger bill first."
+     ]
+    }
+   ]
+  },
+  {
    "id": "P-43",
    "page": "What you’ll notice",
    "intro": "Fine as it is? Leave it. Otherwise press the pencil and say what’s wrong.",
@@ -5115,7 +5150,7 @@
   {
    "id": "P-44",
    "page": "New sentences",
-   "intro": "Words you haven’t approved. Leave them, or rewrite any.",
+   "intro": "Words you haven’t approved. Leave them, or rewrite any. Known limits are at the bottom.",
    "stage": "after"
   },
   {
@@ -5220,82 +5255,14 @@
      "why": "No pictures."
     },
     {
+     "id": "privacy",
+     "call": "“For each group of devices our server keeps a number from 0 to 4095, standing for thousands of networks, to stop abuse. No internet address is kept.”",
+     "why": "For the privacy page, which is not changed yet."
+    },
+    {
      "id": "notready",
      "call": "“This conversation is not ready to send yet. Your message is still here.”",
      "why": "Shows even without pairing. Before, Enter did nothing."
-    }
-   ],
-   "gallery": true
-  },
-  {
-   "id": "P-45",
-   "page": "My suggestions",
-   "intro": "None of these is built. Leaving one alone means yes. Known limits are at the bottom.",
-   "stage": "after"
-  },
-  {
-   "id": "L-39",
-   "words": true,
-   "surface": "Suggestions",
-   "path": "Not built",
-   "headline": "Not built yet. Leave a line alone and I build it.",
-   "calls": [
-    {
-     "id": "tour",
-     "call": "Tour greeting: “Hi, I’ll show you around the app.”",
-     "why": "Today it says “I’m your buddy” with no buddy drawn.",
-     "picture": "images-after/06-tour-greeting-without-buddy.png",
-     "shows": "today"
-    },
-    {
-     "id": "chip",
-     "call": "Hide the “Sync off” chip once devices are paired",
-     "why": "It means the old backup, and looks wrong while devices sync.",
-     "picture": "images-after/chip.png",
-     "shows": "today"
-    },
-    {
-     "id": "dot",
-     "call": "Make the dot beside “This device” green",
-     "why": "Grey reads as off. You approved it grey.",
-     "picture": "images-after/14-this-device-grey-dot.png",
-     "shows": "today"
-    },
-    {
-     "id": "close",
-     "call": "Closing: “Your open chats come back next time. Anything still running stops.”",
-     "why": "Today it says they “will end”, which sounds like losing them. Picture changes with the next catch-up.",
-     "picture": "images-after/09-quit-popup.png",
-     "shows": "today"
-    },
-    {
-     "id": "code",
-     "call": "Wrong pairing code: “That code did not work. Check it, or make a new one on the other device.”",
-     "why": "Today: no reason, and a “Report bug” button I’d remove.",
-     "picture": "images-after/code-not-found.png",
-     "shows": "today"
-    },
-    {
-     "id": "lan",
-     "call": "iPhone’s network question: “YouCoded connects straight to your other devices on this wifi…”",
-     "why": "It now asks right after pairing, and the old words don’t say why.",
-     "picture": "images-after/iphone-network.png",
-     "shows": "today"
-    },
-    {
-     "id": "wrong",
-     "call": "Wrong folder picked: “This folder may not be “X”. Is it the same project?”",
-     "why": "Today’s words say this device already has that project, which reads wrong."
-    },
-    {
-     "id": "home",
-     "call": "Start a Home-folder chat only when you open it",
-     "why": "Otherwise each asks “Trust this folder?” at every start. Cost: a short load on opening."
-    },
-    {
-     "id": "cache",
-     "call": "Keep “Enable cloud caching?” as a question",
-     "why": "You typed it that way, later ticked a statement. No change to the app."
     }
    ],
    "gallery": true
