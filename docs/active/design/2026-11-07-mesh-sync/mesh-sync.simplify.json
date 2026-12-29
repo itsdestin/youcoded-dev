@@ -4,7 +4,7 @@
  "out": "mesh-sync.simplify.html",
  "grows": true,
  "tag": "feature",
- "stage": "design",
+ "stage": "after",
  "steps": [
   {
    "id": "P-1",
@@ -4635,239 +4635,721 @@
   }
  ]
 },
-{
- "id": "P-41",
- "page": "Four choices this morning",
- "intro": "Capital letters in file names, pairing a new phone, projects on iPhone, older Macs, and one small look.",
- "stage": "design"
-},
-{
- "id": "Q-87",
- "words": true,
- "visual": false,
- "surface": "Projects",
- "path": "A synced project on Windows or Mac",
- "headline": "Two files differ only in capital letters, “Notes.md” and “notes.md”. What should happen?",
- "today": "Linux can keep both. Windows and a normal Mac can’t: there the second one is hidden without a word.",
- "checked": "From the code and the testing notes; I did not run this case.",
- "problem": "It looks missing. A new file of that name can replace it on every device, leaving the old text only in the sync history.",
- "proposal": "Rename one, for example to “Notes 2.md” (DRAFT name), or leave it for the release. Folders work the same way.",
- "options": [
   {
-   "id": "rename",
-   "label": "Rename one everywhere",
-   "pros": [
-    "Nothing is hidden or replaced without you seeing it. That is why I recommend it.",
-    "If all your devices are Linux, nothing changes."
-   ],
-   "cons": [
-    "The name also changes on Linux, without asking.",
-    "A coding project that needs both names would break."
-   ],
-   "recommended": true
+   "id": "P-42",
+   "page": "Eight real choices",
+   "intro": "Most are already built the way I recommend. You have not decided any of them.",
+   "stage": "after"
   },
   {
-   "id": "asis",
-   "label": "Leave it for release",
-   "pros": [
-    "No file name ever changes by itself.",
-    "Nothing more to build."
+   "id": "Q-88",
+   "words": true,
+   "surface": "Pairing",
+   "path": "A new phone, first launch",
+   "headline": "A new phone can pair before it has an assistant. Keep that?",
+   "today": "Built, not decided by you: a fourth card, “Join your devices”.",
+   "problem": "Without it, a new phone must set up an assistant before it can pair.",
+   "proposal": "Keep the card.",
+   "checked": "Practice screen. Not tried on a real phone. Words are drafts.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep the card",
+     "pros": [
+      "A new phone joins straight away."
+     ],
+     "cons": [
+      "It lands with no assistant, so a chat can’t move there until you add one."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "out",
+     "label": "Take it out",
+     "pros": [
+      "Three choices, as today."
+     ],
+     "cons": [
+      "You set up an assistant on the phone just to pair."
+     ]
+    }
    ],
-   "cons": [
-    "Windows and Mac hide the second file without a word.",
-    "A new file of that name can replace it everywhere."
-   ]
-  }
- ],
- "late": "Came up while testing with Windows and Mac."
-},
-{
- "id": "Q-88",
- "words": true,
- "visual": true,
- "surface": "Pairing",
- "path": "A new phone, first launch",
- "headline": "Should a new phone be able to pair before it has its own assistant?",
- "today": "The first screen, “Choose how your assistant runs”, can’t be skipped. This is so in the released app too.",
- "checked": "Pictures are the real screen; the new buttons are built roughly and do nothing yet. Words are drafts.",
- "problem": "A new phone can’t pair with your computer until you set up an assistant on the phone itself.",
- "proposal": "Add one more way forward, to pairing. Once paired, this screen stops coming back at every launch. To move a chat onto the phone, it would still need its own assistant.",
- "variants": [
-  {
-   "id": "a",
-   "label": "A: fourth card",
-   "summary": "A fourth card under the three choices.",
-   "picture": "images-r19/first-a.png",
-   "shows": "proposed",
-   "pros": [
-    "Easy to find and explains itself, without getting in a new person’s way. That is why I recommend it."
-   ],
-   "cons": [
-    "Can read like a fourth kind of assistant.",
-    "On a short phone you may need to scroll (not checked)."
-   ],
-   "recommended": true
-  },
-  {
-   "id": "b",
-   "label": "B: plain button",
-   "summary": "One plain button under the cards.",
-   "picture": "images-r19/first-b.png",
-   "shows": "proposed",
-   "pros": [
-    "The smallest change; clearly a different kind of thing."
-   ],
-   "cons": [
-    "Easy to miss, and doesn’t say who it is for."
-   ]
-  },
-  {
-   "id": "c",
-   "label": "C: asked first",
-   "summary": "“Already use YouCoded?” above the cards.",
-   "picture": "images-r19/first-c.png",
-   "shows": "proposed",
-   "pros": [
-    "People with another device see it first."
-   ],
-   "cons": [
-    "Everyone new reads it first, and the three choices move down."
-   ]
-  },
-  {
-   "id": "no",
-   "label": "No, leave it",
-   "summary": "The screen stays as it is.",
-   "picture": "images-r19/first-today.png",
-   "shows": "today",
-   "pros": [
-    "No extra choice on the first screen."
-   ],
-   "cons": [
-    "A new phone still needs its own assistant before it can pair."
-   ]
-  }
- ],
- "late": "Came up while testing with a new phone."
-},
-{
- "id": "Q-89",
- "words": true,
- "visual": false,
- "surface": "Projects on iPhone",
- "path": "Projects, on an iPhone",
- "headline": "Projects are empty on iPhone. What must be there when this is released?",
- "today": "The page is empty and gives no reason: the tool that syncs project files can’t run inside an iPhone app. You had decided phones get the same files and projects as computers. Nobody told you the iPhone doesn’t.",
- "checked": "From the code; the empty page was reported from a real iPhone.",
- "problem": "Projects look lost. A project chat continued on the iPhone runs without the project’s files: it can talk and plan, not read or change them.",
- "proposal": "Release with project names and a plain sentence, such as “Project files aren’t on iPhone yet” (DRAFT). Add more in steps.",
- "options": [
-  {
-   "id": "steps",
-   "label": "Names now, files after",
-   "pros": [
-    "The release isn’t held up, which is why I recommend it.",
-    "Soon after: open and download single files from a computer that’s on (4–6 days, with a security check).",
-    "Then we measure whether full projects can work."
-   ],
-   "cons": [
-    "At launch you see names only.",
-    "Single files: nothing while the computer is off, and no editing."
-   ],
-   "recommended": true
-  },
-  {
-   "id": "view",
-   "label": "Wait for single files",
-   "pros": [
-    "At launch you can open project files from a computer that’s on."
-   ],
-   "cons": [
-    "The release waits 4–6 days of work plus a security check."
-   ]
-  },
-  {
-   "id": "full",
-   "label": "Wait for full projects",
-   "pros": [
-    "iPhone keeps your promise in full."
-   ],
-   "cons": [
-    "Weeks of work, and it may prove too slow.",
-    "Either riskier for the files on your computers too, or only for iOS 27 and later."
-   ]
-  }
- ],
- "late": "Came up while testing on a real iPhone."
-},
-{
- "id": "Q-90",
- "words": true,
- "visual": false,
- "surface": "The Mac app",
- "path": "Updating or downloading on an older Mac",
- "headline": "Since version 1.3.4 the app needs macOS 13 or newer. Keep it that way?",
- "today": "Older Macs can’t run new versions. That was dropped without asking you. This is about the released app, not device syncing.",
- "checked": "Nobody has tested what an older Mac really gets offered.",
- "problem": "Someone on an older Mac may be offered a version that won’t open, or download one.",
- "proposal": "Keep 13 and up, stop offering older Macs versions they can’t open, and say on the website what you need. The polish work would do it.",
- "options": [
-  {
-   "id": "keep",
-   "label": "Keep macOS 13+",
-   "pros": [
-    "Older Macs aren’t handed a version that fails.",
-    "We stay on current, patched foundations. That is why I recommend it."
-   ],
-   "cons": [
-    "Older Macs keep the version they have and get no new fixes."
-   ],
-   "recommended": true
-  },
-  {
-   "id": "twelve",
-   "label": "Try for macOS 12",
-   "pros": [
-    "Some older Macs could update again."
-   ],
-   "cons": [
-    "From what we can tell, only for a short time.",
-    "Work and testing first, and Macs older than 12 still miss out."
-   ]
-  }
- ],
- "late": "Came up while checking what the released app runs on."
-},
-{
- "id": "L-35",
- "words": true,
- "visual": true,
- "surface": "Resume",
- "path": "Resume, on a phone",
- "headline": "One small change to look at. Tick it, or change it.",
- "gallery": true,
- "picture": "images-r19/resume-after.png",
- "shows": "built",
- "calls": [
-  {
-   "id": "device",
-   "call": "The device name gets its own line",
-   "why": "Only on rows marked “(Not Available)”. Those rows get one line taller.",
    "visual": true,
-   "picture": "images-r19/resume-after.png",
-   "shows": "built",
-   "picture_name": "After",
-   "before": "images-r19/resume-before.png",
-   "before_name": "Before",
-   "before_shows": "today",
-   "more": {
-    "today": "The device name is cut down to dots, or disappears.",
-    "problem": "You can’t tell which device the chat is on.",
-    "change": "Folder on one line, device and size under it. It waits for your look before it goes in."
-   }
+   "picture": "images-after/d1-join.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-91",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project’s label, pressed",
+   "headline": "When should a project say “Synced”?",
+   "today": "Built, not decided by you: “Synced” once every device that is on has the change. The box names who is still to get it.",
+   "problem": "With one device off, waiting for all of them could read “Waiting” for days.",
+   "proposal": "Keep it.",
+   "checked": "Practice screen. Words are drafts.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "pros": [
+      "Reads “Synced” when nothing is left for you to do."
+     ],
+     "cons": [
+      "A device that is off does not have the change yet."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "Only when all have it",
+     "pros": [
+      "“Synced” means every single device."
+     ],
+     "cons": [
+      "One laptop left shut keeps every project on “Waiting”."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d2-synced.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-89",
+   "words": true,
+   "surface": "Projects",
+   "path": "Projects, on iPhone",
+   "headline": "Is a list of project names enough on iPhone for this release?",
+   "today": "Built, not decided by you: your projects are named, with “Project files aren’t on iPhone yet”.",
+   "problem": "iPhone can’t open project files yet.",
+   "proposal": "Release with the names; files come later.",
+   "checked": "Practice screen. The time is an estimate.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "names",
+     "label": "Names now",
+     "pros": [
+      "Nothing waits."
+     ],
+     "cons": [
+      "You can’t open any project file on the iPhone."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Wait for files",
+     "pros": [
+      "The iPhone is more useful on day one."
+     ],
+     "cons": [
+      "The release waits about a week for single files, longer for whole projects."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d3-iphone.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-92",
+   "words": true,
+   "surface": "Projects",
+   "path": "A project’s label, pressed",
+   "headline": "Should the box name the files that aren’t syncing?",
+   "today": "Built, not decided by you: it names up to three, with why, then counts the rest.",
+   "problem": "Before, you saw only “Waiting”, or nothing.",
+   "proposal": "Keep the names.",
+   "checked": "Practice screen. Words are drafts.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Name them",
+     "pros": [
+      "You know which file to close or fix."
+     ],
+     "cons": [
+      "The small box can get wordy."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "no",
+     "label": "Leave them out",
+     "pros": [
+      "The box stays short."
+     ],
+     "cons": [
+      "A file can be missing on a device with no way to learn which."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d4-list.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-87",
+   "words": true,
+   "surface": "Projects",
+   "path": "A synced project with “Notes.md” and “notes.md”",
+   "headline": "Two files differ only in capitals. Is a warning line enough?",
+   "today": "Built, not decided by you: nothing is renamed. The box says Windows and Mac can’t keep both.",
+   "problem": "A Windows or Mac computer shows only one of the two.",
+   "proposal": "Release with the line; automatic renaming later.",
+   "checked": "Practice screen.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "line",
+     "label": "The line",
+     "pros": [
+      "Nothing is renamed behind your back."
+     ],
+     "cons": [
+      "You rename one yourself, on the computer that has both."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "wait",
+     "label": "Hold for renaming",
+     "pros": [
+      "One button would fix it."
+     ],
+     "cons": [
+      "The first try could lose a file’s text, so the release would wait."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d5-capitals.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-93",
+   "words": true,
+   "surface": "Automations",
+   "path": "Changing an automation’s time while on a trip",
+   "headline": "You change an automation’s time on a trip. Which time zone should it use?",
+   "today": "NOT changed yet: it keeps the zone of the device that first shared it.",
+   "problem": "“7:00” typed abroad runs at 7:00 back home.",
+   "proposal": "Use the zone of the device you make the change on.",
+   "checked": "Read in the code. The picture is today’s automation window.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "mine",
+     "label": "Where you are",
+     "pros": [
+      "What you type is when it runs, where you are."
+     ],
+     "cons": [
+      "After the trip it still runs on the trip’s time until you change it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "first",
+     "label": "Keep the first zone",
+     "pros": [
+      "Stays on home time."
+     ],
+     "cons": [
+      "While away, “Daily at 7:00” can stand beside a next run at another hour."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d6-time.png",
+   "shows": "built"
+  },
+  {
+   "id": "Q-90",
+   "words": true,
+   "surface": "Older Macs",
+   "path": "Updating YouCoded on a Mac",
+   "headline": "The app needs macOS 13 or newer. Keep it that way?",
+   "today": "Since version 1.3.4, macOS 13 or newer is needed.",
+   "problem": "A Mac stuck on macOS 12 gets no updates, so it can’t pair.",
+   "proposal": "Keep macOS 13.",
+   "checked": "From the released versions’ settings. Nothing to picture.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep 13",
+     "pros": [
+      "No extra work."
+     ],
+     "cons": [
+      "Those older Macs are left out."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "twelve",
+     "label": "Try for 12",
+     "pros": [
+      "Older Macs could join."
+     ],
+     "cons": [
+      "Unknown work, and I have no such Mac to test on."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-94",
+   "words": true,
+   "surface": "Projects",
+   "path": "A Windows computer, a synced project",
+   "headline": "Windows can’t save some file names. Say which computer can rename them?",
+   "today": "Built, not decided by you: the box adds “You can rename them on Laptop.”",
+   "problem": "The Windows computer has no rename button of its own.",
+   "proposal": "Keep the sentence.",
+   "checked": "Practice screen. Words are drafts.",
+   "late": "Built or found after your last answers.",
+   "options": [
+    {
+     "id": "keep",
+     "label": "Keep it",
+     "pros": [
+      "Tells you where to go."
+     ],
+     "cons": [
+      "One more sentence in the box."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "drop",
+     "label": "Drop it",
+     "pros": [
+      "Shorter."
+     ],
+     "cons": [
+      "A red mark with no next step."
+     ]
+    }
+   ],
+   "visual": true,
+   "picture": "images-after/d8-rename.png",
+   "shows": "built"
+  },
+  {
+   "id": "P-43",
+   "page": "What you’ll notice",
+   "intro": "Fine as it is? Leave it. Otherwise press the pencil and say what’s wrong.",
+   "stage": "after"
+  },
+  {
+   "id": "L-36",
+   "words": true,
+   "surface": "The whole Mesh",
+   "path": "Everything you approved before",
+   "headline": "Built as you approved, and where I had to differ",
+   "calls": [
+    {
+     "id": "pair",
+     "call": "Turning it on and pairing",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-pair-ask.png",
+     "shows": "built"
+    },
+    {
+     "id": "chats",
+     "call": "One chat list on every device",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-resume-list.png",
+     "shows": "built"
+    },
+    {
+     "id": "move",
+     "call": "Moving a chat",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-move-confirm.png",
+     "shows": "built"
+    },
+    {
+     "id": "projects",
+     "call": "Projects",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-projects-list.png",
+     "shows": "built"
+    },
+    {
+     "id": "phone",
+     "call": "Settings and phone",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-phone-devices.png",
+     "shows": "built"
+    },
+    {
+     "id": "trouble",
+     "call": "When a device is off",
+     "why": "As you approved it.",
+     "built": "as planned",
+     "picture": "images-after/m-device-offline.png",
+     "shows": "built"
+    },
+    {
+     "id": "clock",
+     "call": "With Devices open, the clock warning is only the box",
+     "why": "The same sentence showed twice and the notice covered Join.",
+     "built": "adjusted",
+     "picture": "images-after/24-clock-warning.png",
+     "shows": "built"
+    },
+    {
+     "id": "share",
+     "call": "Android’s file screen has Share beside Download",
+     "why": "Newer phone work added Share. Both stay.",
+     "built": "adjusted"
+    },
+    {
+     "id": "x",
+     "call": "An old permission card closes with an X, not “Dismiss”",
+     "why": "It matches the rest of the app.",
+     "built": "adjusted"
+    },
+    {
+     "id": "mcp",
+     "call": "A project’s tool-connection file does not sync",
+     "why": "It often holds keys, which you said must not sync. Set connections up once per computer.",
+     "built": "adjusted"
+    },
+    {
+     "id": "sh",
+     "call": "A caught-up super-host says “Connected”, not “Always on”",
+     "why": "It already has a super-host tag, and “Always on” is wrong when unreachable.",
+     "built": "adjusted",
+     "picture": "images-after/23-draft-super-host-catching-up.png",
+     "shows": "built"
+    }
+   ],
+   "list": "changed-while-building",
+   "gallery": true
+  },
+  {
+   "id": "L-37",
+   "words": true,
+   "surface": "Screens",
+   "path": "Across the app",
+   "headline": "Screens and behaviour you haven’t seen",
+   "calls": [
+    {
+     "id": "resume2",
+     "call": "Phone: the device name gets its own line",
+     "why": "Only on “(Not Available)” rows.",
+     "picture": "images-after/resume-rows.png",
+     "shows": "built"
+    },
+    {
+     "id": "past",
+     "call": "Phone: a chat on another device shows that device’s name",
+     "why": "It takes the model’s place.",
+     "picture": "images-after/01-past-chat-on-another-device-phone.png",
+     "shows": "built"
+    },
+    {
+     "id": "keys",
+     "call": "Phone: Esc, Tab, arrows and Ctrl work on another device’s terminal",
+     "why": "Full use from the phone.",
+     "picture": "images-after/m-terminal-keys-phone.png",
+     "shows": "built"
+    },
+    {
+     "id": "gone",
+     "call": "A missing project folder: your folder row, in every state",
+     "why": "Restore starts at once, with no “are you sure”. Phones have no “Locate folder”.",
+     "picture": "images-after/40-folder-gone.jpg",
+     "shows": "built"
+    },
+    {
+     "id": "auto",
+     "call": "Automations show on every device and say which one ran them",
+     "why": "Run and money limits count all devices together. “Run now” on two at once runs twice.",
+     "picture": "images-after/28-automations-which-device-ran-it.png",
+     "shows": "built"
+    },
+    {
+     "id": "askelse",
+     "call": "An automation’s question can be answered from any device",
+     "why": "If that device is off: “Couldn’t reach Laptop.” with “Try again”.",
+     "picture": "images-after/31-automations-question-waiting-elsewhere.png",
+     "shows": "built"
+    },
+    {
+     "id": "theme",
+     "call": "“Build new theme” now always builds on the device you’re on",
+     "why": "Even while you watch a chat from another one.",
+     "picture": "images-after/theme-before-after.png",
+     "shows": "built"
+    },
+    {
+     "id": "first",
+     "call": "First pairing: the older devices’ settings win",
+     "why": "The newcomer’s old ones are kept in a file, with no button to get them back.",
+     "picture": "images-after/19-theme-sync-switch.png",
+     "shows": "built"
+    },
+    {
+     "id": "name",
+     "call": "New devices get friendlier names, like “Sam’s iMac”",
+     "why": "Some older screens still say “Sams-iMac”."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "P-44",
+   "page": "New sentences",
+   "intro": "Words you haven’t approved. Leave them, or rewrite any.",
+   "stage": "after"
+  },
+  {
+   "id": "L-38",
+   "words": true,
+   "surface": "Words",
+   "path": "Across the app",
+   "headline": "New sentences",
+   "calls": [
+    {
+     "id": "upd",
+     "call": "“Also update YouCoded on Laptop and Phone…”",
+     "why": "Once, only if you used the old sync on several devices.",
+     "picture": "images-after/12-after-update-also-update-your-other-devices.png",
+     "shows": "built"
+    },
+    {
+     "id": "full",
+     "call": "“Paired devices can do everything on each other, including running commands.”",
+     "why": "Sits below the switches, so you scroll to it.",
+     "picture": "images-after/20-draft-paired-devices-can-do-everything.png",
+     "shows": "built"
+    },
+    {
+     "id": "about",
+     "call": "“About Devices”, behind the (i)",
+     "why": "Says paired devices are fully trusted.",
+     "picture": "images-after/21-draft-about-devices.png",
+     "shows": "built"
+    },
+    {
+     "id": "safe",
+     "call": "Linux with no password safe: what to set up",
+     "why": "Without one it won’t turn on.",
+     "picture": "images-after/22-draft-no-password-safe.png",
+     "shows": "built"
+    },
+    {
+     "id": "labels",
+     "call": "“Stopped syncing”, “Part can’t be read”, “Waiting”",
+     "why": "On a chat that has trouble.",
+     "picture": "images-after/02-chat-labels-stopped-syncing-and-part-unreadable.png",
+     "shows": "built"
+    },
+    {
+     "id": "moved",
+     "call": "“Moved to Laptop”",
+     "why": "A line in the chat.",
+     "picture": "images-after/moved.png",
+     "shows": "built"
+    },
+    {
+     "id": "off",
+     "call": "“Turned off here because your other devices still run it.” and clock sentences",
+     "why": "Under automations.",
+     "picture": "images-after/29-automations-turned-off-and-clock-rows.png",
+     "shows": "built"
+    },
+    {
+     "id": "ver",
+     "call": "“Before a change from another device”",
+     "why": "On older copies of a file. Picture changes with the next catch-up.",
+     "picture": "images-after/27-earlier-versions-change-from-another-device.png",
+     "shows": "built"
+    },
+    {
+     "id": "quit",
+     "call": "“Offline - some chats or files may not have synced.”",
+     "why": "When closing. Picture changes with the next catch-up.",
+     "picture": "images-after/08-quit-notice-may-not-have-synced.png",
+     "shows": "built"
+    },
+    {
+     "id": "server",
+     "call": "“Our server is full, so this chat can’t be brought here until Laptop is on.”",
+     "why": "Only when it blocks you.",
+     "picture": "images-after/15-server-full.png",
+     "shows": "built"
+    },
+    {
+     "id": "left",
+     "call": "“This file was not renamed: open or changing, or the new name is taken.”",
+     "why": "After “Rename all”.",
+     "picture": "images-after/33-rename-all-one-file-left-out.png",
+     "shows": "built"
+    },
+    {
+     "id": "noconn",
+     "call": "“This device could not connect to start pairing.”",
+     "why": "When our server can’t be reached.",
+     "picture": "images-after/cannot-connect.png",
+     "shows": "built"
+    },
+    {
+     "id": "small1",
+     "call": "“Unable to add this project.” “Unable to turn on sync.” “The iPhone app can’t save downloads.” “Git is not installed on this computer…”",
+     "why": "No pictures."
+    },
+    {
+     "id": "small2",
+     "call": "“That question is no longer waiting.” “Too long to show here. Allow it on Laptop.” “If Claude Code is still waiting, answer on the device running this chat.”",
+     "why": "No pictures."
+    },
+    {
+     "id": "notready",
+     "call": "“This conversation is not ready to send yet. Your message is still here.”",
+     "why": "Shows even without pairing. Before, Enter did nothing."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "P-45",
+   "page": "My suggestions",
+   "intro": "None of these is built. Leaving one alone means yes. Known limits are at the bottom.",
+   "stage": "after"
+  },
+  {
+   "id": "L-39",
+   "words": true,
+   "surface": "Suggestions",
+   "path": "Not built",
+   "headline": "Not built yet. Leave a line alone and I build it.",
+   "calls": [
+    {
+     "id": "tour",
+     "call": "Tour greeting: “Hi, I’ll show you around the app.”",
+     "why": "Today it says “I’m your buddy” with no buddy drawn.",
+     "picture": "images-after/06-tour-greeting-without-buddy.png",
+     "shows": "today"
+    },
+    {
+     "id": "chip",
+     "call": "Hide the “Sync off” chip once devices are paired",
+     "why": "It means the old backup, and looks wrong while devices sync.",
+     "picture": "images-after/chip.png",
+     "shows": "today"
+    },
+    {
+     "id": "dot",
+     "call": "Make the dot beside “This device” green",
+     "why": "Grey reads as off. You approved it grey.",
+     "picture": "images-after/14-this-device-grey-dot.png",
+     "shows": "today"
+    },
+    {
+     "id": "close",
+     "call": "Closing: “Your open chats come back next time. Anything still running stops.”",
+     "why": "Today it says they “will end”, which sounds like losing them. Picture changes with the next catch-up.",
+     "picture": "images-after/09-quit-popup.png",
+     "shows": "today"
+    },
+    {
+     "id": "code",
+     "call": "Wrong pairing code: “That code did not work. Check it, or make a new one on the other device.”",
+     "why": "Today: no reason, and a “Report bug” button I’d remove.",
+     "picture": "images-after/code-not-found.png",
+     "shows": "today"
+    },
+    {
+     "id": "lan",
+     "call": "iPhone’s network question: “YouCoded connects straight to your other devices on this wifi…”",
+     "why": "It now asks right after pairing, and the old words don’t say why.",
+     "picture": "images-after/iphone-network.png",
+     "shows": "today"
+    },
+    {
+     "id": "wrong",
+     "call": "Wrong folder picked: “This folder may not be “X”. Is it the same project?”",
+     "why": "Today’s words say this device already has that project, which reads wrong."
+    },
+    {
+     "id": "home",
+     "call": "Start a Home-folder chat only when you open it",
+     "why": "Otherwise each asks “Trust this folder?” at every start. Cost: a short load on opening."
+    },
+    {
+     "id": "cache",
+     "call": "Keep “Enable cloud caching?” as a question",
+     "why": "You typed it that way, later ticked a statement. No change to the app."
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "F-5",
+   "words": true,
+   "surface": "Limits",
+   "path": "Across the app",
+   "headline": "Known limits. Nothing to tick.",
+   "calls": [
+    {
+     "id": "l1",
+     "call": "With cloud caching off, “Synced” can’t know that a switched-off device has newer files",
+     "why": "It shows once that device is back."
+    },
+    {
+     "id": "l2",
+     "call": "A full disk shows no warning",
+     "why": "You would notice missing chats or files later."
+    },
+    {
+     "id": "l3",
+     "call": "A big file that no device has any more says “Waiting” for good",
+     "why": "Also if its only owner stopped syncing the project."
+    },
+    {
+     "id": "l4",
+     "call": "A zipped or copied synced project carries old versions, including deleted files",
+     "why": "They sit in a hidden folder."
+    },
+    {
+     "id": "l5",
+     "call": "Shortcuts, environments, the picture maker and Full auto’s setting stay per computer",
+     "why": "So do comments on files outside projects."
+    },
+    {
+     "id": "l6",
+     "call": "If Devices can’t start, only restarting the app helps",
+     "why": "The box offers “Report bug”."
+    },
+    {
+     "id": "l7",
+     "call": "Android’s terminal shows dates in world time",
+     "why": "US evenings can read as tomorrow. The app itself is right."
+    },
+    {
+     "id": "l8",
+     "call": "A removed device can still connect on home wifi to one that hasn’t heard yet",
+     "why": "It ends as soon as that device hears."
+    }
+   ],
+   "context": true
   }
- ]
-}
  ],
  "retired": {
   "Q-32": "The (i) it asked about is gone.",
