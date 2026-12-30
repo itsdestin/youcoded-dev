@@ -17,8 +17,8 @@ paused: Destin, 2026-12-30: finish and launch on Google Play after the polish an
 ---
 Progress
 Done: App and server changes built and fully checked as draft PRs youcoded#910 and wecoded-marketplace#150; store text, pictures and form answers drafted. Play Console organisation account open and set up, 2026-12-30 (Destin).
-Next: Destin: try the test copy on a phone, answer the review deck, record the background-use video, confirm Anthropic Commercial Terms. Then on Destin's go-ahead: server change first, then app, release, forms, upload.
-Blocked: Waiting on Destin's phone test, deck answers and go-ahead.
+Next: After 1.4 is released: bring both branches up to date with master, re-check Google's rules and the store pictures/text against 1.4, rebuild the test copy, re-run the final checks. Then Destin: phone test, video, Anthropic Commercial Terms, go-ahead. Review deck can be answered any time.
+Blocked: Waiting for polish + mesh to merge and 1.4 to be released.
 
 See also #1: The Android rebuild in 1 aims at a Google Play listing; 31 is the Play account and store paperwork that listing needs.
 
