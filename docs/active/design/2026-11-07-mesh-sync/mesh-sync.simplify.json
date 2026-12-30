@@ -4643,6 +4643,7 @@
   },
   {
    "id": "Q-88",
+   "resolved": "Renamed to “join an existing network”.",
    "words": true,
    "surface": "Pairing",
    "path": "A new phone, first launch",
@@ -4719,6 +4720,7 @@
   },
   {
    "id": "Q-89",
+   "resolved": "Names only for now; a follow-up card for files.",
    "words": true,
    "surface": "Projects",
    "path": "Projects, on iPhone",
@@ -4757,6 +4759,7 @@
   },
   {
    "id": "Q-92",
+   "resolved": "The box is redone as standard rows.",
    "words": true,
    "surface": "Projects",
    "path": "A project’s label, pressed",
@@ -5078,6 +5081,7 @@
   },
   {
    "id": "L-37",
+   "resolved": "Phone Resume rows are one line again.",
    "words": true,
    "surface": "Screens",
    "path": "Across the app",
@@ -5155,6 +5159,7 @@
   },
   {
    "id": "L-38",
+   "resolved": "The rejected screens are redone and shown again. The automation and clock sentences were removed.",
    "words": true,
    "surface": "Words",
    "path": "Across the app",
@@ -5316,6 +5321,145 @@
     }
    ],
    "context": true
+  },
+  {
+   "id": "P-47",
+   "page": "Screens redone",
+   "intro": "Leave a row alone if it’s fine. Comment if it needs changing. Click a picture to see it large.",
+   "stage": "after"
+  },
+  {
+   "id": "L-40",
+   "words": true,
+   "surface": "Screens",
+   "path": "Across the app",
+   "headline": "The screens you rejected, redone",
+   "calls": [
+    {
+     "id": "cards",
+     "call": "Chat cards",
+     "why": "The warning lines are gone. Follows: the other Resume cards.",
+     "picture": "images-redo/cards.png",
+     "shows": "built"
+    },
+    {
+     "id": "resume",
+     "call": "Resume rows on the phone",
+     "why": "One line again. The file size is hidden on phones. Follows: the computer’s Resume rows.",
+     "picture": "images-redo/resume.png",
+     "shows": "built"
+    },
+    {
+     "id": "strip",
+     "call": "Update strip",
+     "why": "One short sentence with an orange dot. Follows: the “device is offline” strip.",
+     "picture": "images-redo/strip.png",
+     "shows": "built"
+    },
+    {
+     "id": "rename",
+     "call": "Rename window",
+     "why": "Each file is its own row. No Cancel button; close with the X. Follows: the Devices list rows.",
+     "picture": "images-redo/rename.png",
+     "shows": "built"
+    },
+    {
+     "id": "fail",
+     "call": "Rename window, when one fails",
+     "why": "A shorter red box with “Try again”. Follows: the app’s usual error box.",
+     "picture": "images-redo/rename-fail.png",
+     "shows": "built"
+    },
+    {
+     "id": "off",
+     "call": "Sync box: a device is off",
+     "why": "The sentence became a device row. Follows: the Devices list.",
+     "picture": "images-redo/box-off.png",
+     "shows": "built"
+    },
+    {
+     "id": "files",
+     "call": "Sync box: files not syncing",
+     "why": "One row per file, with its reason. Follows: the Devices list rows.",
+     "picture": "images-redo/box-files.png",
+     "shows": "built"
+    },
+    {
+     "id": "win",
+     "call": "Sync box: a name Windows can’t save",
+     "why": "“Rename” moved into the red box. Follows: the app’s usual error box.",
+     "picture": "images-redo/box-windows.png",
+     "shows": "built"
+    },
+    {
+     "id": "notes",
+     "call": "Sync box: Notes/notes",
+     "why": "Looks the same here. “Rename all” for this is built for the computer holding both files; not pictured.",
+     "picture": "images-redo/box-capitals.png",
+     "shows": "built"
+    },
+    {
+     "id": "offline",
+     "call": "Chat that lives on a phone that is off",
+     "why": "“Our server is full” is gone. Follows: the popup for a device that is off.",
+     "picture": "images-redo/offline.png",
+     "shows": "built"
+    },
+    {
+     "id": "versions",
+     "call": "Earlier versions",
+     "why": "No longer says copies are kept 30 days, or that changes by Claude Code or other apps aren’t kept. “Now” row and file size gone. Follows: Office’s version history.",
+     "picture": "images-redo/versions.png",
+     "shows": "built"
+    },
+    {
+     "id": "close",
+     "call": "Close window",
+     "why": "No longer says closing ends the sessions, or that automations don’t run while closed. Gains “Cancel”. Follows: the close-a-chat window.",
+     "picture": "images-redo/close.png",
+     "shows": "built"
+    }
+   ],
+   "gallery": true
+  },
+  {
+   "id": "L-41",
+   "words": true,
+   "surface": "Words",
+   "path": "Across the app",
+   "headline": "New wording",
+   "calls": [
+    {
+     "id": "w1",
+     "call": "“Update and pair Pixel 9 and MacBook Pro to keep syncing.”",
+     "why": "The update strip."
+    },
+    {
+     "id": "w2",
+     "call": "“Links to the old names will stop working.”",
+     "why": "Rename window."
+    },
+    {
+     "id": "w3",
+     "call": "“Not renamed: file in use, or name taken.”",
+     "why": "When a rename fails."
+    },
+    {
+     "id": "w4",
+     "call": "“Gets the latest changes when it’s back on.”",
+     "why": "Under the device’s name in the sync box."
+    },
+    {
+     "id": "w5",
+     "call": "“Too large”",
+     "why": "On an earlier version that was not kept."
+    },
+    {
+     "id": "w6",
+     "call": "“Can’t be updated yet. Close it if it’s open.” “A shortcut, so it isn’t synced.” “Its own Git project, so it isn’t synced.” “Not syncing.”",
+     "why": "Reasons under each file."
+    }
+   ]
   }
  ],
  "retired": {
