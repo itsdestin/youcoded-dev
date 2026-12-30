@@ -439,3 +439,10 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 ## The redone screens, 12-29 (simplify deck, L-40 and L-41)
 - Approved as shown: chat cards without warning lines, one-line phone rows, update strip, rename window, the box behind the sync label, "stored on Phone, which is offline", Earlier versions, Close window, and all seven new wordings. **[ticked]**
 - Rule for EVERY error text: **[his words]** "these errors should focus solely on what an error means for a user and how they fixes, in the most basic and concise terms". Said about "Sync stopped for this project and cannot start by itself." ("why would it start by itself? why cannot start by itself?"). No inner workings, no reasons nobody asked for.
+
+## Answers in chat, 12-30
+
+- Destin, to "Are the 19 error texts fine, and this sentence? “This project isn't syncing: folders “Docs” and “docs” clash.”": "1. ok".
+- Destin, to "May the app skip “Trust this folder?” when you move a chat and already trust the project on the other device?": "2. ok". Built only when the person pressed "Enable sync and download", the app created the folder itself, and the source device says the project is trusted there; otherwise the question appears as before.
+- Destin, on the Claude sign-in for the test copy on the Windows PC: "i'm already signed in on my main youcoded app. can u not reuse that".
+- Phones: "not home but will do it when back". Polish final: "not quite".
