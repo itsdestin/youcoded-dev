@@ -15,9 +15,9 @@ vision: everywhere.added.play, together.added.legal
 work: session/31-google-play
 ---
 Progress
-Done: Everything for Google Play is built and final-checked on session/31-google-play (youcoded#910, wecoded-marketplace#150); store words, form answers, pictures and Destin's steps in docs/active/design/2026-12-26-google-play-listing on that branch.
-Next: Destin: open the Play account, answer the deck, try the test copy on a phone. Then merge the marketplace server first, then the app; release; upload.
-Blocked: Destin's Play account and phone test. Also: online beta builds refuse to number themselves because old GitHub build history is gone (scripts/beta-version.mjs).
+Done: App and server changes built and fully checked as draft PRs youcoded#910 and wecoded-marketplace#150; store text, pictures and form answers drafted. Play Console organisation account open and set up, 2026-12-30 (Destin).
+Next: Destin: try the test copy on a phone, answer the review deck, record the background-use video, confirm Anthropic Commercial Terms. Then on Destin's go-ahead: server change first, then app, release, forms, upload.
+Blocked: Waiting on Destin's phone test, deck answers and go-ahead.
 
 See also #1: The Android rebuild in 1 aims at a Google Play listing; 31 is the Play account and store paperwork that listing needs.
 
