@@ -13,6 +13,7 @@ area: Release & business
 platform: Android only
 vision: everywhere.added.play, together.added.legal
 work: session/31-google-play
+paused: Destin, 2026-12-30: finish and launch on Google Play after the polish and mesh branches merge and 1.4 is released. Phone test waits until then.
 ---
 Progress
 Done: App and server changes built and fully checked as draft PRs youcoded#910 and wecoded-marketplace#150; store text, pictures and form answers drafted. Play Console organisation account open and set up, 2026-12-30 (Destin).
