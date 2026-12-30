@@ -435,3 +435,7 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 - Rejected, to be redone in the app's own existing styling **[his words]** #L-38: the "Also update YouCoded" strip ("doesn't match the existing styling of any other warning"); Earlier versions ("look at these rows and buttons"); Close window ("4 lines of bare text in a single card"); Rename files ("look at all this plaintext and deadspace").
 - Rejected as not understandable **[his words]** #L-38: "Turned off here because your other devices still run it." and the clock sentences ("what the fuck could this possibly mean"); "Our server is full..." ("miserable copy").
 - Everything else on the three pages was ticked as fine. **[ticked]** #L-36, #L-37, #L-38
+
+## The redone screens, 12-29 (simplify deck, L-40 and L-41)
+- Approved as shown: chat cards without warning lines, one-line phone rows, update strip, rename window, the box behind the sync label, "stored on Phone, which is offline", Earlier versions, Close window, and all seven new wordings. **[ticked]**
+- Rule for EVERY error text: **[his words]** "these errors should focus solely on what an error means for a user and how they fixes, in the most basic and concise terms". Said about "Sync stopped for this project and cannot start by itself." ("why would it start by itself? why cannot start by itself?"). No inner workings, no reasons nobody asked for.
