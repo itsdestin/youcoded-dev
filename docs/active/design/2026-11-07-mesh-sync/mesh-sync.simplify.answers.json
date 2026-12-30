@@ -1,33 +1,145 @@
 {
  "deck": "mesh-simplify",
- "started": "2026-12-27T11:49:14.978Z",
- "submitted": "2026-12-27T11:50:30Z",
- "cur": 0,
+ "started": "2026-12-30T01:43:15.506Z",
+ "submitted": "2026-12-30T01:59:30Z",
+ "cur": 2,
  "answers": {
-  "Q-86": {
+  "Q-88": {
+   "note": "call it \"join an existing network\"",
+   "t": 1798595349629,
    "v": "pick",
-   "pick": "b",
-   "t": 1798372229202,
-   "seconds": 25,
+   "pick": "keep",
+   "seconds": 39,
    "theme": "youcoded"
   },
-  "L-34": {
+  "Q-91": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-89": {
+   "v": "pick",
+   "pick": "names",
+   "t": 1798595349629,
+   "note": "with clear card for a follow up",
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-92": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798595349629,
+   "note": "we can improve this ui.",
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-87": {
+   "v": "pick",
+   "pick": "wait",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-93": {
+   "v": "pick",
+   "pick": "mine",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-90": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-94": {
+   "v": "pick",
+   "pick": "keep",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "Q-95": {
+   "v": "pick",
+   "pick": "low",
+   "t": 1798595349629,
+   "seconds": 39,
+   "theme": "youcoded"
+  },
+  "L-36": {
    "ok": {
-    "missing": true,
-    "locate": true,
-    "off": true
+    "pair": true,
+    "chats": true,
+    "move": true,
+    "projects": true,
+    "phone": true,
+    "trouble": true,
+    "clock": true,
+    "share": true,
+    "x": true,
+    "mcp": true,
+    "sh": true
    },
-   "t": 1798372229202,
+   "t": 1798595584687,
    "v": "yes",
-   "seconds": 25,
+   "seconds": 118,
+   "theme": "youcoded"
+  },
+  "L-37": {
+   "ok": {
+    "past": true,
+    "keys": true,
+    "gone": true,
+    "auto": true,
+    "askelse": true,
+    "theme": true,
+    "first": true,
+    "name": true
+   },
+   "t": 1798595584687,
+   "changes": {
+    "resume2": "no this looks bad. i dont like having this much bare text "
+   },
+   "v": "other",
+   "seconds": 118,
+   "theme": "youcoded"
+  },
+  "L-38": {
+   "ok": {
+    "full": true,
+    "about": true,
+    "safe": true,
+    "moved": true,
+    "noconn": true,
+    "small1": true,
+    "small2": true,
+    "privacy": true,
+    "notready": true
+   },
+   "t": 1798595968608,
+   "changes": {
+    "upd": "this is janky as fuck. doesn't match the existing styling of any other warning, the top/bottom spacing is way of, the rounding is weird. wtf bruv",
+    "labels": "dude why do you keep adding lines. we've been through 5 dozen rounds of this same ui, and each time i've explicitly laid out how i want this to look. and then you keep adding bare lines of warning text on these cards despite my explicit instruction otherwise.",
+    "off": "what the fuck could this possibly mean.",
+    "ver": "this ui is still terrible and unlike anything elsewhere in the app. look at these rows and buttons. be fr",
+    "quit": "this is atrocious. 4 lines of bare text in a single card iwht different bolding and styling that are all completely unrelated to one another? are we fr?",
+    "server": "miserable copy. impossible for a user to actually understand/intuit what this means or why theyre seeing it.",
+    "left": "again, fucking terrible ui visually. look at all this plaintext and deadspace on this card. this is not how ANY OTHER APP ELEMENT is styled. cmon"
+   },
+   "v": "other",
+   "seconds": 192,
    "theme": "youcoded"
   }
  },
  "built": {
-  "at": "2026-12-27T11:10:15Z",
+  "at": "2026-12-29T08:20:44Z",
   "branch": "session/64-mesh-sync-build",
-  "commit": "cd776ccf24e08c50db96da2910eb7ee1c8d24e69",
-  "spec_sha256": "f6b81b71745398965c94d1641a5578e837b30a21c8e92b42e07d0bc4086206a8",
+  "commit": "892e23fd130334de7debf1090c184cbc0365cb6d",
+  "spec_sha256": "b6fe3d209f26c27d5667aea035e74503e9de99355c4fe1b5ef04c145357eefc1",
   "spec_dirty": false,
   "ids": [
    "F-1",
@@ -143,7 +255,20 @@
    "Q-85",
    "Q-86",
    "F-4",
-   "L-34"
+   "L-34",
+   "Q-88",
+   "Q-91",
+   "Q-89",
+   "Q-92",
+   "Q-87",
+   "Q-93",
+   "Q-90",
+   "Q-94",
+   "Q-95",
+   "L-36",
+   "L-37",
+   "L-38",
+   "F-5"
   ]
  }
 }

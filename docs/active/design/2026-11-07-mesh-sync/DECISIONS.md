@@ -420,3 +420,18 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 | Big files | "Waiting for <device>" or "Waiting" · "<device> is off. This carries on by itself when it is back on." · "Not enough room. 20 MB free on this device." · "Video" | simplify#Q-42, Q-52, L-11, L-13 |
 | Android | "Download" | simplify#Q-58 |
 | Backup | "Restore deleted files" · "Choose a backup to restore" · "Choose how “Recipes” works" | design-2#S-3; simplify#L-27 |
+
+## Walkthrough answers, 12-29 (simplify deck, After build)
+- First setup has a way to join before any assistant. It is called "join an existing network". **[his words]** simplify#Q-88
+- "Synced" once every device that is on has the change and it is held for the others; the box names who still lacks it. **[picked]** #Q-91
+- iPhone: project names only in this release; opening files is a follow-up work card. **[picked]** "with clear card for a follow up" #Q-89
+- The project box names the files that are not syncing; its look must improve. **[picked]** "we can improve this ui." #Q-92
+- Two names that differ only in capitals: the release WAITS until one button fixes it. A warning line alone is not enough. **[picked]** #Q-87
+- An automation's time counts in the zone of the device the change is made on. **[picked]** #Q-93
+- macOS 13 or newer stays. **[picked]** #Q-90
+- "You can rename them on Laptop." stays. **[picked]** #Q-94
+- The server starts with the low daily limit. **[picked]** #Q-95
+- NO bare lines of text on cards, anywhere. **[his words]** "why do you keep adding lines... you keep adding bare lines of warning text on these cards despite my explicit instruction otherwise" (Resume cards) #L-38; "i dont like having this much bare text" (phone Resume rows) #L-37
+- Rejected, to be redone in the app's own existing styling **[his words]** #L-38: the "Also update YouCoded" strip ("doesn't match the existing styling of any other warning"); Earlier versions ("look at these rows and buttons"); Close window ("4 lines of bare text in a single card"); Rename files ("look at all this plaintext and deadspace").
+- Rejected as not understandable **[his words]** #L-38: "Turned off here because your other devices still run it." and the clock sentences ("what the fuck could this possibly mean"); "Our server is full..." ("miserable copy").
+- Everything else on the three pages was ticked as fine. **[ticked]** #L-36, #L-37, #L-38
