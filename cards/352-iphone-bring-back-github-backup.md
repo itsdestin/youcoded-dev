@@ -11,7 +11,7 @@ why: The 2026-12-12 iPhone sweep found every GitHub path is a dead end on iPhone
 ---
 Progress
 Done: 2026-12-12 session/89-iphone-app (88c92327d): the whole Backup & sync row is hidden on iPhone, not just GitHub — Google Drive backup needs rclone, also a separate program iOS cannot start. Also hidden: the 'Sync off' status chip and 'syncs across your devices' in Add a project. All gated on the capability cloudSync (shared/capabilities.ts, false only in IOS_LOCAL_CAPABILITIES); flip it to bring everything back. Settings → Account → Connected services → GitHub stays: it signs in without the gh tool and Pages/publishing use it.
-Next: Decide (a) git + rclone + gh inside the box, or (b) Mesh sync replaces both on iPhone; then set cloudSync true on iPhone and test GitHub and Drive on a phone
+Next: Follow-up Destin asked for 2026-12-29 (Mesh walkthrough Q-89): the first Mesh release shows only project names on iPhone ('Project files aren't on iPhone yet'); next, a synced project's files open and update on iPhone through the Mesh. Then decide whether git + rclone + gh inside the box is still needed.
 Blocked: nothing.
 
 Chats
