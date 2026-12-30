@@ -19,6 +19,28 @@ Goal: Give everyday chats a built-in home project and private chats a clean, sep
 - D12 | 2026-09-19 | chat:a4768512-19d9-4e0d-9c89-fd9f373b5bea | pic: none
   Said in chat, about: what the built-in project is used for, and what is managed in it
   > it's kinda gonna be like the the home folder. Um it'll be the one that users kind of like use to kind of do any sort of random miscellaneous requests, I think. Um it'll also be the one that they use to kind of like manage um like their big picture like like like whatever, like their big picture assistant preferences, their their global like memory about them, their global plot MD files and such would presumably all be managed from within this project folder.
+- D16 | 2026-12-30 | my-youcoded#U-project | pic: none
+  My YouCoded is a normal project that comes with the app. Holds. (answered)
+  Approved change: It is there from the first launch, for everyday requests that belong to no other project. It has its own files, chats and instructions, and it syncs like any project.
+  Approved notice: The first-run tour introduces it as your assistant, which you can shape your way. It works fine if you change nothing.
+- D27 | 2026-12-30 | my-youcoded#Q-devices | pic: none
+  Should your global instructions follow you to your other devices? He picked: Yes, everywhere (picked)
+  Approved proposal: They sync with My YouCoded. If two devices already have different ones, the app shows both and asks you which to keep, once.
+  Approved option text: One set of instructions on all your devices.
+  Approved option pro: Change it once and it applies everywhere.
+  Approved option con: Notes about one computer reach the others too.
+  Approved option con: Claude Code outside YouCoded reads the same file, so it changes there as well.
+- D28 | 2026-12-30 | my-youcoded#Q-change | pic: none
+  What may someone change about My YouCoded? He picked: Nothing (picked)
+  Proposed before his pick: You can rename it and turn its syncing off. You can’t remove it.
+  Approved option text: Always the same name, always synced.
+  Approved option pro: Help and the tour always match what you see.
+  Approved option con: No way to keep it off your other devices.
+- D17 | 2026-12-30 | my-youcoded#U-manage | pic: none
+  My YouCoded is where you manage your assistant as a whole. Holds.
+  > i think a lot of this hasn't been fully fleshed out yet. i still don't think we have project-specific skills in YouCoded yet, or at least not menus. but i think my youcoded should include some pre-built instructions/tooling to help the assistant manage youcoded itself and its settings, along with at least a pointer or something to youcoded-dev so user can use "my youcoded" to actually manage and improve their app and assistant. also, this is where "personal" memories/user profiles should be stored eventually, once we actually figure out that system. that will probably be a separate build tho
+  Approved change: Your global instructions, the ones read in every project, are edited there. Skills you turn on there apply only to chats in My YouCoded, not to every project.
+  Approved notice: On skills you said “eh maybe” in September, so mark Fails if you now want them to apply everywhere.
 ## incognito | Incognito, private chats | current
 - D1 | 2026-12-27 | mesh-sync.simplify#Q-80 | pic: none
   Asked whether files made in a No folder chat should come along when it moves to another device.
@@ -29,17 +51,79 @@ Goal: Give everyday chats a built-in home project and private chats a clean, sep
 - D9 | 2026-09-19 | chat:a4768512-19d9-4e0d-9c89-fd9f373b5bea | pic: none
   Said in chat, about: No folder becomes an incognito mode
   > we we kind of added like a no project folder mode a little while ago. Um we didn't really like think that through. Too hard, I didn't test it at all. So part of this is gonna be testing that, making sure that works, and then changing it instead of just no project folder into like an incognito mode.
+- D18 | 2026-12-30 | my-youcoded#U-incognito | pic: none
+  Incognito replaces “No folder”: a chat with no project and no lasting files. Holds. (answered)
+  Approved change: None of your skills start by themselves in it. You can still pick one yourself from the / menu.
+  Approved notice: Today “No folder” sounds private but is not. Its chats are kept, searchable and synced like any other, and all of them share one hidden folder.
+- D19 | 2026-12-30 | my-youcoded#U-device | pic: none
+  An Incognito chat never syncs to your other devices. Holds. (answered)
+  Approved change: “Never sync” was my wording, not yours, so please check it. It means you can’t start one on your computer and continue it on your phone.
+  Approved notice: It does not hide the chat from the AI company. Your messages still go to whichever model you picked, unless it runs on your own computer.
+- D22 | 2026-12-30 | my-youcoded#Q-keep | pic: none
+  What is left after you close an Incognito chat? He picked: Nothing is left (picked)
+  Approved proposal: Closing the chat removes its text, title, search entries and anything the assistant made in it. The app warns you before closing if it made files.
+  Approved option text: It is gone for good when you close it.
+  Approved option pro: Matches what Incognito means in a web browser.
+  Approved option pro: Nothing to clean up later.
+  Approved option con: Close it by accident and it can’t be recovered.
+  Approved option con: To keep a file you must save it somewhere first.
+- D23 | 2026-12-30 | my-youcoded#Q-know | pic: none
+  What may the assistant know about you in Incognito? He picked: Nothing (picked)
+  Approved proposal: Incognito starts blank: no global instructions, no notes about you, no connected services. If the environment you picked would load them, Incognito wins.
+  Approved option text: A blank assistant, every time.
+  Approved option pro: No personal details go out unless you type them.
+  Approved option pro: You get an answer not shaped by your notes.
+  Approved option con: It ignores how you like answers written, so you may have to repeat it.
+  Approved option con: It can’t check your calendar or other services.
+- D24 | 2026-12-30 | my-youcoded#Q-reach | pic: none
+  May the assistant open files on your computer in Incognito? He picked: Only what you attach (picked)
+  Approved proposal: It sees only what you attach. It can still search the web and write files for you to save, but it can’t look around your computer or run commands on it.
+  Approved option text: No looking around, no commands.
+  Approved option pro: You always know exactly what it has seen.
+  Approved option pro: It can’t change anything on your computer.
+  Approved option con: Less useful for tasks like “tidy my Downloads”. Those belong in My YouCoded.
+- D25 | 2026-12-30 | my-youcoded#Q-which | pic: none
+  If an assistant can’t keep these promises, should Incognito still offer it? He picked: Leave it out (picked)
+  Approved proposal: I test each one first. Any that passes is offered as normal. One that fails is left out of Incognito, and the list says why.
+  Approved option text: Incognito offers only assistants that pass.
+  Approved option pro: Incognito always means the same thing.
+  Approved option con: If Claude Code fails, someone with only a Claude plan can’t use Incognito.
+- D31 | 2026-12-30 | my-youcoded#Q-name | pic: none
+  Games already uses the word “Incognito”. Should one of them change? He picked: Rename the Games one (picked)
+  Approved proposal: Games says “Appear offline” instead. Incognito then only ever means a private chat.
+  Approved option text: It becomes “Appear offline”.
+  Approved option pro: One word, one meaning.
+  Approved option pro: It says what it does.
+  Approved option con: People who know the old word have to notice the change.
+- D32 | 2026-12-30 | chat:d90b9369-5b8e-4a03-91bb-40a043ff691f | pic: none
+  Said in chat, about: when Incognito is offered at all
+  > if a user ONLY has Claude code/antigravity added as providers, we should hide the incognito option altogether. should only appear after user had added a supported provider
 ## folders | No folder, Home and the folder list | current
 - D2 | 2026-12-27 | mesh-sync.simplify#Q-81 | pic: none
   Asked which home folder a chat uses after moving to another computer.
   > i think yes. but also we should never really count the "home" folder as a synced or syncable project. this will probably be another special case like "incognito" and "my youcoded". however, when we add "my youcoded", we should not offer home by default and only show home folders if the user explicitly adds to their project list.
-- D3 | 2026-12-14 | chat:2cbc4938-f9ed-45bd-b84d-f2a6bc18f872 | pic: none
-  Said in chat, about: the folder a new chat starts in on a new install.
-  > across the youcoded app, i want to default to "no folder" in the project/folder selector when a user has not added or created any project folders after installing. i think we already have a default project setting/toggle, so we can just build the app with that set to no folder to start? please investigate then explain what you'd change to accomplish this task
-  Unsettled: said before My YouCoded had its name; whether it takes this place is asked on the first deck.
 - D15 | 2026-12-28 | chat:280fffeb-ef72-4a4a-8ebf-4825ffdf85c3 | pic: none
   Said in chat, about: what this feature replaces
   > Build My YouCoded and Incognito (work item #57). They replace "No folder" and Home.
+- D20 | 2026-12-30 | my-youcoded#U-home | pic: none
+  Home is offered only to people who add it themselves. Holds. (answered)
+  Approved change: The app stops adding your home folder to the list. On computers that already have it, it leaves the list if no chat was ever started there. It never syncs.
+  Approved notice: Chats already held in Home stay in your past chats. Add a project brings the folder back at any time.
+- D30 | 2026-12-30 | my-youcoded#Q-old | pic: none
+  What happens to your existing “No folder” chats and files? He picked: Move into My YouCoded (picked)
+  Approved proposal: They move into My YouCoded, once, on the first start after the update. Nothing is deleted.
+  Approved option text: Chats and files together.
+  Approved option pro: You see all those files in one place.
+  Approved option pro: You can continue the old chats.
+  Approved option con: The files start syncing to your other devices.
+  Approved option con: My YouCoded doesn’t start empty.
+- D29 | 2026-12-30 | my-youcoded#Q-start | pic: none
+  Where should a new chat start? He picked: Always My YouCoded
+  > always default to my youcoded. never last used. obviously we still allow users to set their own default from settings still. so my youcoded is the "default default" when app is first installed, but can be switched by user at any time once more projects are added
+  Proposed before his pick: New installs start in My YouCoded. After that, the form keeps picking the project you used last. It never picks Incognito by itself.
+  Approved option text: Unless you set another default in Settings.
+  Approved option pro: Always the same, so no surprises.
+  Approved option con: One more pick for every chat in another project.
 ## later | Later work and neighbouring features | planned
 - D8 | 2026-12-26 | polish-review#b-preset | pic: none
   Assistant environments, owned by the polish chat: what each one can switch on or off.
@@ -50,4 +134,11 @@ Goal: Give everyday chats a built-in home project and private chats a clean, sep
 - D14 | 2026-10-23 | chat:9e25679b-a439-4727-9e5c-e0fe8788f683 | pic: none
   Said in chat, about: later: fully isolated chats and helpers (work item 198)
   > better allowing for fully-isolated "zero-context" sessions and subagents that i can use for either our incognito session work or just independent reviewers of code that cant unintentionally view other documents on my pc or bias their opinions by reading plan docs and such
+- D21 | 2026-12-30 | my-youcoded#U-later | pic: none
+  Three related ideas stay out of this build. Holds. (answered)
+  Approved change: Sending a request from your phone and having it handed to the right project. Turning skills on or off per project. Helpers that can’t see any of your files.
+  Approved notice: They keep their own work items. This build only makes sure My YouCoded and Incognito are ready for them.
+- D26 | 2026-12-30 | my-youcoded#Q-about | pic: none
+  In the first version, what should your assistant know about you? Something else.
+  > i think we should come back to the specifics of the memory system immediately after completing the core of this work. i want to build a much more advanced/comprehensive user memory & profiling system that meets SOTA standards from gpt/claude/hermes/opencode/etc. maybe doom scroll twitter a bit to look for ideas. i think i'd like this to reflect elements from each of my "system brain" and "journal/encyclopedia" systems. and also include a first-time (optional) user intake that both 1) walks people through importing Claude/gpt/Gemini info and also maybe a basic interview to help get some guidance on who the person is, what they want, and how they want to work with their assistant
 ## unsorted | Not filed yet | current

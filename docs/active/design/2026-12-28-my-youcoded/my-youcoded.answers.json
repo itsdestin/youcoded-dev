@@ -1,0 +1,66 @@
+{
+ "deck": "my-youcoded",
+ "answers": {
+  "U-project": {
+   "v": "yes"
+  },
+  "U-manage": {
+   "v": "yes",
+   "note": "i think a lot of this hasn't been fully fleshed out yet. i still don't think we have project-specific skills in YouCoded yet, or at least not menus. but i think my youcoded should include some pre-built instructions/tooling to help the assistant manage youcoded itself and its settings, along with at least a pointer or something to youcoded-dev so user can use \"my youcoded\" to actually manage and improve their app and assistant. also, this is where \"personal\" memories/user profiles should be stored eventually, once we actually figure out that system. that will probably be a separate build tho"
+  },
+  "U-incognito": {
+   "v": "yes"
+  },
+  "U-device": {
+   "v": "yes"
+  },
+  "U-home": {
+   "v": "yes"
+  },
+  "U-later": {
+   "v": "yes"
+  },
+  "Q-keep": {
+   "v": "pick",
+   "pick": "gone"
+  },
+  "Q-know": {
+   "v": "pick",
+   "pick": "blank"
+  },
+  "Q-reach": {
+   "v": "pick",
+   "pick": "attached"
+  },
+  "Q-which": {
+   "v": "pick",
+   "pick": "leave"
+  },
+  "Q-about": {
+   "v": "other",
+   "note": "i think we should come back to the specifics of the memory system immediately after completing the core of this work. i want to build a much more advanced/comprehensive user memory & profiling system that meets SOTA standards from gpt/claude/hermes/opencode/etc. maybe doom scroll twitter a bit to look for ideas. i think i'd like this to reflect elements from each of my \"system brain\" and \"journal/encyclopedia\" systems. and also include a first-time (optional) user intake that both 1) walks people through importing Claude/gpt/Gemini info and also maybe a basic interview to help get some guidance on who the person is, what they want, and how they want to work with their assistant"
+  },
+  "Q-devices": {
+   "v": "pick",
+   "pick": "sync"
+  },
+  "Q-change": {
+   "v": "pick",
+   "pick": "none"
+  },
+  "Q-start": {
+   "v": "pick",
+   "pick": "always",
+   "note": "always default to my youcoded. never last used. obviously we still allow users to set their own default from settings still. so my youcoded is the \"default default\" when app is first installed, but can be switched by user at any time once more projects are added"
+  },
+  "Q-old": {
+   "v": "pick",
+   "pick": "move"
+  },
+  "Q-name": {
+   "v": "pick",
+   "pick": "games"
+  }
+ },
+ "submitted": "2026-12-30T19:45:02Z"
+}
