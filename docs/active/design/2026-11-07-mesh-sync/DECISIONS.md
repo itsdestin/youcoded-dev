@@ -446,3 +446,5 @@ Titles, buttons and sentences he wrote or approved, final version. [Brackets] ar
 - Destin, to "May the app skip “Trust this folder?” when you move a chat and already trust the project on the other device?": "2. ok". Built only when the person pressed "Enable sync and download", the app created the folder itself, and the source device says the project is trusted there; otherwise the question appears as before.
 - Destin, on the Claude sign-in for the test copy on the Windows PC: "i'm already signed in on my main youcoded app. can u not reuse that".
 - Phones: "not home but will do it when back". Polish final: "not quite".
+- Destin, 12-30, asked whether a trial join with polish may start on the laptop: "yes i think we should just start the process of merging with Polish. most of whats left is kinir iteration, and a lot of it will depend on stuff being fully folded in (things like automations and pages and such meshing properly eill be refined, if they haven't been already)". Server on and release still wait for a separate word.
+- Destin, 12-30, on tests with real Claude: "we should be using hailu exclusively as our test model to save usage" (Haiku only).
