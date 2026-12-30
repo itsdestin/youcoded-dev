@@ -42,3 +42,10 @@ The "How context works" popup, per-project skills (#75), environments, the wider
 
 ## The app branch
 It starts from polish commit `3d1ee4e34` plus the approved designs. The polish branch keeps moving; ask that chat before joining newer work. Do not join app master here: the polish chat resolves that clash and it arrives with its next version. It stays local for now. **Never push `youcoded` on this branch** (its push target is set to a name that does not exist, on purpose; do not work around it). Back it up as a git bundle on the desktop PC, as the polish chat does. This workspace branch is pushed as usual.
+
+## From the Mesh and polish chats, 2026-12-30 (their reports, not Destin's words)
+- Draw on `3d1ee4e34`, matching the Mesh layout in `origin/session/64-mesh-join` (`2e16241d4`, frozen). Build on the joined Mesh and polish tree: the polish chat reviews it and says when to move. Draw the new-chat form last; Environments round 2 changes it.
+- Closing one chat is `CloseSessionPrompt.tsx`, which nobody is redrawing. `QuitSessionsPrompt.tsx` on the Mesh branch is the approved look to match: existing dialog, one compact warning, one danger button.
+- Incognito is decided when the chat starts: never in the Mesh, other devices' lists, "Continue here", the super-host or the server.
+- My YouCoded syncs only while the Mesh is on (off by default). Two devices' My YouCoded, each with its moved chats and files, must become one project. Ask the Mesh chat before building that.
+- For the deck: Incognito on, then a Claude Code or Gemini subscription model picked.
