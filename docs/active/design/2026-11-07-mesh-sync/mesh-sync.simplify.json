@@ -5338,8 +5338,15 @@
     {
      "id": "cards",
      "call": "Chat cards",
-     "why": "The warning lines are gone. Follows: the other Resume cards.",
+     "why": "The warning lines are gone, on computer and phone. Follows: the other Resume cards.",
      "picture": "images-redo/cards.png",
+     "shows": "built"
+    },
+    {
+     "id": "notice",
+     "call": "Notice in an opened chat",
+     "why": "New: “Sync stopped for this project and cannot start by itself.” with a “Sync problem” button. The app’s own words; placing them here is a draft.",
+     "picture": "images-redo/notice.png",
      "shows": "built"
     },
     {
@@ -5394,7 +5401,7 @@
     {
      "id": "notes",
      "call": "Sync box: Notes/notes",
-     "why": "Looks the same here. “Rename all” for this is built for the computer holding both files; not pictured.",
+     "why": "“Rename” is now in the red box and opens the rename window. Follows: the Windows-name box.",
      "picture": "images-redo/box-capitals.png",
      "shows": "built"
     },
@@ -5418,6 +5425,11 @@
      "why": "No longer says closing ends the sessions, or that automations don’t run while closed. Gains “Cancel”. Follows: the close-a-chat window.",
      "picture": "images-redo/close.png",
      "shows": "built"
+    },
+    {
+     "id": "auto",
+     "call": "Automation and clock warnings",
+     "why": "Those sentences are gone; the app sorts it out itself. A device taken out of the network shows its automations as “Paused”."
     }
    ],
    "gallery": true
