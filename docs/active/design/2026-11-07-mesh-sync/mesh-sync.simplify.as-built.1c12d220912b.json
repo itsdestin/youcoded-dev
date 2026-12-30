@@ -5458,6 +5458,11 @@
      "id": "w6",
      "call": "“Can’t be updated yet. Close it if it’s open.” “A shortcut, so it isn’t synced.” “Its own Git project, so it isn’t synced.” “Not syncing.”",
      "why": "Reasons under each file."
+    },
+    {
+     "id": "w7",
+     "call": "“Can’t be read yet. Close it if it’s open.” “Can’t be saved yet. It carries on by itself.” “Not on this device yet. It carries on by itself.”",
+     "why": "The other reasons, not pictured."
     }
    ]
   }
