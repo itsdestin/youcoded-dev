@@ -1,0 +1,264 @@
+{
+ "references": {
+  "my-youcoded": {
+   "code": "199fc8a87d9637e6",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "screens": [
+    {
+     "picture": "references/07b7ffc3ca35b72da6d7.png",
+     "label": "Project page, Instructions and memories",
+     "take": "Header card, tabs and the global instructions row, already there.",
+     "sha": "07b7ffc3ca35b72da6d7",
+     "taken": "2026-12-30T19:45:44.766Z"
+    },
+    {
+     "picture": "references/dace29ee102ba73520c0.png",
+     "label": "Instructions file editor",
+     "take": "Opening and editing instructions in place, with a short explainer.",
+     "sha": "dace29ee102ba73520c0",
+     "taken": "2026-12-30T19:45:44.679Z"
+    },
+    {
+     "picture": "references/d4a57ac06e223075ff11.png",
+     "label": "Project page on a phone",
+     "take": "Header without management buttons; one full-width New conversation.",
+     "sha": "d4a57ac06e223075ff11",
+     "taken": "2026-12-30T19:45:45.662Z"
+    },
+    {
+     "picture": "references/0b29ce2b4d7655cd70c8.png",
+     "label": "Help and feedback popup",
+     "take": "The Contribute row: icon, title, one line, arrow.",
+     "sha": "0b29ce2b4d7655cd70c8",
+     "taken": "2026-12-30T19:46:58.934Z"
+    }
+   ],
+   "new": []
+  },
+  "starting": {
+   "code": "002d7234d6a511c0",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "screens": [
+    {
+     "picture": "references/9f49a6b74a674558280b.png",
+     "label": "Project list for a new chat",
+     "take": "Pinned top row with icon and one line saying what it means.",
+     "sha": "9f49a6b74a674558280b",
+     "taken": "2026-12-30T19:45:44.927Z"
+    },
+    {
+     "picture": "references/ca5c63b5493290b17c4b.png",
+     "label": "Phone menu's new chat form",
+     "take": "Three labelled fields, full-width button; keep that order and spacing.",
+     "sha": "ca5c63b5493290b17c4b",
+     "taken": "2026-12-30T19:45:45.506Z"
+    },
+    {
+     "picture": "references/70a8e6c1b70de743f919.png",
+     "label": "First screen on a phone",
+     "take": "Same form card on a narrow screen, nothing extra around it.",
+     "sha": "70a8e6c1b70de743f919",
+     "taken": "2026-12-30T19:45:43.738Z"
+    }
+   ],
+   "new": [
+    "A built-in mark setting My YouCoded apart from ordinary projects."
+   ]
+  },
+  "incognito-chat": {
+   "code": "977c9e449610ffa4",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "screens": [
+    {
+     "picture": "references/9697c44c9992bbf49e05.png",
+     "label": "Empty new chat",
+     "take": "Centred one-line greeting; quiet strip that stays above the box.",
+     "sha": "9697c44c9992bbf49e05",
+     "taken": "2026-12-30T19:46:32.042Z"
+    },
+    {
+     "picture": "references/7901371130b57d422725.png",
+     "label": "What the assistant was given",
+     "take": "The top strip opens a plain list of what's included.",
+     "sha": "7901371130b57d422725",
+     "taken": "2026-12-30T19:45:45.810Z"
+    },
+    {
+     "picture": "references/c634d719b7b07bbaccc4.png",
+     "label": "Unsaved files warning on quit",
+     "take": "Each file as a row with Save; red discard above Cancel.",
+     "sha": "c634d719b7b07bbaccc4",
+     "taken": "2026-12-30T19:45:44.546Z"
+    },
+    {
+     "picture": "references/63f394c44479ed24ca9f.png",
+     "label": "Take over conversation popup",
+     "take": "Small popup: few words, two stacked full-width buttons.",
+     "sha": "63f394c44479ed24ca9f",
+     "taken": "2026-12-30T19:45:44.544Z"
+    }
+   ],
+   "new": [
+    "An Incognito mark always visible on the chat and its tab.",
+    "Empty-chat explanation of what Incognito keeps and leaves out.",
+    "Saving a copy of a made file before closing."
+   ]
+  }
+ },
+ "worded": [
+  {
+   "code": "1e43da056a780f22",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "pictures": [
+    {
+     "picture": "midnight.png",
+     "sha": "b4a29e48c22be3c46f4b",
+     "taken": "2026-12-30T19:55:07.136Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "58737acf8dc0e4cd6b06",
+     "taken": "2026-12-30T19:55:06.841Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "8c1f854988b49e819055",
+     "taken": "2026-12-30T19:55:07.247Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "d09184fdb5af72476ece",
+     "taken": "2026-12-30T19:55:06.741Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "3d0a4bea9224e51968c4",
+     "taken": "2026-12-30T19:55:05.576Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "b404636c13a27ef8f063",
+     "taken": "2026-12-30T19:55:05.707Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "60c9c8692d90e50c09f0",
+     "taken": "2026-12-30T19:55:05.323Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "e06a770a92f2b3f34af2",
+     "taken": "2026-12-30T19:55:05.610Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "11688f603908d2ed01c5",
+     "taken": "2026-12-30T19:55:05.700Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "595c303a0b976ddd7733",
+     "taken": "2026-12-30T19:55:05.305Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "0947a537e7f9b6dceb24",
+     "taken": "2026-12-30T19:55:05.679Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "5d3c6386c5c0b1fe8153",
+     "taken": "2026-12-30T19:55:07.037Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "6b41f1e7b38544798051",
+     "taken": "2026-12-30T19:55:06.726Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "bd849f6fbd804c9cb069",
+     "taken": "2026-12-30T19:55:07.985Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "fc7d194da8fff1d50701",
+     "taken": "2026-12-30T19:55:08.092Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "fd2a27de396ba2200e5d",
+     "taken": "2026-12-30T19:55:08.262Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "047acbf2713d5d8a9ea5",
+     "taken": "2026-12-30T19:55:07.932Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "a759a6bf1c4a3c0cfc30",
+     "taken": "2026-12-30T19:55:06.783Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "c698dbce70eded15fdf3",
+     "taken": "2026-12-30T19:55:07.954Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "c8072ee931d498dc1204",
+     "taken": "2026-12-30T19:55:07.581Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "aa2df70aaa17f378a904",
+     "taken": "2026-12-30T19:55:08.157Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "687e8019f23a509f6331",
+     "taken": "2026-12-30T19:55:08.203Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "d74acfd76b45a0b1730d",
+     "taken": "2026-12-30T19:55:06.855Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "d5518fc298184bd0b539",
+     "taken": "2026-12-30T19:55:07.276Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "4a7a2ab71a658b3ee11a",
+     "taken": "2026-12-30T19:55:07.323Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "a52a3b4618b0ae9c4a76",
+     "taken": "2026-12-30T19:55:06.821Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "d49bfc7c90dc1ec62c09",
+     "taken": "2026-12-30T19:55:07.733Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "1db92b28a8c61fc08da6",
+     "taken": "2026-12-30T19:55:07.653Z"
+    }
+   ],
+   "changes": [
+    "It is deleted when you close it. Your assistant knows nothing about you here, and sees only the files you attach. → This chat is deleted when you close it. Your assistant knows nothing about you and sees only what you type and attach.",
+    "Deleted when you close it. Your assistant sees only what you type and attach. → This chat is deleted when you close it. Your assistant knows nothing about you and sees only what you type and attach.",
+    "Deleted when you close it (strip and top marker) → It is deleted when you close it",
+    "Save any files you want to keep. → (removed)",
+    "Used in every project → They apply in every project",
+    "Ask your assistant in a chat → Ask in a new conversation"
+   ]
+  }
+ ]
+}

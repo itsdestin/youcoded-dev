@@ -1,0 +1,1157 @@
+{
+ "title": "My YouCoded and Incognito",
+ "key": "my-youcoded",
+ "out": "my-youcoded.html",
+ "grows": true,
+ "tag": "feature",
+ "stage": "design",
+ "rounds_before": 0,
+ "themes": [
+  "midnight",
+  "light"
+ ],
+ "retired": {
+  "O-picture": "You skipped it. The drawings are here instead."
+ },
+ "steps": [
+  {
+   "id": "P-understand",
+   "page": "How I understand this",
+   "intro": "Mark each one Holds or Fails. A few words on a Fails is enough.",
+   "stage": "understanding"
+  },
+  {
+   "id": "U-project",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, and the folder list when you start a chat",
+   "headline": "My YouCoded is a normal project that comes with the app.",
+   "changed": "It is there from the first launch, for everyday requests that belong to no other project. It has its own files, chats and instructions, and it syncs like any project.",
+   "notice": "The first-run tour introduces it as your assistant, which you can shape your way. It works fine if you change nothing.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-manage",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, My YouCoded",
+   "headline": "My YouCoded is where you manage your assistant as a whole.",
+   "changed": "Your global instructions, the ones read in every project, are edited there. Skills you turn on there apply only to chats in My YouCoded, not to every project.",
+   "notice": "On skills you said “eh maybe” in September, so mark Fails if you now want them to apply everywhere.",
+   "yes": "Holds",
+   "no": "Fails",
+   "resolved": "The drawn page has a way in to YouCoded’s settings and to improving the app. Skill menus and personal memory stay separate, later work."
+  },
+  {
+   "id": "U-incognito",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "The folder list when you start a chat",
+   "headline": "Incognito replaces “No folder”: a chat with no project and no lasting files.",
+   "changed": "None of your skills start by themselves in it. You can still pick one yourself from the / menu.",
+   "notice": "Today “No folder” sounds private but is not. Its chats are kept, searchable and synced like any other, and all of them share one hidden folder.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-device",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "An open Incognito chat",
+   "headline": "An Incognito chat never syncs to your other devices.",
+   "changed": "“Never sync” was my wording, not yours, so please check it. It means you can’t start one on your computer and continue it on your phone.",
+   "notice": "It does not hide the chat from the AI company. Your messages still go to whichever model you picked, unless it runs on your own computer.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-home",
+   "part": "folders",
+   "words": true,
+   "surface": "Home folder",
+   "path": "The folder list when you start a chat",
+   "headline": "Home is offered only to people who add it themselves.",
+   "changed": "The app stops adding your home folder to the list. On computers that already have it, it leaves the list if no chat was ever started there. It never syncs.",
+   "notice": "Chats already held in Home stay in your past chats. Add a project brings the folder back at any time.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "U-later",
+   "part": "later",
+   "words": true,
+   "surface": "Scope",
+   "path": "What this build covers",
+   "headline": "Three related ideas stay out of this build.",
+   "changed": "Sending a request from your phone and having it handed to the right project. Turning skills on or off per project. Helpers that can’t see any of your files.",
+   "notice": "They keep their own work items. This build only makes sure My YouCoded and Incognito are ready for them.",
+   "yes": "Holds",
+   "no": "Fails"
+  },
+  {
+   "id": "P-incognito",
+   "page": "Incognito",
+   "intro": "Four rules for private chats.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-keep",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Closing an Incognito chat",
+   "headline": "What is left after you close an Incognito chat?",
+   "today": "A “No folder” chat stays in your past chats and in search, with its title and tags. The app has no way to delete any chat.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "Someone who picks Incognito expects it to leave nothing behind.",
+   "proposal": "Closing the chat removes its text, title, search entries and anything the assistant made in it. The app warns you before closing if it made files.",
+   "options": [
+    {
+     "id": "gone",
+     "label": "Nothing is left",
+     "summary": "It is gone for good when you close it.",
+     "pros": [
+      "Matches what Incognito means in a web browser.",
+      "Nothing to clean up later."
+     ],
+     "cons": [
+      "Close it by accident and it can’t be recovered.",
+      "To keep a file you must save it somewhere first."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "keep-choice",
+     "label": "Gone, unless you keep it",
+     "summary": "The same, plus a way to turn the chat into a normal My YouCoded chat.",
+     "pros": [
+      "A chat that turns out useful is not lost."
+     ],
+     "cons": [
+      "One more button to understand.",
+      "Once kept, it syncs and is searchable like any chat."
+     ]
+    },
+    {
+     "id": "stays",
+     "label": "It stays on this device",
+     "summary": "It appears in past chats, marked Incognito, until you delete it.",
+     "pros": [
+      "You can come back to it."
+     ],
+     "cons": [
+      "Anyone using your computer can open it.",
+      "Needs a new way to delete a chat."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-know",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "The first message in an Incognito chat",
+   "headline": "What may the assistant know about you in Incognito?",
+   "today": "A “No folder” chat says “no instructions”, but it still reads your global instructions. It can also use your connected services, such as a calendar.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "Personal details in your instructions shape the answers and are sent along, even though the app says otherwise.",
+   "proposal": "Incognito starts blank: no global instructions, no notes about you, no connected services. If the environment you picked would load them, Incognito wins.",
+   "options": [
+    {
+     "id": "blank",
+     "label": "Nothing",
+     "summary": "A blank assistant, every time.",
+     "pros": [
+      "No personal details go out unless you type them.",
+      "You get an answer not shaped by your notes."
+     ],
+     "cons": [
+      "It ignores how you like answers written, so you may have to repeat it.",
+      "It can’t check your calendar or other services."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "style",
+     "label": "Your global instructions only",
+     "summary": "No notes about you and no connected services.",
+     "pros": [
+      "It still writes the way you like."
+     ],
+     "cons": [
+      "Anything personal in those instructions is sent."
+     ]
+    },
+    {
+     "id": "env",
+     "label": "Whatever the environment says",
+     "summary": "Incognito changes only what is kept afterwards.",
+     "pros": [
+      "One place decides what the assistant reads."
+     ],
+     "cons": [
+      "An ordinary environment would bring your details in, and it’s easy not to notice."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-reach",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Asking for something on your computer in an Incognito chat",
+   "headline": "May the assistant open files on your computer in Incognito?",
+   "today": "A “No folder” chat starts in an empty folder. It can open files elsewhere on your computer, but it asks you first, unless you turned asking off.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "A private, blank chat that can look through your documents is not really blank.",
+   "proposal": "It sees only what you attach. It can still search the web and write files for you to save, but it can’t look around your computer or run commands on it.",
+   "options": [
+    {
+     "id": "attached",
+     "label": "Only what you attach",
+     "summary": "No looking around, no commands.",
+     "pros": [
+      "You always know exactly what it has seen.",
+      "It can’t change anything on your computer."
+     ],
+     "cons": [
+      "Less useful for tasks like “tidy my Downloads”. Those belong in My YouCoded."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "asks",
+     "label": "It asks every time",
+     "summary": "Even if you normally let it work without asking.",
+     "pros": [
+      "It can do anything, with your yes."
+     ],
+     "cons": [
+      "Interruptions, and one quick yes can expose a private file."
+     ]
+    },
+    {
+     "id": "same",
+     "label": "The same as other chats",
+     "summary": "Your usual permission setting applies.",
+     "pros": [
+      "Nothing new to learn."
+     ],
+     "cons": [
+      "With asking turned off, it can read your files without telling you."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-which",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Choosing a model for an Incognito chat",
+   "headline": "If an assistant can’t keep these promises, should Incognito still offer it?",
+   "today": "Claude Code and Antigravity are separate programs inside YouCoded. Claude Code saves its own record of every chat. YouCoded can only clean up afterwards.",
+   "checked": "Read in the code, and Claude Code’s own help on this computer, on 28 December. Removal not tested.",
+   "problem": "I haven’t tested yet whether everything they save can be removed. If some can’t, Incognito would promise more than it does.",
+   "proposal": "I test each one first. Any that passes is offered as normal. One that fails is left out of Incognito, and the list says why.",
+   "options": [
+    {
+     "id": "leave",
+     "label": "Leave it out",
+     "summary": "Incognito offers only assistants that pass.",
+     "pros": [
+      "Incognito always means the same thing."
+     ],
+     "cons": [
+      "If Claude Code fails, someone with only a Claude plan can’t use Incognito."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "note",
+     "label": "Offer it with a note",
+     "summary": "The chat says plainly what that program keeps.",
+     "pros": [
+      "Everyone gets Incognito."
+     ],
+     "cons": [
+      "Two kinds of private, and people skip notes."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-my",
+   "page": "My YouCoded",
+   "intro": "What it holds, and what you can change about it.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-about",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, My YouCoded",
+   "headline": "In the first version, what should your assistant know about you?",
+   "today": "Claude Code keeps memories, separately for each project, and writes them by itself. YouCoded’s own assistant remembers nothing between chats, apart from the instructions you write.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "You described My YouCoded as holding what the assistant knows about you. Today there is nothing to put there except instructions.",
+   "proposal": "My YouCoded gets a page about you, read in every chat except Incognito. You can edit it. The assistant adds to it only when you ask it to remember something.",
+   "options": [
+    {
+     "id": "page",
+     "label": "A page about you",
+     "summary": "Starts empty. You, or the assistant when asked, fill it in.",
+     "pros": [
+      "“Remember that I’m vegetarian” works, in every project.",
+      "Nothing is saved behind your back."
+     ],
+     "cons": [
+      "More to build now.",
+      "A little of every chat’s room goes to it."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "later",
+     "label": "Instructions only for now",
+     "summary": "Memory comes later, as its own piece of work.",
+     "pros": [
+      "A smaller first version, sooner."
+     ],
+     "cons": [
+      "On day one, My YouCoded is little more than an empty project with instructions."
+     ]
+    }
+   ],
+   "resolved": "Memory is its own project, starting right after this one. Your full description is saved for it. Nothing about memory is drawn here."
+  },
+  {
+   "id": "Q-devices",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Editing your global instructions",
+   "headline": "Should your global instructions follow you to your other devices?",
+   "today": "They live in one file on each computer. Cloud backup can copy it out, but it never comes back down to another device.",
+   "checked": "Read in the code of this version on 28 December. A shared setup across devices is also a separate, unstarted work item (#248).",
+   "problem": "My YouCoded syncs, and these instructions are edited there. If they alone stay behind, your assistant acts differently on each device.",
+   "proposal": "They sync with My YouCoded. If two devices already have different ones, the app shows both and asks you which to keep, once.",
+   "options": [
+    {
+     "id": "sync",
+     "label": "Yes, everywhere",
+     "summary": "One set of instructions on all your devices.",
+     "pros": [
+      "Change it once and it applies everywhere."
+     ],
+     "cons": [
+      "Notes about one computer reach the others too.",
+      "Claude Code outside YouCoded reads the same file, so it changes there as well."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "local",
+     "label": "No, each device its own",
+     "summary": "Only the project’s own files sync.",
+     "pros": [
+      "Nothing changes in a file you may have written by hand."
+     ],
+     "cons": [
+      "You repeat every change on every device.",
+      "My YouCoded looks synced, but this part isn’t."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-change",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, My YouCoded, its buttons",
+   "headline": "What may someone change about My YouCoded?",
+   "today": "Any project can be renamed, removed from the list (its files stay) or set to stop syncing.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "Everyday chats and your global instructions live here. Remove it, and they have no home.",
+   "proposal": "You can rename it and turn its syncing off. You can’t remove it.",
+   "options": [
+    {
+     "id": "no-remove",
+     "label": "Everything but removing it",
+     "summary": "Rename it, or stop syncing it.",
+     "pros": [
+      "It’s always there when you need it.",
+      "You can still name it your way."
+     ],
+     "cons": [
+      "Someone who never uses it still sees it in the list."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "all",
+     "label": "Everything",
+     "summary": "Like any project. Add a project brings it back.",
+     "pros": [
+      "Full control."
+     ],
+     "cons": [
+      "Remove it by mistake and your global instructions seem to vanish.",
+      "New chats need another place to start."
+     ]
+    },
+    {
+     "id": "none",
+     "label": "Nothing",
+     "summary": "Always the same name, always synced.",
+     "pros": [
+      "Help and the tour always match what you see."
+     ],
+     "cons": [
+      "No way to keep it off your other devices."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-switch",
+   "page": "Switching over",
+   "intro": "Where chats start, and what happens to what you already have.",
+   "stage": "understanding"
+  },
+  {
+   "id": "Q-start",
+   "part": "folders",
+   "words": true,
+   "surface": "Starting a chat",
+   "path": "The folder list when you start a chat",
+   "headline": "Where should a new chat start?",
+   "today": "The form picks the project you used last. On a new computer that is Home. On a new phone it is “No folder”. You can set a fixed default in Settings.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "In December you asked for “No folder” when someone has no projects. That was before My YouCoded, and its replacement, Incognito, would forget every chat.",
+   "proposal": "New installs start in My YouCoded. After that, the form keeps picking the project you used last. It never picks Incognito by itself.",
+   "options": [
+    {
+     "id": "last",
+     "label": "My YouCoded, then last used",
+     "summary": "Works as today once you have projects.",
+     "pros": [
+      "Handy when you work in one project for days."
+     ],
+     "cons": [
+      "A quick everyday question can land in your last project by mistake."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "always",
+     "label": "Always My YouCoded",
+     "summary": "Unless you set another default in Settings.",
+     "pros": [
+      "Always the same, so no surprises."
+     ],
+     "cons": [
+      "One more pick for every chat in another project."
+     ]
+    }
+   ],
+   "resolved": "New chats always start in My YouCoded unless you set another default in Settings. The last-used project is never picked."
+  },
+  {
+   "id": "Q-old",
+   "part": "folders",
+   "words": true,
+   "surface": "After the update",
+   "path": "Past chats, and Projects",
+   "headline": "What happens to your existing “No folder” chats and files?",
+   "today": "All “No folder” chats share one hidden folder. Yours holds a cat page, a flappy bird game and a street fighter game. It isn’t in Projects, so you only reach a file from the chat that made it.",
+   "checked": "Read in the code, and looked at the folder on this laptop (without changing it), on 28 December.",
+   "problem": "When “No folder” goes away, those chats and files need somewhere to live.",
+   "proposal": "They move into My YouCoded, once, on the first start after the update. Nothing is deleted.",
+   "options": [
+    {
+     "id": "move",
+     "label": "Move into My YouCoded",
+     "summary": "Chats and files together.",
+     "pros": [
+      "You see all those files in one place.",
+      "You can continue the old chats."
+     ],
+     "cons": [
+      "The files start syncing to your other devices.",
+      "My YouCoded doesn’t start empty."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "stay",
+     "label": "Leave them where they are",
+     "summary": "Old chats stay in past chats, under “No folder”.",
+     "pros": [
+      "Nothing moves or starts syncing."
+     ],
+     "cons": [
+      "An old name lingers in the app.",
+      "The files stay hard to find."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-name",
+   "part": "incognito",
+   "words": true,
+   "surface": "Games and chats",
+   "path": "Games, your status",
+   "headline": "Games already uses the word “Incognito”. Should one of them change?",
+   "today": "In Games, going incognito hides you from friends so they can’t see or challenge you. It has nothing to do with chats.",
+   "checked": "Read in the code of this version on 28 December. Not run.",
+   "problem": "Someone who is incognito in Games may think their chats are private too.",
+   "proposal": "Games says “Appear offline” instead. Incognito then only ever means a private chat.",
+   "options": [
+    {
+     "id": "games",
+     "label": "Rename the Games one",
+     "summary": "It becomes “Appear offline”.",
+     "pros": [
+      "One word, one meaning.",
+      "It says what it does."
+     ],
+     "cons": [
+      "People who know the old word have to notice the change."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "both",
+     "label": "Keep both",
+     "summary": "They are in different parts of the app.",
+     "pros": [
+      "Nothing to change."
+     ],
+     "cons": [
+      "The privacy mix-up stays possible."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "P-start",
+   "page": "Starting a chat",
+   "intro": "Every version starts on My YouCoded.",
+   "stage": "design"
+  },
+  {
+   "id": "D-start",
+   "part": "folders",
+   "words": true,
+   "surface": "Starting a chat",
+   "path": "New session",
+   "headline": "How do you choose Incognito when you start a chat?",
+   "today": "The project list starts with “No folder”, then your projects.",
+   "checked": "Drawn in the real app with practice data, on 30 December. Nothing works yet.",
+   "problem": "Incognito isn’t a project, but it takes the place of one.",
+   "proposal": "Pick one of three. None of them shows Incognito to someone who only has Claude Code or Antigravity set up.",
+   "matched": "starting",
+   "in_app": [
+    "incognitoStart"
+   ],
+   "variants": [
+    {
+     "id": "list",
+     "label": "In the project list",
+     "summary": "Incognito sits right under My YouCoded, above your projects.",
+     "picture": "pictures/start-list.png",
+     "caption": "The list open",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/start-list-on.png",
+       "label": "Incognito chosen",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/start-list-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "One list to look at, as today.",
+      "The form stays short."
+     ],
+     "cons": [
+      "You only see Incognito after opening the list."
+     ],
+     "reuse": {
+      "from": [
+       "Project list",
+       "New-chat form"
+      ],
+      "new": [
+       "House icon for My YouCoded",
+       "Hat and glasses icon"
+      ]
+     },
+     "recommended": true
+    },
+    {
+     "id": "switch",
+     "label": "A switch",
+     "summary": "A switch at the bottom of the form. Turned on, the project box goes away.",
+     "picture": "pictures/start-switch.png",
+     "caption": "Off",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/start-switch-on.png",
+       "label": "On",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/start-switch-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Always in view.",
+      "One press."
+     ],
+     "cons": [
+      "One more line on every new chat, even for people who never use it."
+     ],
+     "reuse": {
+      "from": [
+       "The app’s switch",
+       "New-chat form"
+      ]
+     }
+    },
+    {
+     "id": "tabs",
+     "label": "Two choices at the top",
+     "summary": "You choose Project or Incognito first, then the rest.",
+     "picture": "pictures/start-tabs.png",
+     "caption": "Project",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/start-tabs-on.png",
+       "label": "Incognito",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/start-tabs-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "The clearest difference between the two."
+     ],
+     "cons": [
+      "Gives Incognito the same weight as every project together.",
+      "Takes the most room."
+     ],
+     "reuse": {
+      "from": [
+       "The app’s side-by-side choices",
+       "New-chat form"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-chat",
+   "page": "An open Incognito chat",
+   "intro": "How you can tell, and what happens when you close it.",
+   "stage": "design"
+  },
+  {
+   "id": "D-chat",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "An open Incognito chat",
+   "headline": "How should an open chat show that it’s Incognito?",
+   "today": "Every chat looks the same once it’s open.",
+   "checked": "Drawn in the real app with practice data, on 30 December. Nothing works yet.",
+   "problem": "If you can’t tell at a glance, you might type something private in the wrong chat, or close one you wanted to keep.",
+   "proposal": "Pick one of three marks. It stays in view for the whole chat. The words in the empty chat are the same in all three.",
+   "matched": "incognito-chat",
+   "in_app": [
+    "incognitoChat"
+   ],
+   "variants": [
+    {
+     "id": "strip",
+     "label": "A line above the message box",
+     "summary": "It sits where the app already shows notices.",
+     "picture": "pictures/chat-strip-near.png",
+     "caption": "The mark, close up",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/chat-strip-empty.png",
+       "label": "Before the first message",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-strip.png",
+       "label": "During the chat",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-strip-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Right where you are about to type.",
+      "Room to say what happens on closing."
+     ],
+     "cons": [
+      "Takes one line of the chat."
+     ],
+     "reuse": {
+      "from": [
+       "Notice line above the message box"
+      ],
+      "new": [
+       "Hat and glasses icon"
+      ]
+     },
+     "recommended": true
+    },
+    {
+     "id": "box",
+     "label": "In the message box",
+     "summary": "A label inside the box, with a dashed edge around it.",
+     "picture": "pictures/chat-box-near.png",
+     "caption": "The mark, close up",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/chat-box-empty.png",
+       "label": "Before the first message",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-box.png",
+       "label": "During the chat",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-box-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Takes no extra room."
+     ],
+     "cons": [
+      "On a phone it squeezes what you type.",
+      "Doesn’t say the chat will be deleted."
+     ],
+     "reuse": {
+      "from": [
+       "Message box",
+       "Status label"
+      ],
+      "new": [
+       "Dashed edge on the message box"
+      ]
+     }
+    },
+    {
+     "id": "top",
+     "label": "At the top of the chat",
+     "summary": "A small label under the top bar.",
+     "picture": "pictures/chat-top-near.png",
+     "caption": "The mark, close up",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/chat-top-empty.png",
+       "label": "Before the first message",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-top.png",
+       "label": "During the chat",
+       "shows": "proposed"
+      },
+      {
+       "picture": "pictures/chat-top-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Out of the way of typing."
+     ],
+     "cons": [
+      "Far from where you’re looking when you type.",
+      "Takes one line of the chat."
+     ],
+     "reuse": {
+      "from": [
+       "Row used by Find in chat"
+      ],
+      "new": [
+       "Hat and glasses icon"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "D-close",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Closing an Incognito chat",
+   "headline": "What should the warning look like when the chat made files?",
+   "today": "Closing a chat asks about tags and notes. Nothing is ever deleted.",
+   "checked": "Drawn in the real app with practice data, on 30 December. Nothing works yet.",
+   "problem": "Closing an Incognito chat deletes it and its files for good.",
+   "proposal": "This appears only if the assistant made files. Otherwise the chat closes straight away. Both follow the window-closing popup you approved.",
+   "matched": "incognito-chat",
+   "in_app": [
+    "incognitoClose"
+   ],
+   "variants": [
+    {
+     "id": "rows",
+     "label": "Each file, with Save",
+     "summary": "Save the ones you want, one by one.",
+     "picture": "pictures/close-rows.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/close-rows-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "You see exactly what you’d lose.",
+      "Keep one file without the rest."
+     ],
+     "cons": [
+      "Gets long with many files, so the list would scroll."
+     ],
+     "reuse": {
+      "from": [
+       "One-job popup",
+       "File rows from Unsaved changes",
+       "Warning box"
+      ],
+      "new": [
+       "Saving a copy from this popup"
+      ]
+     },
+     "recommended": true
+    },
+    {
+     "id": "note",
+     "label": "One warning, one Save files button",
+     "summary": "Says how many files, and saves them all to a folder.",
+     "picture": "pictures/close-note.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/close-note-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Short, and quick to answer."
+     ],
+     "cons": [
+      "You can’t see which files, or keep just one."
+     ],
+     "reuse": {
+      "from": [
+       "One-job popup",
+       "Warning box"
+      ],
+      "new": [
+       "Saving copies from this popup"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-page",
+   "page": "The My YouCoded page",
+   "intro": "It has no Rename, Remove or Stop syncing.",
+   "stage": "design"
+  },
+  {
+   "id": "D-page",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, My YouCoded",
+   "headline": "Where should My YouCoded keep the things only it has?",
+   "today": "Every project has Files, Conversations, and Instructions & memories. Global instructions are at the bottom of the last one, in every project.",
+   "checked": "Drawn in the real app with practice data, on 30 December. Nothing works yet.",
+   "problem": "My YouCoded also needs a way to change YouCoded’s settings and to improve the app itself.",
+   "proposal": "Pick one of three places. Settings opens a chat about what you want to change. Improve opens the setup that’s already in Settings.",
+   "matched": "my-youcoded",
+   "in_app": [
+    "myYouCodedPage"
+   ],
+   "variants": [
+    {
+     "id": "tab",
+     "label": "Its own tab, opened first",
+     "summary": "A “Your assistant” tab before Files.",
+     "picture": "pictures/page-tab.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/page-tab-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Feels like the home of your assistant.",
+      "Room for personal memory later."
+     ],
+     "cons": [
+      "Your files are one press further away."
+     ],
+     "reuse": {
+      "from": [
+       "Project page",
+       "Settings rows"
+      ]
+     },
+     "recommended": true
+    },
+    {
+     "id": "cards",
+     "label": "Three cards above the tabs",
+     "summary": "Always there, whichever tab is open.",
+     "picture": "pictures/page-cards.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/page-cards-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Everything is one press away."
+     ],
+     "cons": [
+      "Pushes your files down, most of all on a phone.",
+      "Little room to add more later."
+     ],
+     "reuse": {
+      "from": [
+       "Project page",
+       "Settings rows"
+      ]
+     }
+    },
+    {
+     "id": "instructions",
+     "label": "On the instructions tab",
+     "summary": "Added under the global instructions already there.",
+     "picture": "pictures/page-instructions.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/page-instructions-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "The smallest change."
+     ],
+     "cons": [
+      "Easy to miss at the bottom.",
+      "Settings and app changes aren’t really instructions."
+     ],
+     "reuse": {
+      "from": [
+       "Instructions & memories tab",
+       "Settings rows"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "P-rules",
+   "page": "Three rules",
+   "intro": "These came up while drawing.",
+   "stage": "design"
+  },
+  {
+   "id": "Q-settings",
+   "part": "my-youcoded",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Asking the assistant to change YouCoded",
+   "late": "You asked for My YouCoded to help manage YouCoded and its settings.",
+   "headline": "When you ask for a settings change, may the assistant make it by itself?",
+   "today": "The assistant can’t change YouCoded’s settings. It can only tell you where to look.",
+   "checked": "Read in the code on 30 December. Not run.",
+   "problem": "A website or file it reads could try to trick it into changing something that protects you.",
+   "proposal": "Everyday settings change at once, and it tells you what changed. Anything about permissions, sign-ins, money or privacy it never changes. It opens that screen for you instead.",
+   "options": [
+    {
+     "id": "split",
+     "label": "Everyday ones, yes",
+     "summary": "Themes, sounds and defaults change at once. Sensitive ones stay in your hands.",
+     "pros": [
+      "“Make the text bigger” just works.",
+      "Nothing that protects you can change behind your back."
+     ],
+     "cons": [
+      "You need to know there are two kinds."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "ask",
+     "label": "Ask me every time",
+     "summary": "It shows each change and waits for your yes, sensitive ones included.",
+     "pros": [
+      "One simple rule."
+     ],
+     "cons": [
+      "A yes for every small change.",
+      "A quick yes could loosen something important."
+     ]
+    },
+    {
+     "id": "show",
+     "label": "Only show me where",
+     "summary": "It opens the right screen, and you change it.",
+     "pros": [
+      "It can never change a setting."
+     ],
+     "cons": [
+      "Hardly helps you manage YouCoded."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-mix",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Starting an Incognito chat, then choosing a model",
+   "late": "The Assistant Environments work asked what happens here.",
+   "headline": "What if you choose Incognito, then a model that can’t keep its promises?",
+   "today": "Your Claude and Gemini subscription models are always in the model list. They run in Claude Code and Antigravity.",
+   "checked": "From your Assistant Environments answers. I still have to test whether either program can keep Incognito’s promises.",
+   "problem": "If they can’t, Incognito and that model don’t go together, and the app has to give way on one of them.",
+   "proposal": "You can still press the model. A small popup says it doesn’t work in Incognito, and offers to use it in My YouCoded instead.",
+   "options": [
+    {
+     "id": "offer",
+     "label": "Offer to leave Incognito",
+     "summary": "The popup has two buttons: use it in My YouCoded, or cancel.",
+     "pros": [
+      "Works like the environment popup you approved.",
+      "You’re never stuck."
+     ],
+     "cons": [
+      "One press takes you out of Incognito, so the popup must say so clearly."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "grey",
+     "label": "Grey those models out",
+     "summary": "They stay in the list with a short reason, and can’t be pressed.",
+     "pros": [
+      "You can’t leave Incognito by mistake."
+     ],
+     "cons": [
+      "To use one, you have to turn Incognito off yourself first."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "Q-tell",
+   "part": "incognito",
+   "words": true,
+   "surface": "Incognito",
+   "path": "An empty Incognito chat",
+   "late": "The wording check noticed that no drawn screen says this.",
+   "headline": "Should Incognito say that your messages still go to the AI company?",
+   "today": "“No folder” doesn’t say it, and neither do the drawings.",
+   "checked": "Read on the drawn screens, 30 December.",
+   "problem": "“Incognito” can sound like nobody sees what you type. The company behind your model still does, unless the model runs on your own computer.",
+   "proposal": "The empty chat gets one more sentence: “Your messages still go to the company behind the model you chose.” It is left out for models on your own computer.",
+   "options": [
+    {
+     "id": "say",
+     "label": "Say it in the empty chat",
+     "summary": "One sentence, before the first message.",
+     "pros": [
+      "Nobody is misled about privacy."
+     ],
+     "cons": [
+      "The empty chat has one more line to read."
+     ],
+     "recommended": true
+    },
+    {
+     "id": "info",
+     "label": "Behind a small (i)",
+     "summary": "Shown only when you press it.",
+     "pros": [
+      "The screen stays short."
+     ],
+     "cons": [
+      "Most people won’t press it."
+     ]
+    },
+    {
+     "id": "no",
+     "label": "Leave it out",
+     "summary": "As drawn.",
+     "pros": [
+      "Shortest."
+     ],
+     "cons": [
+      "People may think their messages stay on their device."
+     ]
+    }
+   ]
+  }
+ ]
+}
