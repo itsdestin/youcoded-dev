@@ -103,6 +103,34 @@
     "Empty-chat explanation of what Incognito keeps and leaves out.",
     "Saving a copy of a made file before closing."
    ]
+  },
+  "how-incognito-works": {
+   "code": "6e2318abef4e8d67",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "screens": [
+    {
+     "picture": "references/0ca920d7e4e05df66a7a.png",
+     "label": "Antigravity first-time notice",
+     "take": "Small popup, short paragraphs, a link, go-ahead above Cancel",
+     "sha": "0ca920d7e4e05df66a7a",
+     "taken": "2026-12-31T01:52:29.677Z"
+    },
+    {
+     "picture": "references/260a43754e63d251f5c3.png",
+     "label": "How context works",
+     "take": "Each part as a row with its own small picture",
+     "sha": "260a43754e63d251f5c3",
+     "taken": "2026-12-31T01:53:12.531Z"
+    },
+    {
+     "picture": "references/0f760eda6d7172417a72.png",
+     "label": "About Devices on a phone",
+     "take": "Phone width: short labelled blocks, popup only as tall as needed",
+     "sha": "0f760eda6d7172417a72",
+     "taken": "2026-12-31T01:52:39.937Z"
+    }
+   ],
+   "new": []
   }
  },
  "worded": [
@@ -258,6 +286,143 @@
     "Save any files you want to keep. → (removed)",
     "Used in every project → They apply in every project",
     "Ask your assistant in a chat → Ask in a new conversation"
+   ]
+  },
+  {
+   "code": "64f4a24b40c4d395",
+   "chat": "285315b5-4720-4db9-8f04-f1126be9f388",
+   "pictures": [
+    {
+     "picture": "midnight.png",
+     "sha": "9fbb1dfcf837852c0984",
+     "taken": "2026-12-31T02:01:38.546Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "3cddf926cd6d2bc27e7e",
+     "taken": "2026-12-31T02:01:37.154Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "277499f7954c427f45a5",
+     "taken": "2026-12-31T02:01:37.205Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "c1e35c170dc742f20288",
+     "taken": "2026-12-31T02:01:39.225Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "2ba5365b73e4575641ba",
+     "taken": "2026-12-31T02:01:21.746Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "c0454e75dc7d82ce5811",
+     "taken": "2026-12-31T02:01:20.921Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "6f37550bffcc07ab4964",
+     "taken": "2026-12-31T02:01:22.132Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "a6475b4058dc37429b24",
+     "taken": "2026-12-31T02:01:21.929Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "cb797917de9d11f8382a",
+     "taken": "2026-12-31T02:01:36.149Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "2da9d30a66dec6ed5c85",
+     "taken": "2026-12-31T02:01:37.356Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "435281759cbd32e64e1d",
+     "taken": "2026-12-31T02:01:37.224Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "cb865a9a395ac81fae21",
+     "taken": "2026-12-31T02:01:37.633Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "e0ba357c0afc8bac658e",
+     "taken": "2026-12-31T02:01:20.420Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "4f7d492ba80ea1833514",
+     "taken": "2026-12-31T02:01:19.125Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "1556969f5bf683dbbd74",
+     "taken": "2026-12-31T02:01:19.534Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "2afe5ca22e1148ab4e01",
+     "taken": "2026-12-31T02:01:19.254Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "24c034d839b192a80f6e",
+     "taken": "2026-12-31T02:01:23.764Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "8473a7456e378cec5c6a",
+     "taken": "2026-12-31T02:01:23.292Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "2ecca6ad452fe49b3a65",
+     "taken": "2026-12-31T02:01:20.856Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "44802f868496835f4aea",
+     "taken": "2026-12-31T02:01:21.470Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "9b4814ff8213ca83c5ed",
+     "taken": "2026-12-31T02:01:21.620Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "3103bc25bf6173ca4ecd",
+     "taken": "2026-12-31T02:01:21.040Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "0a7ec83a8427ff3bf8ab",
+     "taken": "2026-12-31T02:01:25.111Z"
+    },
+    {
+     "picture": "midnight.png",
+     "sha": "68a8484b1e6b9289404b",
+     "taken": "2026-12-31T02:01:19.898Z"
+    }
+   ],
+   "changes": [
+    "Empty chat: 'This chat is deleted when you close it. Your assistant…' → first sentence removed (the line at the top says it)",
+    "Top line: 'Incognito. This chat is deleted when you close it' → 'This Incognito chat is deleted when you close it.'",
+    "Popup: 'It sees only what you type and attach.' → 'The assistant sees only what you type and attach, but it can still search the web.'",
+    "Popup: 'It never syncs to your other devices.' → 'This chat never syncs to your other devices.'",
+    "Popup: 'A model on your own computer sends nothing out.' → 'With a model on your own computer, your messages stay on it.'",
+    "Two-list popup: 'Deletes… / Leaves out… / Keeps…' → 'It deletes… / It leaves out… / It keeps…', with periods",
+    "Two-list popup: 'Hide your messages from the company behind the model. Some…' → 'It can’t hide your messages from the company behind an online model. Some…'",
+    "Two-list popup: 'Hide you from websites the assistant opens' → 'It can’t hide you from websites the assistant opens.'",
+    "Model list: 'Claude and Gemini plan models don’t work in Incognito' → 'Claude Code and Antigravity don’t work in Incognito.'"
    ]
   }
  ]

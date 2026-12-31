@@ -547,7 +547,7 @@
   {
    "id": "P-start",
    "page": "Starting a chat",
-   "intro": "Every version starts on My YouCoded.",
+   "intro": "Choosing Incognito, and what it tells you.",
    "stage": "design"
   },
   {
@@ -670,12 +670,168 @@
       ]
      }
     }
+   ],
+   "resolved": "Your pick is in. The explanation under the form is gone, and a popup explains Incognito the first time instead."
+  },
+  {
+   "id": "D-intro",
+   "part": "incognito-screens",
+   "words": true,
+   "surface": "Starting a chat",
+   "path": "New session, then choosing Incognito for the first time",
+   "matched": "how-incognito-works",
+   "headline": "How should the first-time Incognito popup explain it?",
+   "today": "Nothing explains “No folder”. The app already shows a popup like this before Skip permissions.",
+   "checked": "Drawn in the real app with practice data, on 30 December. Nothing works yet.",
+   "problem": "People need to know what Incognito does, and what it can’t hide, before they rely on it.",
+   "proposal": "It opens the first time you choose Incognito. Later you can open it from the strip at the top of any Incognito chat.",
+   "in_app": [
+    "incognitoIntro"
+   ],
+   "variants": [
+    {
+     "id": "parts",
+     "label": "Four short parts",
+     "summary": "Each has a small picture, a title and a sentence or two.",
+     "picture": "pictures/intro-parts.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/intro-parts-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Easy to skim: the titles alone tell you most of it.",
+      "The AI company part has room for the whole story."
+     ],
+     "cons": [
+      "The longer of the two."
+     ],
+     "reuse": {
+      "from": [
+       "First-time popup",
+       "Pictures and titles from the instructions explainer"
+      ]
+     },
+     "recommended": true
+    },
+    {
+     "id": "sides",
+     "label": "What it does, what it can’t do",
+     "summary": "Two short lists, one under the other.",
+     "picture": "pictures/intro-sides.png",
+     "caption": "On a computer",
+     "shows": "proposed",
+     "screens": [
+      {
+       "picture": "pictures/intro-sides-phone.png",
+       "label": "On a phone",
+       "shows": "proposed"
+      }
+     ],
+     "pros": [
+      "Shorter.",
+      "The limits stand out under their own title."
+     ],
+     "cons": [
+      "Says less about models on your own computer."
+     ],
+     "reuse": {
+      "from": [
+       "First-time popup"
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "id": "S-start",
+   "part": "folders",
+   "words": true,
+   "surface": "Starting a chat",
+   "path": "New session, the project list",
+   "states_of": "D-start",
+   "headline": "The project list you picked, in every state",
+   "changed": "My YouCoded and Incognito are always at the top, even if your projects can’t load. The explanation under the form is gone.",
+   "notice": "Someone who only has Claude Code or Antigravity doesn’t see Incognito at all.",
+   "yes": "Looks right",
+   "no": "Change it",
+   "screens": [
+    {
+     "picture": "pictures/s-list.png",
+     "label": "The list open",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/s-list-empty.png",
+     "label": "No projects yet",
+     "shows": "proposed",
+     "state": "empty"
+    },
+    {
+     "picture": "pictures/s-list-error.png",
+     "label": "Projects can’t load",
+     "shows": "proposed",
+     "state": "error"
+    },
+    {
+     "picture": "pictures/s-list-phone.png",
+     "label": "On a phone",
+     "shows": "proposed",
+     "state": "phone"
+    }
+   ],
+   "unchanged": {
+    "loading": "My YouCoded and Incognito show at once. Your projects fill in below them, as today.",
+    "offline": "The list is kept on this device, so it works without internet."
+   }
+  },
+  {
+   "id": "Q-mix",
+   "words": true,
+   "surface": "Incognito",
+   "path": "New session, with a Claude plan model as your usual one",
+   "headline": "If your usual model can’t be used in Incognito, you choose another",
+   "matched": "starting",
+   "part": "incognito-screens",
+   "reopened": "I asked what happens with a model that can’t keep Incognito’s promises. You weren’t sure when anyone would meet that.",
+   "reframed": "An example, shown step by step. There are no options to pick now, only whether this looks right.",
+   "changed": "Say your usual model is Sonnet on your Claude plan, and you choose Incognito. The model box empties and you pick one that works. Next time, Incognito starts with that one.",
+   "notice": "It happens only to people who use a Claude or Gemini plan and another provider too. The app never picks for you, because some models cost money per message. If my test shows Claude Code can keep the promises, it stays in the list.",
+   "yes": "Looks right",
+   "no": "Change it",
+   "in_order": true,
+   "screens": [
+    {
+     "picture": "pictures/m-usual.png",
+     "label": "Your usual model",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/m-chosen.png",
+     "label": "Incognito empties the box",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/m-models.png",
+     "label": "The list says what’s missing",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/m-chosen-phone.png",
+     "label": "On a phone",
+     "shows": "proposed",
+     "state": "phone"
+    }
    ]
   },
   {
    "id": "P-chat",
    "page": "An open Incognito chat",
-   "intro": "How you can tell, and what happens when you close it.",
+   "intro": "Your version of the open chat, and the closing warning.",
    "stage": "design"
   },
   {
@@ -816,7 +972,8 @@
       ]
      }
     }
-   ]
+   ],
+   "resolved": "The line above the message box is gone. Your version is drawn: the empty chat, the strip at the top, and a tag in the session list."
   },
   {
    "id": "D-close",
@@ -900,9 +1057,101 @@
    ]
   },
   {
+   "id": "S-chat",
+   "part": "incognito-screens",
+   "words": true,
+   "surface": "Incognito",
+   "path": "An open Incognito chat, and the session list",
+   "states_of": "D-chat",
+   "headline": "An open Incognito chat, the way you described it",
+   "changed": "The empty chat says what Incognito is. A strip replaces “Started with…” at the top. The session list has an Incognito tag. Nothing is added around the message box.",
+   "notice": "The strip scrolls away as the chat gets longer, just like today’s. After that, only the tag in the session list says Incognito.",
+   "yes": "Looks right",
+   "no": "Change it",
+   "screens": [
+    {
+     "picture": "pictures/k-empty.png",
+     "label": "Before the first message",
+     "shows": "proposed",
+     "state": "empty"
+    },
+    {
+     "picture": "pictures/k-open.png",
+     "label": "During the chat",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/k-list.png",
+     "label": "The tag in the list",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/k-phone.png",
+     "label": "On a phone",
+     "shows": "proposed",
+     "state": "phone"
+    },
+    {
+     "picture": "pictures/k-list-phone.png",
+     "label": "The list on a phone",
+     "shows": "proposed",
+     "state": "phone"
+    }
+   ],
+   "cannot": {
+    "loading": "An Incognito chat is never reopened, so nothing loads."
+   },
+   "unchanged": {
+    "error": "A failed answer looks the same as in any chat.",
+    "offline": "The same notice as in any chat."
+   }
+  },
+  {
+   "id": "S-close",
+   "part": "incognito-screens",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Closing an Incognito chat that made files",
+   "states_of": "D-close",
+   "headline": "The closing warning you picked, in every state",
+   "changed": "Save turns into “Saved” once a file is safe. If saving fails, it says why and you can try again.",
+   "notice": "If the chat made no files, it closes straight away without asking.",
+   "yes": "Looks right",
+   "no": "Change it",
+   "screens": [
+    {
+     "picture": "pictures/c-close.png",
+     "label": "Before saving",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/c-saved.png",
+     "label": "One file saved",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/c-error.png",
+     "label": "Saving failed",
+     "shows": "proposed",
+     "state": "error"
+    },
+    {
+     "picture": "pictures/c-phone.png",
+     "label": "On a phone",
+     "shows": "proposed",
+     "state": "phone"
+    }
+   ],
+   "cannot": {
+    "loading": "The files are already on this device.",
+    "empty": "With no files, this warning never opens.",
+    "offline": "Nothing here uses the internet."
+   }
+  },
+  {
    "id": "P-page",
    "page": "The My YouCoded page",
-   "intro": "It has no Rename, Remove or Stop syncing.",
+   "intro": "A normal project, with help built in.",
    "stage": "design"
   },
   {
@@ -1006,12 +1255,95 @@
       ]
      }
     }
+   ],
+   "resolved": "No extra tab or cards. My YouCoded looks like any other project, and the help comes from built-in skills."
+  },
+  {
+   "id": "D-mine",
+   "matched": "my-youcoded",
+   "part": "app-help",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Projects, My YouCoded",
+   "replaces": "D-page",
+   "headline": "My YouCoded looks like any other project",
+   "changed": "The same tabs as every project, with nothing added. Rename, Remove and Stop syncing are left out, as you chose.",
+   "notice": "Nothing on the page says the assistant can help with YouCoded itself. People find out by asking, or from the first-run tour.",
+   "yes": "Looks right",
+   "no": "Change it",
+   "screens": [
+    {
+     "picture": "pictures/p-mine.png",
+     "label": "On a computer",
+     "shows": "proposed"
+    },
+    {
+     "picture": "pictures/p-mine-phone.png",
+     "label": "On a phone",
+     "shows": "proposed",
+     "state": "phone"
+    }
+   ],
+   "unchanged": {
+    "loading": "The same as any project today.",
+    "empty": "The same as any project today.",
+    "error": "The same as any project today.",
+    "offline": "The same as any project today."
+   }
+  },
+  {
+   "id": "L-help",
+   "part": "app-help",
+   "words": true,
+   "surface": "My YouCoded",
+   "path": "Asking your assistant about YouCoded",
+   "headline": "What the built-in skills help with",
+   "calls": [
+    {
+     "id": "how",
+     "call": "Help with using YouCoded",
+     "when": "When you ask how to do something in YouCoded",
+     "then": "It answers from help that comes with the app, and can open the right screen.",
+     "more": {
+      "today": "The assistant doesn’t know the app’s screens, so it guesses.",
+      "problem": "A wrong guess sends you to a menu that doesn’t exist.",
+      "change": "The help is updated with each version of the app, so it matches what you see."
+     }
+    },
+    {
+     "id": "improve",
+     "call": "Help with changing the app itself",
+     "when": "When you ask for something YouCoded can’t do",
+     "then": "It offers to start the Contribute to YouCoded setup the app already has.",
+     "more": {
+      "today": "You have to know that Contribute to YouCoded exists and go looking for it.",
+      "problem": "Most people would never think of changing the app.",
+      "change": "The skill points to youcoded-dev and helps you begin. It downloads nothing until you say yes."
+     }
+    },
+    {
+     "id": "only",
+     "call": "Only in My YouCoded",
+     "when": "When you ask for a settings change in another project",
+     "then": "The skills aren’t there, so the assistant suggests asking in My YouCoded.",
+     "more": {
+      "today": "You said skills turned on here should apply only here.",
+      "problem": "Asking for a new theme while in another project won’t just work.",
+      "change": "These follow the same rule as your other My YouCoded skills. The other way is to have only these work everywhere.",
+      "pros": [
+       "Other projects stay free of extra instructions."
+      ],
+      "cons": [
+       "You have to switch projects to change a setting by asking."
+      ]
+     }
+    }
    ]
   },
   {
    "id": "P-rules",
-   "page": "Three rules",
-   "intro": "These came up while drawing.",
+   "page": "Smaller things",
+   "intro": "Tick what’s fine and change what isn’t.",
    "stage": "design"
   },
   {
@@ -1066,45 +1398,6 @@
    ]
   },
   {
-   "id": "Q-mix",
-   "part": "incognito",
-   "words": true,
-   "surface": "Incognito",
-   "path": "Starting an Incognito chat, then choosing a model",
-   "late": "The Assistant Environments work asked what happens here.",
-   "headline": "What if you choose Incognito, then a model that can’t keep its promises?",
-   "today": "Your Claude and Gemini subscription models are always in the model list. They run in Claude Code and Antigravity.",
-   "checked": "From your Assistant Environments answers. I still have to test whether either program can keep Incognito’s promises.",
-   "problem": "If they can’t, Incognito and that model don’t go together, and the app has to give way on one of them.",
-   "proposal": "You can still press the model. A small popup says it doesn’t work in Incognito, and offers to use it in My YouCoded instead.",
-   "options": [
-    {
-     "id": "offer",
-     "label": "Offer to leave Incognito",
-     "summary": "The popup has two buttons: use it in My YouCoded, or cancel.",
-     "pros": [
-      "Works like the environment popup you approved.",
-      "You’re never stuck."
-     ],
-     "cons": [
-      "One press takes you out of Incognito, so the popup must say so clearly."
-     ],
-     "recommended": true
-    },
-    {
-     "id": "grey",
-     "label": "Grey those models out",
-     "summary": "They stay in the list with a short reason, and can’t be pressed.",
-     "pros": [
-      "You can’t leave Incognito by mistake."
-     ],
-     "cons": [
-      "To use one, you have to turn Incognito off yourself first."
-     ]
-    }
-   ]
-  },
-  {
    "id": "Q-tell",
    "part": "incognito",
    "words": true,
@@ -1150,6 +1443,50 @@
      "cons": [
       "People may think their messages stay on their device."
      ]
+    }
+   ],
+   "resolved": "The sentence is in the empty chat and in the popup. A line for the privacy policy is listed for you to change."
+  },
+  {
+   "id": "L-rules",
+   "part": "incognito-screens",
+   "words": true,
+   "surface": "Incognito",
+   "path": "Small rules for Incognito",
+   "headline": "Smaller things about Incognito",
+   "calls": [
+    {
+     "id": "once",
+     "call": "The popup shows once",
+     "when": "When you choose Incognito again",
+     "then": "It goes straight in. “How it works” at the top of the chat opens the popup again.",
+     "more": {
+      "today": "Skip permissions already works this way.",
+      "problem": "A popup every time would get in the way.",
+      "change": "Each device shows it once, so a new phone shows it again."
+     }
+    },
+    {
+     "id": "policy",
+     "call": "A line in the privacy policy",
+     "when": "When you read the privacy policy",
+     "then": "It has a short part about Incognito.",
+     "more": {
+      "today": "The policy doesn’t mention Incognito, because it doesn’t exist yet.",
+      "problem": "The popup links to the policy, so the policy should cover it.",
+      "change": "“Incognito chats are deleted from your device when you close them, and they never sync. Your messages still go to the AI provider you choose, which may keep them under its own policy.” It goes in when Incognito is released."
+     }
+    },
+    {
+     "id": "terminal",
+     "call": "No terminal in Incognito",
+     "when": "When you open the model list in Incognito",
+     "then": "“Terminal” isn’t in it.",
+     "more": {
+      "today": "On a computer, the new-chat form can also open a plain terminal.",
+      "problem": "A terminal can open any file and run anything, which Incognito promises not to do.",
+      "change": "It stays in the list for every other project."
+     }
     }
    ]
   }

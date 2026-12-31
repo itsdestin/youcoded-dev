@@ -53,6 +53,7 @@ It starts from polish commit `3d1ee4e34` plus the approved designs. The polish b
 ## The joined tree to build on, 2026-12-30
 - Commit `4452fbe87b5bc747010acfffb56317f6c054ca9e`, local branch `session/polish-campaign` in `/home/destin/youcoded-dev/worktrees/sessions/polish-campaign/youcoded`. **Local only: never push it or anything built on it.** Checked here: it contains `3d1ee4e34` and `2e16241d4`. Reported by the polish chat, not checked here: full suite and type check pass; nobody has tried the app by hand.
 - A second commit follows, with Mesh and automation fixes, mostly in `main/`.
-- Move after Destin picks the designs, so only the picked ones are carried over. A trial merge of `ee15a7601` conflicts in six files: FolderSwitcher, InputBar, NewSessionForm, ProjectHero, ProjectView, and the practice `screens/index.ts`.
+- Joined into the app branch on 2026-12-30 (`a86806d3b`), after the picks. The drawings from before are at the local branch `backup/57-before-join`.
+- To build: the company sentence in the empty chat is hidden for models on the person's own computer; the drawing always shows it.
 - It needs `@noble/curves` 2.4.0, missing from this worktree. Copy the whole `curves` folder from the polish worktree's `youcoded/desktop/node_modules/@noble/` (the `hashes` 2.4.0 it needs is nested inside; the `mesh-join` copy lacks it). Leave the top-level `hashes` 2.2.0 alone. No npm install.
 - Its Close window prompt is the Mesh version. Ask "Taking over mesh sync work" whether Destin has approved it before drawing on it.

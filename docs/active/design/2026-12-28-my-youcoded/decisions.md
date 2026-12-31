@@ -124,6 +124,14 @@ Goal: Give everyday chats a built-in home project and private chats a clean, sep
   Approved option text: Unless you set another default in Settings.
   Approved option pro: Always the same, so no surprises.
   Approved option con: One more pick for every chat in another project.
+- D33 | 2026-12-30 | my-youcoded#D-start | pic: pictures/start-list.png
+  How do you choose Incognito when you start a chat? He picked: In the project list (also: pictures/start-list-on.png, pictures/start-list-phone.png)
+  > the warning/explanation of incognito should NOT be bare text at the bottom. i think there should be a pop-up explainer the first time incognito is used that explains how it works (along with a caveat that some cloud providers may retain some data outside of youcoded) along with a pointer to like the privacy policy or something. wherever it makes the most sense for this description to live permanently
+  Approved proposal: Pick one of three. None of them shows Incognito to someone who only has Claude Code or Antigravity set up.
+  Approved option text: Incognito sits right under My YouCoded, above your projects.
+  Approved option pro: One list to look at, as today.
+  Approved option pro: The form stays short.
+  Approved option con: You only see Incognito after opening the list.
 ## later | Later work and neighbouring features | planned
 - D8 | 2026-12-26 | polish-review#b-preset | pic: none
   Assistant environments, owned by the polish chat: what each one can switch on or off.
@@ -141,4 +149,41 @@ Goal: Give everyday chats a built-in home project and private chats a clean, sep
 - D26 | 2026-12-30 | my-youcoded#Q-about | pic: none
   In the first version, what should your assistant know about you? Something else.
   > i think we should come back to the specifics of the memory system immediately after completing the core of this work. i want to build a much more advanced/comprehensive user memory & profiling system that meets SOTA standards from gpt/claude/hermes/opencode/etc. maybe doom scroll twitter a bit to look for ideas. i think i'd like this to reflect elements from each of my "system brain" and "journal/encyclopedia" systems. and also include a first-time (optional) user intake that both 1) walks people through importing Claude/gpt/Gemini info and also maybe a basic interview to help get some guidance on who the person is, what they want, and how they want to work with their assistant
+## incognito-screens | What Incognito shows on screen | current
+- D34 | 2026-12-30 | my-youcoded#D-chat | pic: pictures/chat-strip-near.png
+  How should an open chat show that it’s Incognito? He picked: A line above the message box (also: pictures/chat-strip-empty.png, pictures/chat-strip.png, pictures/chat-strip-phone.png)
+  > i don't think it needs the separate strip above the bar. i think the bare background replacement on the empty chat screen is good. we could also add an "incognito" tag in the session list, similar to the existing "danger" tag. we can also replace the "started with skills/context/etc" banner at the top of the screen with a new incognito version. but no bar above chat, and no new styling in the text input area.
+  Approved proposal: Pick one of three marks. It stays in view for the whole chat. The words in the empty chat are the same in all three.
+  Approved option text: It sits where the app already shows notices.
+  Approved option pro: Right where you are about to type.
+  Approved option pro: Room to say what happens on closing.
+  Approved option con: Takes one line of the chat.
+- D35 | 2026-12-30 | my-youcoded#D-close | pic: pictures/close-rows.png
+  What should the warning look like when the chat made files? He picked: Each file, with Save (also: pictures/close-rows-phone.png) (picked)
+  Approved proposal: This appears only if the assistant made files. Otherwise the chat closes straight away. Both follow the window-closing popup you approved.
+  Approved option text: Save the ones you want, one by one.
+  Approved option pro: You see exactly what you’d lose.
+  Approved option pro: Keep one file without the rest.
+  Approved option con: Gets long with many files, so the list would scroll.
+- D38 | 2026-12-30 | my-youcoded#Q-mix | pic: none
+  What if you choose Incognito, then a model that can’t keep its promises? Something else.
+  > confused about when someone would actually encounter this.
+- D39 | 2026-12-30 | my-youcoded#Q-tell | pic: none
+  Should Incognito say that your messages still go to the AI company? He picked: Say it in the empty chat
+  > plus a line in privacy policy maybe where relevant
+  Approved proposal: The empty chat gets one more sentence: “Your messages still go to the company behind the model you chose.” It is left out for models on your own computer.
+  Approved option text: One sentence, before the first message.
+  Approved option pro: Nobody is misled about privacy.
+  Approved option con: The empty chat has one more line to read.
+## app-help | Help with YouCoded, inside My YouCoded | current
+- D36 | 2026-12-30 | my-youcoded#D-page | pic: none
+  Where should My YouCoded keep the things only it has? Something else.
+  > this feels strange to me. i largely don't see why this would need separate UI in the projects page. we already have a separate settings page. this would just be like extra built in skills and such that help the assistant work with youcoded when a query is relevant, not new user facing menus
+- D37 | 2026-12-30 | my-youcoded#Q-settings | pic: none
+  When you ask for a settings change, may the assistant make it by itself? He picked: Everyday ones, yes (picked)
+  Approved proposal: Everyday settings change at once, and it tells you what changed. Anything about permissions, sign-ins, money or privacy it never changes. It opens that screen for you instead.
+  Approved option text: Themes, sounds and defaults change at once. Sensitive ones stay in your hands.
+  Approved option pro: “Make the text bigger” just works.
+  Approved option pro: Nothing that protects you can change behind your back.
+  Approved option con: You need to know there are two kinds.
 ## unsorted | Not filed yet | current

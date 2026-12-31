@@ -1,0 +1,37 @@
+{
+ "deck": "my-youcoded",
+ "answers": {
+  "D-start": {
+   "v": "pick",
+   "pick": "list",
+   "note": "the warning/explanation of incognito should NOT be bare text at the bottom. i think there should be a pop-up explainer the first time incognito is used that explains how it works (along with a caveat that some cloud providers may retain some data outside of youcoded) along with a pointer to like the privacy policy or something. wherever it makes the most sense for this description to live permanently"
+  },
+  "D-chat": {
+   "v": "pick",
+   "pick": "strip",
+   "note": "i don't think it needs the separate strip above the bar. i think the bare background replacement on the empty chat screen is good. we could also add an \"incognito\" tag in the session list, similar to the existing \"danger\" tag. we can also replace the \"started with skills/context/etc\" banner at the top of the screen with a new incognito version. but no bar above chat, and no new styling in the text input area."
+  },
+  "D-close": {
+   "v": "pick",
+   "pick": "rows"
+  },
+  "D-page": {
+   "v": "other",
+   "note": "this feels strange to me. i largely don't see why this would need separate UI in the projects page. we already have a separate settings page. this would just be like extra built in skills and such that help the assistant work with youcoded when a query is relevant, not new user facing menus"
+  },
+  "Q-settings": {
+   "v": "pick",
+   "pick": "split"
+  },
+  "Q-mix": {
+   "v": "other",
+   "note": "confused about when someone would actually encounter this."
+  },
+  "Q-tell": {
+   "v": "pick",
+   "pick": "say",
+   "note": "plus a line in privacy policy maybe where relevant"
+  }
+ },
+ "submitted": "2026-12-31T01:46:53Z"
+}
